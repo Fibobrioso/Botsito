@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/vad-julio
 
 ## Current Feature
-Ninguna abierta: trabajo/renovar-cierres-2026-11-26 cerrada en main (stable/F39r-renovar-cierres-2026-11-26). Lo siguiente, en la Next Action (F).
+trabajo/vad-julio lista para revisión, NO cerrada (R2.5, letra C): el VAD del ASR configurable; ninguna candidata cumplió D3 y el consultor cierra R2.5 sin retranscribir. Encargo docs/encargos/trabajo-vad-julio.md; informe docs/validation/VAD-JULIO.md.
 
 ## Stable Main State
 d44f3e58 · merge de `trabajo/renovar-cierres-2026-11-26` (tag `stable/F39r-renovar-cierres-2026-11-26`), sobre `stable/F39q-f17-ordenes` (4581f529). Informe docs/validation/RENOVAR-CIERRES-2025.md; el registro del cierre, al final de HISTORIA.
@@ -16,7 +16,7 @@ d44f3e58 · merge de `trabajo/renovar-cierres-2026-11-26` (tag `stable/F39r-reno
 d44f3e58 · merge trabajo/renovar-cierres-2026-11-26: el calendario de cierres de EURUSD de FTMO renovado hacia atras hasta el 2025-01-09, con la capa regenerada · tag stable/F39r-renovar-cierres-2026-11-26
 
 ## Tests Currently Passing
-2234 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2249 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 
@@ -25,11 +25,9 @@ d44f3e58 · merge trabajo/renovar-cierres-2026-11-26: el calendario de cierres d
 D. Endurecer la guardia por formas raras de bash, git, awk, sed y PowerShell que ninguna sesión usa (lista en GUION-MISMO-COMANDO.md §1.26). Rama propia, sin prisa: la barrera real sigue siendo el código.
 
 
-F. La sesión 7, en dos días con el método de ADR-0093 (R4.3), ingerida y ACTIVADA: la 7a (F39e: ADR-0094, A-58 abierta; break even al cierre, A-13 abierta por el margen) y la 7b (F39k: la stop cuyo 0 queda del lado malo espera, ADR-0097, A-59 abierta); A-48 y A-58, a la sesión siguiente. La corrida (3) de ADR-0070 §3 dio «no» (cobertura 15.2 %, precisión 14.4 %; RECORRIDA-CONSTRUCCION-3.md). La línea base vigente es anexos/RECORRIDA-CONSTRUCCION-3/cuenta-por-mes.txt. El pivote de ADR-0093 §6, por su contingencia sobre la diaria (19 parejas de julio y 40 de más): «una sesión más». La meta de ADR-0098: salida C (el techo no gana), que manda sobre el pivote; lo que pide antes de seguir, en R4.7: hasta el ADR de Aleks que la resuelva no se graba ninguna sesión de fidelidad, y la siguiente (R4.6) se prepara. ADR-0099: se mide primero; el puente del techo, hecho (PUENTE-TECHO.md, lectura «solo_juntas»); F17 (ADR-0099 §5; F17-HISTORIAL.md y F17-ORDENES.md, sin correr) y el backtest del trader con costes (ADR-0100, R4.10), pendientes. El vídeo de mapeo (recibido el 2026-11-18): SIN ABRIR y fuera del repo, no se ingiere; octubre y noviembre de 2026, reservados. La letra C y R6a, en los huecos.
+F. La sesión 7, en dos días con el método de ADR-0093 (R4.3), ingerida y ACTIVADA: la 7a (F39e: ADR-0094, A-58 abierta; break even al cierre, A-13 abierta por el margen) y la 7b (F39k: la stop cuyo 0 queda del lado malo espera, ADR-0097, A-59 abierta); A-48 y A-58, a la sesión siguiente. La corrida (3) de ADR-0070 §3 dio «no» (cobertura 15.2 %, precisión 14.4 %; RECORRIDA-CONSTRUCCION-3.md). La línea base vigente es anexos/RECORRIDA-CONSTRUCCION-3/cuenta-por-mes.txt. El pivote de ADR-0093 §6, por su contingencia sobre la diaria (19 parejas de julio y 40 de más): «una sesión más». La meta de ADR-0098: salida C (el techo no gana), que manda sobre el pivote; lo que pide antes de seguir, en R4.7: hasta el ADR de Aleks que la resuelva no se graba ninguna sesión de fidelidad, y la siguiente (R4.6) se prepara. ADR-0099: se mide primero; el puente del techo, hecho (PUENTE-TECHO.md, lectura «solo_juntas»); F17 (ADR-0099 §5; F17-HISTORIAL.md y F17-ORDENES.md, sin correr) y el backtest del trader con costes (ADR-0100, R4.10), pendientes. El vídeo de mapeo (recibido el 2026-11-18): SIN ABRIR y fuera del repo, no se ingiere; octubre y noviembre de 2026, reservados. R6a, en los huecos.
 
 
-
-C. La voz que el ASR se salta (v12 a v14), prioridad baja, en los huecos: exponer en corpus transcribe la configuración del VAD (o su desactivación), con tests; retranscribir v12, v13 y v14 con --reemplaza-a; volver a medir en los huecos lo de F2, F3, F4 y F6 de VIDEO-JULIO.md y, con eso, volver a decidir F5 (material_sin_video de julio).
 
 G. PREREGISTRO.md relleno (ADR-0096, F39g): la rentabilidad de ADR-0092 fijada; F26, diagnóstico con la referencia de ADR-0043 y la regla de las 36 unidades efectivas, sobre febrero de 2026 grabado con vídeo y voz (holdout-1 cerrada mientras tanto); ninguna pregunta ni autorización. Falta, con dueño: Aleks pide febrero al trader (mensaje del consultor); la rama del comando de medida de F26, que abre una sola partición y añade la primera pregunta; la rama corta del arreglo de kappa_entre_sesiones, antes de cualquier autorización de kappa; el hash de la spec, en la rama de la medida de rentabilidad (ADR-0096 §5). fidelidad-1: 4 retirados y 6 medibles; holdout-3: 1 y 7.
 
@@ -77,6 +75,7 @@ Candidatas a ambiguedad sin abrir (de «Open Questions», tal cual):
 
 ## Technical Debt
 Una linea por deuda ABIERTA; texto entero y criterio de salida: `docs/state/README.md`.
+- El texto de julio provisional cita a T, que ya no existe («hasta que T lo compruebe» en `criterio_fidelidad.yaml:59`, `cableado.py:1467`, `criterio_fidelidad.py:341` y los tres goldens de `tests/golden/metodo_adr0092/` (`:18`); «provisional como grabado hasta T» en ADR-0092 §11); se reescribe cuando el ADR de la salida C de ADR-0098 decida S-14 (VAD-JULIO.md, respuesta del consultor a la PARADA (b), punto 2).
 - Hoy un mes no puede salir de `knowledge/cases/meses_reservados.yaml` (holdout.py lo niega sin excepción) … (CUARENTENA-POR-CONDICION-2.md, respuesta del consultor a la PARADA de la fase 0, punto 2; entera en HISTORIA, Technical Debt ACORTADA)
 - El validador del journal (v1 y v2) vive en `botsito.mql5bridge`, que `engine` no puede importar (import-linter): cuando F23 lo necesite, el esquema baja a una capa que `engine` vea, en su rama y tocando pyproject.toml (EA-CONEXION.md, respuesta a la PARADA, punto 4).
 - La guardia niega a un guion nuevo dos falsos positivos, que lanza Aleks con «!» … (CAPA-GENERADA.md, «La guardia»; entera en HISTORIA, Technical Debt ACORTADA)
@@ -169,8 +168,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 86 (2026-11-26).
+— ninguna desde el Archivo 87 (2026-11-27).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 86 (2026-11-26).
+— ninguna desde el Archivo 87 (2026-11-27).

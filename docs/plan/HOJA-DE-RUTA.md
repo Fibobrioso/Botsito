@@ -143,7 +143,7 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
   no se sacan casos del vídeo (decisión del consultor del 2026-11-09). Los huecos del ASR, en R2.5.
 
 ### R2.5 · La voz que el ASR se salta (v12 a v14)
-- **Refs:** NA:C · ID:ADR-0078
+- **Refs:** NA:C · ID:ADR-0078 · ID:ADR-0007
 - **Qué es:** el VAD de `corpus transcribe` se salta frases cortas del trader (VIDEO-JULIO.md §1.7
   y el minuto de escucha de Aleks). Exponer su configuración, retranscribir v12 a v14 y volver a
   medir en los huecos F2, F3, F4 y F6; con eso se vuelve a decidir F5 (`material_sin_video` de
@@ -151,8 +151,13 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
 - **Depende de:** R2.4 (HECHA).
 - **Quién:** la sesión, con encargo del consultor.
 - **Hecho cuando:** los huecos están retranscritos y medidos, y F5 tiene decisión con ellos.
-- Prioridad baja, en los huecos: no va antes de R4.4 (las trazas), de las láminas ni de la
-  preparación de la sesión 7.
+- **Estado:** HECHA sin cumplir su «Hecho cuando» original (`trabajo/vad-julio`,
+  `stable/F39s-vad-julio`; VAD-JULIO.md):
+  el VAD es configurable por transcripción y hay `--ensayo` (ADR-0007, enmienda 2026-11-27), pero
+  ninguna candidata cumplió el criterio escrito antes de medir (solo se midió en v14). El consultor
+  la cierra sin retranscribir y sin tocar el criterio (respuesta a la PARADA (b), punto 1): v12 a
+  v14 siguen con sus activas y F5 no cambia (julio sigue provisional); las 24 operaciones sin
+  comprobar pasan al ADR de la salida C (S-14, R4.7).
 
 ## R3 · Una corrida del arnés sobre toda la construcción
 
@@ -436,7 +441,7 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
 
 ### R4.7 · La salida C de ADR-0098: los costes y la premisa, antes de seguir
 - **Refs:** NA:F · ID:ADR-0098 · ID:ADR-0099 · ID:ADR-0100 · ID:A-16 · F:F17
-- **Qué es:** lo que ADR-0098 §3 C pide antes de seguir, porque el techo del trader no gana con nuestros costes (RECORRIDA-CONSTRUCCION-3.md §4): F17 en una prueba gratuita nueva de FTMO (deslizamiento y spread reales; A.5); revisar el sesgo del material sin vídeo (S-14) y la otra serie de precios (A-16); y que Aleks contraste la premisa con el trader, con sus resultados reales, sin enseñarle ninguna cifra de la medida. La auditoría profunda (solo lectura, sin rama; AUDITORIA-PROFUNDA-2026-11.md, que partió de AUDITORIA-2026-11-21.md) se centró en la premisa: de dónde sale la diferencia entre el techo y lo que el trader dice ganar. ADR-0099 decide medir primero tres cosas: el puente del techo pieza a pieza (R4.8, HECHA), F17 rediseñado (ADR-0099 §5; A.5) y el contraste de la premisa con el trader (ADR-0099 §6) (hecho, CONTRASTE-TRADER.md: lo dicho y lo pedido entran sin `fb-`; lo que se le enseñó, sin determinar). ADR-0100: la premisa se mide con el backtest del trader con costes y dos diagnósticos, con la lectura escrita antes (R4.9, HECHA; R4.10). Hasta el ADR no se graba ninguna sesión de fidelidad.
+- **Qué es:** lo que ADR-0098 §3 C pide antes de seguir, porque el techo del trader no gana con nuestros costes (RECORRIDA-CONSTRUCCION-3.md §4): F17 en una prueba gratuita nueva de FTMO (deslizamiento y spread reales; A.5); revisar el sesgo del material sin vídeo (S-14; la parte de julio no la resuelve el ASR, VAD-JULIO.md, y la decide este ADR) y la otra serie de precios (A-16); y que Aleks contraste la premisa con el trader, con sus resultados reales, sin enseñarle ninguna cifra de la medida. La auditoría profunda (solo lectura, sin rama; AUDITORIA-PROFUNDA-2026-11.md, que partió de AUDITORIA-2026-11-21.md) se centró en la premisa: de dónde sale la diferencia entre el techo y lo que el trader dice ganar. ADR-0099 decide medir primero tres cosas: el puente del techo pieza a pieza (R4.8, HECHA), F17 rediseñado (ADR-0099 §5; A.5) y el contraste de la premisa con el trader (ADR-0099 §6) (hecho, CONTRASTE-TRADER.md: lo dicho y lo pedido entran sin `fb-`; lo que se le enseñó, sin determinar). ADR-0100: la premisa se mide con el backtest del trader con costes y dos diagnósticos, con la lectura escrita antes (R4.9, HECHA; R4.10). Hasta el ADR no se graba ninguna sesión de fidelidad.
 - **Depende de:** una prueba gratuita de FTMO viva para F17 (A.5).
 - **Quién:** Aleks (la prueba, el contraste con el trader y el ADR); el consultor (la auditoría y la propuesta del ADR); la sesión (F17, con el encargo del consultor).
 - **Hecho cuando:** el ADR de Aleks que acota ADR-0099 §7 decide, con lo que salga, si se sigue y cómo (ADR-0098 §3 C).
