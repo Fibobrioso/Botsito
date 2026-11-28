@@ -29,5 +29,5 @@ rutas_protegidas:
 comprobaciones:
   - uv run botsito state check
   - uv run botsito knowledge validate
-  - uv run botsito kit check
+  - uv run botsito kit check --sesion 2026-09-09-sesion-01  # el unico paquete; kit check exige --sesion
   - make check > make-check.log 2>&1
