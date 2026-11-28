@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/entrada-enero-2024
 
 ## Current Feature
-Ninguna abierta: trabajo/vad-julio cerrada en main (stable/F39s-vad-julio). Lo siguiente, en la Next Action (F).
+trabajo/entrada-enero-2024, EN CURSO: ADR-0100 §2 «Cómo entra» para enero de 2024 (R4.10, NA:F), sin medir. Encargo docs/encargos/trabajo-entrada-enero-2024.md; informe docs/validation/ENTRADA-ENERO-2024.md.
 
 ## Stable Main State
 6e3e9665 · merge de `trabajo/vad-julio` (tag `stable/F39s-vad-julio`), sobre `stable/F39r-renovar-cierres-2026-11-26` (d44f3e58). Informe docs/validation/VAD-JULIO.md; el registro del cierre, al final de HISTORIA.
@@ -168,8 +168,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 87 (2026-11-27).
+— ninguna desde el Archivo 88 (2026-11-28).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 87 (2026-11-27).
+— ninguna desde el Archivo 88 (2026-11-28).
