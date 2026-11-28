@@ -16,7 +16,7 @@ trabajo/entrada-enero-2024, EN CURSO: ADR-0100 §2 «Cómo entra» para enero de
 6e3e9665 · merge trabajo/vad-julio: el VAD de corpus transcribe configurable y el ensayo; R2.5 cerrada sin retranscribir · tag stable/F39s-vad-julio
 
 ## Tests Currently Passing
-2249 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2251 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 
