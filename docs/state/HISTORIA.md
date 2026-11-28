@@ -22446,3 +22446,78 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 86 (2026-11-26).
+
+# Next Action HECHA · C · sale de PROJECT_STATE.md en trabajo/vad-julio (2026-11-28)
+
+Su texto literal en la Next Action (respuesta del consultor a la PARADA (b) de trabajo/vad-julio, punto 7; VAD-JULIO.md):
+
+C. La voz que el ASR se salta (v12 a v14), prioridad baja, en los huecos: exponer en corpus transcribe la configuración del VAD (o su desactivación), con tests; retranscribir v12, v13 y v14 con --reemplaza-a; volver a medir en los huecos lo de F2, F3, F4 y F6 de VIDEO-JULIO.md y, con eso, volver a decidir F5 (material_sin_video de julio).
+
+# Registro de cierre · `trabajo/vad-julio` (2026-11-28)
+
+- Orden de cierre de Aleks del 2026-11-28, tras la revisión del consultor de la rama entregada
+  (`caccd94a`, leída en `fix/vad-julio`), pegada en la conversación de la sesión; después, Aleks lanzó
+  `/cerrar-rama trabajo/vad-julio` (la sesión lo recibió hacia las 08:10, hora de Lima). La orden
+  contaba 7 commits; `git log --oneline main..trabajo/vad-julio` dio los 7 (`668c7be6`, `65659f26`,
+  `bb5a0bf9`, `f84f4fc9`, `8994fd3c`, `1aaa2284` y `caccd94a`). La fila de HOLDOUT del 2026-11-28 no
+  estaba en la rama: entró en su propio commit, sellado, antes de este. 9 commits en total.
+- Tag: `stable/F39s-vad-julio`. El merge es `git rev-parse "stable/F39s-vad-julio^{commit}"` (su sha
+  queda en `Last Stable Commit`).
+- **Lo hecho** (tramo R2, R2.5, la letra C; VAD-JULIO.md):
+  - el VAD de Silero de `corpus transcribe`, configurable por transcripción: `--sin-vad`, una opción
+    `--vad-*` por cada parámetro de `VadOptions` de faster-whisper 1.2.1, y `--ensayo`, que corre una
+    candidata sin registrarla (la cruda en `data/transcripciones/<video>/ensayo-*`, sin manifiesto);
+    `describir_vad`, pura, sin cargar el modelo; los valores por defecto no se copian al código
+    (desviación 2, aceptada) y un parámetro dado se anota siempre;
+  - con la configuración por defecto, la descripción y la huella son las de siempre: lo fijan las
+    huellas de los 28 manifiestos de `main`, calculadas en un clon, en `tests/unit/test_transcripcion_vad.py`
+    (15 funciones; seis mutaciones en clones, todas cazadas); 2249 funciones de test;
+  - la enmienda de ADR-0007 del 2026-11-27 (VAD configurable, R2.5), con su párrafo «Resultado»;
+  - las corridas de D3 en v14, con el criterio escrito antes de medir: K1 (`--sin-vad`) y K2
+    (`--vad-threshold 0.25 --vad-speech-pad-ms 800`); ninguna candidata lo cumplió (K1 falla (i),
+    (ii), (iv) y (v); K2, (i) y (iv)); el control de la versión vieja de v14 da (iv) = 0,142;
+  - la respuesta del consultor a la PARADA (b): R2.5 se cierra sin retranscribir y sin tocar el
+    criterio; F5 no cambia (julio sigue provisional); las 24 operaciones sin comprobar pasan al ADR de
+    la salida C (S-14, R4.7). Ningún manifiesto nuevo; v12 a v14 siguen con sus activas.
+- **Next Action:** sale la C (registro de arriba); en F, «La letra C y R6a, en los huecos.» pasa a
+  «R6a, en los huecos.»; Technical Debt gana la línea del texto de julio provisional que cita a T.
+  La línea de Technical Debt no va del todo «tal cual» la de VAD-JULIO.md: allí nombraba los
+  goldens como `tests/golden/metodo_adr0092/main-{hueco,stop,viva}.txt:18`, y el primer `make check`
+  de este commit salió con 1 failed, `test_project_state_rutas.py::test_las_rutas_de_project_state_existen`
+  («rutas citadas en PROJECT_STATE que no existen: ['tests/golden/metodo_adr0092/main-']»); aquí dice
+  «los tres goldens de `tests/golden/metodo_adr0092/` (`:18`)». El simulador del cierre solo miraba
+  `test_hoja_de_ruta`.
+- **Hoja de ruta:** R2.5 HECHA, sin cumplir su «Hecho cuando» original, sin su línea de prioridad;
+  R4.7, la parte de julio de S-14 la decide el ADR de la salida C. R2.4 no cambia.
+- **Commits de la rama** (9):
+  - `668c7be6` la apertura (encargo, contrato y Archivo 87 de PROJECT_STATE);
+  - `65659f26` D1 y D2: el VAD configurable y el ensayo, los tests, la enmienda de ADR-0007, la fase 0
+    y el criterio de D3 copiado antes de correr;
+  - `bb5a0bf9` las corridas de D3 en v14 y la PARADA (b);
+  - `f84f4fc9` los hallazgos de la primera pasada del revisor y su informe pegado;
+  - `8994fd3c` el párrafo «Resultado» de la enmienda de ADR-0007 (respuesta, punto 6);
+  - `1aaa2284` la respuesta del consultor a la PARADA (b) y las líneas del cierre, simuladas;
+  - `caccd94a` la segunda pasada del revisor, su informe pegado, y la rama lista para revisión;
+  - `20754934` la fila de HOLDOUT del 2026-11-28, antes de los `make check` del cierre;
+  - y este, `chore(cierre)`: sale el contrato; entran este registro, el de la C, la fila de
+    ERRORES-RECURRENTES, la Next Action, la línea de Technical Debt y la hoja de ruta.
+- **`make check` de `caccd94a`**, que el informe no recoge: 3841 passed, 6 xfailed (40 min 35 s de
+  pytest), `CONTRATO:` y `G2:` en verde, `SELLO` sobre el árbol `09fdcd9e…`.
+- **CI** de `fix/vad-julio`, las tres con solo `test_state_check_ok_on_real_repo` por el nombre `fix/`,
+  el fallo esperado: sobre `bb5a0bf9`, run 46091156994 (1 failed, 3740 passed, 103 skipped); sobre
+  `f84f4fc9`, run 46096122284 (1 failed, 3743 passed, 103 skipped); sobre `caccd94a`, run
+  **46108438623** (1 failed, 3743 passed, 103 skipped), verificado con `gh` antes del cierre. CI de
+  `main` sobre `139800f5`, al abrir: run 46066643655, success.
+- **Filas de HOLDOUT-EXPOSICIONES de la rama** (cuatro): tres del 2026-11-27 (el trabajo del día; lo
+  visto y el revisor; la respuesta a la PARADA (b), la simulación del cierre y la segunda pasada) y la
+  del 2026-11-28 (el cierre). Julio es construcción; ningún fotograma se abrió; las crudas de v14 se
+  leyeron solo filtradas, por el guion de medida.
+- **Revisor** (opus), dos pasadas pegadas en VAD-JULIO.md: la primera, eje (a) 0 bloquea, 2 importa,
+  2 menor y eje (b) 0 bloquea, 1 importa, 3 menor; la segunda, corta, eje (a) 0 bloquea, 2 importa, 3
+  menor y eje (b) 0 bloquea, 2 importa, 2 menor. Todo arreglado salvo la errata del docstring de
+  `medir_vad.py`, que se deja (es el guion que corrió).
+- **Las crudas de ensayo** de K1 y K2 siguen en `data/transcripciones/v14/ensayo-*`, fuera de git y sin
+  borrar (respuesta a la PARADA (b), punto 1).
+- **Correcciones al informe, que no se toca** (orden de cierre): la errata del docstring de
+  `medir_vad.py:3` («VAD-JULIO.md §2») se deja, porque es el guion que corrió; y el run y el
+  `make check` de `caccd94a` solo constan en este registro.
