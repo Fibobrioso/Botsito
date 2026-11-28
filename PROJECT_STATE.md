@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/vad-julio
+main
 
 ## Current Feature
-trabajo/vad-julio lista para revisión, NO cerrada (R2.5, letra C): el VAD del ASR configurable; ninguna candidata cumplió D3 y el consultor cierra R2.5 sin retranscribir. Encargo docs/encargos/trabajo-vad-julio.md; informe docs/validation/VAD-JULIO.md.
+Ninguna abierta: trabajo/vad-julio cerrada en main (stable/F39s-vad-julio). Lo siguiente, en la Next Action (F).
 
 ## Stable Main State
-d44f3e58 · merge de `trabajo/renovar-cierres-2026-11-26` (tag `stable/F39r-renovar-cierres-2026-11-26`), sobre `stable/F39q-f17-ordenes` (4581f529). Informe docs/validation/RENOVAR-CIERRES-2025.md; el registro del cierre, al final de HISTORIA.
+6e3e9665 · merge de `trabajo/vad-julio` (tag `stable/F39s-vad-julio`), sobre `stable/F39r-renovar-cierres-2026-11-26` (d44f3e58). Informe docs/validation/VAD-JULIO.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-d44f3e58 · merge trabajo/renovar-cierres-2026-11-26: el calendario de cierres de EURUSD de FTMO renovado hacia atras hasta el 2025-01-09, con la capa regenerada · tag stable/F39r-renovar-cierres-2026-11-26
+6e3e9665 · merge trabajo/vad-julio: el VAD de corpus transcribe configurable y el ensayo; R2.5 cerrada sin retranscribir · tag stable/F39s-vad-julio
 
 ## Tests Currently Passing
 2249 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
