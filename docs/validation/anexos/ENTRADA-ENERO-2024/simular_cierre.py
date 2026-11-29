@@ -21,7 +21,7 @@ F_ANTES = (
 F_DESPUES = (
     "F17 (ADR-0099 §5; F17-HISTORIAL.md y F17-ORDENES.md, sin correr), pendiente; el backtest del "
     "trader con costes (ADR-0100, R4.10): enero de 2024 entrado sin medir (ENTRADA-ENERO-2024.md: "
-    "libro en Europe/Madrid, pestaña Analytics; sin filas el 30 y el 31), julio de 2024 "
+    "libro en Europe/Madrid, pestaña Analytics; grabado del 2 al 29), julio de 2024 "
     "pendiente, y §3 y §4, en la rama de julio con los dos meses."
 )
 R410_ANTES = "- **Hecho cuando:** su lectura de ADR-0100 §4, escrita.\n- **Estado:** ABIERTA."

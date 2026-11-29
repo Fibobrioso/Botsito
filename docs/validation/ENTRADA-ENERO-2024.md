@@ -446,9 +446,9 @@ Y su añadido, tal cual:
    ```
 
    Es el **caso (i)**: el espacio de nombres de siempre, una sola hoja, y su nombre exacto
-   difiere de «analytics» solo por la mayúscula. El `ContentType` se da tal cual: es el de un
-   cuaderno de SpreadsheetML, y lo que distingue transicional de estricto es el espacio de
-   nombres, que es el transicional. `PESTANA_ENERO_2024 = "Analytics"` en los anexos de D3 y D5,
+   difiere de «analytics» solo por la mayúscula. El `ContentType` se da tal cual, sin clasificarlo:
+   ni el anexo ni este informe miden si un xlsx estricto usa otro (a4 de la tercera pasada del
+   revisor); el caso (i) se decide por el espacio de nombres, que es el transicional. `PESTANA_ENERO_2024 = "Analytics"` en los anexos de D3 y D5,
    y D3, D4 y D5 siguen sin preguntar.
 2. **D3** (lanzado por Aleks): Europe/Madrid 87/93 (93,5 %) frente a UTC 9/93 (9,7 %): veredicto
    Europe/Madrid, sin PARADA (d) (§D3). **D4**: `libros.yaml` declara el libro (§D4). **D5**
@@ -460,12 +460,13 @@ Y su añadido, tal cual:
    la pasada del revisor); a6, las citas de «leer estructura» dicen ahora ADR-0039 §1, que es lo
    que impide leer un libro sin declarar, y ADR-0037 §5 solo para «seleccionar y no enumerar»;
    b1, en «Cómo se aplicó» de §R2.
-4. **a3, `visto_el: "2026-11-27"`**, en este commit, con el trailer `Fuente: ADR-0100`; `kit
+4. **a3, `visto_el: "2026-11-27"`**, en el commit de D4 y D5, con el trailer `Fuente: ADR-0039,
+   ADR-0100` (que lleva ADR-0100; Desviación 16); `kit
    check --sesion 2026-09-09-sesion-01`, la MISMA salida antes y después (sha256 `aafe403a…`).
    **La razón dictada no casa con la medida, y gana la medida**: la respuesta dice que «las
    fechas de modificación del vídeo y de las capturas (0.3) demuestran el 27», y en §0.3 las
-   fechas de modificación son del 2026-11-28, entre las 12:00 y las 12:31 (reloj local, al
-   copiarlas Aleks al Escritorio). Lo que demuestra el 27 son los NOMBRES de los ficheros (las
+   fechas de modificación son del 2026-11-28, entre las 12:00 y las 12:31 (reloj local; por qué
+   tienen esa fecha no está medido, a2 de la tercera pasada del revisor). Lo que demuestra el 27 son los NOMBRES de los ficheros (las
    capturas, `WhatsApp Image 2026-11-27 at …`; el vídeo, `2026-11-27 17-43-40.mp4`) y el
    `creation_time` del vídeo (`2026-11-27T16:43:40Z`). Por eso la `fuente` añade «nombres y
    metadatos de los ficheros entregados … (ENTRADA-ENERO-2024.md, 0.3)» en vez de «fechas de
@@ -563,7 +564,7 @@ La última fila es la regla de siempre: un libro se decide por su nombre esté d
 - El manifiesto, en su commit, con el trailer `Fuente: ADR-0005` que pide la salida de
   `data download` (`cli.py`:2907).
 
-## D3. El huso: PARADA (c)
+## D3. El huso: Europe/Madrid (tras dos PARADAS (c))
 
 - **El anexo** `anexos/ENTRADA-ENERO-2024/huso_enero_2024.py` repite `huso_julio.py` con lo que
   pide D3: la raíz y la salida por argumento; todos los días de enero de 2024 y ninguno más, con 0
@@ -632,7 +633,7 @@ La última fila es la regla de siempre: un libro se decide por su nombre esté d
   lector tal cual); `huso_enero_2024-Analytics.txt`, la del código de este commit (`"Analytics"`),
   que es la medida que se declara.
 
-## D4. La declaración: el inventario hecho; `libros.yaml` y `vistos.yaml`, parados por (c)
+## D4. La declaración: el inventario, `libros.yaml` y `vistos.yaml`
 
 - **El inventario** (commit a4b47d27, `Fuente: ADR-0100`), adelantado a D3 porque solo hashea los
   bytes: `uv run botsito corpus inventory` tras la copia, y el diff de `knowledge/corpus/manifest.yaml`:
@@ -671,7 +672,7 @@ La última fila es la regla de siempre: un libro se decide por su nombre esté d
   Europe/Madrid). Pasa con la entrada nueva.
 - **`vistos.yaml`**: `visto_el` pasa al 2026-11-27 en este commit (§R3, punto 4).
 
-## D5. Lo de «Cuándo vale»: no corrió
+## D5. Lo de «Cuándo vale»
 
 **El 2026-11-29** el anexo cambia como pide la respuesta del consultor (§R2, punto 2): la pestaña
 `analytics` (después `Analytics`, §R3); las seis cabeceras se piden solo para el sábado
@@ -705,6 +706,22 @@ sin ninguna fila: 2024-01-01, 2024-01-30, 2024-01-31
   coherente con la fecha máxima que leyó Aleks (el 29). Sin veredicto: si el trader operó esos
   días y faltan filas, o no los operó, lo dice el vídeo, en su rama. Es lo que el encargo quería
   saber a tiempo de avisarle antes de que acabe julio.
+- **El añadido del consultor del 2026-11-29**, tal cual:
+
+  > AÑADIDO DEL CONSULTOR (2026-11-29) para trabajo/entrada-enero-2024. Cópialo tal cual al informe, en lo de D5 y en «Para la orden de cierre».
+  >
+  > Aleks informa hoy, 2026-11-29, que el trader le dijo por WhatsApp que el backtest de enero de 2024 PARÓ EL 29: no operó el 30 ni el 31. Así que los dos laborables sin filas del final de D5 (el 30 y el 31) no son operaciones que falten del libro, sino días que no se grabaron (el 1 es festivo).
+  >
+  > Decisión del consultor:
+  > - Para ADR-0100 §2 («Cuándo vale»), el libro de enero cuenta para los días grabados, del 2 al 29 de enero de 2024. Que traiga todas las operaciones de esos días lo comprueba la rama del vídeo.
+  > - Las medidas de §3 de la rama de julio cuentan, en enero, solo los días de mercado del 2 al 29 (no el 30 ni el 31). Esto va a «Para la orden de cierre», como herencia para la rama de julio.
+  > - No se le piden al trader el 30 ni el 31: saldría un libro nuevo para dos días, y si falta N, §4 ya prevé añadir meses.
+  > - La captura del mensaje del trader la copia Aleks a «Mensajes del trader» cuando pueda. Hasta entonces, en el informe va como «informado por Aleks», sin literal.
+
+  Así que, según Aleks y sin literal todavía (la captura irá a «Mensajes del trader»), los
+  días grabados son del 2 al 29 de enero de 2024; el 30 y el 31 no faltan del libro: no se
+  grabaron. La comprobación de que el libro trae todas las operaciones de esos días es de la
+  rama del vídeo.
 - Con el libro declarado y ningún día de 2024 en una partición, son filas de construcción por
   ADR-0100 §2, no la lectura del universo de ADR-0072, que hizo Aleks en 0.4.
 
@@ -857,7 +874,10 @@ Y dos del 2026-11-29, la primera antes del primer `make check` del día:
 8. el diagnóstico de estructura, D3 con `Analytics` (93 filas, `dateStart` y `entryPrice`), D5 (las
    seis cabeceras para el sábado y cuatro columnas para todos los días), los `kit check` del cambio
    de `visto_el`, la segunda simulación del cierre y la segunda pasada del revisor; y, escrito
-   tarde para el 28, lo que Aleks vio de la hoja al abrir el libro.
+   tarde para el 28, lo que Aleks vio de la hoja al abrir el libro;
+9. lo que Aleks informó del trader (que paró el 29), la tercera pasada del revisor y el último
+   `make check`, con el matiz de que el lector carga las celdas de cada fila antes de quedarse con
+   las columnas pedidas (a1 de la tercera pasada).
 
 `PROJECT_STATE.md`: 24 175 bytes en la rama (tope 25 000; 24 054 en `main`): cambian `Current
 Branch`, `Current Feature`, el recuento de tests (2249 → 2251) y las dos líneas del Archivo 88.
@@ -868,16 +888,15 @@ Una propuesta por línea; las dos primeras, simuladas en un clon desechable con
 `anexos/ENTRADA-ENERO-2024/simular_cierre.py` contra TODOS los tests que leen `PROJECT_STATE.md` o
 la hoja de ruta (`test_documentos_vivos`, `test_ids_citados`, `test_adr`, `test_estado_sesion`,
 `test_historia`, `test_hoja_de_ruta`, `test_kit`, `test_project_state`, `test_project_state_rutas`,
-`test_push_atomico` y `test_tree`): «123 passed», y `PROJECT_STATE.md` queda en 24 376 bytes
+`test_push_atomico` y `test_tree`): «123 passed», y `PROJECT_STATE.md` queda en 24 372 bytes
 (simulado por última vez el 2026-11-29, con el texto de abajo).
 
 - **La F de la Next Action**: «F17 (ADR-0099 §5; F17-HISTORIAL.md y F17-ORDENES.md, sin correr) y
   el backtest del trader con costes (ADR-0100, R4.10), pendientes.» pasa a «F17 (ADR-0099 §5;
   F17-HISTORIAL.md y F17-ORDENES.md, sin correr), pendiente; el backtest del trader con costes
   (ADR-0100, R4.10): enero de 2024 entrado sin medir (ENTRADA-ENERO-2024.md: libro en
-  Europe/Madrid, pestaña Analytics; sin filas el 30 y el 31), julio de 2024 pendiente, y §3 y §4,
-  en la rama de julio con los dos meses.» (si el consultor resuelve (c) antes del cierre, se
-  reescribe y se vuelve a simular).
+  Europe/Madrid, pestaña Analytics; grabado del 2 al 29), julio de 2024 pendiente, y §3 y §4,
+  en la rama de julio con los dos meses.»
 - **El `Estado` de R4.10** en `HOJA-DE-RUTA.md`: «ABIERTA.» pasa a «ABIERTA. Enero de 2024
   entrado sin medir (`trabajo/entrada-enero-2024`, ENTRADA-ENERO-2024.md: guardia, velas, huso
   Europe/Madrid, declaración en libros.yaml y vistos.yaml, y lo de «Cuándo vale» que sale del
@@ -887,25 +906,30 @@ la hoja de ruta (`test_documentos_vivos`, `test_ids_citados`, `test_adr`, `test_
   se completa con el informe del revisor):
 
   ```
-  | `trabajo/entrada-enero-2024` | Tres pasadas (ENTRADA-ENERO-2024.md, «Informe del revisor», «Segunda pasada» y «Tercera pasada»). Primera: eje (a) 1 bloquea, 1 importa, 1 menor; eje (b) 0 bloquea, 3 importa, 4 menor (el estado final; la carpeta real del Escritorio en HOLDOUT; la respuesta del consultor al final del encargo; el diagnóstico que pidió las seis columnas). Segunda: eje (a) 0 bloquea, 3 importa, 3 menor; eje (b) 1 menor (que pedir un sábado no evita CARGAR las columnas de resultado, solo devolverlas; qué salida es de qué versión de un anexo cambiado; `visto_el` frente a la evidencia del 27). Todos arreglados o contestados. <la tercera> | Errores del consultor, apuntados: (a) el cierre de F39s mandó copiar «tal cual» una línea de Technical Debt sin probarla contra los tests de PROJECT_STATE.md, y test_las_rutas_de_project_state_existen rompió por una ruta con llaves; (b) el encargo de esta rama dio una ruta del material (backtest-costes-2024\enero\) que no comprobó y no existía; (c) pidió la lectura de las fechas del libro antes de declararlo sin ver que era una excepción a ADR-0039 §1 (la cazó el auditor). | Lecciones: toda línea que una orden manda a PROJECT_STATE.md se simula contra TODOS sus tests antes de entregarla; la ruta del material se comprueba con un ls antes de escribirla en un encargo; un guion de anexo con la raíz por argumento no lo ejecuta la sesión (la guardia niega el sys.path.insert), así que lo lanza Aleks con «!» desde el principio; un guion que diagnostica no agrupa los errores del lector: imprime su mensaje (D3 dijo «formato» y era la pestaña); un anexo de diagnóstico pide solo las columnas que el encargo deja leer (mensaje_del_lector.py pidió las seis para todos los días; respuesta del consultor del 2026-11-29); lo que alguien ve de un libro en Excel (el nombre de una pestaña) se comprueba con el lector antes de construir sobre ello (Excel enseñó «analytics» y la hoja se llama «Analytics»); y toda razón de una decisión del consultor sobre un hecho medido se contrasta con la medida antes de escribirla (las «fechas de modificación» del 27 eran del 28). |
+  | `trabajo/entrada-enero-2024` | Tres pasadas (ENTRADA-ENERO-2024.md, «Informe del revisor», «Segunda pasada» y «Tercera pasada»). Primera: eje (a) 1 bloquea, 1 importa, 1 menor; eje (b) 0 bloquea, 3 importa, 4 menor (el estado final; la carpeta real del Escritorio en HOLDOUT; la respuesta del consultor al final del encargo; el diagnóstico que pidió las seis columnas). Segunda: eje (a) 0 bloquea, 3 importa, 3 menor; eje (b) 1 menor (que pedir un sábado no evita CARGAR las columnas de resultado, solo devolverlas; qué salida es de qué versión de un anexo cambiado; `visto_el` frente a la evidencia del 27). Todos arreglados o contestados. <la tercera> | Errores del consultor, apuntados: (a) el cierre de F39s mandó copiar «tal cual» una línea de Technical Debt sin probarla contra los tests de PROJECT_STATE.md, y test_las_rutas_de_project_state_existen rompió por una ruta con llaves; (b) el encargo de esta rama dio una ruta del material (backtest-costes-2024\enero\) que no comprobó y no existía; (c) pidió la lectura de las fechas del libro antes de declararlo sin ver que era una excepción a ADR-0039 §1 (la cazó el auditor). | Lecciones: toda línea que una orden manda a PROJECT_STATE.md se simula contra TODOS sus tests antes de entregarla; la ruta del material se comprueba con un ls antes de escribirla en un encargo; un guion de anexo con la raíz por argumento no lo ejecuta la sesión (la guardia niega el sys.path.insert), así que lo lanza Aleks con «!» desde el principio; un guion que diagnostica no agrupa los errores del lector: imprime su mensaje (D3 dijo «formato» y era la pestaña); un anexo de diagnóstico pide solo las columnas que el encargo deja leer (mensaje_del_lector.py pidió las seis para todos los días; respuesta del consultor del 2026-11-29); lo que alguien ve de un libro en Excel (el nombre de una pestaña) se comprueba con el lector antes de construir sobre ello (Aleks informó «analytics» y la hoja se llama «Analytics»); y toda razón de una decisión del consultor sobre un hecho medido se contrasta con la medida antes de escribirla (las «fechas de modificación» del 27 eran del 28). |
   ```
+- **Herencia para la rama de julio** (añadido del consultor del 2026-11-29): las medidas de §3
+  cuentan, en enero de 2024, solo los días de mercado del 2 al 29 (no el 30 ni el 31), y no se le
+  piden al trader esos dos días.
 - **La medida de ADR-0100 §3 en la rama de julio** (respuesta del consultor del 2026-11-29, punto
   1): el código de medida (premisa, viabilidad) lee hoy `PESTANA_OPERACIONES`; la rama de julio
   tiene que pasar la pestaña de cada libro desde lo declarado. Si eso exige tocar `src/`, va con su
-  propio test y, si cambia un contrato del lector, con su ADR. Y para eso, antes, la pestaña real
-  de enero de 2024 (abajo).
+  propio test y, si cambia un contrato del lector, con su ADR. La pestaña de enero de 2024 es
+  `Analytics` (§R3).
 - **La rama siguiente**: el vídeo de enero de 2024 (su `video_id`, su `drive_id`, la transcripción y
   la comparación con lo de D5 y con las condiciones de ADR-0100 §2), que nombre como EXCLUIDAS las
   siete capturas de Analytics de `backtest-costes-2024\` (añadido del consultor); y la de julio de
-  2024, también. Las dos, después de resolver (c), porque D5 es lo que el vídeo compara.
+  2024, también. La del vídeo compara con D5: el libro trae filas del 2 al 29 y, según Aleks, el trader paró
+  el 29 (añadido del consultor del 2026-11-29, §D5).
 
 ## Lo que pide decidir al consultor
 
 **Desde la segunda respuesta del 2026-11-29, nada que pare esta rama.** Quedan, para él:
-- **El aviso al trader** que el encargo quería a tiempo: D5 da tres días laborables de enero de
-  2024 sin ninguna fila, el 1 y los dos últimos, el 30 y el 31 (§D5). Si los operó, al libro le
-  faltan filas («Cuándo vale», ADR-0100 §2); si no, el vídeo lo dirá. Para julio, que el libro
+- **El aviso al trader**, contestado: D5 dio tres días laborables sin filas (el 1, el 30 y el 31)
+  y, según Aleks, el trader paró el 29 (añadido del consultor del 2026-11-29, §D5): el libro cuenta
+  para los días grabados, del 2 al 29, y no se le piden el 30 ni el 31. Para julio, que el libro
   traiga TODOS los días que grabe y que lo exporte igual (la hoja se llamó «Analytics»).
+- **La captura del mensaje del trader** sobre el 29, a «Mensajes del trader» (Aleks).
 - **D6**: la línea del trader de que nunca había hecho enero ni julio de 2024 en backtest sigue
   sin llegar; ninguna medida de §3 se calcula sin ella (rama de julio).
 - **La razón de `visto_el`** (§R3, punto 4): la decisión se aplicó con la fuente que la sostiene.
@@ -1255,6 +1279,115 @@ El consultor los aceptó todos (§R3, punto 2):
 - **a6 (menor)**: las citas de «leer estructura» para un libro sin declarar dicen ADR-0039 §1.
 - **b1 (menor)**: «Cómo se aplicó» de §R2 y Desviación 13.
 
+## Tercera pasada del revisor (subagente `revisor`, 2026-11-29), tal cual
+
+Sin retiradas. Sus encabezados bajan un nivel.
+
+### Informe del revisor · trabajo/entrada-enero-2024 · 2026-11-29 (tercera pasada, corta)
+
+Alcance: el commit 894eb718 y lo estadiado (`git diff --cached`, 14 ficheros). Como corre un `make check` que toma huella del árbol, solo usé Read, Grep, Glob y git de lectura. No ejecuté `contrato_rama.py`, pytest, `kit check`, `knowledge validate`, `state check` ni ningún anexo. No abrí el libro, `corpus/`, el Escritorio ni `data/`.
+
+En resumen: la 2.ª respuesta del 2026-11-29 está aplicada punto por punto, y la objeción de la sesión al motivo de `visto_el` es cierta contra §0.3. No hay nada que bloquee ni que importe. Quedan cinco menores, casi todos frases viejas o afirmaciones sin cita.
+
+#### Eje (a) · Reglas de la casa
+Resumen: 0 bloquea, 0 importa, 4 menor.
+
+| # | Gravedad | Hallazgo | Evidencia |
+|---|---|---|---|
+| a1 | menor | **«SOLO dateStart y entryPrice» (D3) y la parte de cuatro columnas de D5 no llevan el matiz de a1.** El matiz que aceptó el consultor vale también aquí: el lector convierte en diccionario todas las celdas de cada fila del libro, también las de resultado, antes de filtrar por día y de quedarse con las columnas pedidas. La fila de HOLDOUT nueva solo lo dice para el sábado, en el punto (4). No es exposición (2024 no tiene ningún día en una partición), pero «SOLO» se lee como «solo se cargó». | `src/botsito/corpus/libro.py`:168, :180 (`_fila_como_dict` de cada fila) y :203-204 (la proyección a `cabeceras`, después). Frente a `HOLDOUT-EXPOSICIONES.md`, fila nueva del 2026-11-29: «(3) … SOLO `dateStart` y `entryPrice` de sus filas» y «(4) … SOLO `dateStart`, `side`, `entryPrice` e `initialSL`» |
+| a2 | menor | **Una causa sin medir en `vistos.yaml` y en el informe: «al copiarlos Aleks al Escritorio».** §0.3 mide las fechas de modificación (todas del 2026-11-28, de 12:00:29 a 12:31:50), pero no dice por qué tienen esa fecha. Además, en WhatsApp el nombre «WhatsApp Image 2026-11-27 at 8.16.3x PM» suele llevar la hora del mensaje. Si es así, las capturas llegaron a Aleks el 27, y la `fuente` sigue diciendo «entregado … el 2026-11-28». Esto último viene de conocimiento de fuera, no medido, y no mueve `visto_el`. | `git show :knowledge/cases/kit/vistos.yaml` (el comentario «CORREGIDA EL 2026-11-29»: «se modificaron el 2026-11-28, al copiarlos Aleks al Escritorio»); informe estadiado :467-468; §0.3 :103-111 |
+| a3 | menor | **Una afirmación sin cita en la lección propuesta para `ERRORES-RECURRENTES`: «Excel enseñó «analytics» y la hoja se llama «Analytics»».** Lo que consta es que Aleks informó «analytics». Que Excel lo enseñara en minúscula no está medido; Excel suele enseñar el nombre de la hoja con sus mayúsculas. | informe estadiado, «Para la orden de cierre», la fila de ERRORES (hacia :891); la fila de HOLDOUT del 2026-11-29 (90edf92c), punto (1): «Aleks informa … llamada «analytics»» |
+| a4 | menor | **Una afirmación sin cita sobre el `ContentType`: «lo que distingue transicional de estricto es el espacio de nombres».** Es la base para decir que el `ContentType` impreso no es «otro ContentType» del caso (ii). Probablemente es cierta (el ContentType impreso es el estándar del cuaderno), pero no lleva fuente, y el anexo no hace la clasificación que pedía el consultor. | `estructura_enero_2024.py`:88-97 (imprime el `ContentType` tal cual, sin clasificarlo); informe estadiado :449-451 («El `ContentType` se da tal cual: … lo que distingue … es el espacio de nombres») |
+
+Comprobado sin hallazgos:
+- **Contrato.** `tests/contract/test_libros.py` entra en `rutas_permitidas` con su motivo (`contrato.yaml`, la línea nueva). Todo lo estadiado cae en rutas permitidas. Nada de lo estadiado toca `src/`, `docs/adr/`, `knowledge/spec/`, `docs/plan/` ni `rutas_protegidas` (`git diff --cached --name-status -- src docs/adr knowledge/spec`: vacío).
+- **Trailers.** Los commits de la rama que tocan `knowledge/cases` o `knowledge/corpus` son 90edf92c y a4b47d27, y los dos llevan `Fuente: ADR-0100`. El commit que viene toca `knowledge/cases/kit/vistos.yaml` (`DIRECTORIOS_CON_FUENTE`, `comun/historial.py`:33) y `libros.yaml`, así que necesita en el CUERPO `Fuente: ADR-0039, ADR-0100`. Los dos existen en `docs/adr/`, y el parser admite comas (`historial.py`:284). Una nota: §R3 punto 4 (:463) dice «con el trailer `Fuente: ADR-0100`» y la Desviación 16 dice `ADR-0039, ADR-0100`. Las dos valen; conviene que el informe diga lo mismo en los dos sitios.
+- **Regímenes.** `libros.yaml` gana 21 líneas y no pierde ninguna (numstat 21/0), y la cabecera queda intacta. HOLDOUT 1/0 y el encargo 27/0. `vistos.yaml` 12/1: la única línea quitada es `visto_el` (fichero versionado, con Fuente). Ningún `A` nuevo en evidence, feedback, manifests, transcripciones ni fotogramas, y nada en holdout.
+- **La entrada de `libros.yaml`.** Tiene exactamente las cinco claves que exige `_declaracion` (`corpus/libros.py`:79). El sha y `fichero` coinciden con `manifest.yaml`:34-35. La lectura es `AAAA/MM/DD HH:MM:SS` + Europe/Madrid, que casa con `huso_enero_2024-Analytics.txt`:7 y :12. La `medida` copia fielmente lo medido: 87/93 = 93,5 %, 9/93 = 9,7 %, Etc/GMT-2 3/93, 0 sin vela, «1 de 2» formatos, y los controles 100/3,4, 100/2,1 y 98,6/6,9 con COINCIDE (`huso_enero_2024-Analytics.txt`:9-39). D3 corrió antes de declarar («declarado: NO», :7) y D5 después (con las lecturas declaradas, `libro_enero_2024.txt`:1).
+- **`test_libros.py`.** La regex nueva `([A-Z]{4,})\D{0,3}(\d{4})` saca «ENERO 2024» de `backtesting-analytics_ENERO_2024.xlsx` y el mes con su año de los cinco de 2026, con espacio o con guion bajo. Fija Europe/Madrid para enero de 2024. No la ejecuté.
+- **HOLDOUT del día.** Fila nueva del 2026-11-29 que nombra la rama. Declara el diagnóstico, D3, D5, los `kit check`, la simulación y el revisor, y la exposición «Escrita tarde» del 28 (a4 y a5 de la segunda pasada).
+- **Fechas y cifras.** Las fechas de las líneas añadidas son de 2024-01 (01, 06, 30, 31), 2026-09-09 y 2026-11-27/28/29: ningún día reservado. `PnL`, `avgClosePrice` y `dateEnd` solo salen para decir que no se leyeron. No hay ninguna cifra de resultado.
+- **Columnas de resultado en los anexos.** D5 pide las seis columnas solo para `{DIA_SIN_OPERACIONES}`, quita las dos de resultado sin mirarlas, y el resto lo lee con `CABECERAS_LEIDAS` (`libro_enero_2024.py`:108-137). `estructura_enero_2024.py` no lee ninguna celda. 2024-01-06 es sábado, y los 23 laborables de enero de 2024 están bien contados.
+- **La objeción de la sesión al motivo de `visto_el`, contra §0.3: CIERTA.** Las nueve fechas de modificación son del 2026-11-28, de 12:00:29 a 12:31:50 (informe :103-111). Lo que lleva el 27 son los nombres (`2026-11-27 17-43-40.mp4` y `WhatsApp Image 2026-11-27 at …`, :103-111) y el `creation_time=2026-11-27T16:43:40Z` (:119). La sesión lo dice por su nombre (Desviación 14, §R3 punto 4, el comentario de `vistos.yaml`), como pide CLAUDE.md.
+- **ADR e informes cerrados.** No cambia ningún ADR en lo nuevo, y HOLDOUT solo crece.
+
+#### Eje (b) · Encargo (2.ª respuesta del 2026-11-29)
+Resumen: 0 bloquea, 0 importa, 1 menor. Requisitos: 17 hechos (dos de ellos hechos de otra forma, declarados), 2 parciales y declarados.
+
+| # | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| 1 | El diagnóstico lee del zip solo `[Content_Types].xml` y `xl/workbook.xml` | Hecho | `estructura_enero_2024.py`:66-75 (`getinfo` de `sheet1.xml` solo para ver si existe) |
+| 2 | Imprime el espacio de nombres raíz | Hecho | :76-85; `.txt`:2 |
+| 3 | Imprime el número de `sheet` y sus `name` con `repr()` | Hecho | :86-90; `.txt`:3-4 |
+| 4 | Imprime si existe `sheet1.xml` | Hecho | `.txt`:5 |
+| 5 | Imprime si el ContentType es transicional o estricto | Hecho de otra forma, declarado: lo imprime tal cual y el informe razona (ver a4) | :91-99; informe :449-451 |
+| 6 | No abre `worksheets/` ni `sharedStrings.xml`, y no imprime ninguna celda | Hecho | todo el fichero |
+| 7 | Comprueba el sha dentro y sale sin leer si no es este libro | Hecho | :59-63 |
+| 8 | Lo lanza Aleks, y la salida va al anexo y a HOLDOUT | Hecho (lo de Aleks, no verificable) | `.txt`; HOLDOUT nueva (2) |
+| 9 | Caso (i): `PESTANA_ENERO_2024` con el nombre exacto, dicho en el informe, y D3, D4 y D5 sin preguntar | Hecho, y bien aplicado: espacio de nombres transicional, una sola hoja, `'Analytics'` (solo cambia la mayúscula) | `huso_enero_2024.py`:71; `libro_enero_2024.py`:53; informe :447-451 |
+| 10 | D3 solo con `dateStart` y `entryPrice` (lo que se pide y lo que vuelve) | Hecho (ver a1 del eje a) | `huso_enero_2024.py`, sin más cambio que la constante; `huso_enero_2024-Analytics.txt` |
+| 11 | D5: las seis cabeceras solo para el sábado | Hecho | `libro_enero_2024.py`:108-124; `.txt`:2 (0 filas) |
+| 12 | D5: el resto con cuatro columnas | Hecho | :126-137; `.txt`:3 |
+| 13 | a1: la frase tal como la dejó el consultor, en el informe y en el anexo de D5 | Hecho, literal | informe §D5 (diff :182-185); `libro_enero_2024.py`, docstring :14-15, y comentario de :59 |
+| 14 | a2: decir qué salida es de qué versión | Hecho | §D3, «Qué salida es de qué versión del anexo» |
+| 15 | a3: `visto_el` el 27, con la `fuente` ampliada, el motivo del 28 y `kit check` igual | Hecho. La frase de la `fuente`, hecha de otra forma y declarada (Desviación 14), con la medida que la sostiene. Que `kit check` dé lo mismo, según el informe (sha `aafe403a`) | `vistos.yaml` (estadiado); informe :463-473 |
+| 16 | a3: commit nuevo con `Fuente: ADR-0100` | Parcial y declarado (pendiente del commit; va junto con D4 y D5, Desviación 16) | informe, Desviación 16 |
+| 17 | a4, a5, a6 y b1, como los propuso el revisor | Hecho | HOLDOUT nueva (1) y (6); informe :460-461 y :931-937; Desviación 13 |
+| 18 | Punto 3: el informe al día, «Para la orden de cierre» y el final «Rama lista para revisión, NO cerrada.» | Hecho (ver b1) | informe :865-900 y la última línea |
+| 19 | Punto 3: la CI por `fix/` con el número de run | Parcial y declarado (b3 de la primera pasada: la del último commit va al mensaje final) | informe :943-946 |
+| — | La respuesta copiada tal cual en el informe y al final del encargo | Hecho, idénticas | `diff` de las 24 líneas `>`: «IDENTICAS» |
+
+| # | Gravedad | Hallazgo | Evidencia |
+|---|---|---|---|
+| b1 | menor | **Quedan frases de antes de resolver (c) que ya no son ciertas.** Tres encabezados: «## D3. El huso: PARADA (c)», «## D4. … `libros.yaml` y `vistos.yaml`, parados por (c)» y «## D5. Lo de «Cuándo vale»: no corrió». Y en «Para la orden de cierre»: «(si el consultor resuelve (c) antes del cierre, se reescribe y se vuelve a simular)», «antes, la pestaña real de enero de 2024 (abajo)» y «Las dos, después de resolver (c)». | `git show :docs/validation/ENTRADA-ENERO-2024.md`: :566, :635, :674, :886-887, :896-897, :900 |
+
+Lo que el encargo dice que no se toca: comprobado con git. No cambian `src/`, `knowledge/spec/`, `docs/plan/`, `meses_reservados.yaml` ni `criterio_fidelidad.yaml`, ni el libro. La cabecera de `libros.yaml` queda intacta.
+
+#### Lo que no pude comprobar
+- **El sello de lo estadiado.** `make-check.log` (16:22) solo trae «SELLO: borrado el anterior…» y «All checks passed!»; todavía no hay `SELLO` ni `PICO DE MEMORIA`.
+- **`contrato_rama.py`, `state check`, `knowledge validate`, pytest de `test_libros.py` y el `kit check` de antes y después (`aafe403a`).** Escriben o están vedados con el `make check` en marcha. Lo que los sustituye: la lista de ficheros frente a `contrato.yaml`, las claves contra `corpus/libros.py`:79 y la regex del test leída a mano.
+- **La segunda simulación del cierre** («123 passed», 24 376 bytes con los textos nuevos): crear clones escribe. Solo comprobé que `F_DESPUES` y `R410_DESPUES` de `simular_cierre.py` coinciden con el informe :878-890.
+- **Que Aleks lanzara con «!» el diagnóstico, D3 y D5**: pasó fuera del repo; constan solo las tres salidas `.txt`.
+- **Qué hora lleva el nombre de una imagen de WhatsApp** (la del mensaje o la de la descarga) y **si un xlsx Strict usa otro ContentType para el cuaderno**: es conocimiento de fuera, no medido en el repo (a2, a4).
+- El libro, las capturas, `corpus/`, el Escritorio y `data/` (salvo `data/manifests/`): no los abrí.
+
+#### Comandos ejecutados
+1. `git branch --show-current && git log --format='%h %s' main..HEAD && git status --short && git diff --cached --stat && git show --stat 894eb718`
+2. `git diff --cached -- docs/encargos/… contrato.yaml docs/validation/HOLDOUT-EXPOSICIONES.md knowledge/cases/kit/vistos.yaml knowledge/corpus/libros.yaml`
+3. Grep de `0.3|creation_time|WhatsApp Image|modificaci` en el informe; Read del informe :90-129
+4. `git diff --cached -- docs/validation/anexos/ tests/contract/test_libros.py`
+5. `git diff --cached -- docs/validation/ENTRADA-ENERO-2024.md` (entero, en dos tramos)
+6. Read de `src/botsito/corpus/libro.py`:95-207
+7. Read de `libro_enero_2024.py`:60-187
+8. Read de `knowledge/corpus/libros.yaml`; Grep de `manifest.yaml` (el sha y la ruta)
+9. Grep de «pestaña: analytics|herramienta de main|control_herramienta» en el informe; Grep del encargo (D4, D5, commits) y Read del encargo :112-131
+10. `diff` de las líneas `>` de la 2.ª respuesta (el encargo frente al informe estadiado): IDENTICAS, 24 líneas
+11. `git diff --cached --numstat`; `git diff --name-status main` sobre evidence, feedback, manifests, transcripciones, fotogramas, holdout, src y adr; `git diff --cached --name-status -- src docs/adr knowledge/spec`
+12. `git show :contrato.yaml`
+13. `ls -la make-check.log` y grep de `SELLO|PICO|failed|passed`
+14. Fechas y términos de resultado en las líneas `+` de `git diff --cached`, y su contexto
+15. Glob de `docs/adr/{0039,0100}-*.md`; `git show :knowledge/cases/kit/vistos.yaml` (cabecera y entradas)
+16. Grep de `copiarl|descarg|al Escritorio` en el informe; Grep de `Fuente|DIRECTORIOS_CON_FUENTE|split` en `comun/historial.py`
+17. Grep de `def test_|REAL` en `test_libros.py`; Grep y Read de `corpus/libros.py`:60-159
+18. `git log --format='%h%n%B' main..HEAD -- knowledge/spec knowledge/cases knowledge/corpus` (los trailers)
+19. Encabezados y frases viejas del informe estadiado (`git show :… | grep -n`); `sed -n` de :566-575, :866-900 y :924-940; Grep de `leer estructura|ADR-0037 §5`
+20. Configuración de yamllint (no hay) y líneas de más de 100 caracteres en `libros.yaml` (ya las había en `main`: :41 y :69)
+
+## Lo que se hizo con los hallazgos de la tercera pasada
+
+Todos menores, arreglados en el último commit:
+- **a1**: la fila de HOLDOUT del 2026-11-29 del último commit dice que el lector carga las
+  celdas de cada fila antes de quedarse con las columnas pedidas, también en D3 y en las cuatro
+  columnas de D5; no es exposición (2024 no tiene ningún día en una partición).
+- **a2**: la causa «al copiarlos Aleks al Escritorio» sale del informe y del comentario de
+  `vistos.yaml`: se dice que no está medida. Que la hora del nombre de una imagen de WhatsApp sea
+  la del mensaje (y entonces las capturas llegaran a Aleks el 27) tampoco está medido: no mueve
+  `visto_el`, y la `fuente` sigue diciendo la entrega del 28 que dictó el consultor; se le dice.
+- **a3**: la lección dice «Aleks informó «analytics»».
+- **a4**: §R3 da el `ContentType` sin clasificarlo y dice que no se mide.
+- **b1**: los tres encabezados y las tres frases de «Para la orden de cierre», al día; y §R3,
+  punto 4, nombra el trailer del commit como la Desviación 16.
+
 ## Estado
 
 **Lista para revisión, NO cerrada.** Enero de 2024 entra sin medir, por el orden de ADR-0100 §2:
@@ -1262,7 +1395,8 @@ la guardia lo lee (D1, comparación caso a caso con `main`), sus velas M1 están
 huso del libro se midió por velas con control (D3: Europe/Madrid, 87/93 frente a 9/93), y el libro
 se declara en `libros.yaml`, `vistos.yaml` (`visto_el` del 2026-11-27) y `HOLDOUT-EXPOSICIONES.md`
 (D4). Lo de «Cuándo vale» que sale del libro (D5): seis columnas, 93 filas sin stop vacío ni lado
-o entrada raros, y tres días laborables sin filas (el 1, el 30 y el 31), sin veredicto. Además,
+o entrada raros, y tres días laborables sin filas, el 1 (festivo) y el 30 y el 31, que según Aleks
+no se grabaron: el libro cuenta para los días grabados, del 2 al 29 (añadido del consultor). Además,
 D0 (el recuadro de ADR-0100 §2 y la frase de `CLAUDE.md`), la NOTA de ADR-0039 §1, el
 diagnóstico de estructura autorizado y D6 como hechos (la línea del trader, pendiente). Ninguna
 medida de §3, ningún resultado, ni el vídeo ni las siete capturas de Analytics abiertos, y `src/`

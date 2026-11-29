@@ -117,8 +117,8 @@ meses:
     # CORREGIDA EL 2026-11-29 (hallazgo a3 de la segunda pasada del revisor; decision del
     # consultor del 2026-11-29, 2.a, punto 2): `visto_el` decia 2026-11-28, la fecha de la ENTREGA,
     # y el material demuestra el 27. El consultor lo atribuyo a «las fechas de modificacion de los
-    # ficheros entregados», y la medida lo contradice: en 0.3 se modificaron el 2026-11-28, al
-    # copiarlos Aleks al Escritorio. Lo que demuestra el 27 son sus NOMBRES y el creation_time del
+    # ficheros entregados», y la medida lo contradice: en 0.3 se modificaron el 2026-11-28 (por que,
+    # no esta medido). Lo que demuestra el 27 son sus NOMBRES y el creation_time del
     # video, y eso es lo que cita la `fuente`. Ningun paquete del kit usa esta entrada: `kit check`,
     # la misma salida antes y despues.
     visto_el: "2026-11-27"

@@ -237,3 +237,15 @@ Dado por Aleks (consultor) el 2026-11-28. Copiado tal cual:
 >    - a4, a5, a6 y b1: de acuerdo como los propones.
 >
 > 3. Lo demás sigue igual: el informe al día, el último commit sellado, la CI por fix/ con el número de run y «Para la orden de cierre». Termina con: «Rama lista para revisión, NO cerrada.»
+
+## Añadido del consultor sobre D5 (2026-11-29)
+
+> AÑADIDO DEL CONSULTOR (2026-11-29) para trabajo/entrada-enero-2024. Cópialo tal cual al informe, en lo de D5 y en «Para la orden de cierre».
+>
+> Aleks informa hoy, 2026-11-29, que el trader le dijo por WhatsApp que el backtest de enero de 2024 PARÓ EL 29: no operó el 30 ni el 31. Así que los dos laborables sin filas del final de D5 (el 30 y el 31) no son operaciones que falten del libro, sino días que no se grabaron (el 1 es festivo).
+>
+> Decisión del consultor:
+> - Para ADR-0100 §2 («Cuándo vale»), el libro de enero cuenta para los días grabados, del 2 al 29 de enero de 2024. Que traiga todas las operaciones de esos días lo comprueba la rama del vídeo.
+> - Las medidas de §3 de la rama de julio cuentan, en enero, solo los días de mercado del 2 al 29 (no el 30 ni el 31). Esto va a «Para la orden de cierre», como herencia para la rama de julio.
+> - No se le piden al trader el 30 ni el 31: saldría un libro nuevo para dos días, y si falta N, §4 ya prevé añadir meses.
+> - La captura del mensaje del trader la copia Aleks a «Mensajes del trader» cuando pueda. Hasta entonces, en el informe va como «informado por Aleks», sin literal.
