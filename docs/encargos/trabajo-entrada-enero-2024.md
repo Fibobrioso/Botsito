@@ -185,3 +185,28 @@ Dado por Aleks (consultor) el 2026-11-28. Copiado tal cual:
 > AÑADIDO DEL CONSULTOR (2026-11-28) a la respuesta anterior, punto 3. Cópialo tal cual al informe.
 >
 > Aleks confirma que las siete imágenes de WhatsApp de backtest-costes-2024\ son capturas del resumen de FX Replay con sus métricas, es decir, capturas de Analytics: prohibidas en bloque (CLAUDE.md, punto 3; ADR-0037). No se abren, no se copian al corpus ni a ninguna carpeta del repo, y ninguna rama las toca nunca; en el informe solo su nombre, sus bytes y su sha256. La fila de HOLDOUT del día declara que el trader las envió por su cuenta con el backtest de enero de 2024 (ADR-0100 §2: se declara el mismo día y la lectura sigue siendo la de aquí), que la sesión no las abrió y que Aleks tampoco las miró. Para la orden de cierre: que la rama del vídeo y la de julio nombren estas siete imágenes como excluidas.
+
+## Respuesta del consultor a la PARADA (c) (2026-11-29)
+
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> RESPUESTA DEL CONSULTOR (2026-11-29) a la PARADA (c) de trabajo/entrada-enero-2024. Cópiala tal cual al informe y aplícala punto por punto. Hoy es otro día: la fila de HOLDOUT del 2026-11-29 va antes del primer make check.
+>
+> 1. La pestaña. Aleks, que abrió el libro el 2026-11-28 para leer la columna de fechas, informa hoy, 2026-11-29: el libro tiene UNA sola hoja, llamada «analytics», y `dateStart` está en esa hoja, en la columna 2. Decisión: no hace falta reexportar ni tocar `src/`. `filas_de_los_dias` recibe la pestaña como argumento (`corpus/libro.py`, firma y docstring: «`pestana` y `cabeceras` son lo ESPERADO, escrito antes de abrir»), y eso es justo lo que pide ADR-0037 §5: la pestaña se declara antes, se selecciona y no se enumera. El libro no tiene ningún día reservado (enero de 2024; la mínima y la máxima de dateStart que leyó Aleks, en el informe).
+>    - Los anexos de D3 y D5 llevan la pestaña como constante escrita, `PESTANA_ENERO_2024 = "analytics"`, con un comentario que cita esta respuesta. No usan `PESTANA_OPERACIONES` para este libro; los controles de 2026 siguen con `PESTANA_OPERACIONES`.
+>    - La fila de HOLDOUT del 2026-11-29 declara lo que Aleks leyó del libro: el nombre de la única hoja y la columna de `dateStart`. Al abrirlo el día 28 vio la hoja en Excel, mirando solo la columna de fechas (ya declarado). Nada más.
+>    - En la `medida` de la entrada de `libros.yaml`, además de lo de D3: «pestaña: analytics (única hoja; la nombró Aleks el 2026-11-29; los libros de 2026 traían backtesting-analytics)».
+>    - Para la orden de cierre y la rama de julio: el código de medida de ADR-0100 §3 (premisa, viabilidad) lee hoy `PESTANA_OPERACIONES`. La rama de julio tiene que pasar la pestaña de cada libro desde lo declarado. Si eso exige tocar `src/`, va con su propio test y, si cambia un contrato del lector, con su ADR. Proponlo en el informe; aquí no se toca.
+>
+> 2. D3, D4 y D5, en el orden del encargo, con la pestaña de arriba:
+>    - Los anexos los lanza Aleks con «!» (la guardia te niega los guiones con la raíz por argumento: ya lo sabes, dale los comandos exactos de una vez).
+>    - D3: solo `dateStart` y `entryPrice`, como dice el encargo.
+>    - D5: la existencia de `avgClosePrice` y `dateEnd` se comprueba pidiendo las seis cabeceras para UN solo día sin operaciones (un sábado de enero de 2024, por ejemplo 2024-01-06), para que el lector compruebe la cabecera sin cargar ningún valor de esas columnas. El resto de D5 pide solo `dateStart`, `side`, `entryPrice` e `initialSL`.
+>    - Si falta una columna o ningún formato casa, PARADA (c) otra vez, con el mensaje del lector tal cual.
+>    - El anexo de diagnóstico `mensaje_del_lector.py` (hallazgo b2 del revisor) no se vuelve a lanzar. Decláralo como desviación (pidió las seis columnas para todos los días) y su lección va a la fila de ERRORES-RECURRENTES: un anexo de diagnóstico pide solo las columnas que el encargo deja leer.
+>
+> 3. `vistos.yaml`: la entrada 2024-01 entra ya, sin esperar a D3, porque no depende de leer el libro y, sin ella, un `kit build` nuevo metería enero de 2024 en su universo (las velas ya están). Va en su propio commit, con el trailer `Fuente: ADR-0100`, y su `fuente` lleva el commit del inventario (a4b47d27), ADR-0100 y «entregado por el trader a Aleks el 2026-11-28; sin captura en el corpus», con `visto_el: "2026-11-28"`. `kit check` da la misma salida antes y después; si no, PARA y dilo.
+>
+> 4. D6 sigue igual: si Aleks te pega la respuesta del trader, la aplicas; si no, queda pendiente y ninguna medida de §3 se calcula sin ella (eso es de la rama de julio).
+>
+> Lo que sigue: la fila de HOLDOUT del día, vistos.yaml (3), D3, D4 (libros.yaml), D5, el revisor sobre lo nuevo, la CI por fix/ con el número de run, y el informe al día con «Para la orden de cierre». Termina con: «Rama lista para revisión, NO cerrada.»

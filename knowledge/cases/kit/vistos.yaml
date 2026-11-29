@@ -99,4 +99,16 @@ meses:
     # de la sesion 1 da la salida IDENTICA antes y despues. Y septiembre no lo ha sorteado ningun
     # paquete del kit, asi que no hay reproduccion que romper.
     visto_el: "2026-09-19"
+  - mes: "2024-01"
+    motivo: backtest con costes de enero de 2024 que el trader hizo para ADR-0100 (disparador b)
+    fuente:
+      - a4b47d27
+      - ADR-0100
+      - "entregado por el trader a Aleks el 2026-11-28; sin captura en el corpus"
+    # a4b47d27 es el commit que mete el libro en el inventario del corpus (corpus/ esta fuera de
+    # git), como 5c9fcc3 para septiembre. Entra sin esperar a declarar el libro (respuesta del
+    # consultor del 2026-11-29, punto 3): no depende de leerlo, y sin ella un `kit build` nuevo
+    # meteria enero de 2024 en su universo, porque sus velas M1 ya estan en data/manifests/.
+    # `kit check` del unico paquete da la misma salida antes y despues (ENTRADA-ENERO-2024.md).
+    visto_el: "2026-11-28"
 dias: []
