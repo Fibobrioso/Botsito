@@ -150,3 +150,38 @@ Dado por Aleks (consultor) el 2026-11-28. Copiado tal cual:
 >     - la rama siguiente: el vídeo de enero de 2024 (su `video_id`, su `drive_id`, la transcripción y la comparación con lo de D5 y con las condiciones de ADR-0100 §2).
 > - El revisor (skill `entregar-rama`), con su informe pegado al final del tuyo. Que mire sobre todo la comparación caso a caso de la guardia, el recuadro de D0, que no se haya usado ninguna columna de resultado ni abierto el vídeo, y que nada commiteado lleve fechas reservadas ni cifras de resultado.
 > - Termina con: «Rama lista para revisión, NO cerrada.»
+
+## Respuesta del consultor a las dos preguntas de la fase 0 (2026-11-28)
+
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> RESPUESTA DEL CONSULTOR (2026-11-28) a tus dos preguntas de trabajo/entrada-enero-2024. Cópiala tal cual al informe y aplícala punto por punto. Termina antes lo que estés corriendo; nada de lo de abajo se escribe mientras corra un make check.
+>
+> 1. La excepción a ADR-0039 §1: opción (b). La decide el consultor y la escribes tú:
+>    - En un commit propio, ANTES de leer ninguna fila del libro (D3), añade al final del §1 de `docs/adr/0039-ningun-libro-se-lee-sin-su-formato-y-su-huso.md`, debajo de las dos NOTAS que ya tiene, esta NOTA tal cual, sin tocar el cuerpo:
+>      > **NOTA del 2026-11-28 (ADR-0100 §2 y su recuadro del 2026-11-28; decisión del consultor; no reescribe el cuerpo).** La excepción de arriba se extiende a los libros del backtest con costes del trader, enero y julio de 2024: Aleks lee solo su columna de fechas (la mínima y la máxima de `dateStart`), una vez y antes de declarar el libro, para comprobar que no trae días de otros meses (ADR-0037), y lo declara el mismo día en `HOLDOUT-EXPOSICIONES.md`. Estos meses no se sortean.
+>    - Mete `docs/adr/0039-ningun-libro-se-lee-sin-su-formato-y-su-huso.md` en `rutas_permitidas` del contrato en ese mismo commit, con su motivo, y comprueba que no queda tapado por `rutas_protegidas`.
+>    - Antes de escribirla, busca con grep quién cita las NOTAS de ADR-0039 §1 (tests, CLAUDE.md, runbooks, MIRAR-EL-MATERIAL) y di si alguno tiene que nombrar la nueva. Si alguno la necesita, propónlo para la orden de cierre; en la rama solo cambia el ADR.
+>    - La fila de HOLDOUT del día, al día antes del make check de ese commit.
+>
+> 2. La lectura de Aleks (ADR-0072 y la NOTA de arriba), hecha el 2026-11-28 sobre el ORIGINAL del Escritorio, solo la columna `dateStart`, una vez, cerrando sin guardar. Sus dos fechas, tal cual las pegó:
+>    - mínima: 2024/01/02 07:50:30
+>    - máxima: 2024/01/29 08:39:10
+>    Las dos caen en enero de 2024: no hay PARADA (g). Cópialas tal cual al informe y a la fila de HOLDOUT del día (Aleks vio la hoja abierta en Excel, mirando solo esa columna; decláralo así).
+>    - Comprueba que la copia del corpus tiene el sha256 del original.
+>    - Comprueba que el sha256 del original del Escritorio no ha cambiado desde 0.3 después de que Aleks lo abriera y lo cerrara sin guardar. Si cambió, PARA y dilo antes de seguir. Si ves un fichero de bloqueo `~$…` junto al original, dilo y no lo toques.
+>    - Que esas dos fechas caen en enero NO sustituye a lo de D5: D5 sigue contando, con el libro ya declarado, los días laborables sin filas (enero termina el 31).
+>
+> 3. Lo que encontraste al inventariar:
+>    - la ruta real del material (`backtest-costes-2024\`, sin la subcarpeta `enero\`) es una desviación del encargo; el error es del consultor, que no comprobó la ruta que le dieron. Decláralo así en el informe y propón la línea para la fila de ERRORES-RECURRENTES;
+>    - las siete imágenes de WhatsApp siguen sin abrirse y no se copian; en el informe solo su nombre, sus bytes y su sha256. Qué son lo dirá Aleks; hasta entonces no las toca ninguna rama.
+>
+> 4. Si Aleks te pega la respuesta del trader sobre si ya había operado enero o julio de 2024 en backtest, aplica D6 tal cual.
+>
+> Lo que sigue: la NOTA (punto 1), D3, D4 (el inventario en su propio commit primero; si ya corriste corpus inventory, enséñame su diff de manifest.yaml en el informe y aplica (e) si trae algo que no sea el libro), D5, el revisor y el informe al día. Termina con: «Rama lista para revisión, NO cerrada.»
+
+## Añadido del consultor a esa respuesta, punto 3 (2026-11-28)
+
+> AÑADIDO DEL CONSULTOR (2026-11-28) a la respuesta anterior, punto 3. Cópialo tal cual al informe.
+>
+> Aleks confirma que las siete imágenes de WhatsApp de backtest-costes-2024\ son capturas del resumen de FX Replay con sus métricas, es decir, capturas de Analytics: prohibidas en bloque (CLAUDE.md, punto 3; ADR-0037). No se abren, no se copian al corpus ni a ninguna carpeta del repo, y ninguna rama las toca nunca; en el informe solo su nombre, sus bytes y su sha256. La fila de HOLDOUT del día declara que el trader las envió por su cuenta con el backtest de enero de 2024 (ADR-0100 §2: se declara el mismo día y la lectura sigue siendo la de aquí), que la sesión no las abrió y que Aleks tampoco las miró. Para la orden de cierre: que la rama del vídeo y la de julio nombren estas siete imágenes como excluidas.

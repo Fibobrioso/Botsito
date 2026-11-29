@@ -452,7 +452,9 @@ La última fila es la regla de siempre: un libro se decide por su nombre esté d
     (100 %) frente a 1/47 (2,1 %); julio de 2026 Europe/Madrid 71/72 (98,6 %) frente a UTC 5/72
     (6,9 %; Etc/GMT-2 71/72). Ninguna fila sin vela. Y con la herramienta de `main` sobre sus días
     `dev` (§0.5): enero 58/58 frente a 2/58, agosto 47/47 frente a 1/47, julio 71/72 frente a 5/72,
-    los tres COINCIDE. El método sirve; lo que no se puede leer es el libro.
+    los tres COINCIDE (sus salidas, `anexos/ENTRADA-ENERO-2024/control_herramienta_enero.txt`,
+    `control_herramienta_agosto.txt` y `control_herramienta_julio.txt`, copiadas al repo tras el
+    hallazgo b6). El método sirve; lo que no se puede leer es el libro.
 - **Sin veredicto de huso para enero de 2024**: no es NO CONCLUYENTE (PARADA (d)), es que no hay
   filas que medir.
 
@@ -494,7 +496,9 @@ exige la declaración en `libros.yaml` y sale con error sin ella. Hace lo que pi
 columnas como cabeceras esperadas (de `avgClosePrice` y `dateEnd` se quita el valor de cada fila
 en cuanto el lector la devuelve, sin mirarlo: el lector no tiene un modo «solo la cabecera»,
 hallazgo 9 del auditor); cuántas filas, cuántas sin `initialSL`, con un `side` que no sea `buy` ni
-`sell`, con un `entryPrice` que no sea un número y en fin de semana; los días laborables de enero
+`sell`, con un `entryPrice` que no sea un número y en fin de semana (esto último no lo pide D5:
+se añadió porque una operación en sábado o domingo, sin mercado, es justo lo que el vídeo tendría
+que explicar al comparar; hallazgo b4); los días laborables de enero
 de 2024 con y sin filas (la lista de los que no tienen, sin recuento por día); y el límite del
 lector con `dateStart` vacío. Con la pestaña que falta, también pararía en el lector. Como él, la
 guardia no lo dejará ejecutar a la sesión (cambia `sys.path` con la raíz por argumento): lo lanza
@@ -555,10 +559,22 @@ Como hechos, con la decisión del consultor del encargo:
 6. **Los anexos de D3 y D5, y el diagnóstico, los lanza Aleks con «!»**: la raíz por argumento que
    pide la lección del encargo hace que la guardia niegue el `sys.path.insert` (D3). No se rodeó.
 7. **Un anexo que no pedía el encargo**: `mensaje_del_lector.py`, para dar con el mensaje del
-   lector qué falta (PARADA (c)), porque la línea de D3 lo agrupaba mal.
+   lector qué falta (PARADA (c)), porque la línea de D3 lo agrupaba mal. **Y pidió de más**
+   (hallazgo b2 del revisor): pide al lector las SEIS columnas de D5, `avgClosePrice` y `dateEnd`
+   incluidas, sobre todas las filas de enero de 2024, con una declaración solo en memoria y antes
+   de declarar el libro. Si un formato hubiera casado, habría cargado en memoria los valores de esas
+   dos columnas de resultado (sin imprimirlos) e impreso el número de filas, que es lo de D5, que
+   el encargo pone después de D4; el encargo (§2 y D3) no lo cubre. No pasó: el lector paró en la
+   pestaña, antes de las cabeceras (`mensaje_del_lector.txt`). Para diagnosticar bastaba pedir
+   `dateStart`. El guion no se cambia después de correr, para que su salida commiteada siga siendo
+   la de su código; no se vuelve a usar así.
 8. **El contrato** corrigió su comprobación de `kit check` (exige `--sesion`) en el commit de D0.
 9. **La guardia fuera del repo** (§0.5): en el Escritorio no protege el vídeo ni las capturas, y
    desde D1 abre el libro por su nombre. La sesión no abrió nada de allí salvo para hashear.
+10. **La primera fila de HOLDOUT del día va en el commit de la apertura** (a7152f94), no en uno
+    propio después (hallazgo b5): G2 no sella el primer `make check` de una rama `trabajo/*` sin
+    ella (`abrir-rama`, paso 6). Y nombraba la carpeta del encargo, que no existe: la corrige, sin
+    editarla, la quinta fila del día (hallazgo a2).
 
 ## El encargo, punto por punto
 
@@ -577,12 +593,12 @@ Como hechos, con la decisión del consultor del encargo:
 | D4 | Inventario; `libros.yaml`, `vistos.yaml`, HOLDOUT | Inventario y HOLDOUT, sí; lo demás, PARADA (c) | §D4 |
 | D5 | Lo de «Cuándo vale» | Anexo escrito, sin correr: PARADA (c) | §D5 |
 | D6 | Las condiciones de ADR-0100 §2, como hechos | Sí; la respuesta del trader, pendiente | §D6 |
-| 6 | Commits sellados, CI por `fix/`, informe, revisor | Sí | abajo |
+| 6 | Commits sellados, CI por `fix/`, informe, revisor | Sí: cada commit sellado; la CI sobre c7b55aac; el revisor y sus respuestas, abajo; la CI del último commit, en el mensaje final a Aleks (no cabe en el commit que la dispara) | abajo; hallazgo b3 |
 | §R | La respuesta del consultor, punto por punto | Sí | §R, «Cómo se aplicó» |
 
 ## Las exposiciones del día y el tamaño de `PROJECT_STATE.md`
 
-Cuatro filas de `HOLDOUT-EXPOSICIONES.md` del 2026-11-28 para esta rama, cada una escrita antes del
+Cinco filas de `HOLDOUT-EXPOSICIONES.md` del 2026-11-28 para esta rama, cada una escrita antes del
 `make check` de su commit:
 1. la apertura, la fase 0, D0, D1 y D2 (antes del primer `make check` y de leer nada del libro);
 2. lo leído después hasta D2: los controles de la herramienta del huso sobre días `dev`, los dos
@@ -590,7 +606,9 @@ Cuatro filas de `HOLDOUT-EXPOSICIONES.md` del 2026-11-28 para esta rama, cada un
 3. lo que Aleks leyó del libro (la mínima y la máxima de `dateStart`, tal cual) y las siete
    capturas de Analytics que mandó el trader, sin abrir;
 4. D3 y la PARADA (c): ninguna fila del libro de enero de 2024; los controles sobre enero, agosto y
-   julio de 2026.
+   julio de 2026;
+5. la corrección de la carpeta de la primera (`backtest-costes-2024\`, la que de verdad se listó,
+   hasheó y pasó por `ffprobe`) y la pasada del revisor (sus `kit check` y pytest).
 
 `PROJECT_STATE.md`: 24 175 bytes en la rama (tope 25 000; 24 054 en `main`): cambian `Current
 Branch`, `Current Feature`, el recuento de tests (2249 → 2251) y las dos líneas del Archivo 88.
@@ -648,4 +666,215 @@ leerlo; hoy un `kit build` nuevo metería enero de 2024 en su universo).
 (D0 a D2 y la guardia): run 46193697889, `completed` / `failure` con un único fallo, el aceptado:
 `tests/unit/test_cli.py::test_state_check_ok_on_real_repo` («ERROR: PROJECT_STATE declara la rama
 'trabajo/entrada-enero-2024'; la rama actual es 'fix/entrada-enero-2024'»); «1 failed, 3747 passed,
-103 skipped». La de la punta final de la rama, abajo.
+103 skipped». La del último commit de la rama, que es el que cuenta, la dispara el push de ese
+commit y no puede ir dentro de él: va en el mensaje final a Aleks (hallazgo b3).
+
+## Los tests que rompen a propósito, con el código de `main`
+
+En clones desechables (`git worktree add --detach` en la carpeta de trabajo de la sesión), sin
+tocar el repo real:
+- **Los tests de `main` contra la guardia de la rama** (en el clon de f30c8e08, con
+  `git checkout main -- tests/unit/test_guardia_claude.py`): `test_guardia_claude.py` y
+  `test_cuarentena_por_condicion.py` enteros dan «3 failed, 625 passed», y los tres son los que
+  predijo el auditor del consultor: `test_la_politica_lee_los_repartos_las_sesiones_y_los_meses`,
+  `test_contra_el_repo_real_ve_lo_mismo_que_el_codigo` y
+  `test_la_guardia_frente_a_la_de_main_caso_a_caso`. No rompen el de :187, el de julio, el del
+  libro de julio ni los dos de la lista blanca.
+- **Los tests de la rama contra la guardia de `main`** (en el clon de 4ab4c04a, con
+  `git checkout main -- .claude/hooks/guardia.py`): fallan
+  `test_la_politica_lee_los_repartos_las_sesiones_y_los_meses`,
+  `test_contra_el_repo_real_ve_lo_mismo_que_el_codigo`,
+  `test_enero_de_2024_se_lee_y_lo_demas_sigue_cerrado` y
+  `test_el_libro_de_enero_de_2024_se_lee_en_el_repo_real`. `test_la_guardia_frente_a_la_de_main_caso_a_caso`
+  pasa ahí por diseño: con la misma lista en las dos guardias no espera ningún cambio («ya en
+  main: las dos guardias son la misma»).
+- **Con la guardia de la rama**, todos en verde: el `make check` de 4ab4c04a, «3845 passed, 6
+  xfailed».
+
+## Informe del revisor (subagente `revisor`, 2026-11-28), tal cual
+
+Sin retiradas: no cita ningún tramo no citable. Sus encabezados bajan un nivel.
+
+### Informe del revisor · trabajo/entrada-enero-2024 · 2026-11-28
+
+Base `48f2b92f` (merge-base con main). Ocho commits, de a7152f94 a 4ab4c04a, más el informe sin commitear: 22 líneas añadidas al final y ninguna quitada (`git diff --stat`).
+
+#### Eje (a) · Reglas de la casa
+Resumen: 1 bloquea, 1 importa, 1 menor.
+
+| # | Gravedad | Hallazgo | Evidencia |
+|---|---|---|---|
+| a1 | bloquea | El informe no acaba en su estado. Le falta la sección `## Estado` al final y la frase «Rama lista para revisión, NO cerrada.». Lo exige `CLAUDE.md` («Un informe por rama en docs/validation/, con su estado al final»). Es el último paso de `entregar-rama`, así que hoy solo está pendiente, pero sin él la rama no está lista. | `grep -n "^## \|NO cerrada\|Rama lista"` sobre el informe: la última sección es `:653 ## Los tests que rompen a propósito…`. La única línea con «NO cerrada» es `:301`, que es la cita del consultor. |
+| a2 | importa | La primera fila del día en HOLDOUT-EXPOSICIONES (commit a7152f94, escrita antes de listar) dice que se listó «La carpeta `backtest-costes-2024\enero` del Escritorio, y solo esa», con el `ffprobe` del vídeo. Esa carpeta no existe. Lo que se listó, se hasheó y se pasó por `ffprobe` fue la carpeta madre `backtest-costes-2024\`. La tercera fila cubre el hasheo de las imágenes de esa carpeta, pero ninguna fila corrige la ruta de la primera, y el `ffprobe` del vídeo solo consta bajo la ruta equivocada. La fila es de la rama y no está en main, así que puede corregirse o completarse con otra fila del día. | Fila de `docs/validation/HOLDOUT-EXPOSICIONES.md` añadida en el diff, punto (3), frente a `ENTRADA-ENERO-2024.md`:84-87 («La carpeta que da el encargo no existe… se listó esa carpeta [la madre]»). |
+| a3 | menor | Esta pasada del revisor también es una exposición del día. `kit check` declaró «LECTURA: 24 dias reservados cuyas velas se leen: holdout-1 8, holdout-2 8, holdout-3 8» (solo velas, por recuento), y además corrió pytest. Las filas de ramas anteriores declaran al revisor (las de `trabajo/vad-julio` del 2026-11-27). Hace falta una línea en la fila del día antes del `make check` del commit que pegue este informe. | Salida de `uv run botsito kit check --sesion <paquete de la sesión 1>`, última línea LECTURA. |
+
+Comprobado sin hallazgos:
+- **Contrato.** `uv run python scripts/contrato_rama.py` devolvió `CONTRATO: 20 ficheros dentro del contrato de trabajo/entrada-enero-2024 (riesgo alto, artefacto docs/validation/ENTRADA-ENERO-2024.md, tramo 'R4', 4 comprobaciones para el revisor)` y `G2: fila de HOLDOUT-EXPOSICIONES del 2026-11-28 para trabajo/entrada-enero-2024, estadiada`, con exit 0.
+- **`state check`.** OK sobre la rama, exit 0.
+- **`knowledge validate`** (salida solo por stdout). OK: 59 ambigüedades, 203 feedback con «historial intacto, commits con Fuente», 753 evidencias con «historial intacto». Exit 0.
+- **`kit check` del paquete de la sesión 1.** OK, «sin diferencias que no explique la sesion celebrada». Los datasets que lee no incluyen el de enero de 2024.
+- **`make check`** no lo ejecuté. En `make-check.log`, la línea 107 dice `3845 passed, 6 xfailed`, la 131 `SELLO: make check en verde sobre el arbol 618aa2c0…` y la 133 `PICO DE MEMORIA … 574 MiB`. `git cat-file -p HEAD` da `tree 618aa2c0…`: el sello es el de 4ab4c04a. El añadido sin commitear todavía no tiene sello.
+- **pytest** con `tests/unit/test_guardia_claude.py` y `tests/unit/test_cuarentena_por_condicion.py`: exit 0, todo en verde.
+- **Trailers `Fuente:`.** Ningún commit toca `knowledge/spec/` ni `knowledge/cases/` (`git log … -- knowledge/spec knowledge/cases` sale vacío). Los de `knowledge/corpus` y `data/manifests` llevan `Fuente: ADR-0100` (a4b47d27) y `Fuente: ADR-0005` (9d8b3bb0), en el cuerpo.
+- **Regímenes.** `git diff --name-status` sobre evidence, feedback, manifests, transcripciones, fotogramas, `libros.yaml`, `cases/`, `spec/`, `src/` y `docs/plan/` solo da `A data/manifests/eurusd-m1-2024-01-ee022c0a.yaml`. HISTORIA solo crece: 0 líneas quitadas y Archivo 88 en :22525. HOLDOUT-EXPOSICIONES tiene 4 líneas añadidas y ninguna quitada.
+- **Holdout.** Nada toca `knowledge/cases/holdout/`. No hay agregados de meses reservados: los controles son de enero, julio y agosto de 2026, todos de construcción.
+- **ADR.** El `## Estado` de ADR-0039 (:131) y el de ADR-0100 (:272) empiezan por `ACTIVE`. Los dos diffs solo añaden líneas, sin tocar el cuerpo.
+- **No hay sitios nuevos con `cita`, ni ambigüedades, ni evidencias nuevas.** No aplican los puntos 5, 8 y 10.
+- **Informes cerrados de main.** Solo cambia HOLDOUT-EXPOSICIONES, y solo con filas añadidas.
+- **`PROJECT_STATE.md`** pesa 24 175 bytes (main: 24 054). Recuento 2249 → 2251.
+- **Ensayos en clones.** El informe (:655) los declara hechos en clones creados con `git worktree add --detach`, no sobre copias sueltas.
+- **Tres citas del informe, comprobadas contra su fuente:**
+  - `test_premisa_costes.py`:152-153: sha del yaml, sí.
+  - `cli.py`:2907: «Commit del manifiesto con Fuente: ADR-0005», sí.
+  - `corpus/libro.py`:57 (`PESTANA_OPERACIONES = "backtesting-analytics"`), :181 (el `if not crudo: continue`) y :203-204 (las cabeceras vuelven con su valor): sí.
+  - Además: `paquete.py`:593-609 (sin `datasets` devuelve todo el prefijo), `CLAUDE.md`:187, `ENTRADA-MARZO.md`:21, `CONTRASTE-TRADER.md` §6.4 :481-516 y `test_libros.py`:161/174/181. Todas se sostienen.
+- **Líneas de la guardia de main citadas en §0.2 (d) y §0.5** (`git show main:…`): :16-17, :106, :349-353, :394 y :436-438, todas como dice el informe.
+
+#### Eje (b) · Encargo
+Resumen: 0 bloquea, 3 importa, 4 menor. Requisitos: 32 hechos, 3 parciales, 5 no hechos, y 2 hechos de otra forma (declarados).
+
+| # | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| 1 | 0.1: base con `abrir-rama` (main, origin, tag F39s, CI, sin otras ramas) | Hecho | informe :36-45 |
+| 2 | Apertura: encargo tal cual, contrato y Archivo en HISTORIA | Hecho | a7152f94; HISTORIA:22525 «Archivo 88» |
+| 3 | Lista blanca y `rutas_protegidas` del contrato | Hecho (ver b7) | `contrato.yaml`:5-29 |
+| 4 | 0.2 (a): 2024-01 no está en `meses_reservados.yaml` | Hecho | informe :54-57 |
+| 5 | 0.2 (b): recuentos sin ids | Hecho | informe :58-60 (guion fuera del repo) |
+| 6 | 0.2 (c): ADR-0100 §2 y `entra`/`valida_si` | Hecho | informe :61-69 |
+| 7 | 0.2 (d): `CLAUDE.md`, MIRAR-EL-MATERIAL y los textos de la guardia, con sus líneas | Hecho | informe :70-80; líneas de main comprobadas |
+| 8 | 0.3: listado, sha256 y `ffprobe` de `…\enero\` | Hecho de otra forma, declarado | informe :84-109; Desviación 2 (:544-546); respuesta del consultor, punto 3 |
+| 9 | 0.4: copia sin renombrar y sha256 igual | Hecho | informe :129-136 |
+| 10 | 0.4: mínima y máxima de `dateStart` leídas por Aleks, y la fila de HOLDOUT | Hecho | informe :137-143; tercera fila de HOLDOUT del día |
+| 11 | 0.5: cómo decide la guardia y el nombre real del libro, sin PARADA (b) | Hecho | informe :147-179 |
+| 12 | 0.5: los tests que rompen, repetidos | Hecho | informe :181-195 y :653-673 |
+| 13 | 0.5: velas de julio de 2026, `make check`/kit y `manifiestos_del_prefijo` | Hecho | informe :197-211; `paquete.py`:593-609 |
+| 14 | 0.5: procedimiento del huso y `vela_de` | Hecho | informe :213-226 |
+| 15 | 0.5: qué metería `corpus inventory` | Hecho | informe :228-232 |
+| 16 | 0.5: esquema de `vistos.yaml` y `kit check` antes y después de la entrada | Parcial (PARADA (c)) | informe :234-238 dice «en D4», y D4 está parado |
+| 17 | 0.6: el auditor | Hecho | informe :240-272 |
+| 18 | D0: recuadro al final de ADR-0100 §2, con el texto tal cual | Hecho | `docs/adr/0100-…md`:93-97. Coincide palabra por palabra con el encargo :98; solo añade la negrita del encabezado, declarada en el informe :339-340. Va tras «Cómo entra» y antes de `### 3`. |
+| 19 | D0: la frase de `CLAUDE.md` | Hecho | `CLAUDE.md`:165-166, idéntica a la del encargo :99 |
+| 20 | D1: 2024-01 en `MESES_DE_DESARROLLO`, con el comentario dictado | Hecho | `guardia.py`:355-357 |
+| 21 | D1: los textos con el año, sin cambiar lo que deciden | Hecho | `guardia.py`:16-18, :106 y :351 |
+| 22 | D1: los tres tests puestos al día a la vista | Hecho | `test_guardia_claude.py`:145-146, :166-167, :451-454 y :567 |
+| 23 | D1: tests que rompen a propósito, las cinco viñetas y las dos grafías | Hecho | `test_guardia_claude.py`:276-342: rotos (1) a (4) e imágenes en `R_CAPTURA` |
+| 24 | D1: comparación caso a caso, que solo cambie lo de enero de 2024 que no es imagen | Hecho | Anexo `guardia_caso_a_caso.txt`: 174 rutas y 8 cambios (:5, :8-11, :13-15), todos `R_SIN_ABRIR → None`. Las 3 imágenes de enero de 2024 siguen en `R_CAPTURA` (:6, :7, :12) y las 11 de julio de 2024 no cambian (:16-26). El test exige igualdad estricta (:564-571) y pasa en verde. Recuentos por regla del informe :404-406: los recompuse y salen 35+46+3+1+1+24+56+8 = 174. |
+| 25 | D1/§6: CI por `fix/` con los números de run | Parcial | run 46193697889 sobre c7b55aac, que ya contiene f30c8e08 (informe :647-651). Falta «la de la punta final de la rama, abajo», que el informe promete en :651 (ver b3). |
+| 26 | D2: velas, `data check`, trailer y (f) | Hecho | 9d8b3bb0; informe :412-425 |
+| 27 | D3: anexo del huso | Parcial (PARADA (c)) | El anexo cumple las viñetas (`huso_enero_2024.py`:13-35, :51-56 y :88-103). La medida no sale: `huso_enero_2024.txt`:6-7 y `mensaje_del_lector.txt`:2-3. |
+| 28 | D3: controles con el mismo método y con la herramienta de main | Hecho (ver b6) | `huso_enero_2024.txt`:9-34; informe :450-455 |
+| 29 | D4: inventario en commit propio con `Fuente: ADR-0100` y su diff en el informe | Hecho de otra forma (adelantado), declarado | a4b47d27; informe :461-483; Desviación 5 |
+| 30 | D4: `libros.yaml` y `vistos.yaml` | No hecho, por PARADA (c), legítima | sin diff en los dos |
+| 31 | D4: la fila de HOLDOUT | Hecho | cuarta fila del día |
+| 32 | D5: «Cuándo vale» | No hecho, por PARADA (c); el anexo está escrito sin correr | `libro_enero_2024.py`:75-77 exige la declaración |
+| 33 | D6: condiciones como hechos y mensaje de Aleks tal cual | Hecho | informe :503-532 |
+| 34 | §6: secciones del informe, desviaciones y tamaño de `PROJECT_STATE.md` | Hecho | informe :534-596 |
+| 35 | §6: «Para la orden de cierre», las cuatro líneas, y la F simulada contra todos los tests | Hecho | informe :598-627; `simular_cierre.py` |
+| 36 | §6: el revisor pegado al final del informe | No hecho todavía (es este informe) | — |
+| 37 | Terminar con «Rama lista para revisión, NO cerrada.» | No hecho todavía | ver a1 |
+| 38 | §R.1: la NOTA de ADR-0039 §1 tal cual, en commit propio, con contrato, grep y fila de HOLDOUT | Hecho | `docs/adr/0039-…md`:39-44, idéntica a la dictada en el informe :282, debajo de las dos NOTAS (:27-37); f99a268c con `contrato.yaml`:15; informe :316-322 |
+| 39 | §R.2: fechas tal cual, los dos sha256 y el fichero `~$` | Hecho | informe :137-143 |
+| 40 | §R.3: ruta como error del consultor, línea para ERRORES y las siete imágenes | Hecho | informe :326-330 y :622 |
+| 41 | Añadido: las imágenes en la fila de HOLDOUT y que las ramas del vídeo y de julio las excluyan | Hecho | tercera fila del día; informe :624-627 |
+| 42 | La respuesta y el añadido del consultor, copiados también al final del encargo | No hecho | ver b1 |
+
+Lo que el encargo dice que NO se toca, comprobado con el diff:
+- No cambian `src/`, la spec, `docs/plan/` (con `PREMISA-COSTES.yaml`), `meses_reservados.yaml`, `criterio_fidelidad.yaml`, `cases/`, evidence, feedback, `libros.yaml` ni `vistos.yaml`.
+- El cuerpo de ADR-0100 y el de ADR-0039 quedan intactos: sus diffs solo añaden.
+- Julio de 2024 sigue cerrado: anexo :16-26, la entrada nueva de `test_cada_bloqueo…` y la salida de `kit check`.
+
+Las cuatro cosas que el encargo pide mirar sobre todo:
+1. **La comparación caso a caso.** Solo cambia lo de enero de 2024 que no es imagen. Sus imágenes y julio de 2024 siguen cerrados (fila 24).
+2. **El recuadro de D0 y la NOTA.** Son el texto dictado, y el cuerpo no se toca (filas 18 y 38).
+3. **Columnas de resultado.**
+   - Ningún valor de `avgClosePrice`, `dateEnd` ni PnL se leyó ni se usó: el lector paró en `xl/workbook.xml` antes de las cabeceras (`mensaje_del_lector.txt`:2-3).
+   - El vídeo solo pasó por `ffprobe` y las siete capturas solo se hashearon, según el informe y las filas de HOLDOUT (no se puede verificar desde el repo).
+   - Pero un diagnóstico pidió esas columnas: ver b2.
+4. **Fechas reservadas y cifras de resultado en lo commiteado.**
+   - En las líneas añadidas (sin HISTORIA), las únicas fechas de meses de 2025-2026 que no son de construcción son el nombre del paquete de la sesión 1, que ya está en main, y fechas de trabajo (decisiones y el día de hoy). Ninguna es un día de un caso reservado.
+   - No hay ninguna cifra de resultado. Lo que hay son recuentos de velas, tasas de coincidencia del huso y bytes y sha256.
+
+| # | Gravedad | Hallazgo | Evidencia |
+|---|---|---|---|
+| b1 | importa | La respuesta del consultor (2026-11-28) y su añadido están copiados en el informe (§R) pero no al final del encargo. La skill `fase-cero` manda copiarlos en los dos sitios, y aquí no se pueden comparar. | `.claude/skills/fase-cero/SKILL.md`:90; `git log --format=%h main..HEAD -- docs/encargos/` da solo a7152f94; `grep -c "RESPUESTA DEL CONSULTOR\|AÑADIDO DEL CONSULTOR"` sobre el encargo da 0; el encargo acaba en :152. |
+| b2 | importa | El diagnóstico `mensaje_del_lector.py`, que no estaba en el encargo, pide al lector las seis columnas, `avgClosePrice` y `dateEnd` incluidas, sobre todas las filas de enero de 2024, con una declaración solo en memoria y antes de que el libro estuviera declarado. Si un formato hubiera casado, habría cargado en memoria los valores de las dos columnas de resultado y habría impreso el número de filas. Eso es lo de D5, que el encargo pone después de D4. El encargo (§2: «de `avgClosePrice` y `dateEnd` solo se comprueba que la columna existe»; D3: «lee solo `dateStart` y `entryPrice`») no lo cubre, y la Desviación 7 no dice qué columnas pide. No se leyó nada porque el lector paró en la pestaña. | `mensaje_del_lector.py`:11, :27, :58-66; `mensaje_del_lector.txt`:2-3; informe :557-558 |
+| b3 | importa | La tabla «El encargo, punto por punto» da el punto 6 («Commits sellados, CI por `fix/`, informe, revisor») como «Sí», pero faltan la CI de la punta, que el informe promete en «abajo» (:651) y no está, el revisor y el estado final. | informe :580 y :651; secciones del informe (ver a1) |
+| b4 | menor | El anexo de D5 cuenta además «filas en sabado o domingo», que D5 no pide. Está nombrado en el informe, pero sin decir por qué. | `libro_enero_2024.py`:113 y :131; informe :497 |
+| b5 | menor | §6 pedía la fila de HOLDOUT del día en un commit propio, tras la apertura. Fue dentro del commit de apertura y el informe no lo dice. | `git log --stat`: a7152f94 incluye `HOLDOUT-EXPOSICIONES.md` |
+| b6 | menor | El resultado del control con `scripts/huso_por_velas.py` de main (D3, última viñeta) solo consta en el informe. No hay anexo ni salida en el repo: la segunda fila de HOLDOUT dice «fuera del repo». Las cifras son coherentes: los días con filas de julio de 2026 son los 13 `dev` (`ENTRADA-JULIO.md`:605). | informe :453-455; segunda fila de HOLDOUT del día |
+| b7 | menor | `rutas_permitidas` abre `docs/encargos/` entero, cuando la lista blanca dice «este encargo». | `contrato.yaml`:6; encargo :16 |
+
+#### Lo que no pude comprobar
+- **Que no se abrió nada más allá de lo declarado** (ni el vídeo por dentro ni las siete imágenes), ni la lectura de Aleks en Excel. Pasó fuera del repo, y el Escritorio no lo abro.
+- **Los sha256 de §0.3** y que la copia del corpus sea la del original. El libro es material protegido y no lo hasheé. La entrada de `manifest.yaml` coincide con el sha del informe.
+- **Los resultados de los clones** de «Los tests que rompen a propósito» y de `simular_cierre.py` («123 passed», 24 375 bytes). Crear clones escribe.
+- **El control con la herramienta de main y los recuentos de 0.2 (b).** Sus salidas están fuera del repo, y repetirlos lee libros.
+- **La CI** (run 46193697889). No consulté `gh`.
+- **Los anexos `huso_enero_2024.py`, `mensaje_del_lector.py` y `libro_enero_2024.py`.** No los ejecuté porque leen el libro. Los leí como código.
+- **El añadido sin commitear.** Su sello necesita un `make check`, y ese comando escribe.
+
+#### Comandos ejecutados
+1. `git branch --show-current && git merge-base main HEAD && git log --format='%h %s' main..HEAD && git diff --stat main...HEAD && git status --short`
+2. `uv run python scripts/contrato_rama.py`
+3. `git diff main...HEAD -- docs/adr/ CLAUDE.md .claude/hooks/guardia.py knowledge/corpus/manifest.yaml PROJECT_STATE.md docs/validation/HOLDOUT-EXPOSICIONES.md`
+4. `git diff main...HEAD -- tests/`
+5. `grep -n` de los helpers de `tests/unit/test_guardia_claude.py`
+6. `uv run pytest -p no:cacheprovider -q tests/unit/test_guardia_claude.py tests/unit/test_cuarentena_por_condicion.py` (exit 0)
+7. Un comando con `f=…`, que la guardia negó por `NOMBRES_DE_ENTORNO`. No lo rodeé: leí el anexo con Read.
+8. `git log --format='%h%n%B' main..HEAD -- knowledge/spec knowledge/cases` y `-- knowledge/corpus data/manifests`
+9. `git diff --name-status main...HEAD --` sobre evidence, feedback, manifests, transcripciones, fotogramas, `libros.yaml`, `cases/`, `spec/`, `src/`, `docs/plan/` y HISTORIA; `grep` de `## Estado` de los dos ADR
+10. `sed` de los Estados de los ADR y recuento de líneas quitadas en HISTORIA
+11. Un bucle `for c …`, que la guardia negó. Lo sustituí por `git log --stat --format='== %h %s' main..HEAD`
+12. `git diff main...HEAD | grep '^+' | grep -oE` de fechas de 2025-2026
+13. `git grep -c` del nombre del paquete de la sesión 1 en main
+14. `uv run botsito state check`
+15. `uv run botsito knowledge validate 2>&1 | tail -5`
+16. `uv run botsito kit check --sesion <paquete de la sesión 1> 2>&1 | tail -8`
+17. `ls -la make-check.log && grep -nE "SELLO|PICO DE MEMORIA|passed|failed" make-check.log`; `git rev-parse HEAD^{tree}`; `git cat-file -p HEAD`
+18. `git diff --stat` y `git diff -- docs/validation/ENTRADA-ENERO-2024.md` (líneas quitadas y bloques del diff)
+19. `sed` sobre `test_premisa_costes.py`, `cli.py`, `corpus/libro.py`, `cases/paquete.py`, `CLAUDE.md`, `ENTRADA-MARZO.md` y `CONTRASTE-TRADER.md`
+20. `git show main:.claude/hooks/guardia.py | sed -n …`
+21. `grep` de los meses sin año en la guardia, `CLAUDE.md` y MIRAR-EL-MATERIAL
+22. `grep` sobre `tests/contract/test_libros.py` y el manifiesto nuevo
+23. `grep` de caracteres no ASCII en la guardia de main y de la rama
+24. `grep` de la medida de julio en `libros.yaml` y de los días `dev` de julio en `ENTRADA-JULIO.md`
+25. `wc -c` de `PROJECT_STATE.md` (rama y main) y `git grep "Archivo 88"`
+26. `grep` en `.claude/skills/fase-cero/SKILL.md`, `entregar-rama/SKILL.md` y `CONTRATO-DE-RAMA.md`
+27. Read de: el encargo, `contrato.yaml`, el informe, `guardia_caso_a_caso.txt`, `huso_enero_2024.py`/`.txt`, `mensaje_del_lector.py`/`.txt`, `libro_enero_2024.py`, `simular_cierre.py`, `test_guardia_claude.py` (:195-219 y :450-579), ADR-0039 :14-45, ADR-0100 :50-99 y `fase-cero/SKILL.md` :80-111
+
+## Lo que se hizo con los hallazgos del revisor
+
+- **a1 (bloquea)**: `## Estado` al final, con la frase (abajo).
+- **a2 (importa)**: una quinta fila de HOLDOUT del día corrige, sin editar la primera, la carpeta
+  que de verdad se listó, hasheó y pasó por `ffprobe` (`backtest-costes-2024\`); Desviación 10.
+- **a3 (menor)**: la misma quinta fila declara la pasada del revisor (sus `kit check`, con las
+  velas de 24 días reservados por recuento, y pytest), antes del `make check` de este commit.
+- **b1 (importa)**: la respuesta del consultor y su añadido, copiados tal cual también al final de
+  `docs/encargos/trabajo-entrada-enero-2024.md` (`fase-cero`, «Cuando llega la respuesta»).
+- **b2 (importa)**: contestado en la Desviación 7, que dice ahora qué columnas pidió el diagnóstico
+  y qué habría cargado si un formato hubiera casado; no pasó. El guion no se cambia después de
+  correr (su salida commiteada es la de su código).
+- **b3 (importa)**: la fila 6 de «El encargo, punto por punto» y §«La CI de Linux» dicen ahora
+  dónde va cada cosa: el revisor y el estado, aquí; la CI del último commit, en el mensaje final a
+  Aleks, porque la dispara el push de ese commit.
+- **b4 (menor)**: §D5 dice por qué cuenta las filas en sábado o domingo.
+- **b5 (menor)**: Desviación 10.
+- **b6 (menor)**: las tres salidas de la herramienta de `main`, copiadas al anexo
+  (`control_herramienta_enero.txt`, `control_herramienta_agosto.txt` y
+  `control_herramienta_julio.txt`), y citadas en §D3.
+- **b7 (menor)**: se queda: `abrir-rama` (paso 4) manda poner siempre `docs/encargos/` en
+  `rutas_permitidas`, y la rama solo toca su propio encargo (`git diff --stat main...HEAD`).
+
+## Estado
+
+**Lista para revisión, NO cerrada, con la PARADA (c).** Hecho y sellado: la apertura, D0 (el
+recuadro de ADR-0100 §2 y la frase de `CLAUDE.md`), D1 (enero de 2024 en la guardia, con sus tests
+y la comparación caso a caso con `main`), D2 (las velas M1 de enero de 2024, sin (f)), el
+inventario del libro (primera mitad de D4, sin (e)), la NOTA de ADR-0039 §1 dictada por el
+consultor, la lectura de fechas de Aleks (sin (g)) y D6. Parado por (c): el libro de enero de 2024
+no tiene la pestaña `backtesting-analytics`, así que no hay huso medido (D3), ni declaración en
+`libros.yaml` y `vistos.yaml` (D4), ni lo de «Cuándo vale» (D5); decide el consultor («Lo que pide
+decidir al consultor»). Ninguna fila del libro se leyó, ningún resultado, ni el vídeo ni las siete
+capturas de Analytics se abrieron, y `src/` no se tocó.
+
+Rama lista para revisión, NO cerrada.
