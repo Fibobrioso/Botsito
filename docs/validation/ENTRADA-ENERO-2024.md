@@ -1,12 +1,10 @@
 # ENTRADA-ENERO-2024 · El libro del backtest con costes de enero de 2024 entra sin medir (R4.10)
 
-> PLANTILLA: informe de la rama `trabajo/entrada-enero-2024`. Estado: EN CURSO. **D3, D4 y D5
-> esperan a Aleks**: la copia del libro al corpus y la lectura de sus fechas (0.4), y antes, una
-> decisión: que Aleks lea la mínima y la máxima de `dateStart` antes de declarar el libro es una
-> excepción a ADR-0039 §1 que hoy solo cubre marzo y julio de 2026 (§0.6, hallazgo 1). Hechos y
-> sellados: la apertura, D0, D1 y D2. La fase 0, D0 a D6, la comparación caso a caso de la
-> guardia, las desviaciones, las exposiciones del día y el informe del revisor se escriben aquí
-> según avanza la rama.
+> PLANTILLA: informe de la rama `trabajo/entrada-enero-2024`. Estado: EN CURSO. La excepción a
+> ADR-0039 §1 la decidió el consultor (opción (b), §R) y va en su NOTA; Aleks leyó las fechas
+> (las dos de enero de 2024: no hay PARADA (g)). Hechos y sellados: la apertura, D0, D1, D2 y el
+> inventario. La fase 0, D0 a D6, la comparación caso a caso de la guardia, las desviaciones, las
+> exposiciones del día y el informe del revisor se escriben aquí según avanza la rama.
 
 Rama `trabajo/entrada-enero-2024`, abierta el 2026-11-28 desde `main` en 48f2b92f (commit de
 estado sobre el merge 6e3e9665 del tag `stable/F39s-vad-julio`). Encargo:
@@ -15,10 +13,9 @@ la letra F de la Next Action).
 
 ## Lo que queda parado, y por qué
 
-- **D3 a D5 (el huso, la declaración y lo de «Cuándo vale»)**: el libro no está todavía en
-  `corpus/…/Backtest enero 2024/` (listado de la carpeta del material adicional, solo nombres) y
-  Aleks no ha leído sus fechas. Antes de que las lea hace falta su decisión sobre la excepción a
-  ADR-0039 §1 (§0.4). No es una PARADA de §4 del encargo: sale de la fase 0.
+- **D3 a D5 (el huso, la declaración y lo de «Cuándo vale»)** esperaron a que el libro estuviera
+  en el corpus y a la decisión sobre la excepción a ADR-0039 §1, que salió de la fase 0 (no es
+  una PARADA de §4 del encargo). Resuelto con la respuesta del consultor del 2026-11-28 (§R).
 - Ninguna PARADA de §4 se ha dado hasta aquí: el nombre del libro lo lee la guardia como 2024-01
   (no hay (b)) y las velas no cambian nada de lo que corre (no hay (f)).
 
@@ -114,7 +111,22 @@ consultor (un ADR corto o su NOTA dictada); o (c) que no lea las fechas y la com
 libro es solo de enero la haga D5, ya con el libro declarado (con el límite de que el lector no
 cuenta las filas de los días que no se le piden). Recomendado: (b), o (a) si el consultor no está.
 
-Sus respuestas, tal cual: (pendientes.)
+Sus respuestas, tal cual:
+1. La copia. El primer comando, de PowerShell, no corrió: el «!» de esta sesión va a Bash, y la
+   barra final dejó una comilla abierta («/usr/bin/bash: eval: line 1: unexpected EOF while
+   looking for matching `"'»), sin crear nada. Con la forma de Bash que se le dio después,
+   Aleks lanzó `mkdir -p "/c/Users/USER/Desktop/Bot v3/corpus/Estrategia del trader/Material
+   adicional de su operativa/Backtest enero 2024" && cp -p
+   "/c/Users/USER/Desktop/backtest-costes-2024/backtesting-analytics_ENERO_2024.xlsx" "…/Backtest
+   enero 2024/"`, sin salida. La copia: 16 940 bytes y sha256 `3e7c874f…62dc`, el del original
+   (`sha256sum` de los dos). No hay PARADA (a).
+2. Las fechas, con la decisión (b) y la NOTA del consultor (§R), tal cual las pegó: «mínima:
+   2024/01/02 07:50:30» y «máxima: 2024/01/29 08:39:10». Leídas por Aleks el 2026-11-28 sobre el
+   ORIGINAL del Escritorio, con la hoja abierta en Excel mirando solo la columna `dateStart`,
+   una vez, cerrando sin guardar. Las dos caen en enero de 2024: **no hay PARADA (g)**. Después,
+   el original sigue con el sha256 de §0.3 (`3e7c874f…62dc`) y la misma fecha de modificación
+   (2026-11-28 12:31:03), y no hay ningún fichero de bloqueo `~$…` a su lado (listado de la
+   carpeta). Declarado en HOLDOUT-EXPOSICIONES el mismo día.
 
 ### 0.5 El terreno
 
@@ -245,6 +257,68 @@ El subagente `auditor-encargo` contrastó el encargo con el repo: 47 afirmacione
 12. **(BAJA) La regla 2 de `CLAUDE.md` es para guiones que escriben**; los anexos de D3 y D5
     escriben su salida en el fichero de `--salida`, y la raíz va por argumento igual.
 
+## R. Respuesta del consultor a las dos preguntas (2026-11-28), tal cual
+
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> RESPUESTA DEL CONSULTOR (2026-11-28) a tus dos preguntas de trabajo/entrada-enero-2024. Cópiala tal cual al informe y aplícala punto por punto. Termina antes lo que estés corriendo; nada de lo de abajo se escribe mientras corra un make check.
+>
+> 1. La excepción a ADR-0039 §1: opción (b). La decide el consultor y la escribes tú:
+>    - En un commit propio, ANTES de leer ninguna fila del libro (D3), añade al final del §1 de `docs/adr/0039-ningun-libro-se-lee-sin-su-formato-y-su-huso.md`, debajo de las dos NOTAS que ya tiene, esta NOTA tal cual, sin tocar el cuerpo:
+>      > **NOTA del 2026-11-28 (ADR-0100 §2 y su recuadro del 2026-11-28; decisión del consultor; no reescribe el cuerpo).** La excepción de arriba se extiende a los libros del backtest con costes del trader, enero y julio de 2024: Aleks lee solo su columna de fechas (la mínima y la máxima de `dateStart`), una vez y antes de declarar el libro, para comprobar que no trae días de otros meses (ADR-0037), y lo declara el mismo día en `HOLDOUT-EXPOSICIONES.md`. Estos meses no se sortean.
+>    - Mete `docs/adr/0039-ningun-libro-se-lee-sin-su-formato-y-su-huso.md` en `rutas_permitidas` del contrato en ese mismo commit, con su motivo, y comprueba que no queda tapado por `rutas_protegidas`.
+>    - Antes de escribirla, busca con grep quién cita las NOTAS de ADR-0039 §1 (tests, CLAUDE.md, runbooks, MIRAR-EL-MATERIAL) y di si alguno tiene que nombrar la nueva. Si alguno la necesita, propónlo para la orden de cierre; en la rama solo cambia el ADR.
+>    - La fila de HOLDOUT del día, al día antes del make check de ese commit.
+>
+> 2. La lectura de Aleks (ADR-0072 y la NOTA de arriba), hecha el 2026-11-28 sobre el ORIGINAL del Escritorio, solo la columna `dateStart`, una vez, cerrando sin guardar. Sus dos fechas, tal cual las pegó:
+>    - mínima: 2024/01/02 07:50:30
+>    - máxima: 2024/01/29 08:39:10
+>    Las dos caen en enero de 2024: no hay PARADA (g). Cópialas tal cual al informe y a la fila de HOLDOUT del día (Aleks vio la hoja abierta en Excel, mirando solo esa columna; decláralo así).
+>    - Comprueba que la copia del corpus tiene el sha256 del original.
+>    - Comprueba que el sha256 del original del Escritorio no ha cambiado desde 0.3 después de que Aleks lo abriera y lo cerrara sin guardar. Si cambió, PARA y dilo antes de seguir. Si ves un fichero de bloqueo `~$…` junto al original, dilo y no lo toques.
+>    - Que esas dos fechas caen en enero NO sustituye a lo de D5: D5 sigue contando, con el libro ya declarado, los días laborables sin filas (enero termina el 31).
+>
+> 3. Lo que encontraste al inventariar:
+>    - la ruta real del material (`backtest-costes-2024\`, sin la subcarpeta `enero\`) es una desviación del encargo; el error es del consultor, que no comprobó la ruta que le dieron. Decláralo así en el informe y propón la línea para la fila de ERRORES-RECURRENTES;
+>    - las siete imágenes de WhatsApp siguen sin abrirse y no se copian; en el informe solo su nombre, sus bytes y su sha256. Qué son lo dirá Aleks; hasta entonces no las toca ninguna rama.
+>
+> 4. Si Aleks te pega la respuesta del trader sobre si ya había operado enero o julio de 2024 en backtest, aplica D6 tal cual.
+>
+> Lo que sigue: la NOTA (punto 1), D3, D4 (el inventario en su propio commit primero; si ya corriste corpus inventory, enséñame su diff de manifest.yaml en el informe y aplica (e) si trae algo que no sea el libro), D5, el revisor y el informe al día. Termina con: «Rama lista para revisión, NO cerrada.»
+
+Y su añadido, tal cual:
+
+> AÑADIDO DEL CONSULTOR (2026-11-28) a la respuesta anterior, punto 3. Cópialo tal cual al informe.
+>
+> Aleks confirma que las siete imágenes de WhatsApp de backtest-costes-2024\ son capturas del resumen de FX Replay con sus métricas, es decir, capturas de Analytics: prohibidas en bloque (CLAUDE.md, punto 3; ADR-0037). No se abren, no se copian al corpus ni a ninguna carpeta del repo, y ninguna rama las toca nunca; en el informe solo su nombre, sus bytes y su sha256. La fila de HOLDOUT del día declara que el trader las envió por su cuenta con el backtest de enero de 2024 (ADR-0100 §2: se declara el mismo día y la lectura sigue siendo la de aquí), que la sesión no las abrió y que Aleks tampoco las miró. Para la orden de cierre: que la rama del vídeo y la de julio nombren estas siete imágenes como excluidas.
+
+### Cómo se aplicó
+
+1. **La NOTA**, en un commit propio, antes de leer ninguna fila del libro: al final del §1 de
+   `docs/adr/0039-ningun-libro-se-lee-sin-su-formato-y-su-huso.md`, debajo de las dos NOTAS,
+   tal cual, con la sangría de las otras dos y sin tocar el cuerpo. El contrato gana esa ruta
+   en `rutas_permitidas`, con su motivo, en el mismo commit; `docs/adr/` no está en
+   `rutas_protegidas` (`scripts/contrato_rama.py`, «CONTRATO: … dentro del contrato»).
+   **Quién cita las NOTAS de ADR-0039 §1** (búsqueda de `ADR-0039`, `0039-ningun`, «excepción
+   acotada» y las NOTAS de ADR-0078 en `tests/`, `CLAUDE.md`, `docs/runbooks/`, `scripts/` y
+   `.claude/`): solo `CLAUDE.md`:187 y `docs/runbooks/ENTRADA-MARZO.md`:21, y los dos nombran la
+   de MARZO en su propio contexto («para marzo, ADR-0046 §6a, excepción acotada a ADR-0039 §1»);
+   la de julio de 2026 tampoco la nombra nadie, y ningún test fija el contenido de ADR-0039 ni
+   cuenta sus NOTAS (los que citan ADR-0039 lo hacen por el registro de libros). **Ninguno
+   necesita nombrar la nueva**: no se propone nada para el cierre por este punto.
+2. **Las fechas**: en §0.4, tal cual, con las dos comprobaciones de sha256 y la de `~$`; y en
+   la fila de HOLDOUT del día, antes del `make check` del commit de la NOTA. D5 sigue contando
+   los días laborables sin filas.
+3. **La ruta del material**: desviación declarada, con el error del consultor (Desviaciones; y
+   la línea para ERRORES-RECURRENTES, en «Para la orden de cierre»). **Las siete imágenes**:
+   capturas de Analytics según Aleks; solo nombre, bytes y sha256 (§0.3), no se abren, no se
+   copian; declaradas en la fila de HOLDOUT del día como enviadas por el trader por su cuenta,
+   sin abrir por la sesión ni mirar por Aleks.
+4. **D6**: Aleks pegó en la sesión su mensaje al trader con la pregunta (§D6); la respuesta del
+   trader no ha llegado.
+5. **El inventario** ya estaba corrido y commiteado (a4b47d27) cuando llegó la respuesta: su
+   diff de `manifest.yaml`, en §D4; solo el libro, sin PARADA (e).
+
 ## D0. La excepción, donde está la regla (commit d7299e8b)
 
 - Al final de ADR-0100 §2 (`docs/adr/0100-la-premisa-se-mide-con-costes.md`, tras «Cómo entra»),
@@ -356,4 +430,13 @@ Como hechos, con la decisión del consultor del encargo:
 - **Decisión del consultor** (encargo, D6): ninguna medida de §3 se calcula sin esa línea; si el
   trader dice que ya hizo alguno de los dos meses, decide el consultor antes de medir. Esta rama no
   mide nada de §3, así que no la necesita para lo suyo.
-- La respuesta del trader, si Aleks la pega durante la rama, se copia aquí tal cual. (Pendiente.)
+- Aleks pegó en la sesión, el 2026-11-28, el mensaje con que se la pide al trader, tal cual:
+
+> Bro, me llegó enero, gracias. Unas cosas para julio:
+> 1. Al empezar cada sesión, di en voz alta la fecha del gráfico y que tienes puesto el spread de 0,2 y la comisión de 5 USD. Si puedes, enseña la configuración un momento.
+> 2. Al terminar me mandas solo el Excel completo del mes y los vídeos. Las fotos del resumen con las métricas no me las mandes, que no las puedo usar.
+> 3. No borres todavía la sesión de enero en FX Replay, por si hace falta exportar algo más.
+> Y para dejarlo por escrito: los dos meses son enero y julio de 2024, y ¿nunca los habías hecho en backtest antes de esto?
+
+- La respuesta del trader, si Aleks la pega durante la rama, se copia aquí tal cual, y se
+  pide su captura para «Mensajes del trader». (Pendiente.)
