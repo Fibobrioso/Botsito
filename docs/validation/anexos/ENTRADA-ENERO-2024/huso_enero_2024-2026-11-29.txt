@@ -1,0 +1,33 @@
+CRITERIO: knowledge/corpus/criterio_huso.yaml (margen 2 puntos; decide >= 0.90 y el otro <= 0.50; husos ['UTC', 'Europe/Madrid']); tercero, solo dato: Etc/GMT-2
+DIAS: todos los del mes, en Europe/Madrid (huso_operativa)
+VELAS: solo las del dataset del mes del libro; un minuto que no esta en el, «sin vela»
+
+== 2024-01: libro 3e7c874f8a73...; pestaña 'analytics'; dataset eurusd-m1-2024-01-ee022c0a
+PARADA (c): backtesting-analytics_ENERO_2024.xlsx: no tiene la pestana esperada 'analytics' (no se nombran las que si tiene: enumerarlas seria leer estructura, ADR-0037 §5)
+
+== 2026-01: libro ee4ade46094c...; pestaña 'backtesting-analytics'; dataset eurusd-m1-2026-01-e37291d4
+formato 'AAAA/MM/DD HH:MM:SS'; declarado: UTC
+FILAS comparables: 58; sin entrada numerica: 0; descartadas por frontera de dia: no
+UTC: 58/58 = 100.0 % (0 sin vela)
+Europe/Madrid: 2/58 = 3.4 % (0 sin vela)
+Etc/GMT-2 (solo dato; 58 filas comparables con UTC): 3/58 = 5.2 % (0 sin vela)
+VEREDICTO (ADR-0039 §5, entre UTC y Europe/Madrid): UTC
+CONTROL: declarado UTC -> COINCIDE
+
+== 2026-08: libro 33a01f1d8124...; pestaña 'backtesting-analytics'; dataset eurusd-m1-2026-08-0d42230e
+formato 'AAAA/MM/DD HH:MM:SS'; declarado: UTC
+FILAS comparables: 47; sin entrada numerica: 0; descartadas por frontera de dia: no
+UTC: 47/47 = 100.0 % (0 sin vela)
+Europe/Madrid: 1/47 = 2.1 % (0 sin vela)
+Etc/GMT-2 (solo dato; 47 filas comparables con UTC): 1/47 = 2.1 % (0 sin vela)
+VEREDICTO (ADR-0039 §5, entre UTC y Europe/Madrid): UTC
+CONTROL: declarado UTC -> COINCIDE
+
+== 2026-07: libro a8cb4ef47faa...; pestaña 'backtesting-analytics'; dataset eurusd-m1-2026-07-aa162170
+formato 'AAAA-MM-DD HH:MM:SS'; declarado: Europe/Madrid
+FILAS comparables: 72; sin entrada numerica: 0; descartadas por frontera de dia: no
+UTC: 5/72 = 6.9 % (0 sin vela)
+Europe/Madrid: 71/72 = 98.6 % (0 sin vela)
+Etc/GMT-2 (solo dato; 72 filas comparables con UTC): 71/72 = 98.6 % (0 sin vela)
+VEREDICTO (ADR-0039 §5, entre UTC y Europe/Madrid): Europe/Madrid
+CONTROL: declarado Europe/Madrid -> COINCIDE

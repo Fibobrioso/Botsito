@@ -1,12 +1,12 @@
 # ENTRADA-ENERO-2024 · El libro del backtest con costes de enero de 2024 entra sin medir (R4.10)
 
 > PLANTILLA: informe de la rama `trabajo/entrada-enero-2024`. Estado: lista para revisión, NO
-> cerrada, **con la PARADA (c)**: el libro de enero de 2024 no tiene la pestaña
-> `backtesting-analytics`, así que D3 no midió el huso, D4 no declaró el libro (ni `libros.yaml` ni
-> `vistos.yaml`) y D5 no corrió; decide el consultor. Hechos y sellados: la apertura, D0, D1, D2,
-> el inventario (primera mitad de D4) y la NOTA de ADR-0039 §1. La fase 0, D0 a D6, la comparación
-> caso a caso de la guardia, las desviaciones, las exposiciones del día y el informe del revisor,
-> abajo.
+> cerrada, **con la PARADA (c) por segunda vez**: el lector no encuentra en el libro de enero de
+> 2024 ni la pestaña `backtesting-analytics` (2026-11-28) ni `analytics`, la que nombró Aleks
+> (2026-11-29, §R2), así que D3 no midió el huso, `libros.yaml` no declara el libro y D5 no corrió;
+> decide el consultor. Hechos y sellados: la apertura, D0, D1, D2, el inventario, la NOTA de
+> ADR-0039 §1 y la entrada 2024-01 de `vistos.yaml`. La fase 0, D0 a D6, la comparación caso a
+> caso de la guardia, las desviaciones, las exposiciones y los informes del revisor, abajo.
 
 Rama `trabajo/entrada-enero-2024`, abierta el 2026-11-28 desde `main` en 48f2b92f (commit de
 estado sobre el merge 6e3e9665 del tag `stable/F39s-vad-julio`). Encargo:
@@ -15,17 +15,23 @@ la letra F de la Next Action).
 
 ## Lo que queda parado, y por qué
 
-- **PARADA (c): para D3 a D5.** El lector único, pedido el libro de enero de 2024 con cada formato
+- **PARADA (c), segunda vez (2026-11-29): para D3, la declaración de `libros.yaml` y D5.** Con la
+  pestaña que nombró Aleks escrita antes en los anexos (`PESTANA_ENERO_2024 = "analytics"`,
+  respuesta del consultor del 2026-11-29, §R2), el lector da «backtesting-analytics_ENERO_2024.xlsx:
+  no tiene la pestana esperada 'analytics' (no se nombran las que si tiene: enumerarlas seria leer
+  estructura, ADR-0037 §5)» (`anexos/ENTRADA-ENERO-2024/huso_enero_2024-2026-11-29.txt`). Gana la
+  medida: lo que Aleks vio en Excel no es, para el lector, una pestaña llamada `analytics`. Lo que
+  pide decidir, en «Lo que pide decidir al consultor». No se leyó ni una fila del libro.
+- **PARADA (c), primera vez (2026-11-28): para D3 a D5.** El lector único, pedido el libro de enero de 2024 con cada formato
   del vocabulario, da las dos veces «backtesting-analytics_ENERO_2024.xlsx: no tiene la pestana
   esperada 'backtesting-analytics' (no se nombran las que si tiene: enumerarlas seria leer
   estructura, ADR-0037 §5)» (`anexos/ENTRADA-ENERO-2024/mensaje_del_lector.txt`). Lo esperado que
   falta es la PESTAÑA; si las seis columnas están dentro de otra pestaña no se sabe, porque el
   lector para antes. No se leyó ni una fila del libro, no se tocó `src/`, y ni `libros.yaml` ni
   `vistos.yaml` cambian. Decide el consultor (§D3, «Lo que pide decidir»).
-- **Lo que queda a la vista por la PARADA**: las velas de D2 ya están en `data/manifests/` y la
-  entrada de `vistos.yaml` no, así que un `kit build` NUEVO metería hoy los días de enero de 2024
-  en su universo (`manifiestos_del_prefijo`, §0.5). No hay ningún `kit build` previsto; se dice
-  para que la decisión del consultor lo cubra.
+- **Lo que quedaba a la vista por la PARADA** (un `kit build` NUEVO metería los días de enero de
+  2024 en su universo, porque las velas de D2 ya están) **está cerrado**: la entrada 2024-01 de
+  `vistos.yaml` entró el 2026-11-29 (commit 90edf92c), por la respuesta del consultor, punto 3.
 - Antes, D3 a D5 esperaron a que el libro estuviera en el corpus y a la decisión sobre la
   excepción a ADR-0039 §1, que salió de la fase 0 (no es una PARADA de §4). Resuelto con la
   respuesta del consultor del 2026-11-28 (§R).
@@ -358,13 +364,30 @@ Y su añadido, tal cual:
 >
 > Lo que sigue: la fila de HOLDOUT del día, vistos.yaml (3), D3, D4 (libros.yaml), D5, el revisor sobre lo nuevo, la CI por fix/ con el número de run, y el informe al día con «Para la orden de cierre». Termina con: «Rama lista para revisión, NO cerrada.»
 
-### Cómo se aplicó (se completa según avanza)
+### Cómo se aplicó
 
 - **La fila de HOLDOUT del 2026-11-29**, antes del primer `make check` del día: lo que Aleks
   informa (una sola hoja, «analytics», con `dateStart` en la columna 2) y lo que se lee hoy.
 - **`vistos.yaml` (punto 3)**, en su propio commit con `Fuente: ADR-0100`: la entrada 2024-01
   con la `fuente` y el `visto_el` dictados. `kit check --sesion 2026-09-09-sesion-01` da la
-  MISMA salida antes y después (sha256 `aafe403a…` las dos, el mismo que el 2026-11-28).
+  MISMA salida antes y después (sha256 `aafe403a…` las dos, el mismo que el 2026-11-28). Commit
+  90edf92c (con la fila de HOLDOUT del día y esta respuesta en el encargo y en el informe, que no
+  son datos: la entrada de `vistos.yaml` es lo único de `knowledge/` del commit).
+- **Punto 1, la pestaña**: los anexos de D3 y D5 llevan `PESTANA_ENERO_2024 = "analytics"` con
+  un comentario que cita esta respuesta; los controles de 2026 siguen con `PESTANA_OPERACIONES`.
+  Y el anexo de D3 dice ahora el mensaje del lector tal cual: solo «no casa con ningun formato»
+  hace probar el formato siguiente (la lección del 2026-11-28).
+- **Punto 2, D3**: lanzado por Aleks con «!» (comando exacto dado). **PARADA (c) otra vez**: el
+  lector no encuentra la pestaña `analytics` (§D3). Por la regla de la casa («si la medida la
+  contradice, gana la medida y se dice con su nombre»), no se prueba otro nombre: probar nombres
+  hasta que uno case es lo que ADR-0039 §1 prohíbe con los formatos. Los tres controles,
+  COINCIDEN como el día 28. **D4 (`libros.yaml`) y D5 no se hacen**: el anexo de D5 queda escrito
+  como pide el punto 2 (las seis cabeceras solo para el sábado 2024-01-06, y el resto con
+  `dateStart`, `side`, `entryPrice` e `initialSL`), sin correr. `mensaje_del_lector.py` no se
+  vuelve a lanzar; su desviación, en Desviaciones 7, y su lección, en la fila de
+  ERRORES-RECURRENTES propuesta.
+- **Punto 1, la medida de §3 en la rama de julio**: propuesto en «Para la orden de cierre».
+- **Punto 4, D6**: sin respuesta del trader; pendiente.
 
 ## D0. La excepción, donde está la regla (commit d7299e8b)
 
@@ -490,6 +513,17 @@ La última fila es la regla de siempre: un libro se decide por su nombre esté d
     hallazgo b6). El método sirve; lo que no se puede leer es el libro.
 - **Sin veredicto de huso para enero de 2024**: no es NO CONCLUYENTE (PARADA (d)), es que no hay
   filas que medir.
+- **El 2026-11-29**, con la pestaña `analytics` escrita antes (§R2) y el anexo ya corregido para
+  dar el mensaje del lector tal cual, Aleks lo lanzó otra vez con «!»
+  (`anexos/ENTRADA-ENERO-2024/huso_enero_2024-2026-11-29.txt`): «== 2024-01: libro
+  3e7c874f8a73...; pestaña 'analytics'; dataset eurusd-m1-2024-01-ee022c0a» y «PARADA (c):
+  backtesting-analytics_ENERO_2024.xlsx: no tiene la pestana esperada 'analytics' (no se nombran
+  las que si tiene: enumerarlas seria leer estructura, ADR-0037 §5)». Los tres controles, iguales
+  que el 28 y COINCIDE. El lector busca la pestaña por su nombre EXACTO entre las hojas del
+  espacio de nombres de SpreadsheetML transicional (`src/botsito/corpus/libro.py`:58 y :140-147):
+  lo que Aleks vio en Excel puede no casar por el nombre (mayúsculas, espacios u otro carácter)
+  o porque el libro no usa ese espacio de nombres (entonces ninguna hoja casaría, se llame como
+  se llame). Distinguirlo es leer estructura (ADR-0037 §5): no se hace sin decisión.
 
 ## D4. La declaración: el inventario hecho; `libros.yaml` y `vistos.yaml`, parados por (c)
 
@@ -516,13 +550,19 @@ La última fila es la regla de siempre: un libro se decide por su nombre esté d
   Solo el libro: no hay PARADA (e). Antes de la copia, `corpus check` daba «OK: el corpus coincide
   con el manifiesto (tamanos)»; con ella, solo «no inventariado: …/Backtest enero 2024/
   backtesting-analytics_ENERO_2024.xlsx».
-- **`libros.yaml`, `vistos.yaml` y `tests/contract/test_libros.py`**: no se tocan. Sin la medida
-  de D3 no hay `lecturas` que declarar, y la PARADA (c) para D4. `test_libros.py` no entra al
-  contrato (lo habría hecho en ese commit). La entrada de `vistos.yaml` no depende de leer el
-  libro, pero el encargo la pone en el commit de D4 y la PARADA lo para entero: lo decide el
-  consultor (véase «Lo que queda parado»).
+- **`vistos.yaml`**: la entrada 2024-01, el 2026-11-29, en su propio commit (90edf92c), por la
+  respuesta del consultor (§R2, punto 3); `kit check`, la misma salida antes y después.
+- **`libros.yaml` y `tests/contract/test_libros.py`**: no se tocan. Sin la medida de D3 no hay
+  `lecturas` que declarar, y la PARADA (c) lo para. `test_libros.py` no entra al contrato (lo
+  habría hecho en ese commit).
 
 ## D5. Lo de «Cuándo vale»: no corrió
+
+**El 2026-11-29** el anexo cambia como pide la respuesta del consultor (§R2, punto 2): la pestaña
+`analytics`; las seis cabeceras se piden solo para el sábado 2024-01-06, para que el lector
+compruebe la cabecera sin cargar ningún valor de `avgClosePrice` ni `dateEnd`; y el resto, para
+todos los días, solo con `dateStart`, `side`, `entryPrice` e `initialSL`. Sigue sin correr, porque
+exige el libro declarado. Lo que sigue describe la versión del 2026-11-28.
 
 El anexo `anexos/ENTRADA-ENERO-2024/libro_enero_2024.py` está escrito y en la rama, SIN EJECUTAR:
 exige la declaración en `libros.yaml` y sale con error sin ella. Hace lo que pide D5: las seis
@@ -608,6 +648,11 @@ Como hechos, con la decisión del consultor del encargo:
     propio después (hallazgo b5): G2 no sella el primer `make check` de una rama `trabajo/*` sin
     ella (`abrir-rama`, paso 6). Y nombraba la carpeta del encargo, que no existe: la corrige, sin
     editarla, la quinta fila del día (hallazgo a2).
+11. **El commit de `vistos.yaml` (90edf92c) lleva también la fila de HOLDOUT del 2026-11-29 y la
+    respuesta del consultor en el encargo y el informe**, porque G2 no sella el primer `make
+    check` del día sin la fila; lo único de `knowledge/` del commit es la entrada de `vistos.yaml`.
+12. **Lo que Aleks vio del libro no casa con lo que lee el lector** (§D3, 2026-11-29): la pestaña
+    `analytics` no la encuentra. No se prueba otro nombre.
 
 ## El encargo, punto por punto
 
@@ -623,11 +668,12 @@ Como hechos, con la decisión del consultor del encargo:
 | D1 | La guardia, sus tests, la comparación con `main` | Sí | commit f30c8e08; §D1 |
 | D2 | Las velas y (f) | Sí, sin (f) | commit 9d8b3bb0; §D2 |
 | D3 | El huso | Anexo y controles, sí; la medida, PARADA (c) | §D3 |
-| D4 | Inventario; `libros.yaml`, `vistos.yaml`, HOLDOUT | Inventario y HOLDOUT, sí; lo demás, PARADA (c) | §D4 |
+| D4 | Inventario; `libros.yaml`, `vistos.yaml`, HOLDOUT | Inventario, `vistos.yaml` (§R2, punto 3) y HOLDOUT, sí; `libros.yaml`, PARADA (c) | §D4 |
 | D5 | Lo de «Cuándo vale» | Anexo escrito, sin correr: PARADA (c) | §D5 |
 | D6 | Las condiciones de ADR-0100 §2, como hechos | Sí; la respuesta del trader, pendiente | §D6 |
 | 6 | Commits sellados, CI por `fix/`, informe, revisor | Sí: cada commit sellado; la CI sobre c7b55aac; el revisor y sus respuestas, abajo; la CI del último commit, en el mensaje final a Aleks (no cabe en el commit que la dispara) | abajo; hallazgo b3 |
 | §R | La respuesta del consultor, punto por punto | Sí | §R, «Cómo se aplicó» |
+| §R2 | La respuesta a la PARADA (c), punto por punto | Sí, hasta la PARADA (c) de D3 | §R2, «Cómo se aplicó» |
 
 ## Las exposiciones del día y el tamaño de `PROJECT_STATE.md`
 
@@ -643,6 +689,12 @@ Cinco filas de `HOLDOUT-EXPOSICIONES.md` del 2026-11-28 para esta rama, cada una
 5. la corrección de la carpeta de la primera (`backtest-costes-2024\`, la que de verdad se listó,
    hasheó y pasó por `ffprobe`) y la pasada del revisor (sus `kit check` y pytest).
 
+Y dos del 2026-11-29, la primera antes del primer `make check` del día:
+6. lo que Aleks informa del libro (una sola hoja, «analytics», con `dateStart` en la columna 2,
+   visto al abrirlo el 28) y lo que se iba a leer ese día;
+7. lo que de verdad se leyó: ninguna fila del libro (el lector paró en la pestaña), los controles
+   de 2026, los `kit check` de `vistos.yaml`; D5 no corrió.
+
 `PROJECT_STATE.md`: 24 175 bytes en la rama (tope 25 000; 24 054 en `main`): cambian `Current
 Branch`, `Current Feature`, el recuento de tests (2249 → 2251) y las dos líneas del Archivo 88.
 
@@ -652,26 +704,32 @@ Una propuesta por línea; las dos primeras, simuladas en un clon desechable con
 `anexos/ENTRADA-ENERO-2024/simular_cierre.py` contra TODOS los tests que leen `PROJECT_STATE.md` o
 la hoja de ruta (`test_documentos_vivos`, `test_ids_citados`, `test_adr`, `test_estado_sesion`,
 `test_historia`, `test_hoja_de_ruta`, `test_kit`, `test_project_state`, `test_project_state_rutas`,
-`test_push_atomico` y `test_tree`): «123 passed», y `PROJECT_STATE.md` queda en 24 375 bytes.
+`test_push_atomico` y `test_tree`): «123 passed», y `PROJECT_STATE.md` queda en 24 410 bytes
+(simulado otra vez el 2026-11-29, con el texto de abajo).
 
 - **La F de la Next Action**: «F17 (ADR-0099 §5; F17-HISTORIAL.md y F17-ORDENES.md, sin correr) y
   el backtest del trader con costes (ADR-0100, R4.10), pendientes.» pasa a «F17 (ADR-0099 §5;
   F17-HISTORIAL.md y F17-ORDENES.md, sin correr), pendiente; el backtest del trader con costes
-  (ADR-0100, R4.10): enero de 2024 en el corpus, con la guardia y sus velas, pero SIN DECLARAR,
-  porque su libro no trae la pestaña esperada (ENTRADA-ENERO-2024.md, PARADA c; decide el
-  consultor); julio de 2024, pendiente.» (si el consultor resuelve (c) antes del cierre, se
+  (ADR-0100, R4.10): enero de 2024 en el corpus y en vistos.yaml, con la guardia y sus velas,
+  pero SIN DECLARAR, porque el lector no encuentra en su libro la pestaña esperada
+  (ENTRADA-ENERO-2024.md, PARADA c; decide el consultor); julio de 2024, pendiente.» (si el consultor resuelve (c) antes del cierre, se
   reescribe y se vuelve a simular).
 - **El `Estado` de R4.10** en `HOJA-DE-RUTA.md`: «ABIERTA.» pasa a «ABIERTA. Enero de 2024
-  (`trabajo/entrada-enero-2024`, ENTRADA-ENERO-2024.md): la guardia lo lee, sus velas M1 están y su
-  libro está en el corpus, pero sin declarar: no trae la pestaña `backtesting-analytics` (PARADA c,
-  decide el consultor). Julio de 2024, pendiente, y con él §3 y §4 sobre los dos meses (ADR-0100
-  §2, recuadro del 2026-11-28).»
+  (`trabajo/entrada-enero-2024`, ENTRADA-ENERO-2024.md): la guardia lo lee, sus velas M1 están, y
+  su libro está en el corpus y en vistos.yaml, pero sin declarar: el lector no encuentra ni
+  `backtesting-analytics` ni `analytics` (PARADA c, decide el consultor). Julio de 2024,
+  pendiente, y con él §3 y §4 sobre los dos meses (ADR-0100 §2, recuadro del 2026-11-28).»
 - **La fila de esta rama en `ERRORES-RECURRENTES.md`** (las cuatro columnas de la tabla; la segunda
   se completa con el informe del revisor):
 
   ```
-  | `trabajo/entrada-enero-2024` | <hallazgos del revisor> | Errores del consultor, apuntados: (a) el cierre de F39s mandó copiar «tal cual» una línea de Technical Debt sin probarla contra los tests de PROJECT_STATE.md, y test_las_rutas_de_project_state_existen rompió por una ruta con llaves; (b) el encargo de esta rama dio una ruta del material (backtest-costes-2024\enero\) que no comprobó y no existía; (c) pidió la lectura de las fechas del libro antes de declararlo sin ver que era una excepción a ADR-0039 §1 (la cazó el auditor). | Lecciones: toda línea que una orden manda a PROJECT_STATE.md se simula contra TODOS sus tests antes de entregarla; la ruta del material se comprueba con un ls antes de escribirla en un encargo; un guion de anexo con la raíz por argumento no lo ejecuta la sesión (la guardia niega el sys.path.insert), así que lo lanza Aleks con «!» desde el principio; y un guion que diagnostica no agrupa los errores del lector: imprime su mensaje (D3 dijo «formato» y era la pestaña). |
+  | `trabajo/entrada-enero-2024` | <hallazgos del revisor> | Errores del consultor, apuntados: (a) el cierre de F39s mandó copiar «tal cual» una línea de Technical Debt sin probarla contra los tests de PROJECT_STATE.md, y test_las_rutas_de_project_state_existen rompió por una ruta con llaves; (b) el encargo de esta rama dio una ruta del material (backtest-costes-2024\enero\) que no comprobó y no existía; (c) pidió la lectura de las fechas del libro antes de declararlo sin ver que era una excepción a ADR-0039 §1 (la cazó el auditor). | Lecciones: toda línea que una orden manda a PROJECT_STATE.md se simula contra TODOS sus tests antes de entregarla; la ruta del material se comprueba con un ls antes de escribirla en un encargo; un guion de anexo con la raíz por argumento no lo ejecuta la sesión (la guardia niega el sys.path.insert), así que lo lanza Aleks con «!» desde el principio; un guion que diagnostica no agrupa los errores del lector: imprime su mensaje (D3 dijo «formato» y era la pestaña); un anexo de diagnóstico pide solo las columnas que el encargo deja leer (mensaje_del_lector.py pidió las seis para todos los días; respuesta del consultor del 2026-11-29); y lo que alguien ve de un libro en Excel (el nombre de una pestaña) se comprueba con el lector antes de construir sobre ello (la pestaña «analytics» no la encontró). |
   ```
+- **La medida de ADR-0100 §3 en la rama de julio** (respuesta del consultor del 2026-11-29, punto
+  1): el código de medida (premisa, viabilidad) lee hoy `PESTANA_OPERACIONES`; la rama de julio
+  tiene que pasar la pestaña de cada libro desde lo declarado. Si eso exige tocar `src/`, va con su
+  propio test y, si cambia un contrato del lector, con su ADR. Y para eso, antes, la pestaña real
+  de enero de 2024 (abajo).
 - **La rama siguiente**: el vídeo de enero de 2024 (su `video_id`, su `drive_id`, la transcripción y
   la comparación con lo de D5 y con las condiciones de ADR-0100 §2), que nombre como EXCLUIDAS las
   siete capturas de Analytics de `backtest-costes-2024\` (añadido del consultor); y la de julio de
@@ -679,7 +737,20 @@ la hoja de ruta (`test_documentos_vivos`, `test_ids_citados`, `test_adr`, `test_
 
 ## Lo que pide decidir al consultor (PARADA (c))
 
-El libro (`3e7c874f…62dc`) no tiene la pestaña `backtesting-analytics`, que es la que lee el
+**Desde el 2026-11-29.** El lector tampoco encuentra la pestaña `analytics` que Aleks vio en
+Excel (§D3). El lector compara el nombre exacto, y solo entre las hojas del espacio de nombres de
+SpreadsheetML transicional (`src/botsito/corpus/libro.py`:58 y :140-147), así que caben al menos
+dos causas, que no se distinguen sin leer estructura (ADR-0037 §5): que el nombre no sea
+exactamente `analytics` (mayúsculas, espacios u otro carácter), o que el libro use otro espacio de
+nombres (por ejemplo, el de OOXML estricto), y entonces ninguna hoja casaría, se llame como se
+llame. Caminos, sin recomendar uno: (1) que Aleks copie el nombre de la pestaña TAL CUAL
+(renombrar en Excel y copiar el texto, sin guardar), con su decisión escrita; (2) que la sesión
+mida, con una autorización escrita y sin enumerar nombres, un booleano de estructura (si
+`xl/workbook.xml` declara hojas en el espacio de nombres transicional), como el precedente de
+mayo («medido por booleanos de estructura», `libros.yaml`); (3) que el trader exporte otra vez el
+libro con el formato de siempre. Los caminos del 2026-11-28, abajo, siguen valiendo.
+
+**El 2026-11-28.** El libro (`3e7c874f…62dc`) no tiene la pestaña `backtesting-analytics`, que es la que lee el
 lector único (`PESTANA_OPERACIONES`, `src/botsito/corpus/libro.py`:57) y la que traían los libros
 de enero, abril, mayo, julio y agosto de 2026. Qué pestañas tiene no se sabe: el lector no las
 nombra (ADR-0037 §5). Caminos, sin recomendar uno sobre otro porque cambian lo que se puede leer:
@@ -690,8 +761,7 @@ nombra (ADR-0037 §5). Caminos, sin recomendar uno sobre otro porque cambian lo 
   estructura (ADR-0037 §5), así que necesita su decisión escrita, como la NOTA;
 - que **el lector acepte otra pestaña** por un ADR: es `src/`, fuera de esta rama.
 
-Y, aparte, si la entrada de `vistos.yaml` de 2024-01 entra ya, sin esperar al libro (no depende de
-leerlo; hoy un `kit build` nuevo metería enero de 2024 en su universo).
+Lo de `vistos.yaml` lo decidió el consultor el 2026-11-29 (entró ya).
 
 ## La CI de Linux
 
@@ -900,14 +970,15 @@ Las cuatro cosas que el encargo pide mirar sobre todo:
 
 ## Estado
 
-**Lista para revisión, NO cerrada, con la PARADA (c).** Hecho y sellado: la apertura, D0 (el
-recuadro de ADR-0100 §2 y la frase de `CLAUDE.md`), D1 (enero de 2024 en la guardia, con sus tests
-y la comparación caso a caso con `main`), D2 (las velas M1 de enero de 2024, sin (f)), el
-inventario del libro (primera mitad de D4, sin (e)), la NOTA de ADR-0039 §1 dictada por el
-consultor, la lectura de fechas de Aleks (sin (g)) y D6. Parado por (c): el libro de enero de 2024
-no tiene la pestaña `backtesting-analytics`, así que no hay huso medido (D3), ni declaración en
-`libros.yaml` y `vistos.yaml` (D4), ni lo de «Cuándo vale» (D5); decide el consultor («Lo que pide
-decidir al consultor»). Ninguna fila del libro se leyó, ningún resultado, ni el vídeo ni las siete
-capturas de Analytics se abrieron, y `src/` no se tocó.
+**Lista para revisión, NO cerrada, con la PARADA (c) por segunda vez.** Hecho y sellado: la
+apertura, D0 (el recuadro de ADR-0100 §2 y la frase de `CLAUDE.md`), D1 (enero de 2024 en la
+guardia, con sus tests y la comparación caso a caso con `main`), D2 (las velas M1 de enero de
+2024, sin (f)), el inventario del libro (sin (e)), la NOTA de ADR-0039 §1 dictada por el
+consultor, la lectura de fechas de Aleks (sin (g)), la entrada 2024-01 de `vistos.yaml` (kit
+check igual) y D6. Parado por (c): el lector no encuentra en el libro ni `backtesting-analytics`
+ni `analytics`, así que no hay huso medido (D3), ni declaración en `libros.yaml` (D4), ni lo de
+«Cuándo vale» (D5); decide el consultor («Lo que pide decidir al consultor»). Ninguna fila del
+libro se leyó, ningún resultado, ni el vídeo ni las siete capturas de Analytics se abrieron, y
+`src/` no se tocó.
 
 Rama lista para revisión, NO cerrada.

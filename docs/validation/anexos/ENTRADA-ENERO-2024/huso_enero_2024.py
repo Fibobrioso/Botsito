@@ -26,6 +26,13 @@ D3):
   veredictos: enero de 2026 (invierno, UTC), agosto de 2026 (UTC) y julio de 2026 (Europe/Madrid).
   Si el veredicto de un control no coincide con su huso declarado, el metodo no sirve y sale con
   codigo 3. El control con la herramienta de `main` sobre sus dias `dev` va fuera de este guion.
+- **La pestaña de cada libro, escrita antes de abrir** (ADR-0037 §5): la de enero de 2024 es
+  «analytics», su unica hoja (respuesta del consultor del 2026-11-29 a la PARADA (c), punto 1);
+  los controles de 2026 siguen con `PESTANA_OPERACIONES`.
+- **El mensaje del lector, tal cual** (desde el 2026-11-29): solo «no casa con ningun formato»
+  hace probar el formato siguiente; cualquier otro error del lector (la pestaña, la cabecera,
+  el XML) se dice con su mensaje y se sale con codigo 4. La primera version agrupaba todos los
+  errores como «formato» y dijo «no hay un unico formato» cuando lo que faltaba era la pestaña.
 - **Las columnas, antes que el formato.** El lector comprueba las cabeceras antes de leer ninguna
   fila y, si falta alguna de las pedidas, su mensaje nombra SOLO las esperadas que faltan: si es
   eso, se imprime y se sale con codigo 4 sin probar formatos (PARADA (c) del encargo).
@@ -56,6 +63,11 @@ LIBROS = {
 }
 # El tercer candidato, solo como dato (como en RELOJ-INVIERNO M1).
 TERCERO = "Etc/GMT-2"
+# La pestaña del libro de enero de 2024, escrita antes de abrir (ADR-0037 §5): su unica hoja, que
+# nombro Aleks el 2026-11-29 (respuesta del consultor del 2026-11-29 a la PARADA (c), punto 1).
+# Los libros de 2026 de los controles traen PESTANA_OPERACIONES.
+PESTANA_ENERO_2024 = "analytics"
+NO_CASA = "no casa con ningun formato"  # el unico error del lector que hace probar otro
 FALTAN_COLUMNAS = 4
 
 
@@ -102,26 +114,26 @@ def main(argv: list[str]) -> int:
             d += timedelta(days=1)
         return dias
 
-    def leer(libro: Path, dias: set[str], formato: str, huso: str) -> list[dict]:
+    def leer(libro: Path, dias: set[str], formato: str, huso: str, pestana: str) -> list[dict]:
         hipotesis = Declaracion(sha256_de(libro), (Lectura(formato, huso),))
         return filas_de_los_dias(
-            libro, dias, PESTANA_OPERACIONES, hpv.COLUMNAS, hipotesis, huso_de_los_dias=huso_dias
+            libro, dias, pestana, hpv.COLUMNAS, hipotesis, huso_de_los_dias=huso_dias
         )
 
-    def formato_de(libro: Path, dias: set[str]) -> str | None:
+    def formato_de(libro: Path, dias: set[str], pestana: str) -> str | None:
         """El formato que casa con TODAS las filas: se prueba cada uno del vocabulario. Un error
         del lector no dice ni valor ni posicion, asi que de aqui sale solo el nombre del formato.
-        Si lo que falla son las columnas, el mensaje del lector se dice tal cual y no hay
-        formato."""
+        Si lo que falla no es el formato (la pestaña, las columnas, el XML), el mensaje del
+        lector se dice tal cual y no hay formato."""
         validos = []
         for formato in FORMATOS:
             try:
-                leer(libro, dias, formato, "UTC")
+                leer(libro, dias, formato, "UTC", pestana)
             except LibroError as exc:
-                if "faltan las columnas" in str(exc):
-                    decir(f"PARADA (c): {exc}")
-                    return None
-                continue
+                if NO_CASA in str(exc):
+                    continue
+                decir(f"PARADA (c): {exc}")
+                return None
             validos.append(formato)
         decir(
             f"FORMATOS del vocabulario que casan con todas las filas: {len(validos)} de "
@@ -163,9 +175,10 @@ def main(argv: list[str]) -> int:
             return velas.get(int(a_minuto(instante)))
 
         decl = declarados.get(sha)
-        decir(f"\n== {mes}: libro {sha[:12]}...; dataset {ruta_m.stem}")
+        pestana = PESTANA_ENERO_2024 if mes == "2024-01" else PESTANA_OPERACIONES
+        decir(f"\n== {mes}: libro {sha[:12]}...; pestaña {pestana!r}; dataset {ruta_m.stem}")
         if decl is None:
-            formato, declarado = formato_de(libro, dias), None
+            formato, declarado = formato_de(libro, dias, pestana), None
             if formato is None:
                 codigo = FALTAN_COLUMNAS
                 continue
@@ -173,7 +186,7 @@ def main(argv: list[str]) -> int:
             (formato,) = {lec.formato for lec in decl.lecturas}
             (declarado,) = {lec.huso for lec in decl.lecturas}
         husos = (*criterio.husos, TERCERO)
-        lecturas = {h: leer(libro, dias, formato, h) for h in husos}
+        lecturas = {h: leer(libro, dias, formato, h, pestana) for h in husos}
         comp = hpv.comparables(lecturas, criterio.husos)
         cuenta = hpv.medir(comp.filas, vela_de, criterio)
         veredicto = hpv.decidir(cuenta, criterio)
