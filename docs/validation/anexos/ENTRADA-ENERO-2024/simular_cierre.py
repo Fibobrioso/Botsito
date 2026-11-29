@@ -20,18 +20,18 @@ F_ANTES = (
 )
 F_DESPUES = (
     "F17 (ADR-0099 §5; F17-HISTORIAL.md y F17-ORDENES.md, sin correr), pendiente; el backtest del "
-    "trader con costes (ADR-0100, R4.10): enero de 2024 en el corpus y en vistos.yaml, con la "
-    "guardia y sus velas, pero SIN DECLARAR, porque el lector no encuentra en su libro la pestaña "
-    "esperada (ENTRADA-ENERO-2024.md, PARADA c; decide el consultor); julio de 2024, pendiente."
+    "trader con costes (ADR-0100, R4.10): enero de 2024 entrado sin medir (ENTRADA-ENERO-2024.md: "
+    "libro en Europe/Madrid, pestaña Analytics; sin filas el 30 y el 31), julio de 2024 "
+    "pendiente, y §3 y §4, en la rama de julio con los dos meses."
 )
 R410_ANTES = "- **Hecho cuando:** su lectura de ADR-0100 §4, escrita.\n- **Estado:** ABIERTA."
 R410_DESPUES = (
     "- **Hecho cuando:** su lectura de ADR-0100 §4, escrita.\n"
-    "- **Estado:** ABIERTA. Enero de 2024 (`trabajo/entrada-enero-2024`, ENTRADA-ENERO-2024.md): "
-    "la guardia lo lee, sus velas M1 están, y su libro está en el corpus y en vistos.yaml, pero "
-    "sin declarar: el lector no encuentra ni `backtesting-analytics` ni `analytics` (PARADA c, "
-    "decide el consultor). Julio de 2024, pendiente, y con él §3 y §4 sobre los dos meses "
-    "(ADR-0100 §2, recuadro del 2026-11-28)."
+    "- **Estado:** ABIERTA. Enero de 2024 entrado sin medir (`trabajo/entrada-enero-2024`, "
+    "ENTRADA-ENERO-2024.md: guardia, velas, huso Europe/Madrid, declaración en libros.yaml y "
+    "vistos.yaml, y lo de «Cuándo vale» que sale del libro); julio de 2024, pendiente, y con él "
+    "§3 y §4 sobre los dos meses (ADR-0100 §2, recuadro del 2026-11-28), que tiene que pasar "
+    "la pestaña de cada libro desde lo declarado."
 )
 
 

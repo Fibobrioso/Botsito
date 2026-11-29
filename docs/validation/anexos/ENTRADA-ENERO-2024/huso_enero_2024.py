@@ -63,10 +63,12 @@ LIBROS = {
 }
 # El tercer candidato, solo como dato (como en RELOJ-INVIERNO M1).
 TERCERO = "Etc/GMT-2"
-# La pestaña del libro de enero de 2024, escrita antes de abrir (ADR-0037 §5): su unica hoja, que
-# nombro Aleks el 2026-11-29 (respuesta del consultor del 2026-11-29 a la PARADA (c), punto 1).
-# Los libros de 2026 de los controles traen PESTANA_OPERACIONES.
-PESTANA_ENERO_2024 = "analytics"
+# La pestaña del libro de enero de 2024, escrita antes de abrir (ADR-0037 §5): su unica hoja. Aleks
+# la nombro «analytics» el 2026-11-29 (respuesta del consultor del 2026-11-29, punto 1), el lector
+# no la encontro, y su nombre EXACTO, «Analytics», con mayuscula, sale del diagnostico autorizado
+# (estructura_enero_2024.txt; respuesta del consultor del 2026-11-29, 2.a, punto 1 (i)). Los libros
+# de 2026 de los controles traen PESTANA_OPERACIONES.
+PESTANA_ENERO_2024 = "Analytics"
 NO_CASA = "no casa con ningun formato"  # el unico error del lector que hace probar otro
 FALTAN_COLUMNAS = 4
 

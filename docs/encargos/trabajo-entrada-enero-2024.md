@@ -210,3 +210,30 @@ Dado por Aleks (consultor) el 2026-11-28. Copiado tal cual:
 > 4. D6 sigue igual: si Aleks te pega la respuesta del trader, la aplicas; si no, queda pendiente y ninguna medida de §3 se calcula sin ella (eso es de la rama de julio).
 >
 > Lo que sigue: la fila de HOLDOUT del día, vistos.yaml (3), D3, D4 (libros.yaml), D5, el revisor sobre lo nuevo, la CI por fix/ con el número de run, y el informe al día con «Para la orden de cierre». Termina con: «Rama lista para revisión, NO cerrada.»
+
+## Respuesta del consultor a la segunda PARADA (c) y a la segunda pasada del revisor (2026-11-29, 2.ª)
+
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> RESPUESTA DEL CONSULTOR (2026-11-29, 2.ª) a la segunda PARADA (c) y a la segunda pasada del revisor de trabajo/entrada-enero-2024. Cópiala tal cual al informe y aplícala punto por punto. Nada se escribe mientras corra un make check.
+>
+> 1. Diagnóstico de la pestaña, decisión del consultor:
+>    - Si el lector no encuentra ni «backtesting-analytics» ni «analytics», el problema puede no ser el nombre: el espacio de nombres del libro (un xlsx «Strict», que `_NS` no reconoce), la grafía exacta (mayúsculas o espacios que Excel no enseña) o la forma del fichero.
+>    - Este libro no tiene ningún día reservado (enero de 2024; la mínima y la máxima de dateStart que leyó Aleks, en el informe), y la restricción de ADR-0037 §5 de no enumerar es «contra un fichero que contenga días reservados». Por eso se autoriza, SOLO para este libro (sha 3e7c874f…62dc), un anexo de diagnóstico `estructura_enero_2024.py` que lee del zip SOLO `[Content_Types].xml` y `xl/workbook.xml` e imprime:
+>      - el espacio de nombres raíz de `workbook.xml`;
+>      - el número de elementos `sheet` y, para cada uno, su atributo `name` con `repr()` (para que se vean los espacios y las mayúsculas);
+>      - si existe `xl/worksheets/sheet1.xml` (sí o no);
+>      - si el `ContentType` del cuaderno es el de transitional o el de strict.
+>    - No abre `xl/worksheets/`, ni `sharedStrings.xml`, ni ningún otro miembro, y no imprime ninguna celda.
+>    - Comprueba dentro que el sha del fichero es el de este libro; si no, sale sin leer. Lo lanza Aleks con «!», y su salida va al anexo y a la fila de HOLDOUT del día.
+>    - Con la salida, sin preguntarme:
+>      - (i) si el espacio de nombres es el de siempre y hay una sola hoja cuyo nombre exacto difiere de «analytics» (mayúsculas o espacios), usa ese nombre exacto como `PESTANA_ENERO_2024`, dilo en el informe y sigue con D3, D4 y D5;
+>      - (ii) en cualquier otro caso (otro espacio de nombres, otro ContentType, más de una hoja, o un nombre que no es una variante de «analytics»), PARADA con la salida tal cual. No toques `src/` ni el libro, y propón las vías (que el lector acepte ese formato con su ADR en su propia rama; que el trader exporte otra vez desde FX Replay; otra que veas). Decido yo.
+>
+> 2. La segunda pasada del revisor:
+>    - a1: de acuerdo, el lector carga en memoria todas las celdas antes de filtrar por día. La frase corregida queda así: pedir un sábado garantiza que no se DEVUELVE ni se usa ningún valor de resultado, no que no se cargue. Aplícala en el informe y en el anexo de D5.
+>    - a2: de acuerdo, dilo.
+>    - a3: decido `visto_el: "2026-11-27"`. Es lo que se pide, la fecha a más tardar en que el trader ya lo había visto, y las fechas de modificación del vídeo y de las capturas (0.3) demuestran el 27. La `fuente` de la entrada añade «fechas de modificación de los ficheros entregados (ENTRADA-ENERO-2024.md, 0.3)», y el motivo sigue diciendo que se le entregó a Aleks el 2026-11-28. Si la entrada ya está commiteada con el 28, cámbiala en un commit nuevo con el trailer `Fuente: ADR-0100`. `kit check`, igual antes y después; si no, PARA.
+>    - a4, a5, a6 y b1: de acuerdo como los propones.
+>
+> 3. Lo demás sigue igual: el informe al día, el último commit sellado, la CI por fix/ con el número de run y «Para la orden de cierre». Termina con: «Rama lista para revisión, NO cerrada.»

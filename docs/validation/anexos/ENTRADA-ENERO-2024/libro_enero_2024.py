@@ -5,15 +5,20 @@ Con la declaracion ya escrita en `knowledge/corpus/libros.yaml` (D4), por el lec
 (`corpus.libro`), sobre las filas de los dias de enero de 2024 que devuelve el lector y sobre
 ninguna otra: fuera de esos dias no se cuenta nada (el lector no las devuelve ni las cuenta).
 
-La pestaña, escrita ANTES de abrir: «analytics», la unica hoja del libro (respuesta del consultor
-del 2026-11-29 a la PARADA (c), punto 1). Las dos lecturas, segun el punto 2 de esa respuesta:
+La pestaña, escrita ANTES de abrir: «Analytics», la unica hoja del libro, con su nombre exacto
+(estructura_enero_2024.txt; respuestas del consultor del 2026-11-29). Las dos lecturas, segun el
+punto 2 de la primera respuesta de ese dia:
 
 - **Las cabeceras.** Las seis columnas (`dateStart`, `side`, `entryPrice`, `initialSL`,
   `avgClosePrice` y `dateEnd`) se piden como CABECERAS ESPERADAS para UN SOLO dia sin
-  operaciones, el sabado 2024-01-06: el lector comprueba la cabecera antes de leer ninguna fila
-  y, si falta alguna, su mensaje nombra SOLO las esperadas que faltan (se sale con codigo 4). Si
-  aun asi devolviera filas de ese dia, de `avgClosePrice` y `dateEnd` no se mira ningun valor: se
-  quitan en cuanto el lector las devuelve, y solo se dice cuantas filas eran.
+  operaciones, el sabado 2024-01-06: el lector comprueba la cabecera y, si falta alguna, su
+  mensaje nombra SOLO las esperadas que faltan (se sale con codigo 4). **Pedir un sabado
+  garantiza que no se DEVUELVE ni se usa ningun valor de resultado, no que no se cargue**: el
+  lector parsea la hoja entera y convierte en diccionario las celdas de cada fila antes de
+  filtrar por dia (`src/botsito/corpus/libro.py`, `_fila_como_dict` antes del filtro; hallazgo a1
+  de la segunda pasada del revisor, aceptado por el consultor). Si devolviera filas de ese dia, de
+  `avgClosePrice` y `dateEnd` no se mira ningun valor: se quitan en cuanto el lector las devuelve,
+  y solo se dice cuantas filas eran.
 - **Las filas.** Para todos los dias de enero de 2024, SOLO `dateStart`, `side`, `entryPrice` e
   `initialSL`. Se cuentan: las filas; las que no traen `initialSL` (ADR-0100 §3: quedan fuera,
   contadas); las que traen un `side` que no es `buy` ni `sell`; las que traen un `entryPrice` que
@@ -41,15 +46,16 @@ from pathlib import Path
 
 # La ruta LITERAL y entera del libro (la guardia de Claude Code decide por ella).
 LIBRO = "corpus/Estrategia del trader/Material adicional de su operativa/Backtest enero 2024/backtesting-analytics_ENERO_2024.xlsx"  # noqa: E501
-# La pestaña, escrita antes de abrir (ADR-0037 §5): la unica hoja del libro, que nombro Aleks el
-# 2026-11-29 (respuesta del consultor del 2026-11-29 a la PARADA (c), punto 1). Los libros de 2026
-# traian PESTANA_OPERACIONES; este no la usa.
-PESTANA_ENERO_2024 = "analytics"
+# La pestaña, escrita antes de abrir (ADR-0037 §5): la unica hoja del libro, con su nombre EXACTO,
+# «Analytics», que sale del diagnostico autorizado (estructura_enero_2024.txt; respuesta del
+# consultor del 2026-11-29, 2.a, punto 1 (i)); Aleks la habia nombrado «analytics». Los libros de
+# 2026 traian PESTANA_OPERACIONES; este no la usa.
+PESTANA_ENERO_2024 = "Analytics"
 MES = "2024-01"
 CABECERAS_TODAS = ("dateStart", "side", "entryPrice", "initialSL", "avgClosePrice", "dateEnd")
 CABECERAS_LEIDAS = ("dateStart", "side", "entryPrice", "initialSL")
 SIN_VALOR = ("avgClosePrice", "dateEnd")  # columnas de resultado: solo se comprueba que existen
-DIA_SIN_OPERACIONES = "2024-01-06"  # sabado: para la cabecera, sin cargar valores
+DIA_SIN_OPERACIONES = "2024-01-06"  # sabado: la cabecera, sin devolver ni usar ningun valor
 LADOS = ("buy", "sell")
 FALTAN_COLUMNAS = 4
 
