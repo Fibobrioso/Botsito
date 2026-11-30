@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/video-enero-2024
+main
 
 ## Current Feature
-trabajo/video-enero-2024, EN CURSO: el vídeo del backtest de enero de 2024 con costes y el «Cuándo vale» de ADR-0100 §2 para enero (R4.10, NA:F), sin ninguna medida de §3. Encargo docs/encargos/trabajo-video-enero-2024.md; informe docs/validation/VIDEO-ENERO-2024.md.
+Ninguna abierta: trabajo/video-enero-2024 cerrada en main (stable/F39u-video-enero-2024). Lo siguiente, en la Next Action (F).
 
 ## Stable Main State
-9d89563f · merge de `trabajo/entrada-enero-2024` (tag `stable/F39t-entrada-enero-2024`), sobre `stable/F39s-vad-julio` (6e3e9665). Informe docs/validation/ENTRADA-ENERO-2024.md; el registro del cierre, al final de HISTORIA.
+cb38150b · merge de `trabajo/video-enero-2024` (tag `stable/F39u-video-enero-2024`), sobre `stable/F39t-entrada-enero-2024` (9d89563f). Informe docs/validation/VIDEO-ENERO-2024.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-9d89563f · merge trabajo/entrada-enero-2024: enero de 2024 del backtest con costes entra sin medir (guardia, velas, huso Europe/Madrid y declaración) · tag stable/F39t-entrada-enero-2024
+cb38150b · merge trabajo/video-enero-2024: v22 registrado sin voz, el vídeo de voz de enero de 2024 por su rama, y el traslado del corpus a D: con su acta · tag stable/F39u-video-enero-2024
 
 ## Tests Currently Passing
 2251 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
