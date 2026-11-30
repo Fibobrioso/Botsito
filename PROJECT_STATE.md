@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/voz-enero-2024
 
 ## Current Feature
-Ninguna abierta: trabajo/video-enero-2024 cerrada en main (stable/F39u-video-enero-2024). Lo siguiente, en la Next Action (F).
+trabajo/voz-enero-2024, EN CURSO: el vídeo de voz del trader sobre enero de 2024 (v23) y el «Cuándo vale» de ADR-0100 §2 para enero (R4.10, NA:F), sin medidas de §3. Encargo docs/encargos/trabajo-voz-enero-2024.md; informe docs/validation/VOZ-ENERO-2024.md.
 
 ## Stable Main State
 cb38150b · merge de `trabajo/video-enero-2024` (tag `stable/F39u-video-enero-2024`), sobre `stable/F39t-entrada-enero-2024` (9d89563f). Informe docs/validation/VIDEO-ENERO-2024.md; el registro del cierre, al final de HISTORIA.
@@ -169,8 +169,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 89 (2026-11-29).
+— ninguna desde el Archivo 90 (2026-11-30).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 89 (2026-11-29).
+— ninguna desde el Archivo 90 (2026-11-30).
