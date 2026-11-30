@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/video-enero-2024
 
 ## Current Feature
-Ninguna abierta: trabajo/entrada-enero-2024 cerrada en main (stable/F39t-entrada-enero-2024). Lo siguiente, en la Next Action (F).
+trabajo/video-enero-2024, EN CURSO: el vídeo del backtest de enero de 2024 con costes y el «Cuándo vale» de ADR-0100 §2 para enero (R4.10, NA:F), sin ninguna medida de §3. Encargo docs/encargos/trabajo-video-enero-2024.md; informe docs/validation/VIDEO-ENERO-2024.md.
 
 ## Stable Main State
 9d89563f · merge de `trabajo/entrada-enero-2024` (tag `stable/F39t-entrada-enero-2024`), sobre `stable/F39s-vad-julio` (6e3e9665). Informe docs/validation/ENTRADA-ENERO-2024.md; el registro del cierre, al final de HISTORIA.
@@ -168,8 +168,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 88 (2026-11-28).
+— ninguna desde el Archivo 89 (2026-11-29).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 88 (2026-11-28).
+— ninguna desde el Archivo 89 (2026-11-29).
