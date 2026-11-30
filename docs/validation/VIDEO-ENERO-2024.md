@@ -32,3 +32,12 @@ letra F de la Next Action).
     R_SIN_ABRIR, y la imagen inventada, con R_CAPTURA, por la ruta del repo y por la de D:.
 - La rama abre el 2026-11-29, así que la declaración del traslado va en la fila de hoy de
   `HOLDOUT-EXPOSICIONES.md`, sin «tarde».
+
+## D0. La rama, dicha en el ADR (commit propio, antes de leer nada de enero de 2024)
+
+- **ADR-0100 §2**: un RECUADRO nuevo del 2026-11-29 al final de §2, después del recuadro del
+  2026-11-28, con el texto del encargo tal cual. El cuerpo y el recuadro anterior no se tocan.
+- **`CLAUDE.md`**: la frase que nombra las ramas de entrada de los meses de 2024 (`:163-167`)
+  añade «y recuadro del 2026-11-29: y la del vídeo de enero de 2024, sin medidas».
+- **Lo que no se toca**: «Impacto» de ADR-0100 y el `entra` de `docs/plan/PREMISA-COSTES.yaml`,
+  que está fijado por su sha256, siguen diciendo dos ramas. Manda el recuadro, como en F39t.

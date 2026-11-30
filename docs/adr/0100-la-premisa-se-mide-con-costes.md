@@ -96,6 +96,15 @@ C (ADR-0099 §7); ese ADR lo decide Aleks.
 > Ninguna cifra de §3 se calcula antes de tener los dos meses. Decisión del consultor del
 > 2026-11-28: así, un problema del libro de enero se sabe antes de que el trader acabe julio.
 
+> **RECUADRO (2026-11-29, `trabajo/video-enero-2024`; el cuerpo y el recuadro anterior no se
+> tocan).** El vídeo de enero de 2024 entra por su propia rama, trabajo/video-enero-2024: ingesta,
+> transcripción y el "Cuándo vale" de enero (los días grabados frente al libro, con dateStart, side,
+> entryPrice e initialSL, y las condiciones), sin ninguna cifra de §3. El vídeo enseña resultados de
+> operaciones de enero de 2024; esta rama los ve, no los copia ni los usa, y nada de lo commiteado
+> los lleva, salvo lo que ADR-0021 §2 obligue a declarar en HOLDOUT-EXPOSICIONES. Como
+> PREMISA-COSTES.yaml está fijado por su sha256, verlos no mueve ninguna cifra ni ninguna lectura de
+> §4. Decisión del consultor del 2026-11-29, con la de Aleks de ordenar la rama.
+
 ### 3. El backtest del trader: las dos medidas
 
 Por operación, con la entrada, el stop inicial y el precio de salida del libro:
