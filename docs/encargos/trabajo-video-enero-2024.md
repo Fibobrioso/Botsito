@@ -169,3 +169,44 @@ Dado por Aleks (consultor) el 2026-11-29. Copiado tal cual:
 > - si hace falta retranscribir;
 > - cualquier desviación.
 > Termina con «Rama lista para revisión, NO cerrada». No se cierra nada sin la orden de Aleks.
+
+## Respuesta del consultor: v22 sin voz (2026-11-30), tal cual
+
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> RESPUESTA DEL CONSULTOR (2026-11-30): v22 NO TIENE VOZ. Sustituye a la respuesta a la PARADA 1 si te llegó, y a la orden de parar F2 y F3. Cópiala tal cual al informe, en una sección «Respuesta del consultor: v22 sin voz», y aplícala punto por punto.
+>
+> 0. LO QUE OYÓ ALEKS (2026-11-30, hacia las 09:15 de Lima): en v22 solo suena música de fondo en todo el vídeo; la voz del trader, solo en los primeros segundos. Va al informe con esa fecha y hora, como lo oído por Aleks. Aleks te dirá si miró la pantalla mientras escuchaba; lo que diga va también a la fila de HOLDOUT de hoy.
+>    - La transcripción registrada de v22 es texto del ASR sobre música, no palabras del trader. No localiza nada (ADR-0038) y no es evidencia.
+>    - F2, F3, F4 y F5 quedan parados en esta rama. No abras ningún fotograma más. Dime cuántos abriste, en qué instantes, con qué los localizaste y qué viste, sin resultados ni precios, y decláralos en la fila de HOLDOUT de hoy.
+>
+> 1. LA DECISIÓN DE ALEKS (2026-11-30). ADR-0100 §2 pone entre las condiciones «graba en vídeo y con su voz las sesiones enteras», y «Cuándo vale» pide que se vean. Para enero de 2024 se cumple así:
+>    - El trader grabará un vídeo aparte, de alrededor de una hora, que comenta encima de su grabación original:
+>      · v22 en pantalla, con el contador de tiempo a la vista;
+>      · día por día y sin saltarse ninguno;
+>      · cada operación con su día, su hora y su dirección, y los descartes con su porqué;
+>      · sin decir resultados;
+>      · al principio, la configuración de la sesión (spread y comisión), sin el panel del saldo.
+>    - Ese vídeo entra por su propia rama, trabajo/voz-enero-2024, y solo sirve para dos cosas: localizar instantes de v22 (con su voz y el contador a la vista) y comprobar el «Cuándo vale» de enero (el libro completo y las condiciones).
+>    - Se graba después de la sesión y sabiendo los resultados, así que no es evidencia de reglas: ningún ítem de evidencia ni ningún fb- sale de él.
+>    - Julio de 2024 se grabará con voz en directo, como pide el ADR.
+>    Escríbelo en un RECUADRO nuevo al final de ADR-0100 §2, con fecha 2026-11-30, que diga que es decisión de Aleks. No toques el cuerpo ni los recuadros anteriores. Si el recuadro del 2026-11-29 lleva la frase «siguen diciendo dos ramas», corrígela allí mismo, porque aún no está en main: «Impacto» y el `entra` de PREMISA-COSTES.yaml dicen una sola rama. La frase de CLAUDE.md que nombra las ramas de entrada añade «y la de la voz de enero de 2024, que solo localiza y comprueba». Todo en un commit propio, con su make check.
+>
+> 2. v22 EN fuentes.yaml. La naturaleza de v22 dice, con hechos y sin «provisional»:
+>    - es el backtest de enero de 2024 con costes, sin voz: solo música de fondo, y la voz del trader solo en los primeros segundos (escuchado por Aleks el 2026-11-30);
+>    - su transcripción es del ASR sobre música y no se cita ni localiza;
+>    - los días y las operaciones se comprueban con el vídeo de voz de trabajo/voz-enero-2024.
+>    Y una línea de Technical Debt para PROJECT_STATE en el cierre: «la transcripción de v22 es texto del ASR sobre música; kb find y transcript show la devuelven; no se cita ni localiza (fuentes.yaml, v22)». Antes de proponerla, mide si kb find devuelve segmentos de v22, solo el recuento y sin texto.
+>
+> 3. LA RAMA SE CIERRA CON LO QUE TIENE: la apertura, el acta del traslado, D0, la fase 0, F1 (v22 registrado, su transcripción y sus 10 980 fotogramas) y lo de los puntos 1 y 2. F2 a F5 pasan a trabajo/voz-enero-2024.
+>    En el informe, las propuestas para la orden de cierre, comprobadas en un clon contra tests/unit/test_hoja_de_ruta.py y los tests de PROJECT_STATE (como F39t):
+>    - El texto de F: enero de 2024 entrado y con su vídeo registrado sin voz; el vídeo de voz (alrededor de una hora, sobre la grabación original) entra por trabajo/voz-enero-2024; julio de 2024, pendiente, con voz en directo.
+>    - El Estado de R4.10, con lo mismo.
+>    - G.8 HECHA, con el acta del anexo como fuente.
+>    - La línea de Technical Debt del punto 2 y las que salgan.
+>    - Para ERRORES-RECURRENTES, como «Error del consultor, apuntado también»:
+>      (a) la regla de huecos de F1, sin la condición de volumen y sin medir el fondo; repite la lección (a) de VAD-JULIO. Lección: antes de fijar un umbral sobre el audio de un vídeo nuevo, se mide su fondo con un control del mismo vídeo;
+>      (b) la frase de D0 «siguen diciendo dos ramas», contraria a lo que dijo el auditor del consultor. Lección: lo que corrige un auditor se copia tal cual;
+>      (c) ni el encargo de entrada-enero-2024 ni este pidieron que alguien escuchara un minuto del vídeo antes de transcribirlo, y una hora de GPU y un día de rama se fueron en un vídeo sin voz. Lección: al recibir un vídeo de backtest, Aleks escucha un minuto, solo el audio, antes de su rama.
+>
+> 4. AL TERMINAR: make check sellado en cada commit; el revisor con el alcance de esta respuesta y del encargo, sobre todo que nada commiteado lleve resultados, precios ni texto de la transcripción de v22; su informe tal cual al final del tuyo. Termina con «Rama lista para revisión, NO cerrada».
