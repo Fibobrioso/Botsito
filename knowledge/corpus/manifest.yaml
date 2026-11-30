@@ -29,6 +29,10 @@ ficheros:
   papel: material_adicional
   ruta: Material adicional de su operativa/Backtest Julio 2026/backtesting-analytics_JULIO_2026.xlsx
   sha256: a8cb4ef47faaccee4d0f35adb13da9001abd241a10a3ab810acc33986b41f49f
+- bytes: 16940
+  papel: material_adicional
+  ruta: Material adicional de su operativa/Backtest enero 2024/backtesting-analytics_ENERO_2024.xlsx
+  sha256: 3e7c874f8a731a442cc4dac2506131aabf416a98aabdaa0b8f4dccc46c2762dc
 - bytes: 96567
   papel: material_adicional
   ruta: Material adicional de su operativa/Backtest marzo 2026/aaaaa.jpeg
@@ -2314,8 +2318,8 @@ resumen:
     bytes: 117626282
     ficheros: 477
   material_adicional:
-    bytes: 9436152
-    ficheros: 84
+    bytes: 9453092
+    ficheros: 85
   video_original:
     bytes: 98507386788
     ficheros: 21

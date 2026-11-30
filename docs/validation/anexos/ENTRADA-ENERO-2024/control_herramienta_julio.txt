@@ -1,0 +1,9 @@
+LIBRO: a8cb4ef47faa... formato 'AAAA-MM-DD HH:MM:SS'
+CRITERIO: knowledge/corpus/criterio_huso.yaml (margen 2 puntos; decide >= 0.90 y el otro <= 0.50)
+DATASETS: eurusd-m1-2026-07-aa162170
+DIAS dev: 13
+FILAS comparables: 72; sin entrada numerica: 0; descartadas por frontera de dia: no
+UTC: 5/72 = 6.9 %
+Europe/Madrid: 71/72 = 98.6 %
+== VEREDICTO (ADR-0039 §5): Europe/Madrid
+== CONTROL: declarado Europe/Madrid -> COINCIDE

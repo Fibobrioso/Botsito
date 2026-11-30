@@ -81,3 +81,24 @@ libros:
       herramienta de main sobre sus dias dev, igual.
     declarado_el: "2026-10-13"
     fuente: [ADR-0039]
+  "3e7c874f8a731a442cc4dac2506131aabf416a98aabdaa0b8f4dccc46c2762dc":
+    fichero: "Material adicional de su operativa/Backtest enero 2024/backtesting-analytics_ENERO_2024.xlsx"
+    lecturas:
+      - formato: "AAAA/MM/DD HH:MM:SS"
+        huso: Europe/Madrid
+    medida: >-
+      Velas, 2026-11-29 (ENTRADA-ENERO-2024 §D3, anexo huso_enero_2024.py, que repite el de
+      julio con la raiz por argumento y las velas solo del dataset del mes, eurusd-m1-2024-01-ee022c0a),
+      sobre TODAS las filas del mes, porque enero de 2024 no tiene ningun dia en ninguna particion
+      (casos_ocultos y casos_reservados, 0) ni esta en meses_reservados.yaml: entrada dentro de la
+      M1 +-2 puntos, Europe/Madrid 87 de 93 (93,5 %), UTC 9 de 93 (9,7 %); Etc/GMT-2, solo como dato,
+      3 de 93; ninguna fila sin vela. El formato es el unico del vocabulario que casa con todas las
+      filas. Controles con el mismo metodo y umbral: enero de 2026 (UTC 100 % / Europe/Madrid 3,4 %),
+      agosto de 2026 (UTC 100 % / 2,1 %) y julio de 2026 (Europe/Madrid 98,6 % / UTC 6,9 %), y con la
+      herramienta de main sobre sus dias dev, iguales. Pestaña: Analytics (unica hoja; Aleks la
+      nombro analytics el 2026-11-29 y su nombre exacto, con mayuscula, sale del diagnostico de
+      estructura autorizado por el consultor; los libros de 2026 traian backtesting-analytics). Es el
+      backtest con costes de ADR-0100, construccion para la premisa; el nombre del fichero es el
+      original, sin renombrar.
+    declarado_el: "2026-11-29"
+    fuente: [ADR-0039, ADR-0100]

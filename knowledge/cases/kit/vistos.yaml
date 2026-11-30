@@ -99,4 +99,27 @@ meses:
     # de la sesion 1 da la salida IDENTICA antes y despues. Y septiembre no lo ha sorteado ningun
     # paquete del kit, asi que no hay reproduccion que romper.
     visto_el: "2026-09-19"
+  - mes: "2024-01"
+    motivo: backtest con costes de enero de 2024 que el trader hizo para ADR-0100 (disparador b)
+    fuente:
+      - a4b47d27
+      - ADR-0100
+      - "entregado por el trader a Aleks el 2026-11-28; sin captura en el corpus"
+      - "nombres y metadatos de los ficheros entregados: las capturas, 'WhatsApp Image 2026-11-27
+        at ...', y el video, '2026-11-27 17-43-40.mp4' con creation_time 2026-11-27T16:43:40Z
+        (ENTRADA-ENERO-2024.md, 0.3)"
+    # a4b47d27 es el commit que mete el libro en el inventario del corpus (corpus/ esta fuera de
+    # git), como 5c9fcc3 para septiembre. Entra sin esperar a declarar el libro (respuesta del
+    # consultor del 2026-11-29, punto 3): no depende de leerlo, y sin ella un `kit build` nuevo
+    # meteria enero de 2024 en su universo, porque sus velas M1 ya estan en data/manifests/.
+    # `kit check` del unico paquete da la misma salida antes y despues (ENTRADA-ENERO-2024.md).
+    #
+    # CORREGIDA EL 2026-11-29 (hallazgo a3 de la segunda pasada del revisor; decision del
+    # consultor del 2026-11-29, 2.a, punto 2): `visto_el` decia 2026-11-28, la fecha de la ENTREGA,
+    # y el material demuestra el 27. El consultor lo atribuyo a «las fechas de modificacion de los
+    # ficheros entregados», y la medida lo contradice: en 0.3 se modificaron el 2026-11-28 (por que,
+    # no esta medido). Lo que demuestra el 27 son sus NOMBRES y el creation_time del
+    # video, y eso es lo que cita la `fuente`. Ningun paquete del kit usa esta entrada: `kit check`,
+    # la misma salida antes y despues.
+    visto_el: "2026-11-27"
 dias: []

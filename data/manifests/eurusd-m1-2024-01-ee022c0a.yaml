@@ -1,0 +1,52 @@
+# GENERADO por `botsito data download`. INMUTABLE: no editar; un cambio es otro dataset.
+dataset_id: eurusd-m1-2024-01-ee022c0a
+decodificador_version: 1
+descargado_el: '2026-11-28'
+desde: '2024-01-01'
+dias:
+  ausentes: []
+  descartadas_dentro_de_sesion: 108
+  descartadas_planas_sin_volumen: 12952
+  presentes: 31
+  registros: 44640
+  sin_datos:
+  - '2024-01-06'
+  - '2024-01-13'
+  - '2024-01-20'
+  - '2024-01-27'
+  velas: 31688
+  volumen_cero_no_planas: 0
+escala: 100000
+escala_volumen: 1000
+ficheros:
+- bytes: 1668474
+  filas: 31688
+  primera: 2024-01-01T22:00Z
+  ruta: ohlc/eurusd-m1-2024-01-ee022c0a/EURUSD_M1_2024-01.csv
+  sha256: 062520eed34845d9713a2c512ae8bb71f53dd1b820934a31b0afbb9c67be7a4f
+  ultima: 2024-01-31T23:59Z
+filtro_planas: 1
+generado_por: f30c8e08
+hasta: '2024-01-31'
+huecos:
+  mayores:
+  - desde: 2024-01-05T22:00Z
+    hasta: 2024-01-07T22:04Z
+    minutos: 2884
+  - desde: 2024-01-12T22:00Z
+    hasta: 2024-01-14T22:00Z
+    minutos: 2880
+  - desde: 2024-01-19T22:00Z
+    hasta: 2024-01-21T22:00Z
+    minutos: 2880
+  - desde: 2024-01-26T22:00Z
+    hasta: 2024-01-28T22:00Z
+    minutos: 2880
+  menores_de_60_min: 92
+huso_datos: UTC
+periodo_min: 1
+proveedor: dukascopy
+schema_version: 1
+simbolo: EURUSD
+simbolo_proveedor: EURUSD
+tipo_precio: BID

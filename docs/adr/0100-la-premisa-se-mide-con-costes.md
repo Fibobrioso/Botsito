@@ -90,6 +90,12 @@ C (ADR-0099 §7); ese ADR lo decide Aleks.
   esa rama; si el trader los enseña por su cuenta, se declara el mismo día y la lectura sigue siendo
   la de aquí.
 
+> **RECUADRO (2026-11-28, `trabajo/entrada-enero-2024`; el cuerpo no se toca).** El backtest entra
+> en dos ramas. La de enero de 2024 aplica "Cómo entra" a enero y no mide nada. La de julio de 2024
+> aplica "Cómo entra" a julio y §3 y §4 a los dos meses, con el libro de enero ya declarado.
+> Ninguna cifra de §3 se calcula antes de tener los dos meses. Decisión del consultor del
+> 2026-11-28: así, un problema del libro de enero se sabe antes de que el trader acabe julio.
+
 ### 3. El backtest del trader: las dos medidas
 
 Por operación, con la entrada, el stop inicial y el precio de salida del libro:

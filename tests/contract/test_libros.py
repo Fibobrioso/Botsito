@@ -163,7 +163,10 @@ def test_el_registro_real_declara_enero_mayo_julio_agosto_y_abril_y_nada_mas() -
     2026-10-06, medido por velas (docs/validation/RELOJ-INVIERNO.md, M1): UTC, en el formato de
     agosto y abril. Julio entra el 2026-10-13 (docs/validation/ENTRADA-JULIO.md §3.b): el primer
     libro en Europe/Madrid, con el formato de mayo. Su fichero se llama con guiones bajos, asi que
-    el mes se lee del NOMBRE del fichero, la palabra en mayusculas."""
+    el mes se lee del NOMBRE del fichero, la palabra en mayusculas. Desde
+    `trabajo/entrada-enero-2024` (2026-11-29, ENTRADA-ENERO-2024.md §D3) entra ENERO DE 2024, el
+    backtest con costes de ADR-0100: Europe/Madrid, en el formato de enero de 2026. Hay dos
+    «ENERO», asi que el mes se lee con su AÑO."""
     libros = cargar_libros(REAL)
     manifiesto = yaml.safe_load(
         (REAL / "knowledge/corpus/manifest.yaml").read_text(encoding="utf-8")
@@ -171,15 +174,24 @@ def test_el_registro_real_declara_enero_mayo_julio_agosto_y_abril_y_nada_mas() -
     por_sha = {f["sha256"]: f["ruta"] for f in manifiesto["ficheros"]}
 
     def mes(sha: str) -> str:
-        m = re.search(r"[A-Z]{4,}", Path(por_sha[sha]).name)
+        m = re.search(r"([A-Z]{4,})\D{0,3}(\d{4})", Path(por_sha[sha]).name)
         assert m is not None, por_sha[sha]
-        return m.group(0)
+        return f"{m.group(1)} {m.group(2)}"
 
-    assert sorted(mes(s) for s in libros) == ["ABRIL", "AGOSTO", "ENERO", "JULIO", "MAYO"]
+    assert sorted(mes(s) for s in libros) == [
+        "ABRIL 2026",
+        "AGOSTO 2026",
+        "ENERO 2024",
+        "ENERO 2026",
+        "JULIO 2026",
+        "MAYO 2026",
+    ]
     formatos = {mes(s): d.lecturas for s, d in libros.items()}
-    assert [(le.formato, le.huso) for le in formatos["MAYO"]] == [(NUEVO, "UTC")]
-    assert [(le.formato, le.huso) for le in formatos["ENERO"]] == [("AAAA/MM/DD HH:MM:SS", "UTC")]
-    assert [(le.formato, le.huso) for le in formatos["JULIO"]] == [(NUEVO, "Europe/Madrid")]
+    viejo = "AAAA/MM/DD HH:MM:SS"
+    assert [(le.formato, le.huso) for le in formatos["MAYO 2026"]] == [(NUEVO, "UTC")]
+    assert [(le.formato, le.huso) for le in formatos["ENERO 2026"]] == [(viejo, "UTC")]
+    assert [(le.formato, le.huso) for le in formatos["JULIO 2026"]] == [(NUEVO, "Europe/Madrid")]
+    assert [(le.formato, le.huso) for le in formatos["ENERO 2024"]] == [(viejo, "Europe/Madrid")]
 
 
 @pytest.mark.contract

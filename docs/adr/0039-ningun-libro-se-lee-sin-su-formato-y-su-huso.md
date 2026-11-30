@@ -36,6 +36,13 @@ phase: post-F14 (rama `trabajo/mayo-dev-ingerido`)
    > no se sortea: el tramo hace falta para el reparto dev-visto (ADR-0042), que también exige
    > el libro declarado.
 
+   > **NOTA del 2026-11-28 (ADR-0100 §2 y su recuadro del 2026-11-28; decisión del consultor; no
+   > reescribe el cuerpo).** La excepción de arriba se extiende a los libros del backtest con
+   > costes del trader, enero y julio de 2024: Aleks lee solo su columna de fechas (la mínima y la
+   > máxima de `dateStart`), una vez y antes de declarar el libro, para comprobar que no trae días
+   > de otros meses (ADR-0037), y lo declara el mismo día en `HOLDOUT-EXPOSICIONES.md`. Estos meses
+   > no se sortean.
+
 2. **Los formatos salen de un vocabulario cerrado** (`corpus.libros.FORMATOS`), hoy de dos:
    `AAAA/MM/DD HH:MM:SS` y `AAAA-MM-DD HH:MM:SS`. No hay DD/MM ni MM/DD: el orden de un formato con
    día y mes intercambiables no se ha demostrado en ningún libro. Un formato nuevo entra en el

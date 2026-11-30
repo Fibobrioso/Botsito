@@ -1,0 +1,10 @@
+LIBRO: 3e7c874f8a73...; pestaña 'Analytics'; lecturas declaradas: [('AAAA/MM/DD HH:MM:SS', 'Europe/Madrid')]
+COLUMNAS esperadas, las seis presentes: ['dateStart', 'side', 'entryPrice', 'initialSL', 'avgClosePrice', 'dateEnd'], pedidas solo para el 2024-01-06 (sabado; filas de ese dia: 0; de ['avgClosePrice', 'dateEnd'] no se mira ningun valor)
+DIAS pedidos: los 31 de enero de 2024, en Europe/Madrid (huso_operativa), con ['dateStart', 'side', 'entryPrice', 'initialSL']
+FILAS devueltas por el lector: 93 (las de dateStart vacio, saltadas sin contar por el lector, no estan)
+sin initialSL: 0
+con side que no es buy ni sell: 0
+con entryPrice que no es un numero: 0
+filas en sabado o domingo: 0
+DIAS laborables de enero de 2024: 23; con al menos una fila: 20; sin ninguna: 3
+sin ninguna fila: 2024-01-01, 2024-01-30, 2024-01-31

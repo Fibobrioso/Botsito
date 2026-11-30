@@ -142,7 +142,8 @@ def test_la_politica_lee_los_repartos_las_sesiones_y_los_meses(g: ModuleType, re
         "caso-eurusd-2026-09-02": "fidelidad-1",
     }
     assert p.sesiones_en_cuarentena == {"v7", "v9"}  # v6 queda fuera: leida antes, dia retirado
-    assert p.meses_legibles == {"2026-01", "2026-04", "2026-07", "2026-08"}
+    # 2024-01 desde `trabajo/entrada-enero-2024` (ADR-0100 §2)
+    assert p.meses_legibles == {"2026-01", "2026-04", "2026-07", "2026-08", "2024-01"}
 
 
 def test_contra_el_repo_real_ve_lo_mismo_que_el_codigo(g: ModuleType) -> None:
@@ -162,7 +163,8 @@ def test_contra_el_repo_real_ve_lo_mismo_que_el_codigo(g: ModuleType) -> None:
         "v20",
         "v21",
     }
-    assert p.meses_legibles == {"2026-01", "2026-04", "2026-07", "2026-08"}
+    # 2024-01 desde `trabajo/entrada-enero-2024` (ADR-0100 §2): sin ningun dia reservado
+    assert p.meses_legibles == {"2026-01", "2026-04", "2026-07", "2026-08", "2024-01"}
     assert p.meses_reservados >= {"2026-05", "2026-09"}
 
 
@@ -260,6 +262,86 @@ def test_julio_se_lee_y_lo_demas_sigue_cerrado(
     assert _regla(g, repo, libro) == g.R_LIBRO
 
 
+ENERO_2024 = f"{MATERIAL}/Backtest enero 2024"
+# Lo que sigue cerrado con enero de 2024 abierto: julio de 2024 (entra en su rama), en las dos
+# grafias, y febrero y marzo de 2026 y diciembre de 2025.
+CERRADOS_CON_ENERO_2024 = (
+    f"{MATERIAL}/Backtest julio 2024/backtesting-analytics JULIO 2024.xlsx",
+    f"{MATERIAL}/Backtest Julio 2024/backtesting-analytics_JULIO_2024.xlsx",
+    *OTROS_MESES,
+)
+
+
+def test_enero_de_2024_se_lee_y_lo_demas_sigue_cerrado(
+    g: ModuleType, repo: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """`trabajo/entrada-enero-2024` (ADR-0100 §2): enero de 2024 entra en la lista de meses
+    legibles. Con la grafia REAL del libro (guiones bajos, `backtesting-analytics_ENERO_2024.xlsx`)
+    y con la de la matriz (espacios). Los dos sentidos, cada uno roto a proposito: el libro se lee
+    y su carpeta deja de cerrarse (sin 2024-01 en la lista vuelven a R_SIN_ABRIR, y con un dia de
+    enero de 2024 reservado, a R_LIBRO); las imagenes de la carpeta siguen en R_CAPTURA (sin su
+    extension se abririan); julio de 2024, febrero y marzo de 2026 y diciembre de 2025 siguen
+    cerrados (con ellos en la lista se abririan)."""
+    libros = (
+        f"{ENERO_2024}/backtesting-analytics_ENERO_2024.xlsx",
+        f"{ENERO_2024}/backtesting-analytics ENERO 2024.xlsx",
+    )
+    otro = f"{ENERO_2024}/grabacion.mp4"  # lo que no es libro ni imagen: lo decide la carpeta
+    fotos = (
+        f"{ENERO_2024}/WhatsApp Image 2026-11-27 at 8.16.38 PM.jpeg",
+        f"{ENERO_2024}/captura.png",
+    )
+    for rel in (*libros, otro, *fotos, *CERRADOS_CON_ENERO_2024):
+        _escribir(repo, rel)
+    p = g.Politica(repo)
+    assert {p.mes_de(r.rsplit("/", 1)[-1].lower()) for r in libros} == {"2024-01"}
+    assert p.mes_de("backtest enero 2024") == "2024-01"
+    for rel in (*libros, otro):
+        assert _decide(g, repo, "Read", file_path=str(repo / rel)) is None, rel
+        assert _bash(g, repo, f'cat "{rel}"') is None, rel
+    assert p.motivo_carpeta_backtest(str(repo / ENERO_2024)) is None
+    for rel in fotos:
+        assert _regla(g, repo, rel) == g.R_CAPTURA, rel
+        assert _bash(g, repo, f'cat "{rel}"') is not None, rel
+        assert _bash(g, repo, f'sha256sum "{rel}"') is None, rel
+    for rel in CERRADOS_CON_ENERO_2024:
+        assert _regla(g, repo, rel) == g.R_SIN_ABRIR, rel
+        assert _bash(g, repo, f'cat "{rel}"') is not None, rel
+    # Roto a proposito (1): sin 2024-01 en la lista, el libro y la carpeta vuelven a cerrarse.
+    monkeypatch.setattr(
+        g, "MESES_DE_DESARROLLO", tuple(m for m in g.MESES_DE_DESARROLLO if m != "2024-01")
+    )
+    for rel in (*libros, otro):
+        assert _regla(g, repo, rel) == g.R_SIN_ABRIR, rel
+    assert g.Politica(repo).motivo_carpeta_backtest(str(repo / ENERO_2024)) == g.R_SIN_ABRIR
+    monkeypatch.undo()
+    # Roto a proposito (2), el otro sentido: con julio de 2024 y los demas en la lista, sus libros
+    # se abririan; la comprobacion de arriba lo veria.
+    monkeypatch.setattr(
+        g,
+        "MESES_DE_DESARROLLO",
+        (*g.MESES_DE_DESARROLLO, "2024-07", "2026-02", "2026-03", "2025-12"),
+    )
+    for rel in CERRADOS_CON_ENERO_2024:
+        assert _regla(g, repo, rel) is None, rel
+    monkeypatch.undo()
+    # Roto a proposito (3): sin sus extensiones en EXT_IMAGEN, las fotos de enero se abririan.
+    monkeypatch.setattr(g, "EXT_IMAGEN", (".gif",))
+    for rel in fotos:
+        assert _regla(g, repo, rel) is None, rel
+    monkeypatch.undo()
+    # Roto a proposito (4): un dia de enero de 2024 en una particion reservada cierra el mes
+    # entero, el libro y la carpeta (la fecha es inventada: ningun dia de 2024 esta reservado).
+    _escribir(
+        repo,
+        "knowledge/cases/visto/2024-01/particiones.yaml",
+        "asignacion:\n  caso-eurusd-2024-01-09: holdout-2\n",
+    )
+    for rel in libros:
+        assert _regla(g, repo, rel) == g.R_LIBRO, rel
+    assert g.Politica(repo).motivo_carpeta_backtest(str(repo / ENERO_2024)) == g.R_LIBRO
+
+
 # ------------------------------------------------------------ Fase 4: lo que pide el encargo
 @pytest.mark.parametrize(
     "rel",
@@ -350,6 +432,13 @@ def test_lo_indecidible_que_no_puede_leer_nada_pasa(g: ModuleType, repo: Path) -
             f"{MATERIAL}/Backtest diciembre 2025/backtesting-analytics DICIEMBRE 2025.xlsx",
             "R_SIN_ABRIR",
         ),
+        # `trabajo/entrada-enero-2024`: las imagenes de enero de 2024 no se abren, y julio de
+        # 2024 sigue sin abrir hasta su rama.
+        (
+            f"{MATERIAL}/Backtest enero 2024/WhatsApp Image 2026-11-27 at 8.16.38 PM.jpeg",
+            "R_CAPTURA",
+        ),
+        (f"{MATERIAL}/Backtest julio 2024/backtesting-analytics_JULIO_2024.xlsx", "R_SIN_ABRIR"),
     ],
 )
 def test_cada_bloqueo_cita_su_regla_en_el_repo_real(g: ModuleType, rel: str, regla: str) -> None:
@@ -360,6 +449,9 @@ def test_cada_bloqueo_cita_su_regla_en_el_repo_real(g: ModuleType, rel: str, reg
 
 
 _NOMBRES_DE_MES = {
+    # Los dos meses del backtest con costes de ADR-0100 (`trabajo/entrada-enero-2024`).
+    "2024-01": ("enero", "ENERO", "2024"),
+    "2024-07": ("julio", "JULIO", "2024"),
     "2025-12": ("diciembre", "DICIEMBRE", "2025"),
     **{
         f"2026-{n:02d}": (m, m.upper(), "2026")
@@ -433,8 +525,10 @@ def test_la_guardia_frente_a_la_de_main_caso_a_caso(g: ModuleType, tmp_path: Pat
     """`trabajo/entrada-julio`: con los repartos REALES, la guardia de la rama decide cada ruta de
     la matriz igual que la de `main`, por el NOMBRE de la regla (el texto de R_SIN_ABRIR y R_LIBRO
     cambio a proposito), salvo el material de julio que no es imagen, que pasa de R_SIN_ABRIR a
-    legible. `main` o, en la CI (que no crea la rama local), `origin/main`; sin ninguna de las
-    dos (una CI superficial) se salta, no se finge."""
+    legible. Desde `trabajo/entrada-enero-2024` el mes que cambia es enero de 2024, y la matriz
+    gana enero y julio de 2024: julio de 2024 sigue cerrado. `main` o, en la CI (que no crea la
+    rama local), `origin/main`; sin ninguna de las dos (una CI superficial) se salta, no se
+    finge."""
     for ref in ("main", "origin/main"):
         proc = subprocess.run(
             ["git", "show", f"{ref}:.claude/hooks/guardia.py"],
@@ -470,7 +564,7 @@ def test_la_guardia_frente_a_la_de_main_caso_a_caso(g: ModuleType, tmp_path: Pat
     esperados = [
         (mes, rel, "R_SIN_ABRIR", None)
         for mes, rel in _matriz_de_material()
-        if mes == "2026-07" and not rel.endswith((".jpeg", ".png"))
+        if mes == "2024-01" and not rel.endswith((".jpeg", ".png"))
     ]
     if g.MESES_DE_DESARROLLO == de_main.MESES_DE_DESARROLLO:
         esperados = []  # ya en main: las dos guardias son la misma
@@ -482,6 +576,15 @@ def test_el_libro_de_julio_se_lee_en_el_repo_real(g: ModuleType) -> None:
     p = g.Politica(RAIZ)
     julio = f"{MATERIAL}/Backtest julio 2026/backtesting-analytics JULIO 2026.xlsx"
     assert p.motivo_fichero(str(RAIZ / julio)) is None
+
+
+def test_el_libro_de_enero_de_2024_se_lee_en_el_repo_real(g: ModuleType) -> None:
+    """Con los repartos REALES: enero de 2024 no tiene ningun dia reservado
+    (`trabajo/entrada-enero-2024`). El nombre real del libro, y su carpeta."""
+    p = g.Politica(RAIZ)
+    carpeta = f"{MATERIAL}/Backtest enero 2024"
+    assert p.motivo_fichero(str(RAIZ / carpeta / "backtesting-analytics_ENERO_2024.xlsx")) is None
+    assert p.motivo_carpeta_backtest(str(RAIZ / carpeta)) is None
 
 
 def test_pytest_sobre_codigo_suelto_se_lee_como_un_guion(

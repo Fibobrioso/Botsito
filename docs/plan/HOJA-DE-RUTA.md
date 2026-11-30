@@ -469,7 +469,7 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
 - **Depende de:** que el trader lo haga y Aleks lo traiga.
 - **Quién:** el trader lo hace, Aleks lo trae SIN ABRIR y la sesión lo mide en su propia rama, con el encargo del consultor.
 - **Hecho cuando:** su lectura de ADR-0100 §4, escrita.
-- **Estado:** ABIERTA.
+- **Estado:** ABIERTA. Enero de 2024 entrado sin medir (`trabajo/entrada-enero-2024`, ENTRADA-ENERO-2024.md: guardia, velas, huso Europe/Madrid, declaración en libros.yaml y vistos.yaml, y lo de «Cuándo vale» que sale del libro); julio de 2024, pendiente, y con él §3 y §4 sobre los dos meses (ADR-0100 §2, recuadro del 2026-11-28), que tiene que pasar la pestaña de cada libro desde lo declarado. Enero cuenta del 2 al 29 (el trader paró el 29; no se le piden el 30 ni el 31), y la rama del vídeo de enero y la de julio excluyen las siete capturas de Analytics que mandó el trader.
 
 ## R5 · Fidelidad
 

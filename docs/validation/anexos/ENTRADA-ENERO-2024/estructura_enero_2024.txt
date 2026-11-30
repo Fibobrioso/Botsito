@@ -1,0 +1,6 @@
+LIBRO: 3e7c874f8a73... (el autorizado)
+xl/workbook.xml: elemento raiz 'workbook'; espacio de nombres 'http://schemas.openxmlformats.org/spreadsheetml/2006/main': el transicional, el que reconoce el lector (_NS)
+elementos `sheet`: 1
+  sheet 1: name='Analytics' (espacio de nombres 'http://schemas.openxmlformats.org/spreadsheetml/2006/main')
+existe xl/worksheets/sheet1.xml: si
+ContentType del cuaderno ([Content_Types].xml, PartName /xl/workbook.xml): 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml'
