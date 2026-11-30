@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/entrada-enero-2024
+main
 
 ## Current Feature
-trabajo/entrada-enero-2024, EN CURSO: ADR-0100 §2 «Cómo entra» para enero de 2024 (R4.10, NA:F), sin medir. Encargo docs/encargos/trabajo-entrada-enero-2024.md; informe docs/validation/ENTRADA-ENERO-2024.md.
+Ninguna abierta: trabajo/entrada-enero-2024 cerrada en main (stable/F39t-entrada-enero-2024). Lo siguiente, en la Next Action (F).
 
 ## Stable Main State
-6e3e9665 · merge de `trabajo/vad-julio` (tag `stable/F39s-vad-julio`), sobre `stable/F39r-renovar-cierres-2026-11-26` (d44f3e58). Informe docs/validation/VAD-JULIO.md; el registro del cierre, al final de HISTORIA.
+9d89563f · merge de `trabajo/entrada-enero-2024` (tag `stable/F39t-entrada-enero-2024`), sobre `stable/F39s-vad-julio` (6e3e9665). Informe docs/validation/ENTRADA-ENERO-2024.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-6e3e9665 · merge trabajo/vad-julio: el VAD de corpus transcribe configurable y el ensayo; R2.5 cerrada sin retranscribir · tag stable/F39s-vad-julio
+9d89563f · merge trabajo/entrada-enero-2024: enero de 2024 del backtest con costes entra sin medir (guardia, velas, huso Europe/Madrid y declaración) · tag stable/F39t-entrada-enero-2024
 
 ## Tests Currently Passing
 2251 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
