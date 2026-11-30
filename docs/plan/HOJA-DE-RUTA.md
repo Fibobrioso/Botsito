@@ -469,7 +469,7 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
 - **Depende de:** que el trader lo haga y Aleks lo traiga.
 - **Quién:** el trader lo hace, Aleks lo trae SIN ABRIR y la sesión lo mide en su propia rama, con el encargo del consultor.
 - **Hecho cuando:** su lectura de ADR-0100 §4, escrita.
-- **Estado:** ABIERTA. Enero de 2024 entrado sin medir (`trabajo/entrada-enero-2024`, ENTRADA-ENERO-2024.md: guardia, velas, huso Europe/Madrid, declaración en libros.yaml y vistos.yaml, y lo de «Cuándo vale» que sale del libro); julio de 2024, pendiente, y con él §3 y §4 sobre los dos meses (ADR-0100 §2, recuadro del 2026-11-28), que tiene que pasar la pestaña de cada libro desde lo declarado. Enero cuenta del 2 al 29 (el trader paró el 29; no se le piden el 30 ni el 31), y la rama del vídeo de enero y la de julio excluyen las siete capturas de Analytics que mandó el trader.
+- **Estado:** ABIERTA. Enero de 2024 entrado sin medir (`trabajo/entrada-enero-2024`, ENTRADA-ENERO-2024.md: guardia, velas, huso Europe/Madrid, declaración en libros.yaml y vistos.yaml, y lo de «Cuándo vale» que sale del libro); julio de 2024, pendiente, y con él §3 y §4 sobre los dos meses (ADR-0100 §2, recuadro del 2026-11-28), que tiene que pasar la pestaña de cada libro desde lo declarado. Enero cuenta del 2 al 29 (el trader paró el 29; no se le piden el 30 ni el 31), y la rama del vídeo de enero y la de julio excluyen las siete capturas de Analytics que mandó el trader. El vídeo de enero (v22) está registrado sin voz (`trabajo/video-enero-2024`, VIDEO-ENERO-2024.md); los días, las operaciones y las condiciones de enero se comprueban con el vídeo de voz del trader, de alrededor de una hora sobre la grabación original, que entra por `trabajo/voz-enero-2024` (ADR-0100 §2, recuadro del 2026-11-30); julio de 2024 se graba con voz en directo.
 
 ## R5 · Fidelidad
 
@@ -899,8 +899,9 @@ porta código de Python se prueba contra los mismos casos que sus tests.
 - **Refs:** —
 - **Qué es:** con corpus/ como enlace de unión a otro disco, la guardia resuelve por realpath y deja de aplicar las reglas del material adicional que dependen de la ruta relativa (las imágenes y lo de dentro de las carpetas Backtest de meses sin sortear); y un Read de la carpeta Backtest <mes> en sí no se niega, con o sin enlace (GUARDIAS-HOLDOUT.md §17). Hasta corregirlo, el corpus no sale de Bot v3\corpus. La copia D:\BotsitoCorpus\corpus (550 ficheros del manifiesto, hashes iguales el 2026-11-20) es solo respaldo y nadie la lee. El código está hecho (stable/F39i-guardia-enlaces; GUARDIA-ENLACES.md): la guardia niega el material protegido por la forma textual, la canónica y la estructura, también en copias y clones fuera del repo. Falta que Aleks repita el traslado a D: con la guardia simulada negando las cuatro rutas; entonces la entrada pasa a HECHA en la orden de cierre siguiente.
 - **Depende de:** nada. Va antes de volver a mover el corpus al disco D, porque Aleks necesita espacio en C.
-- **Quién:** el código, hecho (F39i); falta el traslado de Aleks.
+- **Quién:** el código, hecho (F39i); el traslado, Aleks (2026-11-29).
 - **Hecho cuando:** un test que la rompe a propósito con las dos rutas (la del repo a través del enlace y la resuelta) y la carpeta en sí; y Aleks repite el traslado con la guardia simulada denegando las cuatro.
+- **Estado:** HECHA (`stable/F39i-guardia-enlaces` y el traslado del 2026-11-29: docs/validation/anexos/VIDEO-ENERO-2024/ACTA-TRASLADO-CORPUS-2026-11-29.md, C4, las cuatro denegadas). `Bot v3\corpus` es una unión a `D:\BotsitoCorpus\corpus`; la carpeta vieja sigue en C: hasta que Aleks apruebe borrarla, después de la copia en Drive.
 
 ### G.9 · Lo que esta rama no pudo hacer con las herramientas de main
 - **Refs:** —

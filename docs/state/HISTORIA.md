@@ -22943,3 +22943,58 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 88 (2026-11-28).
+
+# Registro de cierre · `trabajo/video-enero-2024` (2026-11-30)
+
+- Orden de cierre de Aleks del 2026-11-30, tras la revisión del consultor de la rama entregada
+  (`e54026a7`), pegada en la conversación de la sesión. Después, Aleks lanzó
+  `/cerrar-rama trabajo/video-enero-2024`. La orden contaba 5 commits sobre `main` (`b59fd327`), y
+  `git log --oneline main..HEAD` dio los 5, de `61137f3e` a `e54026a7`. No hizo falta un commit
+  para la fila de HOLDOUT del cierre: el 2026-11-30 ya tenía tres filas de la rama. Con este, 6
+  commits en total.
+- Tag: `stable/F39u-video-enero-2024`. El merge es `git rev-parse "stable/F39u-video-enero-2024^{commit}"`
+  (su sha queda en `Last Stable Commit`).
+- **Lo hecho** (tramo R4, R4.10, la letra F; VIDEO-ENERO-2024.md):
+  - el acta del traslado del corpus a D: (2026-11-29, sin rama), en
+    `anexos/VIDEO-ENERO-2024/ACTA-TRASLADO-CORPUS-2026-11-29.md`, con la que G.8 pasa a HECHA;
+  - D0: el recuadro del 2026-11-29 de ADR-0100 §2 y la frase de `CLAUDE.md`;
+  - la fase 0, con el auditor del encargo, que cazó que «Impacto» y el `entra` de
+    `PREMISA-COSTES.yaml` dicen una sola rama;
+  - F1: v22 en `fuentes.yaml` (drive_id, 8 466 951 917 bytes, 1280×720, sha `b3d2df59…`), su
+    transcripción `tr-v22-large-v3-int8-float16-f5053a55` (329 segmentos, 13 ocultos por c) y sus
+    10 980 fotogramas (`fr-v22-a3e8745b`); `test_inventario.py` espera v1 a v22;
+  - la PARADA 1: 8 huecos sin texto de 5 minutos o más y 0 silencios a −50 dB.
+- **La respuesta del consultor del 2026-11-30, «v22 sin voz»**: Aleks oyó que v22 solo tiene música
+  de fondo. Entraron el recuadro del 2026-11-30 en ADR-0100 §2 (decisión de Aleks: un vídeo de voz
+  del trader, de alrededor de una hora sobre v22, por `trabajo/voz-enero-2024`, que solo localiza y
+  comprueba, y no es evidencia; julio de 2024, con voz en directo), la frase de `CLAUDE.md` y v22 sin
+  voz en `fuentes.yaml`. Ningún fotograma abierto en la rama.
+- **Lo que hereda lo siguiente:** `trabajo/voz-enero-2024` hace F2 a F5 del encargo con el vídeo de
+  voz, y fija antes las dos categorías de F3 que faltaban (PARADA 1, pregunta 2, sin contestar).
+  Desde esa rama, cada encargo abre su fase 0 con «0.0 · Afirmaciones del consultor» (decisión de
+  Aleks del 2026-11-29, en la fila de ERRORES-RECURRENTES). `corpus_viejo` sigue en el Escritorio,
+  sin borrar.
+- **Next Action:** en F, el texto de enero de 2024 pasa al de «Para la orden de cierre» de
+  VIDEO-ENERO-2024.md, tal cual. Ninguna letra sale ni entra. **Technical Debt:** la línea nueva de la
+  transcripción de v22, y v22 en la de la copia de seguridad de las crudas y los WAV.
+- **Hoja de ruta:** el `Estado` de R4.10, y G.8 HECHA (`Quién` y `Estado`), tal cual la propuesta;
+  el `Qué es` de G.8 no se reescribe. Simulado antes en clones de `5bf7e309` y de `e4f5c831`
+  contra los once tests que leen `PROJECT_STATE.md` y la hoja de ruta: 123 passed;
+  `PROJECT_STATE.md`, 24 816 bytes.
+- **Commits de la rama** (6):
+  - `61137f3e` la apertura (encargo, contrato, Archivo 89, el acta y la fila de HOLDOUT del 29);
+  - `e0c2e32e` D0;
+  - `5bf7e309` la fase 0, F1 y la PARADA 1;
+  - `e4f5c831` el recuadro del 2026-11-30, `CLAUDE.md` y la fila de lo oído y visto por Aleks;
+  - `e54026a7` v22 sin voz en `fuentes.yaml`, las propuestas de cierre, el revisor y la rama lista;
+  - y este, `chore(cierre)`: sale el contrato; entran este registro, la fila de
+    ERRORES-RECURRENTES, la Next Action, la Technical Debt y la hoja de ruta.
+- **CI:** ninguna por `fix/`, porque la rama no toca la plataforma. CI de `main` sobre `b59fd327`,
+  al abrir: run 46332869529, success.
+- **Filas de HOLDOUT-EXPOSICIONES de la rama** (cuatro): una del 2026-11-29 (el traslado de ese día,
+  sin rama, la apertura, D0 y la fase 0) y tres del 2026-11-30 (la fase 0 y F1; lo que Aleks oyó y
+  vio de v22; el revisor, y la corrección de la primera fila del día). Enero de 2024 es construcción
+  para la premisa y no tiene ningún día en ninguna partición. No se abrió ningún fotograma ni
+  ninguna de las siete capturas.
+- **Revisor** (opus): una pasada, pegada en VIDEO-ENERO-2024.md, con todo arreglado o contestado. Lo
+  que se le escapó, visto por el consultor, está en la fila de ERRORES-RECURRENTES.
