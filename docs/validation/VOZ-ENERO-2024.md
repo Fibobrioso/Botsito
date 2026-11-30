@@ -292,6 +292,112 @@ sobre el audio.
 > - Si hay filas NO LOCALIZABLES y se cumplen las otras tres, la lectura es «sin fallos, con N filas sin comprobar»: se listan por día y causa, y la PARADA final lo lleva al consultor sin proponer sacar días de §3. Sacar días de §3, o leer «no válida», no lo decide esta rama: lo que proponga el consultor iría a Aleks y, si cambia ADR-0100, por un recuadro con su decisión.
 > - Si hay operaciones del vídeo sin fila, o filas en CONTRADICE o en NO APARECE, se dice con su lista y la rama sigue. La lectura (comprobada, o qué falta; ADR-0100 §2 prevé «no válida») la decide el consultor en la PARADA final.
 
+## 2. F2 · Qué días enseña el vídeo (parcial: solo la voz y el piloto)
+
+Por la voz filtrada (§1.4) y los fotogramas del piloto (registro:
+`anexos/VOZ-ENERO-2024/fotogramas.txt`, líneas 1 a 4). El contador de v22 lo da VLC, que en v23
+reproduce `2026-11-27 17-43-40.mp4`, el fichero de v22.
+
+| Día | Filas del libro | Instante de v23 | Instante de v22 (contador) | Cómo se sitúa |
+|---|---|---|---|---|
+| 2 | 3 | 0:00:01-0:02:10 | antes del principio de v22: la voz dice en 0:02:33-0:02:41 que «en el vídeo se me llegó a saltar … el día 2» | voz; en los 2 primeros minutos de v23 no se abre ningún fotograma |
+| 3 | 2 | 0:02:21-0:05:13 | hasta 01:45 (fotogramas 1 y 2: «Wed 3 Jan '24») | voz y fotogramas; su mañana cae en los 2 primeros minutos de v22 |
+| 4 | 5 | desde 0:05:28 | 04:20 (fotograma 3: H4, eje hasta el 8 de enero, velas hasta el 4) | voz y fotograma |
+| 5, «6», 8, 9, 10, 11, 12 y 26 | — | 0:14:00, 0:19:08, 0:22:02, 0:21:58, 0:26:26, 0:39:02, 0:39:06 y 0:54:51 | sin leer | solo la voz, a falta de fotogramas (la rama paró en el piloto) |
+| 15 a 25 y 29 | 51 (10 días de mercado) | la voz no los nombra; en 0:54:51 dice «adelantaré hasta 26 vale para que no sea muy extenso» | sin leer | sin situar: hacen falta fotogramas localizados por la voz de 0:42:10-0:54:46 para saber si se ven o se saltaron |
+
+- El contador queda **comprobado** (piloto): el fotograma de v22 en 0:04:20 (línea 4) enseña el
+  mismo gráfico H4 que v23 en 0:05:32 con el contador en 04:20 (línea 3). La duración total no se
+  ve: la captura de v23 corta la barra de VLC.
+- Lo que el encargo da por hecho y no se cumple: **v22 no empieza en el día 2**. La voz lo dice
+  (0:02:33-0:02:41) y lo confirman los contadores: en 01:18 y 01:45 v22 ya está en la tarde del 3.
+  El día 2 solo sale en los 2 primeros minutos de v23, que el trader comenta sin VLC a la vista o
+  con otra cosa (no se ha mirado: no se abre ningún fotograma ahí).
+- Que falten del 15 al 25 y el 29 en la voz **no está medido** como DÍA SIN VÍDEO. Solo es lo que
+  dice la voz. Si se confirma, son 10 días y 51 filas NO LOCALIZABLES: más de tres, PARADA de F2.
+
+## 3.1 El piloto (día 3, el primero que v23 enseña con v22 a la vista)
+
+El día 2 no puede ser el piloto: su voz cae entera en los 2 primeros minutos de v23, que no se
+miran, y no da horas ni direcciones.
+
+| Fila | Día | Madrid | Libro | Categoría | En el vídeo |
+|---|---|---|---|---|---|
+| 4 | 01-03 | 09:31:45 | compra | **NO LOCALIZABLE (ARRANQUE DE v22)**: causa que el criterio no prevé | en v22 cae antes del contador 01:18, en sus 2 primeros minutos, que no se abren (tampoco desde v23 a ese contador); la voz no la nombra |
+| 5 | 01-03 | 13:24:00 | venta | **CONTRADICE** (entrada a 10 puntos; hora compatible) | v23 0:04:30 (línea 1): caja vendedora desde hacia las 13:25 en un eje de 15 en 15 minutos, y aviso «Closed your open position» con la entrada media de una venta a **10 puntos** de `entryPrice`. v23 0:03:16 (línea 2): la misma herramienta de posición |
+
+**Ninguna fila en COINCIDE ni en APARECE: el piloto no llega a dos, y la regla del encargo dice
+PARADA** (abajo).
+
+Lo que no se usa: el aviso trae también el precio de cierre, que no se lee ni se usa; la caja
+enseña el desenlace. No se han copiado ni contado.
+
+## PARADA 1 · El piloto (F3) y lo que ya se ve de F2
+
+**Qué dice el encargo:** «Primero, un piloto con el primer día que sitúe v23. Si se localizan al
+menos dos filas en COINCIDE o en APARECE, sigue con el mes entero; si no, PARADA con lo que viste y
+una propuesta.»
+
+**Lo que vi**, sin resultados ni precios:
+
+1. v23 es lo que dice el recuadro: VLC reproduce v22 con su contador a la vista, y el contador es
+   el de v22 (comprobado en 04:20).
+2. **v22 no tiene el día 2** (lo dice la voz, y los contadores lo confirman). El día 2 se comenta en
+   los 2 primeros minutos de v23, sin fotogramas, y la voz no da horas ni direcciones.
+3. **Los 2 primeros minutos de v22 llevan la mañana del día 3** (la compra de las 09:31). Con la
+   regla de no abrir el arranque de v22, esa fila no se puede mirar. El criterio no tiene causa
+   para eso. La he llamado NO LOCALIZABLE (ARRANQUE DE v22).
+4. **La venta de las 13:24 del día 3 sale en el vídeo con su caja y su aviso**, con la dirección y
+   una hora compatibles, pero **la entrada media del aviso está a 10 puntos de `entryPrice`**. No es
+   el spread de 0,2 pips (2 puntos). Con una sola fila no se sabe si es de esa operación o
+   sistemático (FX Replay llenando la stop más lejos que el nivel que anota el libro). Eso también
+   importa para F4 y para la P de ADR-0100 §3.
+5. **La voz no nombra del 15 al 25 ni el 29** y dice «adelantaré hasta 26 vale para que no sea muy
+   extenso» (0:54:51). Si de verdad se los salta, son 10 días y 51 filas, y el recuadro de ADR-0100
+   §2 pedía «día por día y sin saltarse ninguno».
+
+## Lo que necesito que decidas
+
+0. **Seguir con el mes entero o no.** Opciones: (a) seguir con F2 y F3 para todo el mes con el
+   criterio como está, apuntando el Δ de cada aviso, con la fila 4 en NO LOCALIZABLE (ARRANQUE DE
+   v22) y el día 2 en NO LOCALIZABLE; (b) parar aquí y que Aleks le pida al trader lo que falta
+   antes de seguir (abajo, punto 2). Recomiendo (a): el piloto no falla por el método (el contador
+   funciona y la operación se ve), falla porque el día 3 solo tiene dos filas y una cae en el
+   arranque. El mes entero dirá si el Δ de 10 puntos es sistemático y qué días se ven, y es lo que
+   el consultor necesita para el punto 2. Coste de (b): una ronda más con el trader sin saber
+   todavía qué pedirle exactamente.
+1. **El arranque de v22 (sus 2 primeros minutos).** Opciones: (a) mantener la regla y contar sus
+   filas como NO LOCALIZABLE (ARRANQUE DE v22), una causa nueva; (b) permitir abrir fotogramas de
+   v22 en su arranque cuando el contador leído en v23 los sitúe en un día de enero de 2024.
+   Recomiendo (a): la lección (6) nació de un arranque que enseñaba otro mes, y v22 tiene voz del
+   trader en sus primeros segundos que no se ha leído. Coste de (a): una fila más sin comprobar (la
+   4), además de las tres del día 2.
+2. **Los días que la voz no nombra (15 al 25 y 29) y el día 2.** Opciones: (a) cuando el mes entero
+   (decisión 0) diga cuáles no se ven, que Aleks le pida al trader un segundo vídeo de voz con esos
+   días y con el día 2; (b) pedírselo ya, con lo que dice la voz. Recomiendo (a): «adelantaré» puede
+   ser solo que pasa rápido, y los fotogramas de 0:42:10-0:54:46 dirán si los días se ven en
+   pantalla. Coste de (a): esperar a la medida.
+3. **El Δ de 10 puntos de la fila 5.** No pide decisión ahora: se apunta en cada fila del mes (si
+   sigues con 0 (a)). Lo dejo dicho porque, si es sistemático, la regla de lectura de F3 daría
+   CONTRADICE en casi todo el mes por un efecto de la plataforma, y entonces habría que decidir si
+   la tolerancia de lectura de 3 puntos es la adecuada para un aviso de FX Replay.
+
+Espero tu respuesta a la PARADA.
+
+## Las exposiciones de cada día
+
+- **2026-11-30**: tres filas en HOLDOUT-EXPOSICIONES, cada una antes de su `make check`: la
+  apertura y la fase 0; F1 (el minuto de Aleks, el registro de v23 y su texto entero por la CLI
+  filtrada); y el piloto (cuatro fotogramas de enero de 2024 que pueden enseñar el resultado de
+  una operación, y una `entryPrice` comparada fuera del repo). Ningún agregado.
+
+## Los make check de la rama
+
+| Commit | exit | passed | SELLO | PICO DE MEMORIA |
+|---|---|---|---|---|
+| 13751081 apertura | 0 | 3845 (6 xfailed) | `0ce30969…` | 578 MiB |
+| 2d6c164b F1 | 0 | 3845 (6 xfailed) | `13614287…` | 580 MiB |
+
 ## Estado
 
-EN CURSO.
+EN CURSO: PARADA 1 (el piloto de F3).
