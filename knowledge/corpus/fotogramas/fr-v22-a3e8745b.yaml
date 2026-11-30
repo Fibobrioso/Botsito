@@ -1,0 +1,26 @@
+# GENERADO por `botsito corpus frames extract`. INMUTABLE: no editar; una re-extraccion es otro manifiesto con reemplaza_a.
+carpeta: fotogramas/v22/png-1fps
+duracion_video_s: 10979.967
+extra: []
+ffmpeg: 9.0.1-full_build-www.gyan.dev
+fichero_video: Material adicional de su operativa/Backtest enero 2024/2026-11-27 17-43-40.mp4
+fotogramas_id: fr-v22-a3e8745b
+generado_el: '2026-11-30T05:55:37Z'
+hueco_fotogramas_ms: 2000
+huecos: []
+n_fotogramas: 10980
+n_regulares: 10980
+parametros:
+  bitexact: true
+  formato: png
+  fps: 1
+  seleccion: isnan(prev_selected_t)+gte(floor(t),floor(prev_selected_t)+1)
+resolucion:
+  alto: 720
+  ancho: 1280
+schema_version: 1
+segundos_ausentes_ms: []
+sha256_index: a3e8745bac47278e6ce4edd12200b9f82b52b92b01f203afe75d221710fc4afd
+sha256_video: b3d2df593e93ec084ebdd7f52b9f239be9af9a5237a3e0e9fb5e75c79eb4f842
+ultimo_pts_ms: 10979000
+video_id: v22

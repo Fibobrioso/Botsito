@@ -96,6 +96,29 @@ C (ADR-0099 §7); ese ADR lo decide Aleks.
 > Ninguna cifra de §3 se calcula antes de tener los dos meses. Decisión del consultor del
 > 2026-11-28: así, un problema del libro de enero se sabe antes de que el trader acabe julio.
 
+> **RECUADRO (2026-11-29, `trabajo/video-enero-2024`; el cuerpo y el recuadro anterior no se
+> tocan).** El vídeo de enero de 2024 entra por su propia rama, trabajo/video-enero-2024: ingesta,
+> transcripción y el "Cuándo vale" de enero (los días grabados frente al libro, con dateStart, side,
+> entryPrice e initialSL, y las condiciones), sin ninguna cifra de §3. El vídeo enseña resultados de
+> operaciones de enero de 2024; esta rama los ve, no los copia ni los usa, y nada de lo commiteado
+> los lleva, salvo lo que ADR-0021 §2 obligue a declarar en HOLDOUT-EXPOSICIONES. Como
+> PREMISA-COSTES.yaml está fijado por su sha256, verlos no mueve ninguna cifra ni ninguna lectura de
+> §4. Decisión del consultor del 2026-11-29, con la de Aleks de ordenar la rama.
+
+> **RECUADRO (2026-11-30, `trabajo/video-enero-2024`; el cuerpo y los recuadros anteriores no se
+> tocan). Decisión de Aleks.** El vídeo de enero de 2024 (v22) no tiene voz: solo música de fondo,
+> y la voz del trader solo en los primeros segundos (lo oyó Aleks el 2026-11-30). La condición de
+> §2 «graba en vídeo y con su voz las sesiones enteras», y lo que "Cuándo vale" pide ver, se
+> cumplen para enero así: el trader graba un vídeo aparte, de alrededor de una hora, que comenta
+> encima de su grabación original, con v22 en pantalla y el contador de tiempo a la vista; día por
+> día y sin saltarse ninguno; cada operación con su día, su hora y su dirección, y los descartes
+> con su porqué; sin decir resultados; y al principio, la configuración de la sesión (spread y
+> comisión), sin el panel del saldo. Ese vídeo entra por su propia rama, trabajo/voz-enero-2024,
+> y solo sirve para dos cosas: localizar instantes de v22 (con su voz y el contador a la vista) y
+> comprobar el "Cuándo vale" de enero (el libro completo y las condiciones). Se graba después de la
+> sesión y sabiendo los resultados, así que no es evidencia de reglas: ningún ítem de evidencia ni
+> ningún fb- sale de él. Julio de 2024 se graba con voz en directo, como pide este §2.
+
 ### 3. El backtest del trader: las dos medidas
 
 Por operación, con la entrada, el stop inicial y el precio de salida del libro:
