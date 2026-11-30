@@ -341,6 +341,26 @@ videos:
       localiza; los dias y las operaciones se comprueban con el video de voz de
       trabajo/voz-enero-2024 (ADR-0100 §2, recuadro del 2026-11-30)
 
+  - video_id: v23
+    fichero: "Material adicional de su operativa/Backtest enero 2024/2026-11-30 16-14-37.mp4"
+    drive_id: "1YahjwEm1alaBD66ygsW8G5QthHA0Ftvz"
+    bytes: 2576731302
+    fecha_grabacion: "2026-11-30"
+    # PROCEDENCIA (el esquema no tiene campo de notas; va aqui y en `naturaleza`): el video de voz
+    # de ADR-0100 §2 (recuadro del 2026-11-30), que el trader grabo DESPUES de la sesion comentando
+    # encima de v22, su grabacion original sin voz, con v22 en pantalla y su contador a la vista.
+    # Grabado con OBS Studio (33.0.3); creation_time 2026-11-30T15:14:37Z. Duracion 0:55:42
+    # (3342,17 s), 1280x720 a 30 fps, audio AAC estereo. Lo dejo Aleks en el Escritorio
+    # (backtest-costes-2024\) y lo copio aqui con «!» el 2026-11-30, sin renombrarlo. Entra en
+    # trabajo/voz-enero-2024 (VOZ-ENERO-2024.md).
+    naturaleza: >-
+      comentario en voz del trader sobre su backtest de enero de 2024 (v22), grabado despues de la
+      sesion y sabiendo los resultados; solo localiza instantes de v22 y comprueba el «Cuando vale»
+      de enero de 2024 (ADR-0100 §2, recuadro del 2026-11-30); no es evidencia de reglas: de el no
+      sale ningun item de evidencia ni ningun fb-. Aleks escucho un minuto, solo el audio, el
+      2026-11-30: la voz del trader, sin musica de fondo, que dice «empezare explicando el mes de
+      enero, todo lo que digo es regla»
+
 carpetas:
   - ruta: "_procesado"
     papel: heredado_v2
@@ -369,7 +389,10 @@ carpetas:
       `trabajo/video-enero-2024`, 2026-11-30): el backtest de enero de 2024 con costes del
       trader (ADR-0100 §2), material de construccion para la premisa que no entra en el arnes ni
       en la fidelidad salvo por otro ADR. Lleva el xlsx del mes (declarado en libros.yaml; filas
-      del 2 al 29 de enero) y la grabacion v22 (arriba), sin voz. Las siete capturas de Analytics que
+      del 2 al 29 de enero) y la grabacion v22 (arriba), sin voz. El video de voz v23 (arriba,
+      rama `trabajo/voz-enero-2024`, 2026-11-30) es el comentario del trader sobre v22, grabado
+      despues: solo localiza instantes de v22 y comprueba el «Cuando vale» de enero, y no es
+      evidencia (ADR-0100 §2, recuadro del 2026-11-30). Las siete capturas de Analytics que
       llegaron con el no estan aqui y no se abren nunca (ADR-0038): quedan EXCLUIDAS.
       Subcarpeta "Mensajes del trader": capturas de respuestas suyas por escrito, fuera de sesion.
       Son sus palabras, no una sintesis del consultor, y por eso el registro de feedback que las
