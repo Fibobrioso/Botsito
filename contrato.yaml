@@ -15,6 +15,8 @@ rutas_permitidas:
   - knowledge/corpus/manifest.yaml  # lo que regenere corpus inventory
   - knowledge/corpus/transcripciones/  # el manifiesto nuevo de v22, inmutable
   - knowledge/corpus/fotogramas/  # el manifiesto nuevo de v22, inmutable
+  # ampliada en F1 (fase 0.3): el test que enumera los videos de fuentes.yaml espera v1 a v21
+  - tests/unit/test_inventario.py
 rutas_protegidas:
   - src/
   - knowledge/spec/

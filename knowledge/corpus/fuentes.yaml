@@ -321,6 +321,23 @@ videos:
       sesiones despues de operarla entera y en otras comparando a medida que avanza; con NUEVE
       SILENCIOS
 
+  - video_id: v22
+    fichero: "Material adicional de su operativa/Backtest enero 2024/2026-11-27 17-43-40.mp4"
+    drive_id: "1oIPpt3uyiJtuNRmyKwvOW9B-s-iY_EKj"
+    bytes: 8466951917
+    fecha_grabacion: "2026-11-27"
+    # PROCEDENCIA (el esquema no tiene campo de notas; va aqui y en `naturaleza`): backtest de enero
+    # de 2024 con costes del trader (ADR-0100 §2), grabado en FX Replay con su voz y OBS Studio
+    # (creation_time 2026-11-27T16:43:40Z). Llego con el libro del mes (backtesting-analytics_ENERO_2024.xlsx,
+    # declarado en libros.yaml en trabajo/entrada-enero-2024) y siete capturas de Analytics del
+    # resumen del mes, que quedan EXCLUIDAS: no estan en el corpus y no se abren (ADR-0038; anadido
+    # del consultor del 2026-11-28, ENTRADA-ENERO-2024.md §R). Duracion 3:02:59 (10979,97 s),
+    # 1280x720 a 30 fps, audio AAC. Entra en trabajo/video-enero-2024 (VIDEO-ENERO-2024.md).
+    naturaleza: >-
+      backtest de enero de 2024 del trader en FX Replay, con spread y comision (ADR-0100 §2),
+      material de construccion para la premisa; PROVISIONAL hasta F2 de trabajo/video-enero-2024,
+      que dice que dias graba
+
 carpetas:
   - ruta: "_procesado"
     papel: heredado_v2
@@ -345,6 +362,12 @@ carpetas:
       cuatro grabaciones v11 a v14 (arriba); y seis capturas de RESUMEN del mes, estadistica del
       mes entero, que se tratan como Analytics y no se abren nunca (ADR-0038). Julio es material
       de DESARROLLO desde esa rama (decision del consultor del 2026-10-12).
+      Subcarpeta "Backtest enero 2024" (rama `trabajo/entrada-enero-2024`, 2026-11-28, y rama
+      `trabajo/video-enero-2024`, 2026-11-30): el backtest de enero de 2024 con costes del
+      trader (ADR-0100 §2), material de construccion para la premisa que no entra en el arnes ni
+      en la fidelidad salvo por otro ADR. Lleva el xlsx del mes (declarado en libros.yaml; filas
+      del 2 al 29 de enero) y la grabacion v22 (arriba). Las siete capturas de Analytics que
+      llegaron con el no estan aqui y no se abren nunca (ADR-0038): quedan EXCLUIDAS.
       Subcarpeta "Mensajes del trader": capturas de respuestas suyas por escrito, fuera de sesion.
       Son sus palabras, no una sintesis del consultor, y por eso el registro de feedback que las
       recoge puede llevarlas como `respuesta_literal`. La primera cierra A-20 (una sola zona de

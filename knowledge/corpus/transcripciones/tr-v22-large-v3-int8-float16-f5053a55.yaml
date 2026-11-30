@@ -1,0 +1,195 @@
+# GENERADO por `botsito corpus transcribe`. INMUTABLE: no editar; una retranscripcion es otro manifiesto con reemplaza_a.
+carpeta: transcripciones/v22/large-v3-int8-float16
+corte:
+  max_s: 780.0
+  min_s: 420.0
+  muestras_s: 16000
+  objetivo_s: 600.0
+  silencio_minimo_s: 0.5
+  umbral_db: -35.0
+cortes_forzados_m:
+- 18330935
+- 27930935
+descartados: 0
+duracion_video_s: 10979.967
+duracion_wav_s: 10979.904
+ffmpeg: 9.0.1-full_build-www.gyan.dev
+fichero_video: Material adicional de su operativa/Backtest enero 2024/2026-11-27 17-43-40.mp4
+fragmentos:
+- fin_m: 8730935
+  indice: 0
+  inicio_m: 0
+- fin_m: 18330935
+  indice: 1
+  inicio_m: 8730935
+- fin_m: 27930935
+  indice: 2
+  inicio_m: 18330935
+- fin_m: 38103692
+  indice: 3
+  inicio_m: 27930935
+- fin_m: 50138398
+  indice: 4
+  inicio_m: 38103692
+- fin_m: 58416275
+  indice: 5
+  inicio_m: 50138398
+- fin_m: 69183946
+  indice: 6
+  inicio_m: 58416275
+- fin_m: 76486809
+  indice: 7
+  inicio_m: 69183946
+- fin_m: 87660896
+  indice: 8
+  inicio_m: 76486809
+- fin_m: 97488887
+  indice: 9
+  inicio_m: 87660896
+- fin_m: 107133993
+  indice: 10
+  inicio_m: 97488887
+- fin_m: 117106888
+  indice: 11
+  inicio_m: 107133993
+- fin_m: 126544958
+  indice: 12
+  inicio_m: 117106888
+- fin_m: 136219138
+  indice: 13
+  inicio_m: 126544958
+- fin_m: 145808294
+  indice: 14
+  inicio_m: 136219138
+- fin_m: 155460443
+  indice: 15
+  inicio_m: 145808294
+- fin_m: 164958671
+  indice: 16
+  inicio_m: 155460443
+- fin_m: 175678464
+  indice: 17
+  inicio_m: 164958671
+generado_el: '2026-11-30T05:50:14Z'
+glosario_sha256_inicial: 6a1da3cafac46e6b7b002adffac36a664fa0867e43d5a09d7bc174ccdd3cc743
+hueco_transcripcion_s: 30.0
+huecos:
+- desde_ms: 1019923
+  hasta_ms: 1055323
+  ms: 35400
+- desde_ms: 1237903
+  hasta_ms: 1320203
+  ms: 82300
+- desde_ms: 1321243
+  hasta_ms: 1361973
+  ms: 40730
+- desde_ms: 1364433
+  hasta_ms: 1496383
+  ms: 131950
+- desde_ms: 1585723
+  hasta_ms: 1644283
+  ms: 58560
+- desde_ms: 1900863
+  hasta_ms: 1947683
+  ms: 46820
+- desde_ms: 1979293
+  hasta_ms: 2102893
+  ms: 123600
+- desde_ms: 2225143
+  hasta_ms: 2304683
+  ms: 79540
+- desde_ms: 2477160
+  hasta_ms: 2548160
+  ms: 71000
+- desde_ms: 2549560
+  hasta_ms: 2583030
+  ms: 33470
+- desde_ms: 2590340
+  hasta_ms: 2668760
+  ms: 78420
+- desde_ms: 2670160
+  hasta_ms: 2735840
+  ms: 65680
+- desde_ms: 2772720
+  hasta_ms: 2804720
+  ms: 32000
+- desde_ms: 2886350
+  hasta_ms: 2987700
+  ms: 101350
+- desde_ms: 3103950
+  hasta_ms: 3651477
+  ms: 547527
+- desde_ms: 3953447
+  hasta_ms: 4115397
+  ms: 161950
+- desde_ms: 4130357
+  hasta_ms: 4174367
+  ms: 44010
+- desde_ms: 4193077
+  hasta_ms: 4551556
+  ms: 358479
+- desde_ms: 4564436
+  hasta_ms: 5035485
+  ms: 471049
+- desde_ms: 5036885
+  hasta_ms: 5179585
+  ms: 142700
+- desde_ms: 5181465
+  hasta_ms: 6554765
+  ms: 1373300
+- desde_ms: 6653615
+  hasta_ms: 6704974
+  ms: 51359
+- desde_ms: 7037094
+  hasta_ms: 7358000
+  ms: 320906
+- desde_ms: 7846750
+  hasta_ms: 8039729
+  ms: 192979
+- desde_ms: 8042189
+  hasta_ms: 8624656
+  ms: 582467
+- desde_ms: 8629456
+  hasta_ms: 9353578
+  ms: 724122
+- desde_ms: 9394908
+  hasta_ms: 10979904
+  ms: 1584996
+motor:
+  beam_size: 5
+  compute_type: int8_float16
+  condition_on_previous_text: false
+  ctranslate2: 4.8.2
+  dispositivo: cuda
+  faster_whisper: 1.2.1
+  gpu: NVIDIA GeForce GTX 1650, 610.62
+  hotwords: null
+  idioma: es
+  initial_prompt_sha256: 327e1ef9ad176500d2878faf7776199a3dec1cfda445f516f23c1edda48ee120
+  initial_prompt_tokens: 96
+  modelo: large-v3
+  modelo_ruta: C:\Users\USER\.cache\huggingface\hub\models--Systran--faster-whisper-large-v3\snapshots\edaa852ec7e145841d8ffdb056a99866b5f0a478
+  modelo_sha256: 69f74147e3334731bc3a76048724833325d2ec74642fb52620eda87352e3d4f1
+  motor: faster-whisper
+  nvidia_cublas_cu12: 12.9.2.10
+  nvidia_cudnn_cu12: 9.25.1.1
+  python: 3.12.10
+  temperature: 0.0
+  vad_filter: true
+  word_timestamps: true
+ms_con_habla: 3093530
+muestras: 175678464
+recortados: 0
+schema_version: 1
+segmentos: 329
+senales:
+  baja_prob: 0
+  compresion: 1
+  no_habla: 85
+  repeticion: 2
+sha256_cruda: f5053a551b3774c4117b3790bae2a3120ac036c37d7af7957ea9e7c8667cf0c4
+sha256_video: b3d2df593e93ec084ebdd7f52b9f239be9af9a5237a3e0e9fb5e75c79eb4f842
+sha256_wav: 828f98b879984e10b37a7210eef3e32acc509deca79542b9af524426143fe473
+silencios_detectados: 361
+transcripcion_id: tr-v22-large-v3-int8-float16-f5053a55
+video_id: v22

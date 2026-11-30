@@ -1,0 +1,14 @@
+transcripcion: tr-v22-large-v3-int8-float16-f5053a55
+duracion del video: 3:02:59
+huecos sin texto de mas de 30.0 s (manifiesto): 27
+silencios de 30 s o mas a -50 dB (silencedetect): 0
+huecos de 5 min o mas: 8; suman 1:39:22
+desde	hasta	duracion	en silencio	etiqueta
+0:51:43	1:00:51	0:09:07	0:00:00	voz que el ASR se salto
+1:09:53	1:15:51	0:05:58	0:00:00	voz que el ASR se salto
+1:16:04	1:23:55	0:07:51	0:00:00	voz que el ASR se salto
+1:26:21	1:49:14	0:22:53	0:00:00	voz que el ASR se salto
+1:57:17	2:02:38	0:05:20	0:00:00	voz que el ASR se salto
+2:14:02	2:23:44	0:09:42	0:00:00	voz que el ASR se salto
+2:23:49	2:35:53	0:12:04	0:00:00	voz que el ASR se salto
+2:36:34	3:02:59	0:26:24	0:00:00	voz que el ASR se salto

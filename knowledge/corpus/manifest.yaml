@@ -2321,8 +2321,8 @@ resumen:
     bytes: 9453092
     ficheros: 85
   video_original:
-    bytes: 98507386788
-    ficheros: 21
+    bytes: 106974338705
+    ficheros: 22
 umbral_hueco_segundos: 180
 version: 1
 videos:
@@ -2557,3 +2557,14 @@ videos:
   fps: 30/1
   sha256: 59a972a44ff6444f75d7e691f2085ea46654ac75288e285f947e48f19da54ef5
   video_id: v21
+- alto: 720
+  ancho: 1280
+  audio: true
+  bytes: 8466951917
+  drive_id: 1oIPpt3uyiJtuNRmyKwvOW9B-s-iY_EKj
+  duracion_s: 10979.967
+  fecha_grabacion: '2026-11-27'
+  fichero: Material adicional de su operativa/Backtest enero 2024/2026-11-27 17-43-40.mp4
+  fps: 30/1
+  sha256: b3d2df593e93ec084ebdd7f52b9f239be9af9a5237a3e0e9fb5e75c79eb4f842
+  video_id: v22
