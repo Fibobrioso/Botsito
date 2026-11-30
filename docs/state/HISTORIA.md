@@ -22699,3 +22699,69 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 87 (2026-11-27).
+
+# Registro de cierre · `trabajo/entrada-enero-2024` (2026-11-29)
+
+- Orden de cierre de Aleks del 2026-11-29, tras la revisión del consultor de la rama entregada
+  (`111e2b00`), pegada en la conversación de la sesión; después, Aleks lanzó
+  `/cerrar-rama trabajo/entrada-enero-2024`. La orden contaba 13 commits; `git log --oneline
+  48f2b92f..HEAD` dio los 13, de `a7152f94` a `111e2b00`. La fila de HOLDOUT del cierre entró en su
+  propio commit, sellado, antes de este. 15 commits en total.
+- Tag: `stable/F39t-entrada-enero-2024`. El merge es `git rev-parse "stable/F39t-entrada-enero-2024^{commit}"`
+  (su sha queda en `Last Stable Commit`).
+- **Lo hecho** (tramo R4, R4.10, la letra F; ENTRADA-ENERO-2024.md): ADR-0100 §2 «Cómo entra» para
+  ENERO de 2024, el primer mes del backtest del trader con costes, sin medir nada de §3:
+  - D0: el recuadro al final de ADR-0100 §2 (el backtest entra en dos ramas; ninguna cifra de §3
+    antes de tener los dos meses) y la frase de `CLAUDE.md` («sus ramas de entrada»);
+  - la NOTA del 2026-11-28 de ADR-0039 §1 (decisión del consultor): Aleks lee solo la mínima y la
+    máxima de `dateStart` de los libros de enero y julio de 2024 antes de declararlos;
+  - D1: 2024-01 en `MESES_DE_DESARROLLO` de la guardia, con sus tests (dos nuevos; 2251 funciones);
+    frente a la guardia de `main`, de 174 rutas cambian 8, lo de enero de 2024 que no es imagen;
+  - D2: las velas M1 de enero de 2024 (`eurusd-m1-2024-01-ee022c0a`), sin cambiar nada de lo que corre;
+  - el inventario del libro (`backtesting-analytics_ENERO_2024.xlsx`, sha `3e7c874f…`) y la entrada
+    2024-01 de `vistos.yaml` (`visto_el` 2026-11-27, por los nombres de los ficheros y el
+    `creation_time` del vídeo);
+  - dos PARADAS (c): el libro no tenía la pestaña `backtesting-analytics` ni `analytics`; el
+    diagnóstico de estructura autorizado por el consultor dio una sola hoja, `Analytics`;
+  - D3: el huso por velas, Europe/Madrid (87/93 frente a UTC 9/93), con tres controles que coinciden;
+    D4: el libro en `libros.yaml`; D5: seis columnas, 93 filas, tres laborables sin filas (el 1, festivo,
+    y el 30 y el 31, que según Aleks no se grabaron: el trader paró el 29);
+  - D6, como hechos: la línea del trader de que nunca hizo enero ni julio de 2024 sigue pendiente.
+- **Lo que hereda lo siguiente:** en enero de 2024, la rama de julio cuenta solo los días de mercado
+  del 2 al 29, y no se le piden al trader el 30 ni el 31; la medida de §3 pasa la pestaña de cada
+  libro desde lo declarado (el código de medida lee hoy `PESTANA_OPERACIONES`; si exige tocar `src/`,
+  con su test y, si cambia un contrato del lector, con su ADR); la rama del vídeo de enero compara con
+  D5 y, como la de julio, nombra como excluidas las siete capturas de Analytics que mandó el trader.
+- **Next Action:** en F, «F17 (…) y el backtest del trader con costes (ADR-0100, R4.10), pendientes.»
+  pasa al texto de «Para la orden de cierre» de ENTRADA-ENERO-2024.md, tal cual. Ninguna letra sale ni
+  entra.
+- **Hoja de ruta:** el `Estado` de R4.10, el texto del informe con la frase de la orden de cierre
+  (enero cuenta del 2 al 29; las siete capturas, excluidas). Simulado antes en un clon de `111e2b00`
+  contra los once tests que leen `PROJECT_STATE.md` y la hoja de ruta: 123 passed; `PROJECT_STATE.md`,
+  24 372 bytes.
+- **Commits de la rama** (15):
+  - `a7152f94` la apertura (encargo, contrato, Archivo 88 y la primera fila de HOLDOUT);
+  - `d7299e8b` D0;
+  - `f30c8e08` D1, la guardia y sus tests;
+  - `9d8b3bb0` D2, el manifiesto de las velas;
+  - `c7b55aac` el informe hasta D2 y la fila de HOLDOUT de lo leído;
+  - `a4b47d27` el inventario;
+  - `f99a268c` la NOTA de ADR-0039 §1, la lectura de fechas de Aleks y las siete capturas en HOLDOUT;
+  - `4ab4c04a` D3 y la primera PARADA (c);
+  - `73d38d6d` la primera pasada del revisor, sus respuestas y el estado;
+  - `90edf92c` la entrada 2024-01 de `vistos.yaml`;
+  - `894eb718` D3 con «analytics» y la segunda PARADA (c);
+  - `a8ce8ca9` el diagnóstico de estructura, D3, D4, D5 y `visto_el` al 27;
+  - `111e2b00` la tercera pasada del revisor, el añadido del 30 y el 31, y la rama lista;
+  - `41922852` la fila de HOLDOUT del 2026-11-29, antes de los `make check` del cierre;
+  - y este, `chore(cierre)`: sale el contrato; entran este registro, la fila de ERRORES-RECURRENTES, la
+    Next Action y la hoja de ruta.
+- **CI** de `fix/entrada-enero-2024`, las tres con solo `test_state_check_ok_on_real_repo` por el
+  nombre `fix/`, el fallo esperado: sobre `c7b55aac`, run 46193697889 (1 failed, 3747 passed, 103
+  skipped); sobre `73d38d6d`, run 46213829952 (1 failed, 3747 passed, 103 skipped); sobre `111e2b00`,
+  run **46319677396** (1 failed, 3747 passed, 103 skipped), verificado con `gh` antes del cierre. CI de
+  `main` sobre `48f2b92f`, al abrir: run 46164515902, success.
+- **Filas de HOLDOUT-EXPOSICIONES de la rama** (doce): cinco del 2026-11-28 y siete del 2026-11-29,
+  la última la del cierre. Enero de 2024 no tiene ningún día en ninguna partición; ninguna captura de
+  Analytics ni el vídeo se abrieron.
+- **Revisor** (opus), tres pasadas pegadas en ENTRADA-ENERO-2024.md; todo arreglado o contestado.
