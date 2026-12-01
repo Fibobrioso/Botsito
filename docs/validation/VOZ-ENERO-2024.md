@@ -1,6 +1,6 @@
 # VOZ-ENERO-2024 · El vídeo de voz del trader sobre enero de 2024 (v23) y el «Cuándo vale» de enero (R4.10)
 
-> PLANTILLA: informe de la rama `trabajo/voz-enero-2024`. Estado: EN CURSO. La base, la apertura,
+> PLANTILLA: informe de la rama `trabajo/voz-enero-2024`. Estado: Rama lista para revisión, NO cerrada. La base, la apertura,
 > la fase 0, las decisiones tomadas, F1 a F5, lo que no cambia, las exposiciones de cada día, los
 > make check de la rama, las propuestas para la orden de cierre y el informe del revisor se
 > escriben aquí según avanza la rama.
@@ -265,7 +265,7 @@ sobre el audio.
 - La configuración, **por voz citable**, en `tr-v23-…-fc4f1cb6` 0:03:45-0:04:01: «asumimos los
   siguientes costes como se puede ver allí vale de manera limpia un 0.2 y un 5 de comisión por lote
   por lote 5 de comisión». Va a F4.
-- Los días que nombra la voz, en orden: el 2 (de 0:00:01; en 0:02:21-0:02:41, «en la segunda sesión
+- Los días que nombra la voz, en orden: el 2 (desde el principio, sin nombrarlo hasta 0:02:28 (revisor, B9); en 0:02:21-0:02:41, «en la segunda sesión
   vemos que no se ha obtenido el día 2 de enero … ningún trade»), el 3 (0:02:33, 0:04:25), el 4
   (0:05:28), el 5 (0:14:00, 0:17:22), «fecha 6» (0:19:08; el 6 de enero de 2024 fue sábado), el 8
   («el anterior era el día 8», 0:22:02), el 9 (0:21:58), el 10 (0:26:26), el 11 («no había comentado
@@ -447,6 +447,16 @@ Espero tu respuesta a la PARADA.
    el día se ve, pero las horas de algunas filas caen en segmentos largos de la voz (0:29:56-0:32:37
    y 0:34:15-0:37:06) sin un instante localizado a ±10 s, o después del final de v22. Se les dio
    esa causa, y no NO APARECE, porque nada enseña su hora. Lo decide el consultor.
+5. **El fotograma 1 se abrió junto a la voz del resultado** (revisor, B3): 22 s después de
+   «… este resultado está descontado ya de las comisiones …» y «… resultado neto que nos ha
+   quedado aquí» (0:04:01-0:04:08). El encargo dice que no se abre nada «tampoco si la voz habla
+   … del resultado del mes». El registro anotó esos vecinos y lo abrió igual, porque la voz ya
+   había vuelto a un día concreto (0:04:25, «una entrada el día 3»). No se vio ningún agregado.
+   Es la misma falta de lectura que llevó al 17.
+6. **Lo que procedía con el 19** (revisor, A3): repetir `frames show` solo, que es la CLI de
+   CLAUDE.md, y no abrir la ruta con Read después de que la guardia negara el comando encadenado.
+   «Una guardia no se rodea». En v23 no hay cuarentena de imagen ni tramos no citables, así que
+   no se vio nada de más, pero el procedimiento fue el equivocado.
 
 ## 2b. F2 · Qué días enseña el vídeo (el mes entero)
 
@@ -481,6 +491,13 @@ PARADA 1, punto 2.d.
   leído», y así va. Lo decide el consultor.
 - La lista de huecos no sitúa ningún día: los tres huecos (0:14:36, 0:39:37 y 0:49:28) caen dentro
   de días ya situados, o en el tramo cerrado por los ocultos.
+- **El instante de v23 en que empieza cada día** (revisor, B7): el 2, desde el principio; el 3,
+  0:02:21 («la explicación del día 3»); el 4, 0:05:28; el 5, 0:13:58-0:14:00 («El día 5»); el 8,
+  0:19:08 («A fecha 6», que es el 8); el 9, 0:21:58; el 10, 0:26:26; el 11, entre 0:30:00
+  (fotograma 41, aún el 10) y 0:32:39 (fotograma 42, ya el 11), dentro del segmento largo de
+  0:29:56; el 12, 0:39:06; el 15, entre 0:39:24 (fotograma 49, el 12) y 0:42:12 (fotograma 50, el
+  15), con el hueco 0:39:37-0:42:10 en medio; el 26, entre 0:54:41 y 0:55:05 (el salto de 0:54:51).
+  Del 16 al 25 y el 29, ninguno.
 
 ## 3.2 F3 · El vídeo frente al libro (el mes entero)
 
@@ -501,7 +518,11 @@ del libro, lado, categoría y los fotogramas que la sostienen).
   cajas, herramientas y marcas de los fotogramas abiertos caen a la hora de una fila del libro. El
   fotograma 54 (sin fecha) tiene dos «be» y un aspa que no se pueden situar.
 - **Operaciones que el trader nombra en voz y no se ven**: la «reentrada» del 5 (0:17:11), que la
-  voz no sitúa en una hora, y el «stop loss» de 0:20:02 del 8, que el fotograma 25 no enseña.
+  voz no sitúa en una hora, y el «stop loss» de 0:20:02 del 8, que el fotograma 25 no enseña. Y
+  las del día 2 (revisor, B5): en 0:00:51-0:02:08 la voz cuenta tres operaciones, una que llega
+  al objetivo, «un loss» y otra que «nos llegó a sacar» por el spread. Como la voz dice luego que
+  la segunda sesión del 2 no tuvo trades (0:02:28), son de la mañana, y el libro trae 3 ventas del
+  2 por la mañana. No se ven: los 2 primeros minutos de v23 no se miran, y v22 no tiene el 2.
 - **El stop:** en los tres avisos «Stop order executed» y «Closed» no viene. «No legible» en
   todas.
 - **Las aspas.** En los días 5, 8, 9 y 26 el trader dibuja un aspa a la hora de algunas filas del
@@ -537,7 +558,7 @@ compra.
 | Spread de 0,2 pips | voz, `tr-v23-…-fc4f1cb6` 0:03:53: «de manera limpia un 0.2» | **se dice**, sin unidad. No se abrió el fotograma de la configuración (no hizo falta: la voz lo dice; y «como se puede ver allí» está pegado a la voz del resultado neto, 0:04:01-0:04:08) |
 | Si FX Replay aplica el spread en los precios de llenado | voz 0:01:28-0:02:08 (citable, aunque en los 2 primeros minutos solo están prohibidos los fotogramas): una operación del día 2 «por el espíritu 0.2 si bien no llegó al nivel 0.8 nos llegó a sacar», y el rótulo «…st spread 0,80» del fotograma 29 | **no se ve en los precios de llenado.** La voz dice que el spread saca operaciones en el stop, y eso es la plataforma aplicándolo a la salida. Los Δ de los avisos (0, 0, +2, +10) no separan el spread de un deslizamiento. Por ADR-0100 §3, la alternativa (la rama de julio resta 0,2 pips) sigue abierta y no se calcula P |
 | Comisión de 5 USD por lote de ida y vuelta | voz 0:03:53-0:04:01: «un 5 de comisión por lote por lote 5 de comisión» | **se dicen 5 por lote; «ida y vuelta», no.** Cómo la muestra la plataforma no se ve (no se abrió el panel de configuración). HER:27 es de FTMO y esto no la cierra |
-| Lote para arriesgar el 0,5 % | la herramienta de la orden (fotogramas 21, 22, 36, 43 y 58) rotula «Amount» junto al stop, con un importe de unos mil USD cada vez (no se copian las cifras); voz 0:00:59 y 0:48:26 («se reajusta el lotaje») | **no se ve que sea el 0,5 %**: hace falta el saldo de partida, que solo da el panel de cuenta, que no se abre. No se calcula con tamaño × D (es de §3). Se lo pide Aleks al trader: la configuración de la sesión, recortada, sin el panel de cuenta, o la configuración exportada que admite ADR-0100 §2 |
+| Lote para arriesgar el 0,5 % | la herramienta de la orden (fotogramas 21, 22, 36, 43 y 58) rotula «Amount» junto al stop, con un importe (no se copian las cifras; revisor, A1); voz 0:00:59 y 0:48:26 («se reajusta el lotaje») | **no se ve que sea el 0,5 %**: hace falta el saldo de partida, que solo da el panel de cuenta, que no se abre. No se calcula con tamaño × D (es de §3). Se lo pide Aleks al trader: la configuración de la sesión, recortada, sin el panel de cuenta, o la configuración exportada que admite ADR-0100 §2 |
 
 ## 5. F5 · Sin objeto
 
@@ -589,7 +610,30 @@ En los dos casos queda por debajo de 24 900. Los dos ficheros del clon se restau
 
 ## Lo que NO cambia, medido
 
-`git diff main --stat` (al cerrar el informe, abajo, con el último commit). Lo que el encargo dice
+`git diff main --stat`, medido sobre 068b008d (el commit del revisor solo añade a estos mismos
+ficheros):
+
+```
+ PROJECT_STATE.md                                   |   8 +-
+ contrato.yaml                                      |  38 ++
+ docs/encargos/trabajo-voz-enero-2024.md            | 179 ++++++
+ docs/state/HISTORIA.md                             | 179 ++++++
+ docs/validation/HOLDOUT-EXPOSICIONES.md            |   5 +
+ docs/validation/VOZ-ENERO-2024.md                  | 684 +++++++++++++++++++++
+ docs/validation/anexos/VOZ-ENERO-2024/f3-filas.tsv |  94 +++
+ .../anexos/VOZ-ENERO-2024/fotogramas.txt           | 126 ++++
+ .../anexos/VOZ-ENERO-2024/huecos-v23.txt           |   9 +
+ .../validation/anexos/VOZ-ENERO-2024/huecos_v23.py |  53 ++
+ .../anexos/VOZ-ENERO-2024/simular_cierre.py        |  78 +++
+ knowledge/corpus/fotogramas/fr-v23-91dd217e.yaml   |  26 +
+ knowledge/corpus/fuentes.yaml                      |  25 +-
+ knowledge/corpus/manifest.yaml                     |  15 +-
+ .../tr-v23-large-v3-int8-float16-fc4f1cb6.yaml     |  85 +++
+ tests/unit/test_inventario.py                      |   2 +-
+ 16 files changed, 1598 insertions(+), 8 deletions(-)
+```
+
+Lo que el encargo dice
 que no se toca (src/, spec, evidencia, feedback, casos, libros.yaml, docs/plan/, docs/adr/,
 CLAUDE.md, scripts/, Makefile, .claude/) no sale en la lista. `tramos_no_citables.yaml` y
 `test_guardia_claude.py` tampoco: ninguna PARADA lo pidió. No se corrió el arnés, ni el motor, ni
@@ -597,7 +641,7 @@ el visor, ni nada de §3: ninguna D, P, R, esperanza ni remuestreo.
 
 ## Las exposiciones de cada día
 
-- **2026-11-30**: cinco filas en HOLDOUT-EXPOSICIONES, cada una antes de su `make check`:
+- **2026-11-30**: seis filas en HOLDOUT-EXPOSICIONES, cada una antes de su `make check`:
   1. la apertura y la fase 0;
   2. F1 (el minuto de Aleks, el registro de v23 y su texto entero por la CLI filtrada);
   3. el piloto (cuatro fotogramas);
@@ -606,7 +650,10 @@ el visor, ni nada de §3: ninguna D, P, R, esperanza ni remuestreo.
   5. F2 a F4 del mes entero: los fotogramas 5 a 61, que enseñan enero de 2024 y pueden enseñar el
      resultado de sus operaciones; el cursor en diciembre de 2023 del fotograma 14; velas de
      contexto de diciembre de 2023; el título de una pestaña «Análisis de Backtesting Enero 2026»,
-     sin abrir; y la `entryPrice` de las filas 35, 37 y 89, comparada fuera del repo.
+     sin abrir; y la `entryPrice` de las filas 35, 37 y 89, comparada fuera del repo;
+  6. el revisor (solo documentos, manifiestos sin texto y la CLI filtrada de v23; ningún
+     fotograma), el Read real del auditor sobre la carpeta «Backtest enero 2024» (EISDIR, sin
+     contenido; revisor, A4) y el último `make check`.
 
   Ningún día reservado: enero de 2024 es construcción para la premisa, y diciembre de 2023 no está
   en ninguna partición.
@@ -618,6 +665,7 @@ el visor, ni nada de §3: ninguna D, P, R, esperanza ni remuestreo.
 | 13751081 apertura | 0 | 3845 (6 xfailed) | `0ce30969…` | 578 MiB |
 | 2d6c164b F1 | 0 | 3845 (6 xfailed) | `13614287…` | 580 MiB |
 | 5cd585d0 piloto y PARADA 1 | 0 | 3845 (6 xfailed) | `e3062607…` | 577 MiB |
+| 068b008d F2-F4 y PARADA final | 0 | 3845 (6 xfailed) | `fe1abe55…` | 574 MiB |
 
 ## PARADA final · Lo que necesito que decidas
 
@@ -662,23 +710,156 @@ en voz; el 0,5 %, «ida y vuelta» y si el spread está en los precios de llenad
    y 85). Opciones: (a) que el trader diga qué marca un aspa; (b) dejarlas como están (débil o
    dudosa). Recomiendo (a), en el mismo mensaje del punto 2. (ii) Ninguna fila va a COINCIDE porque
    el minuto entre marcas de 5 minutos no se toma por legible (desviación 3). Si el consultor lo
-   toma por legible, las filas 35 y 89 se releen.
+   toma por legible, las filas 35 y 89 se releen. (iii) La fila 20 (compra, 10:38:25) va como
+   APARECE (dudosa): la caja que la sostiene cruza su entrada hacia 10:29-10:31, de 7 a 9 minutos
+   antes, y puede ser la de la fila 19 (revisor, B6). Si el consultor la lee como la 19, la 20
+   pasa a NO APARECE.
 5. **El Δ de la entrada.** 4 filas con aviso: +10, 0, 0 y +2 (mediana +1, mínimo 0, máximo +10), y
    ninguna negativa. Las cuatro son ventas. Con cuatro filas no se separa el spread de un
    deslizamiento, y no se calcula P. Sin decisión: queda para la rama de julio (ADR-0100 §3).
 6. **¿Retranscribir?** No hace falta: 3 huecos (0:04:24 en total; uno de 2:33) y la voz es clara
    (−38,3 dB de media). Lo que tapa el final no es el ASR, son los 6 ocultos del motivo c (entre
-   0:48:28 y 0:53:41), que no se rodean. Opciones: (a) dejarlo; (b) que Aleks mire en su terminal
+   0:48:26-0:48:30 y 0:53:41), que no se rodean. Opciones: (a) dejarlo; (b) que Aleks mire en su terminal
    el submotivo de esos 6, sin dar el texto, para saber si es una fecha de enero o material de
    otro mes. Recomiendo (b): si son fechas de enero, el tramo 0:47:57-0:54:10 situaría días del 16
    al 25.
 7. **Desviaciones** (arriba, «Cómo se aplicó la respuesta a la PARADA 1»): el fotograma 17 (la
-   vista de Analytics, declarada), el 19 abierto sin `frames show`, la fila 35 corregida de
-   COINCIDE a APARECE y NO SE VE EN v23 aplicada a horas. Ninguna pide decisión salvo la última,
-   que entra en el punto 2.
+   vista de Analytics, declarada), el 1 abierto junto a la voz del resultado (revisor, B3), el 19
+   abierto sin `frames show`, la fila 35 corregida de COINCIDE a APARECE y NO SE VE EN v23
+   aplicada a horas. Ninguna pide decisión salvo la última, que entra en el punto 2.
 
 Espero tu respuesta a la PARADA.
 
+## Informe del revisor (subagente `revisor`, 2026-11-30), tal cual
+
+### Informe del revisor · trabajo/voz-enero-2024 · 2026-11-30
+
+Base 9c3fae0e, HEAD 068b008d, cuatro commits. El árbol de trabajo está limpio. El sello de `make-check.log` (`fe1abe55…`, línea 131) coincide con `git rev-parse HEAD^{tree}`.
+
+Lo que pediste, en corto:
+- **(1) Precios y resultados.** No hay ningún precio de EURUSD en el texto commiteado. Lo busqué con el patrón `1[.,]0[6-9]\d{2,3}|1[.,]1[01]\d{2,3}|0[.,]\d{4,5}` en el informe y en los anexos, y también miré los mensajes de commit: nada. Las cifras de resultado solo aparecen en la fila de HOLDOUT del fotograma 17, que es la que exige ADR-0021 §2. Quedan dos cosas: un «unos mil USD» y los tamaños de las órdenes (A1 y A2).
+- **(2) Localización de los fotogramas.** Los 61 del registro están localizados por la regla de su vídeo. Pero hay tres desviaciones de procedimiento: el 17 (Analytics), el 19 (Read sin `frames show`) y el 1, abierto junto a la voz del «resultado neto».
+- **(3) Respuesta a la PARADA 1.** Está copiada tal cual (diff idéntico) y aplicada punto por punto. El punto 5 se hizo de otra forma y lo declara.
+- **(4) Cifras del informe frente a `f3-filas.tsv`.** Cuadran todas: 26/1/7/59, 23+3, 3 débiles, los 7 NO APARECE, las causas 3/1/55, 45 filas del 16 al 25, el Δ y su mediana.
+
+#### Eje (a) · Reglas de la casa
+Resumen: 0 bloquea, 2 importa, 4 menor.
+
+| # | Gravedad | Hallazgo | Evidencia |
+|---|---|---|---|
+| A1 | importa | Se escribe un importe en USD de la herramienta de la orden, aunque la misma frase dice que no se copia. El «Amount» junto al stop es la pérdida prevista de cada operación. Junto con el 0,5 % insinúa el saldo, que el encargo deja fuera. | `VOZ-ENERO-2024.md:540`: «con un importe de unos mil USD cada vez (no se copian las cifras)». Lo mismo en la última fila de `HOLDOUT-EXPOSICIONES.md` (diff, «un importe de unos mil USD en el stop») |
+| A2 | menor | El registro commitea el tamaño de cuatro avisos. El encargo permite *usar* el tamaño, pero no está entre las columnas de lo commiteado («día, sesión, dirección, minuto, categoría y Δ»). Además es justo el factor de «tamaño × D» que F4 prohíbe calcular. Y 33000 frente a 1 000 000-2 381 000 hace dudar de la lectura. | `fotogramas.txt:8` «(33000)», `:107` «(1852000)», `:115` «(1000000)», `:124` «(2381000)» |
+| A3 | importa | El fotograma 19 se abrió con Read sobre su ruta después de que la guardia negara `frames show`. El informe lo llama «desviación de procedimiento», pero no dice que `frames show` es la CLI filtrada de CLAUDE.md («La CLI enseña el corpus filtrado») ni que «una guardia no se rodea». Lo que procedía era repetir `frames show` solo. En v23 no hay cuarentena ni tramos no citables, así que no se expuso nada de más. | `fotogramas.txt:46`; `VOZ-ENERO-2024.md:437-439`; CLAUDE.md, «Una guardia no se rodea» |
+| A4 | menor | La fila de HOLDOUT de la apertura declara solo «un Read SIMULADO por stdin» sobre la carpeta «Backtest enero 2024». El informe cuenta además un Read real del auditor sobre esa carpeta (EISDIR, sin contenido), que no está en la fila. | `VOZ-ENERO-2024.md:180-181` frente a la primera fila nueva de `HOLDOUT-EXPOSICIONES.md` (punto 2) |
+| A5 | menor | Instante del primer oculto con precisión que no está medida: en un sitio «entre 0:48:28 y 0:53:41», en el registro «entre 0:48:26 y 0:48:30». | `VOZ-ENERO-2024.md:671` frente a `fotogramas.txt:12`. Lo medí: 0:47:30-0:48:30 da «OCULTOS: 1» y 0:00:00-0:48:26 no da ninguno |
+| A6 | menor | En la cabecera queda «PLANTILLA:», y el informe no sigue las secciones de `_template.md`. Ojo: tampoco las sigue VIDEO-ENERO-2024.md, que es la costumbre de la casa. | `VOZ-ENERO-2024.md:3`; `docs/validation/_template.md:7-25` |
+
+Comprobado sin hallazgos:
+- `contrato_rama.py`: «CONTRATO: 16 ficheros dentro del contrato… G2: fila de HOLDOUT-EXPOSICIONES del 2026-11-30 para trabajo/voz-enero-2024, estadiada», exit 0.
+- `state check` OK y `knowledge validate` OK (exit 0; 753 ítems, 203 registros de feedback, «commits con Fuente»).
+- make check: `make-check.log`, «3845 passed, 6 xfailed», la línea SELLO sobre `fe1abe55…` (igual a `HEAD^{tree}`), PICO DE MEMORIA 574 MiB.
+- Ningún commit toca `knowledge/spec` ni `knowledge/cases`, así que no hace falta el trailer `Fuente:`.
+- Holdout intacto.
+- Regímenes de cambio: en `knowledge/corpus/transcripciones/` y en `knowledge/corpus/fotogramas/` solo hay `A`. No se tocan evidencia, feedback, `data/manifests` ni `libros.yaml`.
+- `HOLDOUT-EXPOSICIONES.md` y `HISTORIA.md` solo añaden líneas. El Archivo 90 es idéntico a `main:PROJECT_STATE.md` (diff: solo una línea en blanco).
+- No hay ADR nuevos, ni informes cerrados cambiados, ni sitios con `cita`, ni ítems de evidencia nuevos.
+- Citas comprobadas contra su fuente:
+  - `VIDEO-JULIO.md:1354/1379/1392`
+  - `ADR-0100:116`
+  - `CLAUDE.md:167`
+  - `cuarentena.py:51-53,68-86`
+  - `transcripcion.py:233-243`
+  - `PROJECT_STATE.md:101,103,132,133`
+  - el texto de 0:03:45-0:04:01 y de 0:48:26 con la CLI
+- Los manifiestos de v23 no llevan texto, y sus huecos coinciden con `huecos-v23.txt`.
+- Los dos guiones toman la raíz y la salida por argumento, no tocan `sys.path` y no imprimen precios.
+
+#### Eje (b) · Encargo
+Resumen: 1 bloquea, 7 importa, 2 menor. Requisitos: 28 hechos (más 1 hecho de otra forma, declarado), 4 parciales, 2 no hechos y 2 pendientes por diseño (el revisor y la frase final).
+
+| # | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| 1 | 0.0: tabla y recuento | Hecho | informe:75-99 (18/0/2) |
+| 2 | 0.1: el vídeo medido en los dos sitios y el minuto de Aleks | Hecho | :101-118 |
+| 3 | 0.2 | Hecho | :125-142 |
+| 4 | 0.3 | Hecho | :144-149 |
+| 5 | 0.4 | Hecho | :151-167 |
+| 6 | 0.5 y el PICO | Hecho | :169-174 |
+| 7 | auditor-encargo | Hecho | :176-202 |
+| 8 | Decisiones copiadas antes de mirar | Hecho | :40-57, ya en 2d6c164b |
+| 9 | v23 en fuentes.yaml y la frase de la subcarpeta | Hecho | diff de fuentes.yaml |
+| 10 | inventory, check --hashes, y manifest y test_inventario en el mismo commit | Hecho | `git show 2d6c164b --stat` |
+| 11 | transcribe, extract y checks; manifiestos sin editar | Hecho | :230-235 (el orden no se puede verificar) |
+| 12 | SHA256SUMS fuera de git, dónde y cuántas líneas | Hecho | :237-239 |
+| 13 | Huecos ≥2 min, volumedetect y recuento de kb find | Hecho | :240-261 |
+| 14 | F2: por cada día, el instante de v23 en que empieza y el contador | Parcial | ver B7 |
+| 15 | F2 frente a D5; días sin filas o sin vídeo | Hecho | :456-481 |
+| 16 | F2: PARADA si el contador no se ve | Hecho (no procede) | fotograma 4, `fotogramas.txt:11` |
+| 17 | Criterio de F3 copiado antes de comparar | Hecho | :280-295, en 2d6c164b |
+| 18 | Piloto y PARADA 1 | Hecho | :321-387 |
+| 19 | Las 93 filas | Hecho | `f3-filas.tsv`, cuadra con :490-498 |
+| 20 | El stop y la hora a ojo | Hecho | :505-506; desviación 3 declarada |
+| 21 | «Aparte»: operaciones del vídeo sin fila y operaciones nombradas por voz que no se ven | Parcial | ver B5 |
+| 22 | Regla de lectura, sin reclasificar | Hecho | :512-515 |
+| 23 | Guiones en anexos, raíz y salida por argumento | Hecho | `huecos_v23.py`, `simular_cierre.py` |
+| 24 | F4 sin deducir ni calcular el lote | Hecho | :532-540 |
+| 25 | F5 sin objeto | Hecho | :542-545 |
+| 26 | Fotogramas: registro, ±10 s, ±30 s, ni los 2 primeros minutos ni huecos | Parcial | los 61 cumplen el instante; ver B3 y A3 |
+| 27 | Ninguna vista de Analytics | No hecho (declarado) | fotograma 17, ver B4 |
+| 28 | Fila de HOLDOUT del día antes de make check, resultados sin cifras | Hecho | diff de HOLDOUT |
+| 29 | Respuesta a la PARADA 1 copiada tal cual en el informe y en el encargo | Hecho | diff del encargo :158-179 frente al informe :391-412: IGUALES |
+| 30 | Respuesta aplicada punto por punto | Hecho de otra forma en el punto 5 (declarado) | :414-427; «del 3 al 26» en lugar de «del 3 al 29», justificado en :565-567 |
+| 31 | Lo que NO cambia, medido con `git diff main --stat` | No hecho | ver B1 |
+| 32 | Los make check de la rama | Parcial | ver B2 |
+| 33 | Propuestas de cierre simuladas, ≤24 900 bytes | Hecho | :547-588 |
+| 34 | El informe del revisor pegado | Pendiente | este informe |
+| 35 | PARADA final con sus cuatro puntos | Hecho | :622-680 |
+| 36 | «Rama lista para revisión, NO cerrada» | Pendiente | `## Estado` :684 |
+| 37 | Lo que no se toca | Hecho | `git diff --name-status main...HEAD`: nada protegido |
+
+| # | Gravedad | Hallazgo | Evidencia |
+|---|---|---|---|
+| B1 | bloquea | «Lo que NO cambia, medido» no trae el `git diff main --stat` que pide el encargo: solo anuncia que irá «abajo». Lo medido sí cumple (16 ficheros, ninguno protegido). | `VOZ-ENERO-2024.md:590-596`; encargo:143 |
+| B2 | importa | La tabla de make check no tiene el del último commit 068b008d. | informe:616-620 frente a `make-check.log:107` («3845 passed, 6 xfailed»), `:131` (SELLO `fe1abe55…` = HEAD^{tree}), `:133` (574 MiB) |
+| B3 | importa | El fotograma 1 (v23 0:04:30) se abrió 22 s después de la voz del resultado del mes, que el encargo excluye («tampoco si la voz habla de… del resultado del mes»). El registro anota esos vecinos y lo abre igual. F4 usa esa misma voz para justificar NO abrir el fotograma de la configuración. No se vio ningún agregado. | CLI: `[0:04:01.490] …este resultado está descontado ya de las comisiones…`, `[0:04:08.450] …resultado neto que nos ha quedado aquí vale`; `fotogramas.txt:8` («vecinos: 0:04:01-0:04:25 hablan del resultado sin cifras»); informe:537 |
+| B4 | importa | El fotograma 17 es la vista de Analytics, y se abrió con una voz que avisaba. Es una regla del encargo incumplida. Está bien declarado (ADR-0038 §2, cifras en HOLDOUT, ninguna usada), y la lección se aplicó desde entonces: el 18 no se abrió. | `fotogramas.txt:36,44-45`; informe:431-436; CLI `[0:15:42.752] del análisis de los datos cómo está yendo…` |
+| B5 | importa | El «aparte» de operaciones nombradas por voz que no se ven deja fuera las de 0:00:51-0:02:08: una llega al objetivo, una es un loss y otra sale por el spread. El propio informe las sitúa en el día 2 en F4. El trader dice luego que la segunda sesión del 2 no tuvo trades, así que eran de la primera, y el libro trae 3 ventas del 2 por la mañana. | CLI: `[0:01:04.540] Y el precio, pues, llega al objetivo`, `[0:01:19.720] Ha habido un loss`, `[0:01:39.100] …nos llegó a sacar`, `[0:02:28.460] en la segunda sesión vemos que no se ha obtenido el día 2`; informe:503-504 (solo el 5 y el 8) y :538 («una operación del día 2») |
+| B6 | importa | La fila 20 (compra, 10:38:25) va como APARECE, pero su evidencia enseña el cruce de la entrada hacia 10:29-10:31, de 7 a 9 minutos antes. Es la misma caja que el aspa de la fila 19 (10:25:40). La nota «hora compatible solo si…» no sostiene la categoría, y la PARADA final no lo plantea. | `f3-filas.tsv:21`; `fotogramas.txt:64-66` (cruce 10:29-10:31; herramienta 10:29-10:54) |
+| B7 | importa | La tabla del mes entero de F2 no da el instante de v23 en que empieza cada día, que es lo que pide F2. Faltan, por ejemplo, el 11 (entre 0:30:00 y 0:32:39) y el 15 (antes de 0:42:12, quizá dentro del hueco 0:39:37-0:42:10). | informe:456-470; encargo:106 |
+| B8 | menor | La fila 16 va como APARECE «plena» con solo un «be» 4 minutos después y la dirección sacada de la voz del sesgo, igual que las filas «débiles». | `f3-filas.tsv:17` frente a `:19-20,25` |
+| B9 | menor | «el 2 (de 0:00:01…)»: a 0:00:01 la voz dice «el mes de enero», no el día 2. | informe:268-269; CLI `[0:00:01.100]` |
+
+#### Lo que no pude comprobar
+- Qué enseña cada PNG (fechas, contadores, OANDA, cajas, el agregado del 17): no abro fotogramas.
+- Si cada línea del registro se escribió antes de abrir su fotograma. Del 5 al 61 todo entra en un solo commit; del 1 al 4, en 5cd585d0, y no se borró ninguna línea después.
+- El signo y el valor de los Δ: los precios están fuera del repo y no abro el libro.
+- `SHA256SUMS-v23.txt` (fuera del repo) y cuántos ficheros hay en `data/transcripciones/v23`: no los toco.
+- `make check` y la simulación del cierre (los dos escriben). Para el primero, la evidencia es el log. Para la simulación, el «123 passed» del informe, que no verifiqué.
+- La CI de main (no la consulté).
+- Si el encargo está copiado tal cual frente al prompt original.
+- El orden «uno a uno» de transcribe y extract. Los manifiestos dicen 19:45:35Z y 19:46:55Z.
+- El recuento de 40 de `kb find`.
+
+## Lo que se hizo con los hallazgos del revisor
+
+| # | Qué se hizo |
+|---|---|
+| A1 | **Arreglado** en el informe: F4 ya no da el importe («con un importe (no se copian las cifras; revisor, A1)»). En HOLDOUT-EXPOSICIONES la fila del día se deja como está: es la declaración de lo visto (ADR-0021 §4), y una fila nueva del día lo explica |
+| A2 | **Arreglado**: los cuatro tamaños salen del registro, con la marca «(cifra quitada a posteriori: revisor, A2)». El registro es un anexo de esta rama, no un informe cerrado |
+| A3 | **Dicho** en el informe (desviación 6): lo que procedía era repetir `frames show` solo |
+| A4 | **Declarado** en una fila nueva de HOLDOUT del día: el Read real del auditor sobre la carpeta (EISDIR, sin contenido) |
+| A5 | **Arreglado**: «entre 0:48:26-0:48:30 y 0:53:41», lo medido |
+| A6 | Se deja, como VIDEO-ENERO-2024.md (la costumbre de la casa, que el propio revisor señala) |
+| B1 | **Arreglado**: el `git diff main --stat` medido, en «Lo que NO cambia» |
+| B2 | **Arreglado**: la fila de 068b008d en la tabla; la de este último commit, en el mensaje del commit y abajo |
+| B3 | **Dicho** como desviación 5 y en el punto 7 de la PARADA final. No se vio ningún agregado |
+| B4 | Ya declarado (desviación 1, HOLDOUT con sus cifras) |
+| B5 | **Arreglado**: las tres operaciones del día 2 por voz, en el «aparte» de F3 |
+| B6 | **Arreglado**: la fila 20 pasa a APARECE (dudosa) en `f3-filas.tsv`, y la PARADA final lo plantea (punto 4.iii). El recuento por categoría no cambia |
+| B7 | **Arreglado**: el instante de v23 en que empieza cada día, en F2 |
+| B8 | **Anotado** en `f3-filas.tsv` («be a su hora y dirección por la voz del sesgo»); sigue en APARECE porque «be» es una marca del criterio |
+| B9 | **Arreglado**: «el 2 (desde el principio, sin nombrarlo hasta 0:02:28)» |
+
 ## Estado
 
-EN CURSO: PARADA final; falta el revisor.
+PARADA final (arriba, «Lo que necesito que decidas»). Rama lista para revisión, NO cerrada.

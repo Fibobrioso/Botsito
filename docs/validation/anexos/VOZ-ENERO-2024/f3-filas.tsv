@@ -14,11 +14,11 @@ fila	dia	hora	lado	categoria	evidencia
 13	01-05	09:59:10	buy	NO APARECE (dudosa: aspa)	f20, f21, f23: aspa 09:55-10:10, sin caja; voz 0:17:11 reentrada sin hora
 14	01-05	10:10:20	buy	APARECE	f21 herramienta compradora 10:10-10:11; f23 caja 10:10-10:22
 15	01-05	12:50:45	sell	APARECE	f22 herramienta vendedora 12:48; f23 be 12:52
-16	01-05	13:13:45	sell	APARECE	f23 be 13:17; direccion por la voz 0:17:48 (operativas bajistas 11-15)
+16	01-05	13:13:45	sell	APARECE (be a su hora y direccion por la voz del sesgo; revisor, B8)	f23 be 13:17; direccion por la voz 0:17:48 (operativas bajistas 11-15)
 17	01-05	14:24:50	sell	APARECE	f23 caja vendedora 14:16-14:27
 18	01-08	09:30:15	buy	APARECE (debil: aspa)	f26, f27, f28 aspa 09:20-09:33; direccion por la voz 0:19:25-0:19:27 (bias alcista)
 19	01-08	10:25:40	buy	APARECE (debil: aspa)	f27 aspa pequeña 10:21-10:27; voz alcista
-20	01-08	10:38:25	buy	APARECE	f26 caja compradora desde 10:28, f27 cruce 10:29-10:31, f28 herramienta compradora 10:29-10:54; hora compatible solo si la orden se coloco antes del llenado
+20	01-08	10:38:25	buy	APARECE (dudosa: la caja cruza su entrada hacia 10:29-10:31, 7-9 min antes; revisor, B6)	f26 caja compradora desde 10:28, f27 cruce 10:29-10:31, f28 herramienta compradora 10:29-10:54; hora compatible solo si la orden se coloco antes del llenado
 21	01-09	08:06:05	buy	NO APARECE	f37 (M15 del 8 al 9, sin caja ni marca a las 08:06); f35 no llega (empieza 09:15)
 22	01-09	09:33:45	buy	APARECE	f30 (56:45) caja compradora 09:29, cruce 09:33-09:34; f35
 23	01-09	11:54:55	buy	APARECE	f32 (59:08) caja compradora 11:53-11:55; f36 herramienta 11:55
