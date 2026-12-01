@@ -23177,3 +23177,61 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 89 (2026-11-29).
+
+# Registro de cierre · `trabajo/voz-enero-2024` (2026-11-30)
+
+- Orden de cierre de Aleks del 2026-11-30, tras la revisión del consultor de la rama entregada
+  (`d73dc9f9`), pegada en la conversación de la sesión. Después, Aleks lanzó
+  `/cerrar-rama trabajo/voz-enero-2024`. La orden contaba 6 commits sobre `main` (`9c3fae0e`), y
+  `git log --oneline main..HEAD` dio los 6, de `13751081` a `d73dc9f9`. No hizo falta un commit
+  para la fila de HOLDOUT del cierre: el 2026-11-30 ya tenía siete filas de la rama. Con este, 7
+  commits en total.
+- Tag: `stable/F39v-voz-enero-2024`. El merge es `git rev-parse "stable/F39v-voz-enero-2024^{commit}"`
+  (su sha queda en `Last Stable Commit`).
+- **Lo hecho** (tramo R4, R4.10, la letra F; VOZ-ENERO-2024.md):
+  - la fase 0 con la primera lista «0.0 · Afirmaciones del consultor»: 20 afirmaciones, 18 CIERTAS,
+    0 FALSAS y 2 MATIZ; el auditor del encargo, 59 afirmaciones sin ninguna incorrecta;
+  - F1: v23 registrado, el vídeo de voz del trader sobre v22 (ADR-0100 §2, recuadro del
+    2026-11-30), que no es evidencia (`fuentes.yaml`, drive_id, 2 576 731 302 bytes, 0:55:42, sha
+    `28b74212…`); su transcripción `tr-v23-large-v3-int8-float16-fc4f1cb6` (267 segmentos, 6
+    ocultos por c, 3 huecos) y sus 3 343 fotogramas (`fr-v23-91dd217e`); `test_inventario.py`
+    espera v1 a v23;
+  - F2 a F4 de enero de 2024, con 61 fotogramas registrados antes de abrirlos: v22 va del 3 al 26
+    de enero, hasta las 11:57 (no tiene el 2, ni la tarde del 26, ni el 29); de las 93 filas del
+    libro, 26 aparecen, 8 fallan (1 CONTRADICE y 7 NO APARECE) y 59 quedan sin comprobar (sin
+    vídeo 7, arranque 1, no se ve en v23 51); en F4 se ven OANDA y, por voz, el 0,2 y el 5 por
+    lote, y no se ven el 0,5 %, «ida y vuelta» ni el spread en el llenado; F5, sin objeto;
+  - la lectura (respuesta del consultor a la PARADA final): «Cuándo vale» de enero NO COMPROBADO;
+    la definitiva (F3 y F4), en la rama de julio antes de calcular nada de §3, con lo que llegue
+    del trader (la grabación del 2, de la tarde del 26 y del 29 si existe, un segundo vídeo de voz
+    sobre lo que v23 no comenta, la configuración de la sesión y qué marca el aspa);
+  - la vista de Analytics del fotograma 17 (v23 0:15:45), abierta por error, declarada con sus
+    cifras en HOLDOUT-EXPOSICIONES el mismo día y sin usar ninguna.
+- **Next Action:** en F, el texto de enero de 2024 pasa al de «Para la orden de cierre» de
+  VOZ-ENERO-2024.md, tal cual. Ninguna letra sale ni entra. **Technical Debt:** la línea nueva de kb
+  find con v23, y «… falta v18 a v23» en la de la copia de seguridad de las crudas y los WAV.
+- **Hoja de ruta:** el `Estado` de R4.10 con el texto puesto al día de «Cómo se aplicó la respuesta
+  a la PARADA final», y el `Estado` de G.8 (la carpeta vieja en `D:\corpus_viejo` desde el
+  2026-11-30), tal cual la propuesta; el `Qué es` de G.8 no se reescribe. Simulado antes en clones
+  de `5cd585d0` y de `9b0f5321` contra los once tests que leen `PROJECT_STATE.md` y la hoja de ruta:
+  123 passed; `PROJECT_STATE.md`, 24 864 bytes con el `Current Feature` de la rama.
+- **Commits de la rama** (7):
+  - `13751081` la apertura (encargo, contrato, Archivo 90 y la fila de HOLDOUT de la apertura);
+  - `2d6c164b` F1: v23, sus manifiestos, la fase 0 y el criterio de F3 escrito antes de comparar;
+  - `5cd585d0` el piloto de F3 y la PARADA 1;
+  - `068b008d` la respuesta a la PARADA 1, F2 a F4 del mes entero, las propuestas de cierre y la
+    PARADA final;
+  - `9b0f5321` el revisor, lo hecho con sus hallazgos y la rama lista;
+  - `d73dc9f9` la respuesta a la PARADA final, aplicada, con la segunda pasada del revisor;
+  - y este, `chore(cierre)`: sale el contrato; entran este registro, la fila de
+    ERRORES-RECURRENTES, la Next Action, la Technical Debt y la hoja de ruta.
+- **CI:** ninguna por `fix/`, porque la rama no toca la plataforma. CI de `main` sobre `9c3fae0e`,
+  al abrir: run 46480843904, success.
+- **Filas de HOLDOUT-EXPOSICIONES de la rama** (siete, todas del 2026-11-30, contadas en el
+  fichero): la apertura y la fase 0; F1; el piloto y la PARADA 1; el agregado del fotograma 17, con
+  sus cifras; F2 a F4 del mes entero; el revisor y el último `make check` (con el Read real del
+  auditor, escrito tarde); y la respuesta a la PARADA final. Enero de 2024 es construcción para la
+  premisa y no tiene ningún día en ninguna partición; diciembre de 2023 (cursor y velas de contexto)
+  tampoco. Ninguna de las siete capturas de Analytics de `backtest-costes-2024\` se tocó.
+- **Revisor** (opus): dos pasadas, pegadas en VOZ-ENERO-2024.md, con todo arreglado o contestado. Lo
+  que se le escapó, visto por el consultor, está en la fila de ERRORES-RECURRENTES.
