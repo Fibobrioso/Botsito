@@ -462,6 +462,30 @@ carpetas:
       el mismo ASR sin comprobar, respondio con un numero de operaciones que coincide con el de la
       corrida (3), es parte de un chat suyo con otro asistente que Aleks no leyo: queda SIN DETERMINAR, como posible
       desviacion de ADR-0098 §3 C (HOLDOUT-EXPOSICIONES.md, 2026-11-25).
+      El 2026-12-01 (rama trabajo/respuestas-trader-2026-12-01,
+      docs/validation/RESPUESTAS-TRADER-2026-12-01.md) entran CATORCE ficheros mas: las respuestas
+      del trader del 2026-12-01 (hora de Lima) a los dos mensajes de Aleks del 2026-11-30 (lo que
+      quedaba de enero de 2024 tras v23, ADR-0100 §2, y las tres dudas pendientes de la sesion 7).
+      Ocho notas de voz del trader, de las 07:05 a las 08:48
+      (`audio-whatsapp-2026-12-01-<HHMM>-<tema>.ogg`; las dos de las 07:19 se distinguen por el
+      tema). Cuatro capturas del chat de WhatsApp (`mensaje-whatsapp-2026-12-01-*`), sin ningun
+      grafico. `pdf-consultor-2026-11-30-dudas-pendientes.pdf`, material del CONSULTOR y no del
+      trader: «Tres dudas pendientes», cuatro paginas con ESQUEMAS INVENTADOS, ningun dia real, con
+      S-1, S-3 y S-4 de la hoja de la sesion 7 (A-35, A-48 y A-58), enviado al trader con el segundo
+      mensaje. Y `captura-trader-configuracion-fxreplay-enero-2024.jpeg`, la configuracion de costes
+      de FX Replay que el trader dio por enviada (segun el consultor, sin panel de cuenta, saldo,
+      operaciones ni resultados). Los literales de las capturas los transcribio el consultor, porque
+      la sesion no abre ninguna (ADR-0038): cada una queda con su hash para verificarlos. Las notas
+      de voz se transcribieron con `scripts/transcribir_sesion.py --suelto` (la cuarentena de
+      siempre, sin tramos); las transcripciones quedan FUERA del repositorio, nombradas en el informe
+      por el sha256 de su version filtrada, y solo entran como literales las frases que Aleks
+      confirmo escuchandolas. Ningun registro de feedback: lo escribe la rama que active A-35, A-43,
+      A-48 y A-58. CAUTELAS: ningun nombre ni numero del trader, ni el nombre del grupo ni los de
+      sus miembros, entra al repositorio; la captura
+      `mensaje-whatsapp-2026-12-01-0716-s3-s4-enero-julio.png` trae ademas la respuesta escrita del
+      trader sobre que marca el aspa, que no se transcribe en el repositorio
+      (HOLDOUT-EXPOSICIONES.md, 2026-12-01); y la nota `audio-whatsapp-2026-12-01-0719-personal.ogg`
+      entra por su hash, sin que su contenido se cite ni se resuma.
 
   - ruta: "Sesiones"
     papel: material_adicional

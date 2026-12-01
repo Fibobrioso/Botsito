@@ -171,6 +171,42 @@ ficheros:
   papel: material_adicional
   ruta: Material adicional de su operativa/Mensajes del trader/audio-whatsapp-2026-11-23-1013-fundednext-y-esquemas.ogg
   sha256: 2d93a892bb6bfa82c487b575ff282c665a563589f0a895ca64311422a9217056
+- bytes: 17894
+  papel: material_adicional
+  ruta: Material adicional de su operativa/Mensajes del trader/audio-whatsapp-2026-12-01-0705-reaccion.ogg
+  sha256: 6c893ac90a327ae0f0477090abe0732224af3284cc1e5e110867b23fa4f7e8e3
+- bytes: 648734
+  papel: material_adicional
+  ruta: Material adicional de su operativa/Mensajes del trader/audio-whatsapp-2026-12-01-0712-s1-mecha-alto-m15.ogg
+  sha256: d8c5832873879ce5bbe06fa6109009c64a796764522fb057f02c0dd105737e4c
+- bytes: 161850
+  papel: material_adicional
+  ruta: Material adicional de su operativa/Mensajes del trader/audio-whatsapp-2026-12-01-0713-s3-cero-de-la-caja.ogg
+  sha256: 69f33ce27751342232fec99c87e9735755c86df4b319435ee6a36a1b05bff6be
+- bytes: 311739
+  papel: material_adicional
+  ruta: Material adicional de su operativa/Mensajes del trader/audio-whatsapp-2026-12-01-0716-s4-rango-h4.ogg
+  sha256: 904656cec5c4587c1bd27465ccf26e7cbd3376a8fa0f674b5d24bce82f82a753
+- bytes: 33540
+  papel: material_adicional
+  ruta: Material adicional de su operativa/Mensajes del trader/audio-whatsapp-2026-12-01-0719-cuando-graba.ogg
+  sha256: edef41626e8d9e152ed5c4a2b8c8287f2ef9fcd6b74c148b359858c5f7ffe138
+- bytes: 3170
+  papel: material_adicional
+  ruta: Material adicional de su operativa/Mensajes del trader/audio-whatsapp-2026-12-01-0719-personal.ogg
+  sha256: c5cda22c7248a42f6f042dce99f8ca3cd4a0af26de2b991da972ff9736329657
+- bytes: 172974
+  papel: material_adicional
+  ruta: Material adicional de su operativa/Mensajes del trader/audio-whatsapp-2026-12-01-0840-mensaje-2.ogg
+  sha256: 4fb772ec80fd33b81da1b8a6b1b90ede8180ba0a26a6e797a7635e2fdbece6d8
+- bytes: 45443
+  papel: material_adicional
+  ruta: Material adicional de su operativa/Mensajes del trader/audio-whatsapp-2026-12-01-0848-mensaje-1-grabar-dias.ogg
+  sha256: 9f7403abffde68432940dfe857fb8d46ac5251948fffc73e72eca0f5c7402f13
+- bytes: 128257
+  papel: material_adicional
+  ruta: Material adicional de su operativa/Mensajes del trader/captura-trader-configuracion-fxreplay-enero-2024.jpeg
+  sha256: 7fa18dee993889bdaf294f3d06603f3f56520a2f2d908f5215d3a28fd429ea86
 - bytes: 80269
   papel: material_adicional
   ruta: Material adicional de su operativa/Mensajes del trader/grafico-consultor-2026-10-14-pregunta-dos-casos.png
@@ -251,6 +287,26 @@ ficheros:
   papel: material_adicional
   ruta: Material adicional de su operativa/Mensajes del trader/mensaje-whatsapp-2026-11-24-1719-meses-enero-julio-2024.png
   sha256: f47da4e8ffb5b787e8a6c4ed81e56a1186577f5fae6f3a0de5ff98502e5d57dc
+- bytes: 332004
+  papel: material_adicional
+  ruta: Material adicional de su operativa/Mensajes del trader/mensaje-whatsapp-2026-12-01-0705-notas-s1.png
+  sha256: 268def1798600efcc91950dbe853df2f75bf410346614ee2b7180689743de753
+- bytes: 317023
+  papel: material_adicional
+  ruta: Material adicional de su operativa/Mensajes del trader/mensaje-whatsapp-2026-12-01-0716-s3-s4-enero-julio.png
+  sha256: e37d986241b08e01c2d1e1e45f01721c827ef8cddcf8dc3a9ace3b0b0156bbb3
+- bytes: 342739
+  papel: material_adicional
+  ruta: Material adicional de su operativa/Mensajes del trader/mensaje-whatsapp-2026-12-01-0719-videos-julio.png
+  sha256: 279e4f48e993a8aef3d99a0a2d1a7b9cc15b83adf47d8ecc470b463bd6a08e95
+- bytes: 352858
+  papel: material_adicional
+  ruta: Material adicional de su operativa/Mensajes del trader/mensaje-whatsapp-2026-12-01-0848-nota-mensaje-1.png
+  sha256: 9eb8185cf592a8e4aeb9676a3d042067df0ecb68899d86b1eca02cd84fcd6ea6
+- bytes: 232733
+  papel: material_adicional
+  ruta: Material adicional de su operativa/Mensajes del trader/pdf-consultor-2026-11-30-dudas-pendientes.pdf
+  sha256: 3b02ac341ffbe4b39a7fa89894246cbe3f11bcb8efbabca01731c4ca528a2307
 - bytes: 162226
   papel: material_adicional
   ruta: Material adicional de su operativa/WhatsApp Image 2026-09-03 at 5.55.36 PM.jpeg
@@ -2318,8 +2374,8 @@ resumen:
     bytes: 117626282
     ficheros: 477
   material_adicional:
-    bytes: 9453092
-    ficheros: 85
+    bytes: 12554050
+    ficheros: 99
   video_original:
     bytes: 109551070007
     ficheros: 23

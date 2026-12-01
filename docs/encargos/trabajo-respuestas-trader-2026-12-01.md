@@ -131,3 +131,65 @@ Dado por Aleks (consultor) el 2026-12-01. Copiado tal cual:
 > - La CI de Linux por `fix/<rama>` sobre el último commit, antes de la entrega.
 > - El subagente `revisor`, con estos alcances: el holdout (ninguna fecha reservada ni resultado en lo commiteado; el literal del aspa en ningún fichero; las filas de HOLDOUT completas y de su día); cada literal contra su fuente (captura con sha256, mensaje copiado por Aleks o nota con minuto confirmada por Aleks); el modo suelto, leyendo el código: ninguna vía nueva para leer la cruda o los parciales, y sus tests rompen; el diff vacío fuera de la lista blanca; `fuentes.yaml` solo amplía y `manifest.yaml` solo trae las entradas nuevas; y la neutralidad de D4. Su informe, pegado al final del de la rama.
 > - Termina con: «Rama lista para revisión, NO cerrada.»
+
+## Respuesta del consultor a la PARADA (2026-12-01, 13:00 hora de Lima)
+
+Pegada por Aleks el 2026-12-01. Copiada tal cual:
+
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> RESPUESTA DEL CONSULTOR A LA PARADA (2026-12-01, 13:00 hora de Lima) · rama `trabajo/respuestas-trader-2026-12-01`. Cópiala tal cual al final del encargo y al informe. El informe que me llegó se cortaba en «C · Las 7 operacio» y no traía D: abajo decido las 7 operaciones (C) y la configuración (B). Si C o D preguntaban otra cosa, PARA y tráelo antes de seguir.
+>
+> LO QUE CONTESTA ALEKS, ESCUCHANDO LAS NOTAS (2026-12-01, antes de las 12:54). Su versión manda sobre el ASR. Lo que él marca como aproximado («algo así», o un paréntesis suyo) entra como «referido por Aleks, no es transcripción»:
+> - 7:12, 01:02: «voy a marcar la respuesta C, otra cual, y ahora la explico». 01:36: «que en este caso lo hace con mecha, no se actualizaría el alto, todavía seguiría quedando en el alto A marcado porque ahí es donde ha cerrado la vela». 03:13, referido por Aleks (el trader está leyendo la pregunta): «lo haces igual en un bajo… claro, si buscamos lo contrario, pues sería lo contrario».
+> - 7:13, 00:00: «Ahora en la pregunta S3, dónde se pone el 0 de la caja, el gráfico está mal planteado». 00:27: «tiene que [haber] una zona de control completamente validada con los criterios que se han mencionado para poder entrar».
+> - 7:16, 00:51: «El de la vela roja su alto anterior a esa vela roja con una vela verde, no importa si se rompe con mecha o cuerpo, si termina verde, pues ahí se actualiza a vela alcista». 01:09 (el trader lee primero la pregunta): «va de esa misma vela verde, se traza el punto alto y el punto bajo».
+> - 8:40, 00:12: «si es solo respuesta, sí, vale, a lo mejor, como algunas veces he pauseado el vídeo y he dejado corriendo, no se llegó a ver, pero las operaciones son tal cual». 00:35: «la captura ya ha sido enviada». 00:42: «sí, la 5 es sí, siempre sí, si coincide esa toma de liquidez lineal con la toma dentro de la sesión también es válido, eso está explicado en el vídeo».
+> - 8:48, referido por Aleks: «intentaré grabar el punto 1 que me dice, [el] 26 y [el] 29».
+> - 7:19:16, referido por Aleks: dice que grabará los vídeos luego.
+> Lo que falta de Aleks (las horas de envío de los mensajes 1 y 2 del 30-nov, el texto y la hora del mensaje de hoy «solo julio», la hora a la que escuchó las notas y la pregunta 5) te lo da él en un mensaje aparte. No cierres el informe ni la fila de HOLDOUT sin ello; si no llega, va como pendiente declarado.
+>
+> DECISIONES (una por punto):
+>
+> 1. A, los literales. Se aplica D1 con las versiones de Aleks de arriba, marcadas «[corrige Aleks]» donde difieren del ASR; lo «referido por Aleks» va con esa etiqueta y su intervalo. No entra ninguna otra frase de las notas. Porque: solo cuenta lo que alguien escuchó.
+>
+> 2. C, las 7 operaciones. Se registran las siete como HIZO, por respuesta global (8:40, 00:12): no nombra ninguna, Aleks la confirma escuchando y no hay ninguna excepción. Al lado, neutral: el trader explica que a veces pausaba la grabación y dejaba correr el replay. Para el D0 de julio: ninguna fila está declarada «no operada», así que la regla 1 del recuadro, tal como la decidió Aleks, no saca ninguna. Lo de la grabación pausada va como dato para la lectura del «Cuándo vale» de enero, sin juzgarlo aquí. Porque: es lo que dijo, y la regla se aplica en su rama.
+>
+> 3. B y la configuración. Spread, comisión y riesgo quedan como NO LO DICE: remite a una captura «ya enviada» que no está entre los trece ficheros. Ninguna CONTRADICE, así que no hay PARADA de la regla 2, y los costes siguen siendo los de la voz de v23 hasta que llegue una captura. El informe lo dice así y añade, para Aleks y el D0 de julio, que la captura que el trader da por enviada puede ser una de las siete de Analytics que llegaron con el backtest de enero, que no se abren nunca (ADR-0038). Esta rama no las abre ni las busca. Porque: la regla 2 compara contra una captura que no tenemos.
+>
+> 4. E, la nota de las 8:48. Se registra como referida por Aleks. Si el trader manda una grabación nueva de enero (el día 2, la tarde del 26 o el 29), entra SIN ABRIR y fuera del repo, por su propia rama o por el D0 de julio. No es evidencia, no cambia el libro de enero ni el «Cuándo vale», y si es una sesión nueva sobre días ya operados, no se mide. El mensaje de hoy en el que Aleks le dice que solo sirve julio va al informe con su texto y su hora. Va a la F en el cierre. Porque: volver a operar días que ya están en el libro no puede mezclarse con él.
+>
+> 5. F, R4.6. A-48 y A-58 entran en la lista de R4.6 como adición, en el cierre, y A-43 sale de ella si la activación la resuelve. Porque: la hoja de ruta se toca en el cierre.
+>
+> 6. G, el destino que propone el consultor. Lo aplica la rama que activa las cuatro, con su propia comprobación contra el ADR de cada pieza; aquí solo se copia en el informe:
+>    - A-35 (S-1): resuelve, con matiz. Una mecha de un minuto que pasa el alto de M15 y vuelve no lo mueve: sigue en A. En un bajo, al revés (referido). Quedan a la activación su porqué («ahí es donde ha cerrado la vela»), el caso de varias velas seguidas y si deja de ser bloqueante.
+>    - A-43 (punto 5 del mensaje 2): resuelve. Una toma de liquidez de M15 antes de las 7 sirve para buscar entrada después de las 7, «siempre sí». La frase «si coincide … con la toma dentro de la sesión también es válido» y «eso está explicado en el vídeo» (no dice cuál) quedan a la activación, que las contrasta con lo ya citable.
+>    - A-48 (S-3): SIGUE ABIERTA. No dice dónde pone el 0: dice que el dibujo está mal planteado porque le falta una zona de control completamente validada. Pasa a la sesión siguiente (R4.6) con un esquema que la tenga.
+>    - A-58 (S-4): resuelve, con matiz. Elige la (a): cuando una vela de 4 horas rompe el rango por arriba, con mecha o con cuerpo, y cierra verde, el rango nuevo va del alto al bajo de esa misma vela verde. Su «otra» es ese matiz de mecha o cuerpo. El caso al revés (ruptura por abajo y cierre rojo) no lo dice: queda a la activación.
+>    Ninguna ambigüedad cambia en esta rama.
+>
+> 7. Los nombres de D2. Valen los que propones, con el prefijo `audio-whatsapp-2026-12-01-` y `.ogg`: `0705-reaccion`, `0712-s1-mecha-alto-m15`, `0713-s3-cero-de-la-caja`, `0716-s4-rango-h4`, `0719-cuando-graba`, `0719-personal`, `0840-mensaje-2` y `0848-mensaje-1-grabar-dias`. La de las 7:19:19 (frase personal) entra al corpus por su hash, pero su contenido no se cita ni se resume en ningún fichero.
+>
+> 8. Lo que sigue. D2 a D5 tal como están en el encargo, con estas decisiones. En D5 añade a la F: las 7 operaciones, HIZO por respuesta global; la configuración, pendiente de una captura; y lo del punto 4. En Technical Debt: la línea de A-35 pasa a «contestada por WhatsApp el 2026-12-01, a activar». Luego la CI de Linux por `fix/<rama>`, el revisor con los alcances del encargo y la entrega. «Rama lista para revisión, NO cerrada.»
+
+## Datos de Aleks y añadido del consultor (2026-12-01, 13:45 hora de Lima)
+
+Pegado por Aleks el 2026-12-01. Copiado tal cual:
+
+> DATOS DE ALEKS Y AÑADIDO DEL CONSULTOR (2026-12-01, 13:45 hora de Lima) · rama `trabajo/respuestas-trader-2026-12-01`. Cópialo tal cual tras la respuesta a la D, en el encargo y en el informe.
+>
+> A. Los datos que faltaban, referidos por Aleks:
+> - La hora de envío de los mensajes 1 y 2 del 2026-11-30 queda sin registrar: no hace falta para nada de esta rama.
+> - El mensaje de hoy (hacia las 09:00, hora de Lima), referido por Aleks, no literal: le dijo al trader que julio es lo único que sirve y que enero ya no hace falta.
+> - Aleks escuchó las ocho notas hacia las 12:40 (hora de Lima) del 2026-12-01.
+> - Pregunta 5: el trader no nombra ningún otro mes, día u operación fuera de enero de 2024.
+>
+> B. Entra un fichero 14: la captura de la configuración de FX Replay que el trader da por enviada (8:40, 00:35). Aleks la ha dejado en `C:\Users\USER\Desktop\respuestas-trader-2026-12-01\`; es el único fichero de la carpeta que no está en la tabla de §3. Calcula su sha256 y dilo en el informe. El consultor vio una copia pegada en su chat (1600 × 768 px, sha256 0136649b71feb232f22a85f362c53ff3072c492db5678300599ec485d062b284); si el sha difiere, decláralo y sigue. La fecha de envío queda sin registrar. No la abres (ADR-0038).
+>
+> C. Literales, transcritos por el consultor: ventana «Settings», pestaña «Session», apartado «Costs»: «Enable Spreads & Commissions» activado; aviso «Refresh all sessions to apply changes»; bloque «OANDA:EURUSD» con «Spread (pips)» = 0,2 y «Commission» = 5; «Slippage» en «Off» («Fills at the exact price»). Arriba a la derecha, «ENERO 2024» y un desplegable con «julio 2026-…». Al fondo, el gráfico «EURUSD · 1m · OANDA on FXReplay» del martes 2 de enero de 2024, sin ninguna operación, ningún panel de la cuenta, ningún saldo ni ningún resultado.
+>
+> D. La configuración, frente a la voz de v23 (0:03:45-0:04:01): el proveedor (OANDA) COINCIDE con ADR-0100 §2; el spread (0,2) COINCIDE; la comisión (5) COINCIDE, y «por lote, ida y vuelta» es lo que dice Aleks (referido, 13:36), que también coincide con ADR-0100 §2; el riesgo NO LO DICE (no se ve «Balance & assets»); el slippage apagado es un dato nuevo. Nada CONTRADICE, así que la regla 2 del recuadro no da PARADA. Para el D0 de julio: falta el riesgo, y la captura no dice si es la configuración que tenía mientras operaba enero (el desplegable pone «julio 2026-…»). La decisión 3 de la respuesta a la PARADA queda sustituida por esta.
+>
+> E. D2: este fichero se copia como `captura-trader-configuracion-fxreplay-enero-2024.png` y el diff de `manifest.yaml` pasa a 14 entradas nuevas. D3 y D4 lo recogen. En la fila de HOLDOUT del día: el consultor vio esta captura el 2026-12-01 a las 13:35, hora de Lima.
+>
+> Con esto no queda nada pendiente de Aleks: sigue con D2 a D5, la CI de Linux por `fix/<rama>`, el revisor y la entrega. «Rama lista para revisión, NO cerrada.»

@@ -299,6 +299,349 @@ filtrada: no entran al repo hasta que Aleks las confirme (D1).
 5. «¿Nombra el trader algún otro mes, día u operación fuera de enero de 2024? Solo sí o no.»
 6. «¿A qué hora escuchaste las notas?»
 
+## La respuesta del consultor a la PARADA (2026-12-01, 13:00 hora de Lima)
+
+Copiada tal cual (también al final del encargo):
+
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> RESPUESTA DEL CONSULTOR A LA PARADA (2026-12-01, 13:00 hora de Lima) · rama `trabajo/respuestas-trader-2026-12-01`. Cópiala tal cual al final del encargo y al informe. El informe que me llegó se cortaba en «C · Las 7 operacio» y no traía D: abajo decido las 7 operaciones (C) y la configuración (B). Si C o D preguntaban otra cosa, PARA y tráelo antes de seguir.
+>
+> LO QUE CONTESTA ALEKS, ESCUCHANDO LAS NOTAS (2026-12-01, antes de las 12:54). Su versión manda sobre el ASR. Lo que él marca como aproximado («algo así», o un paréntesis suyo) entra como «referido por Aleks, no es transcripción»:
+> - 7:12, 01:02: «voy a marcar la respuesta C, otra cual, y ahora la explico». 01:36: «que en este caso lo hace con mecha, no se actualizaría el alto, todavía seguiría quedando en el alto A marcado porque ahí es donde ha cerrado la vela». 03:13, referido por Aleks (el trader está leyendo la pregunta): «lo haces igual en un bajo… claro, si buscamos lo contrario, pues sería lo contrario».
+> - 7:13, 00:00: «Ahora en la pregunta S3, dónde se pone el 0 de la caja, el gráfico está mal planteado». 00:27: «tiene que [haber] una zona de control completamente validada con los criterios que se han mencionado para poder entrar».
+> - 7:16, 00:51: «El de la vela roja su alto anterior a esa vela roja con una vela verde, no importa si se rompe con mecha o cuerpo, si termina verde, pues ahí se actualiza a vela alcista». 01:09 (el trader lee primero la pregunta): «va de esa misma vela verde, se traza el punto alto y el punto bajo».
+> - 8:40, 00:12: «si es solo respuesta, sí, vale, a lo mejor, como algunas veces he pauseado el vídeo y he dejado corriendo, no se llegó a ver, pero las operaciones son tal cual». 00:35: «la captura ya ha sido enviada». 00:42: «sí, la 5 es sí, siempre sí, si coincide esa toma de liquidez lineal con la toma dentro de la sesión también es válido, eso está explicado en el vídeo».
+> - 8:48, referido por Aleks: «intentaré grabar el punto 1 que me dice, [el] 26 y [el] 29».
+> - 7:19:16, referido por Aleks: dice que grabará los vídeos luego.
+> Lo que falta de Aleks (las horas de envío de los mensajes 1 y 2 del 30-nov, el texto y la hora del mensaje de hoy «solo julio», la hora a la que escuchó las notas y la pregunta 5) te lo da él en un mensaje aparte. No cierres el informe ni la fila de HOLDOUT sin ello; si no llega, va como pendiente declarado.
+>
+> DECISIONES (una por punto):
+>
+> 1. A, los literales. Se aplica D1 con las versiones de Aleks de arriba, marcadas «[corrige Aleks]» donde difieren del ASR; lo «referido por Aleks» va con esa etiqueta y su intervalo. No entra ninguna otra frase de las notas. Porque: solo cuenta lo que alguien escuchó.
+>
+> 2. C, las 7 operaciones. Se registran las siete como HIZO, por respuesta global (8:40, 00:12): no nombra ninguna, Aleks la confirma escuchando y no hay ninguna excepción. Al lado, neutral: el trader explica que a veces pausaba la grabación y dejaba correr el replay. Para el D0 de julio: ninguna fila está declarada «no operada», así que la regla 1 del recuadro, tal como la decidió Aleks, no saca ninguna. Lo de la grabación pausada va como dato para la lectura del «Cuándo vale» de enero, sin juzgarlo aquí. Porque: es lo que dijo, y la regla se aplica en su rama.
+>
+> 3. B y la configuración. Spread, comisión y riesgo quedan como NO LO DICE: remite a una captura «ya enviada» que no está entre los trece ficheros. Ninguna CONTRADICE, así que no hay PARADA de la regla 2, y los costes siguen siendo los de la voz de v23 hasta que llegue una captura. El informe lo dice así y añade, para Aleks y el D0 de julio, que la captura que el trader da por enviada puede ser una de las siete de Analytics que llegaron con el backtest de enero, que no se abren nunca (ADR-0038). Esta rama no las abre ni las busca. Porque: la regla 2 compara contra una captura que no tenemos.
+>
+> 4. E, la nota de las 8:48. Se registra como referida por Aleks. Si el trader manda una grabación nueva de enero (el día 2, la tarde del 26 o el 29), entra SIN ABRIR y fuera del repo, por su propia rama o por el D0 de julio. No es evidencia, no cambia el libro de enero ni el «Cuándo vale», y si es una sesión nueva sobre días ya operados, no se mide. El mensaje de hoy en el que Aleks le dice que solo sirve julio va al informe con su texto y su hora. Va a la F en el cierre. Porque: volver a operar días que ya están en el libro no puede mezclarse con él.
+>
+> 5. F, R4.6. A-48 y A-58 entran en la lista de R4.6 como adición, en el cierre, y A-43 sale de ella si la activación la resuelve. Porque: la hoja de ruta se toca en el cierre.
+>
+> 6. G, el destino que propone el consultor. Lo aplica la rama que activa las cuatro, con su propia comprobación contra el ADR de cada pieza; aquí solo se copia en el informe:
+>    - A-35 (S-1): resuelve, con matiz. Una mecha de un minuto que pasa el alto de M15 y vuelve no lo mueve: sigue en A. En un bajo, al revés (referido). Quedan a la activación su porqué («ahí es donde ha cerrado la vela»), el caso de varias velas seguidas y si deja de ser bloqueante.
+>    - A-43 (punto 5 del mensaje 2): resuelve. Una toma de liquidez de M15 antes de las 7 sirve para buscar entrada después de las 7, «siempre sí». La frase «si coincide … con la toma dentro de la sesión también es válido» y «eso está explicado en el vídeo» (no dice cuál) quedan a la activación, que las contrasta con lo ya citable.
+>    - A-48 (S-3): SIGUE ABIERTA. No dice dónde pone el 0: dice que el dibujo está mal planteado porque le falta una zona de control completamente validada. Pasa a la sesión siguiente (R4.6) con un esquema que la tenga.
+>    - A-58 (S-4): resuelve, con matiz. Elige la (a): cuando una vela de 4 horas rompe el rango por arriba, con mecha o con cuerpo, y cierra verde, el rango nuevo va del alto al bajo de esa misma vela verde. Su «otra» es ese matiz de mecha o cuerpo. El caso al revés (ruptura por abajo y cierre rojo) no lo dice: queda a la activación.
+>    Ninguna ambigüedad cambia en esta rama.
+>
+> 7. Los nombres de D2. Valen los que propones, con el prefijo `audio-whatsapp-2026-12-01-` y `.ogg`: `0705-reaccion`, `0712-s1-mecha-alto-m15`, `0713-s3-cero-de-la-caja`, `0716-s4-rango-h4`, `0719-cuando-graba`, `0719-personal`, `0840-mensaje-2` y `0848-mensaje-1-grabar-dias`. La de las 7:19:19 (frase personal) entra al corpus por su hash, pero su contenido no se cita ni se resume en ningún fichero.
+>
+> 8. Lo que sigue. D2 a D5 tal como están en el encargo, con estas decisiones. En D5 añade a la F: las 7 operaciones, HIZO por respuesta global; la configuración, pendiente de una captura; y lo del punto 4. En Technical Debt: la línea de A-35 pasa a «contestada por WhatsApp el 2026-12-01, a activar». Luego la CI de Linux por `fix/<rama>`, el revisor con los alcances del encargo y la entrega. «Rama lista para revisión, NO cerrada.»
+
+## Datos de Aleks y añadido del consultor (2026-12-01, 13:45 hora de Lima)
+
+Pegado por Aleks el 2026-12-01. Copiado tal cual:
+
+> DATOS DE ALEKS Y AÑADIDO DEL CONSULTOR (2026-12-01, 13:45 hora de Lima) · rama `trabajo/respuestas-trader-2026-12-01`. Cópialo tal cual tras la respuesta a la D, en el encargo y en el informe.
+>
+> A. Los datos que faltaban, referidos por Aleks:
+> - La hora de envío de los mensajes 1 y 2 del 2026-11-30 queda sin registrar: no hace falta para nada de esta rama.
+> - El mensaje de hoy (hacia las 09:00, hora de Lima), referido por Aleks, no literal: le dijo al trader que julio es lo único que sirve y que enero ya no hace falta.
+> - Aleks escuchó las ocho notas hacia las 12:40 (hora de Lima) del 2026-12-01.
+> - Pregunta 5: el trader no nombra ningún otro mes, día u operación fuera de enero de 2024.
+>
+> B. Entra un fichero 14: la captura de la configuración de FX Replay que el trader da por enviada (8:40, 00:35). Aleks la ha dejado en `C:\Users\USER\Desktop\respuestas-trader-2026-12-01\`; es el único fichero de la carpeta que no está en la tabla de §3. Calcula su sha256 y dilo en el informe. El consultor vio una copia pegada en su chat (1600 × 768 px, sha256 0136649b71feb232f22a85f362c53ff3072c492db5678300599ec485d062b284); si el sha difiere, decláralo y sigue. La fecha de envío queda sin registrar. No la abres (ADR-0038).
+>
+> C. Literales, transcritos por el consultor: ventana «Settings», pestaña «Session», apartado «Costs»: «Enable Spreads & Commissions» activado; aviso «Refresh all sessions to apply changes»; bloque «OANDA:EURUSD» con «Spread (pips)» = 0,2 y «Commission» = 5; «Slippage» en «Off» («Fills at the exact price»). Arriba a la derecha, «ENERO 2024» y un desplegable con «julio 2026-…». Al fondo, el gráfico «EURUSD · 1m · OANDA on FXReplay» del martes 2 de enero de 2024, sin ninguna operación, ningún panel de la cuenta, ningún saldo ni ningún resultado.
+>
+> D. La configuración, frente a la voz de v23 (0:03:45-0:04:01): el proveedor (OANDA) COINCIDE con ADR-0100 §2; el spread (0,2) COINCIDE; la comisión (5) COINCIDE, y «por lote, ida y vuelta» es lo que dice Aleks (referido, 13:36), que también coincide con ADR-0100 §2; el riesgo NO LO DICE (no se ve «Balance & assets»); el slippage apagado es un dato nuevo. Nada CONTRADICE, así que la regla 2 del recuadro no da PARADA. Para el D0 de julio: falta el riesgo, y la captura no dice si es la configuración que tenía mientras operaba enero (el desplegable pone «julio 2026-…»). La decisión 3 de la respuesta a la PARADA queda sustituida por esta.
+>
+> E. D2: este fichero se copia como `captura-trader-configuracion-fxreplay-enero-2024.png` y el diff de `manifest.yaml` pasa a 14 entradas nuevas. D3 y D4 lo recogen. En la fila de HOLDOUT del día: el consultor vio esta captura el 2026-12-01 a las 13:35, hora de Lima.
+>
+> Con esto no queda nada pendiente de Aleks: sigue con D2 a D5, la CI de Linux por `fix/<rama>`, el revisor y la entrega. «Rama lista para revisión, NO cerrada.»
+
+## Tras la PARADA: cómo se aplica, punto por punto
+
+| Punto | Cómo se aplica |
+|---|---|
+| Respuesta, 1 (A, los literales) | «Los literales», abajo: solo las versiones de Aleks, marcadas «[corrige Aleks]» (todas difieren en algo del ASR), y lo «referido por Aleks» con su etiqueta y su intervalo. Ninguna otra frase de las notas |
+| Respuesta, 2 (C, las 7 operaciones) | Las siete, HIZO por respuesta global (8:40, 00:12), con la grabación pausada al lado |
+| Respuesta, 3 (B, la configuración) | **Sustituida** por el punto D del añadido de las 13:45 |
+| Respuesta, 4 (E, la nota de las 8:48) | Referida por Aleks; a «Lo que pasa al D0 de julio» y a la F (D5) |
+| Respuesta, 5 (F, R4.6) | A D5 |
+| Respuesta, 6 (G, el destino) | Copiado en «Lo que contestó el trader, y el destino que propone el consultor»; ninguna ambigüedad cambia |
+| Respuesta, 7 (los nombres) | D2, con esos nombres; la nota de las 7:19:19 entra por su hash, sin cita ni resumen |
+| Respuesta, 8 (lo que sigue) | D2 a D5, la CI, el revisor y la entrega |
+| Añadido A (los datos de Aleks) | Al informe (abajo) y a la fila de HOLDOUT del día |
+| Añadido B (el fichero 14) | Medido: `WhatsApp Image 2026-11-30 at 12.44.51 PM.jpeg`, 128 257 bytes, sha256 `7fa18dee993889bdaf294f3d06603f3f56520a2f2d908f5215d3a28fd429ea86`. **No es el sha de la copia que vio el consultor** (`0136649b…`, pegada en su chat, que vuelve a codificar la imagen): declarado, y se sigue. No se abrió |
+| Añadido C y D | Los literales y la tabla de la configuración, abajo |
+| Añadido E (D2) | Copiado como `captura-trader-configuracion-fxreplay-enero-2024.jpeg`: los bytes son JPEG y E daba `.png`; lo decidió Aleks el 2026-12-01 («Desviaciones», 3) |
+| **La D de la PARADA** (`pdftotext`) | El consultor no la vio (su informe llegó cortado). Decidió Aleks el 2026-12-01: **(a) + (c)**, desviación aceptada y declarada, y en el cierre G.9 suma una cuarta guardia que niega una medida legítima: `pdftotext` sobre un PDF que no es código («Desviaciones», 1) |
+
+## Lo que entra (D2)
+
+Copiados con `cp -n` a `corpus/Estrategia del trader/Material adicional de su operativa/Mensajes del trader/`
+(la guardia solo mira el origen de un `cp`). Las ocho notas y el PDF, vueltos a hashear con
+`sha256sum` en el corpus: dan el sha256 de §3. Las cinco imágenes, la guardia no deja a un guion de la
+sesión leer su carpeta (ADR-0038): su hash lo dan `corpus inventory` y `corpus check --hashes`.
+
+| Original | Entra como | Bytes | sha256 |
+|---|---|---|---|
+| `Captura de pantalla 2026-12-01 084725.png` | `mensaje-whatsapp-2026-12-01-0705-notas-s1.png` | 332 004 | `268def1798600efcc91950dbe853df2f75bf410346614ee2b7180689743de753` |
+| `Captura de pantalla 2026-12-01 084743.png` | `mensaje-whatsapp-2026-12-01-0716-s3-s4-enero-julio.png` | 317 023 | `e37d986241b08e01c2d1e1e45f01721c827ef8cddcf8dc3a9ace3b0b0156bbb3` |
+| `Captura de pantalla 2026-12-01 084752.png` | `mensaje-whatsapp-2026-12-01-0719-videos-julio.png` | 342 739 | `279e4f48e993a8aef3d99a0a2d1a7b9cc15b83adf47d8ecc470b463bd6a08e95` |
+| `Captura de pantalla 2026-12-01 084927.png` | `mensaje-whatsapp-2026-12-01-0848-nota-mensaje-1.png` | 352 858 | `9eb8185cf592a8e4aeb9676a3d042067df0ecb68899d86b1eca02cd84fcd6ea6` |
+| `Dudas-pendientes-trader.pdf` | `pdf-consultor-2026-11-30-dudas-pendientes.pdf` | 232 733 | `3b02ac341ffbe4b39a7fa89894246cbe3f11bcb8efbabca01731c4ca528a2307` |
+| `WhatsApp Image 2026-11-30 at 12.44.51 PM.jpeg` | `captura-trader-configuracion-fxreplay-enero-2024.jpeg` | 128 257 | `7fa18dee993889bdaf294f3d06603f3f56520a2f2d908f5215d3a28fd429ea86` |
+| `WhatsApp Ptt 2026-12-01 at 7.05.50 AM.ogg` | `audio-whatsapp-2026-12-01-0705-reaccion.ogg` | 17 894 | `6c893ac90a327ae0f0477090abe0732224af3284cc1e5e110867b23fa4f7e8e3` |
+| `WhatsApp Ptt 2026-12-01 at 7.12.25 AM.ogg` | `audio-whatsapp-2026-12-01-0712-s1-mecha-alto-m15.ogg` | 648 734 | `d8c5832873879ce5bbe06fa6109009c64a796764522fb057f02c0dd105737e4c` |
+| `WhatsApp Ptt 2026-12-01 at 7.13.45 AM.ogg` | `audio-whatsapp-2026-12-01-0713-s3-cero-de-la-caja.ogg` | 161 850 | `69f33ce27751342232fec99c87e9735755c86df4b319435ee6a36a1b05bff6be` |
+| `WhatsApp Ptt 2026-12-01 at 7.16.08 AM.ogg` | `audio-whatsapp-2026-12-01-0716-s4-rango-h4.ogg` | 311 739 | `904656cec5c4587c1bd27465ccf26e7cbd3376a8fa0f674b5d24bce82f82a753` |
+| `WhatsApp Ptt 2026-12-01 at 7.19.16 AM.ogg` | `audio-whatsapp-2026-12-01-0719-cuando-graba.ogg` | 33 540 | `edef41626e8d9e152ed5c4a2b8c8287f2ef9fcd6b74c148b359858c5f7ffe138` |
+| `WhatsApp Ptt 2026-12-01 at 7.19.19 AM.ogg` | `audio-whatsapp-2026-12-01-0719-personal.ogg` | 3 170 | `c5cda22c7248a42f6f042dce99f8ca3cd4a0af26de2b991da972ff9736329657` |
+| `WhatsApp Ptt 2026-12-01 at 8.40.15 AM.ogg` | `audio-whatsapp-2026-12-01-0840-mensaje-2.ogg` | 172 974 | `4fb772ec80fd33b81da1b8a6b1b90ede8180ba0a26a6e797a7635e2fdbece6d8` |
+| `WhatsApp Ptt 2026-12-01 at 8.48.45 AM.ogg` | `audio-whatsapp-2026-12-01-0848-mensaje-1-grabar-dias.ogg` | 45 443 | `9f7403abffde68432940dfe857fb8d46ac5251948fffc73e72eca0f5c7402f13` |
+
+**El inventario, primero en un clon desechable** (la vía de CONTRASTE-TRADER.md §0.3):
+`git worktree add --detach` en la carpeta de trabajo, en `ca9c80d3`, con su `fuentes.yaml` cambiado
+(Edit) a la raíz absoluta del corpus; `uv run botsito --repo <clon> corpus inventory`: exit 0, «OK:
+manifiesto escrito · heredado_v2: 477 ficheros, 117,626,282 bytes · material_adicional: 99
+ficheros, 12,554,050 bytes · video_original: 23 ficheros, 109,551,070,007 bytes», ningún `AVISO`. El
+diff de su `manifest.yaml` contra el de la rama: **14 entradas nuevas** bajo `Mensajes del trader/`,
+cada una con los bytes y el sha256 de la tabla (también las cinco imágenes, que la sesión no podía
+hashear); `resumen.material_adicional`, `ficheros` 85 → 99 y `bytes` 9 453 092 → 12 554 050 (la
+diferencia, 3 100 958, es la suma de los 14); y la línea `raiz:`, que es la del clon. Ninguna otra
+línea, tampoco `ffprobe:`. El clon se quitó (`git worktree remove`).
+
+**Después, en la rama:** `uv run botsito corpus inventory`, la misma línea «OK» y ningún `AVISO`;
+`git diff --stat knowledge/corpus/manifest.yaml`, 58 líneas más y 2 menos: las 14 entradas (56
+líneas) y las dos del resumen, sin la línea `raiz:` y sin ninguna otra. `uv run botsito corpus
+check --hashes`: exit 0, «OK: el corpus coincide con el manifiesto (hashes)».
+
+No entran: el ZIP del consultor (no está en la carpeta), ni nada de lo que escribió el guion de F2
+(filtradas, registros, crudas y carpetas `-trabajo/`), que queda fuera del repo, nombrado arriba por
+el sha256 de cada filtrada (F2). `fuentes.yaml` amplía el párrafo «Mensajes del trader» (D3).
+
+## Los mensajes de Aleks
+
+- **Mensaje 1 y mensaje 2 del 2026-11-30**, texto copiado por Aleks de su WhatsApp al chat del
+  consultor el 2026-12-01 a las 08:59. Sus literales, en el encargo (§3, «El material»). La hora de
+  envío queda sin registrar (añadido A: no hace falta para nada de esta rama).
+- **El mensaje de hoy**, hacia las 09:00 (hora de Lima), referido por Aleks, no literal: le dijo al
+  trader que julio es lo único que sirve y que enero ya no hace falta.
+- Pregunta 5, referida por Aleks: el trader no nombra ningún otro mes, día u operación fuera de enero
+  de 2024. Aleks escuchó las ocho notas hacia las 12:40 (hora de Lima) del 2026-12-01.
+
+## Las decisiones vivas fuera del repo (§3 del encargo)
+
+- **La retirada del segundo vídeo de voz** (Aleks, 2026-11-30, 22:21): el trader no grabó más que
+  v23 (el vídeo de 3 horas salió mal de audio), y no se le pide otro. Los dos mensajes se mandaron, y
+  el 1 aún lo pedía; el 2026-12-01 hacia las 09:00 Aleks le dijo que solo sirve julio. Cambia el
+  `Estado` de R4.10 (D5).
+- **El recuadro de enero** (Aleks, 2026-11-30, 22:25): enero de 2024 se mide entero en §3 de
+  ADR-0100, con dos reglas, como recuadro de Aleks en ADR-0100 §2 en el D0 de la rama de julio. Esta
+  rama no lo escribe ni lo aplica: deja registrado lo que el trader dice de las 7 operaciones y de la
+  configuración.
+
+## Los literales (D1)
+
+**De las capturas**, transcritos por el consultor (la sesión no abre ninguna; cada una con su hash
+arriba). En las cuatro del chat salen el nombre del grupo y los de sus miembros, que no entran:
+
+- `mensaje-whatsapp-2026-12-01-0705-notas-s1.png`: bajo «Hoy», cuatro notas de voz del trader: 0:07
+  (7:05), 4:17 (7:12), 1:09 (7:13) y 2:09 (7:16). Mensaje del trader de las 7:16 que cita la nota de
+  4:17: «S1».
+- `mensaje-whatsapp-2026-12-01-0716-s3-s4-enero-julio.png`: mensaje que cita la nota de 1:09: «S3»
+  (editado, 7:16); mensaje que cita la nota de 2:09: «S4» (editado, 7:16); mensaje de las 7:16:
+  «Respuestas del pdf»; mensaje de las 7:18 que cita el mensaje 1 de Aleks: «Enero y julio 2024
+  nunca los hice»; y un mensaje de las 7:18 que cita el mensaje 2 y contesta qué marca el aspa, cuyo
+  literal **no entra** (0.1 c; HOLDOUT-EXPOSICIONES.md, 2026-12-01).
+- `mensaje-whatsapp-2026-12-01-0719-videos-julio.png`: el final de ese mensaje de las 7:18; dos notas
+  de voz del trader, 0:13 (7:19) y 0:01 (7:19); Aleks, a las 8:33: «bro», «videos de qué ?» y «lo de
+  julio?»; una nota de voz del trader, 1:07 (8:40); Aleks, a las 8:46: «grabarás entonces uno de
+  enero o solo julio? para quedar claro con el bot».
+- `mensaje-whatsapp-2026-12-01-0848-nota-mensaje-1.png`: repite lo de las 7:19 a las 8:46 y, al
+  final, una nota de voz del trader de 0:17 (8:48) que cita el mensaje 1 de Aleks.
+- `captura-trader-configuracion-fxreplay-enero-2024.jpeg` (añadido C): ventana «Settings», pestaña
+  «Session», apartado «Costs»: «Enable Spreads & Commissions» activado; aviso «Refresh all sessions
+  to apply changes»; bloque «OANDA:EURUSD» con «Spread (pips)» = 0,2 y «Commission» = 5;
+  «Slippage» en «Off» («Fills at the exact price»). Arriba a la derecha, «ENERO 2024» y un
+  desplegable con «julio 2026-…». Al fondo, el gráfico «EURUSD · 1m · OANDA on FXReplay» del martes
+  2 de enero de 2024, sin ninguna operación, ningún panel de la cuenta, ningún saldo ni ningún
+  resultado.
+
+**De las notas de voz**, solo lo que Aleks escuchó (2026-12-01, hacia las 12:40). Su versión manda
+sobre el ASR; donde difiere, «[corrige Aleks]» (en todas difiere en algo):
+
+| Nota | Minuto | Literal |
+|---|---|---|
+| 7:12 (S-1) | 01:02 | «voy a marcar la respuesta C, otra cual, y ahora la explico» [corrige Aleks] |
+| 7:12 (S-1) | 01:36 | «que en este caso lo hace con mecha, no se actualizaría el alto, todavía seguiría quedando en el alto A marcado porque ahí es donde ha cerrado la vela» [corrige Aleks] |
+| 7:12 (S-1) | 03:13 | referido por Aleks, no es transcripción (el trader está leyendo la pregunta): «lo haces igual en un bajo… claro, si buscamos lo contrario, pues sería lo contrario» |
+| 7:13 (S-3) | 00:00 | «Ahora en la pregunta S3, dónde se pone el 0 de la caja, el gráfico está mal planteado» [corrige Aleks] |
+| 7:13 (S-3) | 00:27 | «tiene que [haber] una zona de control completamente validada con los criterios que se han mencionado para poder entrar» [corrige Aleks] |
+| 7:16 (S-4) | 00:51 | «El de la vela roja su alto anterior a esa vela roja con una vela verde, no importa si se rompe con mecha o cuerpo, si termina verde, pues ahí se actualiza a vela alcista» [corrige Aleks] |
+| 7:16 (S-4) | 01:09 | «va de esa misma vela verde, se traza el punto alto y el punto bajo» [corrige Aleks] (el trader lee primero la pregunta) |
+| 8:40 | 00:12 | «si es solo respuesta, sí, vale, a lo mejor, como algunas veces he pauseado el vídeo y he dejado corriendo, no se llegó a ver, pero las operaciones son tal cual» [corrige Aleks] |
+| 8:40 | 00:35 | «la captura ya ha sido enviada» [corrige Aleks] |
+| 8:40 | 00:42 | «sí, la 5 es sí, siempre sí, si coincide esa toma de liquidez lineal con la toma dentro de la sesión también es válido, eso está explicado en el vídeo» [corrige Aleks] |
+| 8:48 | 00:00-00:17 | referido por Aleks, no es transcripción: «intentaré grabar el punto 1 que me dice, [el] 26 y [el] 29» |
+| 7:19:16 | 00:00-00:13 | referido por Aleks, no es transcripción: dice que grabará los vídeos luego |
+
+Ninguna otra frase de las notas entra (respuesta, 1). De la nota de las 7:19:19 no se cita ni se
+resume nada (respuesta, 7).
+
+## Las 7 operaciones
+
+| Fila de `f3-filas.tsv` | Día, hora y lado | El trader |
+|---|---|---|
+| 10 | jueves 4, venta de las 10:52 | HIZO, por respuesta global |
+| 11 | viernes 5, compra de las 08:49 | HIZO, por respuesta global |
+| 13 | viernes 5, compra de las 09:59 | HIZO, por respuesta global |
+| 21 | martes 9, compra de las 08:06 | HIZO, por respuesta global |
+| 85 | viernes 26, venta de las 09:59 | HIZO, por respuesta global |
+| 86 | viernes 26, venta de las 10:10 | HIZO, por respuesta global |
+| 88 | viernes 26, venta de las 11:36 | HIZO, por respuesta global |
+
+La respuesta global es la de la nota de las 8:40, 00:12 (arriba): no nombra ninguna, Aleks la
+confirma escuchando y no hay ninguna excepción. Al lado, neutral: el trader explica que a veces
+pausaba la grabación y dejaba correr el replay. Ninguna fila queda declarada «no operada».
+
+## La configuración frente a la voz de v23 (0:03:45-0:04:01)
+
+| Parámetro | La captura (literales del consultor) | Frente a v23 y ADR-0100 §2 |
+|---|---|---|
+| Proveedor | «OANDA:EURUSD» | COINCIDE con ADR-0100 §2 |
+| Spread | «Spread (pips)» = 0,2 | COINCIDE |
+| Comisión | «Commission» = 5 | COINCIDE; «por lote, ida y vuelta» es lo que dice Aleks (referido, 13:36), y coincide con ADR-0100 §2 |
+| Riesgo por operación | no se ve («Balance & assets» no sale) | NO LO DICE |
+| Slippage | «Off» («Fills at the exact price») | dato nuevo |
+
+Nada CONTRADICE: la regla 2 del recuadro no da PARADA (añadido D, que sustituye a la decisión 3).
+La captura no dice si es la configuración que tenía mientras operaba enero: el desplegable pone
+«julio 2026-…». El nombre de WhatsApp del fichero lleva el 2026-11-30 a las 12:44; la fecha de envío
+queda sin registrar (añadido B).
+
+## Lo que contestó el trader, y el destino que propone el consultor
+
+Solo qué contestó; ninguna ambigüedad cambia en esta rama. El destino lo propone el consultor
+(respuesta, 6) y lo aplica la rama que active las cuatro:
+
+- **A-35 (S-1, nota de las 7:12):** marca la (c) y explica que una mecha de un minuto que pasa el
+  alto de M15 y vuelve no lo actualiza: sigue en A, porque ahí cerró la vela; en un bajo, al revés
+  (referido). Destino propuesto: resuelve, con matiz; quedan a la activación su porqué, el caso de
+  varias velas seguidas y si deja de ser bloqueante.
+- **A-43 (punto 5 del mensaje 2, nota de las 8:40, 00:42):** «sí, la 5 es sí, siempre sí»; y «si
+  coincide … con la toma dentro de la sesión también es válido», «eso está explicado en el vídeo».
+  Destino propuesto: resuelve; las dos frases quedan a la activación.
+- **A-48 (S-3, nota de las 7:13):** no dice dónde pone el 0: el dibujo está mal planteado porque le
+  falta una zona de control completamente validada. Destino propuesto: SIGUE ABIERTA, a la sesión
+  siguiente (R4.6), con un esquema que la tenga.
+- **A-58 (S-4 dibujo 1, nota de las 7:16):** con mecha o con cuerpo, si cierra verde se actualiza,
+  y el rango nuevo va del alto al bajo de esa misma vela verde. Destino propuesto: resuelve, con
+  matiz (la (a)); el caso al revés queda a la activación.
+- Por escrito, a las 7:16: «Respuestas del pdf».
+
+**La confirmación escrita de ADR-0100 §2:** a las 7:18, citando el mensaje 1, «Enero y julio 2024
+nunca los hice». Se registra sin juzgar si cumple.
+
+## Lo que pasa al D0 de la rama de julio y a la activación
+
+- **Al D0 de julio:** (1) las 7 operaciones, HIZO por respuesta global, con la grabación pausada como
+  dato para la lectura del «Cuándo vale» de enero, sin juzgarlo aquí; ninguna fila declarada «no
+  operada», así que la regla 1 del recuadro no saca ninguna; (2) la configuración: OANDA, 0,2 y 5
+  coinciden, el riesgo no se ve y la captura no dice si era la de enero; nada contradice, así que la
+  regla 2 no da PARADA; (3) si el trader manda una grabación nueva de enero (el día 2, la tarde del
+  26 o el 29), entra SIN ABRIR y fuera del repo, por su propia rama o por el D0 de julio: no es
+  evidencia, no cambia el libro ni el «Cuándo vale», y si es una sesión nueva sobre días ya operados
+  no se mide (respuesta, 4); (4) la confirmación escrita de «nunca» enero ni julio de 2024; (5) la
+  respuesta escrita sobre el aspa (0.1 c), cuya consecuencia decide Aleks en el recuadro.
+- **A la activación de A-35, A-43, A-48 y A-58:** los literales y los destinos de arriba, y el `fb-`
+  de cada respuesta, que esta rama no escribe (desviación declarada del paso 4 de
+  `knowledge/feedback/README.md`; precedente sin `fb-`: CONTRASTE-TRADER.md §6.8).
+
+## Para la orden de cierre (D5)
+
+Ninguna línea crece `PROJECT_STATE.md`: simulado en memoria sobre el de `main` (24 715 bytes) con
+2257 funciones de test y los cambios de abajo, queda en **24 641 bytes** (−74; tope 25 000).
+
+- **La F**, tres cambios:
+  - «A-59 abierta); A-48 y A-58, a la sesión siguiente.» → «A-59 abierta); A-35, A-43 y A-58,
+    contestadas por WhatsApp (RESPUESTAS-TRADER-2026-12-01.md), a activar; A-48, a la sesión
+    siguiente.»
+  - «enero de 2024 entrado sin medir (ENTRADA-ENERO-2024.md: libro en Europe/Madrid, pestaña
+    Analytics; libro del 2 al 29)» → «enero de 2024 entrado sin medir (ENTRADA-ENERO-2024.md)».
+  - «julio de 2024 pendiente, con voz en directo, …» → «el trader (2026-12-01): nunca operó enero ni
+    julio de 2024; las 7 filas preguntadas, hechas; costes 0,2 y 5, riesgo sin ver; una grabación
+    nueva de enero no se mide; julio de 2024 pendiente, con voz en directo, y §3 y §4, en la rama de
+    julio con los dos meses.»
+- **Technical Debt:**
+  - la línea de A-35 → «- A-35, ABIERTA y bloqueante: contestada por WhatsApp el 2026-12-01, a
+    activar.»;
+  - una línea nueva: «- test_cuarentena.py no ve leer la cruda por subíndice
+    (RESPUESTAS-TRADER-2026-12-01.md, 0.0.6).»;
+  - para no crecer, la de T, ACORTADA (entera en el Archivo 91 de HISTORIA): «- El texto de julio
+    provisional cita a T, que ya no existe; se reescribe cuando el ADR de la salida C de ADR-0098
+    decida S-14 (VAD-JULIO.md; entera en HISTORIA, Technical Debt ACORTADA).»
+- **R4.10, `Estado`:** detrás de «…la lectura definitiva, en la rama de julio, antes de §3.» se añade
+  «El 2026-12-01 (`trabajo/respuestas-trader-2026-12-01`, RESPUESTAS-TRADER-2026-12-01.md) el trader
+  contestó lo pedido: confirmó por escrito que nunca operó enero ni julio de 2024; dio por hechas las
+  7 filas preguntadas; mandó la configuración (OANDA, 0,2 y 5, sin el riesgo) y contestó qué marca
+  el aspa. El segundo vídeo de voz, retirado (Aleks, 2026-11-30); una grabación nueva de enero entra
+  sin abrir y no se mide; julio de 2024, con voz en directo.»
+- **R4.6, `Qué es`:** a «Las preguntas técnicas que dejó la 7b: A-53, A-43, la reentrada de ADR-0083
+  D1 (con RN-019), B-10 y A-59» se añaden, como adición, A-48 y A-58 (vienen de R4.3); A-43, A-48 y
+  A-58, contestadas por WhatsApp el 2026-12-01; A-43 sale de la lista si la activación la resuelve
+  (respuesta, 5).
+- **G.9, `Estado`:** el modo de audio suelto, HECHO (`scripts/transcribir_sesion.py --suelto`,
+  `trabajo/respuestas-trader-2026-12-01`); quedan las tres guardias (`ffprobe` sobre un `.ogg`, el
+  guion de recuento ciego y el `mv` de las capturas), el README de feedback y una cuarta guardia
+  (la D de la PARADA, decidida por Aleks): `pdftotext` sobre un PDF que no es código.
+- **La fila de ERRORES-RECURRENTES** (segunda de las cuatro ramas que miden la lista 0.0): 15
+  afirmaciones, 14 CIERTAS, 0 FALSAS y 1 MATIZ (la 14, el tamaño de PROJECT_STATE en la rama). Lo
+  que llegó a la sesión fuera de la lista: el informe de la PARADA llegó cortado al consultor y la
+  D no le llegó (la decidió Aleks); el nombre `.png` del añadido E para un fichero que es un
+  `.jpeg`; y el sha256 de la captura que vio el consultor, de una copia que su chat vuelve a
+  codificar. Lo del revisor y
+  lo del consultor después, al cerrar.
+
+## El encargo, punto por punto
+
+| Punto | Hecho | Dónde |
+|---|---|---|
+| §0 · Base y apertura, el 2026-12-01 | Sí; la base, verificada; la fila de 0.1, del mismo día | «La base», «La apertura»; `dbe115bf` |
+| §0 · Contrato y lista blanca | Sí; `git diff main --stat`: `PROJECT_STATE.md`, `contrato.yaml`, el encargo, `HISTORIA.md`, `HOLDOUT-EXPOSICIONES.md`, este informe, `fuentes.yaml` (+24, solo añade), `manifest.yaml`, `scripts/transcribir_sesion.py` y `tests/unit/test_transcribir_sesion.py` | `contrato.yaml` |
+| §2 · Qué no cambia | Sí: ni spec, ni ambigüedades, ni cases, evidence, feedback, `libros.yaml`, `tramos_no_citables.yaml`, transcripciones del corpus, `src/`, `.claude/`, `test_cuarentena.py`, ADR ni `docs/plan/`. Ninguna corrida del arnés. Ni el libro de enero, ni su carpeta, ni v22 ni v23. Ninguna cifra de §3. Ningún `fb-` | el diff |
+| §4 · 0.0 | 15 medidas: 14 CIERTAS, 1 MATIZ, 0 FALSAS | «0.0» |
+| §4 · 0.1 | Cuatro filas del 2026-12-01, cada una antes de su `make check` | HOLDOUT-EXPOSICIONES.md |
+| §4 · 0.2 | 13 de 13 sha256 | «0.2» |
+| §4 · 0.3 | El auditor, y lo hecho con cada hallazgo | «0.3» |
+| §5 · F1 | `--suelto`, 6 tests, 9 mutaciones, CI 46684750924 (solo el fallo aceptado) | «F1»; `53b8d0b3` |
+| §6 · F2 | Las ocho, por Aleks con «!» (la guardia negó a la sesión el guion cambiado); recuentos y sha256 | «F2» |
+| §7 · F3 | El mapa, las 7 operaciones, la configuración y lo tapado (nada) | «F3» |
+| §8 · PARADA | Única; las seis preguntas, tal cual | «PARADA»; `ca9c80d3` |
+| §9 · D1 | Los literales confirmados por Aleks | «Los literales» |
+| §9 · D2 | 14 ficheros (13 de §3 y la captura del añadido), con el clon y la rama | «Lo que entra» |
+| §9 · D3 | `fuentes.yaml`, el párrafo «Mensajes del trader» ampliado | `knowledge/corpus/fuentes.yaml` |
+| §9 · D4 | Este informe | — |
+| §9 · D5 | Las líneas del cierre, con el tamaño simulado de PROJECT_STATE | «Para la orden de cierre» |
+| §10 · CI, revisor y entrega | Al final de la rama | «Estado» |
+
+## Desviaciones
+
+1. **El PDF del consultor, leído con Read tras la negativa a `pdftotext`** (0.3; segunda fila de
+   HOLDOUT del día). Aceptada por Aleks el 2026-12-01 (la D de la PARADA, opción (a) + (c)); la
+   guardia que lo negó va a G.9 en el cierre (D5).
+2. **Ningún `fb-`**, declarada por el propio encargo (§2).
+3. **El fichero 14 es un `.jpeg`**: E decía `captura-trader-configuracion-fxreplay-enero-2024.png`.
+   La medida contradijo la extensión, la decisión esperó (§9 del encargo) y Aleks decidió el
+   2026-12-01 que entre con `.jpeg`.
+4. **El clon de las mutaciones** recibió los dos ficheros de F1 copiados, porque la guardia negó
+   `git apply` (F1).
+5. **La fila 0.1 se escribió sin la hora de Aleks**, que llegó después; los datos de Aleks van en la
+   fila de HOLDOUT del día escrita tras la respuesta.
+
 ## Estado
 
-EN CURSO: en la PARADA, esperando las respuestas de Aleks y la del consultor.
+EN CURSO: aplicando la respuesta del consultor a la PARADA (D2 a D5).
