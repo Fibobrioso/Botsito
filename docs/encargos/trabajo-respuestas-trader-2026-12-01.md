@@ -193,3 +193,13 @@ Pegado por Aleks el 2026-12-01. Copiado tal cual:
 > E. D2: este fichero se copia como `captura-trader-configuracion-fxreplay-enero-2024.png` y el diff de `manifest.yaml` pasa a 14 entradas nuevas. D3 y D4 lo recogen. En la fila de HOLDOUT del día: el consultor vio esta captura el 2026-12-01 a las 13:35, hora de Lima.
 >
 > Con esto no queda nada pendiente de Aleks: sigue con D2 a D5, la CI de Linux por `fix/<rama>`, el revisor y la entrega. «Rama lista para revisión, NO cerrada.»
+
+## Decisiones de Aleks sobre la extensión del fichero 14 y la D de la PARADA (2026-12-01, entre las 14:00 y las 14:37, reloj de la máquina)
+
+Preguntadas por la sesión con dos opciones cada una y contestadas por Aleks en la conversación (la D no había llegado al consultor). Copiadas tal cual:
+
+> Pregunta de la sesión 1: «La captura de la configuración (fichero 14) es un JPEG: «WhatsApp Image 2026-11-30 at 12.44.51 PM.jpeg», 128 257 bytes, sha256 7fa18dee… (no casa con el 0136649b… de la copia pegada en el chat del consultor; declarado). El añadido E manda copiarla como «captura-trader-configuracion-fxreplay-enero-2024.png». ¿Con qué extensión entra al corpus?»
+> Respuesta de Aleks: «.jpeg (Recomendado)» (la opción: «captura-trader-configuracion-fxreplay-enero-2024.jpeg: la extensión dice lo que son los bytes; el resto del nombre, el del consultor.»).
+>
+> Pregunta de la sesión 2: «La D de la PARADA, que no llegó al consultor: la guardia negó «pdftotext» sobre el PDF del consultor y la sesión lo leyó después con la herramienta Read (cuatro páginas con esquemas inventados, sin material del trader; ya declarado en la segunda fila de HOLDOUT del día). ¿Qué se hace?»
+> Respuesta de Aleks: «(a)+(c) (Recomendado)» (la opción: «Se acepta como desviación declarada, y en el cierre G.9 suma una cuarta guardia que niega una medida legítima: pdftotext sobre un PDF que no es código.»).

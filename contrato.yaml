@@ -9,7 +9,7 @@ rutas_permitidas:
   - docs/validation/RESPUESTAS-TRADER-2026-12-01.md
   - docs/validation/HOLDOUT-EXPOSICIONES.md  # la fila de cada dia (G2)
   - knowledge/corpus/fuentes.yaml  # D3: amplia el parrafo «Mensajes del trader»
-  - knowledge/corpus/manifest.yaml  # D2: las 13 entradas nuevas y el resumen
+  - knowledge/corpus/manifest.yaml  # D2: las 14 entradas nuevas (13 y la del añadido E) y el resumen
   - scripts/transcribir_sesion.py  # F1: --suelto
   - tests/unit/test_transcribir_sesion.py  # F1: sus tests
 rutas_protegidas:

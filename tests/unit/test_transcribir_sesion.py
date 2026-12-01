@@ -868,18 +868,23 @@ def test_suelto_tapa_el_segmento_y_sus_vecinos(
 def test_suelto_sin_meses_demostrados_tapa_los_doce(
     suelto: ModuleType, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Rompe a proposito: si `meses_libres` no demuestra nada (None), se tapan los doce, tambien los
-    de desarrollo. Mutaciones medidas que lo hacen fallar: pasar a `lineas_filtradas` un conjunto
-    fijo de meses libres en vez de `meses_libres_del_repo()`, escribir los segmentos sin
-    cuarentena, o comprobar el audio contra un video."""
-    textos = ["uno", "dos", "SECRETO en abril", "tres", "cuatro", "cinco", "SECRETO en agosto"]
-    for libres, tapados in ((LIBRES_DE_PRUEBA, False), (None, True)):
+    """Rompe a proposito: si `meses_libres` no demuestra nada (None), se tapan los doce meses,
+    tambien los de desarrollo; con los libres de prueba, solo esos se ven. Cada mes va entre dos
+    segmentos de relleno, para que el vecino de uno no tape al siguiente. Mutaciones medidas que lo
+    hacen fallar: pasar a `lineas_filtradas` un conjunto fijo de meses libres en vez de
+    `meses_libres_del_repo()`, escribir los segmentos sin cuarentena, o comprobar el audio contra un
+    video."""
+    meses = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+             "septiembre", "octubre", "noviembre", "diciembre")  # fmt: skip
+    textos = [t for mes in meses for t in (f"SECRETO en {mes}", "relleno", "relleno")]
+    for libres in (LIBRES_DE_PRUEBA, None):
         monkeypatch.setattr(suelto, "meses_libres_del_repo", lambda libres=libres: libres)
         audio = _cruda_sintetica(tmp_path, textos)
         suelto.procesar(audio, "cpu", True, suelto.SESION_EN_CURSO, suelto=True)
         filtrada = (tmp_path / "nota.filtrada.md").read_text(encoding="utf-8")
-        assert ("SECRETO" not in filtrada) is tapados, libres
-        assert ("[CUARENTENA 00:" in filtrada) is tapados, libres  # un bloque, no la cabecera
+        visibles = {mes for mes in meses if f"SECRETO en {mes}" in filtrada}
+        esperados = set() if libres is None else {meses[n - 1] for n in libres}
+        assert visibles == esperados, libres
 
 
 def test_suelto_con_la_salida_dentro_del_repo_es_un_error(suelto: ModuleType) -> None:

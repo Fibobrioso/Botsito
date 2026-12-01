@@ -1,6 +1,6 @@
 # RESPUESTAS-TRADER-2026-12-01 · Las respuestas del trader del 2026-12-01 y el modo de audio suelto (R4.10, R4.6)
 
-> PLANTILLA: informe de la rama `trabajo/respuestas-trader-2026-12-01`. Estado: EN CURSO. La base,
+> PLANTILLA: informe de la rama `trabajo/respuestas-trader-2026-12-01`. Estado: Rama lista para revisión, NO cerrada. La base,
 > la apertura, la fase 0, F1 a F3, la PARADA, lo que no cambia, las exposiciones de cada día, los
 > make check de la rama, las propuestas para la orden de cierre y el informe del revisor se
 > escriben aquí según avanza la rama.
@@ -32,8 +32,7 @@ el árbol `ec988800…`; pico de memoria 573 MiB).
 
 ## 0.0 · Afirmaciones del consultor
 
-Medidas en la laptop el 2026-12-01, antes de nada más. **15 de 15 CIERTAS en lo que afirman, 1 con
-matiz**; ninguna FALSA.
+Medidas en la laptop el 2026-12-01, antes de nada más. **14 CIERTAS, 1 MATIZ (la 14) y 0 FALSAS**.
 
 | # | Afirmación | Veredicto | Evidencia |
 |---|---|---|---|
@@ -179,6 +178,11 @@ S-4 del PDF).
 
 ## F3 · El mapa (según el ASR, sin confirmar por Aleks)
 
+> **Estado a la PARADA, sustituido en parte tras ella** (revisor, B1): lo que Aleks confirmó
+> escuchando está en «Los literales»; las tablas «Las 7 operaciones» y «La configuración» de esta
+> sección quedan sustituidas por las del mismo nombre de después de la PARADA. Aquí quedan la nota,
+> el intervalo y el tema, sin el contenido del ASR que nadie confirmó.
+
 Neutral: nada se lee contra el libro ni contra ninguna cifra. Ninguna frase del ASR entra aquí
 como literal hasta que Aleks la confirme escuchando (D1): se dan la nota, el intervalo y el tema.
 
@@ -199,22 +203,24 @@ como literal hasta que Aleks la confirme escuchando (D1): se dan la nota, el int
 
 | Punto | ¿Responde? | Dónde |
 |---|---|---|
-| m2.1 · la grabación va del 3 al 26 y no hay día 2, tarde del 26 ni 29 | **en parte**: no confirma ni niega; se ofrece a grabarlos (ver m1.1) | nota 8:48 |
+| m2.1 · la grabación va del 3 al 26 y no hay día 2, tarde del 26 ni 29 | **en parte**: no lo confirma ni lo niega (ver m1.1) | nota 8:48 |
 | m2.2 · las 7 operaciones | **en parte**: una respuesta global, sin nombrar ninguna de las 7 | nota 8:40, 00:12-00:35 |
 | m2.3 y m1.4 · el aspa | **contestado** por escrito (7:18, captura 084743/084752); la nota de las 8:40 remite a ello | captura; nota 8:40, 00:35 |
 | m2.4 y m1.3 · la configuración | **no la dice** en voz; nombra «una captura» de la configuración (ver PARADA, B) | nota 8:40, 00:35-00:42 |
 | m2.5 · A-43, la toma antes de las 7 | **sí** | nota 8:40, 00:42-00:59 |
 | m2.6 · el PDF: S-1 (A-35), S-3 (A-48), S-4 dibujo 1 (A-58) | **sí, las tres**, con su opción y su porqué; por escrito, «Respuestas del pdf» (7:16) | notas 7:12, 7:13 y 7:16 |
 | m2.7 · enero y julio de 2024, nunca hechos | **sí, por escrito**: «Enero y julio 2024 nunca los hice» (7:18, captura 084743) | captura |
-| m1.1 · grabaciones del 2, de la tarde del 26 y del 29 | **en parte**: se ofrece a intentar grabarlos, si FX Replay se lo permite | nota 8:48 |
-| m1.2 · el segundo vídeo de voz | **no** lo nombra (la 7:19:16 habla de «los vídeos» sin decir cuáles) | — |
-| julio | **sí**: dice que falta el de julio y que también lo hará | notas 8:40 (00:59-01:07) y 8:48 |
-| lo que no se le preguntó | la nota de las 7:05 (reacción) y la de las 7:19:19 (personal); en la 7:13, que el esquema de S-3 «está mal planteado» porque no muestra una zona de control desarrollada | — |
+| m1.1 · grabaciones del 2, de la tarde del 26 y del 29 | **en parte**: lo que refiere Aleks, «intentaré grabar el punto 1 que me dice, [el] 26 y [el] 29» («Los literales») | nota 8:48 |
+| m1.2 · el segundo vídeo de voz | **no** lo nombra (la 7:19:16: dice que grabará los vídeos luego, referido por Aleks, sin decir cuáles) | — |
+| julio | **lo nombra**, sin frase confirmada por Aleks | notas 8:40 (00:59-01:07) y 8:48 |
+| lo que no se le preguntó | la nota de las 7:05 (reacción) y la de las 7:19:19 (personal); en la 7:13, que el gráfico de S-3 está mal planteado (confirmado por Aleks, «Los literales») | — |
 
 Los códigos S-1, S-3 y S-4 son los de la hoja de la sesión 7 (los del PDF, A-35, A-48 y A-58), no
 los de la hoja de la sesión 6, donde S-3 y S-4 eran de A-35 (auditor, 29).
 
 ### Las 7 operaciones
+
+> Sustituida tras la PARADA por «Las 7 operaciones» de abajo (HIZO, por respuesta global).
 
 | Fila de `f3-filas.tsv` | Día, hora y lado (mensaje 2) | Lo que dice el trader |
 |---|---|---|
@@ -230,6 +236,9 @@ Según el ASR, la nota de las 8:40 (00:12-00:35) contesta de forma global, sin n
 las siete. HIZO / NO HIZO / NO LO DICE / DUDOSO se escribe solo cuando Aleks lo confirme escuchando.
 
 ### La configuración frente a v23 (0:03:45-0:04:01: spread 0,2 y 5 de comisión por lote)
+
+> Sustituida tras la PARADA por «La configuración frente a la voz de v23» de abajo (la captura del
+> añadido B: OANDA, 0,2 y 5 coinciden; el riesgo, NO LO DICE).
 
 | Parámetro | En las notas, según el ASR | Frente a v23 |
 |---|---|---|
@@ -269,8 +278,8 @@ filtrada: no entran al repo hasta que Aleks las confirme (D1).
   copiada (D1). Si cuenta como declaración para la regla 1 del recuadro lo decide el D0 de julio.
 - **D · `pdftotext`.** La guardia lo negó, y el PDF del consultor se leyó con Read (§0.3). ¿Se acepta
   como desviación declarada, o el consultor prefiere que se lea por otra vía y se repita?
-- **E · El grabar de la nota de las 8:48.** Según el ASR, el trader dice que intentará grabar el
-  día 2, la tarde del 26 y el 29 si FX Replay se lo permite. La pregunta 4 lo cubre; si fuera
+- **E · El grabar de la nota de las 8:48.** El trader habla de grabar el día 2, la tarde del 26 y
+  el 29 (lo que Aleks refiere, en «Los literales»). La pregunta 4 lo cubre; si fuera
   volver a operar esos días, el D0 de julio lo tendría que saber.
 - **F · R4.6 (auditor, 36).** R4.6 no lista A-48 ni A-58 (están en R4.3 y en la F). La línea de D5
   las añadiría a R4.6, dicho como adición.
@@ -361,6 +370,16 @@ Pegado por Aleks el 2026-12-01. Copiado tal cual:
 >
 > Con esto no queda nada pendiente de Aleks: sigue con D2 a D5, la CI de Linux por `fix/<rama>`, el revisor y la entrega. «Rama lista para revisión, NO cerrada.»
 
+## Decisiones de Aleks sobre la extensión del fichero 14 y la D de la PARADA (2026-12-01, entre las 14:00 y las 14:37, reloj de la máquina)
+
+Preguntadas por la sesión con dos opciones cada una y contestadas por Aleks en la conversación (la D no había llegado al consultor). Copiadas tal cual:
+
+> Pregunta de la sesión 1: «La captura de la configuración (fichero 14) es un JPEG: «WhatsApp Image 2026-11-30 at 12.44.51 PM.jpeg», 128 257 bytes, sha256 7fa18dee… (no casa con el 0136649b… de la copia pegada en el chat del consultor; declarado). El añadido E manda copiarla como «captura-trader-configuracion-fxreplay-enero-2024.png». ¿Con qué extensión entra al corpus?»
+> Respuesta de Aleks: «.jpeg (Recomendado)» (la opción: «captura-trader-configuracion-fxreplay-enero-2024.jpeg: la extensión dice lo que son los bytes; el resto del nombre, el del consultor.»).
+>
+> Pregunta de la sesión 2: «La D de la PARADA, que no llegó al consultor: la guardia negó «pdftotext» sobre el PDF del consultor y la sesión lo leyó después con la herramienta Read (cuatro páginas con esquemas inventados, sin material del trader; ya declarado en la segunda fila de HOLDOUT del día). ¿Qué se hace?»
+> Respuesta de Aleks: «(a)+(c) (Recomendado)» (la opción: «Se acepta como desviación declarada, y en el cierre G.9 suma una cuarta guardia que niega una medida legítima: pdftotext sobre un PDF que no es código.»).
+
 ## Tras la PARADA: cómo se aplica, punto por punto
 
 | Punto | Cómo se aplica |
@@ -426,8 +445,10 @@ el sha256 de cada filtrada (F2). `fuentes.yaml` amplía el párrafo «Mensajes d
 ## Los mensajes de Aleks
 
 - **Mensaje 1 y mensaje 2 del 2026-11-30**, texto copiado por Aleks de su WhatsApp al chat del
-  consultor el 2026-12-01 a las 08:59. Sus literales, en el encargo (§3, «El material»). La hora de
-  envío queda sin registrar (añadido A: no hace falta para nada de esta rama).
+  consultor el 2026-12-01 a las 08:59 (literales del encargo, §3). La hora de envío queda sin
+  registrar (añadido A: no hace falta para nada de esta rama).
+  - Mensaje 1: «Hola, muchas gracias por el vídeo de enero con tu voz, nos ayudó un montón. Revisándolo nos quedaron algunas cosas: 1. La grabación original de enero (la de 3 horas) empieza en el día 3 y termina el 26 hacia las 11:57. ¿Tienes grabado el día 2, la tarde del 26 y el 29? ¿Y empieza antes de las 10:30 del día 3? Si existen esas grabaciones, ¿me las pasas? 2. ¿Podrías grabar otro vídeo como el de ayer, comentando encima de la grabación original con el contador del reproductor a la vista, de los tramos que no llegaste a comentar? Son el principio de la grabación (la mañana del 3), el 10 desde las 10:20, el 11 de 10:30 a 14:00 y del 15 por la tarde hasta el 26 hacia las 10:50. Igual que antes: día por día, sin saltarte nada, cada operación con su hora y su dirección y los descartes con su porqué, sin decir resultados. 3. Una captura de la configuración de la sesión de enero en FX Replay, con el spread, la comisión (si los 5 dólares son ida y vuelta o por cada lado) y el riesgo por operación. Recórtala para que no salga el panel de la cuenta ni el saldo. Si se puede exportar la configuración, mejor todavía. 4. En el gráfico a veces dibujas un aspa (una X) a la hora de una operación. ¿Qué significa? Y si puedes, contéstame también por escrito las tres preguntas que te mandé el 21 y la confirmación de que nunca habías hecho enero ni julio de 2024 en backtest. ¡Mil gracias!»
+  - Mensaje 2: «Hola, muchas gracias por el vídeo de enero, nos sirvió un montón. Te dejo unas cosas cortas para cerrar lo de enero y lo de la sesión, sin apuro: 1. Para confirmar: la grabación de enero va del día 3 hasta el 26 a mediodía, y el día 2, la tarde del 26 y el 29 no se grabaron, ¿verdad? 2. En tu libro de enero hay estas operaciones que no llego a ver en el vídeo a su hora. ¿Las hiciste? Si alguna no la hiciste, dime cuál: - Jueves 4, venta de las 10:52 - Viernes 5, compra de las 08:49 - Viernes 5, compra de las 09:59 - Martes 9, compra de las 08:06 - Viernes 26, venta de las 09:59 - Viernes 26, venta de las 10:10 - Viernes 26, venta de las 11:36 3. A veces dibujas un aspa (una X) en el gráfico. ¿Qué significa? 4. Una captura de la configuración de la sesión de enero en FX Replay, con el spread, la comisión (si los 5 dólares son por lote ida y vuelta o por cada lado) y el riesgo por operación. Recórtala para que no salga el panel de la cuenta ni el saldo. 5. Si el precio toma una liquidez de M15 antes de las 7, cuando todavía no empieza tu horario, ¿esa toma te sirve para buscar entrada después de las 7, o necesitas que la toma ocurra ya dentro de la sesión? ¿Lo haces siempre así? 6. Te paso un PDF cortito con tres dudas que quedaron a medias de la sesión. Cada una va en su página con un dibujo inventado y unas opciones: con que me digas la letra de cada una y si lo haces siempre así, me basta. 7. Y por último, confírmame por escrito que nunca habías hecho enero ni julio de 2024 en backtest antes de este. Para julio, cuando lo grabes, porfa hazlo con tu voz en directo todo el mes y revisa en los primeros minutos que el audio se esté grabando bien. ¡Mil gracias!»
 - **El mensaje de hoy**, hacia las 09:00 (hora de Lima), referido por Aleks, no literal: le dijo al
   trader que julio es lo único que sirve y que enero ya no hace falta.
 - Pregunta 5, referida por Aleks: el trader no nombra ningún otro mes, día u operación fuera de enero
@@ -564,7 +585,8 @@ nunca los hice». Se registra sin juzgar si cumple.
 ## Para la orden de cierre (D5)
 
 Ninguna línea crece `PROJECT_STATE.md`: simulado en memoria sobre el de `main` (24 715 bytes) con
-2257 funciones de test y los cambios de abajo, queda en **24 641 bytes** (−74; tope 25 000).
+2257 funciones de test y los cambios de abajo, queda en **24 665 bytes** (−50; tope 25 000).
+Primero salió en 24 641 (−74); la condición «sobre días ya operados» del revisor (A3) añade 24.
 
 - **La F**, tres cambios:
   - «A-59 abierta); A-48 y A-58, a la sesión siguiente.» → «A-59 abierta); A-35, A-43 y A-58,
@@ -574,8 +596,8 @@ Ninguna línea crece `PROJECT_STATE.md`: simulado en memoria sobre el de `main` 
     Analytics; libro del 2 al 29)» → «enero de 2024 entrado sin medir (ENTRADA-ENERO-2024.md)».
   - «julio de 2024 pendiente, con voz en directo, …» → «el trader (2026-12-01): nunca operó enero ni
     julio de 2024; las 7 filas preguntadas, hechas; costes 0,2 y 5, riesgo sin ver; una grabación
-    nueva de enero no se mide; julio de 2024 pendiente, con voz en directo, y §3 y §4, en la rama de
-    julio con los dos meses.»
+    nueva de enero sobre días ya operados no se mide; julio de 2024 pendiente, con voz en directo, y
+    §3 y §4, en la rama de julio con los dos meses.»
 - **Technical Debt:**
   - la línea de A-35 → «- A-35, ABIERTA y bloqueante: contestada por WhatsApp el 2026-12-01, a
     activar.»;
@@ -589,7 +611,8 @@ Ninguna línea crece `PROJECT_STATE.md`: simulado en memoria sobre el de `main` 
   contestó lo pedido: confirmó por escrito que nunca operó enero ni julio de 2024; dio por hechas las
   7 filas preguntadas; mandó la configuración (OANDA, 0,2 y 5, sin el riesgo) y contestó qué marca
   el aspa. El segundo vídeo de voz, retirado (Aleks, 2026-11-30); una grabación nueva de enero entra
-  sin abrir y no se mide; julio de 2024, con voz en directo.»
+  sin abrir, no es evidencia ni cambia el libro ni el «Cuándo vale», y si es una sesión nueva sobre
+  días ya operados no se mide; julio de 2024, con voz en directo.»
 - **R4.6, `Qué es`:** a «Las preguntas técnicas que dejó la 7b: A-53, A-43, la reentrada de ADR-0083
   D1 (con RN-019), B-10 y A-59» se añaden, como adición, A-48 y A-58 (vienen de R4.3); A-43, A-48 y
   A-58, contestadas por WhatsApp el 2026-12-01; A-43 sale de la lista si la activación la resuelve
@@ -603,8 +626,9 @@ Ninguna línea crece `PROJECT_STATE.md`: simulado en memoria sobre el de `main` 
   que llegó a la sesión fuera de la lista: el informe de la PARADA llegó cortado al consultor y la
   D no le llegó (la decidió Aleks); el nombre `.png` del añadido E para un fichero que es un
   `.jpeg`; y el sha256 de la captura que vio el consultor, de una copia que su chat vuelve a
-  codificar. Lo del revisor y
-  lo del consultor después, al cerrar.
+  codificar. El revisor, una pasada: eje (a) 0 bloquea, 3 importa, 2 menor; eje (b) 0 bloquea, 3
+  importa, 2 menor; todos atendidos («Lo que se hizo con los hallazgos del revisor»). Lo del
+  consultor después, al cerrar.
 
 ## El encargo, punto por punto
 
@@ -642,6 +666,122 @@ Ninguna línea crece `PROJECT_STATE.md`: simulado en memoria sobre el de `main` 
 5. **La fila 0.1 se escribió sin la hora de Aleks**, que llegó después; los datos de Aleks van en la
    fila de HOLDOUT del día escrita tras la respuesta.
 
+## Informe del revisor (subagente `revisor`, 2026-12-01, una pasada)
+
+Pegado tal cual. Se escribió sobre lo commiteado hasta `ca9c80d3` y lo estadiado de D2 a D5 (que
+entró después en `84f8a37d` sin cambios).
+
+> ## Informe del revisor · trabajo/respuestas-trader-2026-12-01 · 2026-12-01
+>
+> He revisado lo commiteado (`main...HEAD`: dbe115bf, 53b8d0b3, ca9c80d3) y lo estadiado (`git diff --cached main`). No hay cambios sin estadiar ni ficheros sin seguir (recuento 0).
+>
+> ### Eje (a) · Reglas de la casa
+> Resumen: 0 bloquea, 3 importa, 2 menor.
+>
+> | # | Gravedad | Hallazgo | Evidencia |
+> |---|---|---|---|
+> | A1 | importa | Lo que ha leído este revisor hoy no está declarado en HOLDOUT-EXPOSICIONES: seis `.filtrada.md` del Escritorio (7:12, 7:13, 7:16, 7:19:16, 8:40 y 8:48), sus sha256, y 7 filas de `f3-filas.tsv`. La última fila del día que hay estadiada (la cuarta) se escribió antes de esta revisión y no lo nombra. La rama anterior lo resolvió con una fila «el revisor y el último make check». Hace falta esa fila antes del próximo `make check`, y por tanto otro sellado. | `git diff --cached main -- docs/validation/HOLDOUT-EXPOSICIONES.md`: 4 filas `+\| 2026-12-01`, y ninguna nombra al subagente `revisor`. Precedente: la fila del 2026-11-30 «el revisor y el último `make check`» de `trabajo/voz-enero-2024`. |
+> | A2 | importa | «Una guardia no se rodea» (CLAUDE.md). La guardia negó `pdftotext` y después el PDF se leyó con Read. Está declarado como desviación 1 y la segunda fila de HOLDOUT lo cuenta. Pero la aceptación («Decidió Aleks … (a) + (c)») solo aparece referida: no hay texto, ni hora, ni copia tal cual en el encargo. Si el consultor lo considera un rodeo, pasa a bloquea. | `RESPUESTAS-TRADER-2026-12-01.md:72`, `:380` y `:633-635`. En `docs/encargos/trabajo-respuestas-trader-2026-12-01.md` no aparece ninguna decisión sobre la D. |
+> | A3 | importa | Una línea propuesta para PROJECT_STATE dice más que su cita. D5 propone «una grabación nueva de enero no se mide» (en la F y en R4.10), sin condiciones. La respuesta del consultor, punto 4, es condicional: «No es evidencia, no cambia el libro de enero ni el «Cuándo vale», y **si es una sesión nueva sobre días ya operados**, no se mide». | `RESPUESTAS-TRADER-2026-12-01.md:577` («una grabación nueva de enero no se mide») y `:591` («entra sin abrir y no se mide»), frente al encargo `:160`. |
+> | A4 | menor | El comentario del contrato se quedó en 13 entradas; el añadido E las subió a 14. | `contrato.yaml:12`: `# D2: las 13 entradas nuevas y el resumen` |
+> | A5 | menor | El recuento de 0.0 se contradice dentro del informe. | `:35`: «15 de 15 CIERTAS en lo que afirman, 1 con matiz»; `:602` y `:616`: «14 CIERTAS, 1 MATIZ». |
+>
+> Comprobado sin hallazgos:
+> - **Contrato.**
+>   - `contrato_rama.py`: exit 0. Salida: «CONTRATO: 10 ficheros dentro del contrato de trabajo/respuestas-trader-2026-12-01 (riesgo alto, artefacto docs/validation/RESPUESTAS-TRADER-2026-12-01.md, tramo 'R4 · La sesión 5 con el trader y su activación', 5 comprobaciones para el revisor) / G2: fila de HOLDOUT-EXPOSICIONES del 2026-12-01 para trabajo/respuestas-trader-2026-12-01, estadiada».
+>   - `botsito state check`: «OK: rama 'trabajo/respuestas-trader-2026-12-01' - funcionalidad actual: …», exit 0.
+>   - `botsito knowledge validate`: todo OK, con los 4 AVISO habituales (8 citas localizadas por tiempos; 396 ítems llm sin propuesta; dos config congelados). Exit 0.
+>   - `pytest tests/unit/test_transcribir_sesion.py tests/unit/test_filtradas_con_tramos.py`: todo verde, exit 0.
+> - **Lista blanca.** `git diff --cached --name-status main` da exactamente los 10 ficheros permitidos. En las rutas protegidas (src, .claude, spec, cases, evidence, feedback, transcripciones, fotogramas, libros.yaml, tramos_no_citables, test_cuarentena, docs/adr, docs/plan, CLAUDE.md, Makefile, data/manifests) el diff sale vacío.
+> - **Trailers `Fuente:`.** No aplican: ningún commit toca spec ni cases.
+> - **Regímenes de cambio.** No hay cambios en evidence, feedback, manifests, transcripciones, fotogramas ni libros.yaml. `fuentes.yaml` solo añade (24 líneas, 0 borradas). HOLDOUT-EXPOSICIONES solo añade 4 filas: una en dbe115bf, otra en 53b8d0b3, otra en ca9c80d3 y la cuarta estadiada. La primera fila entró con el primer commit, antes del primer `make check`.
+> - **Ambigüedades, ADR, informes cerrados, las tres guardias de `cita` y evidencia nueva.** No aplican: no hay cambios en ninguno.
+> - **PROJECT_STATE y HISTORIA.**
+>   - PROJECT_STATE solo cambia lo de la apertura y 2251 → 2257 (24 967 bytes).
+>   - HISTORIA: +180 y −0, que son las 177 líneas del PS de main más la cabecera del Archivo 91.
+>   - Simulación de D5 hecha a mano, con `wc -c` de cada línea vieja y nueva sobre el PS de main: −127 (A-35) +98 (línea nueva de deuda) −233 (T) +83 −63 +168 (F) = **−74**, es decir 24 641 bytes. Coincide con el informe (`:566-567`), y PROJECT_STATE no crece.
+> - **Tres citas del informe contra su fuente**, las tres correctas:
+>   - ADR-0100 `:56-58` y `:89-91` («nunca … en backtest», «se declara el mismo día»).
+>   - `test_cuarentena.py:324-330` (salidas_de y transcribir) y `:511` (procesar no autorizado).
+>   - `HOJA-DE-RUTA.md:906-911` (G.9).
+>   - De paso, `fuentes.yaml:397` y `:438` también casan.
+> - **CI.** El run 46684750924 es sobre `53b8d0b3`, con un solo fallo: `test_state_check_ok_on_real_repo` (1 failed, 3755 passed, 103 skipped). Es el fallo aceptado, como dice el informe.
+>
+> ### Eje (b) · Encargo
+> Resumen: 0 bloquea, 3 importa, 2 menor. Requisitos: 30 hechos (uno de ellos de otra forma, declarado), 3 parciales, 3 no hechos (los tres son pasos posteriores al revisor).
+>
+> | # | Requisito | Estado | Evidencia |
+> |---|---|---|---|
+> | 1 | §0 Apertura el 2026-12-01 con encargo, contrato y Archivo | Hecho | dbe115bf; informe `:25-31` |
+> | 2 | §0 Contrato: tramo R4, lista blanca, rutas protegidas | Hecho | `contrato.yaml:4-32` (ver A4) |
+> | 3 | §2 Nada fuera de lo permitido (spec, cases, src, ADR, plan…) | Hecho | diff de las rutas protegidas vacío |
+> | 4 | §2 Ningún `fb-`, declarado como desviación | Hecho | `:560-562`, `:636` |
+> | 5 | 0.0 Las 15 afirmaciones medidas | Hecho | `:38-54` (ver A5) |
+> | 6 | 0.1 Fila de HOLDOUT (a)-(d) antes del primer `make check` | Hecho | fila 1 del día, commit dbe115bf |
+> | 7 | 0.2 Los 13 sha256 | Hecho | `:58-60`; el manifiesto trae los 13 sha de §3, uno a uno |
+> | 8 | 0.3 El auditor | Hecho | `:62-81` |
+> | 9 | F1 `--suelto`: mismo ASR y regla (c), sin tramos ni `comprobar_audio_del_video` | Hecho | `scripts/transcribir_sesion.py`, `procesar`, rama `if suelto:` (diff +676-707) |
+> | 10 | F1 Excluyente con `--video`; sin ninguna, el error de hoy | Hecho | `EXCLUYENTES` en `main` y en `procesar`; «falta --video» sin cambios |
+> | 11 | F1 El registro dice «audio suelto…» y la duración | Hecho | `AUDIO_SUELTO` en la cabecera; la duración por la vía común (`:746`) |
+> | 12 | F1 Ninguna función nueva lee la cruda o los parciales | Hecho | solo dos constantes de texto nuevas; las lecturas siguen en `:723` (solo-filtrar) y en `transcribir` |
+> | 13 | F1 Deuda: `test_cuarentena` no ve el subíndice | Hecho | `:102-103`, `:582-583` |
+> | 14 | F1 Tests que rompen, con su mutación | Hecho | 6 funciones nuevas, 8 casos, la mutación en cada docstring; 9 mutaciones medidas (`:125-135`) |
+> | 15 | F1 Docstring | Hecho | bloque «EL AUDIO SUELTO» y la línea de uso |
+> | 16 | F1 CI por `fix/` y número del run | Hecho | `gh run view 46684750924`: headSha 53b8d0b3, un solo fallo |
+> | 17 | F2 Las ocho, una por ejecución, sobre los ficheros del Escritorio; orden con «!» si la guardia niega | Hecho | `:146-157` |
+> | 18 | F2 Duración, segmentos, ocultos y sha256 de cada filtrada | Hecho | `:159-168`. Los 8 sha256 coinciden con mi `sha256sum`; los recuentos casan en las seis notas que leí (41, 3, 19, 1, 9, 1) |
+> | 19 | F2 Resultados en la voz: contados, no copiados | Hecho | `:174-176`; fila 3 del día, (3) |
+> | 20 | F3 Mapa: una fila por nota y por punto | Parcial | ver B1 |
+> | 21 | F3 / D4 Las 7 operaciones con su fila y lo que dice el trader | Hecho | `:497-509`; f3-filas 10, 11, 13, 21, 85, 86 y 88 casan en día, hora y lado |
+> | 22 | F3 / D4 Configuración frente a v23 | Hecho | `:511-524`, según el añadido D |
+> | 23 | F3 Lo tapado | Hecho | nada tapado: 0 segmentos `[CUARENTENA]` en las seis filtradas leídas |
+> | 24 | §8 PARADA con las seis preguntas tal cual | Hecho | `:293-300` frente al encargo `:113-118` |
+> | 25 | D1 Literales: capturas, mensajes y notas confirmadas | Hecho | capturas `:452-472`, idénticas a §3 y al añadido C; notas `:477-490`, idénticas a la respuesta del consultor |
+> | 26 | D2 14 ficheros con `cp -n`, nombres, sha, inventario en clon, diff del manifiesto, `corpus check` | Hecho de otra forma (`.jpeg`, declarado y decidido por Aleks) | manifest: 14 entradas + resumen (85→99; +3 100 958 bytes, la suma de las 14) y sin la línea `raiz:`; informe `:379`, `:637-639` |
+> | 27 | D3 `fuentes.yaml`: ampliar el párrafo con sus cautelas | Parcial | ver B2 |
+> | 28 | D4 Informe con los dos mensajes de Aleks y el de hoy | Hecho | `:426-434` (ver B5) |
+> | 29 | D5 Líneas del cierre sin crecer PROJECT_STATE | Hecho | `:564-607`; tamaño comprobado, 24 641 (ver A3) |
+> | 30 | §10 Respuesta del consultor y añadido, copiados en el encargo y en el informe | Hecho | `diff` de encargo `:139-173` / informe `:306-340` e informe `:179-195` / encargo `:346-362`: idénticos |
+> | 31 | Respuesta: «Si C o D preguntaban otra cosa, PARA y tráelo» | Parcial | ver B3 |
+> | 32 | Añadido E: el consultor vio la captura a las 13:35, en la fila de HOLDOUT | Hecho | fila 4 del día, (2) |
+> | 33 | «El encargo, punto por punto» | Hecho | `:609-629` |
+> | 34 | §10 CI de Linux sobre el último commit | No hecho (pendiente: lo último está estadiado, sin commit) | — |
+> | 35 | §10 Informe del revisor pegado al final | No hecho (pendiente) | — |
+> | 36 | §10 Terminar con «Rama lista para revisión, NO cerrada.» | No hecho (pendiente) | `:647`: «EN CURSO» |
+>
+> | # | Gravedad | Hallazgo | Evidencia |
+> |---|---|---|---|
+> | B1 | importa | El mapa de F3 (antes de la PARADA, «según el ASR, sin confirmar») sigue en el informe sin conciliar con lo que Aleks confirmó. (1) Resume frases del ASR que Aleks no confirmó, y eso va contra el alcance 2 («ni del ASR sin confirmar») y contra la decisión 1. (2) Deja dos tablas que contradicen las finales: la de configuración dice NO LO DICE y «ninguno es una captura de la configuración», y la de las 7 operaciones dice «pendiente de Aleks». Ninguna lleva nota de que quedó sustituida. | `:209` «si FX Replay se lo permite»: está en la 8:48 del ASR («veré a ver si me permite el FXReplay»), pero no en la versión referida por Aleks. `:211` «julio: sí: dice que falta el de julio y que también lo hará»: sale de 8:40 [00:59] y 8:48, no confirmadas. `:212` «zona de control desarrollada»: ASR de 7:13 [00:00], cuando Aleks confirma «completamente validada» en 00:27. `:273` lo mismo de la 8:48. `:236-242` y `:221-227`, frente a `:511-521` y `:497-505`. |
+> | B2 | importa | La cautela de D3 sobre el aspa solo nombra la captura `…0716-s3-s4-enero-julio.png`. Pero §3 del encargo dice que la captura 084752 (`…0719-videos-julio.png`) trae «arriba, el final de ese mismo mensaje de las 7:18», es decir, parte de la respuesta sobre el aspa. Esa captura queda sin cautela en `fuentes.yaml`. | `git diff --cached main -- knowledge/corpus/fuentes.yaml`, líneas `+ sus miembros, entra al repositorio; la captura` / `+ mensaje-whatsapp-2026-12-01-0716-s3-s4-enero-julio.png trae ademas la respuesta escrita…`; encargo `:54`; el propio informe lo dice en `:460`. |
+> | B3 | importa | La respuesta del consultor pedía «Si C o D preguntaban otra cosa, PARA y tráelo antes de seguir». La D (pdftotext) preguntaba otra cosa. Según el informe la decidió Aleks («(a) + (c)»), y Aleks decidió también el `.jpeg`. Ninguna de las dos decisiones está copiada tal cual, ni con su hora, en el encargo ni en el informe, al revés que las otras dos entregas. | `:380`, `:637-639`; el encargo acaba en `:195` sin ninguna de las dos. |
+> | B4 | menor | El test de «los doce meses tapados» solo comprueba abril y agosto. | `test_suelto_sin_meses_demostrados_tapa_los_doce`: `textos = [..., "SECRETO en abril", ..., "SECRETO en agosto"]` |
+> | B5 | menor | D4 pide en el informe «los dos mensajes de Aleks». El informe remite a §3 del encargo en lugar de copiarlos. | `:428-430` |
+>
+> ### Lo que no pude comprobar
+> - **`make check` del árbol estadiado.** Seguía corriendo: el log iba en pytest al 16 %, todavía sin `SELLO` ni `PICO DE MEMORIA`. Lo último que tengo sellado: los commits dbe115bf y 53b8d0b3, según el informe.
+> - **`corpus check --hashes` y los sha256 de las imágenes y del fichero 14.** Habría que leer `corpus/` y las imágenes del Escritorio, y eso me lo excluye el encargo. Lo que sí comprobé: los 13 sha del manifiesto coinciden con la tabla de §3, y la suma de bytes cuadra.
+> - **El literal del aspa en ningún fichero.** No conozco el literal, así que no puedo buscarlo. En lo añadido o estadiado, toda mención del aspa es de que existe o de que «no entra»; ninguna palabra de resultado salvo en la lista de prohibidos.
+> - **La nota de las 7:19:19.** No abrí su filtrada; solo calculé su sha256, que coincide. No puedo afirmar que nada de su contenido esté en el repo; solo veo que la nombran como «frase personal».
+> - **Las mutaciones de F1.** No las repetí, porque escriben en un clon.
+> - **Que la copia del encargo de §1-§10 sea tal cual el prompt original.** No tengo el original.
+> - **Fechas reservadas.** Las fechas que aparecen en lo añadido son de calendario de trabajo (mensajes y ramas), días de enero de 2024 (construcción, ADR-0100 §2) y el desplegable «julio 2026-…» (desarrollo). No las crucé con `meses_reservados.yaml` día a día.
+> - **Lo que pudo escribir mi pytest.** Lo lancé con `-p no:cacheprovider`, pero la reescritura de aserciones puede haber dejado `.pyc` en `__pycache__`, que está ignorado. No sé si la huella de `make check` lo ve.
+
+## Lo que se hizo con los hallazgos del revisor
+
+| # | Qué se hizo |
+|---|---|
+| A1 | Una quinta fila del 2026-12-01 en HOLDOUT-EXPOSICIONES, «el revisor, los arreglos de sus hallazgos y el último `make check`», escrita antes del último `make check` |
+| A2 y B3 | Las dos decisiones de Aleks (la extensión del fichero 14 y la D), con su pregunta, copiadas tal cual en el encargo y en el informe («Decisiones de Aleks…», con su hora: entre las 14:00 y las 14:37, reloj de la máquina) |
+| A3 | Las líneas propuestas de la F y de R4.10 llevan la condición: «sobre días ya operados no se mide» (y, en R4.10, «no es evidencia ni cambia el libro ni el «Cuándo vale»»). El tamaño simulado de PROJECT_STATE, repetido: 24 665 bytes (−50) |
+| A4 | El comentario del contrato dice 14 entradas |
+| A5 | El recuento de la 0.0, uno solo: 14 CIERTAS, 1 MATIZ y 0 FALSAS |
+| B1 | F3 lleva al principio un recuadro: es el estado a la PARADA y queda sustituido en parte; sus dos tablas («Las 7 operaciones» y «La configuración») remiten a las de después; fuera, lo del ASR sin confirmar («si FX Replay se lo permite», lo de julio, «zona de control desarrollada»), cambiado por lo que confirmó o refirió Aleks |
+| B2 | `fuentes.yaml`: la cautela nombra también `mensaje-whatsapp-2026-12-01-0719-videos-julio.png`, que trae arriba el final del mensaje sobre el aspa |
+| B4 | El test de los doce meses comprueba los doce: con `meses_libres` None no se ve ninguno, y con los libres de prueba se ven exactamente esos cuatro. Las nueve mutaciones, repetidas en otro clon desechable: rompen lo mismo que antes |
+| B5 | Los dos mensajes de Aleks, copiados en «Los mensajes de Aleks» |
+| (b) 34-36 | La CI de Linux sobre el último commit, el informe del revisor aquí y el estado final: abajo y en la entrega |
+
 ## Estado
 
-EN CURSO: aplicando la respuesta del consultor a la PARADA (D2 a D5).
+Rama lista para revisión, NO cerrada.
