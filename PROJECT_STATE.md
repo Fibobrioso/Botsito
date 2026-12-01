@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/respuestas-trader-2026-12-01
+main
 
 ## Current Feature
-trabajo/respuestas-trader-2026-12-01, EN CURSO: las respuestas del trader del 2026-12-01 (ocho notas de voz y el chat) a los mensajes del 2026-11-30, y el modo de audio suelto de transcribir_sesion.py (R4.10 y R4.6, NA:F). Encargo docs/encargos/trabajo-respuestas-trader-2026-12-01.md; informe docs/validation/RESPUESTAS-TRADER-2026-12-01.md.
+Ninguna abierta: trabajo/respuestas-trader-2026-12-01 cerrada en main (stable/F39w-respuestas-trader). Lo siguiente, en la Next Action (F).
 
 ## Stable Main State
-5b3343e0 · merge de `trabajo/voz-enero-2024` (tag `stable/F39v-voz-enero-2024`), sobre `stable/F39u-video-enero-2024` (cb38150b). Informe docs/validation/VOZ-ENERO-2024.md; el registro del cierre, al final de HISTORIA.
+522a2b96 · merge de `trabajo/respuestas-trader-2026-12-01` (tag `stable/F39w-respuestas-trader`), sobre `stable/F39v-voz-enero-2024` (5b3343e0). Informe docs/validation/RESPUESTAS-TRADER-2026-12-01.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-5b3343e0 · merge trabajo/voz-enero-2024: v23, el vídeo de voz del trader sobre v22; «Cuándo vale» de enero de 2024 no comprobado, la lectura definitiva en la rama de julio · tag stable/F39v-voz-enero-2024
+522a2b96 · merge trabajo/respuestas-trader-2026-12-01: las respuestas del trader del 2026-12-01 y el modo de audio suelto · tag stable/F39w-respuestas-trader
 
 ## Tests Currently Passing
 2257 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
