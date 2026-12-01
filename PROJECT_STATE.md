@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/respuestas-trader-2026-12-01
 
 ## Current Feature
-Ninguna abierta: trabajo/voz-enero-2024 cerrada en main (stable/F39v-voz-enero-2024). Lo siguiente, en la Next Action (F).
+trabajo/respuestas-trader-2026-12-01, EN CURSO: las respuestas del trader del 2026-12-01 (ocho notas de voz y el chat) a los mensajes del 2026-11-30, y el modo de audio suelto de transcribir_sesion.py (R4.10 y R4.6, NA:F). Encargo docs/encargos/trabajo-respuestas-trader-2026-12-01.md; informe docs/validation/RESPUESTAS-TRADER-2026-12-01.md.
 
 ## Stable Main State
 5b3343e0 · merge de `trabajo/voz-enero-2024` (tag `stable/F39v-voz-enero-2024`), sobre `stable/F39u-video-enero-2024` (cb38150b). Informe docs/validation/VOZ-ENERO-2024.md; el registro del cierre, al final de HISTORIA.
@@ -170,8 +170,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 90 (2026-11-30).
+— ninguna desde el Archivo 91 (2026-12-01).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 90 (2026-11-30).
+— ninguna desde el Archivo 91 (2026-12-01).
