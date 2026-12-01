@@ -88,7 +88,7 @@ fila	dia	hora	lado	categoria	evidencia
 87	01-26	10:52:45	sell	APARECE	f55 herramienta vendedora hacia 10:51
 88	01-26	11:36:25	sell	NO APARECE	f60 (3:00:02): nada hacia las 11:36
 89	01-26	11:54:50	sell	APARECE (hora compatible; aviso Δ +2, Stop order executed)	f60 caja vendedora 11:55-11:56, aviso
-90	01-26	12:15:00	sell	NO LOCALIZABLE (NO SE VE EN v23)	v22 acaba (f61, 3:03:00) hacia las 11:57 del 26
-91	01-29	08:03:15	sell	NO LOCALIZABLE (NO SE VE EN v23)	ultimo contador leido 3:03:00 (f61): v22 acaba el 26
-92	01-29	08:11:20	sell	NO LOCALIZABLE (NO SE VE EN v23)	ultimo contador leido 3:03:00 (f61): v22 acaba el 26
-93	01-29	08:39:10	sell	NO LOCALIZABLE (NO SE VE EN v23)	ultimo contador leido 3:03:00 (f61): v22 acaba el 26
+90	01-26	12:15:00	sell	NO LOCALIZABLE (DIA SIN VIDEO)	v22 acaba (f61, contador 3:03:00 sobre 3:02:59) en el 26 hacia las 11:57; punto 3 de la respuesta a la PARADA final (antes: NO SE VE EN v23)
+91	01-29	08:03:15	sell	NO LOCALIZABLE (DIA SIN VIDEO)	v22 acaba (f61, contador 3:03:00 sobre 3:02:59) en el 26 hacia las 11:57; punto 3 de la respuesta a la PARADA final (antes: NO SE VE EN v23)
+92	01-29	08:11:20	sell	NO LOCALIZABLE (DIA SIN VIDEO)	v22 acaba (f61, contador 3:03:00 sobre 3:02:59) en el 26 hacia las 11:57; punto 3 de la respuesta a la PARADA final (antes: NO SE VE EN v23)
+93	01-29	08:39:10	sell	NO LOCALIZABLE (DIA SIN VIDEO)	v22 acaba (f61, contador 3:03:00 sobre 3:02:59) en el 26 hacia las 11:57; punto 3 de la respuesta a la PARADA final (antes: NO SE VE EN v23)

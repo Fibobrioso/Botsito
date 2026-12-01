@@ -39,8 +39,10 @@ R410_ANTES = (
 R410_DESPUES = (
     "(ADR-0100 §2, recuadro del 2026-11-30); julio de 2024 se graba con voz en directo. Con v23 "
     "(`trabajo/voz-enero-2024`, VOZ-ENERO-2024.md): v22 va del 3 al 26 de enero, hasta las 11:57; "
-    "de las 93 filas del libro, 26 aparecen, 8 fallan y 59 quedan sin comprobar; la lectura de "
-    "«Cuándo vale», la del consultor en su PARADA final."
+    "de las 93 filas del libro, 26 aparecen, 8 fallan y 59 quedan sin comprobar. «Cuándo vale» de "
+    "enero, no comprobado: Aleks pide al trader la grabación del 2, de la tarde del 26 y del 29 si "
+    "existe, un segundo vídeo de voz sobre lo que v23 no comenta, la configuración de la sesión y "
+    "qué marca el aspa; la lectura definitiva, en la rama de julio, antes de §3."
 )
 G8_ANTES = (
     "la carpeta vieja sigue en C: hasta que Aleks apruebe borrarla, después de la copia en Drive."

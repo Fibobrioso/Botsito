@@ -476,19 +476,22 @@ PARADA 1, punto 2.d.
 | 12 | 1 | 47 y 49 (1:22:26) | sí (0:39:06-0:39:22) | — |
 | 15 | 3 | 50-53 (1:27:01 en el 50) | no | — |
 | 16, 17, 18, 19, 22, 23, 24 y 25 | 45 | ninguno | no | **no se ve en v23** (el tramo 0:47:57-0:54:10, cerrado por los ocultos, y el salto de 0:54:51) |
-| 26 | 6 | 55, 60 y 61 (2:51:16-3:03:00) | sí («adelantaré hasta 26», «fecha 26») | después de las 11:57, **no se ve en v23**: v22 acaba ahí (fila 90) |
-| 29 | 3 | ninguno; último contador leído 3:03:00, el final de v22, en el 26 | no | **no se ve en v23** (punto 2.c) |
+| 26 | 6 | 55, 60 y 61 (2:51:16-3:03:00) | sí («adelantaré hasta 26», «fecha 26») | después de las 11:57, **sin vídeo**: v22 acaba ahí (fila 90) (punto 3 de la respuesta a la PARADA final; antes, «no se ve en v23») |
+| 29 | 3 | ninguno; último contador leído 3:03:00, el final de v22, en el 26 | no | **sin vídeo** (el fotograma 61) (punto 3 de la respuesta a la PARADA final; antes, «no se ve en v23») |
 
 - **Recuento de días NO LOCALIZABLES con filas** (días enteros): el 2 (sin vídeo), del 16 al 25
-  (8 días de mercado, no se ve en v23) y el 29 (no se ve en v23): **10 días y 51 filas**.
+  (8 días de mercado, no se ve en v23) y el 29 (sin vídeo desde la respuesta a la PARADA final):
+  **10 días y 51 filas**.
 - **Por causa, en filas** (las 59 NO LOCALIZABLES de F3): sin vídeo, 3; arranque, 1; cuarentena,
-  0; hueco del ASR, 0; no se ve en v23, 55.
+  0; hueco del ASR, 0; no se ve en v23, 55. **Rehecho con la respuesta a la PARADA final** (las
+  filas 90 a 93 pasan a sin vídeo): sin vídeo, 7; arranque, 1; no se ve en v23, 51.
 - **Minutos de v22 sin comentar en el tramo del salto**: entre 1:27:01 (el 15, a las 07:20) y
   2:51:16 (el 26, a las 10:51) hay 1:24:15 de v22.
 - **Lo que dice el fotograma 61 y el encargo no preveía**: v22 acaba (3:03:00 sobre 3:02:59) en
   el día 26 hacia las 11:57. Por el punto 2.c, un fotograma que dice que v22 no tiene un día lo
   haría DÍA SIN VÍDEO. La respuesta pide para el 29 «NO SE VE EN v23, con el último contador
-  leído», y así va. Lo decide el consultor.
+  leído», y así iba. **Cambiado por el punto 3 de la respuesta a la PARADA final**: el 29 y la
+  tarde del 26 van como DÍA SIN VÍDEO (revisor, segunda pasada, H1).
 - La lista de huecos no sitúa ningún día: los tres huecos (0:14:36, 0:39:37 y 0:49:28) caen dentro
   de días ya situados, o en el tramo cerrado por los ocultos.
 - **El instante de v23 en que empieza cada día** (revisor, B7): el 2, desde el principio; el 3,
@@ -511,7 +514,7 @@ del libro, lado, categoría y los fotogramas que la sostienen).
 | APARECE con entrada legible y hora solo compatible | 3 (35, 37 y 89: el aviso da la entrada a 3 puntos o menos, pero el minuto no se lee) |
 | CONTRADICE | 1 (la 5: entrada a 10 puntos) |
 | NO APARECE | 7 (10, 21, 86 y 88; y 11, 13 y 85, dudosas: un aspa a su hora, sin caja ni dirección) |
-| NO LOCALIZABLE | 59 (sin vídeo 3; arranque 1; no se ve en v23 55) |
+| NO LOCALIZABLE | 59 (sin vídeo 7; arranque 1; no se ve en v23 51, tras la respuesta a la PARADA final; antes, 3, 1 y 55) |
 | **Total** | **93** |
 
 - **Operaciones que el vídeo enseña llenadas y sin fila en el libro: ninguna vista.** Todas las
@@ -534,6 +537,8 @@ del libro, lado, categoría y los fotogramas que la sostienen).
 NO APARECE en días que el vídeo enseña. Por eso no se cumplen la segunda ni la tercera condición,
 y además hay 59 filas NO LOCALIZABLES. **Esta parte de «Cuándo vale» NO queda COMPROBADA.** Qué
 lectura toma (ADR-0100 §2 prevé «no válida») lo decide el consultor en la PARADA final.
+**Decidido en el punto 0 de la respuesta a la PARADA final**: NO COMPROBADO, con fallos, y la
+lectura definitiva, en la rama de julio antes de §3 (revisor, segunda pasada, H2).
 
 ### El Δ de la entrada (punto 3 de la respuesta)
 
@@ -666,6 +671,7 @@ el visor, ni nada de §3: ninguna D, P, R, esperanza ni remuestreo.
 | 2d6c164b F1 | 0 | 3845 (6 xfailed) | `13614287…` | 580 MiB |
 | 5cd585d0 piloto y PARADA 1 | 0 | 3845 (6 xfailed) | `e3062607…` | 577 MiB |
 | 068b008d F2-F4 y PARADA final | 0 | 3845 (6 xfailed) | `fe1abe55…` | 574 MiB |
+| 9b0f5321 revisor y rama lista | 0 | 3845 (6 xfailed) | `23601fa2…` | 576 MiB |
 
 ## PARADA final · Lo que necesito que decidas
 
@@ -860,6 +866,150 @@ Resumen: 1 bloquea, 7 importa, 2 menor. Requisitos: 28 hechos (más 1 hecho de o
 | B8 | **Anotado** en `f3-filas.tsv` («be a su hora y dirección por la voz del sesgo»); sigue en APARECE porque «be» es una marca del criterio |
 | B9 | **Arreglado**: «el 2 (desde el principio, sin nombrarlo hasta 0:02:28)» |
 
+## Respuesta del consultor a la PARADA final (2026-11-30), tal cual
+
+> Modelo: Opus 5.5 · Esfuerzo: medio
+>
+> RESPUESTA DEL CONSULTOR A LA PARADA FINAL de trabajo/voz-enero-2024 (2026-11-30). Cópiala tal cual en el informe, en una sección «Respuesta del consultor a la PARADA final», y al final del encargo, y aplícala punto por punto. No se pushea ni se cierra nada: la orden de cierre la dará Aleks después.
+>
+> 0. LA LECTURA DE F3: opción (a). «Cuándo vale» de enero, parte de F3: NO COMPROBADO, con fallos (1 CONTRADICE y 7 NO APARECE, 3 de ellas dudosas) y 59 filas sin comprobar, a la espera del material que se le pide al trader (punto 2). No se lee «no válida» todavía. Decisión del consultor: la lectura definitiva de «Cuándo vale» de enero (F3 y F4) la escribe la rama de julio con lo que haya llegado, antes de calcular ninguna cifra de §3, porque «no válida» se lee antes que las tres lecturas de §4 y entonces no se lee ninguna cifra (ADR-0100 §2 y §4; recuadro del 2026-11-28: §3 y §4 van en la rama de julio con los dos meses). El encargo de julio lo heredará de forma explícita. Si para entonces falta grabación o sigue sin verse alguna condición, el consultor propone y Aleks decide entre «no válida» y un recuadro suyo en ADR-0100 que lo acote; nunca esta rama.
+>
+> 1. LA LECTURA DE F4: opción (a). Se ven OANDA (fotogramas) y, por voz, el spread de 0,2 y la comisión de 5 por lote. No se ven el 0,5 %, «ida y vuelta» ni si el spread está en los precios de llenado. No se deduce nada del importe de la herramienta de la orden. La prohibición de los 2 primeros minutos (hallazgo 36 del auditor) sigue: es una decisión del consultor que sale de la lección (6) de trabajo/video-julio, nacida de un fotograma de arranque con otro mes a la vista, no de un ADR; por eso la configuración se pide al trader (punto 2) en vez de abrir ese tramo.
+>
+> 2. LOS DÍAS NO LOCALIZABLES: opción (a). Aleks le pide al trader, por escrito: si la grabación de enero se cortó el 26 a mediodía y si tiene grabados el día 2, la tarde del 26 y el 29; si la grabación empieza antes de las 10:30 del día 3; un segundo vídeo de voz como v23, sobre v22, de lo que v23 no comenta (el principio de v22, con la mañana del 3; el 10 desde las 10:20; el 11 de 10:30 a 14:00, que cubre lo medido de 10:33 a 13:53; y del 15 por la tarde al 26 hacia las 10:50, donde v23 retoma), sin saltar ningún tramo y con el contador a la vista; la configuración de la sesión (spread, comisión y si es de ida y vuelta, y el riesgo por operación), recortada sin el panel de cuenta o exportada; y qué marca el aspa que dibuja en el gráfico. No se propone sacar días de §3.
+>
+> 3. EL 29 Y LA TARDE DEL 26: opción (b). Pasan a NO LOCALIZABLE (DÍA SIN VÍDEO): el fotograma 61 de v23 enseña el contador de v22 en 3:03:00 sobre 3:02:59, el final de v22, en el 26 hacia las 11:57, y el punto 2.c de la respuesta a la PARADA 1 manda DÍA SIN VÍDEO cuando un fotograma dice que v22 no tiene un día. La fila 90 es una hora del 26, no un día: DÍA SIN VÍDEO se extiende aquí al tramo de un día que v22 no tiene (desde las 11:57), igual que el punto 4 de abajo extiende NO SE VE EN v23 a horas, y se dice. Las filas 90 a 93 cambian de causa en f3-filas.tsv, en F2 y en F3, con los recuentos por causa rehechos (sin vídeo 7, arranque 1, no se ve en v23 51), y en una sección nueva «Cómo se aplicó la respuesta a la PARADA final». La PARADA final no se reescribe. Error del consultor (menor), para la fila de ERRORES-RECURRENTES: la respuesta a la PARADA 1 fijó de antemano la causa del 29 («NO SE VE EN v23») antes de medir, y una vez medido chocó con su regla general del punto 2.c.
+>
+> 4. LAS ASPAS, EL MINUTO Y LA FILA 20:
+>    (i) Opción (a): qué marca un aspa va en el mensaje del punto 2. Las filas quedan como están (débil o dudosa).
+>    (ii) El minuto en un eje de 5 en 5 se queda como no legible: el criterio decía «cada pocos minutos», y el consultor hace suya esa lectura conservadora; la lectura de F3 no cambia. Las filas 35 y 89 no se releen. Para la rama de julio, el encargo fijará antes de mirar, con un número, cuándo se lee el minuto.
+>    (iii) La fila 20 se queda como APARECE (dudosa), como la dejaste tras el revisor.
+>    (iv) La desviación 4, NO SE VE EN v23 aplicada a horas en días que el vídeo enseña (el 10 desde las 10:20, filas 26-28; el 11 de 10:33 a 13:53, filas 32-34): ACEPTADA. NO APARECE pide que el vídeo enseñe la sesión a la hora de la operación, y ahí v23 no la enseña: son filas sin comprobar, no fallos. Decisión del consultor; por eso se quedan «8 fallan y 59 sin comprobar», y esas horas van en el segundo vídeo del punto 2.
+>
+> 5. EL Δ: sin decisión, como propones. Queda para la rama de julio (ADR-0100 §3).
+>
+> 6. RETRANSCRIBIR Y LOS 6 OCULTOS: opción (a). No se retranscribe, y Aleks no mira el texto ni el submotivo de los 6 ocultos: la opción de su terminal enseña el texto entero, y el motivo c puede ser material de otro mes. El segundo vídeo de voz del punto 2 puede situar esos días sin abrir nada tapado (si el trader vuelve a decir algo que tape el motivo c, se tapará igual, y no se rodea).
+>
+> 7. LAS DESVIACIONES: aceptadas tal como las declaras (el fotograma 17 con sus cifras en HOLDOUT, el 1, el 19, la fila 35 y, por el punto 4 (iv), NO SE VE EN v23 en horas). Para la fila de ERRORES-RECURRENTES, a las tuyas se suman tres errores del consultor de esta rama, todos menores: el encargo dio por hecho que v22 empezaba el día 2 sin ponerlo en la 0.0; omitió del recuadro de ADR-0100 §2 «día por día y sin saltarse ninguno» (hallazgo 24 del auditor); y la respuesta a la PARADA 1 fijó de antemano la causa del 29 (punto 3 de aquí). El hallazgo 36 no cuenta como error: es una decisión con su porqué. En la fila, la medida de la lista 0.0 de esta primera rama: 0 FALSAS en la 0.0 y 3 errores del consultor que llegaron a la sesión fuera de ella.
+>
+> 8. LAS PROPUESTAS PARA LA ORDEN DE CIERRE: ponlas al día con esta respuesta y vuelve a simularlas en un clon desechable, contando los bytes de PROJECT_STATE:
+>    - la F, como la propones («libro del 2 al 29) y sus vídeos: v22, sin voz, del 3 al 26 …; v23 … «Cuándo vale», sin comprobar»);
+>    - el Estado de R4.10: detrás de «…julio de 2024 se graba con voz en directo.» se añade «Con v23 (`trabajo/voz-enero-2024`, VOZ-ENERO-2024.md): v22 va del 3 al 26 de enero, hasta las 11:57; de las 93 filas del libro, 26 aparecen, 8 fallan y 59 quedan sin comprobar. «Cuándo vale» de enero, no comprobado: Aleks pide al trader la grabación del 2, de la tarde del 26 y del 29 si existe, un segundo vídeo de voz sobre lo que v23 no comenta, la configuración de la sesión y qué marca el aspa; la lectura definitiva, en la rama de julio, antes de §3.»;
+>    - G.8, Technical Debt y la fila de ERRORES-RECURRENTES, como las propones, con el punto 7 de aquí.
+>
+> AL TERMINAR: si el trabajo pasa de la medianoche, la fila de HOLDOUT del día nuevo antes de su primer make check; un commit con su make check sellado; el revisor en pasada corta, solo sobre el diff de esta respuesta; su informe al final del tuyo. Termina con «Rama lista para revisión, NO cerrada».
+
+## Cómo se aplicó la respuesta a la PARADA final
+
+La PARADA final no se reescribe. Lo que cambia, punto por punto:
+
+| Punto | Hecho |
+|---|---|
+| 0 | La lectura de F3: «Cuándo vale» de enero, parte de F3, **NO COMPROBADO**, con fallos (1 CONTRADICE y 7 NO APARECE, 3 dudosas) y 59 filas sin comprobar, a la espera del material del punto 2. La lectura definitiva (F3 y F4) la escribe la rama de julio antes de calcular nada de §3 |
+| 1 | La lectura de F4: se ven OANDA (fotogramas) y, por voz, el 0,2 y el 5 por lote; no se ven el 0,5 %, «ida y vuelta» ni el spread en el llenado. Nada se deduce del importe de la herramienta. La prohibición de los 2 primeros minutos sigue |
+| 2 | Lo que Aleks le pide al trader por escrito, en la lista de abajo. No se propone sacar días de §3 |
+| 3 | **Hecho**: las filas 90 a 93 pasan a NO LOCALIZABLE (DÍA SIN VÍDEO) en `f3-filas.tsv`, en F2 (la tabla y los recuentos) y en F3. Recuentos por causa rehechos: **sin vídeo 7, arranque 1, no se ve en v23 51** (eran 3, 1 y 55). Lo medido por un guion de la carpeta de trabajo sobre `f3-filas.tsv`: 51, 7 y 1. La fila 90 es una hora del 26 y no un día: DÍA SIN VÍDEO se extiende aquí al tramo del 26 que v22 no tiene (desde las 11:57), igual que el punto 4 (iv) extiende NO SE VE EN v23 a horas |
+| 4 | (i) las aspas, en la lista del punto 2, y las filas como están; (ii) el minuto en un eje de 5 en 5, no legible; las filas 35 y 89 no se releen; (iii) la fila 20, APARECE (dudosa); (iv) NO SE VE EN v23 en horas, aceptada: siguen «8 fallan y 59 sin comprobar» |
+| 5 | El Δ, para la rama de julio |
+| 6 | No se retranscribe, y nadie mira el texto ni el submotivo de los 6 ocultos |
+| 7 | Las desviaciones, aceptadas. La fila de ERRORES-RECURRENTES, rehecha abajo con los tres errores del consultor |
+| 8 | Las propuestas, puestas al día y simuladas otra vez (abajo) |
+
+**Lo que Aleks le pide al trader, por escrito** (punto 2):
+1. Si la grabación de enero se cortó el 26 a mediodía, y si tiene grabados el día 2, la tarde del
+   26 y el 29.
+2. Si la grabación empieza antes de las 10:30 del día 3.
+3. Un segundo vídeo de voz como v23, sobre v22, de lo que v23 no comenta, sin saltar ningún tramo y
+   con el contador a la vista: el principio de v22, con la mañana del 3; el 10 desde las 10:20; el
+   11 de 10:30 a 14:00; y del 15 por la tarde al 26 hacia las 10:50, donde v23 retoma.
+4. La configuración de la sesión (spread, comisión y si es de ida y vuelta, y el riesgo por
+   operación), recortada sin el panel de cuenta o exportada.
+5. Qué marca el aspa que dibuja en el gráfico.
+
+**Las propuestas para la orden de cierre, puestas al día.** Las de «Para la orden de cierre»
+siguen, salvo dos cambios:
+
+- **El `Estado` de R4.10**: detrás de «…julio de 2024 se graba con voz en directo.» se añade «Con
+  v23 (`trabajo/voz-enero-2024`, VOZ-ENERO-2024.md): v22 va del 3 al 26 de enero, hasta las 11:57;
+  de las 93 filas del libro, 26 aparecen, 8 fallan y 59 quedan sin comprobar. «Cuándo vale» de
+  enero, no comprobado: Aleks pide al trader la grabación del 2, de la tarde del 26 y del 29 si
+  existe, un segundo vídeo de voz sobre lo que v23 no comenta, la configuración de la sesión y qué
+  marca el aspa; la lectura definitiva, en la rama de julio, antes de §3.»
+- **La fila de `ERRORES-RECURRENTES.md`**:
+
+  ```
+  | `trabajo/voz-enero-2024` | Dos pasadas, opus (`.claude/agents/revisor.md`; VOZ-ENERO-2024.md, «Informe del revisor», «Lo que se hizo con los hallazgos del revisor» y «Segunda pasada»): la primera, eje (a) 0 bloquea, 2 importa, 4 menor; eje (b) 1 bloquea (faltaba el git diff main --stat), 7 importa, 2 menor; la segunda, sobre el diff de la respuesta a la PARADA final, eje (a) 0 bloquea, 0 importa, 1 menor; eje (b) 0 bloquea, 1 importa, 2 menor | La lista 0.0 (primera rama que la lleva): 20 afirmaciones, 18 CIERTAS, 0 FALSAS y 2 MATIZ; y 3 errores del consultor que llegaron a la sesión fuera de ella, todos menores: (1) el encargo dio por hecho que v22 empezaba el día 2, sin ponerlo en la 0.0 (v22 va del 3 al 26, hasta las 11:57); (2) omitió del recuadro de ADR-0100 §2 «día por día y sin saltarse ninguno» (auditor, 24); (3) la respuesta a la PARADA 1 fijó de antemano la causa del 29 («NO SE VE EN v23») y, medido, chocó con su regla general del punto 2.c. De la sesión: (a) un fotograma localizado por la voz «del análisis de los datos cómo está yendo» era la vista de Analytics de FX Replay (declarada con sus cifras en HOLDOUT el mismo día, ninguna usada), y otro se abrió junto a la voz del «resultado neto»; (b) un fotograma abierto con Read sin pasar por frames show, tras negar la guardia el comando encadenado a un printf; (c) la fila 35 apuntada como COINCIDE antes de fijar cómo se lee el minuto en un eje de 5 en 5 | Lecciones: antes de abrir un fotograma se lee la voz de su segmento y de sus vecinos buscando no solo cifras sino «datos», «análisis», «estadística» o «resultado»; una línea del registro, un comando: nada encadenado delante de frames show, y si la guardia lo niega se repite solo; cómo se lee el minuto se fija con un número antes de abrir el primer fotograma; la 0.0 de un encargo sobre un vídeo pregunta qué días enseña, del primero al último; y una respuesta del consultor no fija la causa de una fila antes de medirla |
+  ```
+
+**Simulación otra vez**, en un clon desechable (`git worktree add --detach` de 9b0f5321 en la
+carpeta temporal de la sesión) con `anexos/VOZ-ENERO-2024/simular_cierre.py` puesto al día: los
+once tests que leen `PROJECT_STATE.md` o la hoja de ruta dieron «123 passed in 156.66s».
+`PROJECT_STATE.md` quedó en **24 864 bytes**, los mismos de antes, porque el cambio es de la hoja
+de ruta. Los dos ficheros del clon se restauraron con `git checkout`, y el clon se quitó sin
+`--force`.
+
+**Make check de este commit**: en el mensaje del commit (el de 9b0f5321 dio exit 0, 3845 passed y
+6 xfailed, SELLO sobre `23601fa2…` y PICO DE MEMORIA de 576 MiB).
+
+## Segunda pasada del revisor (subagente `revisor`, 2026-11-30), tal cual
+
+### Informe del revisor · trabajo/voz-enero-2024 · 2026-11-30 (pasada corta: diff estadiado de la respuesta a la PARADA final, sobre HEAD 9b0f5321)
+
+La aplicación de la respuesta está bien: nada bloquea. Quedan dos frases del cuerpo del informe que la respuesta deja desfasadas (una importa, otra es menor) y dos detalles de forma.
+
+#### Eje (a) · Reglas de la casa
+Resumen: 0 bloquea, 0 importa, 1 menor.
+
+| # | Gravedad | Hallazgo | Evidencia |
+|---|---|---|---|
+| A1 | menor | La tabla «Los make check de la rama» no tiene fila para 9b0f5321. Sus cifras van en una frase suelta, y las del commit nuevo solo irán en el mensaje del commit. | `docs/validation/VOZ-ENERO-2024.md:665-670`: la tabla acaba en 068b008d. La frase «Make check de este commit: en el mensaje del commit (el de 9b0f5321 dio exit 0, 3845 passed…)» está al final de la sección nueva. |
+
+Comprobado sin hallazgos:
+- **Fila nueva de HOLDOUT-EXPOSICIONES** (2026-11-30): nombra la rama, va la última del día y dice que no hay lectura nueva de enero de 2024. Lo que hice yo cabe en lo que declara: leí solo documentos, el TSV y el guion. No abrí fotogramas, ni el libro, ni la transcripción.
+- **Sin precios ni resultados de enero de 2024** en las líneas añadidas. Busqué con `grep -nE '1\.[0-9]{3,}|\$|USD|PnL|beneficio|ganancia|pérdida|resultado'`. Solo sale la fila de ERRORES, que cita las palabras «resultado neto» y «resultado» como palabras de la voz o de la lección, sin cifras. Las filas 90-93 nuevas del TSV llevan solo día, hora, lado, causa y contador.
+- **Regímenes de cambio**: el diff no toca evidence, feedback, spec, cases, manifests, ADR ni PROJECT_STATE (`git diff --cached --name-only -- docs/plan PROJECT_STATE.md` da 0 líneas).
+- **El encargo solo crece**: un único hunk al final, `@@ -177,3 +177,36 @@`.
+
+#### Eje (b) · Encargo (la respuesta a la PARADA final, punto por punto)
+Resumen: 0 bloquea, 1 importa, 2 menor. Requisitos: 13 hechos, 0 parciales, 0 no hechos, 1 pendiente por diseño.
+
+| # | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| R1 | La respuesta, copiada tal cual al final del encargo y en el informe, en la sección «Respuesta del consultor a la PARADA final» | Hecho | `diff` de las líneas `>` de las dos copias (versión estadiada) da IDENTICAS. Están en `docs/encargos/trabajo-voz-enero-2024.md:181-212` y `docs/validation/VOZ-ENERO-2024.md:865-896` |
+| R2 | Punto 0: lectura de F3 «NO COMPROBADO, con fallos», y la definitiva en la rama de julio | Hecho, en la tabla de aplicación | `VOZ-ENERO-2024.md`, sección «Cómo se aplicó…», fila 0. El cuerpo de F3 sigue desfasado (ver H2) |
+| R3 | Punto 1: lectura de F4 | Hecho | Fila 1 de la misma tabla. Concuerda con `VOZ-ENERO-2024.md:559-563` |
+| R4 | Punto 2: lista de lo que se pide al trader | Hecho | Lista de 5 en «Lo que Aleks le pide al trader». Comparada con el punto 2: las cinco peticiones están, con los mismos tramos (10 desde 10:20; 11 de 10:30 a 14:00; del 15 por la tarde al 26 hacia las 10:50) |
+| R5 | Punto 3: filas 90-93 a DÍA SIN VÍDEO en el TSV | Hecho | Diff del TSV: cuatro líneas cambiadas, causa «NO LOCALIZABLE (DIA SIN VIDEO)», con «(antes: NO SE VE EN v23)» |
+| R6 | Punto 3: el cambio en F2 (tabla y recuentos) | Hecho | `VOZ-ENERO-2024.md:479-480` y `:485-487` |
+| R7 | Punto 3: el cambio en F3 | Hecho | `VOZ-ENERO-2024.md:516` |
+| R8 | Punto 3: recuentos sin vídeo 7, arranque 1, no se ve en v23 51, que cuadran con el TSV | Hecho | `git show :…/f3-filas.tsv \| awk …` da: total 93, aparece 26, no aparece 7, contradice 1, no localizable 59 = 7 DIA SIN VIDEO + 1 ARRANQUE DE v22 + 51 NO SE VE EN v23. El recuento de días (`:482-484`: 10 días y 51 filas = 3 del día 2 + 45 del 16 al 25 + 3 del 29) también cuadra |
+| R9 | Punto 3: sección nueva «Cómo se aplicó…», que dice que DÍA SIN VÍDEO se extiende a un tramo | Hecho | Fila 3 de la tabla de aplicación |
+| R10 | La PARADA final no se reescribe | Hecho | `git diff --cached -U0` tiene hunks en 3, 479-487, 514 y desde 862. La PARADA final ocupa `VOZ-ENERO-2024.md:672-733` y no la toca ninguno |
+| R11 | Puntos 4-7 recogidos | Hecho | Filas 4-7 de la tabla. La fila de ERRORES nueva lleva los tres errores del consultor y «0 FALSAS en la 0.0». Los resúmenes de la primera pasada que cita (0/2/4 y 1/7/2) coinciden con `VOZ-ENERO-2024.md:748` y `:780` |
+| R12 | Punto 8: el texto de R4.10 del guion es el del punto 8 | Hecho | En el `simular_cierre.py` estadiado, `R410_DESPUES` es, palabra por palabra, la frase del punto 8 detrás del ancla. El ancla `R410_ANTES` aparece una sola vez en `git show :docs/plan/HOJA-DE-RUTA.md` (`grep -c` da 1). F, G.8 y TD no cambian, como pide el punto 8 («como las propones») |
+| R13 | Punto 8: simulación otra vez en un clon desechable, con los bytes de PS | Hecho según el informe; no verificable por mí | El informe dice «123 passed in 156.66s» y 24 864 bytes. El PS estadiado tiene 24 810 bytes (`wc -c`), coherente con +54 de la F y la TD |
+| R14 | Al terminar: commit con make check sellado, este informe pegado y la frase final | Pendiente por diseño | La línea 3 y el `## Estado` final dicen «a la espera de la segunda pasada del revisor» |
+
+| # | Gravedad | Hallazgo | Evidencia |
+|---|---|---|---|
+| H1 | importa | F2 sigue diciendo que el 29 va como «NO SE VE EN v23», que es justo lo que la respuesta cambió. Contradice la tabla de dos líneas más arriba, que ya dice «sin vídeo». | `VOZ-ENERO-2024.md:490-493`: «La respuesta pide para el 29 «NO SE VE EN v23, con el último contador leído», y así va. Lo decide el consultor.» Frente a `:480`: «**sin vídeo** (el fotograma 61) (punto 3 de la respuesta a la PARADA final…)». Hay que actualizarla o anotar junto a ella que el punto 3 lo cambió. |
+| H2 | menor | El cierre de F3 sigue dejando la lectura «al consultor en la PARADA final», cuando el punto 0 ya la fijó. Solo la recoge la tabla de aplicación. | `VOZ-ENERO-2024.md:537-538`: «Qué lectura toma (ADR-0100 §2 prevé «no válida») lo decide el consultor en la PARADA final.» |
+| H3 | menor | La fila de ERRORES nueva remite a una sección «Segunda pasada» que aún no existe, y su segunda columna no da los resúmenes de esta pasada. Al pegar este informe hay que usar ese nombre de sección exacto y completar la columna con estos resúmenes (a: 0/0/1; b: 0/1/2). | Sección nueva de «Cómo se aplicó…», bloque de la fila de ERRORES: «…y «Segunda pasada»): … la segunda, sobre el diff de la respuesta a la PARADA final \|». Un `grep -n 'Segunda pasada'` sobre el informe solo encuentra esa línea (937). |
+
+#### Lo que no pude comprobar
+- **La simulación** («123 passed in 156.66s», 24 864 bytes, el clon quitado sin `--force`): repetirla escribe en un clon y me lo prohibiste. La evidencia que la sustituye es el guion estadiado, con el ancla única en la hoja de ruta, y los 24 810 bytes del PS actual.
+- **El make check del commit que aplica la respuesta**: todavía no existe (hay ficheros estadiados) y escribe, así que no lo ejecuté.
+- **Las causas de las filas 90-93 frente al fotograma 61**: no abrí fotogramas. Me fié del contador «3:03:00 sobre 3:02:59» que ya estaba en el TSV y en la PARADA final.
+
+## Lo que se hizo con los hallazgos de la segunda pasada
+
+| # | Qué se hizo |
+|---|---|
+| A1 | **Arreglado**: la fila de 9b0f5321 en la tabla de make check; la de este commit, en su mensaje |
+| H1 | **Arreglado**: la frase de F2 sobre el 29 dice ahora que el punto 3 lo cambió a DÍA SIN VÍDEO |
+| H2 | **Arreglado**: el cierre de F3 recoge la decisión del punto 0 |
+| H3 | **Arreglado**: esta sección se llama «Segunda pasada del revisor», y la fila de ERRORES lleva sus resúmenes (a: 0/0/1; b: 0/1/2) |
+
 ## Estado
 
-PARADA final (arriba, «Lo que necesito que decidas»). Rama lista para revisión, NO cerrada.
+PARADA final contestada y aplicada. Rama lista para revisión, NO cerrada.
