@@ -1,0 +1,85 @@
+# GENERADO por `botsito corpus transcribe`. INMUTABLE: no editar; una retranscripcion es otro manifiesto con reemplaza_a.
+carpeta: transcripciones/v23/large-v3-int8-float16
+corte:
+  max_s: 780.0
+  min_s: 420.0
+  muestras_s: 16000
+  objetivo_s: 600.0
+  silencio_minimo_s: 0.5
+  umbral_db: -35.0
+cortes_forzados_m: []
+descartados: 0
+duracion_video_s: 3342.167
+duracion_wav_s: 3342.101
+ffmpeg: 9.0.1-full_build-www.gyan.dev
+fichero_video: Material adicional de su operativa/Backtest enero 2024/2026-11-30 16-14-37.mp4
+fragmentos:
+- fin_m: 9518596
+  indice: 0
+  inicio_m: 0
+- fin_m: 19145660
+  indice: 1
+  inicio_m: 9518596
+- fin_m: 28749153
+  indice: 2
+  inicio_m: 19145660
+- fin_m: 38435911
+  indice: 3
+  inicio_m: 28749153
+- fin_m: 48050228
+  indice: 4
+  inicio_m: 38435911
+- fin_m: 53473616
+  indice: 5
+  inicio_m: 48050228
+generado_el: '2026-11-30T19:45:35Z'
+glosario_sha256_inicial: 6a1da3cafac46e6b7b002adffac36a664fa0867e43d5a09d7bc174ccdd3cc743
+hueco_transcripcion_s: 30.0
+huecos:
+- desde_ms: 876422
+  hasta_ms: 942752
+  ms: 66330
+- desde_ms: 2377332
+  hasta_ms: 2530384
+  ms: 153052
+- desde_ms: 2968924
+  hasta_ms: 3014519
+  ms: 45595
+motor:
+  beam_size: 5
+  compute_type: int8_float16
+  condition_on_previous_text: false
+  ctranslate2: 4.8.2
+  dispositivo: cuda
+  faster_whisper: 1.2.1
+  gpu: NVIDIA GeForce GTX 1650, 610.62
+  hotwords: null
+  idioma: es
+  initial_prompt_sha256: 327e1ef9ad176500d2878faf7776199a3dec1cfda445f516f23c1edda48ee120
+  initial_prompt_tokens: 96
+  modelo: large-v3
+  modelo_ruta: C:\Users\USER\.cache\huggingface\hub\models--Systran--faster-whisper-large-v3\snapshots\edaa852ec7e145841d8ffdb056a99866b5f0a478
+  modelo_sha256: 69f74147e3334731bc3a76048724833325d2ec74642fb52620eda87352e3d4f1
+  motor: faster-whisper
+  nvidia_cublas_cu12: 12.9.2.10
+  nvidia_cudnn_cu12: 9.25.1.1
+  python: 3.12.10
+  temperature: 0.0
+  vad_filter: true
+  word_timestamps: true
+ms_con_habla: 2950200
+muestras: 53473616
+recortados: 0
+schema_version: 1
+segmentos: 267
+senales:
+  baja_prob: 0
+  compresion: 0
+  no_habla: 0
+  repeticion: 0
+sha256_cruda: fc4f1cb659ec1a78eae3ef784f8bbe1771159abb2f3d48c9892ddfff65053b93
+sha256_video: 28b7421256322a33ecb2c867880d0cb486a31f5fe72bff64be5da9d5d9d3151a
+sha256_wav: 979580f91b83da696927028b1f7b637a0578fa2d2b0c0cd57433c7b0710a3deb
+silencios_detectados: 482
+transcripcion_id: tr-v23-large-v3-int8-float16-fc4f1cb6
+video_id: v23
