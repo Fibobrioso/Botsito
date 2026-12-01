@@ -1,0 +1,94 @@
+fila	dia	hora	lado	categoria	evidencia
+1	01-02	07:50:30	sell	NO LOCALIZABLE (DIA SIN VIDEO)	voz 0:02:33-0:02:41; v23 0:00-2:00 sin fotogramas
+2	01-02	08:29:10	sell	NO LOCALIZABLE (DIA SIN VIDEO)	idem
+3	01-02	08:36:10	sell	NO LOCALIZABLE (DIA SIN VIDEO)	idem
+4	01-03	09:31:45	buy	NO LOCALIZABLE (ARRANQUE DE v22)	f5 (00:27, dia 2 en la plataforma), f6 (00:34, el 3 desde 10:30): no se ve
+5	01-03	13:24:00	sell	CONTRADICE (Δ +10)	f1, f2
+6	01-04	07:28:15	sell	APARECE	f7 (05:54)
+7	01-04	08:16:15	sell	APARECE	f8 (12:55)
+8	01-04	09:20:15	sell	APARECE	f9 (15:38) hora compatible sin minuto
+9	01-04	10:04:05	sell	APARECE	f11 (19:43), f12 (21:47)
+10	01-04	10:52:55	sell	NO APARECE	f15 (22:15): replay hacia 10:56, sin caja ni marca a las 10:52
+11	01-05	08:49:55	buy	NO APARECE (dudosa: aspa)	f16 (28:38, replay 09:2x, sin caja), f23 (aspa 08:35-08:55)
+12	01-05	09:50:00	buy	APARECE	f19 caja compradora, cruce 09:47-09:50; f20/f23 be 09:46-09:48
+13	01-05	09:59:10	buy	NO APARECE (dudosa: aspa)	f20, f21, f23: aspa 09:55-10:10, sin caja; voz 0:17:11 reentrada sin hora
+14	01-05	10:10:20	buy	APARECE	f21 herramienta compradora 10:10-10:11; f23 caja 10:10-10:22
+15	01-05	12:50:45	sell	APARECE	f22 herramienta vendedora 12:48; f23 be 12:52
+16	01-05	13:13:45	sell	APARECE	f23 be 13:17; direccion por la voz 0:17:48 (operativas bajistas 11-15)
+17	01-05	14:24:50	sell	APARECE	f23 caja vendedora 14:16-14:27
+18	01-08	09:30:15	buy	APARECE (debil: aspa)	f26, f27, f28 aspa 09:20-09:33; direccion por la voz 0:19:25-0:19:27 (bias alcista)
+19	01-08	10:25:40	buy	APARECE (debil: aspa)	f27 aspa pequeña 10:21-10:27; voz alcista
+20	01-08	10:38:25	buy	APARECE	f26 caja compradora desde 10:28, f27 cruce 10:29-10:31, f28 herramienta compradora 10:29-10:54; hora compatible solo si la orden se coloco antes del llenado
+21	01-09	08:06:05	buy	NO APARECE	f37 (M15 del 8 al 9, sin caja ni marca a las 08:06); f35 no llega (empieza 09:15)
+22	01-09	09:33:45	buy	APARECE	f30 (56:45) caja compradora 09:29, cruce 09:33-09:34; f35
+23	01-09	11:54:55	buy	APARECE	f32 (59:08) caja compradora 11:53-11:55; f36 herramienta 11:55
+24	01-09	12:15:00	buy	APARECE (debil: aspa)	f34 (1:01:19) aspa 12:10-12:16; voz alcista 0:22:14-0:22:16
+25	01-10	08:50:55	sell	APARECE	f40 (1:03:58) caja vendedora 08:49-08:50; f41, f56
+26	01-10	10:24:00	sell	NO LOCALIZABLE (NO SE VE EN v23)	el replay llega a 10:19-10:20 (f41, f56); de ahi al dia 11 (f42) solo el segmento largo 0:29:56-0:32:37, sin instante localizado
+27	01-10	10:42:20	sell	NO LOCALIZABLE (NO SE VE EN v23)	idem
+28	01-10	12:44:30	buy	NO LOCALIZABLE (NO SE VE EN v23)	idem; la sesion 11-15 del 10 no sale en ningun fotograma
+29	01-11	07:08:20	buy	APARECE	f42 caja compradora 07:02, cruce 07:07-07:08; f44 (1:11:01)
+30	01-11	09:07:30	buy	APARECE	f43 herramienta compradora desde 09:07; f44 caja 09:09-09:10
+31	01-11	10:21:15	buy	APARECE	f45 (1:13:51) caja compradora con be 10:20; f57
+32	01-11	10:34:45	buy	NO LOCALIZABLE (NO SE VE EN v23)	el replay pasa de 10:33 (f57, v22 1:14:01) a 13:53 (f58, v22 1:19:36) dentro del segmento largo 0:34:15-0:37:06
+33	01-11	10:46:00	buy	NO LOCALIZABLE (NO SE VE EN v23)	idem
+34	01-11	11:29:55	sell	NO LOCALIZABLE (NO SE VE EN v23)	idem
+35	01-11	13:57:00	sell	APARECE (hora compatible; aviso Δ 0, avg entry)	f46 (1:19:46) caja vendedora 13:53, cruce 13:57, aviso Closed; f58
+36	01-12	09:38:35	sell	APARECE	f47 (1:22:26) caja vendedora 09:35, cruce 09:38
+37	01-15	07:20:00	sell	APARECE (hora compatible; aviso Δ 0, Stop order executed)	f50 (1:27:01) caja vendedora 07:16, cruce 07:20, aviso
+38	01-15	12:41:30	sell	APARECE	f51, f52 caja vendedora 12:37-12:45
+39	01-15	13:20:55	sell	APARECE	f51 herramienta vendedora 13:18; f52 caja 13:19
+40	01-16	07:18:15	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+41	01-16	07:41:05	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+42	01-16	08:46:10	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+43	01-16	08:56:00	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+44	01-16	14:45:20	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+45	01-17	08:27:25	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+46	01-17	09:10:15	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+47	01-17	09:29:25	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+48	01-17	11:15:40	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+49	01-17	12:18:50	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+50	01-18	08:44:05	buy	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+51	01-18	09:03:05	buy	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+52	01-18	09:17:00	buy	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+53	01-18	09:41:50	buy	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+54	01-18	10:05:10	buy	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+55	01-18	13:08:00	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+56	01-19	08:45:30	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+57	01-19	10:31:15	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+58	01-19	12:37:10	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+59	01-22	08:40:20	buy	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+60	01-22	09:12:00	buy	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+61	01-22	09:45:30	buy	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+62	01-22	09:54:10	buy	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+63	01-22	13:10:10	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+64	01-22	13:18:40	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+65	01-22	13:35:55	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+66	01-23	08:43:00	buy	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+67	01-23	09:57:40	buy	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+68	01-23	10:51:00	buy	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+69	01-23	13:17:35	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+70	01-23	14:44:30	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+71	01-24	07:17:35	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+72	01-24	07:33:30	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+73	01-24	07:49:05	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+74	01-24	07:54:10	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+75	01-24	09:30:05	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+76	01-24	10:28:50	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+77	01-24	12:37:30	buy	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+78	01-25	07:47:55	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+79	01-25	10:00:10	sell	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+80	01-25	12:18:05	buy	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+81	01-25	12:34:10	buy	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+82	01-25	12:40:45	buy	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+83	01-25	13:34:25	buy	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+84	01-25	14:25:45	buy	NO LOCALIZABLE (NO SE VE EN v23)	ningun fotograma localizado lo enseña: entre f53 (0:47:02, el 15) y f55 (0:55:05, el 26) el tramo 0:47:57-0:54:10 esta cerrado por los ocultos y f54 no tiene fecha ni contador
+85	01-26	09:59:05	sell	NO APARECE (dudosa: aspa)	f55 (2:51:16) aspa 09:55-10:00, sin caja; la voz no da el sesgo del dia
+86	01-26	10:10:00	sell	NO APARECE	f55: nada a las 10:10
+87	01-26	10:52:45	sell	APARECE	f55 herramienta vendedora hacia 10:51
+88	01-26	11:36:25	sell	NO APARECE	f60 (3:00:02): nada hacia las 11:36
+89	01-26	11:54:50	sell	APARECE (hora compatible; aviso Δ +2, Stop order executed)	f60 caja vendedora 11:55-11:56, aviso
+90	01-26	12:15:00	sell	NO LOCALIZABLE (NO SE VE EN v23)	v22 acaba (f61, 3:03:00) hacia las 11:57 del 26
+91	01-29	08:03:15	sell	NO LOCALIZABLE (NO SE VE EN v23)	ultimo contador leido 3:03:00 (f61): v22 acaba el 26
+92	01-29	08:11:20	sell	NO LOCALIZABLE (NO SE VE EN v23)	ultimo contador leido 3:03:00 (f61): v22 acaba el 26
+93	01-29	08:39:10	sell	NO LOCALIZABLE (NO SE VE EN v23)	ultimo contador leido 3:03:00 (f61): v22 acaba el 26
