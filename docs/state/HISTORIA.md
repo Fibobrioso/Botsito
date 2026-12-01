@@ -23415,3 +23415,59 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 90 (2026-11-30).
+
+# Registro de cierre · `trabajo/respuestas-trader-2026-12-01` (2026-12-01)
+
+- Orden de cierre de Aleks del 2026-12-01, tras la revisión del consultor de la rama entregada
+  (`18055778`, sobre `fix/respuestas-trader-2026-12-01`), pegada en la conversación de la sesión.
+  Después, Aleks lanzó `/cerrar-rama trabajo/respuestas-trader-2026-12-01`. La rama tenía 5
+  commits sobre `main` (`5e8d95d5`), y `git log --oneline main..HEAD` dio los 5, de `dbe115bf` a
+  `18055778`. No hizo falta un commit para la fila de HOLDOUT del cierre: el 2026-12-01 ya tenía
+  cinco filas de la rama. Con este, 6 commits en total.
+- Tag: `stable/F39w-respuestas-trader`. El merge es `git rev-parse "stable/F39w-respuestas-trader^{commit}"`
+  (su sha queda en `Last Stable Commit`).
+- **Lo hecho** (tramo R4: R4.10 y las respuestas pendientes de R4.6; y G.9 en parte;
+  RESPUESTAS-TRADER-2026-12-01.md):
+  - la fase 0 con la lista «0.0 · Afirmaciones del consultor»: 15 afirmaciones, 14 CIERTAS, 0
+    FALSAS y 1 MATIZ; el auditor del encargo, 39 afirmaciones (30 CIERTAS, 9 MATIZ, 0 FALSAS);
+  - F1: `scripts/transcribir_sesion.py --suelto`, un audio que no es de ninguna sesión, con el mismo
+    ASR y la misma cuarentena, sin tramos ni comprobación contra un vídeo; 6 tests nuevos que rompen
+    a propósito y 9 mutaciones medidas en un clon desechable;
+  - F2: las ocho notas de voz del trader del 2026-12-01, lanzadas por Aleks con «!» (la guardia niega
+    a la sesión un guion cambiado en la rama): 76 segmentos, 0 tapados, 0 resultados en la voz; las
+    transcripciones, fuera del repo, nombradas por el sha256 de su filtrada;
+  - F3 y la PARADA; la respuesta del consultor y los datos de Aleks: los literales confirmados por
+    Aleks escuchando; las 7 operaciones preguntadas, HIZO por respuesta global; la configuración
+    (OANDA, 0,2 y 5 coinciden con v23; el riesgo no se ve); la confirmación escrita «Enero y julio
+    2024 nunca los hice»; la respuesta escrita sobre el aspa, que no entra en ningún fichero;
+  - D2: 14 ficheros en «Mensajes del trader» (8 notas, 4 capturas del chat, el PDF del consultor y la
+    captura de la configuración, como `.jpeg` por decisión de Aleks), con el inventario en un clon y
+    en la rama; D3, `fuentes.yaml` amplía su párrafo.
+- **Next Action:** en F, las tres líneas de «Para la orden de cierre (D5)» del informe, tal cual, y
+  el añadido de la orden: «; su D0: el recuadro de enero (RESPUESTAS-TRADER-2026-12-01.md)». Ninguna
+  letra sale ni entra: no hay bloque `# Next Action HECHA`. **Technical Debt:** la línea de A-35,
+  más corta («contestada por WhatsApp el 2026-12-01, a activar»); una línea nueva, que
+  `test_cuarentena.py` no ve leer la cruda por subíndice; y la de T, ACORTADA (su texto entero, en el
+  Archivo 91 de arriba). `PROJECT_STATE.md`, 24 980 bytes en este commit, con la cabecera de la rama.
+- **Hoja de ruta:** el `Estado` de R4.10, el `Qué es` de R4.6 (A-48 y A-58 como adición; A-43, A-48 y
+  A-58 contestadas por WhatsApp) y un `Estado` nuevo en G.9 (el modo de audio suelto, hecho; quedan
+  las tres guardias, el README de feedback y una cuarta, `pdftotext`), tal cual D5.
+- **Commits de la rama** (6):
+  - `dbe115bf` la apertura (encargo, contrato, Archivo 91 y la fila de HOLDOUT de la apertura);
+  - `53b8d0b3` F1: `--suelto`, sus tests y la fase 0;
+  - `ca9c80d3` F2 y F3, las ocho notas transcritas, el mapa y la PARADA;
+  - `84f8a37d` la respuesta del consultor a la PARADA, aplicada (D1 a D5);
+  - `18055778` el revisor, lo hecho con sus hallazgos y la rama lista;
+  - y este, `chore(cierre)`: sale el contrato; entran este registro, la fila de
+    ERRORES-RECURRENTES, la Next Action, la Technical Debt y la hoja de ruta.
+- **CI** (de Linux, por `fix/respuestas-trader-2026-12-01`): run 46684750924 sobre `53b8d0b3` y run
+  46739843845 sobre `18055778`, cada uno con un solo fallo, el aceptado
+  (`test_state_check_ok_on_real_repo`, por el nombre `fix/`): 1 failed, 3755 passed, 103 skipped. CI
+  de `main` sobre `5e8d95d5`, al abrir: run 46656302618, success.
+- **Filas de HOLDOUT-EXPOSICIONES de la rama** (cinco, todas del 2026-12-01, contadas en el
+  fichero): la apertura y la fase 0 (con la respuesta escrita sobre el aspa declarada sin su literal);
+  F1 y el PDF leído con Read; F2; la respuesta del consultor a la PARADA y D2 a D5; y el revisor y el
+  último `make check`. Enero de 2024 es construcción para la premisa y no tiene ningún día en ninguna
+  partición.
+- **Revisor** (opus): una pasada, pegada en RESPUESTAS-TRADER-2026-12-01.md, con todo atendido. Lo
+  que se le escapó, visto por el consultor, está en la fila de ERRORES-RECURRENTES.
