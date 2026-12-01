@@ -16,7 +16,7 @@ trabajo/respuestas-trader-2026-12-01, EN CURSO: las respuestas del trader del 20
 5b3343e0 · merge trabajo/voz-enero-2024: v23, el vídeo de voz del trader sobre v22; «Cuándo vale» de enero de 2024 no comprobado, la lectura definitiva en la rama de julio · tag stable/F39v-voz-enero-2024
 
 ## Tests Currently Passing
-2251 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2257 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 
