@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/voz-enero-2024
+main
 
 ## Current Feature
-trabajo/voz-enero-2024, EN CURSO: el vídeo de voz del trader sobre enero de 2024 (v23) y el «Cuándo vale» de ADR-0100 §2 para enero (R4.10, NA:F), sin medidas de §3. Encargo docs/encargos/trabajo-voz-enero-2024.md; informe docs/validation/VOZ-ENERO-2024.md.
+Ninguna abierta: trabajo/voz-enero-2024 cerrada en main (stable/F39v-voz-enero-2024). Lo siguiente, en la Next Action (F).
 
 ## Stable Main State
-cb38150b · merge de `trabajo/video-enero-2024` (tag `stable/F39u-video-enero-2024`), sobre `stable/F39t-entrada-enero-2024` (9d89563f). Informe docs/validation/VIDEO-ENERO-2024.md; el registro del cierre, al final de HISTORIA.
+5b3343e0 · merge de `trabajo/voz-enero-2024` (tag `stable/F39v-voz-enero-2024`), sobre `stable/F39u-video-enero-2024` (cb38150b). Informe docs/validation/VOZ-ENERO-2024.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-cb38150b · merge trabajo/video-enero-2024: v22 registrado sin voz, el vídeo de voz de enero de 2024 por su rama, y el traslado del corpus a D: con su acta · tag stable/F39u-video-enero-2024
+5b3343e0 · merge trabajo/voz-enero-2024: v23, el vídeo de voz del trader sobre v22; «Cuándo vale» de enero de 2024 no comprobado, la lectura definitiva en la rama de julio · tag stable/F39v-voz-enero-2024
 
 ## Tests Currently Passing
 2251 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
