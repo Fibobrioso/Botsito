@@ -762,3 +762,156 @@ def test_la_filtrada_de_la_07_agrupa_con_su_hoja(m: ModuleType) -> None:
     lineas, _ = m.lineas_filtradas(_segs(m, textos), m.codigos_validos("07"))
     texto = m.version_filtrada(lineas, "prueba", m.HOJAS["07"])
     assert texto.index("## S-1\n") < texto.index("## S-5")
+
+
+# ---------------------------------------------- el modo de audio suelto (`--suelto`, G.9 en parte)
+# Rama `trabajo/respuestas-trader-2026-12-01`, F1: un audio que no es de ninguna sesion (una nota
+# de voz de WhatsApp) se transcribe con el mismo ASR y la misma regla (c), sin tramos y sin
+# comprobar el audio contra un video. Los tests van por `procesar` con `--solo-filtrar` sobre una
+# cruda SINTETICA en una carpeta temporal: ninguna cruda real, ningun audio real, ninguna fecha
+# posible (fechas imposibles y meses sin dia, como el resto del fichero).
+
+LIBRES_DE_PRUEBA = frozenset({1, 4, 7, 8})  # los de desarrollo; el test no depende del repo
+
+
+def _cruda_sintetica(carpeta: Path, textos: list[str]) -> Path:
+    """Un audio vacio y su cruda SINTETICA al lado, como las deja el ASR: lo que `procesar` lee con
+    `--solo-filtrar`. Devuelve la ruta del audio."""
+    import json
+
+    audio = carpeta / "nota.ogg"
+    audio.write_bytes(b"")
+    (carpeta / "nota.cruda-NO-LEER.jsonl").write_text(
+        "".join(
+            json.dumps({"n": i, "t0_ms": i * 10_000, "t1_ms": i * 10_000 + 9_000, "texto": t})
+            + "\n"
+            for i, t in enumerate(textos)
+        ),
+        encoding="utf-8",
+    )
+    return audio
+
+
+@pytest.fixture
+def suelto(m: ModuleType, monkeypatch: pytest.MonkeyPatch) -> ModuleType:
+    """El modulo con los meses libres fijos y con `comprobar_audio_del_video` y `tramos_del_video`
+    que revientan si se llaman: el modo suelto no los usa."""
+
+    def no_se_llama(*_a: object, **_k: object) -> None:
+        raise AssertionError("el modo suelto no compara el audio con ningun video ni lee tramos")
+
+    monkeypatch.setattr(m, "meses_libres_del_repo", lambda: LIBRES_DE_PRUEBA)
+    monkeypatch.setattr(m, "comprobar_audio_del_video", no_se_llama)
+    monkeypatch.setattr(m, "tramos_del_video", no_se_llama)
+    return m
+
+
+def test_suelto_con_video_es_un_error_y_no_escribe_nada(
+    m: ModuleType, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Rompe a proposito: `--suelto` y `--video` juntos. Mutaciones medidas que lo hacen fallar:
+    quitar la comprobacion de `main` (con un audio que no existe, el error pasa a ser «no existe»),
+    la de `procesar` (el modo de sesion corre con v8 y falla por otra cosa), o las dos."""
+    audio = tmp_path / "nota.ogg"
+    audio.write_bytes(b"")
+    assert m.main(["--audio", str(audio), "--suelto", "--video", "v8"]) == 2
+    assert "excluyentes" in capsys.readouterr().err
+    assert m.main(["--audio", str(tmp_path / "no-esta.ogg"), "--suelto", "--video", "v8"]) == 2
+    assert "excluyentes" in capsys.readouterr().err  # antes de buscar el audio
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["nota.ogg"]
+    with pytest.raises(m.SesionError, match="excluyentes"):
+        m.procesar(audio, "cpu", False, m.SESION_EN_CURSO, "v8", suelto=True)
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["nota.ogg"]
+
+
+def test_sin_suelto_y_sin_video_el_error_de_siempre(
+    m: ModuleType, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """El modo de sesion no cambia: sin `--video` ni `--suelto`, «falta --video» y nada escrito.
+    Mutacion medida que lo hace fallar: que `procesar` tome el modo suelto cuando falta
+    `--video`."""
+    audio = tmp_path / "nota.ogg"
+    audio.write_bytes(b"")
+    assert m.main(["--audio", str(audio)]) == 2
+    assert "falta --video" in capsys.readouterr().err
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["nota.ogg"]
+
+
+@pytest.mark.parametrize(
+    ("tapado", "motivo"),
+    [
+        ("SECRETO el 31/02 entré", "fecha"),
+        ("SECRETO el jueves 40 entré", "dia de la semana con numero"),
+        ("SECRETO eso fue en marzo", "mes no libre"),
+    ],
+)
+def test_suelto_tapa_el_segmento_y_sus_vecinos(
+    suelto: ModuleType, tmp_path: Path, tapado: str, motivo: str
+) -> None:
+    """Rompe a proposito: un segmento con una fecha, un dia de la semana con numero o un mes que no
+    esta libre va a `[CUARENTENA …]` sin texto, con el anterior y el siguiente. Mutaciones medidas
+    que lo hacen fallar: escribir los segmentos sin cuarentena en el modo suelto (los tres casos);
+    un conjunto fijo de meses libres, los doce (el del mes); quitar del registro la linea del
+    audio suelto, o comprobar el audio contra un video (los tres)."""
+    textos = ["hola", "VECINO antes", tapado, "VECINO despues", "adios"]
+    audio = _cruda_sintetica(tmp_path, textos)
+    registro = suelto.procesar(audio, "cpu", True, suelto.SESION_EN_CURSO, suelto=True)
+    filtrada = (tmp_path / "nota.filtrada.md").read_text(encoding="utf-8")
+    assert "SECRETO" not in filtrada and "VECINO" not in filtrada, motivo
+    assert "[CUARENTENA 00:10–00:39]" in filtrada, motivo  # anterior, el segmento y el siguiente
+    assert "[00:00] hola" in filtrada and "[00:40] adios" in filtrada
+    assert "audio suelto: sin vídeo y sin tramos" in registro
+    assert "segmentos en cuarentena: 3 en 1 bloques" in registro
+    assert "SECRETO" not in "\n".join(registro)
+
+
+def test_suelto_sin_meses_demostrados_tapa_los_doce(
+    suelto: ModuleType, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Rompe a proposito: si `meses_libres` no demuestra nada (None), se tapan los doce meses,
+    tambien los de desarrollo; con los libres de prueba, solo esos se ven. Cada mes va entre dos
+    segmentos de relleno, para que el vecino de uno no tape al siguiente. Mutaciones medidas que lo
+    hacen fallar: pasar a `lineas_filtradas` un conjunto fijo de meses libres en vez de
+    `meses_libres_del_repo()`, escribir los segmentos sin cuarentena, o comprobar el audio contra un
+    video."""
+    meses = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+             "septiembre", "octubre", "noviembre", "diciembre")  # fmt: skip
+    textos = [t for mes in meses for t in (f"SECRETO en {mes}", "relleno", "relleno")]
+    for libres in (LIBRES_DE_PRUEBA, None):
+        monkeypatch.setattr(suelto, "meses_libres_del_repo", lambda libres=libres: libres)
+        audio = _cruda_sintetica(tmp_path, textos)
+        suelto.procesar(audio, "cpu", True, suelto.SESION_EN_CURSO, suelto=True)
+        filtrada = (tmp_path / "nota.filtrada.md").read_text(encoding="utf-8")
+        visibles = {mes for mes in meses if f"SECRETO en {mes}" in filtrada}
+        esperados = set() if libres is None else {meses[n - 1] for n in libres}
+        assert visibles == esperados, libres
+
+
+def test_suelto_con_la_salida_dentro_del_repo_es_un_error(suelto: ModuleType) -> None:
+    """Rompe a proposito: un audio dentro del repositorio deja su salida dentro: error, sin
+    escribir nada (ni la cruda). Mutaciones medidas que lo hacen fallar: saltarse
+    `_comprobar_rutas` en el modo suelto, o comprobar el audio contra un video."""
+    audio = RAIZ / "data" / "nota-que-no-existe.ogg"
+    with pytest.raises(suelto.SesionError, match="dentro del repositorio"):
+        suelto.procesar(audio, "cpu", False, suelto.SESION_EN_CURSO, suelto=True)
+    assert not (RAIZ / "data" / "nota-que-no-existe.cruda-NO-LEER.jsonl").exists()
+
+
+def test_suelto_por_la_cli_escribe_solo_junto_al_audio(
+    suelto: ModuleType, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """De punta a punta por `main`, con `--solo-filtrar`: la filtrada y el registro van junto al
+    audio, el registro lo dice y no trae texto del trader. Mutaciones medidas que lo hacen fallar:
+    quitar del registro la linea del audio suelto, o comprobar el audio contra un video."""
+    audio = _cruda_sintetica(tmp_path, ["hola", "y nada mas"])
+    assert suelto.main(["--audio", str(audio), "--suelto", "--solo-filtrar"]) == 0
+    salida = capsys.readouterr().out
+    assert "audio suelto: sin vídeo y sin tramos" in salida
+    assert sorted(p.name for p in tmp_path.iterdir()) == [
+        "nota.cruda-NO-LEER.jsonl",
+        "nota.filtrada.md",
+        "nota.ogg",
+        "nota.registro.txt",
+    ]
+    registro = (tmp_path / "nota.registro.txt").read_text(encoding="utf-8")
+    assert "audio suelto: sin vídeo y sin tramos" in registro and "hola" not in registro

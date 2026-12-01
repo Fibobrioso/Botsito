@@ -35,9 +35,19 @@ ademas, un segmento va a `[NO CITABLE mm:ss–mm:ss]` SIN contenido si se solapa
 tramo de `knowledge/corpus/tramos_no_citables.yaml` de SU video (`--video`, obligatorio): el que
 empieza justo donde termina un tramo, o termina justo donde empieza, queda visible. La marca no
 dice la clase ni el motivo del tramo. Un segmento que tapan las dos reglas va al bloque
-`[NO CITABLE]`, y cuenta en «ambos». Falla cerrado: sin `--video`, con un video que no es una
-sesion, con mas de un audio, o si el fichero de tramos falta, no se puede leer o no valida, no
-escribe NADA (ni la cruda) y sale con error.
+`[NO CITABLE]`, y cuenta en «ambos». Falla cerrado: sin `--video` (y sin `--suelto`), con un video
+que no es una sesion, con mas de un audio, o si el fichero de tramos falta, no se puede leer o no
+valida, no escribe NADA (ni la cruda) y sale con error.
+
+EL AUDIO SUELTO (`--suelto`, desde `trabajo/respuestas-trader-2026-12-01`; HOJA-DE-RUTA.md, G.9):
+un audio que no es de ninguna sesion -una nota de voz del trader por WhatsApp, por ejemplo- se
+transcribe con el MISMO ASR y la MISMA cuarentena por meses, fechas y dias de la semana (con sus
+vecinos, y con los doce meses tapados si `meses_libres` no demuestra nada), pero SIN tramos no
+citables (no hay video del que sacarlos) y SIN comprobar que el audio sea el de un video. Es
+excluyente con `--video`: con los dos, error y no escribe nada. Todo lo demas es igual: un audio por
+ejecucion, la salida fuera del repo y junto al audio, la cruda NO se lee, y `--solo-filtrar` rehace
+la filtrada desde la cruda. El registro dice «audio suelto: sin vídeo y sin tramos» y, cuando corre
+el ASR, la duracion del audio. Las preguntas se agrupan con la hoja de `--sesion`, como siempre.
 
 LA SEGMENTACION POR PREGUNTA: SOLO «pregunta» seguida del codigo abre una pregunta («Pregunta A
 treinta y cinco», «pregunta a 35», «pregunta A-35»...), hasta la siguiente «pregunta ...» o hasta
@@ -48,6 +58,8 @@ Uso (un solo comando, desde la raiz del repo; un audio por ejecucion):
     uv run python scripts/transcribir_sesion.py --audio <fichero> --video v17
     uv run python scripts/transcribir_sesion.py --audio <fichero> --video v10 --sesion 04 \
         --solo-filtrar          (rehace la filtrada desde la cruda)
+    uv run python scripts/transcribir_sesion.py --audio "<nota de voz>.ogg" --suelto
+                                (un audio suelto: sin video y sin tramos)
 La hoja (orden y codigos de sesion) es la de `--sesion`, por defecto la sesion en curso: cada
 sesion tiene la suya, y un mismo codigo puede significar otra cosa en otra sesion (S-1). Una
 re-filtrada de una sesion anterior lleva SIEMPRE su `--sesion`: v9 se filtra con `--sesion 03` y
@@ -664,25 +676,44 @@ def comprobar_audio_del_video(audio: Path, video: str, repo: Path) -> str:
     return real
 
 
+AUDIO_SUELTO = "audio suelto: sin vídeo y sin tramos"
+EXCLUYENTES = "--suelto y --video son excluyentes: un audio suelto no es de ningun video"
+
+
 def procesar(
-    audio: Path, dispositivo: str, solo_filtrar: bool, sesion: str, video: str | None = None
+    audio: Path,
+    dispositivo: str,
+    solo_filtrar: bool,
+    sesion: str,
+    video: str | None = None,
+    suelto: bool = False,
 ) -> list[str]:
     # Lo primero, antes de escribir nada (tampoco la cruda): sin tramos validos no hay salida, y
-    # sin comprobar que el audio es de ese video tampoco (los tramos serian los de otro).
-    tramos = tramos_del_video(video, RAIZ)
-    if video is None:  # tramos_del_video ya fallo; esto solo fija el tipo
-        raise SesionError("falta --video")
-    sha_wav = comprobar_audio_del_video(audio, video, RAIZ)
+    # sin comprobar que el audio es de ese video tampoco (los tramos serian los de otro). Un audio
+    # suelto no tiene video: ni tramos ni comprobacion, y con --video es un error.
+    if suelto:
+        if video is not None:
+            raise SesionError(EXCLUYENTES)
+        tramos: tuple[Tramo, ...] = ()
+        cabecera = [AUDIO_SUELTO]
+    else:
+        tramos = tramos_del_video(video, RAIZ)
+        if video is None:  # tramos_del_video ya fallo; esto solo fija el tipo
+            raise SesionError("falta --video")
+        sha_wav = comprobar_audio_del_video(audio, video, RAIZ)
+        cabecera = [
+            f"video: {video}; tramos no citables del video: {len(tramos)} "
+            f"({FICHERO_TRAMOS_NO_CITABLES})",
+            f"audio comprobado: el sha256 de su WAV ({sha_wav[:12]}...) es el de la transcripcion "
+            f"del corpus de {video}",
+        ]
     salidas = salidas_de(audio)
     _comprobar_rutas([*salidas.values(), salidas["trabajo"] / "fragmentos" / "fragmento_000.wav"])
     inicio = time.perf_counter()
     registro = [
         f"# registro de {audio.name} (sin contenido del trader)",
         f"hoja: la de la sesion {sesion}",
-        f"video: {video}; tramos no citables del video: {len(tramos)} "
-        f"({FICHERO_TRAMOS_NO_CITABLES})",
-        f"audio comprobado: el sha256 de su WAV ({sha_wav[:12]}...) es el de la transcripcion del "
-        f"corpus de {video}",
+        *cabecera,
     ]
     if solo_filtrar:
         if not salidas["cruda"].is_file():
@@ -722,7 +753,8 @@ def procesar(
     validos = codigos_validos(sesion)
     hoja = HOJAS[sesion]
     lineas, cuarentena = lineas_filtradas(segmentos, validos, meses_libres_del_repo(), tramos)
-    _escribir(salidas["filtrada"], version_filtrada(lineas, f"Sesion · {audio.stem}", hoja))
+    titulo = f"{'Audio suelto' if suelto else 'Sesion'} · {audio.stem}"
+    _escribir(salidas["filtrada"], version_filtrada(lineas, titulo, hoja))
     registro += registro_filtro(
         lineas, cuarentena, validos, hoja, tapados_por_tramos(segmentos, tramos)
     )
@@ -780,10 +812,18 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--video",
         default=None,
         help="el video_id de la sesion (v7, v8, v9, v10...): sus tramos no citables se tapan. "
-        "Obligatorio: sin el no se escribe nada",
+        "Obligatorio salvo con --suelto: sin el no se escribe nada",
+    )
+    parser.add_argument(
+        "--suelto",
+        action="store_true",
+        help="un audio que no es de ninguna sesion (una nota de voz): sin video y sin tramos, con "
+        "la misma cuarentena. Excluyente con --video",
     )
     args = parser.parse_args(argv)
     try:
+        if args.suelto and args.video is not None:
+            raise SesionError(EXCLUYENTES)
         audios = audios_de(args.audio)
         if len(audios) != 1:
             raise SesionError(
@@ -792,7 +832,14 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
         print(
             "\n".join(
-                procesar(audios[0], args.dispositivo, args.solo_filtrar, args.sesion, args.video)
+                procesar(
+                    audios[0],
+                    args.dispositivo,
+                    args.solo_filtrar,
+                    args.sesion,
+                    args.video,
+                    suelto=args.suelto,
+                )
             )
         )
     except SesionError as exc:
