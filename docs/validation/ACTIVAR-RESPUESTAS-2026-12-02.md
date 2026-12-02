@@ -714,3 +714,23 @@ Copiado tal cual:
 Aplicado: entra en `anexos/ACTIVAR-RESPUESTAS-2026-12-02/filas-declaradas-a43.txt` como puntos 6 y 7
 de la declaración, en el mismo commit que la lista y antes de la corrida final; el punto 7 va a «Para
 la orden de cierre».
+
+### C.2 · FTMO: tres FAQ, vueltas a abrir
+
+Las tres URL del encargo, abiertas por la sesión el 2026-12-02 con un subagente de lectura web (la
+única herramienta web de esta sesión), que copió los pasajes de cada página y las fechas de su
+JSON-LD. Lo que dice cada página frente a la paráfrasis del consultor:
+
+| Punto | La página | Frente al encargo |
+|---|---|---|
+| (a) Swing, `ftmo.com/faq/what-is-the-swing-account-type-and-how-does-it-work/` (canónica `/en/…`; `dateModified` 2026-10-06) | el apalancamiento base de Swing «is reduced from 1:100 to 1:30»; Swing, «available exclusively within the 2-Step FTMO Challenge product», no en el 1-Step ni en la Instant Account; de Swing a Standard, «only for accounts with no trades», y la cuenta nueva tras pasar cada fase o retirar un Reward cuenta como tal; de Standard a Swing, no | casa; donde el encargo dice «tras un Reward», la página dice al retirarlo («withdraw a Reward») |
+| (b) Noticias, `ftmo.com/en/faq/can-i-trade-news/` (`dateModified` 2026-10-11) | no rige en ninguna cuenta Swing ni en Challenge y Verification; en la FTMO Account Standard, «restricts order execution for 2 minutes before and 2 minutes after selected news releases», incluidos Stop Loss, Take Profit y cualquier pendiente; se pueden mantener las posiciones abiertas más de 2 minutos antes | casa; la página habla de «ejecución de órdenes», donde el encargo dice «no se abre ni se cierra nada» |
+| (c) Instrumentos, `ftmo.com/au/faq/which-instruments-can-i-trade-and-what-strategies-am-i-allowed-to-use/` (versión de FTMO Australia; `dateModified` 2026-04-21) | «the maximum volume per order as per the MetaTrader settings on Forex is 50 lots»; «200 orders at a time and 2000 max positions per day»; aceptación limitada de los mensajes al servidor, sin cifra | casa; la página no da cifra para los mensajes |
+
+El recuadro, fechado, va en `docs/validation/FTMO-REGLAS.md` justo tras la tabla de las reglas (la
+de R9), con el cuerpo intacto (`git diff --numstat`: 0 líneas borradas). Dice que los 50 lotes de (c)
+no casan con el `"maxTradeVolume": 100` de la API (R11) y que manda lo medido en la demo, que ya dio
+50 (ADR-0071 §2: `firma_volumen_max_lotes` de 100 a 50); que no cambia ningún parámetro ni la cuenta
+(Swing, ADR-0081); y que es insumo del ADR de la salida C. Las citas en inglés de esta tabla son
+tramos cortos de las páginas públicas de FTMO, como las de la tabla de FTMO-REGLAS; el recuadro va
+parafraseado.

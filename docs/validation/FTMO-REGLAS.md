@@ -66,6 +66,39 @@ del riesgo.
 | R19 | Consistencia | «Provided you maintain sustainable risk management practices, there are no additional consistency requirements for your trading.» La **Best Day Rule** aparece solo en la sección 1-Step; la sección 2-Step no la trae | [Consistency rules](https://ftmo.com/en/faq/do-you-have-any-consistency-rules/); [Trading Objectives](https://ftmo.com/en/trading-objectives/) |
 | R20 | Tope semanal de la firma | No aparece en los objetivos del 2-Step: **NO ENCONTRADA** | [Trading Objectives](https://ftmo.com/en/trading-objectives/) |
 
+> **RECUADRO del 2026-12-02 (`trabajo/activar-respuestas-2026-12-02`, C.2; informe cerrado: el
+> cuerpo no se toca). R6, R8, R9, R11 y R13 frente a tres FAQ de FTMO, leídas por el consultor el
+> 2026-12-01 y vueltas a abrir por la sesión el 2026-12-02 (las fechas de modificación salen del
+> JSON-LD de cada página; ninguna se ve en su texto).** Parafraseado. No cambia ningún parámetro ni
+> la cuenta (Swing, ADR-0081): es insumo del ADR de la salida C de ADR-0098.
+>
+> - **(a) Swing** (<https://ftmo.com/faq/what-is-the-swing-account-type-and-how-does-it-work/>, que
+>   se sirve como `/en/…`; modificada el 2026-10-06): el apalancamiento base de la cuenta Swing se
+>   reduce de 1:100 a 1:30 (casa con R9); Swing solo existe en el FTMO Challenge 2-Step, no en el
+>   1-Step ni en la Instant Account; de Swing a Standard solo se cambia en una cuenta sin
+>   operaciones, y la cuenta nueva que se entrega al pasar cada fase o al retirar un Reward cuenta
+>   como tal (lo que R8 dice «al empezar cada ciclo»); de Standard a Swing no se puede, y un
+>   Challenge comprado como Standard no pasa nunca a Swing. Donde el consultor escribió «tras un
+>   Reward», la página dice al retirarlo («withdraw a Reward»).
+> - **(b) Noticias** (<https://ftmo.com/en/faq/can-i-trade-news/>; modificada el 2026-10-11): la
+>   restricción no rige en ninguna cuenta Swing ni en las fases de Challenge y Verification (casa
+>   con R6); en la FTMO Account de tipo Standard, FTMO restringe toda ejecución de órdenes desde 2
+>   minutos antes hasta 2 minutos después de una noticia seleccionada en los instrumentos afectados,
+>   incluidas la del Stop Loss, la del Take Profit y la de cualquier otra orden pendiente; lo abierto
+>   más de 2 minutos antes de la noticia se puede mantener.
+> - **(c) Instrumentos y estrategias**
+>   (<https://ftmo.com/au/faq/which-instruments-can-i-trade-and-what-strategies-am-i-allowed-to-use/>,
+>   la versión de FTMO Australia; modificada el 2026-04-21): el volumen máximo por orden en Forex,
+>   según la configuración de MetaTrader, es de 50 lotes; los servidores tienen un límite de 200
+>   órdenes a la vez y de 2000 posiciones como máximo al día, y una aceptación limitada de los
+>   mensajes al servidor (órdenes y modificaciones, como mover el TP o el SL o las órdenes límite),
+>   **sin cifra**. Los 200 y los 2000 son los de R13, que cita la versión `/en/` de la misma FAQ.
+>
+> **Los 50 lotes de (c) no casan con el `"maxTradeVolume": 100` de la API (R11). Manda lo medido en
+> la demo**: la ejecución 1 dio `volumen_max` 50,00 y `firma_volumen_max_lotes` pasó de 100 a 50
+> (ADR-0071 §2), que es lo que dice (c). Detalle: `docs/validation/ACTIVAR-RESPUESTAS-2026-12-02.md`,
+> §4, C.2.
+
 > **RECUADRO del 2026-11-22 (`trabajo/activar-sesion-08`, F6; informe cerrado: el cuerpo no se
 > toca). R13 y la respuesta de FTMO del 2026-11-20 (ticket MVT-CQNXT-065).** FTMO contestó el
 > 2026-11-20 al correo de Aleks del 2026-11-19 (las cuatro preguntas, en la hoja de ruta, A.2).

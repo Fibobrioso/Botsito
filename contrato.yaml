@@ -42,7 +42,6 @@ rutas_protegidas:
   - docs/adr/  # B.3
   - docs/runbooks/ACTIVAR-A35-A44.md  # B.3
   - src/  # B.6
-  - docs/validation/FTMO-REGLAS.md  # C.2
   - docs/validation/RESPUESTAS-FTMO.md  # C.5
   # Lo que no se toca en ningun commit de la rama
   - src/botsito/engine/
