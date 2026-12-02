@@ -1392,8 +1392,13 @@ ambiguedades:
       de liquidez, entonces a partir de las 7, si hay alguna vela que toma, entonces válido», 10:11,
       la primera, version de Aleks: un nivel trazado, no tomado). Lo que no_cuenta hace con la
       retoma -el nivel mitigado antes de las 7 no vale en toda la sesion- es LECTURA DEL CONSULTOR,
-      apoyada en 11:05. Va a la sesion siguiente (R4.6) con una lamina; candidata, la sesion
-      2026-07-07 de 07 a 11.
+      apoyada en 11:05. Va a la sesion siguiente (R4.6) con una lamina. Candidatas, las sesiones
+      2026-07-07 y 2026-07-13 de 07 a 11, que con no_cuenta pierden su pareja del trader:
+      contradiccion entre lo dicho y lo hecho, que se le pregunta a el y no la decide el delta de
+      julio (ADR-0093 §4). Hipotesis del consultor: lo de antes de las 7 fue, para el trader, una
+      mecha y no una toma (la toma en M1 tiene que ser con cuerpo, A-35), asi que A-43 y A-35 pueden
+      ser la misma duda y se preguntan juntas sobre esos dos dias (respuesta a la PARADA 3,
+      ACTIVAR-RESPUESTAS-2026-12-02.md).
     resuelve_en: [F19, F20]
     # NACE EL 2026-09-25 (rama trabajo/huecos-motor, ADR-0049 H2, decision del consultor). El motor
     # solo tiene eventos entre ventana_inicio y ventana_fin (ADR-0048; las sesiones salen de

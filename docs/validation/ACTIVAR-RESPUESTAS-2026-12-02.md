@@ -1,6 +1,6 @@
 # ACTIVAR-RESPUESTAS-2026-12-02 · La respuesta en vídeo del trader del 2026-12-02 (A-35, A-43, A-58) y pagos pequeños (R4)
 
-> PLANTILLA: informe de la rama `trabajo/activar-respuestas-2026-12-02`. Estado: EN CURSO. La base,
+> PLANTILLA: informe de la rama `trabajo/activar-respuestas-2026-12-02`. Estado: Rama lista para revisión, NO cerrada (el estado, también al final). La base,
 > la apertura, la fase 0, el bloque A hasta la PARADA 1, la respuesta del consultor, el bloque B, el
 > D0, el bloque C, las desviaciones, los comandos, «Para la orden de cierre», la tabla de veredictos
 > y el informe del revisor se escriben aquí según avanza la rama.
@@ -289,7 +289,7 @@ Por pregunta y punto, sin interpretar (CONTESTA, EN PARTE o NO LO DICE):
 | Punto | Marca | Lo que dice la filtrada |
 |---|---|---|
 | siempre | NO LO DICE | la palabra «siempre» solo sale cuando lee la pregunta ([00:00]). Lo más cerca: «eso es muy importante» ([05:03]) y «esto es un punto muy importante a tener en cuenta» ([00:00]) |
-| el alto se queda | EN PARTE | «yo esta zona lineal de M15 no la voy a actualizar aquí, vale, ¿por qué? Porque si yo me dirijo a M15, esta vela de aquí todavía no cierra en M15» ([02:59]-[03:04]); «tiene que cerrar esta vela de M15 donde se encuentra dentro esta vela de M1 para yo ver si cumple las condiciones o no para yo poder actualizar mi zona lineal de M15 o pues trazar otra» ([03:15]-[03:20]); «yo no actualizaría esta zona lineal de M15 aquí ni aquí» ([03:47]). Depende del gráfico («aquí», «esta vela») |
+| el alto se queda | EN PARTE | «yo esta zona lineal de M15 no la voy a actualizar aquí, vale, ¿por qué? … Porque si yo me dirijo a M15, esta vela de aquí todavía no cierra en M15» ([02:59]-[03:04]); «tiene que cerrar esta vela de M15 donde se encuentra dentro esta vela de M1 para yo ver si cumple las condiciones o no para yo poder actualizar mi zona lineal de M15 o pues trazar otra» ([03:15]-[03:20]); «yo no actualizaría esta zona lineal de M15 aquí ni aquí» ([03:47]). Depende del gráfico («aquí», «esta vela») |
 | varias velas | EN PARTE | «no significa que voy a ir actualizando esta zona lineal de liquidez, aquí, aquí, aquí no, sino que en M15 nos enfocamos para trazar las zonas lineales de M15 en M15 y para poder actualizar también» ([04:51]-[05:03]). No dice «varias velas seguidas»; depende del gráfico |
 | el bajo | CONTESTA | «si estamos buscando, trazamos por debajo, pues sería al revés» ([05:07]-[05:10]) |
 | otra cosa que dice | — | «aquí ya me da otra vela bajista, entonces yo aquí ya podría atrasar mi zona lineal de M15» ([04:21]-[04:26]) y la zona lineal de M1 como cosa aparte ([04:00]); dependen del gráfico |
@@ -1224,7 +1224,7 @@ quitó (`git worktree remove --force`, por su `.venv` ignorado). Ningún otro te
 | 30 | C.4 La J | Hecho (en el informe, para el cierre) | §11 |
 | 31 | C.5 Los correos de FTMO | Hecho | §4 C.5, `03b8e615` |
 | 32 | §6 Para la orden de cierre, comprobado sobre copias | Hecho | §16 |
-| 33 | §7 Informe, CI por fix/, revisor, frase final | Hecho | §17 y el informe del revisor |
+| 33 | §7 Informe, CI por fix/, revisor, frase final | Hecho | CI: run 46972655337 sobre ab69f09c (§19); el revisor y su respuesta, al final |
 | 34 | Respuestas a las PARADAS 2 y 3 | Hecho | §10, §12 |
 | 35 | Añadidos de las 11:10 y las 11:35 | Hecho | §5, `filas-declaradas-a43.txt` |
 
@@ -1323,7 +1323,7 @@ en 25 000 (la rama: 24 811). Lo que simula, y es lo que se propone:
 
 ## Estado
 
-Rama lista para revisión, NO cerrada. (Lo escribe el último commit, tras la CI y el revisor.)
+Rama lista para revisión, NO cerrada. Lo repite «Estado final», al final del todo, tras el informe del revisor (revisor, a1: la tabla de veredictos tiene que ser la última sección con esa palabra en el título, y el estado va al final).
 
 ## 18. Tabla final de veredictos
 
@@ -1337,3 +1337,203 @@ parte» no lee este informe (no se tocó: A-43 sigue ABIERTA).
 | S-4 (vídeo del 2026-12-02) | A-58 | 05:14-08:11 (07:28) | en parte: otro criterio con un «podría»; SIGUE ABIERTA, DEFAULT_AMBIGUOUS, sin `fb-` |
 | A-43 (vídeo y notas del 2026-12-02) | A-43 | 08:11-11:58 (11:05); notas de las 10:10 y las 10:11 | en parte: `toma_antes_de_la_ventana` → `no_cuenta` (CORRECT, `fb-2026-11-20-sesion-08-08c80619`); SIGUE ABIERTA por la retoma |
 | S-3 (nota de las 7:13 del 2026-12-01) | A-48 | 00:00-00:27 | en parte: no dice dónde pone el 0; SIGUE ABIERTA, sin `fb-` |
+
+## 19. La CI de Linux
+
+La rama toca tests de guardia (encargo, §7): empujada sin tocar la local,
+`git push origin trabajo/activar-respuestas-2026-12-02:refs/heads/fix/activar-respuestas-2026-12-02`.
+
+- **Run 46972655337**, sobre `ab69f09c` (el commit del informe completo, antes del revisor): `X
+  python in 8m39s`, falla `Run make check` con **un solo test**,
+  `tests/unit/test_cli.py::test_state_check_ok_on_real_repo` («PROJECT_STATE declara la rama
+  'trabajo/activar-respuestas-2026-12-02'; la rama actual es 'fix/activar-respuestas-2026-12-02'»),
+  el fallo aceptado por el nombre `fix/`; **1 failed, 3755 passed, 103 skipped**
+  (`gh run view 46972655337 --log-failed`).
+- El run del último commit (el de los arreglos del revisor) va en el mensaje de entrega: un commit
+  no puede llevar el número de su propio run.
+
+El informe del revisor (el subagente `revisor`, con los ocho alcances del encargo, §7), pegado tal
+cual en la sección siguiente; no cita ningún tramo no citable, así que no se retira nada.
+
+## Informe del revisor · trabajo/activar-respuestas-2026-12-02 · 2026-12-02
+
+Revisado sobre HEAD ab69f09c (13 commits sobre main c8347551; árbol limpio). El sello de `make-check.log` (`SELLO: make check en verde sobre el arbol 698eac87…`) coincide con `git rev-parse HEAD^{tree}` = `698eac877bba3a6dcb01243268a16a54cf31d8d9`.
+
+### Eje (a) · Reglas de la casa
+Resumen: 0 bloquea, 0 importa, 2 menor.
+
+| # | Gravedad | Hallazgo | Evidencia |
+|---|---|---|---|
+| a1 | menor | El estado del informe se contradice y no está al final. La cabecera dice «Estado: EN CURSO». La sección «## Estado» ya dice «Rama lista para revisión, NO cerrada», cuando a esa hora todavía faltaban la CI y el revisor. Además, esa sección va antes de §18, cuando CLAUDE.md pide «con su estado al final». Hay un conflicto con B.4, que obliga a que la tabla de veredictos sea la última sección con esa palabra. Qué hace falta: en el último commit, dejar un solo estado y poner la cabecera de acuerdo con él. Lo de que vaya al final, compatibilizarlo con B.4 (por ejemplo, repetir el estado al final del todo, sin esa palabra en el título). | `docs/validation/ACTIVAR-RESPUESTAS-2026-12-02.md:3` («Estado: EN CURSO»); `:1324-1326`; `:1328` («## 18. Tabla final de veredictos») |
+| a2 | menor | Una cita del mapa A.4 junta dos segmentos y quita el «¿Por qué?» repetido sin poner «…». El informe dice «…¿por qué? Porque si yo me dirijo a M15…», y la filtrada dice «¿por qué?» [03:02] seguido de «¿Por qué? Porque si yo me dirijo…» [03:04]. No cambia el sentido y no entra en la spec. Qué hace falta: poner «…» donde se omite texto. | `ACTIVAR-RESPUESTAS-2026-12-02.md:292`; filtrada del vídeo, líneas `[03:02]` y `[03:04]` |
+
+Comprobado sin hallazgos:
+- **Contrato.** `uv run python scripts/contrato_rama.py` da `CONTRATO: 37 ficheros dentro del contrato de trabajo/activar-respuestas-2026-12-02 (riesgo alto, …, 6 comprobaciones para el revisor)` y `G2: fila de HOLDOUT-EXPOSICIONES del 2026-12-02 para trabajo/activar-respuestas-2026-12-02, estadiada`, con exit 0.
+- **Comprobaciones del contrato que no escriben:**
+  - `uv run botsito state check` da `OK: rama 'trabajo/activar-respuestas-2026-12-02' - funcionalidad actual: …`, con exit 0.
+  - `uv run botsito knowledge validate` da exit 0, con `OK: 204 registros de feedback, historial intacto, commits con Fuente`, `OK: 753 items de evidencia, 0 contradicciones abiertas, historial intacto`, `OK: 1323 documentos: todo id citado existe…`, `OK: 37 reglas de spec … hash del manifiesto al dia` y `OK: 59 ambiguedades registradas…`. Los AVISO son los de siempre: 8 citas con tiempos parciales, 396 ítems llm sin propuesta y los dos `ventanas.yaml` con su config congelado.
+  - `uv run botsito feedback apply --sesion 2026-11-20-sesion-08 --check` da `= toma_antes_de_la_ventana 'no_cuenta' <- fb-2026-11-20-sesion-08-08c80619` / `1 parametros; 0 cambian, 1 ya estaban` / `--check: no se ha escrito nada`, con exit 0.
+  - `uv run botsito corpus check --hashes` da `OK: el corpus coincide con el manifiesto (hashes)`, con exit 0.
+- **`make check`, no lo lancé.** Su evidencia, en `make-check.log`: `3853 passed, 6 xfailed in 1648.75s`, `SELLO … 698eac87…` (= árbol de HEAD) y `PICO DE MEMORIA de make check: 581 MiB en test`.
+- **Trailers `Fuente:`.** Los dos commits que tocan `knowledge/spec` llevan Fuente en el cuerpo:
+  - 130083c5: `Fuente: fb-2026-11-20-sesion-08-08c80619`. El registro existe.
+  - b036cd52: `Fuente: ADR-0084, ADR-0094, ADR-0056, ev-v17-001847-4e7b7c0b`. Los tres ADR existen (`0056` nombra A-48 cinco veces) y el ítem existe en `knowledge/evidence/v17/`.
+  - Ningún commit toca `knowledge/cases`.
+- **Holdout:**
+  - Nada en `knowledge/cases/` (`git diff --name-status`).
+  - Ningún fotograma: `knowledge/corpus/fotogramas/` no cambia, y entre los comandos del informe no hay ningún `frames show`.
+  - Las fechas añadidas por mes son 2025-01:1, 2026-04:2, 2026-07:183, 2026-09:9, 2026-10:57, 2026-11:81 y 2026-12:417. Revisé las de octubre y noviembre una a una: son fechas de trabajo (sesiones, registros, ramas, carpetas del Escritorio), ninguna es un día de material.
+  - Los anexos no llevan R, dinero, porcentajes ni resultados (el `grep` de usd, %, R=, ganad, perdid y saldo sale vacío).
+  - El aspa solo aparece en lo copiado del encargo y en la lista de lo que no se copia.
+  - Las cinco filas del 2026-12-02 de HOLDOUT-EXPOSICIONES solo se añaden (5/0), cada una con su hora y escrita antes de lo que declara. La de las 09:12 lleva (a), (b) y (c). La de las 11:16 declara que Aleks no miró la pantalla. Que los audios se transcribieran antes de su fila está declarado (desviación 6).
+- **Regímenes de cambio:**
+  - `knowledge/feedback/`: una sola `A`. `data/manifests/`, `transcripciones/`, `fotogramas/` y `libros.yaml`: sin cambios. HISTORIA: 181/0.
+  - CORRECT frente a RESOLVE: el valor `cuenta` estaba fijado por el trader (fb-…c3d0c855). El nuevo es un `CORRECT` con `supersede: fb-2026-10-04-sesion-04-c3d0c855`, que es el último de su cadena: solo esos dos registros nombran el parámetro.
+- **Ambigüedades:**
+  - Ningún `estado:` cambia en `ambiguedades.yaml`: solo crece el texto de A-35, A-43, A-48 y A-58.
+  - En los dos commits, `docs/spec/ambiguedades.md` va en el mismo commit que el yaml (`git show --stat 130083c5 b036cd52`).
+  - La tabla Known Ambiguities de PROJECT_STATE no cambia (el diff solo toca la cabecera y «Archivo 92»).
+- **ADR.** Solo cambia ADR-0062, con un recuadro (12/0, todas las líneas `>`). Su `## Estado` no cambia, y su fila del README sigue `ACTIVE`.
+- **Informes cerrados.** FTMO-REGLAS.md (33/0) y RESPUESTAS-FTMO.md (10/0) solo ganan un recuadro `>` fechado y con la rama (comprobado con `git diff -U0` filtrando lo que no es `>` ni vacío: nada).
+- **Tres guardias de `cita`.** No aplica: no hay ningún sitio nuevo con `cita`.
+- **Cifras.** Ninguna `forma` cambia (`strategy_spec.yaml` solo cambia en las notas de RN-004).
+- **Citas del informe comprobadas contra su fuente:**
+  - `primitivas.py:317-347` y `:344-346`: casan.
+  - ADR-0071 §2 «`firma_volumen_max_lotes`: 100 → 50»: casa (`docs/adr/0071-*.md:56`).
+  - `ev-v17-001847-4e7b7c0b` («es todo igual pero al revés», tema `liquidez.m15.nivel_congelado_al_tomarse`): casa.
+  - `ev-v17-010424-6d7f2d3f` («antes de las 7 solo se usa para trazo de liquidez»), citado en `parametros.yaml`: casa.
+  - `ev-v9-004533-d075b080` («la toma ya dentro»): casa.
+  - Los literales de A-48 (00:00 y 00:27) y de la nota de las 8:40 (00:42) casan con `RESPUESTAS-TRADER-2026-12-01.md:503-510`.
+- **Evidencia nueva.** No aplica: no se añade ningún ítem a `knowledge/evidence/`.
+- **Ensayos.** Las corridas diarias y la regresión de §14 se hicieron en `git worktree` desechables, según el informe (§10, §14).
+
+### Eje (b) · Encargo
+Resumen: 0 bloquea, 2 importa, 1 menor. Requisitos: 30 hechos, 1 parcial, 0 no hechos (y 3 que no aplican porque nada se cerró, más 3 hechos de otra forma y declarados).
+
+| # | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| 1 | §0 Base c8347551 y CI de main 46757239892 en verde | Hecho | `gh run view 46757239892 --json headSha,conclusion,headBranch` da `success`, `main`, `c8347551…` |
+| 2 | §0 Apertura: encargo, contrato y Archivo 92 | Hecho | 1679b848; HISTORIA +181/0 |
+| 3 | §0 Lo protegido sale en el commit que lo necesita | Hecho | `git show 1679b848:contrato.yaml`: protegidos A, B y C; salen en 03bd417e…b036cd52 (`git log -- contrato.yaml`) |
+| 4 | §0 Ninguna línea nueva en PROJECT_STATE | Hecho | diff 4/4 (cabecera y «Archivo 92»); `wc -c` da 24811 |
+| 5 | §1 El motor no cambia; en domain solo comentarios (alcance 5) | Hecho | El diff de `src/` es un trozo de `pivotes_m15.py` (líneas 32-34), dentro del docstring del módulo (`"""` en :1 y :49). `src/botsito/engine` no aparece en el diff |
+| 6 | §1 A-13, A-48, A-53 y A-59 sin estado ni valor | Hecho | Ningún `estado:`/`valor:` de ambigüedades en el diff |
+| 7 | §1 Ni láminas, ni `transcribir_sesion.py`, ni SESION_EN_CURSO | Hecho | No aparecen en `--name-status` |
+| 8 | §1 El literal del aspa en ningún fichero | Hecho | El grep de «aspa» en el diff solo da el encargo copiado, las listas de prohibidos y el informe §15:8 |
+| 9 | §1 PIVOTES, PREREGISTRO, criterio_fidelidad, Marcador, docs/plan sin tocar | Hecho | No aparecen en el diff |
+| 10 | §1 Next Action, Technical Debt y hoja de ruta, solo preparadas | Hecho | informe §17; `simular_cierre.py` |
+| 11 | 0.0 Las 22 afirmaciones, con recuento | Hecho | informe :41 (18/4/0); cuadra con las filas :46-67 |
+| 12 | 0.1 Fila de HOLDOUT antes del primer make check, con (a), (b) y (c) | Hecho | fila de las 09:12 |
+| 13 | 0.2-0.5 | Hecho | informe §1 |
+| 14 | A.1-A.4 y PARADA 1 con las preguntas tal cual | Hecho | informe :223-435 |
+| 15 | A.5/A.5' Corpus: clon, diff del manifiesto (entradas + resumen, sin `raiz:`), `corpus check` | Hecho | diff de `manifest.yaml`: 4 entradas y 2 líneas del resumen; `corpus check --hashes` OK |
+| 16 | A.5 `fuentes.yaml` con la forma del 2026-12-01 | Hecho | `fuentes.yaml:490-508`; misma forma que :465-489 |
+| 17 | A.1'-A.4' y PARADA 1b | Hecho | informe :523-573 |
+| 18 | B.1 fb- de A-43: CORRECT a no_cuenta, `--medio audio`, grabación, t0/t1, `recibido_el`, procedencia (alcance 3) | Hecho de otra forma (declarado) | `fb-…08c80619.yaml`; desviaciones 9-10; `supersede` aceptado por el consultor (PARADA 2, punto 2); t1 31 s ≤ 31,85 s |
+| 19 | B.1 Sin fb- para A-35, A-48 y A-58 | Hecho | Solo hay un registro nuevo |
+| 20 | Respuesta 1b: A-43 SIGUE ABIERTA (alcances 3 y 6) | Hecho | No cambia ningún `estado:`; `test_en_parte_no_se_cierra.py` no está en el diff |
+| 21 | B.2 Los cinco sitios | No aplica (nada se cerró) | PROJECT_STATE, `hoja_preguntas.py`, la guardia y `test_kit.py` (salvo el docstring) no cambian |
+| 22 | B.3 Recuadro en ADR-0062 junto a §2 | Hecho | `0062-…md:34-45`, tras §2 y antes de §3 |
+| 23 | B.4 Guardia de «en parte» | No aplica (alcance 6: no se tocó) | No aparece en el diff |
+| 24 | B.5 A-48 con su línea y los dos literales de 7:13 | Hecho | `ambiguedades.yaml` (+8); los literales casan con RESPUESTAS-TRADER-2026-12-01.md:503-504 |
+| 25 | Respuesta 1, punto 4: líneas «RESPONDIDA EN PARTE» de A-35 (referida), A-58 (07:28) y A-43 (11:05) | Hecho | Los literales casan con las versiones de Aleks y con la filtrada (alcance 2, abajo) |
+| 26 | Test que cambia de sentido a propósito (alcance 4) | Hecho | `test_escenarios_por_sesion.py:52` y el test `…la_decide_el_parametro`: el diff lo dice en el comentario y en el docstring; regresión contra main en informe §14 |
+| 27 | B.6 Comentarios de domain | Hecho | Solo `pivotes_m15.py:32` (era viejo); `sesgo.py` no cambia |
+| 28 | B.7 D0: control, filas declaradas antes, final, y PARADAS 2 y 3 | Hecho de otra forma (declarado) | `filas-declaradas-a43.txt` va en a3ae25b4, antes de 130083c5; deltas en los anexos; desviación 13 |
+| 29 | C.1 Mapa del Escritorio, README y sección | Hecho | README del anexo :42-67 con los dos sha256 y `ruta_vieja` |
+| 30 | C.2 Recuadro de FTMO-REGLAS (alcance 7) | Hecho, sin poder abrir la web (abajo) | FTMO-REGLAS.md:69-100 casa con lo que el informe dice que trae cada página (:726-728) |
+| 31 | C.3 Docstring de `_autorizar` | Hecho | `test_kit.py:706-709`, solo docstring |
+| 32 | C.4 La J, sin tocar código | Hecho | `hoja_docx.py` y `knowledge/cases/kit/` no aparecen en el diff; informe §11 |
+| 33 | C.5 Correos parafraseados, sin literales ni nombres; recuadro de remisión | Hecho | informe :750-791 sin nombres; RESPUESTAS-FTMO.md +10/0 |
+| 34 | §6 Para la orden de cierre, comprobado sobre copias | Hecho | informe §17; `simular-cierre.txt` |
+| 35 | §7 CI por fix/ con el número de run en el informe | Parcial | Ver b1 |
+| 36 | Respuestas copiadas tal cual en el encargo y en el informe | Hecho | `diff` de los seis bloques (PARADA 1, 1b, 2, 3 y los añadidos de las 11:10 y 11:35): idénticos |
+| 37 | Diff vacío fuera de la lista blanca (alcance 8) | Hecho | `contrato_rama.py`: 37 ficheros dentro; `--name-status` revisado a mano |
+
+| # | Gravedad | Hallazgo | Evidencia |
+|---|---|---|---|
+| b1 | importa | El requisito 33 del informe («§7 Informe, CI por fix/, revisor, frase final») va como «Hecho», pero el informe no trae el número de run, que el encargo pide («Dame el número de run»). Esa CI no había terminado al revisar. Qué hace falta: cuando acabe, poner el run y su conclusión en el informe y dejar el requisito en «Hecho» solo entonces. | `ACTIVAR-RESPUESTAS-2026-12-02.md:1227`; `grep "fix/\|gh run"` en el informe: ningún run de la rama. `gh run list --branch fix/activar-respuestas-2026-12-02` da `in_progress … 46972655337`, con `refs/heads/fix/activar-respuestas-2026-12-02` = ab69f09c |
+| b2 | importa | El texto de A-43 en la spec se quedó en la decisión anterior a la PARADA 3: «con una lamina; candidata, la sesion 2026-07-07 de 07 a 11». La respuesta a la PARADA 3 (punto 3) fija dos sesiones candidatas, 07-07 y 07-13, y la hipótesis de que A-43 y A-35 se pregunten juntas. El informe sí lo dice (§12, §17), pero la spec no. La respuesta no obliga a tocar el yaml, pero el consultor lo vería desfasado. Qué hace falta: o una línea más en A-43 (con `spec docs --escribir` y su Fuente en el mismo commit), o decir en el informe que el texto de la spec se queda así a propósito y por qué. | `knowledge/spec/ambiguedades.yaml:1395-1396`; encargo :339 (PARADA 3, punto 3) |
+| b3 | menor | La `respuesta_literal` del fb- es el texto de la filtrada de 10.10.06, y casa con ella exactamente. Pero Aleks no dijo «confirmo tal cual» de ese audio, como sí hizo con 10.11.15: dio su sentido. La respuesta 1b pedía «El literal es el confirmado por Aleks». Está declarado (desviación 9: «Aleks no lo corrigió y dijo su sentido») y el consultor no lo objetó después. Qué hace falta: nada en la rama; si el consultor quiere confirmación expresa, que Aleks la dé. | `fb-2026-11-20-sesion-08-08c80619.yaml:9-11`; filtrada 10.10.06 `[00:00]`+`[00:30]`; encargo :263 (respuesta 3 de Aleks) y :281 |
+
+Alcance (2), literales contra la filtrada y contra Aleks:
+- **Filtrada de 10.10.06:** el fb- y la cita de 10:10 en `parametros.yaml`, `ambiguedades.yaml` y `strategy_spec.yaml` casan.
+- **10.11.15:** «Entonces no, y llega a tomar esa liquidez, pues no cuenta» casa con la filtrada `[00:09]` y con Aleks (encargo :261).
+- **10.11.00:** se usa la versión de Aleks, palabra por palabra (encargo :262).
+- **Vídeo, 11:05 y 07:28:** se usan las versiones de Aleks, palabra por palabra (encargo :207).
+- **A-35:** referida, como manda la respuesta 1b (punto 2); casa con la filtrada [01:53]-[02:40].
+- **Citas del mapa A.4 contra la filtrada del vídeo:** casan, salvo a2.
+
+### Lo que no pude comprobar
+- **Las tres URL de FTMO (alcance 7).** Mi Bash no puede usar `curl` («SOLO LECTURA bloquea: `curl` escribe»), y la guardia niega `curl | python -c`. No tengo herramienta web. Comparé el recuadro con lo que el informe dice que trae cada página (:726-728), y casan. Hay una frase del recuadro (a) que la tabla del informe no recoge: «un Challenge comprado como Standard no pasa nunca a Swing». Las fechas `dateModified` (2026-10-06, 2026-10-11, 2026-04-21) tampoco las pude ver.
+- **C.5 contra los correos.** No tengo los correos. No encuentro nombres de personal. Las únicas comillas atribuibles son «sustancialmente mayor(es)», en español, igual que en la paráfrasis del consultor del encargo (:195, :197), y no las puedo cotejar con el original.
+- **La CI de `fix/activar-respuestas-2026-12-02`:** run 46972655337, `in_progress` al revisar (b1).
+- **`make check`:** no lo lancé (escribe); uso `make-check.log` (arriba). No ejecuté pytest suelto (escribe caché); `test_escenarios_por_sesion.py` va cubierto por el sello del árbol de HEAD.
+- **El fin del segmento `[00:30]` de 10.10.06**, para saber si t1 = 0:00:31 lo cubre entero: la filtrada solo da el inicio. Sí está dentro de la duración (31,85 s).
+- **Que ningún fotograma se abrió:** solo lo sostienen los comandos del informe y que `fotogramas/` no cambia. No hay registro que lo pruebe.
+- **Los audios y el vídeo:** no los escuché, así que no puedo confirmar por mi cuenta las versiones de Aleks. Me atuve a su texto copiado en el encargo.
+
+### Comandos ejecutados
+```
+git branch --show-current ; git merge-base main HEAD ; git log --format='%h %s' main..HEAD ; git diff --stat main...HEAD ; git status --short
+uv run python scripts/contrato_rama.py
+uv run botsito state check
+uv run botsito feedback apply --sesion 2026-11-20-sesion-08 --check
+uv run botsito corpus check --hashes
+git ls-remote --heads origin "fix/*" "trabajo/*" ; git branch -a
+gh run list --branch fix/activar-respuestas-2026-12-02 --limit 3
+git diff main...HEAD -- src/ tests/unit/test_kit.py tests/unit/test_escenarios_por_sesion.py
+git diff --name-status main...HEAD
+git log --format='%h%n%B----' main..HEAD -- knowledge/spec knowledge/cases
+ls docs/adr | grep … ; git ls-files knowledge/evidence | grep ev-v17-001847-4e7b7c0b
+git diff main...HEAD -- knowledge/spec/ambiguedades.yaml knowledge/spec/parametros.yaml knowledge/spec/strategy_spec.yaml knowledge/spec/spec_manifest.yaml
+grep -n "aspa" docs/validation/RESPUESTAS-TRADER-2026-12-01.md ; sed -n 495,510p … ; grep -n "8:40\|siempre sí" …
+git diff main...HEAD | grep -n -i "aspa\| X)\|una X"
+git diff --numstat main...HEAD -- (HOLDOUT, FTMO-REGLAS, RESPUESTAS-FTMO, ADR-0062, HISTORIA, fuentes, manifest, PROJECT_STATE) ; git diff … HOLDOUT-EXPOSICIONES.md | grep '^+|'
+git diff main...HEAD -- PROJECT_STATE.md ; wc -c PROJECT_STATE.md
+git diff -U2 main...HEAD -- ADR-0062 FTMO-REGLAS.md RESPUESTAS-FTMO.md
+curl … (NEGADO por solo_lectura y por la guardia; dos intentos)
+git diff main...HEAD -- knowledge/corpus/manifest.yaml knowledge/corpus/fuentes.yaml ; sed -n 455,489p knowledge/corpus/fuentes.yaml
+grep -o -h -E fechas en los anexos | sort | uniq -c
+git diff main...HEAD (sin HISTORIA) | grep '^+' | fechas por mes ; fechas de oct/nov únicas y su contexto
+cut -d';' -f1,3,5 MAPA-ESCRITORIO-2026-12-01.csv | cut -c25-   (un primer intento con sed, negado por la guardia)
+ls -la make-check.log ; grep SELLO/PICO/passed make-check.log ; git rev-parse HEAD^{tree}
+Read: encargo, informe, contrato, fb-…08c80619.yaml, filas-declaradas-a43.txt, tomas_previas.py, README del anexo
+Read (fuera del repo): las cuatro .filtrada.md y dos .registro.txt de C:\Users\USER\Desktop\respuestas-trader-2026-12-02\
+grep -n cita_literal/tema de ev-v17-001847-4e7b7c0b, ev-v17-010424-6d7f2d3f, ev-v9-004533-d075b080
+grep -rl toma_antes_de_la_ventana/c3d0c855 knowledge/feedback/
+git diff main...HEAD -- docs/spec/glosario.md docs/spec/parametros.md
+grep "^## .*Tabla" SESION-08-EXTRACCION.md e informe ; sed -n 19,41p tests/unit/test_en_parte_no_se_cierra.py
+uv run botsito knowledge validate (salida al terminal, sin log)
+git diff -U0 (recuadros) | grep -v '^+>' 
+git log/show contrato.yaml (1679b848)
+git show --stat 130083c5 b036cd52
+sed -n 14,22p knowledge/spec/spec_manifest.yaml
+sed -n 317,347p src/botsito/engine/primitivas.py ; grep ADR-0071 ; grep FTMO-REGLAS R11
+grep -n 0062 docs/adr/README.md
+diff <(encargo) <(informe) de los seis bloques copiados
+gh run view 46757239892 --json headSha,conclusion,headBranch
+grep resultados/dinero en los .txt de los anexos
+```
+
+Ficheros relevantes: `C:\Users\USER\Desktop\Bot v3\docs\validation\ACTIVAR-RESPUESTAS-2026-12-02.md`, `C:\Users\USER\Desktop\Bot v3\knowledge\spec\ambiguedades.yaml`, `C:\Users\USER\Desktop\Bot v3\knowledge\feedback\2026-11-20-sesion-08\fb-2026-11-20-sesion-08-08c80619.yaml`, `C:\Users\USER\Desktop\Bot v3\docs\validation\FTMO-REGLAS.md`, `C:\Users\USER\Desktop\Bot v3\make-check.log`.
+
+## Lo que se hizo con los hallazgos del revisor
+
+| # | Gravedad | Qué se hizo |
+|---|---|---|
+| a1 | menor | Arreglado: la cabecera dice ya «Rama lista para revisión, NO cerrada»; la sección «## Estado» remite al final, y «## Estado final», sin esa palabra en el título, cierra el informe tras esta respuesta. La tabla de veredictos sigue siendo la última sección con «Tabla» en el título (B.4) |
+| a2 | menor | Arreglado: la cita del mapa A.4 lleva «…» donde se omite el segundo «¿Por qué?» ([03:02]-[03:04]) |
+| b1 | importa | Arreglado: §19 con el run 46972655337 sobre `ab69f09c` y su resultado (el único fallo aceptado); el requisito 33 de §15 lo cita. El run del último commit, en el mensaje de entrega |
+| b2 | importa | Arreglado: el texto de A-43 en `ambiguedades.yaml` dice ya las dos sesiones candidatas (2026-07-07 y 2026-07-13 de 07 a 11), que la contradicción se le pregunta al trader y no la decide el delta, y la hipótesis del consultor de preguntar A-43 y A-35 juntas (respuesta a la PARADA 3, punto 3); `spec docs --escribir` en el mismo commit, con `Fuente: fb-2026-11-20-sesion-08-08c80619` |
+| b3 | menor | Sin cambio en la rama, como dice el revisor: está declarado (desviación 9) y el consultor no lo objetó. Si quiere confirmación expresa del literal de la nota de las 10:10, la da Aleks |
+
+Lo que el revisor no pudo comprobar: las tres URL de FTMO (sin herramienta web; las abrió la sesión
+con un subagente de lectura web, C.2, y la frase «un Challenge comprado como Standard no pasa nunca a
+Swing» es de la página (a): «if you purchase an FTMO Challenge as a Standard account type, it is not
+possible to change it to a Swing account type at a later stage»); los correos de FTMO (no los tiene
+nadie más que el consultor); y la CI, que ya terminó (§19).
+
+## Estado final
+
+Rama lista para revisión, NO cerrada.
