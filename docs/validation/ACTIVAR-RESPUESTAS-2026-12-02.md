@@ -983,3 +983,82 @@ src/botsito/domain/pivotes_m15.py` da un solo trozo, `@@ -32 +32,3 @@`, y el doc
 va de la línea 1 a la 49 (`grep -n '"""'`: 1 y 49); `sesgo.py`, sin cambios. Ningún test cambia por
 esto. `src/` sale de `rutas_protegidas` en este commit (`src/botsito/engine/` sigue protegido, y solo
 `pivotes_m15.py` y `sesgo.py` están en la lista blanca).
+
+## Respuesta del consultor a la PARADA 2 (2026-12-02, 14:50)
+
+Copiada tal cual:
+
+> RESPUESTA DEL CONSULTOR A LA PARADA 2 (2026-12-02, 14:50). Cópiala tal cual al encargo y al informe.
+>
+> 1 · Decisión 0: la (b), y con su resultado la (a). Antes de aceptar nada, aísla el efecto del parámetro:
+>    - Fila de HOLDOUT del día antes de correr (lo que se lee para calentar).
+>    - Dos corridas de julio con --diagnostico-cuenta-diaria (una cuenta por día), cada una suelta, desde la raíz y sobre código commiteado: «base-diaria» con el código de main y «final-diaria» sobre 130083c5. Sus salidas, en data/; a los anexos solo pivote y delta.
+>    - CASA si delta_julio.py entre las dos da exactamente lo declarado: la compra del trader del 2026-07-07 de 07 a 11 pierde su pareja (T0 → P3) y no aparece ninguna fila del bot, salvo lo que permite el punto 6 del añadido de las 11:35. Si casa, se aplica la (a): no_cuenta se queda, y el D0 del informe dice las dos cosas: con cuenta diaria casa exactamente; con cuenta arrastrada, además, una operación del bot el 2026-07-10 de 07 a 11 (P5 de más) y el cambio de Δentrada de la fila de las 08:01, por RN-032 y el saldo (o9 a o12; o12 llenada), con tu lectura de motor decisiones como evidencia.
+>    - Si no casa, PARADA, y no se retoca nada.
+>    - Ni corrida ni decisión cambian el Marcador ni el pivote: las cifras de 9 parejas y 21 de más (cuenta arrastrada) son dato y no se leen aquí.
+>
+> 2 · El supersede del CORRECT nuevo sobre fb-2026-10-04-sesion-04-c3d0c855: aceptado. Era necesario (lo mediste), y es una desviación declarada.
+>
+> 3 · Para la fila de ERRORES-RECURRENTES del cierre, una lección del consultor: una declaración de filas de ADR-0093 §4 se escribe sobre la cuenta diaria, o nombra antes los efectos del saldo (RN-032 y lotes), porque con la cuenta arrastrada quitar una operación mueve las de días siguientes. Lo aplica la próxima activación.
+>
+> Después: lo que tenías (el repaso final del informe, la CI por fix/, el revisor y la entrega).
+
+## 10. D0 con cuenta diaria (respuesta a la PARADA 2): NO CASA exactamente → PARADA 3
+
+Fila de HOLDOUT de las 14:57 antes de correr. Dos clones desechables fuera del repo, en una carpeta
+corta (`git worktree add --detach C:/cm/main main` y `C:/cm/final 130083c5`), cada uno con su
+`config/settings.local.toml` (`[rutas] data` = el `data/` real; las velas no se copian). Antes, en el
+código: `motor arnes` solo escribe su `--salida` (`cli.py`, `motor_arnes`, `salida.write_text`); lo
+que escribe en `data/` en `data/dataset.py` es de `data download`, que el arnés no usa. Desde la raíz
+de cada clon, una corrida cada vez:
+
+- «base-diaria», código de `main`: `uv run botsito motor arnes --simular --meses 2026-07
+  --diagnostico-cuenta-diaria --salida ".../data/activar-respuestas-2026-12-02/julio-base-diaria.txt"`
+  → `julio-base-diaria.DIAGNOSTICO.cuenta=diaria.txt`; 87,8 s, pico 156,2 MiB.
+- «final-diaria», sobre `130083c5`: la misma orden → `julio-final-diaria.DIAGNOSTICO.cuenta=diaria.txt`;
+  84,3 s, pico 156,5 MiB.
+- Los clones, quitados después (`git worktree remove --force`, porque llevaban su `settings.local.toml`
+  y su `.venv`, ignorados; `git worktree prune`; `git worktree list`: solo el repo).
+
+`patrones.py`, `pivote_julio.py` y `delta_julio.py` en la rama (solo leen salidas):
+
+- `pivote-julio-base-diaria.txt`: **T0 19**; P5 38; P6 en sesión 2; operaciones de más 40.
+- `pivote-julio-final-diaria.txt`: **T0 17**; P5 38; P6 en sesión 2; operaciones de más 40.
+- `delta-julio-base-final-diaria.txt`: 107 y 107 filas; 25 sesiones y 0 cambian de rn003; **2 filas
+  cambian de patrón, 0 aparecen, 0 desaparecen**:
+  - `T0 pareja -> P3 otra zona [otra entrada]`: trader, **2026-07-07**, 07-11, compra, 05:02:50Z. Lo
+    declarado.
+  - `T0 pareja -> P3 otra zona [otra entrada]`: trader, **2026-07-13**, 07-11, venta, 05:17:55Z. **No
+    declarado.**
+
+**Por qué** (sin otra corrida: `motor decisiones` no tiene la opción de la cuenta diaria, `cli.py`,
+su parser). En la base diaria, la venta del trader del 2026-07-13 a las 05:17:55Z empareja con una
+venta del bot a las 05:17:58Z (07:17:58 de Madrid; `patrones-julio-base-diaria.txt`). Con la cuenta
+arrastrada, ese día el bot no tenía ninguna orden (`patrones-julio-base.txt`: «P4 sin orden … ninguna
+operacion del bot en la sesion»; la bitácora base, sin órdenes). Las tomas no dependen de la cuenta, y
+la bitácora base del 07-13 de 07 a 11 solo tiene dos: la de las 07:00, que abre el escenario 1 y es la
+SEGUNDA de las dos tomas que solo valen con `cuenta` (`tomas-previas-base.txt`: «2026-07-13 | 07-11 |
+toma a las 07:00 | … | escenario 1 | 0 ordenes»), y la de las 09:10. Así que la venta de las 07:17:58
+nace del escenario 1, de una toma anterior a las 7: con `no_cuenta` desaparece y la pareja se pierde.
+Es el mismo mecanismo que el 07-07. La declaración no la listó porque se hizo sobre la cuenta
+arrastrada, donde ese escenario no daba orden por el freno de la cuenta: la lección 3 de la respuesta
+a la PARADA 2, medida.
+
+**Con cuenta diaria no aparece ninguna fila del bot** (tampoco la del 07-10 de la cuenta arrastrada,
+que era del saldo) y todo lo que cambia son las dos tomas de antes de las 7 que la lista de tomas ya
+nombraba. Pero no es «exactamente lo declarado» (una pareja más): por la regla de la respuesta, no se
+retoca nada.
+
+### PARADA 3 · Lo que necesito que decidas
+
+0. **Con cuenta diaria, `no_cuenta` quita dos parejas, no una: la del 07-07 (declarada) y la del
+   2026-07-13 de 07 a 11 (venta de las 05:17:55Z), que nace de la otra toma de antes de las 7 de la
+   lista; ninguna fila del bot aparece.** Opciones: (a) se acepta y se aplica la (a) de la PARADA 2:
+   `no_cuenta` se queda y el D0 dice las tres cosas (con cuenta diaria, las dos parejas de las dos
+   tomas de antes de las 7; con cuenta arrastrada, la del 07-07 más la operación del bot del 07-10
+   por RN-032); (b) se deshace el CORRECT y A-43 vuelve a `cuenta` hasta otra rama. Recomiendo (a):
+   las dos parejas que se pierden salen de las dos tomas que `tomas-previas-base.txt` nombró antes del
+   cambio, y la diferencia con lo declarado es solo que la lista de órdenes se sacó con la cuenta
+   arrastrada. Coste de (b): volver a una versión que el trader corrigió con una regla. Las dos
+   sesiones (07-07 y 07-13, de 07 a 11) quedarían como candidatas para la lámina de la retoma de
+   A-43 en R4.6, si lo decides.

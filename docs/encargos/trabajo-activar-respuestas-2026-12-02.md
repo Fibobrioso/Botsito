@@ -306,3 +306,22 @@ Copiado tal cual:
 > AÑADIDO DEL CONSULTOR (2026-12-02, 11:35), a la declaración de filas de A-43, escrito ANTES de la corrida final:
 > - Si en la corrida final aparece una orden nueva del bot en la misma sesión (2026-07-07, de 07 a 11), nacida de una toma dentro de la sesión, no es PARADA: se lista con día, sesión, hora y dirección, y se dice si es pareja. Cualquier otra fila nueva sigue siendo PARADA.
 > - En «Para la orden de cierre» y en la lista de R4.6: la sesión 2026-07-07 de 07 a 11 es la candidata para la lámina de la retoma de A-43 (el trader entró a las 07:02 y la lectura del consultor sobre la retoma la deja sin pareja). En la preparación de la sesión 9 se mira su instante en el vídeo de julio, localizado por la voz.
+
+## Respuesta del consultor a la PARADA 2 (2026-12-02, 14:50)
+
+Copiada tal cual:
+
+> RESPUESTA DEL CONSULTOR A LA PARADA 2 (2026-12-02, 14:50). Cópiala tal cual al encargo y al informe.
+>
+> 1 · Decisión 0: la (b), y con su resultado la (a). Antes de aceptar nada, aísla el efecto del parámetro:
+>    - Fila de HOLDOUT del día antes de correr (lo que se lee para calentar).
+>    - Dos corridas de julio con --diagnostico-cuenta-diaria (una cuenta por día), cada una suelta, desde la raíz y sobre código commiteado: «base-diaria» con el código de main y «final-diaria» sobre 130083c5. Sus salidas, en data/; a los anexos solo pivote y delta.
+>    - CASA si delta_julio.py entre las dos da exactamente lo declarado: la compra del trader del 2026-07-07 de 07 a 11 pierde su pareja (T0 → P3) y no aparece ninguna fila del bot, salvo lo que permite el punto 6 del añadido de las 11:35. Si casa, se aplica la (a): no_cuenta se queda, y el D0 del informe dice las dos cosas: con cuenta diaria casa exactamente; con cuenta arrastrada, además, una operación del bot el 2026-07-10 de 07 a 11 (P5 de más) y el cambio de Δentrada de la fila de las 08:01, por RN-032 y el saldo (o9 a o12; o12 llenada), con tu lectura de motor decisiones como evidencia.
+>    - Si no casa, PARADA, y no se retoca nada.
+>    - Ni corrida ni decisión cambian el Marcador ni el pivote: las cifras de 9 parejas y 21 de más (cuenta arrastrada) son dato y no se leen aquí.
+>
+> 2 · El supersede del CORRECT nuevo sobre fb-2026-10-04-sesion-04-c3d0c855: aceptado. Era necesario (lo mediste), y es una desviación declarada.
+>
+> 3 · Para la fila de ERRORES-RECURRENTES del cierre, una lección del consultor: una declaración de filas de ADR-0093 §4 se escribe sobre la cuenta diaria, o nombra antes los efectos del saldo (RN-032 y lotes), porque con la cuenta arrastrada quitar una operación mueve las de días siguientes. Lo aplica la próxima activación.
+>
+> Después: lo que tenías (el repaso final del informe, la CI por fix/, el revisor y la entrega).
