@@ -1046,6 +1046,14 @@ ambiguedades:
       ya no la corta: pide `no_corta_y_cuenta`, la vela sin cuerpo no corta la racha y su mecha
       cuenta en el nivel, LECTURA DEL CONSULTOR sobre esos tres items, sin registro ni parametro
       (el selector es del dominio); A-35 sigue ABIERTA por S-3. A-44 quedo RESUELTA en la misma rama.
+      RESPONDIDA EN PARTE el 2026-12-02 (video del trader, referido por Aleks, no literal;
+      ACTIVAR-RESPUESTAS-2026-12-02.md): hacia 1:53 traza su zona lineal de liquidez y, como no se
+      sabe que hizo el precio en esa zona en M15, en M1 para entrar tiene que desarrollarse una toma
+      con cuerpo: para entrar tiene que existir una toma de la zona lineal de M15. Trata de que
+      cuenta como toma, no de si una mecha posterior mueve el alto: no dice «siempre», no nombra la
+      vela contraria y lo de varias velas solo lo explica sobre el grafico
+      (docs/runbooks/SESION-DE-PREGUNTAS.md, una respuesta a medias no cierra nada). SIGUE ABIERTA y
+      bloqueante, sin registro ni cambio de valor; va a la sesion siguiente (R4.6) sobre una lamina.
     resuelve_en: [F19, F20]
     # PREGUNTA ANTERIOR, SUSTITUIDA PORQUE SUGERIA RESPUESTAS (2026-09-24, decision del consultor):
     # "dijiste que la liquidez de M15 se marca sobre un pivote "ya formado", no sobre las velas que
@@ -1613,6 +1621,14 @@ ambiguedades:
       (SESION-06-EXTRACCION.md §3.4, S-16), y orden_stop_punto sigue DEFAULT_AMBIGUOUS en
       ultimo_pivote_m1, lectura del consultor bajo esta ambiguedad. SIGUE ABIERTA por el 0, sin
       registro sobre ella; va a la sesion 7.
+      RESPONDIDA EN PARTE por WhatsApp el 2026-12-01 (nota de voz del trader de las 7:13,
+      audio-whatsapp-2026-12-01-0713-s3-cero-de-la-caja.ogg; literales en la version de Aleks,
+      RESPUESTAS-TRADER-2026-12-01.md): «Ahora en la pregunta S3, dónde se pone el 0 de la caja, el
+      gráfico está mal planteado» (00:00) y «tiene que [haber] una zona de control completamente
+      validada con los criterios que se han mencionado para poder entrar» (00:27). No dice donde
+      pone el 0: el dibujo no tenia una zona de control completamente validada. SIGUE ABIERTA, sin
+      registro de feedback (no hay accion para una respuesta que no elige); va a la sesion
+      siguiente (R4.6) sobre una lamina con la zona de control completamente validada.
     resuelve_en: [F20, F21]
     # NACE el 2026-09-28 (rama trabajo/preparar-a47, decision del consultor sobre
     # docs/validation/DISENO-ENTRADA-RUPTURA.md §2.5, tras docs/validation/BLOQUE-DE-LA-CAJA.md). Con el
@@ -2037,7 +2053,13 @@ ambiguedades:
       correcciones del bloque de dias de la 7a, ev-v9-000902-25db5bf5 «el sesgo es alcista
       mientras que no se mitigue, pues, con mecha o con cuerpo por debajo de esta vela»). Ninguno
       dice que alto y que bajo forman el rango nuevo; los dos que mas se acercan van de evidencia
-      abajo.
+      abajo. RESPONDIDA EN PARTE el 2026-12-02 (video del trader, 07:28, version de Aleks;
+      ACTIVAR-RESPUESTAS-2026-12-02.md): «el rango de aquí se podría pasar aquí, porque esa zona es
+      como un impulso que no ha roto por debajo para seguir buscando operaciones alcistas». Da otro
+      criterio, con un «podría» y señalando el grafico: no confirma el alto y el bajo de la vela que
+      rompe ni es una regla general. SIGUE ABIERTA y sesgo_h4_rango_nuevo sigue DEFAULT_AMBIGUOUS,
+      sin registro; va a la sesion siguiente (R4.6) sobre una H4 real, con 07:28 como «Lo que nos has
+      dicho».
     resuelve_en: [F18]
     # NACE el 2026-11-18 (rama trabajo/activar-sesion-07, ADR-0094; encargo del consultor, F1.1).
     # Clase pregunta y NO bloqueante: el bot opera con la lectura del consultor

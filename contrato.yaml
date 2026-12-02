@@ -34,7 +34,6 @@ rutas_protegidas:
   # Lo que sale de aqui en el commit que lo necesita, nunca antes (encargo, §0)
   - scripts/hoja_preguntas.py  # B.2
   - docs/runbooks/ACTIVAR-A35-A44.md  # B.3
-  - src/  # B.6
   # Lo que no se toca en ningun commit de la rama
   - src/botsito/engine/
   - tests/unit/test_cuarentena.py

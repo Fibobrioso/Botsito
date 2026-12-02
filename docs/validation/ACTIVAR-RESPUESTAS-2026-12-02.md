@@ -892,3 +892,94 @@ Trailer del commit: `Fuente: fb-2026-11-20-sesion-08-08c80619`.
 
 **Lo que no se toca**, porque A-43 sigue ABIERTA (punto 1): la guardia de «en parte», la tabla de
 `PROJECT_STATE.md`, `tests/unit/test_kit.py` y `scripts/hoja_preguntas.py`.
+
+## 8. D0 · La corrida final de julio: NO CASA → PARADA 2
+
+Sobre `130083c5` (el commit del cambio de A-43, `toma_antes_de_la_ventana = no_cuenta`), con su fila
+de HOLDOUT de las 14:22 antes de correr. Las tres órdenes de ADR-0093 §4, sueltas:
+
+- `motor arnes --simular --meses 2026-07 --salida data/activar-respuestas-2026-12-02/julio-final.txt`
+  → `TIEMPO: 84.0 s; MEMORIA: pico del proceso de 154.3 MiB`.
+- `pivote_julio.py` → `anexos/ACTIVAR-RESPUESTAS-2026-12-02/pivote-julio-final.txt`: **T0 9; P5 19
+  (17 mismo lado, 2 otro lado); P6 en sesión 2; operaciones de más 21**; P1 1, P2 8, P3 15, P4 32,
+  P7 2. **Delta contra el control (10 y 20): parejas −1, operaciones de más +1.**
+- `delta_julio.py` (base → final) → `anexos/ACTIVAR-RESPUESTAS-2026-12-02/delta-julio-base-final.txt`:
+  87 → 88 filas; 25 sesiones y 0 cambian de rn003; **2 filas cambian de patrón, 1 aparece, 0
+  desaparecen**:
+  - `T0 pareja -> P3 otra zona [otra entrada]`: trader, 2026-07-07, 07-11, compra, 05:02:50Z. **Lo
+    declarado** (punto 1): la pareja se pierde y la fila deja de ser T0.
+  - `+ P5 de mas [mismo lado]`: **bot, 2026-07-10, 07-11, compra, 07:59:02Z (09:59:02 de Madrid).
+    NO declarado**: es otro día, fuera del punto 6 del añadido de las 11:35, y contradice el punto 2
+    («ninguna fila del bot aparece»).
+  - `P2 entrada [Δentrada minima 26 puntos] -> P2 entrada [Δentrada minima 4 puntos]`: trader,
+    2026-07-10, 07-11, compra, 08:01:25Z: la misma fila del trader, con la operación nueva del bot
+    como la más cercana. Consecuencia de la anterior.
+
+**Por qué aparece** (`motor decisiones --meses 2026-07 --bitacora 2026-07-07,2026-07-10` sobre el
+código final, a `data/activar-respuestas-2026-12-02/decisiones-final/`, contra la bitácora base del
+07-10; la fila de HOLDOUT de las 14:22 lo prevé): `base: (9, 21, 0, 124, 0, 0, 0)` dos veces. En el
+07-10 de 07 a 11, las tomas, los escenarios y las órdenes o1 a o8 son los mismos en las dos corridas
+(mismas horas y precios); cambian los lotes (o1: 23,01 en la base, 23,15 en la final), porque sin la
+operación del 07-07 el saldo de la cuenta de julio es otro (la cuenta por mes). Y con ese saldo
+**RN-032** («no se abre una operación cuyo riesgo no cabe antes del límite de la firma») empieza a
+prohibir abrir a las **10:01** (08:01Z) y no a las **09:52** (07:52Z), como en la base: en ese hueco
+se colocan o9, o10 y o11 (09:56-09:58, sin llenar) y **o12** (09:59, compra, llenada a las 09:59:02),
+que es la fila nueva. No la produce la toma de antes de las 7 sino el freno de la cuenta: es el caso
+que la declaración dejaba como PARADA («si la cuenta por mes mueve un freno o un lote en un día
+posterior y eso cambia una fila»).
+
+**No se retoca nada.** El valor `no_cuenta` queda commiteado (`130083c5`), y la decisión es del
+consultor.
+
+### PARADA 2 · Lo que necesito que decidas
+
+0. **El D0 de A-43 no casa por un freno de la cuenta en otro día.** Lo declarado casa (la pareja T0
+   del 07-07 se pierde, sin filas del bot nuevas ese día), y sobra una operación del bot el 07-10 de
+   07 a 11 (09:59), que sale de RN-032 movido por el saldo. Opciones: (a) se acepta como
+   consecuencia de la cuenta por mes y se declara en el informe, con `no_cuenta` commiteado; el D0
+   queda «casa lo declarado; una fila más por RN-032 el 07-10, explicada»; (b) se acepta, pero se
+   repite la corrida con una cuenta por día (`--diagnostico-cuenta-diaria`) como diagnóstico, para
+   aislar el efecto del parámetro sin el saldo; (c) se deshace el CORRECT y A-43 vuelve a `cuenta`
+   hasta otra rama. Recomiendo (a): la toma solo quita lo declarado, y lo demás es el freno de la
+   cuenta, que ya es la causa medida de cambios así en julio (ACTIVAR-SESION-08.md, la corrida de
+   F2: RN-032 el 07-10 de 11 a 15). Coste de (b): una corrida más y su fila de HOLDOUT, sin cambiar
+   lo que se commitea. Coste de (c): volver a una versión del trader que él mismo corrigió con una
+   regla.
+
+## 9. Bloque B · A-35, A-48 y A-58: sus líneas «RESPONDIDA EN PARTE», y B.6
+
+Las tres siguen ABIERTAS, sin registro de feedback ni cambio de valor (respuesta a la PARADA 1,
+puntos 1, 2 y 4, y a la PARADA 1b, punto 2). En `ambiguedades.yaml`, al final de su `pregunta`:
+
+- **A-35**: «RESPONDIDA EN PARTE el 2026-12-02 (video del trader, referido por Aleks, no literal)»,
+  hacia 1:53: qué cuenta como toma (con cuerpo, en M1), no si una mecha posterior mueve el alto; no
+  dice «siempre», no nombra la vela contraria y lo de varias velas solo lo explica sobre el gráfico.
+  Sigue bloqueante; a R4.6 sobre una lámina.
+- **A-58**: «RESPONDIDA EN PARTE el 2026-12-02», con 07:28 en la versión de Aleks («el rango de aquí
+  se podría pasar aquí, porque esa zona es como un impulso que no ha roto por debajo para seguir
+  buscando operaciones alcistas»): otro criterio, con un «podría» y señalando el gráfico.
+  `sesgo_h4_rango_nuevo` sigue DEFAULT_AMBIGUOUS; a R4.6 sobre una H4 real, con 07:28 como «Lo que
+  nos has dicho».
+- **A-48** (B.5): «RESPONDIDA EN PARTE por WhatsApp el 2026-12-01», con los dos literales de la nota
+  de las 7:13 en la versión de Aleks (00:00 y 00:27; RESPUESTAS-TRADER-2026-12-01.md:503-504) y su
+  nota (`audio-whatsapp-2026-12-01-0713-s3-cero-de-la-caja.ogg`). Sin `fb-`.
+
+`spec docs --escribir` en el mismo commit (`docs/spec/ambiguedades.md`). `ambiguedades.yaml` no
+entra en el hash de la spec (`spec_manifest.yaml`, `cubre`): `spec_version` no se mueve. Trailer
+`Fuente:` de este commit: los ADR de cada pieza, porque no trae `fb-` ni `ev-` nuevos (respuesta a la
+PARADA 1, punto 4): **ADR-0084** (A-35), **ADR-0094** (A-58) y **ADR-0056** (A-48: la entrada con la
+ruptura, de cuyo diseño nace; `grep -l A-48 docs/adr/*.md` la nombra), y `ev-v17-001847-4e7b7c0b`,
+que cita B.6. Se comprueba con `knowledge validate` («commits con Fuente») en el `make check`.
+
+**B.6, los comentarios de domain.** El cambio de A-43 no vuelve falso ninguno (ninguno habla de esta
+toma). Los de `sesgo.py` (:14, :18, :152 y :157) y el de `tests/unit/test_sesgo_rango.py:116` dicen
+que A-58 es LECTURA DEL CONSULTOR, y lo sigue siendo: no se tocan. **`pivotes_m15.py:32` sí era
+viejo**: decía «En espejo en un BAJO (decision del consultor)», y el trader lo dijo en la sesión 6
+(`ev-v17-001847-4e7b7c0b`, «es todo igual pero al revés», tema
+`liquidez.m15.nivel_congelado_al_tomarse`, nota «S-3 (A-35; ADR-0084 §49-50, el bajo en espejo)») y
+otra vez en el vídeo (05:07, «sería al revés»). Ahora dice que lo decidió el consultor (ADR-0084) y
+después lo dijo el trader, con el ítem. **Evidencia de que solo toca el docstring**: `git diff -U0
+src/botsito/domain/pivotes_m15.py` da un solo trozo, `@@ -32 +32,3 @@`, y el docstring del módulo
+va de la línea 1 a la 49 (`grep -n '"""'`: 1 y 49); `sesgo.py`, sin cambios. Ningún test cambia por
+esto. `src/` sale de `rutas_protegidas` en este commit (`src/botsito/engine/` sigue protegido, y solo
+`pivotes_m15.py` y `sesgo.py` están en la lista blanca).

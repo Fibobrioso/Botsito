@@ -29,7 +29,9 @@ Lo que si esta documentado, y de donde sale cada cosa:
   CONSULTOR, ADR-0084). El nivel se CONGELA en cuanto una M1 lo cruza con el criterio (la toma,
   ADR-0062): asi casa con «lo tiene que pasar con cuerpo, no con mecha» de la sesion 4
   (`ev-v10-012456-9dc1d221`, que dice cuando queda TOMADO) y la identidad del pivote que guarda
-  el productor de la zona no cambia tras la toma. En espejo en un BAJO (decision del consultor).
+  el productor de la zona no cambia tras la toma. En espejo en un BAJO: lo decidio el consultor
+  (ADR-0084) y despues lo dijo el trader («es todo igual pero al revés», sesion 6,
+  `ev-v17-001847-4e7b7c0b`).
   Solo M15: los llamadores de M1 (`domain/estructura_m1.py`) no piden ninguna mecha.
 
 Lo que NO esta documentado y aqui se deja FIJO Y VISIBLE, sin decidirlo por el trader (candidatos a
