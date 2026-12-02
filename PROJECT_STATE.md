@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/activar-respuestas-2026-12-02
+main
 
 ## Current Feature
-trabajo/activar-respuestas-2026-12-02, EN CURSO: el vídeo del trader del 2026-12-02 (A-35, A-43, A-58) y pagos de G.2, deuda y FTMO (R4, NA:F). Encargo e informe: ACTIVAR-RESPUESTAS-2026-12-02.
+Ninguna abierta: trabajo/activar-respuestas-2026-12-02 cerrada en main (stable/F39x-activar-respuestas). Lo siguiente, en la Next Action (F).
 
 ## Stable Main State
-522a2b96 · merge de `trabajo/respuestas-trader-2026-12-01` (tag `stable/F39w-respuestas-trader`), sobre `stable/F39v-voz-enero-2024` (5b3343e0). Informe docs/validation/RESPUESTAS-TRADER-2026-12-01.md; el registro del cierre, al final de HISTORIA.
+73b5e705 · merge de `trabajo/activar-respuestas-2026-12-02` (tag `stable/F39x-activar-respuestas`), sobre `stable/F39w-respuestas-trader` (522a2b96). Informe docs/validation/ACTIVAR-RESPUESTAS-2026-12-02.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-522a2b96 · merge trabajo/respuestas-trader-2026-12-01: las respuestas del trader del 2026-12-01 y el modo de audio suelto · tag stable/F39w-respuestas-trader
+73b5e705 · merge trabajo/activar-respuestas-2026-12-02: el vídeo y las notas del trader del 2026-12-02 (A-43 a no_cuenta) y los pagos de G.2, deuda y FTMO · tag stable/F39x-activar-respuestas
 
 ## Tests Currently Passing
 2257 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
