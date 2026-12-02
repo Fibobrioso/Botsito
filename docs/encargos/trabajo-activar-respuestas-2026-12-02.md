@@ -325,3 +325,19 @@ Copiada tal cual:
 > 3 · Para la fila de ERRORES-RECURRENTES del cierre, una lección del consultor: una declaración de filas de ADR-0093 §4 se escribe sobre la cuenta diaria, o nombra antes los efectos del saldo (RN-032 y lotes), porque con la cuenta arrastrada quitar una operación mueve las de días siguientes. Lo aplica la próxima activación.
 >
 > Después: lo que tenías (el repaso final del informe, la CI por fix/, el revisor y la entrega).
+
+## Respuesta del consultor a la PARADA 3 (2026-12-02, 15:20)
+
+Copiada tal cual:
+
+> RESPUESTA DEL CONSULTOR A LA PARADA 3 (2026-12-02, 15:20). Cópiala tal cual al encargo y al informe.
+>
+> 1 · Decisión 0: la (a). no_cuenta se queda. Con cuenta diaria, el cambio quita exactamente las operaciones que nacen de las dos tomas anteriores a ventana_inicio que la lista de antes del cambio ya nombraba, y nada más: casa con la declaración por su regla, aunque no con su lista, que se sacó con la cuenta arrastrada (la lección del punto 3 de mi respuesta a la PARADA 2). El D0 del informe dice las tres cosas que propones, con los dos deltas en los anexos.
+>
+> 2 · Por qué no se deshace: las dos parejas que se pierden (2026-07-07 y 2026-07-13, de 07 a 11) son operaciones del trader, y eso es una contradicción entre su regla dicha y su práctica. Pero el delta no elige nada (ADR-0093 §4): la regla entró por sus palabras, y la contradicción se resuelve preguntándole a él, no con el resultado de julio.
+>
+> 3 · Las dos sesiones, 2026-07-07 y 2026-07-13 de 07 a 11, son las candidatas para la lámina de A-43 en la sesión 9, en «Para la orden de cierre» y en R4.6, con esta nota del consultor: la hipótesis es que, para el trader, lo de antes de las 7 fue una mecha y no una toma (S-1 del vídeo hacia 1:53, referido por Aleks: la toma en M1 tiene que ser con cuerpo), así que A-43 y A-35 pueden ser la misma duda y se preguntan juntas sobre esos dos días. En la preparación se mira en el vídeo de julio, por instantes localizados por la voz, qué hizo el precio antes de las 7 y qué tomó él.
+>
+> 4 · Para la orden de cierre: la F dice que toma_antes_de_la_ventana pasó a no_cuenta por palabras del trader y que eso le quita dos parejas en julio (con cuenta diaria), que van a la sesión 9 como contradicción entre lo dicho y lo hecho.
+>
+> Después: el repaso final del informe, la CI por fix/, el revisor y la entrega.

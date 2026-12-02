@@ -18,6 +18,14 @@ con los CR quitados) se quedan en `data/activar-respuestas-2026-12-02/`, fuera d
   aparezcan o desaparezcan.
 - Las de la etiqueta `final` (sobre el último commit con spec del bloque B), cuando se corran, con
   el mismo nombre y su etiqueta.
+- `pivote-julio-final.txt` y `delta-julio-base-final.txt`: la corrida final sobre `130083c5` (cuenta
+  arrastrada) frente a la base. `pivote-julio-base-diaria.txt`, `pivote-julio-final-diaria.txt` y
+  `delta-julio-base-final-diaria.txt`: las dos corridas con `--diagnostico-cuenta-diaria`
+  (respuesta del consultor a la PARADA 2), «base-diaria» con el código de `main` y «final-diaria»
+  sobre `130083c5`, cada una en un clon desechable.
+- `simular_cierre.py` y su salida `simular-cierre.txt`: las líneas preparadas para la orden de
+  cierre, aplicadas en memoria y comprobadas con `tests/unit/test_hoja_de_ruta.py` (a a d) y
+  `tests/unit/test_project_state.py`; no escribe en el repo.
 - `tomas_previas.py` y su salida `tomas-previas-base.txt`: corre `motor decisiones --meses 2026-07`
   sobre el código del repo, observando en tiempo de ejecución (sin cambiar lo que devuelve ni tocar
   `src/`) el predicado `la_toma_es_de_la_sesion`, y lista las ÓRDENES del bot cuyo escenario nace de

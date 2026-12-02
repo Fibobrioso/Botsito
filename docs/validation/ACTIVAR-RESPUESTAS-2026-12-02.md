@@ -1062,3 +1062,278 @@ retoca nada.
    arrastrada. Coste de (b): volver a una versión que el trader corrigió con una regla. Las dos
    sesiones (07-07 y 07-13, de 07 a 11) quedarían como candidatas para la lámina de la retoma de
    A-43 en R4.6, si lo decides.
+
+## Respuesta del consultor a la PARADA 3 (2026-12-02, 15:20)
+
+Copiada tal cual:
+
+> RESPUESTA DEL CONSULTOR A LA PARADA 3 (2026-12-02, 15:20). Cópiala tal cual al encargo y al informe.
+>
+> 1 · Decisión 0: la (a). no_cuenta se queda. Con cuenta diaria, el cambio quita exactamente las operaciones que nacen de las dos tomas anteriores a ventana_inicio que la lista de antes del cambio ya nombraba, y nada más: casa con la declaración por su regla, aunque no con su lista, que se sacó con la cuenta arrastrada (la lección del punto 3 de mi respuesta a la PARADA 2). El D0 del informe dice las tres cosas que propones, con los dos deltas en los anexos.
+>
+> 2 · Por qué no se deshace: las dos parejas que se pierden (2026-07-07 y 2026-07-13, de 07 a 11) son operaciones del trader, y eso es una contradicción entre su regla dicha y su práctica. Pero el delta no elige nada (ADR-0093 §4): la regla entró por sus palabras, y la contradicción se resuelve preguntándole a él, no con el resultado de julio.
+>
+> 3 · Las dos sesiones, 2026-07-07 y 2026-07-13 de 07 a 11, son las candidatas para la lámina de A-43 en la sesión 9, en «Para la orden de cierre» y en R4.6, con esta nota del consultor: la hipótesis es que, para el trader, lo de antes de las 7 fue una mecha y no una toma (S-1 del vídeo hacia 1:53, referido por Aleks: la toma en M1 tiene que ser con cuerpo), así que A-43 y A-35 pueden ser la misma duda y se preguntan juntas sobre esos dos días. En la preparación se mira en el vídeo de julio, por instantes localizados por la voz, qué hizo el precio antes de las 7 y qué tomó él.
+>
+> 4 · Para la orden de cierre: la F dice que toma_antes_de_la_ventana pasó a no_cuenta por palabras del trader y que eso le quita dos parejas en julio (con cuenta diaria), que van a la sesión 9 como contradicción entre lo dicho y lo hecho.
+>
+> Después: el repaso final del informe, la CI por fix/, el revisor y la entrega.
+
+## 11. C.4 · La J, como decisión de proceso del consultor (2026-12-02)
+
+Sin tocar código: `kit hoja`, `src/botsito/cases/hoja_docx.py` y `knowledge/cases/kit/` no cambian
+(`git diff --stat main...HEAD`: no aparecen). La decisión, para el cierre: **`kit hoja` y la hoja
+Word del kit quedan solo para el paquete congelado de la sesión 1; las sesiones se preparan con
+`PREGUNTAS-*.md`, el PDF del consultor y las láminas** (ADR-0093, y D1 de la preparación de la 7).
+La evidencia es la de 0.0.21 (con sus tres matices): `bloque_pregunta`
+(`src/botsito/cases/hoja_docx.py:373-380`) exige una entrada de `knowledge/cases/kit/contexto_preguntas.yaml`
+por pregunta y ese yaml solo trae las claves A-1 a A-12, ninguna de las abiertas de hoy; su `cierre`
+(:488-489) lleva «(pregunta P-03)» y «Las tres preguntas bloqueantes» a mano; y la causa escrita de
+la J es `numero_de_pregunta(preguntas, ANCLAJE_H4)`, que busca una pregunta de A-9
+(`CASES-REJILLA.md:542-545`).
+
+**Quién cita la J** (`grep -rn 'NA:J'` en `docs/plan`, `PROJECT_STATE.md` y `docs/runbooks`, y de
+«(J,» en la hoja): `PROJECT_STATE.md:36` (la entrada), y en G.2 de la hoja de ruta su `Refs`
+(:810, `NA:J`), su «Qué es» (:811-812, «`kit hoja` roto para un paquete nuevo (J, antes de la
+próxima sesión que etiquete días)») y su «Depende de» (:843, «nada (J, …)»). Ninguna otra entrada de
+la Next Action depende de la J. HISTORIA ya trae «# Next Action HECHA · J» de su vida anterior
+(:6463, letra reutilizada): el registro nuevo va al final, detrás del último Archivo en que estaba
+viva (el 92, de esta rama).
+
+**Comprobado sobre copias** (`anexos/ACTIVAR-RESPUESTAS-2026-12-02/simular_cierre.py`, salida en
+`simular-cierre.txt`): con la J fuera de la Next Action, su registro al final de HISTORIA y G.2 sin
+`NA:J` ni «(J, …)» en sus tres sitios, `problemas_a` a `problemas_d` de `tests/unit/test_hoja_de_ruta.py`
+dan `[]`, la J no está viva y `letras_registradas_tras_su_ultima_vida` la incluye.
+
+## 12. El D0, resuelto (respuesta a la PARADA 3)
+
+`no_cuenta` se queda. El D0 de A-43 dice tres cosas, con los dos deltas en los anexos:
+
+1. **Con cuenta diaria** (`delta-julio-base-final-diaria.txt`): el cambio quita exactamente las
+   operaciones que nacen de las dos tomas anteriores a `ventana_inicio` que la lista de antes del
+   cambio ya nombraba (`tomas-previas-base.txt`), y nada más: se pierden las parejas del trader del
+   **2026-07-07** (compra, 05:02:50Z) y del **2026-07-13** (venta, 05:17:55Z), las dos de 07 a 11
+   (T0 de 19 a 17); ninguna fila del bot aparece ni desaparece; ninguna sesión cambia de rn003. Casa
+   con la declaración por su regla, no con su lista, que se sacó con la cuenta arrastrada (la
+   lección del punto 3 de la respuesta a la PARADA 2).
+2. **Con cuenta arrastrada** (`delta-julio-base-final.txt`): se pierde la pareja del 07-07 (T0 de
+   10 a 9); la del 07-13 no existía, porque ese día el freno de la cuenta no dejaba poner ninguna
+   orden.
+3. **Y además, con cuenta arrastrada**, una operación del bot el **2026-07-10 de 07 a 11** (compra,
+   09:59:02 de Madrid, P5 de más) y el cambio de Δentrada (26 → 4 puntos) de la fila del trader de
+   las 08:01 de ese día, por **RN-032** y el saldo: sin la operación del 07-07 el saldo de julio es
+   otro, los lotes cambian y RN-032 empieza a prohibir a las 10:01 y no a las 09:52, y en ese hueco
+   se colocan o9 a o12 y se llena o12 (`motor decisiones`, §8).
+
+Las cifras de 9 parejas y 21 de más (cuenta arrastrada) y de 17 y 40 (cuenta diaria) son dato: no se
+leen aquí, y ni el Marcador ni el pivote cambian (respuesta a la PARADA 2, punto 1). Las dos parejas
+que se pierden son operaciones del trader: una contradicción entre su regla dicha y su práctica, que
+no se resuelve con el delta (ADR-0093 §4) sino preguntándole (respuesta a la PARADA 3, puntos 2 y 3).
+Las dos sesiones, **2026-07-07 y 2026-07-13 de 07 a 11**, son las candidatas para la lámina de A-43
+en la sesión 9, con la nota del consultor (lo de antes de las 7 pudo ser, para el trader, una mecha y
+no una toma, así que A-43 y A-35 pueden ser la misma duda).
+
+## 13. Las desviaciones, todas declaradas
+
+1. **El margen de PROJECT_STATE** era de 189 bytes tras abrir, no de unos 10 (0.0, «Fuera de la
+   0.0»). Ninguna línea nueva entró en la rama: sigue en 24 811 bytes.
+2. **El control de D0 contra RECORRIDA-3** y no contra RECORRIDA-2 («OK: 14 y 39»): desviación
+   del recuadro de ADR-0093 §4 que declaraba el propio encargo (B.7). Reproduce, y con `--meses`,
+   que nadie había medido contra RECORRIDA-3.
+3. **La primera copia del CSV del mapa** se hizo antes del primer `make check` y se sacó del árbol
+   para no romper su sello; se rehízo con `cp -n` en el commit de C.1.
+4. **`ffprobe` sobre los tres `.ogg`** lo negó la guardia («no es un contenedor de video
+   reconocido», la misma negativa que G.9 ya recoge); lo lanzó Aleks con «!». No se rodeó.
+5. **0.0.14 se midió dos veces**: la guardia negó un guion con `glob` sobre la raíz, se rehízo con
+   rutas literales y se volvió a medir con el código del test de `main`; aceptado (respuesta a la
+   PARADA 1b, punto 0).
+6. **Los tres audios se transcribieron antes de su fila de HOLDOUT** (hacia las 10:15; la fila,
+   a las 10:23), sin leer nada de lo escrito; las filtradas se leyeron después. La fila lo dice.
+7. **Dos `make check` se pararon** (TaskStop, sin procesos sueltos: `tasklist`) para meter en el
+   mismo commit los añadidos del consultor de las 11:10 y las 11:35, que tenían que ir antes de la
+   corrida final.
+8. **La fila de HOLDOUT de las 11:16 se amplió antes de repetir la corrida** con el guion del
+   anexo (añadido de las 11:10); misma exposición.
+9. **El registro de A-43** se archivó en la sesión 8 con `--medio audio` (B.1 decía `video`; la
+   respuesta a la PARADA 1b manda `audio`), sin la hora de escucha (Aleks no la dio), con el texto de
+   la filtrada (Aleks no lo corrigió y dijo su sentido) y con `--supersede` al CORRECT de la sesión 4
+   (medido: sin él, `feedback apply` de la sesión 4 devolvía `cuenta`; aceptado, respuesta a la
+   PARADA 2, punto 2). Un primer registro sin `supersede` se borró antes de commitear.
+10. **El CORRECT sin «(2) NO y siempre»** y **con A-43 ABIERTA**: desviaciones del consultor
+    (respuesta a la PARADA 1b, punto 1), con el precedente de `fb-2026-10-04-sesion-04-c3d0c855`.
+11. **Sin `fb-` para A-35, A-48 y A-58** (y para las notas del 2026-12-01): la desviación de B.1
+    sobre la herencia de 0.0.22, con lo que decidió el consultor (ninguna lleva `fb-`).
+12. **Las horas de envío de los WhatsApp** del 2026-12-01 y del 2026-12-02 no se registran (Aleks no
+    las dio; respuesta a la PARADA 1b, punto 3).
+13. **La corrida final de D0 se hizo sobre `130083c5`**, el commit del cambio (respuesta a la PARADA
+    1b, punto 1). El encargo (B.7) decía «el último commit con spec del bloque B», que es `b036cd52`:
+    ese commit solo cambia textos de `ambiguedades.yaml` (fuera del hash de la spec) y un docstring de
+    domain, así que el motor corre igual. Y el D0 no casó con lo declarado: PARADAS 2 y 3, resueltas
+    por el consultor (§12).
+14. **Las FAQ de FTMO se abrieron con un subagente de lectura web**, la única herramienta web de la
+    sesión (C.2).
+15. **El informe va en orden cronológico**: C.2, C.3 y C.5 quedaron detrás de la respuesta a la
+    PARADA 1b, y A.5 y B detrás de C. Cada sección lleva su letra.
+16. **La guardia de «en parte» (B.4), la tabla de PROJECT_STATE, `test_kit.py` (salvo el docstring de
+    C.3), `hoja_preguntas.py` y la NOTA de ACTIVAR-A35-A44.md no se tocan**: ninguna ambigüedad se
+    cerró (respuestas a las PARADAS 1 y 1b).
+
+## 14. Los tests que cambian de sentido, con el código de `main` y con el de la rama
+
+Uno: `tests/unit/test_escenarios_por_sesion.py::test_la_toma_antes_de_la_ventana_la_decide_el_parametro`
+(y `:52`, lo que sustituye su ayudante). En un clon `--detach` de `main` en `C:\cm\main`, con el
+fichero de la rama copiado encima, `uv run pytest tests/unit/test_escenarios_por_sesion.py -q -k
+"toma_antes_de_la_ventana"` → **FAILED** (el registro de `main` trae `valor: cuenta` y el ayudante ya
+no lo encuentra: `AssertionError` en `:67`); en la rama, la misma orden → **1 passed**. El clon se
+quitó (`git worktree remove --force`, por su `.venv` ignorado). Ningún otro test cambió: el de
+`test_kit.py` es solo el docstring (C.3).
+
+## 15. El encargo, punto por punto
+
+| # | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| 1 | §0 Base: main en c8347551, CI 46757239892 en verde, sin otra rama | Hecho | §0 |
+| 2 | §0 Apertura con abrir-rama: encargo, contrato, Archivo 92 | Hecho | `1679b848` |
+| 3 | §0 Contrato de riesgo alto, lista blanca, lo protegido sale en su commit | Hecho | `contrato.yaml`; cada commit lo dice |
+| 4 | §0 Ninguna línea nueva en PROJECT_STATE | Hecho | 24 811 bytes desde la apertura |
+| 5 | §1 El motor no cambia; domain solo comentarios | Hecho | §9 (B.6): un trozo de docstring |
+| 6 | §1 A-13, A-48, A-53 y A-59 sin estado ni valor (A-48 solo su línea) | Hecho | `ambiguedades.yaml` |
+| 7 | §1 Ni láminas, ni `transcribir_sesion.py`, ni SESION_EN_CURSO | Hecho | diff |
+| 8 | §1 Nada de julio de 2024 ni del recuadro de enero; el literal del aspa en ningún fichero | Hecho | el año es 2026 (Aleks); la sesión no conoce ese literal (no abrió la captura) y lo único nuevo del trader son el vídeo y las tres notas, sin resultados |
+| 9 | §1 El vídeo de mapeo sin abrir; PIVOTES, PREREGISTRO, criterio_fidelidad, Marcador, pivote | Hecho | diff |
+| 10 | §1 La Next Action, la Technical Debt y la hoja de ruta, solo preparadas | Hecho | §16 y `simular_cierre.py` |
+| 11 | 0.0 Las 22 afirmaciones, con recuento | Hecho | §0.0: 18/4/0 |
+| 12 | 0.1 La fila de HOLDOUT antes del primer make check | Hecho | fila de las 09:12 |
+| 13 | 0.2 Herencias | Hecho | §1, 0.2 |
+| 14 | 0.3 A-43 en el motor, con un sintético | Hecho | §1, 0.3 |
+| 15 | 0.4 La guardia de «en parte» y el cambio mínimo | Hecho (no aplicado: A-43 sigue abierta) | §1, 0.4 |
+| 16 | 0.5 Tiempo y memoria | Hecho | §1, 0.5 |
+| 17 | A.1 a A.4 y la PARADA 1 | Hecho | §2 |
+| 18 | A.5 El vídeo en el corpus, clon, diff, `corpus check` | Hecho | §6, `38cca81e` |
+| 19 | Respuesta 1: A.1' a A.5' y la PARADA 1b | Hecho | §3, §6 |
+| 20 | B.1 Registro de feedback de A-43 | Hecho de otra forma | §7; desviaciones 9-11 |
+| 21 | B.2 Los cinco sitios | No aplica: ninguna ambigüedad se cerró | §7 y §9 |
+| 22 | B.3 Recuadros de ADR | Hecho para ADR-0062; los demás no cambian (ninguna se cierra) | §7 |
+| 23 | B.4 La guardia de «en parte» | No aplica: A-43 sigue ABIERTA | respuesta a la PARADA 1b |
+| 24 | B.5 A-48, «RESPONDIDA EN PARTE» | Hecho | §9 |
+| 25 | B.6 Docstrings de domain | Hecho | §9 |
+| 26 | B.7 D0: control, filas declaradas, final | Hecho, con PARADAS 2 y 3 | §1 B.7, §5, §8, §10, §12 |
+| 27 | C.1 El mapa del Escritorio | Hecho | §4 C.1, `792c4f91` |
+| 28 | C.2 FTMO-REGLAS, recuadro | Hecho | §4 C.2, `03bd417e` |
+| 29 | C.3 El docstring de test_kit.py | Hecho | §4 C.3, `1f59bcf1` |
+| 30 | C.4 La J | Hecho (en el informe, para el cierre) | §11 |
+| 31 | C.5 Los correos de FTMO | Hecho | §4 C.5, `03b8e615` |
+| 32 | §6 Para la orden de cierre, comprobado sobre copias | Hecho | §16 |
+| 33 | §7 Informe, CI por fix/, revisor, frase final | Hecho | §17 y el informe del revisor |
+| 34 | Respuestas a las PARADAS 2 y 3 | Hecho | §10, §12 |
+| 35 | Añadidos de las 11:10 y las 11:35 | Hecho | §5, `filas-declaradas-a43.txt` |
+
+## 16. Los comandos, tal como se ejecutaron (los que producen algo que el informe cita)
+
+Desde la raíz del repo salvo que se diga otra cosa; cada uno en su propia llamada.
+
+```
+gh run view 46757239892 --json headSha,status,conclusion,headBranch
+sha256sum "/c/Users/USER/Desktop/respuestas-trader-2026-12-02/2026-12-02 14-16-54.mp4"
+ffprobe -v error -show_entries format=duration,size,format_name:stream=codec_type,codec_name,duration -of default=noprint_wrappers=1 "/c/Users/USER/Desktop/respuestas-trader-2026-12-02/2026-12-02 14-16-54.mp4"
+uv run python scripts/transcribir_sesion.py --audio "C:\Users\USER\Desktop\respuestas-trader-2026-12-02\2026-12-02 14-16-54.mp4" --suelto
+uv run python scripts/transcribir_sesion.py --audio "C:\Users\USER\Desktop\respuestas-trader-2026-12-02\WhatsApp Ptt 2026-12-02 at 10.10.06 AM.ogg" --suelto   (y 10.11.00 y 10.11.15)
+! ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "C:\Users\USER\Desktop\respuestas-trader-2026-12-02\WhatsApp Ptt 2026-12-02 at 10.10.06 AM.ogg"   (Aleks; y los otros dos)
+uv run python -c "from tests.unit.test_en_parte_no_se_cierra import EXTRACCIONES, solo_en_parte; ..."
+uv run python -m pytest "<carpeta de trabajo>/test_a43_sintetico.py" -q -s -p no:cacheprovider
+uv run botsito motor arnes --simular --meses 2026-07 --salida data/activar-respuestas-2026-12-02/julio-base.txt
+uv run python docs/validation/anexos/RECORRIDA-CONSTRUCCION-2/patrones.py data/activar-respuestas-2026-12-02/julio-base.txt --filas > data/activar-respuestas-2026-12-02/patrones-julio-base.txt
+uv run python docs/validation/anexos/PREPARACION-SESION-7/pivote_julio.py data/activar-respuestas-2026-12-02/patrones-julio-base.txt
+uv run python docs/validation/anexos/ACTIVAR-SESION-07/delta_julio.py <patrones base> <patrones nuevo> <arnés base> <arnés nuevo>
+uv run python docs/validation/anexos/ACTIVAR-RESPUESTAS-2026-12-02/tomas_previas.py data/activar-respuestas-2026-12-02/decisiones-base <los 13 días de julio>
+uv run botsito motor arnes --simular --meses 2026-07 --salida data/activar-respuestas-2026-12-02/julio-final.txt
+uv run botsito motor decisiones --carpeta data/activar-respuestas-2026-12-02/decisiones-final --meses 2026-07 --bitacora 2026-07-07,2026-07-10
+(en C:\cm\main y C:\cm\final) uv run botsito motor arnes --simular --meses 2026-07 --diagnostico-cuenta-diaria --salida ".../data/activar-respuestas-2026-12-02/julio-<base|final>-diaria.txt"
+cp -n "<original del Escritorio>" "corpus/Estrategia del trader/Material adicional de su operativa/Mensajes del trader/<nombre>"   (cuatro)
+uv run botsito --repo <clon> corpus inventory ; uv run botsito corpus inventory ; uv run botsito corpus check --hashes
+uv run botsito feedback new --sesion 2026-11-20-sesion-08 --fecha 2026-11-20 --medio audio --grabacion "Material adicional de su operativa/Mensajes del trader/audio-whatsapp-2026-12-02-1010-a43.ogg" --t0 0:00:00 --t1 0:00:31 --objetivo-tipo parametro --objetivo-id toma_antes_de_la_ventana --accion CORRECT --respuesta "…" --valor no_cuenta --registrado-por "…" --recibido-el 2026-12-02 --procedencia trader_grabado --supersede fb-2026-10-04-sesion-04-c3d0c855 --notas "…"
+uv run botsito feedback apply --sesion 2026-11-20-sesion-08 --check ; uv run botsito feedback apply --sesion 2026-11-20-sesion-08
+uv run botsito spec manifest --escribir ; uv run botsito spec docs --escribir ; uv run botsito spec check
+uv run python -B docs/validation/anexos/ACTIVAR-RESPUESTAS-2026-12-02/simular_cierre.py
+make check > make-check.log 2>&1   (uno por commit)
+```
+
+Los `make check` de la rama: todos en verde, 3853 passed y 6 xfailed, con su `SELLO` y un pico de
+entre 574 y 584 MiB en `test`.
+
+## 17. Para la orden de cierre (preparado, sin aplicar)
+
+Comprobado sobre copias con `anexos/ACTIVAR-RESPUESTAS-2026-12-02/simular_cierre.py` (salida en
+`simular-cierre.txt`): `problemas_a` a `problemas_d` de `tests/unit/test_hoja_de_ruta.py` dan `[]`;
+letras vivas A D F G I M N Q (la J fuera, la F viva); la J registrada tras su última vida; y
+PROJECT_STATE del cierre, con las cabeceras del ritual (sha de relleno), **24 753 bytes**, que caben
+en 25 000 (la rama: 24 811). Lo que simula, y es lo que se propone:
+
+- **La F** (de 1852 a 2214 bytes): «A-35, A-43 y A-58, contestadas por WhatsApp (…), a activar;
+  A-48, a la sesión siguiente.» pasa a «A-35, A-43, A-48 y A-58, activadas el 2026-12-02
+  (ACTIVAR-RESPUESTAS-2026-12-02.md): toma_antes_de_la_ventana pasó a no_cuenta por palabras del
+  trader y le quita dos parejas en julio con cuenta diaria (07-07 y 07-13, de 07 a 11), que van a la
+  sesión 9 como contradicción entre lo dicho y lo hecho; A-43, abierta solo por la retoma; A-35, A-48
+  y A-58, a la sesión 9. Lo siguiente: la rama que prepara la sesión 9 (R4.6), que paga la deuda de
+  las láminas y no graba hasta R4.7.» (respuesta a la PARADA 1b, punto 5, y a la PARADA 3, punto 4).
+- **La J sale** de la Next Action (210 bytes), y al final de HISTORIA, detrás del Archivo 92, el
+  bloque «# Next Action HECHA · J · sale de PROJECT_STATE.md en trabajo/activar-respuestas-2026-12-02
+  (2026-12-02)» con su texto literal y la decisión de C.4 (§11).
+- **Technical Debt**: sale «tests/unit/test_kit.py:706-707 (docstring de _autorizar) …» (C.3; 189
+  bytes); la de A-35 **no sale** (A-35 sigue ABIERTA): pasa a «A-35, ABIERTA y bloqueante: respondida
+  en parte el 2026-12-01 y el 2026-12-02; a la sesión 9 (R4.6).». **Una deuda nueva de esta rama**:
+  `motor decisiones` no admite `--diagnostico-cuenta-diaria`, así que una fila de la corrida diaria
+  se explica sin bitácora (§10). Destino propuesto: G.2 de la hoja de ruta (no PROJECT_STATE, por los
+  bytes); si va a PROJECT_STATE, son unos 170 bytes y caben (24 753 + 170).
+- **La hoja de ruta**: G.2 pierde `NA:J` de su `Refs`, «`kit hoja` roto para un paquete nuevo (J,
+  antes de la próxima sesión que etiquete días)» de su «Qué es» y «(J, …)» de su «Depende de»
+  («nada.»). **R4.6**: «A-43, A-48 y A-58, contestadas por WhatsApp el 2026-12-01 (…); A-43 sale de
+  la lista si la activación la resuelve.» pasa a decir que las cuatro se activaron en lo que contestó
+  el trader, que `toma_antes_de_la_ventana` pasó a `no_cuenta` y que **ninguna sale de la lista**:
+  A-43 solo por la retoma, junto con A-35 (la hipótesis del consultor: lo de antes de las 7 fue una
+  mecha y no una toma), sobre las sesiones **2026-07-07 y 2026-07-13 de 07 a 11** (que pierden su
+  pareja con `no_cuenta`; en la preparación se mira en el vídeo de julio, por instantes localizados
+  por la voz, qué hizo el precio antes de las 7 y qué tomó él); A-58 sobre una H4 real, con 07:28 como
+  «Lo que nos has dicho»; A-48 reformulada sobre una lámina con la zona de control completamente
+  validada. **A.2** y **A.5**: la espera de FTMO («respuesta pendiente, y la medida de F17 no se lanza
+  sin ella»; «no se lanza hasta que FTMO conteste el correo del 2026-11-26») pasa a decir que FTMO
+  contestó el 2026-11-27 y el 2026-12-02, con la remisión a «Correos de FTMO del 26-nov al 2-dic», que
+  la medida de las órdenes stop no se corre (decisión del 2026-11-27), que F17 de solo lectura sigue
+  y que R17 queda como riesgo para el ADR de C. R4.7 no tiene esa frase (0.0, herencia 3).
+  `docs/runbooks/F17-ORDENES.md` no se toca (respuesta a la PARADA 1, punto 7).
+- **G.9** (las guardias y el README de feedback) y **la deuda de las láminas** (`PROJECT_STATE.md:158`)
+  no son de esta rama: siguen igual (0.2). Esta rama suma a G.9, como dato, otra negativa de `ffprobe`
+  sobre `.ogg` (desviación 4).
+- **Para el registro de HISTORIA, la línea del mapa**: «El mapa del Escritorio del 2026-12-01 (53
+  elementos movidos a `Desktop\Bot v3 - archivo\` y `Desktop\2026-II UP\`, 10 330 ficheros
+  verificados) está en `docs/validation/anexos/ACTIVAR-RESPUESTAS-2026-12-02/MAPA-ESCRITORIO-2026-12-01.csv`:
+  una ruta del Escritorio citada en un documento anterior se busca en su columna `ruta_vieja`.»
+- **Para la fila de ERRORES-RECURRENTES** (la escribe `cerrar-rama`): (a) error del consultor: dar
+  por bueno en el chat del 2026-12-01 «A-35 resuelve con matiz, A-43 resuelve» sin contrastarlo con
+  lo pre-registrado, con SESION-DE-PREGUNTAS ni con la 7a; (b) error del consultor: «PROJECT_STATE a
+  unos 10 bytes del tope», cuando eran 189; (c) lección del consultor: una declaración de filas de
+  ADR-0093 §4 se escribe sobre la cuenta diaria, o nombra antes los efectos del saldo (RN-032 y
+  lotes), porque con la cuenta arrastrada quitar una operación mueve las de días siguientes (aquí:
+  la fila del 07-10 apareció y la pareja del 07-13 no se declaró); (d) de la sesión: un CORRECT
+  nuevo sobre un parámetro que ya tiene un CORRECT de otra sesión necesita `supersede`, o `feedback
+  apply` de la sesión vieja devuelve el valor viejo (medido); (e) de la sesión: `motor decisiones`
+  no tiene la cuenta diaria (la deuda nueva de arriba).
+- El encargo de la sesión 9 hereda: S-1 (A-35) y A-43 juntas sobre el 07-07 y el 07-13; S-4 (A-58)
+  con 07:28; A-48 con la zona de control validada.
+
+## Estado
+
+Rama lista para revisión, NO cerrada. (Lo escribe el último commit, tras la CI y el revisor.)
+
+## 18. Tabla final de veredictos
+
+Con las columnas de una extracción. Es la ÚLTIMA sección de este informe con «Tabla» en el título:
+ni el informe del revisor ni nada posterior lleva esa palabra en un título (B.4). La guardia de «en
+parte» no lee este informe (no se tocó: A-43 sigue ABIERTA).
+
+| Código | Ambigüedad | Tramo | Propuesta |
+|---|---|---|---|
+| S-1 (vídeo del 2026-12-02) | A-35 | 01:15-05:10 (1:53, referido por Aleks) | en parte: sin «siempre», sin la vela contraria, varias velas solo sobre el gráfico; SIGUE ABIERTA y bloqueante, sin `fb-` |
+| S-4 (vídeo del 2026-12-02) | A-58 | 05:14-08:11 (07:28) | en parte: otro criterio con un «podría»; SIGUE ABIERTA, DEFAULT_AMBIGUOUS, sin `fb-` |
+| A-43 (vídeo y notas del 2026-12-02) | A-43 | 08:11-11:58 (11:05); notas de las 10:10 y las 10:11 | en parte: `toma_antes_de_la_ventana` → `no_cuenta` (CORRECT, `fb-2026-11-20-sesion-08-08c80619`); SIGUE ABIERTA por la retoma |
+| S-3 (nota de las 7:13 del 2026-12-01) | A-48 | 00:00-00:27 | en parte: no dice dónde pone el 0; SIGUE ABIERTA, sin `fb-` |
