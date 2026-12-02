@@ -32,8 +32,6 @@ rutas_permitidas:
   - docs/validation/RESPUESTAS-FTMO.md  # solo un recuadro de remision (C.5, añadido de las 09:15)
 rutas_protegidas:
   # Lo que sale de aqui en el commit que lo necesita, nunca antes (encargo, §0)
-  - knowledge/corpus/fuentes.yaml  # A.5
-  - knowledge/corpus/manifest.yaml  # A.5
   - knowledge/spec/  # B
   - knowledge/feedback/  # B.1
   - docs/spec/  # B

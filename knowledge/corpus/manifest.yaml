@@ -203,6 +203,18 @@ ficheros:
   papel: material_adicional
   ruta: Material adicional de su operativa/Mensajes del trader/audio-whatsapp-2026-12-01-0848-mensaje-1-grabar-dias.ogg
   sha256: 9f7403abffde68432940dfe857fb8d46ac5251948fffc73e72eca0f5c7402f13
+- bytes: 79701
+  papel: material_adicional
+  ruta: Material adicional de su operativa/Mensajes del trader/audio-whatsapp-2026-12-02-1010-a43.ogg
+  sha256: 0992d4ea852148e89e7a91fd1defffa4c2286b714e60d8173aa45b8b5e53ac7d
+- bytes: 33840
+  papel: material_adicional
+  ruta: Material adicional de su operativa/Mensajes del trader/audio-whatsapp-2026-12-02-1011-2-a43.ogg
+  sha256: df3ec8841584ca899dbb59ae1a552c710661df2159f1932a4145183de3c7be08
+- bytes: 73124
+  papel: material_adicional
+  ruta: Material adicional de su operativa/Mensajes del trader/audio-whatsapp-2026-12-02-1011-a43.ogg
+  sha256: 04630479a638e5429e5fa0d63d5d35eca4b96f247f965d9c488074a3f1358a64
 - bytes: 128257
   papel: material_adicional
   ruta: Material adicional de su operativa/Mensajes del trader/captura-trader-configuracion-fxreplay-enero-2024.jpeg
@@ -307,6 +319,10 @@ ficheros:
   papel: material_adicional
   ruta: Material adicional de su operativa/Mensajes del trader/pdf-consultor-2026-11-30-dudas-pendientes.pdf
   sha256: 3b02ac341ffbe4b39a7fa89894246cbe3f11bcb8efbabca01731c4ca528a2307
+- bytes: 567097652
+  papel: material_adicional
+  ruta: Material adicional de su operativa/Mensajes del trader/video-whatsapp-2026-12-02-0833-respuestas.mp4
+  sha256: d8aee12c2c47ccee80437eb1128b8fd63a913da9a1e5d47d0361bf07b23901b0
 - bytes: 162226
   papel: material_adicional
   ruta: Material adicional de su operativa/WhatsApp Image 2026-09-03 at 5.55.36 PM.jpeg
@@ -2374,8 +2390,8 @@ resumen:
     bytes: 117626282
     ficheros: 477
   material_adicional:
-    bytes: 12554050
-    ficheros: 99
+    bytes: 579838367
+    ficheros: 103
   video_original:
     bytes: 109551070007
     ficheros: 23

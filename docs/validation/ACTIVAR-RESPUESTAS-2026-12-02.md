@@ -789,3 +789,39 @@ MT5 en la prueba gratuita). No cambia ningún parámetro.
 `docs/validation/RESPUESTAS-FTMO.md` gana al principio un recuadro fechado que remite aquí, con el
 cuerpo intacto; `docs/runbooks/F17-ORDENES.md` no se toca (respuesta a la PARADA 1, punto 7): dice
 que la medida no se lanza hasta que FTMO conteste, y sigue sin lanzarse por la decisión del 27-nov.
+
+## 6. A.5 y A.5' · El vídeo y los tres audios en el corpus
+
+Con los nombres que fijó el consultor (respuesta a la PARADA 1, 7, y a la PARADA 1b, 3), copiados con
+`cp -n` del Escritorio a `corpus/Estrategia del trader/Material adicional de su operativa/Mensajes del trader/`
+(la guardia no puso pegas) y vueltos a hashear con `sha256sum` en el corpus: casan los cuatro.
+
+| Original (Escritorio) | Entra como | Bytes | sha256 | Filtrada (fuera del repo), sha256 |
+|---|---|---|---|---|
+| `2026-12-02 14-16-54.mp4` | `video-whatsapp-2026-12-02-0833-respuestas.mp4` | 567 097 652 | `d8aee12c2c47ccee80437eb1128b8fd63a913da9a1e5d47d0361bf07b23901b0` | `e0a632aae8098f13f56980875dc7514ab53cf987c061b33ddd3256ec4c4b97d7` |
+| `WhatsApp Ptt 2026-12-02 at 10.10.06 AM.ogg` | `audio-whatsapp-2026-12-02-1010-a43.ogg` | 79 701 | `0992d4ea852148e89e7a91fd1defffa4c2286b714e60d8173aa45b8b5e53ac7d` | `2fa6219c9071857cd349d2d824ee249d59e42d3f9b58e27f3a34bc0d1a740f72` |
+| `WhatsApp Ptt 2026-12-02 at 10.11.00 AM.ogg` | `audio-whatsapp-2026-12-02-1011-a43.ogg` | 73 124 | `04630479a638e5429e5fa0d63d5d35eca4b96f247f965d9c488074a3f1358a64` | `e91bf0f366c0b644e7db38dd65033a7aaa00ea10c5c70d97f8ec68767d9d21e6` |
+| `WhatsApp Ptt 2026-12-02 at 10.11.15 AM.ogg` | `audio-whatsapp-2026-12-02-1011-2-a43.ogg` | 33 840 | `df3ec8841584ca899dbb59ae1a552c710661df2159f1932a4145183de3c7be08` | `6ada12ec2d596091e8072672f67b9edbe663873ff1f15cf6cc6f48da56494ffe` |
+
+**El inventario, primero en un clon desechable** (la vía de RESPUESTAS-TRADER-2026-12-01, D2):
+`git worktree add --detach` en la carpeta de trabajo de la sesión, en `03b8e615`, con su
+`fuentes.yaml` cambiado (Edit) a la raíz absoluta del corpus; `uv run botsito --repo <clon> corpus
+inventory`: «OK: manifiesto escrito · heredado_v2: 477 ficheros, 117,626,282 bytes ·
+material_adicional: 103 ficheros, 579,838,367 bytes · video_original: 23 ficheros, 109,551,070,007
+bytes», ningún `AVISO`. El diff de su `manifest.yaml`: **4 entradas nuevas** bajo `Mensajes del
+trader/`, con los bytes y el sha256 de la tabla; `resumen.material_adicional`, `ficheros` 99 → 103 y
+`bytes` 12 554 050 → 579 838 367 (la diferencia, 567 284 317, es la suma de los cuatro); y la línea
+`raiz:`, que es la del clon. Ninguna otra, tampoco `ffprobe:`. El clon se quitó
+(`git worktree remove`). El `.mp4` entra como un fichero más de `material_adicional`, sin entrada en
+`videos` (no es un vídeo de sesión) y sin fotogramas.
+
+**Después, en la rama:** `uv run botsito corpus inventory`, la misma línea «OK» y ningún `AVISO`;
+`git diff --stat knowledge/corpus/manifest.yaml`, 18 líneas más y 2 menos: las 4 entradas (16
+líneas) y las dos del resumen, sin la línea `raiz:`. `uv run botsito corpus check --hashes`: «OK: el
+corpus coincide con el manifiesto (hashes)».
+
+**`fuentes.yaml`** amplía el párrafo «Mensajes del trader» con la forma de la ampliación del
+2026-12-01: qué entra, la fecha, a qué responde, que ningún fotograma se ha abierto, que el vídeo no
+lleva entrada vN y que las transcripciones quedan fuera del repo, nombradas aquí por el sha256 de su
+filtrada. No entran: lo que escribió el guion de la transcripción (filtradas, registros, crudas y
+carpetas `-trabajo/`). Las dos rutas salen de `rutas_protegidas` en este commit.
