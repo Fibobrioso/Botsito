@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/activar-respuestas-2026-12-02
 
 ## Current Feature
-Ninguna abierta: trabajo/respuestas-trader-2026-12-01 cerrada en main (stable/F39w-respuestas-trader). Lo siguiente, en la Next Action (F).
+trabajo/activar-respuestas-2026-12-02, EN CURSO: el vídeo del trader del 2026-12-02 (A-35, A-43, A-58) y pagos de G.2, deuda y FTMO (R4, NA:F). Encargo e informe: ACTIVAR-RESPUESTAS-2026-12-02.
 
 ## Stable Main State
 522a2b96 · merge de `trabajo/respuestas-trader-2026-12-01` (tag `stable/F39w-respuestas-trader`), sobre `stable/F39v-voz-enero-2024` (5b3343e0). Informe docs/validation/RESPUESTAS-TRADER-2026-12-01.md; el registro del cierre, al final de HISTORIA.
@@ -171,8 +171,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 91 (2026-12-01).
+— ninguna desde el Archivo 92 (2026-12-02).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 91 (2026-12-01).
+— ninguna desde el Archivo 92 (2026-12-02).
