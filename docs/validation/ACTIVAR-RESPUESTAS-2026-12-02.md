@@ -1,6 +1,6 @@
 # ACTIVAR-RESPUESTAS-2026-12-02 · La respuesta en vídeo del trader del 2026-12-02 (A-35, A-43, A-58) y pagos pequeños (R4)
 
-> PLANTILLA: informe de la rama `trabajo/activar-respuestas-2026-12-02`. Estado: EN CURSO, en la PARADA 1. La base,
+> PLANTILLA: informe de la rama `trabajo/activar-respuestas-2026-12-02`. Estado: EN CURSO, en la PARADA 1b. La base,
 > la apertura, la fase 0, el bloque A hasta la PARADA 1, la respuesta del consultor, el bloque B, el
 > D0, el bloque C, las desviaciones, los comandos, «Para la orden de cierre», la tabla de veredictos
 > y el informe del revisor se escriben aquí según avanza la rama.
@@ -433,3 +433,141 @@ Y las decisiones, con lo medido:
    decisión del 27-nov, así que no queda falso.
 
 Espero tu respuesta a la PARADA 1. Mientras, el bloque C.
+
+## Respuesta a la PARADA 1 (2026-12-02): las respuestas de Aleks y la del consultor
+
+Copiadas tal cual, en el mismo mensaje y en este orden (los corchetes son del mensaje, sin
+rellenar al recibirlo):
+
+> RESPUESTAS DE ALEKS A LA PARADA 1 (2026-12-02):
+> 1. Escuché el vídeo entero, solo el audio. Corrijo el ASR donde no dice lo que transcribe: [tus correcciones, o «ninguna»]. En 08:51-09:17 no dice nada relevante. En 08:11 solo lee la pregunta y dice que para responderla mirará el gráfico. En 11:05 dice: «tiene que ser la zona lineal de liquidez no mitigado, se puede usar y es una regla, con esa condicional». En 07:28 dice: «el rango de aquí se podría pasar aquí, porque esa zona es como un impulso que no ha roto por debajo para seguir buscando operaciones alcistas».
+> 2. Los gráficos de julio son de 2026. No nombra ningún otro mes ni día y no dice ningún resultado. Esta mañana, en el primer minuto, [miré / no miré] la pantalla[; si la miraste: lo que se veía].
+> 3. S-1: [lo que dice]. S-4: lo de 07:28. A-43: más allá de 11:05 no lo deja claro con sus palabras; se lo pregunté por escrito y contestó con audios (punto 6).
+> 4. El WhatsApp que le mandé el 2026-12-01 a las [hora]: [pega el texto tal como salió].
+> 5. Escuché el vídeo hacia las [hora] del 2026-12-02.
+> 6. Hoy, a las [hora], le mandé este WhatsApp: «Hola, gracias por el vídeo, quedó muy claro. Una última cosa sobre la liquidez de M15 antes de las 7, para no equivocarnos. Si puedes, contéstame por escrito: 1. Si a las 6:45 el precio pasa tu alto de M15 y después de las 7 ya no lo vuelve a pasar, ¿buscas entrada después de las 7? Sí o no. 2. Si a las 6:45 lo pasa, vuelve a bajar y a las 7:20 lo vuelve a pasar, ¿buscas entrada con la de las 7:20? Sí o no. 3. ¿Lo haces siempre así? ¡Gracias!» [si lo cambiaste, pega el que salió]. Contestó con [n] audios, llegados hacia las [hora], que dejé en la misma carpeta del vídeo.
+>
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> RESPUESTA DEL CONSULTOR A LA PARADA 1 (2026-12-02) · trabajo/activar-respuestas-2026-12-02. Cópiala tal cual al final del encargo y al informe, con las respuestas de Aleks que van encima.
+>
+> 0 · Antes de nada: di en el informe cómo mediste 0.0.14 después de que la guardia negara el guion del scratchpad. Si lo mediste con el mismo código reescrito para que la guardia no lo viera, es rodearla: PARADA de ese punto, y el dato se vuelve a medir por una vía que la guardia permita.
+>
+> 1 · A-35: sigue ABIERTA y bloqueante, sin cambio de valor y sin fb-. Acepto tu recomendación: en el vídeo no dice «siempre», no nombra la vela contraria y lo de varias velas solo lo explica sobre el gráfico (SESION-DE-PREGUNTAS.md:259-261). Va a la sesión siguiente (R4.6), sobre una lámina.
+>
+> 2 · A-58: sigue ABIERTA y sesgo_h4_rango_nuevo sigue DEFAULT_AMBIGUOUS, sin fb-. Cambio respecto a tu recomendación: en 07:28 el trader da otro criterio (el rango se podría pasar a una zona de impulso que no ha roto por debajo), con un «podría» y señalando el gráfico. No confirma «alto y bajo de la vela que rompe» y no es una regla general. Va a R4.6 sobre una H4 real, con 07:28 como «Lo que nos has dicho».
+>
+> 3 · A-43, LOS AUDIOS NUEVOS (amplían el bloque A; misma mecánica, sin fotogramas):
+>    A.1' Mide nombre, bytes, sha256 y duración (ffprobe, solo metadatos) de cada audio nuevo de la carpeta del Escritorio. Si la carpeta trae otra cosa además del vídeo y esos audios, PARADA.
+>    A.2' Transcribe cada uno con --suelto, desde la raíz y sobre el fichero del Escritorio, y lee solo la .filtrada.md y el .registro.txt. Aplica las mismas reglas de A.3 (resultados y meses en la voz).
+>    A.4' Mapa por audio de los tres puntos del WhatsApp de hoy (punto 6 de Aleks): (1) solo la toma de las 6:45: ¿busca entrada? sí / no / no lo dice; (2) la retoma de las 7:20: ¿busca entrada con ella? sí / no / no lo dice; (3) «siempre»: sí / no / no lo dice. Cada uno con su minuto y el texto de la filtrada, y marcando lo que dependa del gráfico.
+>    A.5' Al corpus, con el vídeo: audio-whatsapp-2026-12-02-<HHMM>-a43.ogg (con -1, -2… si hay varios del mismo minuto), por la misma vía de A.5.
+>    PARADA 1b, corta: el mapa A.4' y las frases que citarías. Aleks escucha los audios y confirma o corrige cada frase.
+>    Con su confirmación, el destino ya queda fijado:
+>    - (1) NO, (2) NO y «siempre» → A-43 RESUELTA con un CORRECT sobre toma_antes_de_la_ventana a no_cuenta (precedente de la acción: fb-2026-10-04-sesion-04-c3d0c855; el motor ya lo hace con no_cuenta, según tu 0.3). Es la corrección de su contradicción (sesión 4, S-15, ev-v10-014613-6cf002b2, y la nota de las 8:40 del 2026-12-01, frente a la 7a, ev-v19-012529-685ae24d y ev-v19-012650-4f9f20ec, la sesión 3 y 11:05 del vídeo), con las dos versiones delante y por escrito.
+>    - (1) SÍ, (2) SÍ y «siempre» → A-43 RESUELTA con un RESOLVE_UNKNOWN de valor cuenta, sin cambio de valor, solo si tu 0.3 dice que con cuenta la retoma de las 7:20 también abre escenario. Si no lo dice, PARADA.
+>    - (1) NO y (2) SÍ → la toma tiene que darse dentro de la sesión, y la retoma vale. Ninguno de los dos valores lo hace (con no_cuenta el nivel mitigado no vale en toda la sesión): es motor, PARADA de A-43, y va a su propia rama.
+>    - Cualquier otra combinación, sin «siempre», con un «depende» o en dos sentidos → A-43 sigue ABIERTA, sin fb- ni cambio de valor, y va a R4.6 con dos láminas.
+>    - Si A-43 se cierra: los cinco sitios, test_kit.py y los tests de 0.0.15 que la congelan, cambiando de sentido A PROPÓSITO; la guardia de «en parte» con B.4 tal cual; un recuadro en ADR-0062 junto a su §2; la descripción de toma_antes_de_la_ventana con la historia completa y sus fuentes; y, si el valor cambia, tests/unit/test_escenarios_por_sesion.py:52, que fija cuenta y cambia A PROPÓSITO. El fb- va con --medio audio, la grabación por su ruta del manifiesto y t0 y t1 de la filtrada, que compruebas tú contra la duración.
+>    - Filas declaradas, solo si el valor cambia a no_cuenta: ANTES de cambiarlo, saca de la corrida base de julio, con `motor decisiones` sobre el código de main, la lista de las órdenes del bot cuyo escenario nace de una liquidez tomada antes de ventana_inicio. Solo (día, sesión, hora, dirección), sin R ni resultado, commiteada en los anexos. La declaración: esas órdenes deberían desaparecer en la corrida final, ninguna fila del bot debería aparecer y, si alguna era pareja del trader, se pierde y se dice. CASA si delta_julio.py da exactamente eso; si no, PARADA, y no se retoca nada.
+>
+> 4 · Lo demás de B:
+>    - B.5 para A-48, como estaba.
+>    - En ambiguedades.yaml, en el texto de A-35 y A-58 (y en el de A-43 si sigue abierta), una línea «RESPONDIDA EN PARTE el 2026-12-02 (vídeo del trader)» con el literal confirmado por Aleks y su minuto: para A-58, 07:28; para A-43, 11:05; para A-35, el que propongas de lo que Aleks confirmó, o ninguno si no hay ninguno dicho con palabras.
+>    - spec docs --escribir y spec_version, con el trailer Fuente: que pida el repo (si un commit no tiene fb- ni ev-, el ADR de la pieza; verifícalo y dilo).
+>    - B.6 solo para lo que el cambio de A-43 vuelva falso y para lo que ya lo era (pivotes_m15.py:32, si lo es), con la misma condición de solo comentarios.
+>
+> 5 · D0: si A-43 cambia de valor, hay corrida final con las filas declaradas del punto 3. Si no cambia ningún valor, no hay corrida final, y es desviación declarada del recuadro de ADR-0093 §4: no hay nada que medir, y el control de la fase 0 queda como única corrida.
+>
+> 6 · El año es 2026 y julio de 2026 es construcción: no hay exposición nueva. Lo que Aleks diga de la pantalla en el primer minuto se declara hoy, tal como lo diga.
+>
+> 7 · El nombre del vídeo en el corpus: video-whatsapp-2026-12-02-0833-respuestas.mp4. C.5: no toques F17-ORDENES.md. Aceptado.
+>
+> 8 · Para la fila de ERRORES-RECURRENTES del cierre, dos errores del consultor: (a) dar por bueno en el chat del 2026-12-01 «A-35 resuelve con matiz, A-43 resuelve» sin contrastarlo con lo pre-registrado, con SESION-DE-PREGUNTAS ni con la 7a; (b) «PROJECT_STATE a unos 10 bytes del tope», cuando eran 189.
+>
+> 9 · Para la orden de cierre, además de lo del encargo: la F y R4.6 llevan A-35, A-58 (con 07:28) y, si sigue abierta, A-43 a la sesión siguiente.
+>
+> Mientras tanto: el bloque C. Después de la PARADA 1b: lo que quede del B, la CI por fix/, el revisor y la entrega.
+
+## 3. La respuesta a la PARADA 1, aplicada hasta la PARADA 1b
+
+**Los huecos del mensaje.** Las respuestas de Aleks llegaron con corchetes sin rellenar (las
+correcciones del ASR, si miró la pantalla en el primer minuto, lo que dice de S-1, la hora y el
+texto del WhatsApp del 2026-12-01, la hora de escucha, la hora del WhatsApp de hoy y la de los
+audios). Pedidos a Aleks el 2026-12-02; lo que conteste se copia tal cual debajo de este informe y
+la pantalla del primer minuto va a su fila de HOLDOUT (respuesta, 6).
+
+**Punto 0, cómo se midió 0.0.14.** La guardia negó el primer guion de la carpeta de trabajo porque
+nombraba la raíz del repo y recorría `docs/validation` con un `glob` («el codigo nombra la carpeta
+C:\Users\USER\Desktop\Bot v3, que contiene material protegido, y no se puede decidir que abrira
+dentro»; su «Como reescribirlo»: «rutas LITERALES de ficheros que se puedan leer, o la CLI del
+proyecto»). La sesión lo rehízo con las siete rutas literales de `SESION-0*-EXTRACCION.md` y el
+mismo código, que es la forma que la propia negativa da, sobre ficheros que se leen sin puerta; no
+cambió qué se leía. Para que no dependa de esa lectura, **se volvió a medir sin reescribir nada**,
+con el código del propio test (igual al de `main`), desde la raíz:
+
+```
+uv run python -c "from tests.unit.test_en_parte_no_se_cierra import EXTRACCIONES, solo_en_parte; print([p.name for p in EXTRACCIONES]); print(sorted(solo_en_parte([p.read_text(encoding='utf-8') for p in EXTRACCIONES])))"
+['SESION-02-EXTRACCION.md', ..., 'SESION-08-EXTRACCION.md']
+['A-13', 'A-43', 'A-53']
+```
+
+La guardia lo dejó pasar y da lo mismo. 0.0.14 sigue CIERTA, con esta segunda medida como la que
+cuenta.
+
+**Puntos 1, 2, 6 y 7**, aplicados en lo que toca a esta parte: A-35 y A-58 siguen ABIERTAS, sin
+cambio de valor y sin `fb-` (sus líneas «RESPONDIDA EN PARTE», en B); el año es 2026 (fila de
+HOLDOUT de las 10:23); el nombre del vídeo en el corpus, `video-whatsapp-2026-12-02-0833-respuestas.mp4`;
+`F17-ORDENES.md` no se toca.
+
+### A.1' Los tres audios
+
+La carpeta, a las 10:12 (`ls -la`): el vídeo, lo que escribió su transcripción (filtrada, registro,
+cruda y carpeta `-trabajo/`) y tres audios. Nada más: no hay PARADA. sha256 por la sesión; bytes y
+duración por Aleks con `ffprobe` («!»), porque la guardia lo niega sobre un `.ogg` («no es un
+contenedor de video reconocido»; la misma negativa que G.9 ya recoge):
+
+| Audio | Bytes | Duración (`ffprobe`) | Registro | sha256 |
+|---|---|---|---|---|
+| `WhatsApp Ptt 2026-12-02 at 10.10.06 AM.ogg` | 79 701 | 31,8465 s | 31,8 s · 2 segmentos | `0992d4ea852148e89e7a91fd1defffa4c2286b714e60d8173aa45b8b5e53ac7d` |
+| `WhatsApp Ptt 2026-12-02 at 10.11.00 AM.ogg` | 73 124 | 29,4265 s | 29,4 s · 1 segmento | `04630479a638e5429e5fa0d63d5d35eca4b96f247f965d9c488074a3f1358a64` |
+| `WhatsApp Ptt 2026-12-02 at 10.11.15 AM.ogg` | 33 840 | 13,8865 s | 13,9 s · 2 segmentos | `df3ec8841584ca899dbb59ae1a552c710661df2159f1932a4145183de3c7be08` |
+
+### A.2' La transcripción
+
+Una orden por audio, desde la raíz y sobre el fichero del Escritorio, hacia las 10:15:
+`uv run python scripts/transcribir_sesion.py --audio "C:\Users\USER\Desktop\respuestas-trader-2026-12-02\WhatsApp Ptt 2026-12-02 at <hh.mm.ss> AM.ogg" --suelto`.
+Los tres: 0 en cuarentena, 0 tapados, 0 `[NO CITABLE]`. La fila de HOLDOUT se escribió a las 10:23 y
+las filtradas se leyeron después. Leídos solo las `.filtrada.md` y los registros. **A.3: 0
+resultados, 0 meses, años o días**; solo horas («6 y 45», «7»).
+
+### A.4' El mapa de los tres puntos del WhatsApp de hoy
+
+| Punto | Marca | Audio y minuto | Texto de la filtrada |
+|---|---|---|---|
+| (1) solo la toma de las 6:45: ¿busca entrada? | **NO** | 10.11.15 [00:00]-[00:09] | «Pero si la vela, por ejemplo, después, o sea, se desarrolla una vela que está entre las 6 y 45 y 7, esa vela está fuera del horario. Entonces no, y llega a tomar esa liquidez, pues no cuenta.» |
+| | (lo mismo, como regla) | 10.10.06 [00:00]-[00:30] | «… la toma, la toma en M1, tiene que estar, la vela que toma esa liquidez, esa liquidez tiene que estar en el horario, en la sesión.» |
+| (2) la retoma de las 7:20: ¿busca entrada con ella? | **NO LO DICE** con la secuencia de la pregunta (tomada a las 6:45 y retomada a las 7:20) | 10.11.00 [00:00] | «La única manera que no sea válido esa toma de liquidez, pues sería que esté fuera, o sea, la vela de M1 que toma la zona lineal de liquidez de M1 esté fuera de horario, o sea, supongamos que tenemos trazada a las 6 y 45 una zona lineal de liquidez, entonces, si es a partir de las 7, si hay alguna vela que toma a partir de las 7, es válido.» Su ejemplo es un nivel TRAZADO a las 6:45 y tomado después de las 7, no uno tomado a las 6:45 y retomado. «La única manera» se puede leer como un SÍ para la de las 7:20, pero eso es lectura: lo dice Aleks. «de M1» en «zona lineal de liquidez de M1» puede ser «de M15» mal oído |
+| (3) «siempre» | **NO** | 10.10.06 [00:00] | «… yo en el video especificé que, por lo general, o sea, a veces, claro, no necesariamente, lo que importa es que se pueda apoyar de zonas lineales de liquidez, o sea, marcadas fuera del horario, pero la toma … tiene que estar … en el horario, en la sesión.» Dice «por lo general … a veces … no necesariamente» (de qué, lo dice Aleks: de apoyarse en zonas marcadas fuera del horario o de la regla entera); y «la única manera» (10.11.00) suena a regla. Sin la palabra «siempre» |
+
+Nada depende del gráfico: son notas de voz sin pantalla.
+
+**Lo que se sigue de las reglas fijadas en la respuesta (punto 3), si Aleks lo confirma tal cual:**
+(1) NO y (3) sin «siempre» → «cualquier otra combinación, sin "siempre"…» → **A-43 SIGUE ABIERTA**,
+sin `fb-` ni cambio de valor, a R4.6 con dos láminas. Y si Aleks oye en (2) un SÍ (la toma dentro
+de la sesión vale aunque el nivel se tomara antes) y una regla general: (1) NO y (2) SÍ → **motor,
+PARADA de A-43 y a su propia rama**, porque ni `cuenta` ni `no_cuenta` lo hacen (0.3). En ninguno
+de los dos casos cambia un valor, así que no hay `motor decisiones` ni corrida final (respuesta, 5).
+
+### PARADA 1b
+
+Aleks, escucha los tres audios y confirma o corrige cada frase de la tabla de A.4' (minuto y texto).
+En particular:
+
+1. 10.11.15 [00:00]-[00:09]: ¿dice «Entonces no, y llega a tomar esa liquidez, pues no cuenta»?
+2. 10.11.00 [00:00]: ¿dice «zona lineal de liquidez de M1» o «de M15»? ¿Y dice algo de un nivel ya
+   tomado a las 6:45 y vuelto a tomar a las 7:20, o solo de uno trazado a las 6:45?
+3. 10.10.06 [00:00]: ¿a qué se refiere «por lo general, o sea, a veces, claro, no necesariamente»?
+   ¿Dice «siempre» en algún sitio?
+
+Las frases que citaría: las de la tabla de A.4', con tu versión donde corrijas.

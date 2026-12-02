@@ -197,3 +197,58 @@ Dado por Aleks (consultor) el 2026-12-02, con su añadido de las 09:15 (hora de 
 >   (5) 2026-12-02, 07:00 hora de Lima, respuesta de FTMO, parafraseada: a (a) y (b), que según sus Términos no dan indicaciones sobre cómo operar salvo las prácticas prohibidas y las reglas de gestión de riesgo; que no aprueban ni desaprueban estrategias, sistemas, métodos de tamaño ni patrones de ejecución, ni hacen valoraciones a pedido; que no hay límites numéricos de exposición ni de tamaño ni ningún multiplicador: «sustancialmente mayor» se juzga contra el historial del propio trader; y que hay que evitar aumentos bruscos o desproporcionados del tamaño o del número de operaciones. A (c), que no dan información más allá de la que está en su web y en la plataforma.
 >   Lectura del consultor (2026-12-02), que va en la misma sección como suya: F17 (historial y grabador, de solo lectura) sigue, porque nada de lo dicho lo toca y no pone órdenes; la medida de órdenes stop sigue sin correrse (lo decidido el 27-nov); R17 no se cierra por correo: queda como riesgo declarado para el ADR de C; el horario de diciembre de 2024 se lee de la plataforma (las sesiones de MT5 en la prueba gratuita). No cambia ningún parámetro.
 >   Para la orden de cierre: la línea de Next Action o de la hoja de ruta que diga que se espera a FTMO (búscala en PROJECT_STATE.md, en A.2 y A.5 de HOJA-DE-RUTA.md y en R4.7) pasa a decir que contestó, con la remisión a esta sección.
+
+## Respuesta a la PARADA 1 (2026-12-02): las respuestas de Aleks y la del consultor
+
+Copiadas tal cual, en el mismo mensaje y en este orden (los corchetes son del mensaje, sin
+rellenar al recibirlo):
+
+> RESPUESTAS DE ALEKS A LA PARADA 1 (2026-12-02):
+> 1. Escuché el vídeo entero, solo el audio. Corrijo el ASR donde no dice lo que transcribe: [tus correcciones, o «ninguna»]. En 08:51-09:17 no dice nada relevante. En 08:11 solo lee la pregunta y dice que para responderla mirará el gráfico. En 11:05 dice: «tiene que ser la zona lineal de liquidez no mitigado, se puede usar y es una regla, con esa condicional». En 07:28 dice: «el rango de aquí se podría pasar aquí, porque esa zona es como un impulso que no ha roto por debajo para seguir buscando operaciones alcistas».
+> 2. Los gráficos de julio son de 2026. No nombra ningún otro mes ni día y no dice ningún resultado. Esta mañana, en el primer minuto, [miré / no miré] la pantalla[; si la miraste: lo que se veía].
+> 3. S-1: [lo que dice]. S-4: lo de 07:28. A-43: más allá de 11:05 no lo deja claro con sus palabras; se lo pregunté por escrito y contestó con audios (punto 6).
+> 4. El WhatsApp que le mandé el 2026-12-01 a las [hora]: [pega el texto tal como salió].
+> 5. Escuché el vídeo hacia las [hora] del 2026-12-02.
+> 6. Hoy, a las [hora], le mandé este WhatsApp: «Hola, gracias por el vídeo, quedó muy claro. Una última cosa sobre la liquidez de M15 antes de las 7, para no equivocarnos. Si puedes, contéstame por escrito: 1. Si a las 6:45 el precio pasa tu alto de M15 y después de las 7 ya no lo vuelve a pasar, ¿buscas entrada después de las 7? Sí o no. 2. Si a las 6:45 lo pasa, vuelve a bajar y a las 7:20 lo vuelve a pasar, ¿buscas entrada con la de las 7:20? Sí o no. 3. ¿Lo haces siempre así? ¡Gracias!» [si lo cambiaste, pega el que salió]. Contestó con [n] audios, llegados hacia las [hora], que dejé en la misma carpeta del vídeo.
+>
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> RESPUESTA DEL CONSULTOR A LA PARADA 1 (2026-12-02) · trabajo/activar-respuestas-2026-12-02. Cópiala tal cual al final del encargo y al informe, con las respuestas de Aleks que van encima.
+>
+> 0 · Antes de nada: di en el informe cómo mediste 0.0.14 después de que la guardia negara el guion del scratchpad. Si lo mediste con el mismo código reescrito para que la guardia no lo viera, es rodearla: PARADA de ese punto, y el dato se vuelve a medir por una vía que la guardia permita.
+>
+> 1 · A-35: sigue ABIERTA y bloqueante, sin cambio de valor y sin fb-. Acepto tu recomendación: en el vídeo no dice «siempre», no nombra la vela contraria y lo de varias velas solo lo explica sobre el gráfico (SESION-DE-PREGUNTAS.md:259-261). Va a la sesión siguiente (R4.6), sobre una lámina.
+>
+> 2 · A-58: sigue ABIERTA y sesgo_h4_rango_nuevo sigue DEFAULT_AMBIGUOUS, sin fb-. Cambio respecto a tu recomendación: en 07:28 el trader da otro criterio (el rango se podría pasar a una zona de impulso que no ha roto por debajo), con un «podría» y señalando el gráfico. No confirma «alto y bajo de la vela que rompe» y no es una regla general. Va a R4.6 sobre una H4 real, con 07:28 como «Lo que nos has dicho».
+>
+> 3 · A-43, LOS AUDIOS NUEVOS (amplían el bloque A; misma mecánica, sin fotogramas):
+>    A.1' Mide nombre, bytes, sha256 y duración (ffprobe, solo metadatos) de cada audio nuevo de la carpeta del Escritorio. Si la carpeta trae otra cosa además del vídeo y esos audios, PARADA.
+>    A.2' Transcribe cada uno con --suelto, desde la raíz y sobre el fichero del Escritorio, y lee solo la .filtrada.md y el .registro.txt. Aplica las mismas reglas de A.3 (resultados y meses en la voz).
+>    A.4' Mapa por audio de los tres puntos del WhatsApp de hoy (punto 6 de Aleks): (1) solo la toma de las 6:45: ¿busca entrada? sí / no / no lo dice; (2) la retoma de las 7:20: ¿busca entrada con ella? sí / no / no lo dice; (3) «siempre»: sí / no / no lo dice. Cada uno con su minuto y el texto de la filtrada, y marcando lo que dependa del gráfico.
+>    A.5' Al corpus, con el vídeo: audio-whatsapp-2026-12-02-<HHMM>-a43.ogg (con -1, -2… si hay varios del mismo minuto), por la misma vía de A.5.
+>    PARADA 1b, corta: el mapa A.4' y las frases que citarías. Aleks escucha los audios y confirma o corrige cada frase.
+>    Con su confirmación, el destino ya queda fijado:
+>    - (1) NO, (2) NO y «siempre» → A-43 RESUELTA con un CORRECT sobre toma_antes_de_la_ventana a no_cuenta (precedente de la acción: fb-2026-10-04-sesion-04-c3d0c855; el motor ya lo hace con no_cuenta, según tu 0.3). Es la corrección de su contradicción (sesión 4, S-15, ev-v10-014613-6cf002b2, y la nota de las 8:40 del 2026-12-01, frente a la 7a, ev-v19-012529-685ae24d y ev-v19-012650-4f9f20ec, la sesión 3 y 11:05 del vídeo), con las dos versiones delante y por escrito.
+>    - (1) SÍ, (2) SÍ y «siempre» → A-43 RESUELTA con un RESOLVE_UNKNOWN de valor cuenta, sin cambio de valor, solo si tu 0.3 dice que con cuenta la retoma de las 7:20 también abre escenario. Si no lo dice, PARADA.
+>    - (1) NO y (2) SÍ → la toma tiene que darse dentro de la sesión, y la retoma vale. Ninguno de los dos valores lo hace (con no_cuenta el nivel mitigado no vale en toda la sesión): es motor, PARADA de A-43, y va a su propia rama.
+>    - Cualquier otra combinación, sin «siempre», con un «depende» o en dos sentidos → A-43 sigue ABIERTA, sin fb- ni cambio de valor, y va a R4.6 con dos láminas.
+>    - Si A-43 se cierra: los cinco sitios, test_kit.py y los tests de 0.0.15 que la congelan, cambiando de sentido A PROPÓSITO; la guardia de «en parte» con B.4 tal cual; un recuadro en ADR-0062 junto a su §2; la descripción de toma_antes_de_la_ventana con la historia completa y sus fuentes; y, si el valor cambia, tests/unit/test_escenarios_por_sesion.py:52, que fija cuenta y cambia A PROPÓSITO. El fb- va con --medio audio, la grabación por su ruta del manifiesto y t0 y t1 de la filtrada, que compruebas tú contra la duración.
+>    - Filas declaradas, solo si el valor cambia a no_cuenta: ANTES de cambiarlo, saca de la corrida base de julio, con `motor decisiones` sobre el código de main, la lista de las órdenes del bot cuyo escenario nace de una liquidez tomada antes de ventana_inicio. Solo (día, sesión, hora, dirección), sin R ni resultado, commiteada en los anexos. La declaración: esas órdenes deberían desaparecer en la corrida final, ninguna fila del bot debería aparecer y, si alguna era pareja del trader, se pierde y se dice. CASA si delta_julio.py da exactamente eso; si no, PARADA, y no se retoca nada.
+>
+> 4 · Lo demás de B:
+>    - B.5 para A-48, como estaba.
+>    - En ambiguedades.yaml, en el texto de A-35 y A-58 (y en el de A-43 si sigue abierta), una línea «RESPONDIDA EN PARTE el 2026-12-02 (vídeo del trader)» con el literal confirmado por Aleks y su minuto: para A-58, 07:28; para A-43, 11:05; para A-35, el que propongas de lo que Aleks confirmó, o ninguno si no hay ninguno dicho con palabras.
+>    - spec docs --escribir y spec_version, con el trailer Fuente: que pida el repo (si un commit no tiene fb- ni ev-, el ADR de la pieza; verifícalo y dilo).
+>    - B.6 solo para lo que el cambio de A-43 vuelva falso y para lo que ya lo era (pivotes_m15.py:32, si lo es), con la misma condición de solo comentarios.
+>
+> 5 · D0: si A-43 cambia de valor, hay corrida final con las filas declaradas del punto 3. Si no cambia ningún valor, no hay corrida final, y es desviación declarada del recuadro de ADR-0093 §4: no hay nada que medir, y el control de la fase 0 queda como única corrida.
+>
+> 6 · El año es 2026 y julio de 2026 es construcción: no hay exposición nueva. Lo que Aleks diga de la pantalla en el primer minuto se declara hoy, tal como lo diga.
+>
+> 7 · El nombre del vídeo en el corpus: video-whatsapp-2026-12-02-0833-respuestas.mp4. C.5: no toques F17-ORDENES.md. Aceptado.
+>
+> 8 · Para la fila de ERRORES-RECURRENTES del cierre, dos errores del consultor: (a) dar por bueno en el chat del 2026-12-01 «A-35 resuelve con matiz, A-43 resuelve» sin contrastarlo con lo pre-registrado, con SESION-DE-PREGUNTAS ni con la 7a; (b) «PROJECT_STATE a unos 10 bytes del tope», cuando eran 189.
+>
+> 9 · Para la orden de cierre, además de lo del encargo: la F y R4.6 llevan A-35, A-58 (con 07:28) y, si sigue abierta, A-43 a la sesión siguiente.
+>
+> Mientras tanto: el bloque C. Después de la PARADA 1b: lo que quede del B, la CI por fix/, el revisor y la entrega.
