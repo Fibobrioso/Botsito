@@ -1,6 +1,6 @@
 # ACTIVAR-RESPUESTAS-2026-12-02 · La respuesta en vídeo del trader del 2026-12-02 (A-35, A-43, A-58) y pagos pequeños (R4)
 
-> PLANTILLA: informe de la rama `trabajo/activar-respuestas-2026-12-02`. Estado: EN CURSO. La base,
+> PLANTILLA: informe de la rama `trabajo/activar-respuestas-2026-12-02`. Estado: EN CURSO, en la PARADA 1. La base,
 > la apertura, la fase 0, el bloque A hasta la PARADA 1, la respuesta del consultor, el bloque B, el
 > D0, el bloque C, las desviaciones, los comandos, «Para la orden de cierre», la tabla de veredictos
 > y el informe del revisor se escriben aquí según avanza la rama.
@@ -30,3 +30,406 @@ encargo en `rutas_permitidas`, y las rutas de los bloques A, B y C también en `
 hasta el commit que las necesite), el Archivo 92 de `PROJECT_STATE.md` en `docs/state/HISTORIA.md`,
 la cabecera de `PROJECT_STATE.md` (24 811 bytes tras abrir; tope 25 000) y la fila de
 `HOLDOUT-EXPOSICIONES.md` del 2026-12-02, escrita antes del primer `make check`.
+
+Commit de la apertura `1679b848`, sellado: `make check` 3853 passed, 6 xfailed; `CONTRATO:` en verde
+(6 ficheros); `G2: fila de HOLDOUT-EXPOSICIONES del 2026-12-02 para trabajo/activar-respuestas-2026-12-02,
+estadiada`; SELLO sobre el árbol `75b9a2f7…`; 1614 s; PICO DE MEMORIA 578 MiB en `test`.
+
+## 0.0 Las afirmaciones del consultor
+
+Medidas por la sesión y por el subagente `auditor-encargo` (lanzado al empezar la fase 0; solo
+documentos y código del repo). **Recuento: 22 afirmaciones; 18 CIERTAS, 4 MATIZ, 0 FALSAS.** Es la
+tercera rama de la serie de la 0.0.
+
+| # | Veredicto | Evidencia |
+|---|---|---|
+| 1 | CIERTA | `git rev-parse main origin/main` → c8347551 dos veces; `main^1` = 522a2b96 = `stable/F39w-respuestas-trader^{commit}`; `git tag --list "stable/F39x*"` y `git ls-remote --tags origin "stable/F39x*"`: vacíos (§0) |
+| 2 | CIERTA | Un solo fichero en la carpeta (`ls -la`, antes de transcribir): `2026-12-02 14-16-54.mp4`, 567 097 652 bytes, sha256 `d8aee12c…01b0`, 735,633 s (12:15,6) por `ffprobe` (A.1). La hora de llegada y que no trajera texto los dice Aleks |
+| 3 | CIERTA | `scripts/transcribir_sesion.py`: docstring :42-62; `EXCLUYENTES` :680 y su comprobación :693-694 y :825-826; `.mp4` en `EXTENSIONES_AUDIO` :97 |
+| 4 | CIERTA | `fuentes.yaml`: «Material adicional» :369-489 y «Mensajes del trader» :397-489, un solo escalar; `manifest.yaml`: las notas del 2026-12-01 en :176-204 (y, del mismo día, :208 y :292-308) |
+| 5 | CIERTA | `ambiguedades.yaml`: A-35 :1097/:1101 (ABIERTA, bloqueante true), A-43 :1394/:1398 (ABIERTA, false), A-58 :2036/:2040 (ABIERTA, false); `test_kit.py:380` |
+| 6 | CIERTA | `parametros.yaml` :597-650, :475-505, :912-936 y :441-455; ninguno de los cuatro en `generar_capa.py` (`ENTRAN`, :59; `grep` vacío) |
+| 7 | MATIZ | Citas exactas (`PREGUNTAS-7B.md:146-155` y :270-278). Omite la (b) de S-1 («→ `cualquier_mecha`, un CORRECT con el valor nuevo», :152). Y la regla de S-4 «cualquier otra respuesta → `otra`, con un ADR» la apartó ya el consultor el 2026-11-22: la 7b dio una «otra» formal en los dos dibujos y A-58 quedó «ABIERTA solo por el dibujo 1» (`ACTIVAR-SESION-08.md:1124`); aplicarla al pie de la letra chocaría con esa decisión y con «Ningún ADR nuevo» de este encargo (decisión 1) |
+| 8 | MATIZ | §3.4 (`SESION-08-EXTRACCION.md:469`) y la fila de §6 «en parte» (:788): ciertos; sin ítem para [57:42]-[57:50] (en v20 solo 005440, 005520 y 005723): cierto; §3.1 y `ev-v17-001847-4e7b7c0b`: ciertos. Pero `ev-v20-005723-f1eff54a` no lleva «H4» en su `cita_literal` («siempre marco mi rango que es mi temporalidad mayor…»): «H4» está en sus `notas` |
+| 9 | CIERTA | Los dos ítems de v19; `ACTIVAR-SESION-07.md:641-644` y :657 |
+| 10 | CIERTA | Recuadro de ADR-0084 :58-79 («sin CORRECT y en tensión», :77-78); `parametros.yaml:627` |
+| 11 | CIERTA | `SESION-DE-PREGUNTAS.md:259-261` |
+| 12 | CIERTA | `fb-2026-10-04-sesion-04-d2e84172`: CONFIRM con `valor_resultante: mecha` sobre `sesgo_h4_criterio_ruptura`; `fb-2026-09-09-sesion-01-1b2203b0`: RESOLVE_UNKNOWN sobre `zonas_control_max_por_esquema` (cierra A-20); `fb-2026-11-16-sesion-07-33fdaa6c`: CORRECT sobre RN-003 |
+| 13 | CIERTA | `feedback/modelo.py` :324-330, :312-313, :303-307 y :455-456; `validation/knowledge.py:77-88` (la duración solo de `videos`); `knowledge/feedback/2026-11-20-sesion-08/` no existe |
+| 14 | CIERTA | :15, :44-52, `veredictos()`, :108 y :149-150 dicen lo afirmado. `solo_en_parte()` sobre las siete extracciones (copia literal de las dos funciones, guion de la carpeta de trabajo de la sesión): **A-13, A-43 y A-53**. A-13 manda desde SESION-08; A-43 y A-53, desde SESION-06; A-35 sale «no resuelve» en SESION-08; A-48 y A-58, mezcladas |
+| 15 | CIERTA | `test_kit.py:332` y :459-473, `test_spec_fidelidad.py:468-473`, `test_mecha_que_vuelve.py:96-105` (:101 exige DEFAULT_AMBIGUOUS y :103 su fuente), `hoja_preguntas.py:59`, `test_hoja_preguntas.py:31`, `test_sesgo_rango.py:116`. Además congelan `test_kit.py:397` (`RESUELTAS`) y :490-505 (la tabla de PROJECT_STATE), que B.2 ya cubre |
+| 16 | MATIZ | Los recuadros de ADR-0084 van de :58 a :79 y de :125 a :128 (:123 es cuerpo); el cuerpo dice además «A-35 sigue ABIERTA» en :14 (no se toca). `pivotes_m15.py:32` dice «decision del consultor», no «ABIERTA» ni «LECTURA DEL CONSULTOR». Las filas de `docs/adr/README.md` que nombran el estado: 51 (0045), 60 (0054, «las dos siguen ABIERTAS»), 90 (0084) y 99 (0094). La NOTA del 2026-10-26 de ACTIVAR-A35-A44.md (:15 y :21-22) también dice ABIERTA, y no se edita. Lo demás, exacto |
+| 17 | CIERTA | Docstring en `test_kit.py:706-707` (el `def`, :705); `PROJECT_STATE.md:157` |
+| 18 | CIERTA | `git diff --stat stable/F39l-recorrida-construccion-3 main -- src/botsito/engine src/botsito/domain knowledge/spec knowledge/cuentas config` → solo `ftmo-2step-swing-100k.yaml` (+29 −2, entradas de 2025, `desde` 2025-01-09). La fila 2026-07: T0 10, P5 18, P6 en sesión 2. ADR-0093:109-130, «OK: 14 y 39» y RECORRIDA-2. Fuera de esas rutas cambiaron `cases/criterio_fidelidad.py`, `cli.py`, `libros.yaml` y un manifiesto de velas de 2024-01: nada de engine ni domain. **Y el control lo reproduce, fila por fila** (B.7, abajo) |
+| 19 | CIERTA | Medido sobre el fichero (guion de la carpeta de trabajo de la sesión): 8060 bytes, sha256 `f64c5e6a…dd74`, sin BOM, 54 CRLF, cabecera tal cual, 53 filas de 5 columnas, todas «movido y verificado», 10 330 ficheros; en LF, 8006 bytes y sha256 `13be0b56…1e1d`. `.gitattributes:2`; `.csv` en `TEXT_SUFFIXES` (`test_repository_integrity.py:24`) |
+| 20 | CIERTA | `FTMO-REGLAS.md:56` (R9) y :58 (R11). R6 (:53), R8 (:55) y R13 (:60) ya traen parte de (a), (b) y (c) |
+| 21 | MATIZ | Todo lo citado está donde dice (`PROJECT_STATE.md:36`; G.2 :809-812 con `NA:J`; HISTORIA :6463, y «SUSTITUIDA · J» en :6191; `hoja_docx.py:373-380`; `contexto_preguntas.yaml:488-489`, con solo las claves A-1 a A-12). Tres matices: G.2 nombra la J también en su «Depende de» (:843: «nada (J, antes de la próxima sesión que etiquete días)»), que C.4 no nombra; las abiertas de hoy también son A-16, A-54, A-55 y A-56 (de medición): las siete del encargo son las de clase `pregunta`; y la causa escrita de la J es otra, `numero_de_pregunta(preguntas, ANCLAJE_H4)`, que busca una pregunta de A-9 (`CASES-REJILLA.md:542-545`); la de `bloque_pregunta` es una segunda |
+| 22 | CIERTA | `RESPUESTAS-TRADER-2026-12-01.md:581-583` |
+
+**Fuera de la 0.0:**
+
+- INCORRECTA: «la cabecera de la rama lo deja a unos 10 bytes del tope». Tras la apertura,
+  `PROJECT_STATE.md` tiene 24 811 bytes: quedan **189**. No cambia lo que se hace: ninguna línea nueva
+  entra en la rama.
+- MATIZ: «ADR-0100 §2: lo que el trader enseña por su cuenta se declara el mismo día». ADR-0100:90 lo
+  dice de los resultados del backtest de 2024; la regla general es ADR-0021 §4. La fila se escribió
+  el mismo día igual.
+- MATIZ en B.1: «Sobre la ambigüedad, RESOLVE_UNKNOWN» vale si se cierra. Para «CONFIRMED con la
+  ambigüedad ABIERTA», el precedente es no registrar nada sobre la ambigüedad (`ACTIVAR-A35-A44.md:32-35`).
+- MATIZ en B.7, que el auditor dio por riesgo: la línea base de RECORRIDA-3 se produjo sin
+  `--meses`, y nadie había medido si con `--meses 2026-07` la reproduce. **Medido hoy: la
+  reproduce** (B.7).
+
+**Herencias que el encargo no recoge** (auditor):
+
+1. El campo `bloqueante` de A-35 si se cierra, y su «porqué» («porque ahí es donde ha cerrado la
+   vela»): el 2026-11-22 se mantuvo en true porque `validation/knowledge.py:845-848` y
+   `cases/cuestionario.py:132` dependen de él (`RESPUESTAS-TRADER-2026-12-01.md:554-555`;
+   `ACTIVAR-SESION-08.md:1130`). Decisión 3.
+2. Tocar el texto de A-48 (B.5) obliga a `spec docs --escribir` en el mismo commit
+   (`AMBIGUEDADES.md:18-24`). Se hará así.
+3. C.5, para la orden de cierre: además de A.2 (:759) y A.5 (:789), `docs/runbooks/F17-ORDENES.md`
+   (:13-21 y :1103-1104) dice que la medida no se lanza hasta que FTMO conteste y qué hace cada
+   respuesta. No está en el contrato; R4.7 no tiene esa frase. Decisión 6.
+4. El control de B.7 contra RECORRIDA-3 con `--meses`: medido, reproduce (arriba).
+5. La lección (i) de la última fila de ERRORES-RECURRENTES (:143): toda herramienta que el encargo da
+   por usable sobre un fichero concreto se prueba antes contra la guardia. `ffprobe` (A.1) y la
+   transcripción (A.2) pasaron; `cp -n` al corpus (A.5) se prueba antes de copiar.
+6. G.2 :843 «(J, …)» también sale (C.4, para la orden de cierre).
+
+Rutas: `PREREGISTRO.md` es `docs/validation/PREREGISTRO.md` y `criterio_fidelidad.yaml`,
+`knowledge/cases/criterio_fidelidad.yaml`; las demás existen o son las que crea la rama.
+
+## 1. La fase 0
+
+### 0.1 La fila de HOLDOUT del día
+
+Escrita a las 09:12 (reloj de la máquina, hora de Lima), antes del primer `make check`, de la
+primera corrida y de la transcripción: `HOLDOUT-EXPOSICIONES.md`, fila del 2026-12-02 de la rama
+(a: el consultor no vio ni oyó el vídeo; b: Aleks oyó el primer minuto, el año lo dice él; c: lo que
+lee la sesión, paso a paso). Lo leído después cabe en ella: los metadatos del vídeo, la filtrada y el
+registro, el CSV del mapa, el control de D0 y el sintético de 0.3. **Resultados en la voz: 0
+segmentos** (ningún «gané», «perdí», «stop», «objetivo», «saldo», R, dinero ni aspa en los 193).
+**Meses y años en la voz visible: ninguno** (ni «julio» ni un año en la filtrada; 0 tapados); lo
+que Aleks oyó del primer minuto cae, si está, en el hueco sin texto de 00:37 a 01:12 (A.4).
+
+### 0.2 Herencias
+
+| Herencia | Dónde | En esta rama |
+|---|---|---|
+| A-35, A-43 y A-58, contestadas por WhatsApp, «a activar» | PROJECT_STATE.md:28 (F) y :135; HOJA-DE-RUTA.md R4.6 | bloque B, con la respuesta a la PARADA 1 |
+| «el `fb-` de cada respuesta» de A-35, A-43, A-48 y A-58 | RESPUESTAS-TRADER-2026-12-01.md:581-583 | desviación declarada del encargo (B.1): solo los que diga el consultor |
+| A-48 a la sesión siguiente, con una zona de control completamente validada | RESPUESTAS-TRADER-2026-12-01.md:559-561; R4.6 | B.5 (la línea «RESPONDIDA EN PARTE»); su pregunta, en la rama de R4.6 |
+| «A-43 sale de la lista si la activación la resuelve» | HOJA-DE-RUTA.md R4.6 | para la orden de cierre, según el destino |
+| J: `kit hoja` roto | PROJECT_STATE.md:36; G.2 (HOJA-DE-RUTA.md:809-812, «Refs: NA:J», «(J, antes de la próxima sesión que etiquete días)» y su «Depende de») | C.4, para la orden de cierre |
+| El docstring de `_autorizar` | PROJECT_STATE.md:157 | C.3 |
+| La espera de FTMO (correo del 2026-11-26) | HOJA-DE-RUTA.md, A.2 («Estado», última frase) y A.5 («no se lanza hasta que FTMO conteste el correo del 2026-11-26») | C.5, para la orden de cierre |
+| G.9: las guardias y el README de feedback | HOJA-DE-RUTA.md:906-913 | **no es de esta rama** (encargo, 0.2) |
+| La deuda de las láminas | PROJECT_STATE.md:158 | **no es de esta rama**: de la rama de la preparación (R4.6) |
+| `scripts/hoja_preguntas.py` con la regla 2 de la sesión 2 y sin A-50, A-53, A-57 | G.2 | solo lo que B.2 necesite (la línea que nombra A-35/A-43/A-58); el resto sigue en G.2 |
+
+### 0.3 A-43: lo que hace hoy el motor
+
+RN-004 dispara cuando, en el cierre de una M1, dan SÍ a la vez `alcanza_nivel`, `cruza` (con
+`liquidez_m15_criterio_toma`) y `la_toma_es_de_la_sesion` (su `forma`, `strategy_spec.yaml`, RN-004).
+`la_toma_es_de_la_sesion` (`src/botsito/engine/primitivas.py:317-347`) busca la PRIMERA M1 que
+cruza el nivel entre la formación del pivote y la apertura de la sesión (:338-343): sin ninguna, SÍ;
+si esa primera cerró antes de la ventana (antes de las 7), lo decide `toma_antes_de_la_ventana`
+(:344-346: `cuenta` → SÍ, `no_cuenta` → NO); si cerró en una sesión anterior del día, NO (:347, A-46).
+Hoy el valor es `cuenta` (CONFIRMED, `fb-2026-10-04-sesion-04-c3d0c855`; `parametros.yaml:912-934`).
+
+Comprobado con un test sintético en la carpeta de trabajo de la sesión (no se commitea:
+`test_a43_sintetico.py` y `te_local.py`, copia mínima de las piezas de
+`tests/unit/test_escenarios_por_sesion.py`), pivote BAJO formado a las 06:30, sesgo alcista, el
+registro real y una copia con `no_cuenta`; primer instante en que dispara RN-004, en minutos desde
+las 07:00 (`1 passed`):
+
+| Caso | `cuenta` (hoy) | `no_cuenta` |
+|---|---|---|
+| (1) tomada a las 06:45, vuelve arriba a las 06:50 y no se vuelve a tomar | no dispara en la sesión | no dispara |
+| (1b) tomada a las 06:45 y el precio sigue debajo a las 07:00 | dispara al cierre de la M1 07:00-07:01 y en cada M1 que sigue debajo (la misma liquidez no abre otro escenario) | no dispara |
+| (2) tomada a las 06:45, vuelve a las 06:50 y otra M1 cierra debajo a las 07:20 | dispara a las 07:21: abre escenario y deja operar | **no dispara**: la primera toma, la de las 06:45, manda, y la de las 07:20 no cuenta |
+| control: sin toma antes de las 7; la primera M1 debajo, a las 07:20 | dispara a las 07:21 | dispara a las 07:21 |
+
+Es decir: hoy, con `cuenta`, la toma de las 6:45 vale (si el precio sigue debajo a las 7, el
+escenario se abre con la primera M1 de la sesión; si vuelve, se abre con la retoma de las 7:20). Con
+`no_cuenta` el nivel tomado antes de las 7 no sirve en toda la sesión, ni siquiera si se retoma
+dentro. Ninguna de las dos opciones distingue «la retoma de las 7:20 sí, la de las 6:45 no»: eso
+sería una opción nueva del parámetro y una línea de motor (PARADA de esa parte, si se pidiera).
+
+### 0.4 La guardia de «en parte»
+
+Quién lee las tablas finales de las extracciones (`grep` de «EXTRACCION», «Tabla» y «en parte» en
+`src/` y `tests/`):
+
+- `tests/unit/test_en_parte_no_se_cierra.py`: la guardia. `EXTRACCIONES` (:15) es
+  `sorted(glob("SESION-0*-EXTRACCION.md"))`; `solo_en_parte` (:44-52) deja mandar a la última;
+  `veredictos` (:19-41) lee el último `## ` con «Tabla» en el título.
+- `tests/unit/test_hoja_de_ruta.py`: `respondidas` (:123-145) y `problemas_d` (:225-245) leen
+  `SESION-*-EXTRACCION.md` (:278-283), sin orden que importe: exigen que una A-nn que una tabla da por
+  respondida y sigue ABIERTA esté en un tramo de sesión (R4/R5). No vigila cierres.
+- `tests/unit/test_kit.py`: `EN_PARTE_SESION_4` (:332) y `test_una_en_parte_no_entra_en_resueltas`
+  (:459-473), sin leer tablas.
+- `src/`: nadie (`validation/knowledge.py` no lee tablas; la única coincidencia de «en parte» es un
+  comentario de `spec/manifiesto.py:12`).
+
+El cambio mínimo, solo si A-43 se cierra (B.4), todo en `test_en_parte_no_se_cierra.py`:
+
+```python
+# Los informes de activación con tabla de veredictos van DESPUÉS de todas las extracciones de
+# sesión, en este orden escrito (no el del nombre): una respuesta posterior manda.
+POSTERIORES = ("ACTIVAR-RESPUESTAS-2026-12-02.md",)
+EXTRACCIONES = sorted(VALIDATION.glob("SESION-0*-EXTRACCION.md")) + [
+    VALIDATION / n for n in POSTERIORES
+]
+```
+
+y tres tests: una RESUELTA cuya última tabla (la del informe) dice «en parte» falla; con «resuelve»
+pasa; y el informe colocado ANTES de `SESION-06-EXTRACCION.md` falla (la «en parte» de la 6 vuelve a
+mandar). `:149-150` (A-43 entre las ABIERTAS de la sesión 6) cambia de sentido a propósito.
+`problemas_d` no necesita el informe: una ambigüedad que el informe dé por respondida y siga
+ABIERTA ya está en R4.6.
+
+### 0.5 El tiempo y la memoria
+
+- La corrida de julio del control (`motor arnes --simular --meses 2026-07`): **76,3 s, pico del
+  proceso 154,5 MiB** (en `trabajo/activar-sesion-08`: 80,3 s y 154 MiB).
+- El último `make check` sellado de `main` que trae su pico: el de la apertura de
+  `trabajo/respuestas-trader-2026-12-01`, **573 MiB** (RESPUESTAS-TRADER-2026-12-01.md:29-30). El de
+  la apertura de esta rama: 578 MiB en `test` (1614 s).
+
+### B.7 · El control de D0 (fase 0, etiqueta `base`, código de `main`)
+
+Sobre el árbol de `main` (la rama solo había estadiado documentos de la apertura). Las tres órdenes
+sueltas, desde la raíz, y `delta_julio.py` contra la línea base vigente de RECORRIDA-3
+(`anexos/RECORRIDA-CONSTRUCCION-3/patrones-cuenta-por-mes.txt` y `cuenta-por-mes.txt`):
+
+- `motor arnes --simular --meses 2026-07 --salida data/activar-respuestas-2026-12-02/julio-base.txt`
+  → `TIEMPO: 76.3 s; MEMORIA: pico del proceso de 154.5 MiB`.
+- `pivote_julio.py` → **T0 10; P5 18 (16 mismo lado, 2 otro lado); P6 en sesión 2; operaciones de
+  más 20**; P1 1, P2 8, P3 14, P4 32, P7 2; sale con 1 («NO CUADRA: no son 14 y 39», que es el delta
+  contra `PIVOTES-SESION-7.yaml`, no un fallo).
+- `delta_julio.py` (RECORRIDA-3 → base de esta rama): **87 filas y 87; 0 cambian de patrón, 0
+  aparecen, 0 desaparecen; 25 sesiones y 0 cambian de rn003.**
+- **El control REPRODUCE** la fila de 2026-07 de RECORRIDA-3, fila por fila. Desviación declarada
+  del recuadro del 2026-11-18 de ADR-0093 §4 (que nombra RECORRIDA-2 y «OK: 14 y 39»): la línea
+  base vigente es la de RECORRIDA-3 (encargo, B.7).
+- Las salidas de `pivote_julio.py` y `delta_julio.py` se escribieron primero en
+  `data/activar-respuestas-2026-12-02/` y se repiten (solo leen salidas) en el anexo tras escribir su
+  README.
+
+## 2. Bloque A · El vídeo del trader del 2026-12-02, hasta la PARADA 1
+
+### A.1 El material (solo metadatos; ningún fotograma)
+
+| Qué | Medida |
+|---|---|
+| Carpeta | `C:\Users\USER\Desktop\respuestas-trader-2026-12-02\`: un solo fichero al empezar (`ls -la`, 09:0x); después, lo que escribió la transcripción junto a él |
+| Nombre | `2026-12-02 14-16-54.mp4` |
+| Bytes | 567 097 652 |
+| sha256 | `d8aee12c2c47ccee80437eb1128b8fd63a913da9a1e5d47d0361bf07b23901b0` |
+| Duración (`ffprobe`, formato) | 735,633 s (12:15,6); vídeo h264 735,633 s, audio aac 735,573 s |
+
+Ningún fotograma abierto, ni con `corpus frames show` ni de ninguna otra forma; ninguna imagen.
+
+### A.2 La transcripción
+
+`uv run python scripts/transcribir_sesion.py --audio "C:\Users\USER\Desktop\respuestas-trader-2026-12-02\2026-12-02 14-16-54.mp4" --suelto`,
+desde la raíz, sobre el fichero del Escritorio; la guardia no lo negó. Del registro (sin contenido
+del trader):
+
+- duración del audio **735,6 s** frente a 735,63 s de `ffprobe`: **diferencia 0,03 s**, dentro de
+  la tolerancia de 0,5 s;
+- `faster-whisper large-v3 int8_float16` en CUDA, ASR 196,1 s;
+- **193 segmentos; 0 en cuarentena; 0 tapados** (por meses 0, por tramos 0, por ambos 0); 0
+  bloques `[NO CITABLE]`; ningún motivo;
+- la hoja de agrupación es la de la sesión 08 (por defecto): ningún código detectado, todo cae en
+  «SIN PREGUNTA»;
+- **sha256 de la filtrada: `e0a632aae8098f13f56980875dc7514ab53cf987c061b33ddd3256ec4c4b97d7`**.
+
+Leídos solo `2026-12-02 14-16-54.filtrada.md` y el registro. Ni la cruda (`.cruda-NO-LEER.*`) ni la
+carpeta `-trabajo/`.
+
+### A.3 Resultados y meses en la voz
+
+- **Resultados: 0 segmentos visibles** dicen el resultado de una operación (ganada, perdida,
+  objetivo, stop, saldo, R, dinero o el aspa). «Ahí nos entramos» y «entramos» ([02:34]-[02:36])
+  hablan de entrar, no de cómo acabó.
+- **Meses, años y días: ninguno en el texto visible** (ni «julio», ni un año, ni un día). Lo que
+  Aleks oyó en el primer minuto («los primeros días de julio») no está en la filtrada: si lo dice,
+  cae en el hueco sin texto de **00:37-01:12** («Voy a escoger la sesión» y después 35 s sin
+  segmento), que Aleks escucha. Hasta saber el año, ningún intervalo de ese hueco se cita.
+- Horas del día en la voz, sin fecha: «desde las 11», «de las 11 a las 3», «las 9 y 45, 10», «las
+  11 y 45 aproximadamente, 12», «a las 7 y 1», «la 6». No sitúan el ejemplo en ningún mes.
+
+### A.4 El mapa
+
+Por intervalo (mm:ss del audio):
+
+| Intervalo | Responde a | Qué hace |
+|---|---|---|
+| 00:00-00:27 | (1) | lee la pregunta 1 (S-1) entera, en voz alta |
+| 00:27-01:35 | (1) | anuncia ejemplos; **hueco sin texto 00:37-01:12** («Voy a escoger la sesión») |
+| 01:35-02:53 | (1) | sobre el gráfico: traza la zona lineal de M15 y, en M1, la toma «con cuerpo» que activa los puntos breaker |
+| 02:53-05:05 | (1) | dónde queda el nivel de M15: no se actualiza en M1; espera al cierre de la vela de M15 |
+| 05:05-05:10 | (1) | el bajo: «al revés» |
+| 05:14-05:23 | (2) | lee la pregunta 2 (S-4) |
+| 05:23-07:44 | (2) | rango de 4 horas sobre el gráfico, alcista: cuándo se actualiza y cuándo no |
+| 07:45-08:11 | (2) | lo mismo, bajista |
+| 08:11-08:31 | (3) | la frase de la 7a sobre la mitigación antes de las 7 (¿la lee o la dice? Aleks) |
+| 08:31-09:52 | (3) | «la pregunta 3»; ejemplo 1, en la sesión de las 11 |
+| 09:52-11:19 | (3) | ejemplo 2 (nivel de las 9:45-10, interacción hacia las 11:45-12) y la regla |
+| 11:19-11:58 | (3) | ejemplo 3, «lo de la 6»: la toma a las 7 y 1 |
+| 11:58-12:15 | ninguna | cierre («si hay alguna duda pues me lo dices») |
+
+Por pregunta y punto, sin interpretar (CONTESTA, EN PARTE o NO LO DICE):
+
+**(1) S-1, el alto de M15 cuando una M1 lo pasa con la mecha y vuelve**
+
+| Punto | Marca | Lo que dice la filtrada |
+|---|---|---|
+| siempre | NO LO DICE | la palabra «siempre» solo sale cuando lee la pregunta ([00:00]). Lo más cerca: «eso es muy importante» ([05:03]) y «esto es un punto muy importante a tener en cuenta» ([00:00]) |
+| el alto se queda | EN PARTE | «yo esta zona lineal de M15 no la voy a actualizar aquí, vale, ¿por qué? Porque si yo me dirijo a M15, esta vela de aquí todavía no cierra en M15» ([02:59]-[03:04]); «tiene que cerrar esta vela de M15 donde se encuentra dentro esta vela de M1 para yo ver si cumple las condiciones o no para yo poder actualizar mi zona lineal de M15 o pues trazar otra» ([03:15]-[03:20]); «yo no actualizaría esta zona lineal de M15 aquí ni aquí» ([03:47]). Depende del gráfico («aquí», «esta vela») |
+| varias velas | EN PARTE | «no significa que voy a ir actualizando esta zona lineal de liquidez, aquí, aquí, aquí no, sino que en M15 nos enfocamos para trazar las zonas lineales de M15 en M15 y para poder actualizar también» ([04:51]-[05:03]). No dice «varias velas seguidas»; depende del gráfico |
+| el bajo | CONTESTA | «si estamos buscando, trazamos por debajo, pues sería al revés» ([05:07]-[05:10]) |
+| otra cosa que dice | — | «aquí ya me da otra vela bajista, entonces yo aquí ya podría atrasar mi zona lineal de M15» ([04:21]-[04:26]) y la zona lineal de M1 como cosa aparte ([04:00]); dependen del gráfico |
+
+**(2) S-4, el rango de 4 horas**
+
+| Punto | Marca | Lo que dice la filtrada |
+|---|---|---|
+| siempre | NO LO DICE | «siempre» solo al leer la pregunta ([05:15]-[05:23]); dice «y así consecutivamente» ([07:44], [07:55]) |
+| del alto al bajo de la vela que rompe y cierra de su color | EN PARTE | «rompe con vela verde, cierra de color verde, que es lo importante, pero rompió el alto» ([05:23]); «actualizaría mi rango aquí» ([05:55]). No dice de dónde a dónde va el rango nuevo: depende del gráfico. (Sí lo dijo la nota de las 7:16 del 2026-12-01, 01:09: «va de esa misma vela verde, se traza el punto alto y el punto bajo».) |
+| al revés | CONTESTA | «Si va a romper por debajo y me va a hacer un cambio de rango tendría que hacer una vela roja y romperlo con mecha o con cuerpo, pero que cierre roja» ([06:09]-[06:14]); «Pues bajista también. … Rango aquí. Rompimiento por debajo con cuerpo. Continúo operando bajistas» ([07:45]-[07:50]) |
+| para Aleks, con el gráfico | — | «El rango de aquí se podría pasar aquí, ¿vale? Porque esto sería como una… esta parte de este impulso. Pero no ha roto por debajo» ([07:28]-[07:35]); y en el bajista: «ya esa vela es verde, entonces yo cambio a buscar operativas alcistas. Entonces, aquí, no me rompe por debajo, busco operativas alcistas» ([07:55]). Las dos dependen del gráfico y la sesión no las interpreta |
+
+**(3) A-43, la liquidez de M15 tomada antes de las 7**
+
+| Punto | Marca | Lo que dice la filtrada |
+|---|---|---|
+| lo que dijo en la 7a | EN PARTE | «La liquidez de M15 antes de las 7 es una sesión no digita que si la mitigación es antes de las 7 no es válida y tiene que mitigarse con la liquidez de esa sesión» ([08:11]). El ASR está roto en «es una sesión no digita»: si es él leyendo la pregunta o diciéndolo, lo dice Aleks |
+| la de las 6:45 | NO LO DICE | no habla de una toma a las 6:45. Su ejemplo 3 («lo de la 6») es un nivel que se toma «a las 7 y 1» ([11:22]-[11:54]) |
+| la de las 7:20 | NO LO DICE | — |
+| si no vuelve a tomarla | NO LO DICE | — |
+| la regla que da | — | «tiene que ser la zona lineal de liquidez no mitigado, y o sea, se puede usar, se puede usar, yo digo que, o sea, lo digo y es una regla, se puede usar, pero con esa condicional» ([11:05]-[11:15]); ejemplo 2: el nivel de las 9:45-10 que el precio no ha tocado antes vale para la sesión de las 11 si interactúa hacia las 11:45-12, «pero si hay una vela … hubiera llegado hasta aquí, ahí se cortaría la interacción … con este nivel, no, ya no nos sirve» ([10:33]-[10:58]); ejemplo 1: «si aquí esta vela no hubiera estado y hubiera esta liquidez llegado a mitigar aquí, hubiera sido válido … pero yo no considero ninguna operación por ese hecho» ([09:44]-[09:52]); ejemplo 3: «una toma de liquidez en la zona lineal de M15 a mi ya me valía para poder trazar entradas … me activa a las 7 … aquí lo hace con mecha, aquí ya con cuerpo, o sea, a las 7 y 1, entonces yo ya podría pues tratar de buscar alguna operación» ([11:34]-[11:58]) |
+
+**Frases que dependen del gráfico** (las de arriba con «aquí», «esta vela», «este nivel»): todas las
+de (1) salvo el bajo; las de (2) salvo «al revés»; los tres ejemplos de (3). Ninguna se puede leer
+sin la pantalla, y la pantalla no se abre (A.1).
+
+**Intervalos tapados: ninguno** (0 segmentos). **Huecos sin texto de más de 6 s**, para que Aleks
+los escuche: 00:37-01:12 (35 s), 01:35-01:50, 02:00-02:09, 03:28-03:47, 05:48-05:55,
+06:43-06:52, 08:42-08:48, 08:51-09:17 (26 s), 11:58-12:07.
+
+### Lo que contradice algo ya fijado (regla del bloque B)
+
+- **A-43.** Si [08:11] y [11:05]-[11:15] son del trader y dicen lo que dicen, una liquidez mitigada
+  antes de las 7 no vale: es `no_cuenta`. Choca con `toma_antes_de_la_ventana = cuenta` (CONFIRMED;
+  S-15 de la sesión 4, «¿lo usas para operar a partir de las 7? Sí.», `ev-v10-014613-6cf002b2`,
+  `fb-2026-10-04-sesion-04-c3d0c855`) y con la nota de las 8:40 del 2026-12-01, 00:42 («sí, la 5 es
+  sí, siempre sí, si coincide esa toma de liquidez lineal con la toma dentro de la sesión también es
+  válido, eso está explicado en el vídeo»). Casa con lo de la 7a (`ev-v19-012529-685ae24d` y
+  `ev-v19-012650-4f9f20ec`) y con «la toma ya dentro» de la sesión 3 (`ev-v9-004533-d075b080`).
+  No se pisa: va a la respuesta del consultor con las fuentes.
+- **A-35.** Nada de lo visible contradice `solo_la_contraria`: dice que en M1 no se actualiza el
+  nivel de M15 y que se decide al cierre de la vela de M15; no nombra la mecha de la vela contraria.
+  `ev-v15-000553-9d95178a` («se actualiza el de la mecha») sigue sin CORRECT y en tensión.
+- **A-58.** [07:28]-[07:35] y [07:55] dependen del gráfico y podrían no casar con ADR-0094 (el rango
+  que se «pasa» a «esta parte de este impulso»; cambiar a alcistas con una vela verde sin ruptura).
+  Sin la pantalla la sesión no lo sabe: a Aleks.
+
+### Lo que no pude medir
+
+- **El año y los días de julio** que enseña el trader: la filtrada no los trae (A.3). Si los dice,
+  está en un hueco sin texto; lo dice Aleks (pregunta 2).
+- **Si [08:11] es el trader leyendo la pregunta o diciéndolo él**: el ASR está roto en «es una
+  sesión no digita».
+- **Todo lo que depende del gráfico** («aquí», «esta vela», «este nivel»): la pantalla no se abre.
+- **Lo que hay en los huecos sin texto** (A.4).
+- La exposición si el vídeo es de julio de 2024: la filtrada ya está leída (con orden del encargo,
+  A.2) antes de saber el año. No trae fechas ni resultados, pero sí horas de tres ejemplos
+  ([09:30]-[10:46], [11:50]-[11:54]). Lo dice la fila de HOLDOUT del día y es la decisión 4.
+
+## Las exposiciones declaradas
+
+La fila del 2026-12-02 de `HOLDOUT-EXPOSICIONES.md` (0.1). Lo que pasa de ella: nada hasta aquí. Lo
+que depende del año, en la fila que se escriba con la respuesta de Aleks.
+
+## PARADA 1 · Lo que necesito que decidas
+
+Las preguntas a Aleks, copiadas tal cual del encargo:
+
+1. «Escucha el vídeo entero, solo el audio y con la pantalla tapada. ¿Cada frase dice lo que transcribe el ASR? Corrige lo que no. De los intervalos tapados, ¿qué dice? No me digas resultados de ninguna operación.»
+2. «¿De qué año y de qué días de julio dice que son los gráficos que enseña? ¿Nombra algún otro mes o día? ¿Dice algún resultado? Solo sí o no. Y en el primer minuto de esta mañana, ¿miraste la pantalla? Si la miraste, ¿qué fecha o qué mes se veía, si se veía alguno?»
+3. «Para cada pregunta, con sus palabras: S-1, ¿dice "siempre"? ¿Qué dice de varias velas seguidas y del bajo? S-4, ¿dice "siempre"? ¿Qué dice de la ruptura por abajo? A-43, ¿con cuál busca entrada: la de las 6:45, la de las 7:20 o ninguna? ¿Y si solo la toma a las 6:45? ¿Dice algo de lo que dijo en la 7a?»
+4. «Pega el WhatsApp que le mandaste ayer tal como salió y dime a qué hora lo enviaste.»
+5. «¿A qué hora escuchaste el vídeo?»
+
+Para la pregunta 1, no hay intervalos tapados (0 segmentos): lo que hay que escuchar son los huecos
+sin texto (A.4), sobre todo **00:37-01:12** y **08:51-09:17**, y estas frases: [02:59]-[03:20],
+[04:21]-[04:43] y [04:51]-[05:10] de S-1; [05:23], [05:55], [07:28]-[07:35] y [07:55] de S-4; y
+[08:11] (¿la lee o la dice?), [09:44]-[09:52], [10:46]-[10:58] y [11:05]-[11:15] de A-43.
+
+Y las decisiones, con lo medido:
+
+0. **A-35 (S-1).** No dice «siempre»; dice que en M1 no se actualiza el nivel de M15, que se decide
+   al cierre de la vela de M15 («para … actualizar mi zona lineal de M15 o pues trazar otra») y que
+   en el bajo es al revés; lo de varias velas, solo sobre el gráfico («aquí, aquí, aquí no»). Nada
+   visible contradice `solo_la_contraria` ni nombra la mecha de la vela contraria. Opciones:
+   (a) SIGUE ABIERTA y bloqueante, el valor sin cambio y DEFAULT_AMBIGUOUS, sin `fb-`; la pregunta,
+   a R4.6 sobre una lámina con varias M1 que pasen el alto con la mecha y la vela de M15 cerrada;
+   (b) SIGUE ABIERTA y `liquidez_m15_mecha_que_vuelve` → CONFIRMED con un CONFIRM sobre el
+   parámetro (desviación declarada, precedente de `liquidez_m15_pivote_formado`); (c) RESUELTA, solo
+   si Aleks oye «siempre» o una regla dicha como regla. Recomiendo (a): el trader no dice el valor
+   (no nombra la contraria) ni «siempre», y su respuesta depende del gráfico. Coste de (b): un
+   CONFIRMED sobre un valor que no nombró.
+1. **A-58 (S-4).** No dice «siempre» («y así consecutivamente»); da la condición (romper con mecha o
+   con cuerpo y cerrar del color) y la contesta al revés; de dónde a dónde va el rango nuevo no lo
+   dice en el vídeo, solo sobre el gráfico (lo dijo la nota de las 7:16 del 2026-12-01: «va de esa
+   misma vela verde, se traza el punto alto y el punto bajo»). [07:28]-[07:35] y [07:55] podrían no
+   casar con ADR-0094 y solo se leen con la pantalla. La regla de PREGUNTAS-7B («cualquier otra →
+   `otra` con ADR») no aplica: la apartaste el 2026-11-22 y este encargo prohíbe ADR nuevos (0.0.7).
+   Opciones: (a) SIGUE ABIERTA y `sesgo_h4_rango_nuevo` → CONFIRMED `vela_que_rompe_con_su_color`
+   con un CONFIRM cuyo literal es el de la nota de las 7:16 (01:09) más el del vídeo ([06:09]-[06:14],
+   al revés), desviación declarada; (b) SIGUE ABIERTA sin cambio; (c) RESUELTA, solo con «siempre»
+   oído por Aleks. Recomiendo (a) si Aleks no oye en [07:28]-[07:35] ni en [07:55] otra regla; si la
+   oye, (b). Coste de (a): una `fb-` de una nota del 2026-12-01 (desviación de B.1, que tú decides).
+2. **A-43, CONTRADICE algo fijado** (regla del bloque B). Dice como regla («lo digo y es una regla»,
+   [11:14]) que la zona lineal de M15 se puede usar si no está mitigada, y en [08:11] que una
+   mitigación antes de las 7 no es válida. Fuentes que casan: `ev-v19-012529-685ae24d` y
+   `ev-v19-012650-4f9f20ec` (7a), `ev-v9-004533-d075b080` («la toma ya dentro»). Fuentes que chocan:
+   `toma_antes_de_la_ventana = cuenta` (`fb-2026-10-04-sesion-04-c3d0c855`, S-15: «¿lo usas para
+   operar a partir de las 7? Sí.», `ev-v10-014613-6cf002b2`) y la nota de las 8:40 del 2026-12-01
+   («sí, la 5 es sí, siempre sí, si coincide esa toma de liquidez lineal con la toma dentro de la
+   sesión también es válido, eso está explicado en el vídeo»), que remite a este vídeo. No habla de
+   las 6:45 ni de las 7:20: su ejemplo es un nivel que se toma a las 7 y 1. Con el motor de hoy
+   (0.3), `no_cuenta` hace exactamente «mitigada antes de las 7, no vale en toda la sesión, ni
+   retomada a las 7:20», sin una línea de código. Opciones: (a) A-43 RESUELTA con un CORRECT de
+   `toma_antes_de_la_ventana` a `no_cuenta` y un RESOLVE_UNKNOWN, si Aleks confirma que [08:11] es del
+   trader y la regla de [11:05]-[11:15]; las filas declaradas de julio las das tú (las sesiones con
+   una toma antes de las 7 que hoy abren escenario; la sesión no las ha contado); y B.4 entra;
+   (b) SIGUE ABIERTA, nada cambia, y la contradicción va a R4.6 con dos láminas (la de las 6:45 que
+   se queda debajo y la de las 6:45 retomada a las 7:20); (c) CONFIRMED `cuenta`: contradice el vídeo.
+   Recomiendo (a) con la condición, porque es una regla dicha como regla y casa con la 7a y la sesión
+   3; si Aleks no lo confirma, (b). Coste de (a): pisa S-15 de la sesión 4 (con su registro como
+   antecedente), cambia el comportamiento de julio y no se sabe cuánto hasta la corrida final.
+3. **A-35 `bloqueante`**, solo si 0 cierra A-35: (a) pasa a false en el mismo commit, comprobando
+   `validation/knowledge.py:845-848` y `cases/cuestionario.py:132`; (b) se queda true. Recomiendo (a)
+   si se cierra. Con 0 (a), no aplica.
+4. **El año de julio y lo ya leído.** Si Aleks dice 2026: construcción, nada que hacer. Si dice
+   2024: (a) los literales de regla entran (no traen fecha ni resultado) y las horas de los tres
+   ejemplos de A-43 ([09:30]-[10:46], [11:50]-[11:54]) no se citan; la exposición se declara en
+   HOLDOUT y pasa al D0 de la rama de julio de 2024; (b) no entra ningún literal del vídeo y todo
+   espera a la rama de julio. Recomiendo (a): lo que activa es la regla, no el día. Coste de (b): no
+   se activa nada hasta esa rama.
+5. **El nombre en el corpus (A.5):** `video-whatsapp-2026-12-02-0833-respuestas.mp4`, con la hora de
+   llegada que dice Aleks (08:33). El nombre original, `2026-12-02 14-16-54.mp4`, lleva otra hora
+   (de grabación, probablemente en el huso del trader). Recomiendo 0833, como las notas del
+   2026-12-01 (hora de WhatsApp).
+6. **C.5, la espera de FTMO en `docs/runbooks/F17-ORDENES.md`** (:13-21 y :1103-1104, herencia 3
+   del auditor): (a) no se toca en la rama; la línea de A.2 y A.5 del cierre dice que FTMO contestó,
+   con la remisión, y que la medida sigue sin correrse; (b) entra en el contrato para un recuadro.
+   Recomiendo (a): el runbook dice «no se lanza hasta que FTMO conteste» y sigue sin lanzarse por tu
+   decisión del 27-nov, así que no queda falso.
+
+Espero tu respuesta a la PARADA 1. Mientras, el bloque C.
