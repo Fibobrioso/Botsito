@@ -1,5 +1,15 @@
 # Respuestas de FTMO al ticket VDW-DPMWR-965 (2026-10-05) y los tags tras F36z
 
+> **RECUADRO del 2026-12-02 (`trabajo/activar-respuestas-2026-12-02`, C.5; informe cerrado: el
+> cuerpo no se toca). Hay más correos posteriores.** Del 2026-11-26 al 2026-12-02, en el ticket
+> MBL-WDWQW-823: si la prueba gratuita ejecuta como el Challenge y la FTMO Account, si se puede medir
+> la ejecución con un guion de órdenes stop, si el EA real con dos herramientas de solo lectura es
+> aceptable, si un lote que varía con el stop puede contar como posiciones «sustancialmente mayores»
+> (R17 de FTMO-REGLAS.md) y el horario del Forex de fin de 2024; FTMO contestó el 2026-11-27 y el
+> 2026-12-02. Sin copiar los correos: la paráfrasis y la lectura del consultor están en
+> `docs/validation/ACTIVAR-RESPUESTAS-2026-12-02.md`, «Correos de FTMO del 26-nov al 2-dic». No
+> cambia ningún parámetro.
+
 > **RECUADRO del 2026-11-22 (`trabajo/activar-sesion-08`, F6; informe cerrado: el cuerpo no se
 > toca). Hay una respuesta posterior.** FTMO contestó el 2026-11-20 (ticket MVT-CQNXT-065) al correo
 > de Aleks del 2026-11-19: qué cuenta para el límite de 2.000 peticiones (las acciones de trading;

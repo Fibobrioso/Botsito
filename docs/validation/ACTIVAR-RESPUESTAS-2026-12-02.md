@@ -746,3 +746,46 @@ autorización»; e «Impacto», el test que exige que no haya autorizaciones ni 
 docstring: ningún test cambia (`git diff` de esa función, 1 línea quitada y 3 puestas, todas del
 docstring). `tests/` sale de `rutas_protegidas` en este commit (`tests/unit/test_cuarentena.py`
 sigue protegido). La línea de Technical Debt sale en el cierre.
+
+### C.5 · Correos de FTMO del 26-nov al 2-dic
+
+Ticket MBL-WDWQW-823. **Parafraseados**: el pie de cada correo prohíbe compartirlos y el repo es
+público, así que no entra ningún literal de FTMO ni ningún nombre de su personal. La fuente es lo que
+el consultor leyó en Gmail y escribió en el añadido del encargo (2026-12-02, 09:15); la sesión no
+abrió los correos.
+
+1. **2026-11-26, Aleks (hilo original).** Dos preguntas: si la prueba gratuita ejecuta igual que el
+   Challenge y la FTMO Account (spread, comisión, deslizamiento de las órdenes stop y de los stops,
+   márgenes), y si se puede correr en ella un guion MQL5 que mida la ejecución con unos cientos de
+   órdenes stop en 14 días.
+2. **2026-11-27, FTMO.** Todas sus cuentas tienen las mismas condiciones de ejecución de mercado. El
+   guion quedaría muy por debajo del límite de hiperactividad de 2000 peticiones al servidor por
+   día, pero poner órdenes repetitivas solo para medir la ejecución, y no para operar de verdad,
+   puede marcarse como participación no genuina en el mercado o como abuso de la infraestructura.
+   Las pruebas gratuitas no se revisan para el Challenge, pero un abuso automatizado puede acabar en
+   restricciones. Recomiendan que lo automatizado refleje una estrategia real.
+3. **2026-11-27, 16:15 hora de Lima, Aleks.** No se corre el guion de medida. Tres preguntas: (a) si
+   es aceptable el EA real con dos herramientas de solo lectura (exportar el histórico de ticks y
+   grabar los ticks en vivo); (b) si un lote que varía de unos 10 a unos 25 lotes con el riesgo fijo
+   en el 0,5 % (porque el stop va de unos 1,5 a 3 pips) puede contar como «posiciones sustancialmente
+   mayores» de sus reglas de gestión del riesgo (R17 de FTMO-REGLAS.md); (c) el horario del Forex en
+   MT5 del 24-12-2024 al 2-01-2025, con el huso del servidor.
+4. **2026-11-30, FTMO, en el hilo original.** Acuse: lo tienen y prometen respuesta en uno o dos días
+   hábiles.
+5. **2026-12-02, 07:00 hora de Lima, FTMO.** A (a) y (b): según sus Términos, no dan indicaciones
+   sobre cómo operar salvo las prácticas prohibidas y las reglas de gestión del riesgo; no aprueban
+   ni desaprueban estrategias, sistemas, métodos de tamaño ni patrones de ejecución, ni hacen
+   valoraciones a pedido; no hay límites numéricos de exposición ni de tamaño ni ningún
+   multiplicador: «sustancialmente mayor» se juzga contra el historial del propio trader; y hay que
+   evitar aumentos bruscos o desproporcionados del tamaño o del número de operaciones. A (c): no dan
+   información más allá de la que está en su web y en la plataforma.
+
+**Lectura del consultor (2026-12-02), suya y no de FTMO:** F17 (el historial y el grabador, de solo
+lectura) sigue, porque nada de lo dicho lo toca y no pone órdenes; la medida de las órdenes stop
+sigue sin correrse (lo decidido el 27-nov); R17 no se cierra por correo: queda como riesgo
+declarado para el ADR de C; el horario de diciembre de 2024 se lee de la plataforma (las sesiones de
+MT5 en la prueba gratuita). No cambia ningún parámetro.
+
+`docs/validation/RESPUESTAS-FTMO.md` gana al principio un recuadro fechado que remite aquí, con el
+cuerpo intacto; `docs/runbooks/F17-ORDENES.md` no se toca (respuesta a la PARADA 1, punto 7): dice
+que la medida no se lanza hasta que FTMO conteste, y sigue sin lanzarse por la decisión del 27-nov.
