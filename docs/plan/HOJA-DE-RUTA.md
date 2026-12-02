@@ -433,7 +433,7 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
 
 ### R4.6 · El ciclo de afinado por días
 - **Refs:** NA:F · ID:ADR-0093 · ID:ADR-0098
-- **Qué es:** acuerdo de Aleks y el consultor (2026-11-19) para las sesiones siguientes a la 7b. Cada vuelta: (1) correr julio y clasificar las diferencias; (2) elegir de seis a ocho sesiones para el bloque de días por la compuerta de ADR-0093 §3 y por la pregunta a la que sirven, nunca por cómo le fue al bot, con dos o tres preguntas técnicas como mucho; (3) el trader opera la sesión entera, ve las láminas y corrige, y a cada corrección se le pregunta «¿siempre, solo aquí o de qué depende?»; (4) la extracción clasifica cada corrección en regla general, ejemplo o contradicción con lo fijado; (5) solo se activan las reglas generales, cada una con su test que rompe y su efecto medido en julio; (6) una fila en el Marcador. El material de construcción no es el límite: casi todos sus días dev pasan la compuerta (PREPARACION-SESION-7.md, la compuerta contada). Una sesión del bloque de días solo cuenta como vuelta si Aleks está presente de principio a fin y hace la pregunta de cada corrección; si no puede estar, se cambia el día. Las láminas las enseña Aleks desde su pantalla; nunca se le pasa al trader la carpeta ni el ZIP (SESION-08-EXTRACCION.md §13). Las preguntas técnicas que dejó la 7b: A-53, A-43, la reentrada de ADR-0083 D1 (con RN-019), B-10 y A-59 (ACTIVAR-SESION-08.md, "Para la sesión siguiente"); y, como adición, A-48 y A-58 (vienen de R4.3). A-43, A-48 y A-58, contestadas por WhatsApp el 2026-12-01 (RESPUESTAS-TRADER-2026-12-01.md); A-43 sale de la lista si la activación la resuelve.
+- **Qué es:** acuerdo de Aleks y el consultor (2026-11-19) para las sesiones siguientes a la 7b. Cada vuelta: (1) correr julio y clasificar las diferencias; (2) elegir de seis a ocho sesiones para el bloque de días por la compuerta de ADR-0093 §3 y por la pregunta a la que sirven, nunca por cómo le fue al bot, con dos o tres preguntas técnicas como mucho; (3) el trader opera la sesión entera, ve las láminas y corrige, y a cada corrección se le pregunta «¿siempre, solo aquí o de qué depende?»; (4) la extracción clasifica cada corrección en regla general, ejemplo o contradicción con lo fijado; (5) solo se activan las reglas generales, cada una con su test que rompe y su efecto medido en julio; (6) una fila en el Marcador. El material de construcción no es el límite: casi todos sus días dev pasan la compuerta (PREPARACION-SESION-7.md, la compuerta contada). Una sesión del bloque de días solo cuenta como vuelta si Aleks está presente de principio a fin y hace la pregunta de cada corrección; si no puede estar, se cambia el día. Las láminas las enseña Aleks desde su pantalla; nunca se le pasa al trader la carpeta ni el ZIP (SESION-08-EXTRACCION.md §13). Las preguntas técnicas que dejó la 7b: A-53, A-43, la reentrada de ADR-0083 D1 (con RN-019), B-10 y A-59 (ACTIVAR-SESION-08.md, "Para la sesión siguiente"); y, como adición, A-48 y A-58 (vienen de R4.3). A-35, A-43, A-48 y A-58, activadas en lo que contestó el trader el 2026-12-01 y el 2026-12-02 (ACTIVAR-RESPUESTAS-2026-12-02.md): toma_antes_de_la_ventana pasó a no_cuenta por sus palabras, y ninguna sale de la lista. A-43, solo por la retoma, junto con A-35 (hipótesis del consultor: lo de antes de las 7 fue una mecha y no una toma, así que pueden ser la misma duda), sobre las sesiones 2026-07-07 y 2026-07-13 de 07 a 11, que con no_cuenta pierden su pareja (contradicción entre lo dicho y lo hecho); en la preparación se mira en el vídeo de julio, por instantes localizados por la voz, qué hizo el precio antes de las 7 y qué tomó él. A-58, sobre una H4 real, con 07:28 del vídeo como «Lo que nos has dicho». A-48, reformulada sobre una lámina con la zona de control completamente validada.
 - **Depende de:** R4.3 (la 7b activada y el pivote leído); para grabar, R4.7.
 - **Quién:** el consultor prepara cada sesión; Aleks la dirige; la sesión ingiere y activa.
 - **Hecho cuando:** julio cumple los dos mínimos del pivote (ADR-0093 §6), o la lectura del pivote cambia el objetivo, o la lectura de ADR-0098 cambia el objetivo.
@@ -756,7 +756,7 @@ porta código de Python se prueba contra los mismos casos que sus tests.
 - **Depende de:** la respuesta de FTMO.
 - **Quién:** Aleks pregunta; la sesión registra la respuesta parafraseada (RESPUESTAS-FTMO).
 - **Hecho cuando:** las respuestas están registradas.
-- **Estado:** Registrada la respuesta del 2026-11-20 (ticket MVT-CQNXT-065), parafraseada (ACTIVAR-SESION-08.md, FTMO-REGLAS.md): las lecturas no cuentan para las 2.000 peticiones; se permite un programa propio en Python que decide; los límites valen para Swing. Sin respuesta: P-D1, lo del heredado 27 y la pregunta 6 de A-55; de A-54, las rechazadas, las cancelaciones por separado y qué hace el servidor al pasarse. No paga lo que R6a.7 espera sobre el modo de margen. Reabrir ADR-0082 §4 es un ADR nuevo de Aleks. Enviado el 2026-11-26 (hilo nuevo): si la prueba gratuita ejecuta como el Challenge y la cuenta real (P4-08), y si medir con un guion propio, con dos tamaños de lote, es práctica prohibida, hiperactividad o afecta a un Challenge futuro (R13, R16 y R17); respuesta pendiente, y la medida de F17 no se lanza sin ella (F17-ORDENES.md).
+- **Estado:** Registrada la respuesta del 2026-11-20 (ticket MVT-CQNXT-065), parafraseada (ACTIVAR-SESION-08.md, FTMO-REGLAS.md): las lecturas no cuentan para las 2.000 peticiones; se permite un programa propio en Python que decide; los límites valen para Swing. Sin respuesta: P-D1, lo del heredado 27 y la pregunta 6 de A-55; de A-54, las rechazadas, las cancelaciones por separado y qué hace el servidor al pasarse. No paga lo que R6a.7 espera sobre el modo de margen. Reabrir ADR-0082 §4 es un ADR nuevo de Aleks. Enviado el 2026-11-26 (hilo nuevo): si la prueba gratuita ejecuta como el Challenge y la cuenta real (P4-08), y si medir con un guion propio, con dos tamaños de lote, es práctica prohibida, hiperactividad o afecta a un Challenge futuro (R13, R16 y R17); FTMO contestó el 2026-11-27 y el 2026-12-02 (ticket MBL-WDWQW-823; parafraseado en ACTIVAR-RESPUESTAS-2026-12-02.md, «Correos de FTMO del 26-nov al 2-dic»): la medida de las órdenes stop no se corre (decisión del 2026-11-27), F17 de solo lectura sigue y R17 queda como riesgo para el ADR de C.
 
 ### A.3 · La agenda con el trader
 - **Refs:** (la confirmación escrita del paso 0 de `docs/runbooks/ENTRADA-MARZO.md`; lo que queda del paso 0 vive en R5.3)
@@ -786,7 +786,7 @@ porta código de Python se prueba contra los mismos casos que sus tests.
 - **Qué es:** el panel del límite diario, HECHO el 2026-11-07 (medianoche de España; NA:A queda con
   lo opcional de las noticias); el BE de una venta que salta por el ASK (NA:M,
   ADR-0065 §6); y F17 rediseñado (heredado 10; ADR-0099 §5): el historial de ticks del servidor
-  de la demo, el grabador de ticks y spread y la medida de las órdenes stop. Las tres partes, en código y sin correr: el historial (trabajo/f17-historial, F17-HISTORIAL.md), y el grabador y la medida de las órdenes stop (trabajo/f17-ordenes, F17-ORDENES.md). Las corridas, en pruebas gratuitas y en su rama; la medida pide varias (cuántas, en F17-ORDENES.md) y no se lanza hasta que FTMO conteste el correo del 2026-11-26 (A.2). La salida C de ADR-0098 lo pide antes de seguir (R4.7).
+  de la demo, el grabador de ticks y spread y la medida de las órdenes stop. Las tres partes, en código y sin correr: el historial (trabajo/f17-historial, F17-HISTORIAL.md), y el grabador y la medida de las órdenes stop (trabajo/f17-ordenes, F17-ORDENES.md). Las corridas, en pruebas gratuitas y en su rama; la medida pide varias (cuántas, en F17-ORDENES.md) y no se corre: FTMO contestó (A.2) y la medida se dejó el 2026-11-27; el historial y el grabador, de solo lectura, siguen. La salida C de ADR-0098 lo pide antes de seguir (R4.7).
 - **Depende de:** una prueba gratuita de FTMO viva. Se puede repetir cuantas veces haga falta, con una sola activa a la vez (ftmo.com/es/ftmo-free-trial, leído por el consultor el 2026-11-09).
 - **Quién:** Aleks mira el panel; la sesión, con el encargo del consultor, lo demás.
 - **Hecho cuando:** el panel declarado (HECHO el 2026-11-07) y las tres partes de F17 de ADR-0099 §5 hechas (el historial, corrido y leído; el grabador, para lo que no cubra; y la medida de las órdenes stop); M, sin objeto mientras break_even_condicion sea cierre (NA:M).
@@ -807,9 +807,8 @@ porta código de Python se prueba contra los mismos casos que sus tests.
 - **Hecho cuando:** cada una con su test que la rompe a propósito.
 
 ### G.2 · Pendientes del consultor y del kit
-- **Refs:** NA:J · NA:N · HER:6 · HER:7 · HER:8 · HER:9
-- **Qué es:** la revisión de `ev-v7-001550-82e5cffc` (L); `kit hoja` roto para un paquete nuevo
-  (J, antes de la próxima sesión que etiquete días); el calendario de cierres por condición (N); y, del Next Action viejo: febrero no
+- **Refs:** NA:N · HER:6 · HER:7 · HER:8 · HER:9
+- **Qué es:** la revisión de `ev-v7-001550-82e5cffc` (L); el calendario de cierres por condición (N); y, del Next Action viejo: febrero no
   se toca (6), junio y la guardia (7), el brief de los `dev` de septiembre (8) y re-descargar un mes
   rompe `kit build` (9). Y, desde `trabajo/activar-sesion-04`: `--diagnostico-a47` (A-47 RESUELTA)
   y `--diagnostico-a27` (A-27 DECIDIDA) siguen en la CLI sin deuda que los recoja (`--diagnostico-a21`
@@ -839,8 +838,11 @@ porta código de Python se prueba contra los mismos casos que sus tests.
   Y, de la revisión del consultor del 2026-11-19 y de trabajo/recorrida-construccion-3: en las
   láminas, las etiquetas de nivel fuera de escala se pisan en la esquina de «M1 de cerca»; y
   antes_del_dia.py (anexos/RECORRIDA-CONSTRUCCION-2) se rompe al leer como fecha el id de un
-  manifiesto (RECORRIDA-CONSTRUCCION-3.md, revisor a4).
-- **Depende de:** nada (J, antes de la próxima sesión que etiquete días).
+  manifiesto (RECORRIDA-CONSTRUCCION-3.md, revisor a4). Y, desde trabajo/activar-respuestas-2026-12-02
+  (ACTIVAR-RESPUESTAS-2026-12-02.md §10 y §17): `motor decisiones` no admite
+  `--diagnostico-cuenta-diaria`, así que una fila de la corrida de julio con cuenta diaria se
+  explica sin bitácora.
+- **Depende de:** nada.
 - **Quién:** el consultor (L, 6 y la decisión de 7 y 8); la sesión, en ramas propias.
 - **Hecho cuando:** cada una sale de PROJECT_STATE con su evidencia.
 

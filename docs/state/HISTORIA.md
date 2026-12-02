@@ -23652,3 +23652,84 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 91 (2026-12-01).
+
+# Next Action HECHA · J · sale de PROJECT_STATE.md en trabajo/activar-respuestas-2026-12-02 (2026-12-02)
+
+Su texto literal en la Next Action (decisión de proceso del consultor del 2026-12-02, C.4 de su encargo; ACTIVAR-RESPUESTAS-2026-12-02.md §11):
+
+J. kit hoja falla en main para todo paquete nuevo: busca una pregunta nacida de A-9 que el cuestionario de hoy ya no trae (CASES-REJILLA.md). Rama propia antes de la próxima sesión que etiquete días (G.2).
+
+La decisión: `kit hoja` y la hoja Word del kit quedan solo para el paquete congelado de la sesión 1; las sesiones se preparan con `PREGUNTAS-*.md`, el PDF del consultor y las láminas (ADR-0093, y D1 de la preparación de la 7). No se toca código. G.2 pierde su `NA:J` y sus dos «(J, …)».
+
+# Registro de cierre · `trabajo/activar-respuestas-2026-12-02` (2026-12-02)
+
+- Orden de cierre de Aleks del 2026-12-02, tras la revisión del consultor de la rama entregada
+  (`8827e2af`, sobre `fix/activar-respuestas-2026-12-02`), pegada en la conversación de la sesión;
+  después, Aleks lanzó `/cerrar-rama trabajo/activar-respuestas-2026-12-02`. La rama tenía 14
+  commits sobre `main` (`c8347551`), y `git log --oneline main..HEAD` dio los 14, de `1679b848` a
+  `8827e2af`. No hizo falta un commit para la fila de HOLDOUT del cierre: el 2026-12-02 ya tenía
+  cinco filas de la rama. Con este, 15 commits en total.
+- Tag: `stable/F39x-activar-respuestas`. El merge es `git rev-parse "stable/F39x-activar-respuestas^{commit}"`
+  (su sha queda en `Last Stable Commit`).
+- **Lo hecho** (tramo R4, la F; pagos pequeños de G.2, Technical Debt y FTMO;
+  ACTIVAR-RESPUESTAS-2026-12-02.md):
+  - la fase 0 con la lista «0.0 · Afirmaciones del consultor»: 22 afirmaciones, 18 CIERTAS, 4 MATIZ
+    y 0 FALSAS (tercera rama de la serie); el control de D0 reproduce la fila de julio de
+    RECORRIDA-3 fila por fila;
+  - el vídeo del trader del 2026-12-02 (12:15) y sus tres notas de voz sobre A-43, transcritos con
+    `--suelto` (0 tapados, 0 resultados; ningún fotograma) y entrados al corpus como
+    `video-whatsapp-2026-12-02-0833-respuestas.mp4` y `audio-whatsapp-2026-12-02-1010-a43.ogg`,
+    `-1011-a43.ogg` y `-1011-2-a43.ogg`; los gráficos del vídeo son de julio de 2026 (Aleks);
+  - **A-43:** `toma_antes_de_la_ventana` pasa de `cuenta` a `no_cuenta` (CORRECT
+    `fb-2026-11-20-sesion-08-08c80619`, que supersede al de S-15 de la sesión 4; `spec_version`
+    19.1.6); A-43 sigue ABIERTA solo por la retoma. El literal del registro es el del ASR de la nota
+    de las 10:10, con el sentido confirmado por Aleks escuchándola. El D0: con cuenta diaria se
+    pierden las parejas del trader del 2026-07-07 y del 2026-07-13 de 07 a 11 (las dos tomas de
+    antes de las 7 de la lista), sin filas del bot nuevas; con cuenta arrastrada, la del 07-07 y una
+    operación del bot del 07-10 por RN-032 y el saldo (PARADAS 2 y 3, resueltas por el consultor);
+  - A-35, A-48 y A-58 siguen ABIERTAS, cada una con su línea «RESPONDIDA EN PARTE»; el docstring
+    de `domain/pivotes_m15.py:32` (el bajo en espejo lo dijo el trader en la sesión 6);
+  - C.1 el mapa del Escritorio (anexo); C.2 recuadro en FTMO-REGLAS (Swing, noticias, 50 lotes);
+    C.3 el docstring de `_autorizar` en `test_kit.py`; C.4 la J, decisión de proceso (sale abajo);
+    C.5 los correos de FTMO del 26-nov al 2-dic, parafraseados, con su recuadro en RESPUESTAS-FTMO.
+- **El mapa del Escritorio:** el mapa del Escritorio del 2026-12-01 (53 elementos movidos a
+  `Desktop\Bot v3 - archivo\` y `Desktop\2026-II UP\`, 10 330 ficheros verificados) está en
+  `docs/validation/anexos/ACTIVAR-RESPUESTAS-2026-12-02/MAPA-ESCRITORIO-2026-12-01.csv`: una ruta
+  del Escritorio citada en un documento anterior se busca en su columna `ruta_vieja`.
+- **Next Action:** la F, con «A-35, A-43, A-48 y A-58, respondidas en parte el 2026-12-02 (…)» y lo
+  siguiente (la rama que prepara la sesión 9, R4.6). La J sale (bloque de arriba). **Technical
+  Debt:** sale la del docstring de `test_kit.py`; la de A-35 pasa a «respondida en parte el
+  2026-12-01 y el 2026-12-02; a la sesión 9 (R4.6)». `PROJECT_STATE.md`, 24 809 bytes en este
+  commit, con la cabecera de la rama.
+- **Hoja de ruta:** G.2 sin `NA:J` ni sus dos «(J, …)», y con la deuda nueva (`motor decisiones` no
+  admite `--diagnostico-cuenta-diaria`); R4.6 con lo que quedó de A-35, A-43, A-48 y A-58 y las dos
+  sesiones candidatas; A.2 y A.5, que FTMO contestó.
+- **Commits de la rama** (15):
+  - `1679b848` la apertura (encargo, contrato, Archivo 92 y la fila de HOLDOUT de la apertura);
+  - `a87da81d` la fase 0, el bloque A hasta la PARADA 1 y el control de D0;
+  - `1aaf4bd4` la respuesta a la PARADA 1, los tres audios de A-43 y la PARADA 1b;
+  - `792c4f91` C.1, el mapa del Escritorio;
+  - `a3ae25b4` la respuesta a la PARADA 1b y las filas declaradas de A-43 (con el observador);
+  - `03bd417e` C.2, el recuadro de FTMO-REGLAS;
+  - `1f59bcf1` C.3, el docstring de `_autorizar`;
+  - `03b8e615` C.5, los correos de FTMO;
+  - `38cca81e` el vídeo y las tres notas en el corpus;
+  - `130083c5` A-43: `toma_antes_de_la_ventana` a `no_cuenta`;
+  - `b036cd52` A-35, A-48 y A-58 con su línea, B.6, el D0 final y la PARADA 2;
+  - `49a9ad45` el D0 con cuenta diaria y la PARADA 3;
+  - `ab69f09c` la respuesta a la PARADA 3 y lo de la orden de cierre;
+  - `8827e2af` el revisor, sus hallazgos y la rama lista;
+  - y este, `chore(cierre)`: sale el contrato; entran este registro, el bloque de la J, la fila de
+    ERRORES-RECURRENTES, la Next Action, la Technical Debt y la hoja de ruta.
+- **CI** (de Linux, por `fix/activar-respuestas-2026-12-02`): run 46972655337 sobre `ab69f09c` y run
+  46980110650 sobre `8827e2af`, cada uno con un solo fallo, el aceptado
+  (`test_state_check_ok_on_real_repo`, por el nombre `fix/`): 1 failed, 3755 passed, 103 skipped. CI
+  de `main` sobre `c8347551`, al abrir: run 46757239892, success.
+- **Filas de HOLDOUT-EXPOSICIONES de la rama** (cinco, todas del 2026-12-02): la apertura, la fase 0
+  y el bloque A (09:12); la respuesta a la PARADA 1 y los tres audios (10:23); la respuesta a la
+  PARADA 1b, Aleks sin mirar la pantalla y las filas declaradas (11:16, ampliada antes de repetir la
+  corrida); la corrida final de D0 (14:22); y las dos corridas con cuenta diaria (14:57). Julio de
+  2026 es construcción; las corridas calientan con junio, por recuento.
+- **Revisor** (opus): una pasada, pegada en ACTIVAR-RESPUESTAS-2026-12-02.md, con todo atendido
+  (0 bloquea, 2 importa, 3 menor). Lo que se le escapó, visto por el consultor, está en la fila de
+  ERRORES-RECURRENTES.
