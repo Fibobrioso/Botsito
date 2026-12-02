@@ -31,6 +31,18 @@ las 7 (`ev-v9-004533-d075b080`). A-43 sigue ABIERTA y no se activa aquí. El ran
 en la apertura de la ventana, así que la única vela anterior al horario que todavía puede tomar el
 nivel es la M1 que cierra en el instante mismo de la apertura; antes era una M15 entera.
 
+> **RECUADRO (2026-12-02, rama `trabajo/activar-respuestas-2026-12-02`; el cuerpo no se toca).**
+> Lo que este § dejaba sin activar lo fue fijando el parámetro `toma_antes_de_la_ventana`
+> (ADR-0066 §1): nació PROVISIONAL en `no_cuenta`; el 2026-10-04 (sesión 4, S-15) el trader dijo
+> que una liquidez tomada antes de las 7 sí la usa y pasó a `cuenta`
+> (`fb-2026-10-04-sesion-04-c3d0c855`); y el 2026-12-02 dijo, como regla, que la vela que toma la
+> liquidez tiene que estar en el horario, en la sesión, y que una que la toma entre las 6:45 y las
+> 7 no cuenta, que es lo que este § cita de la sesión 3 (`ev-v9-004533-d075b080`): pasa a
+> `no_cuenta` (CORRECT, `fb-2026-11-20-sesion-08-08c80619`). A-43 sigue ABIERTA solo por la retoma
+> (tomada antes de las 7 y vuelta a tomar dentro de la sesión); lo que `no_cuenta` hace con ella es
+> LECTURA DEL CONSULTOR. La M1 que cierra en el instante mismo de la apertura sigue siendo de
+> antes, y con `no_cuenta` no vale. Detalle: `docs/validation/ACTIVAR-RESPUESTAS-2026-12-02.md`.
+
 ### 3. HALLAZGO: con la toma en M1, el productor encuentra menos esquemas
 
 No es una decisión: es lo que mide el arnés, y va aquí porque cambia cómo se lee esta pieza. Con la

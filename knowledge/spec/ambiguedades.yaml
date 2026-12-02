@@ -1370,6 +1370,22 @@ ambiguedades:
       que hacer a partir de las 7 (ev-v17-010321-352430e3). Esa frase no casa a la primera con
       toma_antes_de_la_ventana = cuenta (CONFIRMED, fb-2026-10-04-sesion-04-c3d0c855), que no se toca:
       la tension va a la sesion 7, con las horas escritas. SIGUE ABIERTA.
+      RESPONDIDA EN PARTE el 2026-12-02 (video del trader y sus notas de voz de WhatsApp;
+      ACTIVAR-RESPUESTAS-2026-12-02.md). En el video, 11:05, version de Aleks: «tiene que ser la
+      zona lineal de liquidez no mitigado, se puede usar y es una regla, con esa condicional». En
+      las notas, como regla: «la vela que toma esa liquidez, esa liquidez tiene que estar en el
+      horario, en la sesión» (10:10) y, de una vela entre las 6:45 y las 7 que la toma, «Entonces
+      no, y llega a tomar esa liquidez, pues no cuenta» (10:11, la segunda): toma_antes_de_la_ventana
+      pasa de cuenta a no_cuenta, CORREGIDO (fb-2026-11-20-sesion-08-08c80619), frente a S-15 de la
+      sesion 4 y la nota del 2026-12-01 de las 8:40, que decian lo contrario. SIGUE ABIERTA solo por
+      la retoma (tomada a las 6:45, el precio vuelve y a las 7:20 la vuelve a tomar): las notas no
+      la contestan con esa secuencia («la única forma de que no sea válida esa liquidez sería si la
+      vela que toma la zona de M1 está fuera. Si se supone que a las 6:45 se tiene trazada la zona
+      de liquidez, entonces a partir de las 7, si hay alguna vela que toma, entonces válido», 10:11,
+      la primera, version de Aleks: un nivel trazado, no tomado). Lo que no_cuenta hace con la
+      retoma -el nivel mitigado antes de las 7 no vale en toda la sesion- es LECTURA DEL CONSULTOR,
+      apoyada en 11:05. Va a la sesion siguiente (R4.6) con una lamina; candidata, la sesion
+      2026-07-07 de 07 a 11.
     resuelve_en: [F19, F20]
     # NACE EL 2026-09-25 (rama trabajo/huecos-motor, ADR-0049 H2, decision del consultor). El motor
     # solo tiene eventos entre ventana_inicio y ventana_fin (ADR-0048; las sesiones salen de

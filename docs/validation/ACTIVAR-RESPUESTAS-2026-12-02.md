@@ -825,3 +825,70 @@ corpus coincide con el manifiesto (hashes)».
 lleva entrada vN y que las transcripciones quedan fuera del repo, nombradas aquí por el sha256 de su
 filtrada. No entran: lo que escribió el guion de la transcripción (filtradas, registros, crudas y
 carpetas `-trabajo/`). Las dos rutas salen de `rutas_protegidas` en este commit.
+
+## 7. Bloque B · A-43: `toma_antes_de_la_ventana` pasa a `no_cuenta` (A-43 sigue ABIERTA)
+
+Destino fijado por el consultor (respuesta a la PARADA 1b, punto 1): CORRECT de
+`toma_antes_de_la_ventana` a `no_cuenta`; A-43 SIGUE ABIERTA solo por la retoma de las 7:20, y lo que
+`no_cuenta` hace con ella es LECTURA DEL CONSULTOR.
+
+**El registro: `fb-2026-11-20-sesion-08-08c80619`** (`knowledge/feedback/2026-11-20-sesion-08/`,
+carpeta nueva), `CORRECT` sobre `parametro:toma_antes_de_la_ventana`, `valor_resultante: no_cuenta`:
+
+- `--sesion 2026-11-20-sesion-08 --fecha 2026-11-20` (A-43 no se preguntó en la 7b: es la B-13 de
+  «las que no caben», PREGUNTAS-7B.md §3, y se archiva ahí con el precedente de A-42);
+  `--recibido-el 2026-12-02`, `--procedencia trader_grabado`, `--medio audio` (la respuesta es una
+  nota de voz: respuesta a la PARADA 1b, punto 1);
+- `--grabacion "Material adicional de su operativa/Mensajes del trader/audio-whatsapp-2026-12-02-1010-a43.ogg"`,
+  la ruta tal como la escribe `manifest.yaml`; `--t0 0:00:00 --t1 0:00:31`, los dos segmentos de la
+  filtrada ([00:00] y [00:30]); **t1 frente a la duración**, que nada comprueba para un fichero que no
+  es de `videos` (0.0.13): 31 s ≤ 31,8465 s (`ffprobe`, A.1');
+- `--respuesta`: «lo que importa es que se pueda apoyar de zonas lineales de liquidez, o sea,
+  marcadas fuera del horario, pero la toma, la toma en M1, tiene que estar, la vela que toma esa
+  liquidez, esa liquidez tiene que estar en el horario, en la sesión.» Es el texto de la filtrada:
+  Aleks no lo corrigió y dijo a qué se refiere «por lo general, a veces, no necesariamente»
+  (respuesta 3 a la PARADA 1b); `--registrado-por` lo dice, y que Aleks no dio la hora de escucha;
+- **`--supersede fb-2026-10-04-sesion-04-c3d0c855`.** No lo pedía la respuesta; lo pide lo medido.
+  Con un primer registro igual pero sin `supersede` (borrado antes de commitear; su id no se cita
+  porque no existe en ningún commit), `feedback pending` listaba el CORRECT de S-15 como pendiente («no lo cita todavia
+  (`botsito feedback apply`)»), y `feedback apply --sesion 2026-10-04-sesion-04 --check` daba
+  «~ toma_antes_de_la_ventana 'cuenta' <- fb-2026-10-04-sesion-04-c3d0c855»: aplicar la sesión 4
+  devolvía el valor viejo. `supersede` es justo «para saber cual manda» (`feedback/aplicar.py`), y las
+  dos versiones siguen en el historial. Con él, `feedback pending` ya no lo nombra (0 líneas) y el
+  `apply` de la sesión 4 da «0 cambian». Desviación declarada del «precedente de la acción» del
+  consultor, que no llevaba `supersede` porque corregía un valor PROVISIONAL sin registro.
+
+`feedback apply --sesion 2026-11-20-sesion-08 --check` y después sin `--check`: «1 parametros; 1
+cambian» (`toma_antes_de_la_ventana` → `no_cuenta`, fuente el registro nuevo). `spec_version` 19.1.5 →
+**19.1.6** (parche: «solo cambia un valor o una redaccion», `spec_manifest.yaml`), `spec manifest
+--escribir`, `spec docs --escribir`; `spec check`: «OK: 37 reglas … hash del manifiesto al dia».
+Trailer del commit: `Fuente: fb-2026-11-20-sesion-08-08c80619`.
+
+**Lo que se toca, y nada más** (punto 1, «Lo que se toca»):
+
+- `parametros.yaml`, la descripción de `toma_antes_de_la_ventana`: la historia entera (PROVISIONAL
+  `no_cuenta`; `cuenta` el 2026-10-04 por S-15; `no_cuenta` el 2026-12-02), con todas las fuentes, la
+  sesión 3, la 6, la 7a, la nota de las 8:40, el vídeo (11:05) y las notas del 2026-12-02 (10:10 y
+  la segunda de las 10:11), las dos versiones a la vista y la LECTURA DEL CONSULTOR sobre la retoma.
+- `ambiguedades.yaml`, A-43: «RESPONDIDA EN PARTE el 2026-12-02», los literales confirmados por
+  Aleks (11:05, 10:10, la segunda de las 10:11 y su versión de la primera de las 10:11), el
+  CORRECT, la lectura de la retoma y la lámina de R4.6 (candidata, la sesión 2026-07-07 de 07 a
+  11, añadido de las 11:35). Sigue ABIERTA y no bloqueante.
+- `strategy_spec.yaml`, las notas de RN-004: decían «`cuenta` desde el 2026-10-11», que deja de ser
+  cierto; gana una frase «DESDE EL 2026-12-02», sin tocar lo de antes. La `forma` no cambia.
+- `docs/adr/0062-…md`: un RECUADRO junto a su §2 («A-43 no se activa»), con el cuerpo intacto. Su
+  fila de `docs/adr/README.md` no nombra el estado de A-43: no cambia.
+- `tests/unit/test_escenarios_por_sesion.py`, **cambia de sentido A PROPÓSITO**: `:52` (lo que el
+  ayudante `_registro` sustituye) pasa de `valor: cuenta` a `valor: no_cuenta`; en
+  `test_la_toma_antes_de_la_ventana_la_decide_el_parametro`, el registro real da ahora NO para la
+  toma de las 06:45 y `cuenta` pasa a pedirse expresamente; su docstring lo dice, con el registro.
+  `uv run pytest tests/unit/test_escenarios_por_sesion.py tests/unit/test_arnes_motor.py
+  tests/unit/test_orden_lado_malo.py tests/unit/test_punto_usado.py tests/unit/test_sello_respaldo.py
+  tests/contract/test_spec_docs_generados.py`: todos pasan.
+- B.6: ningún docstring ni comentario de `src/botsito/domain/` habla de esta toma (`grep` de
+  «A-43» y «toma_antes» en `domain/`: nada), así que el cambio no vuelve falso ninguno. El
+  comentario de `engine/interprete.py:76` («una toma de liquidez cuenta solo si ocurre dentro de la
+  sesion (A-46; A-43 antes de la ventana)») sigue siendo cierto, y el motor no se toca.
+
+**Lo que no se toca**, porque A-43 sigue ABIERTA (punto 1): la guardia de «en parte», la tabla de
+`PROJECT_STATE.md`, `tests/unit/test_kit.py` y `scripts/hoja_preguntas.py`.

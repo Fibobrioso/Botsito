@@ -32,11 +32,7 @@ rutas_permitidas:
   - docs/validation/RESPUESTAS-FTMO.md  # solo un recuadro de remision (C.5, añadido de las 09:15)
 rutas_protegidas:
   # Lo que sale de aqui en el commit que lo necesita, nunca antes (encargo, §0)
-  - knowledge/spec/  # B
-  - knowledge/feedback/  # B.1
-  - docs/spec/  # B
   - scripts/hoja_preguntas.py  # B.2
-  - docs/adr/  # B.3
   - docs/runbooks/ACTIVAR-A35-A44.md  # B.3
   - src/  # B.6
   # Lo que no se toca en ningun commit de la rama
