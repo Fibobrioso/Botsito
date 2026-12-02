@@ -18,6 +18,15 @@ con los CR quitados) se quedan en `data/activar-respuestas-2026-12-02/`, fuera d
   aparezcan o desaparezcan.
 - Las de la etiqueta `final` (sobre el último commit con spec del bloque B), cuando se corran, con
   el mismo nombre y su etiqueta.
+- `tomas_previas.py` y su salida `tomas-previas-base.txt`: corre `motor decisiones --meses 2026-07`
+  sobre el código del repo, observando en tiempo de ejecución (sin cambiar lo que devuelve ni tocar
+  `src/`) el predicado `la_toma_es_de_la_sesion`, y lista las ÓRDENES del bot cuyo escenario nace de
+  una toma que solo vale con `toma_antes_de_la_ventana = cuenta`, con el recuento de tomas sin
+  orden como dato (añadido del consultor de las 11:10). La orden exacta, en
+  `filas-declaradas-a43.txt`.
+- `filas-declaradas-a43.txt`: esa lista y lo que tiene que dar `delta_julio.py` tras pasar
+  `toma_antes_de_la_ventana` a `no_cuenta`. Escrito y commiteado ANTES del cambio (respuesta del
+  consultor a la PARADA 1b, punto 1). Solo día, sesión, hora y dirección.
 
 Ninguna lleva R, dinero ni porcentajes. Lo que lee cada corrida para calentar (el M1 de junio de
 2026) está declarado en `HOLDOUT-EXPOSICIONES.md`, fila del día, antes de correr.

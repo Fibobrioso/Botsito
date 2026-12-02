@@ -1,0 +1,43 @@
+Filas declaradas ANTES de cambiar toma_antes_de_la_ventana de cuenta a no_cuenta
+(respuesta del consultor a la PARADA 1b, punto 1, y su añadido de las 11:10;
+ACTIVAR-RESPUESTAS-2026-12-02.md, §5).
+
+La lista sale de tomas_previas.py (en esta carpeta), sobre el codigo de main (c8347551; la rama no
+habia tocado codigo), con esta orden exacta, desde la raiz del repo:
+
+  uv run python docs/validation/anexos/ACTIVAR-RESPUESTAS-2026-12-02/tomas_previas.py data/activar-respuestas-2026-12-02/decisiones-base 2026-07-01,2026-07-02,2026-07-03,2026-07-06,2026-07-07,2026-07-08,2026-07-09,2026-07-10,2026-07-13,2026-07-14,2026-07-15,2026-07-16,2026-07-17 > docs/validation/anexos/ACTIVAR-RESPUESTAS-2026-12-02/tomas-previas-base.txt 2>&1
+
+y su salida es tomas-previas-base.txt (con los CR quitados). La corrida que hace por dentro es
+`motor decisiones --meses 2026-07` y da la misma base que el control de D0: 10 parejas y 20
+operaciones de mas.
+
+LAS ORDENES DEL BOT cuyo escenario nace de una liquidez tomada antes de ventana_inicio (dia | sesion
+| hora de colocacion, Madrid y Z | direccion):
+  2026-07-07 | 07-11 | 07:00 (05:00Z) | compra   (o1, sin llenar)
+  2026-07-07 | 07-11 | 07:01 (05:01Z) | compra   (o2, llenada a las 07:02:37, 05:02:37Z)
+Total: 2 ordenes, 1 llenada.
+
+Como dato: 2 tomas solo valen con cuenta (2026-07-07 y 2026-07-13, las dos en la primera M1 de la
+sesion de 07 a 11); la del 2026-07-13 abre un escenario sin ninguna orden. Ninguna en la sesion de
+11 a 15.
+
+LA DECLARACION (lo que tiene que dar delta_julio.py de la corrida base a la final):
+  1. Desaparece la operacion del bot de 2026-07-07 07-11, compra, llenada a las 05:02:37Z (o2). ERA
+     PAREJA (T0) de la compra del trader de 2026-07-07 07-11 a las 05:02:50Z: esa pareja se pierde
+     (T0 de 10 a 9) y la fila del trader de las 05:02:50Z cambia de patron (deja de ser T0).
+  2. Ninguna fila del bot aparece.
+  3. Ninguna fila del bot desaparece salvo la de 1 (que va dentro de la fila T0 del trader).
+  4. Solo pueden cambiar de patron filas del TRADER de 2026-07-07 07-11 (la de 1 y las que tenian a
+     esa operacion del bot como la mas cercana de la sesion).
+  5. Ninguna sesion de julio cambia de rn003 (el sesgo no depende de este parametro).
+  Si delta_julio.py da otra cosa -tambien si la cuenta por mes mueve un freno o un lote en un dia
+  posterior y eso cambia una fila-, PARADA, y no se retoca nada.
+
+  AÑADIDO DEL CONSULTOR (2026-12-02, 11:35), escrito ANTES de la corrida final:
+  6. Si en la corrida final aparece una orden nueva del bot en la MISMA sesion (2026-07-07, de 07 a
+     11), nacida de una toma DENTRO de la sesion, no es PARADA: se lista con dia, sesion, hora y
+     direccion, y se dice si es pareja. Cualquier otra fila nueva sigue siendo PARADA.
+  7. Para la orden de cierre y la lista de R4.6: la sesion 2026-07-07 de 07 a 11 es la candidata
+     para la lamina de la retoma de A-43 (el trader entro a las 07:02 y la lectura del consultor
+     sobre la retoma la deja sin pareja). En la preparacion de la sesion 9 se mira su instante en el
+     video de julio, localizado por la voz.

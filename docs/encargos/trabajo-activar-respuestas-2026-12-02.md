@@ -252,3 +252,57 @@ rellenar al recibirlo):
 > 9 · Para la orden de cierre, además de lo del encargo: la F y R4.6 llevan A-35, A-58 (con 07:28) y, si sigue abierta, A-43 a la sesión siguiente.
 >
 > Mientras tanto: el bloque C. Después de la PARADA 1b: lo que quede del B, la CI por fix/, el revisor y la entrega.
+
+## Respuesta a la PARADA 1b (2026-12-02): las respuestas de Aleks y la del consultor
+
+Copiadas tal cual, en el mismo mensaje y en este orden:
+
+> RESPUESTAS DE ALEKS A LA PARADA 1b (2026-12-02), con lo que faltaba de la PARADA 1:
+> 1. 10.11.15: confirmo tal cual, dice «Entonces no, y llega a tomar esa liquidez, pues no cuenta».
+> 2. 10.11.00: dice «la única forma de que no sea válida esa liquidez sería si la vela que toma la zona de M1 está fuera. Si se supone que a las 6:45 se tiene trazada la zona de liquidez, entonces a partir de las 7, si hay alguna vela que toma, entonces válido». Habla de un nivel trazado a las 6:45 y tomado después de las 7, no de una retoma.
+> 3. 10.10.06: «por lo general, a veces, no necesariamente» se refiere a que se apoya en zonas de liquidez marcadas fuera del horario; la toma tiene que ocurrir dentro del horario. No dice «siempre».
+> Lo que faltaba de la PARADA 1:
+> - Correcciones del ASR del vídeo: ninguna.
+> - Esta mañana, en el primer minuto, no miré la pantalla.
+> - S-1 en el vídeo (referido, no literal): dice que es importante tenerlo en cuenta y busca una operativa con la zona de liquidez por arriba para ejemplificarlo; hacia 1:53 dice que en esa zona traza su zona de liquidez y que, como no sabemos qué hizo el precio en esa zona en M15, en M1 para entrar se tiene que desarrollar una toma en M1 con cuerpo: para entrar tiene que existir una toma de liquidez de la zona lineal de M15.
+> - Las horas de envío de los WhatsApp del 2026-12-01 y de hoy no las doy: no son relevantes. El de hoy es el texto que me pasó el consultor; los audios llegaron hacia las 10:10-10:11 (es la hora de su nombre).
+>
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> RESPUESTA DEL CONSULTOR A LA PARADA 1b (2026-12-02) · trabajo/activar-respuestas-2026-12-02. Cópiala tal cual al final del encargo y al informe, con las respuestas de Aleks que van encima.
+>
+> 0 · Punto 0: aceptado. Rehacer el guion con rutas literales, que es la forma que indica la propia guardia, y volver a medir con el código del test de main no es rodearla.
+>
+> 1 · A-43: la respuesta 3 de Aleks dice que la regla «la vela que toma esa liquidez tiene que estar en el horario, en la sesión» (10.10.06, junto con 10.11.15) está dicha como regla general: «por lo general, a veces» se refiere a que las zonas pueden marcarse fuera del horario, no a la toma. Por tanto:
+>    - CORRECT sobre toma_antes_de_la_ventana a no_cuenta (precedente de la acción: fb-2026-10-04-sesion-04-c3d0c855). Contesta exactamente la pregunta del parámetro: una liquidez tomada antes de la primera sesión no vale para operar dentro de ella. Es la corrección de su contradicción (sesión 4, S-15, ev-v10-014613-6cf002b2, y la nota de las 8:40 del 2026-12-01, frente a la 7a, ev-v19-012529-685ae24d y ev-v19-012650-4f9f20ec, la sesión 3 y 11:05 del vídeo), con las dos versiones delante y por escrito.
+>    - A-43 sigue ABIERTA, solo por la retoma de las 7:20, que los audios no contestan con esa secuencia (10.11.00 habla de un nivel trazado a las 6:45 y tomado después de las 7, que vale con los dos valores). DESVIACIÓN DECLARADA de mi respuesta a la PARADA 1, que para el CORRECT pedía también (2) NO y «siempre»: (1) contesta el parámetro entero, el «siempre» lo sustituye una regla dicha con «tiene que», y la retoma no es la pregunta del parámetro. Precedente: fb-…c3d0c855 se activó también con A-43 abierta, como desviación declarada.
+>    - Lo que no_cuenta hace con la retoma (el nivel mitigado antes de las 7 no vale en toda la sesión) queda como LECTURA DEL CONSULTOR, apoyada en 11:05 del vídeo («tiene que ser la zona lineal de liquidez no mitigada»). Se escribe así en la descripción del parámetro y en el texto de A-43, y la retoma va a R4.6 con una lámina.
+>    - Lo que se toca: la descripción de toma_antes_de_la_ventana (historia completa: PROVISIONAL no_cuenta, corregido a cuenta el 2026-10-04, corregido a no_cuenta el 2026-12-02, con todas las fuentes, la 7a y la sesión 3 incluidas); el texto de A-43 con «RESPONDIDA EN PARTE el 2026-12-02», los literales confirmados y la lectura de la retoma; tests/unit/test_escenarios_por_sesion.py:52, que fija cuenta y cambia A PROPÓSITO; un recuadro en ADR-0062 junto a su §2; y B.6 para lo que este cambio vuelva falso. Como A-43 sigue ABIERTA, no se tocan ni la guardia de «en parte», ni la tabla de PROJECT_STATE, ni test_kit.py, ni hoja_preguntas.py.
+>    - El fb- va con --medio audio, la grabación por la ruta del manifiesto del audio de 10.10.06 y t0 y t1 de la filtrada, comprobados por ti contra la duración. El literal es el confirmado por Aleks; 10.11.15 va citado en la descripción.
+>    - Filas declaradas antes, tal como las fijé en la PARADA 1, punto 3: ANTES de cambiar el valor, saca de la corrida base de julio, con `motor decisiones` sobre el código de main, la lista de las órdenes del bot cuyo escenario nace de una liquidez tomada antes de ventana_inicio. Solo (día, sesión, hora, dirección), sin R ni resultado, commiteada en los anexos. Esas órdenes deberían desaparecer, ninguna fila del bot debería aparecer y, si alguna era pareja del trader, se pierde y se dice. Corrida final de D0 sobre el commit del cambio. CASA si delta_julio.py da exactamente eso; si no, PARADA, y no se retoca nada.
+>
+> 2 · A-35: sigue ABIERTA y bloqueante, sin fb- ni cambio de valor. Lo que Aleks refiere de 1:53 trata de qué cuenta como toma (con cuerpo, en M1), no de si una mecha posterior mueve el alto: va al texto de A-35 como «RESPONDIDA EN PARTE el 2026-12-02 (vídeo, referido por Aleks, no literal)», con el minuto. A-58: sigue ABIERTA y sesgo_h4_rango_nuevo sigue DEFAULT_AMBIGUOUS, sin fb-, con su línea de 07:28.
+>
+> 3 · Los audios en el corpus: audio-whatsapp-2026-12-02-1010-a43.ogg, audio-whatsapp-2026-12-02-1011-a43.ogg y audio-whatsapp-2026-12-02-1011-2-a43.ogg (10.10.06, 10.11.00 y 10.11.15), y en la descripción del corpus a qué pregunta de hoy responden. El WhatsApp de hoy entra con el texto que dio el consultor, porque Aleks lo confirma; las horas de envío no se registran, y es una desviación declarada.
+>
+> 4 · Aleks no miró la pantalla en el primer minuto: se declara así hoy en HOLDOUT-EXPOSICIONES.
+>
+> 5 · Para la orden de cierre, además de lo ya dicho: la F y R4.6 dicen que toma_antes_de_la_ventana pasó a no_cuenta por palabras del trader y que A-43 queda abierta solo por la retoma; A-35 y A-58 van a la sesión siguiente.
+>
+> Después: el bloque C, lo que quede del B (con la corrida final de D0), la CI por fix/, el revisor y la entrega.
+
+## Añadido del consultor (2026-12-02, 11:10)
+
+Copiado tal cual:
+
+> AÑADIDO DEL CONSULTOR (2026-12-02, 11:10), sobre el punto b:
+> - El observador entra en los anexos como guion, junto a la lista, con la orden exacta con que se corrió. Así la lista se puede reproducir. No toca ni parchea el código de src/: si lo envuelve o lo instrumenta en tiempo de ejecución, dilo en el informe y explica por qué da lo mismo que `motor decisiones`.
+> - La lista declarada son ÓRDENES del bot (día, sesión, hora y dirección) cuyo escenario nace de una toma anterior a ventana_inicio, no tomas sueltas. Al lado, el recuento de tomas sin orden, solo como dato.
+
+## Añadido del consultor (2026-12-02, 11:35)
+
+Copiado tal cual:
+
+> AÑADIDO DEL CONSULTOR (2026-12-02, 11:35), a la declaración de filas de A-43, escrito ANTES de la corrida final:
+> - Si en la corrida final aparece una orden nueva del bot en la misma sesión (2026-07-07, de 07 a 11), nacida de una toma dentro de la sesión, no es PARADA: se lista con día, sesión, hora y dirección, y se dice si es pareja. Cualquier otra fila nueva sigue siendo PARADA.
+> - En «Para la orden de cierre» y en la lista de R4.6: la sesión 2026-07-07 de 07 a 11 es la candidata para la lámina de la retoma de A-43 (el trader entró a las 07:02 y la lectura del consultor sobre la retoma la deja sin pareja). En la preparación de la sesión 9 se mira su instante en el vídeo de julio, localizado por la voz.
