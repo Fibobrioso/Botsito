@@ -704,7 +704,9 @@ def _registro_label(repo: Path, sesion: str, caso: str, valor: str, **extra: Any
 
 def _autorizar(repo: Path, particiones: list[str]) -> None:
     """Git, PREREGISTRO relleno, ADR y una autorizacion commiteada por particion, en un repo de
-    PRUEBA. Nunca en el real: el PREREGISTRO del proyecto sigue vacio a proposito (ADR-0033)."""
+    PRUEBA. Nunca en el real: el PREREGISTRO del proyecto esta relleno desde ADR-0096, pero sin
+    ninguna pregunta ni autorizacion commiteada, asi que la puerta de ADR-0033 sigue cerrada por
+    esas dos barreras (ADR-0096, «Por que elegimos esta opcion» e «Impacto»)."""
     import subprocess
 
     def git(*args: str) -> None:

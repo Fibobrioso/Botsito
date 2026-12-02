@@ -37,7 +37,6 @@ rutas_protegidas:
   - knowledge/spec/  # B
   - knowledge/feedback/  # B.1
   - docs/spec/  # B
-  - tests/  # B y C.3
   - scripts/hoja_preguntas.py  # B.2
   - docs/adr/  # B.3
   - docs/runbooks/ACTIVAR-A35-A44.md  # B.3

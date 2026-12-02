@@ -734,3 +734,15 @@ no casan con el `"maxTradeVolume": 100` de la API (R11) y que manda lo medido en
 (Swing, ADR-0081); y que es insumo del ADR de la salida C. Las citas en inglés de esta tabla son
 tramos cortos de las páginas públicas de FTMO, como las de la tabla de FTMO-REGLAS; el recuadro va
 parafraseado.
+
+### C.3 · El docstring de `_autorizar` (test_kit.py)
+
+`tests/unit/test_kit.py:706-707` decía que el PREREGISTRO del proyecto «sigue vacio a proposito
+(ADR-0033)», viejo desde ADR-0096 (Technical Debt, `PROJECT_STATE.md:157`). Ahora dice lo de
+ADR-0096: el PREREGISTRO está relleno, pero sin ninguna pregunta ni autorización commiteada, así que
+la puerta de ADR-0033 sigue cerrada por esas dos barreras (ADR-0096, «Por que elegimos esta opcion»:
+«Deja la puerta cerrada por dos barreras que no dependen de la marca: ninguna pregunta y ninguna
+autorización»; e «Impacto», el test que exige que no haya autorizaciones ni preguntas). Solo el
+docstring: ningún test cambia (`git diff` de esa función, 1 línea quitada y 3 puestas, todas del
+docstring). `tests/` sale de `rutas_protegidas` en este commit (`tests/unit/test_cuarentena.py`
+sigue protegido). La línea de Technical Debt sale en el cierre.
