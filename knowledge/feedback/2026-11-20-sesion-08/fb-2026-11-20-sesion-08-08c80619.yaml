@@ -1,0 +1,26 @@
+id: fb-2026-11-20-sesion-08-08c80619
+sesion: 2026-11-20-sesion-08
+fecha: '2026-11-20'
+medio: audio
+objetivo:
+  tipo: parametro
+  id: toma_antes_de_la_ventana
+accion: CORRECT
+respuesta_literal: lo que importa es que se pueda apoyar de zonas lineales de liquidez, o sea, marcadas
+  fuera del horario, pero la toma, la toma en M1, tiene que estar, la vela que toma esa liquidez, esa
+  liquidez tiene que estar en el horario, en la sesión.
+registrado_por: 'aleks (escuchado el 2026-12-02, a una hora que no dio; corrige el ASR donde hizo falta:
+  aqui no lo corrigio y dijo a que se refiere «por lo general, a veces, no necesariamente»)'
+grabacion: Material adicional de su operativa/Mensajes del trader/audio-whatsapp-2026-12-02-1010-a43.ogg
+t0: 0:00:00
+t1: 0:00:31
+valor_resultante: no_cuenta
+supersede: fb-2026-10-04-sesion-04-c3d0c855
+notas: 'A-43, punto 1 del WhatsApp de Aleks del 2026-12-02 (la toma de las 6:45). Regla dicha con «tiene
+  que»; «por lo general, a veces, no necesariamente», al principio de la nota, se refiere a apoyarse en
+  zonas marcadas fuera del horario y no a la toma (Aleks, escuchandola). Supersede al CORRECT de S-15
+  de la sesion 4, que fijaba cuenta: el trader se corrige. Archivado en la sesion 8 con el precedente
+  de A-42 (A-43 es B-13 de «las que no caben», PREGUNTAS-7B.md §3). A-43 SIGUE ABIERTA por la retoma (respuesta
+  del consultor a la PARADA 1b, punto 1, desviacion declarada)'
+recibido_el: '2026-12-02'
+procedencia: trader_grabado

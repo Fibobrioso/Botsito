@@ -1,0 +1,11 @@
+letras vivas en la copia: A D F G I M N Q; F viva? True; J viva? False
+NA:J en la hoja? False; «(J,» en la hoja? False
+a: []
+b: []
+c: []
+d: []
+J registrada tras su ultima vida? True
+PROJECT_STATE del cierre: 24753 bytes (cabe en 25000); la rama hoy: 24811 bytes
+bytes de la F: antes 1852, despues 2214
+bytes de la J que sale: 210
+bytes de la linea de deuda que sale: 189

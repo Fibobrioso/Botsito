@@ -1046,6 +1046,14 @@ ambiguedades:
       ya no la corta: pide `no_corta_y_cuenta`, la vela sin cuerpo no corta la racha y su mecha
       cuenta en el nivel, LECTURA DEL CONSULTOR sobre esos tres items, sin registro ni parametro
       (el selector es del dominio); A-35 sigue ABIERTA por S-3. A-44 quedo RESUELTA en la misma rama.
+      RESPONDIDA EN PARTE el 2026-12-02 (video del trader, referido por Aleks, no literal;
+      ACTIVAR-RESPUESTAS-2026-12-02.md): hacia 1:53 traza su zona lineal de liquidez y, como no se
+      sabe que hizo el precio en esa zona en M15, en M1 para entrar tiene que desarrollarse una toma
+      con cuerpo: para entrar tiene que existir una toma de la zona lineal de M15. Trata de que
+      cuenta como toma, no de si una mecha posterior mueve el alto: no dice «siempre», no nombra la
+      vela contraria y lo de varias velas solo lo explica sobre el grafico
+      (docs/runbooks/SESION-DE-PREGUNTAS.md, una respuesta a medias no cierra nada). SIGUE ABIERTA y
+      bloqueante, sin registro ni cambio de valor; va a la sesion siguiente (R4.6) sobre una lamina.
     resuelve_en: [F19, F20]
     # PREGUNTA ANTERIOR, SUSTITUIDA PORQUE SUGERIA RESPUESTAS (2026-09-24, decision del consultor):
     # "dijiste que la liquidez de M15 se marca sobre un pivote "ya formado", no sobre las velas que
@@ -1370,6 +1378,27 @@ ambiguedades:
       que hacer a partir de las 7 (ev-v17-010321-352430e3). Esa frase no casa a la primera con
       toma_antes_de_la_ventana = cuenta (CONFIRMED, fb-2026-10-04-sesion-04-c3d0c855), que no se toca:
       la tension va a la sesion 7, con las horas escritas. SIGUE ABIERTA.
+      RESPONDIDA EN PARTE el 2026-12-02 (video del trader y sus notas de voz de WhatsApp;
+      ACTIVAR-RESPUESTAS-2026-12-02.md). En el video, 11:05, version de Aleks: «tiene que ser la
+      zona lineal de liquidez no mitigado, se puede usar y es una regla, con esa condicional». En
+      las notas, como regla: «la vela que toma esa liquidez, esa liquidez tiene que estar en el
+      horario, en la sesión» (10:10) y, de una vela entre las 6:45 y las 7 que la toma, «Entonces
+      no, y llega a tomar esa liquidez, pues no cuenta» (10:11, la segunda): toma_antes_de_la_ventana
+      pasa de cuenta a no_cuenta, CORREGIDO (fb-2026-11-20-sesion-08-08c80619), frente a S-15 de la
+      sesion 4 y la nota del 2026-12-01 de las 8:40, que decian lo contrario. SIGUE ABIERTA solo por
+      la retoma (tomada a las 6:45, el precio vuelve y a las 7:20 la vuelve a tomar): las notas no
+      la contestan con esa secuencia («la única forma de que no sea válida esa liquidez sería si la
+      vela que toma la zona de M1 está fuera. Si se supone que a las 6:45 se tiene trazada la zona
+      de liquidez, entonces a partir de las 7, si hay alguna vela que toma, entonces válido», 10:11,
+      la primera, version de Aleks: un nivel trazado, no tomado). Lo que no_cuenta hace con la
+      retoma -el nivel mitigado antes de las 7 no vale en toda la sesion- es LECTURA DEL CONSULTOR,
+      apoyada en 11:05. Va a la sesion siguiente (R4.6) con una lamina. Candidatas, las sesiones
+      2026-07-07 y 2026-07-13 de 07 a 11, que con no_cuenta pierden su pareja del trader:
+      contradiccion entre lo dicho y lo hecho, que se le pregunta a el y no la decide el delta de
+      julio (ADR-0093 §4). Hipotesis del consultor: lo de antes de las 7 fue, para el trader, una
+      mecha y no una toma (la toma en M1 tiene que ser con cuerpo, A-35), asi que A-43 y A-35 pueden
+      ser la misma duda y se preguntan juntas sobre esos dos dias (respuesta a la PARADA 3,
+      ACTIVAR-RESPUESTAS-2026-12-02.md).
     resuelve_en: [F19, F20]
     # NACE EL 2026-09-25 (rama trabajo/huecos-motor, ADR-0049 H2, decision del consultor). El motor
     # solo tiene eventos entre ventana_inicio y ventana_fin (ADR-0048; las sesiones salen de
@@ -1597,6 +1626,14 @@ ambiguedades:
       (SESION-06-EXTRACCION.md §3.4, S-16), y orden_stop_punto sigue DEFAULT_AMBIGUOUS en
       ultimo_pivote_m1, lectura del consultor bajo esta ambiguedad. SIGUE ABIERTA por el 0, sin
       registro sobre ella; va a la sesion 7.
+      RESPONDIDA EN PARTE por WhatsApp el 2026-12-01 (nota de voz del trader de las 7:13,
+      audio-whatsapp-2026-12-01-0713-s3-cero-de-la-caja.ogg; literales en la version de Aleks,
+      RESPUESTAS-TRADER-2026-12-01.md): «Ahora en la pregunta S3, dónde se pone el 0 de la caja, el
+      gráfico está mal planteado» (00:00) y «tiene que [haber] una zona de control completamente
+      validada con los criterios que se han mencionado para poder entrar» (00:27). No dice donde
+      pone el 0: el dibujo no tenia una zona de control completamente validada. SIGUE ABIERTA, sin
+      registro de feedback (no hay accion para una respuesta que no elige); va a la sesion
+      siguiente (R4.6) sobre una lamina con la zona de control completamente validada.
     resuelve_en: [F20, F21]
     # NACE el 2026-09-28 (rama trabajo/preparar-a47, decision del consultor sobre
     # docs/validation/DISENO-ENTRADA-RUPTURA.md §2.5, tras docs/validation/BLOQUE-DE-LA-CAJA.md). Con el
@@ -2021,7 +2058,13 @@ ambiguedades:
       correcciones del bloque de dias de la 7a, ev-v9-000902-25db5bf5 «el sesgo es alcista
       mientras que no se mitigue, pues, con mecha o con cuerpo por debajo de esta vela»). Ninguno
       dice que alto y que bajo forman el rango nuevo; los dos que mas se acercan van de evidencia
-      abajo.
+      abajo. RESPONDIDA EN PARTE el 2026-12-02 (video del trader, 07:28, version de Aleks;
+      ACTIVAR-RESPUESTAS-2026-12-02.md): «el rango de aquí se podría pasar aquí, porque esa zona es
+      como un impulso que no ha roto por debajo para seguir buscando operaciones alcistas». Da otro
+      criterio, con un «podría» y señalando el grafico: no confirma el alto y el bajo de la vela que
+      rompe ni es una regla general. SIGUE ABIERTA y sesgo_h4_rango_nuevo sigue DEFAULT_AMBIGUOUS,
+      sin registro; va a la sesion siguiente (R4.6) sobre una H4 real, con 07:28 como «Lo que nos has
+      dicho».
     resuelve_en: [F18]
     # NACE el 2026-11-18 (rama trabajo/activar-sesion-07, ADR-0094; encargo del consultor, F1.1).
     # Clase pregunta y NO bloqueante: el bot opera con la lectura del consultor

@@ -1367,7 +1367,13 @@ reglas:
       PARADA, punto 5). Y de la vela sin cuerpo (sesion 6, S-20): su mecha cuenta en M1, pero «si
       es combinación con contexto de M15 para validar una toma de liquidez de M15, no cuenta»
       (ev-v17-014644-674966b7), que casa con esta regla y con ADR-0062 §1 (la toma pide cuerpo):
-      sin cambio
+      sin cambio. DESDE EL 2026-12-02 (trabajo/activar-respuestas-2026-12-02)
+      toma_antes_de_la_ventana es no_cuenta, CORREGIDO por el trader
+      (fb-2026-11-20-sesion-08-08c80619: «la vela que toma esa liquidez, esa liquidez tiene que
+      estar en el horario, en la sesión»): una liquidez tomada antes de la primera sesion ya no vale
+      dentro de ella, y lo de «`cuenta` desde el 2026-10-11» de arriba deja de aplicarse. A-43
+      sigue ABIERTA solo por la retoma (tomada antes de las 7 y vuelta a tomar dentro), que con
+      no_cuenta tampoco vale: LECTURA DEL CONSULTOR
     forma:
       cuando:
         todos_de:

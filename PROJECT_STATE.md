@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/activar-respuestas-2026-12-02
 
 ## Current Feature
-Ninguna abierta: trabajo/respuestas-trader-2026-12-01 cerrada en main (stable/F39w-respuestas-trader). Lo siguiente, en la Next Action (F).
+trabajo/activar-respuestas-2026-12-02, EN CURSO: el vídeo del trader del 2026-12-02 (A-35, A-43, A-58) y pagos de G.2, deuda y FTMO (R4, NA:F). Encargo e informe: ACTIVAR-RESPUESTAS-2026-12-02.
 
 ## Stable Main State
 522a2b96 · merge de `trabajo/respuestas-trader-2026-12-01` (tag `stable/F39w-respuestas-trader`), sobre `stable/F39v-voz-enero-2024` (5b3343e0). Informe docs/validation/RESPUESTAS-TRADER-2026-12-01.md; el registro del cierre, al final de HISTORIA.
@@ -25,15 +25,13 @@ Ninguna abierta: trabajo/respuestas-trader-2026-12-01 cerrada en main (stable/F3
 D. Endurecer la guardia por formas raras de bash, git, awk, sed y PowerShell que ninguna sesión usa (lista en GUION-MISMO-COMANDO.md §1.26). Rama propia, sin prisa: la barrera real sigue siendo el código.
 
 
-F. La sesión 7, en dos días con el método de ADR-0093 (R4.3), ingerida y ACTIVADA: la 7a (F39e: ADR-0094, A-58 abierta; break even al cierre, A-13 abierta por el margen) y la 7b (F39k: la stop cuyo 0 queda del lado malo espera, ADR-0097, A-59 abierta); A-35, A-43 y A-58, contestadas por WhatsApp (RESPUESTAS-TRADER-2026-12-01.md), a activar; A-48, a la sesión siguiente. La corrida (3) de ADR-0070 §3 dio «no» (cobertura 15.2 %, precisión 14.4 %; RECORRIDA-CONSTRUCCION-3.md). La línea base vigente es anexos/RECORRIDA-CONSTRUCCION-3/cuenta-por-mes.txt. El pivote de ADR-0093 §6, por su contingencia sobre la diaria (19 parejas de julio y 40 de más): «una sesión más». La meta de ADR-0098: salida C (el techo no gana), que manda sobre el pivote; lo que pide antes de seguir, en R4.7: hasta el ADR de Aleks que la resuelva no se graba ninguna sesión de fidelidad, y la siguiente (R4.6) se prepara. ADR-0099: se mide primero; el puente del techo, hecho (PUENTE-TECHO.md, lectura «solo_juntas»); F17 (ADR-0099 §5; F17-HISTORIAL.md y F17-ORDENES.md, sin correr), pendiente; el backtest del trader con costes (ADR-0100, R4.10): enero de 2024 entrado sin medir (ENTRADA-ENERO-2024.md) y sus vídeos: v22, sin voz, del 3 al 26 (VIDEO-ENERO-2024.md), y v23, la voz del trader sobre v22 (VOZ-ENERO-2024.md: «Cuándo vale», sin comprobar); el trader (2026-12-01): nunca operó enero ni julio de 2024; las 7 filas preguntadas, hechas; costes 0,2 y 5, riesgo sin ver; una grabación nueva de enero sobre días ya operados no se mide; julio de 2024 pendiente, con voz en directo, y §3 y §4, en la rama de julio con los dos meses; su D0: el recuadro de enero (RESPUESTAS-TRADER-2026-12-01.md). El vídeo de mapeo (recibido el 2026-11-18): SIN ABRIR y fuera del repo, no se ingiere; octubre y noviembre de 2026, reservados. R6a, en los huecos.
+F. La sesión 7, en dos días con el método de ADR-0093 (R4.3), ingerida y ACTIVADA: la 7a (F39e: ADR-0094, A-58 abierta; break even al cierre, A-13 abierta por el margen) y la 7b (F39k: la stop cuyo 0 queda del lado malo espera, ADR-0097, A-59 abierta); A-35, A-43, A-48 y A-58, respondidas en parte el 2026-12-02 (ACTIVAR-RESPUESTAS-2026-12-02.md): toma_antes_de_la_ventana pasó a no_cuenta por palabras del trader y le quita dos parejas en julio con cuenta diaria (07-07 y 07-13, de 07 a 11), que van a la sesión 9 como contradicción entre lo dicho y lo hecho; A-43, abierta solo por la retoma; A-35, A-48 y A-58, a la sesión 9. Lo siguiente: la rama que prepara la sesión 9 (R4.6), que paga la deuda de las láminas y no graba hasta R4.7. La corrida (3) de ADR-0070 §3 dio «no» (cobertura 15.2 %, precisión 14.4 %; RECORRIDA-CONSTRUCCION-3.md). La línea base vigente es anexos/RECORRIDA-CONSTRUCCION-3/cuenta-por-mes.txt. El pivote de ADR-0093 §6, por su contingencia sobre la diaria (19 parejas de julio y 40 de más): «una sesión más». La meta de ADR-0098: salida C (el techo no gana), que manda sobre el pivote; lo que pide antes de seguir, en R4.7: hasta el ADR de Aleks que la resuelva no se graba ninguna sesión de fidelidad, y la siguiente (R4.6) se prepara. ADR-0099: se mide primero; el puente del techo, hecho (PUENTE-TECHO.md, lectura «solo_juntas»); F17 (ADR-0099 §5; F17-HISTORIAL.md y F17-ORDENES.md, sin correr), pendiente; el backtest del trader con costes (ADR-0100, R4.10): enero de 2024 entrado sin medir (ENTRADA-ENERO-2024.md) y sus vídeos: v22, sin voz, del 3 al 26 (VIDEO-ENERO-2024.md), y v23, la voz del trader sobre v22 (VOZ-ENERO-2024.md: «Cuándo vale», sin comprobar); el trader (2026-12-01): nunca operó enero ni julio de 2024; las 7 filas preguntadas, hechas; costes 0,2 y 5, riesgo sin ver; una grabación nueva de enero sobre días ya operados no se mide; julio de 2024 pendiente, con voz en directo, y §3 y §4, en la rama de julio con los dos meses; su D0: el recuadro de enero (RESPUESTAS-TRADER-2026-12-01.md). El vídeo de mapeo (recibido el 2026-11-18): SIN ABRIR y fuera del repo, no se ingiere; octubre y noviembre de 2026, reservados. R6a, en los huecos.
 
 
 
 G. PREREGISTRO.md relleno (ADR-0096, F39g): la rentabilidad de ADR-0092 fijada; F26, diagnóstico con la referencia de ADR-0043 y la regla de las 36 unidades efectivas, sobre febrero de 2026 grabado con vídeo y voz (holdout-1 cerrada mientras tanto); ninguna pregunta ni autorización. Falta, con dueño: Aleks pide febrero al trader (mensaje del consultor); la rama del comando de medida de F26, que abre una sola partición y añade la primera pregunta; la rama corta del arreglo de kappa_entre_sesiones, antes de cualquier autorización de kappa; el hash de la spec, en la rama de la medida de rentabilidad (ADR-0096 §5). fidelidad-1: 4 retirados y 6 medibles; holdout-3: 1 y 7.
 
 I. Backtest de DICIEMBRE de 2025, recibido el 2026-10-09 (xlsx y capturas de Analytics, que no se abren nunca; SIN vídeo), SIN ABRIR y fuera del repo. El calendario de cierres ya lo cubre (RENOVAR-CIERRES-2025.md): entra por su propia rama cuando el consultor decida si es construcción o reservado, teniendo en cuenta que no trae vídeo. En v10 el trader ya comentó operaciones de diciembre (HOLDOUT-EXPOSICIONES, 2026-10-04); en la sesión 6 dijo que aún no lo ha grabado con su voz (SESION-06-EXTRACCION.md §3.5). Pesa más desde la 7a: el sesgo de enero depende de diciembre (Technical Debt).
-
-J. kit hoja falla en main para todo paquete nuevo: busca una pregunta nacida de A-9 que el cuestionario de hoy ya no trae (CASES-REJILLA.md). Rama propia antes de la próxima sesión que etiquete días (G.2).
 
 A. Opcional, para Aleks: el calendario de las noticias restringidas de FTMO (FAQ «Can I trade news?») de los meses de construcción, en corpus/noticias/ como CSV fecha_utc,hora_utc,divisa,evento; stops_cortos.py --noticias <csv> --ventana-min 2 da la medida (MARGEN-LOTE.md §2.b). El panel del límite diario quedó declarado el 2026-11-07 (HISTORIA, Next Action HECHA · A).
 
@@ -132,7 +130,7 @@ Una linea por deuda ABIERTA; texto entero y criterio de salida: `docs/state/READ
 - Copia de seguridad de las crudas y los WAV … falta v18 a v23 (entera en HISTORIA, Technical Debt ACORTADA)
 - kb find devuelve la transcripción de v23, que no es evidencia (fuentes.yaml, v23).
 - La transcripción de v22 es texto del ASR sobre música; kb find y transcript show la devuelven; no se cita ni localiza (fuentes.yaml, v22).
-- A-35, ABIERTA y bloqueante: contestada por WhatsApp el 2026-12-01, a activar.
+- A-35, ABIERTA y bloqueante: respondida en parte el 2026-12-01 y el 2026-12-02; a la sesión 9 (R4.6).
 - test_cuarentena.py no ve leer la cruda por subíndice (RESPUESTAS-TRADER-2026-12-01.md, 0.0.6).
 - Riesgos residuales del alias de la raíz (GUARDIA-ALIAS.md §5): si `os.path.realpath` lanza OSError la guardia compara la forma sin prefijos … (entera en HISTORIA, Technical Debt ACORTADA)
 - Las cotizaciones sin tick del bróker no usan la misma vela. En el cierre de la M1 k, Mercado.cotizacion (precio_invalido y stops_level, ADR-0057 §4) … (RESPALDO-M1.md §0.a y §0.b; entera en HISTORIA, Technical Debt ACORTADA)
@@ -154,7 +152,6 @@ Una linea por deuda ABIERTA; texto entero y criterio de salida: `docs/state/READ
 - No existe el comando que mida F26 sobre una partición: la puerta protege solo `kit kappa --incluir-holdout`, y el arnés y la ingesta excluyen lo oculto. Dueño: la rama del comando de medida, que nace abriendo una sola partición (ADR-0096 §4).
 - El libro de septiembre no está en libros.yaml: no se lee, ni por la puerta, sin su declaración (ADR-0039). Dueño: la rama que vaya a leer septiembre.
 - El día quemado de holdout-2 no está en retirados.yaml (lo excluyen HOLDOUT-EXPOSICIONES, «Lo que esto obliga», 4, y PREREGISTRO.md) y casos_medidos lo cuenta. Dueño: la rama que dé uso a holdout-2 lo retira antes (ADR-0096 §2).
-- tests/unit/test_kit.py:706-707 (docstring de _autorizar) dice que el PREREGISTRO del proyecto «sigue vacio a proposito»: viejo desde ADR-0096. Lo corrige la rama que toque test_kit.py.
 - `motor laminas` no dibuja las esperas de ADR-0097 (ACTIVAR-SESION-08.md). Dueño: la rama que genere las láminas de la sesión siguiente.
 - Tests que no miran el estado en los días sin ticks (`test_sello_respaldo`; ACTIVAR-SESION-08.md, F2). Dueño: la rama que vuelva a tocar el respaldo M1 o test_sello_respaldo.
 
@@ -171,8 +168,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 91 (2026-12-01).
+— ninguna desde el Archivo 92 (2026-12-02).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 91 (2026-12-01).
+— ninguna desde el Archivo 92 (2026-12-02).

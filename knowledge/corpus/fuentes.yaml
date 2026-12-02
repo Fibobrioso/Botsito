@@ -487,6 +487,25 @@ carpetas:
       el final de ese mismo mensaje: no se transcribe en el repositorio
       (HOLDOUT-EXPOSICIONES.md, 2026-12-01); y la nota `audio-whatsapp-2026-12-01-0719-personal.ogg`
       entra por su hash, sin que su contenido se cite ni se resuma.
+      El 2026-12-02 (rama trabajo/activar-respuestas-2026-12-02,
+      docs/validation/ACTIVAR-RESPUESTAS-2026-12-02.md) entran CUATRO ficheros mas: la respuesta
+      del trader del 2026-12-02 (hora de Lima) a las tres preguntas cortas del consultor del
+      2026-12-01 (S-1 y S-4 de la hoja de la sesion 7b, sobre A-35 y A-58, y A-43) y al WhatsApp de
+      Aleks de ese dia sobre A-43. `video-whatsapp-2026-12-02-0833-respuestas.mp4`, un video del
+      trader de 12:15, llegado hacia las 08:33 sin texto ni capturas, en el que contesta las tres
+      sobre graficos de los primeros dias de julio de 2026 (construccion; el año lo dijo Aleks
+      escuchandolo): NINGUN FOTOGRAMA se ha abierto (ADR-0038), y no lleva entrada vN porque es un
+      mensaje del trader y no una sesion. Y tres notas de voz del trader, de las 10:10 y las 10:11,
+      respuesta al WhatsApp de Aleks de ese dia (si una liquidez tomada a las 6:45 vale despues de
+      las 7, si vale la que se vuelve a tomar a las 7:20 y si lo hace siempre asi):
+      `audio-whatsapp-2026-12-02-1010-a43.ogg`, `audio-whatsapp-2026-12-02-1011-a43.ogg` y
+      `audio-whatsapp-2026-12-02-1011-2-a43.ogg` (las dos de las 10:11 se distinguen por el -2). Las
+      cuatro se transcribieron con `scripts/transcribir_sesion.py --suelto` (la cuarentena de
+      siempre, sin tramos); las transcripciones quedan FUERA del repositorio, nombradas en el
+      informe por el sha256 de su version filtrada, y solo entran como literales las frases que
+      Aleks confirmo escuchandolas. Un registro de feedback, sobre toma_antes_de_la_ventana (la nota
+      de las 10:10). CAUTELAS: ningun nombre ni numero del trader, ni el nombre del grupo ni los de
+      sus miembros, entra al repositorio; ningun fotograma del video se abre.
 
   - ruta: "Sesiones"
     papel: material_adicional

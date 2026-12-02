@@ -1,0 +1,27 @@
+orden: botsito motor decisiones --carpeta data/activar-respuestas-2026-12-02/decisiones-base --meses 2026-07 --bitacora 2026-07-01,2026-07-02,2026-07-03,2026-07-06,2026-07-07,2026-07-08,2026-07-09,2026-07-10,2026-07-13,2026-07-14,2026-07-15,2026-07-16,2026-07-17
+DIAGNOSTICO-DECISIONES | datos cargados (12.4 s; pico 154.8 MiB)
+DIAGNOSTICO-DECISIONES | base: (10, 20, 0, 121, 0, 0, 0) (73.6 s; pico 154.8 MiB)
+DIAGNOSTICO-DECISIONES | base repetida: (10, 20, 0, 121, 0, 0, 0) (135.4 s; pico 154.8 MiB)
+OK: C:\Users\USER\Desktop\Bot v3\data\activar-respuestas-2026-12-02\decisiones-base\ablacion.DIAGNOSTICO.base.txt
+OK: C:\Users\USER\Desktop\Bot v3\data\activar-respuestas-2026-12-02\decisiones-base\bitacora.DIAGNOSTICO.2026-07-01.txt
+OK: C:\Users\USER\Desktop\Bot v3\data\activar-respuestas-2026-12-02\decisiones-base\bitacora.DIAGNOSTICO.2026-07-02.txt
+OK: C:\Users\USER\Desktop\Bot v3\data\activar-respuestas-2026-12-02\decisiones-base\bitacora.DIAGNOSTICO.2026-07-03.txt
+OK: C:\Users\USER\Desktop\Bot v3\data\activar-respuestas-2026-12-02\decisiones-base\bitacora.DIAGNOSTICO.2026-07-06.txt
+OK: C:\Users\USER\Desktop\Bot v3\data\activar-respuestas-2026-12-02\decisiones-base\bitacora.DIAGNOSTICO.2026-07-07.txt
+OK: C:\Users\USER\Desktop\Bot v3\data\activar-respuestas-2026-12-02\decisiones-base\bitacora.DIAGNOSTICO.2026-07-08.txt
+OK: C:\Users\USER\Desktop\Bot v3\data\activar-respuestas-2026-12-02\decisiones-base\bitacora.DIAGNOSTICO.2026-07-09.txt
+OK: C:\Users\USER\Desktop\Bot v3\data\activar-respuestas-2026-12-02\decisiones-base\bitacora.DIAGNOSTICO.2026-07-10.txt
+OK: C:\Users\USER\Desktop\Bot v3\data\activar-respuestas-2026-12-02\decisiones-base\bitacora.DIAGNOSTICO.2026-07-13.txt
+OK: C:\Users\USER\Desktop\Bot v3\data\activar-respuestas-2026-12-02\decisiones-base\bitacora.DIAGNOSTICO.2026-07-14.txt
+OK: C:\Users\USER\Desktop\Bot v3\data\activar-respuestas-2026-12-02\decisiones-base\bitacora.DIAGNOSTICO.2026-07-15.txt
+OK: C:\Users\USER\Desktop\Bot v3\data\activar-respuestas-2026-12-02\decisiones-base\bitacora.DIAGNOSTICO.2026-07-16.txt
+OK: C:\Users\USER\Desktop\Bot v3\data\activar-respuestas-2026-12-02\decisiones-base\bitacora.DIAGNOSTICO.2026-07-17.txt
+TIEMPO: 135.5 s; MEMORIA: pico del proceso de 154.8 MiB
+codigo de motor decisiones: 0
+ORDENES del bot cuyo escenario nace de una toma que solo vale con cuenta (dia | sesion | hora de colocacion | direccion | orden):
+  2026-07-07 | 07-11 | 07:00 (05:00Z) | compra | o1 (stop), sin llenar
+  2026-07-07 | 07-11 | 07:01 (05:01Z) | compra | o2 (stop), llenada a las 07:02:37 (05:02:37Z)
+total de ordenes: 2
+tomas que solo valen con cuenta: 2; de ellas, sin ninguna orden: 1
+  2026-07-07 | 07-11 | toma a las 07:00 | bajo de M15, primera toma previa en la M1 que cierra 06:59 | escenario 1 | 2 ordenes
+  2026-07-13 | 07-11 | toma a las 07:00 | alto de M15, primera toma previa en la M1 que cierra 06:53 | escenario 1 | 0 ordenes
