@@ -21,3 +21,30 @@ con los CR quitados) se quedan en `data/activar-respuestas-2026-12-02/`, fuera d
 
 Ninguna lleva R, dinero ni porcentajes. Lo que lee cada corrida para calentar (el M1 de junio de
 2026) está declarado en `HOLDOUT-EXPOSICIONES.md`, fila del día, antes de correr.
+
+## C.1, el mapa del Escritorio (`MAPA-ESCRITORIO-2026-12-01.csv`)
+
+Qué es: la tabla de los 53 elementos que Aleks movió el 2026-12-01 desde
+`C:\Users\USER\Desktop\` a `Desktop\Bot v3 - archivo\` (en carpetas numeradas: sesiones con el
+trader, láminas, mensajes del trader, auditorías y borradores, hashes y traslados, herramientas y
+demo) y a `Desktop\2026-II UP\`, con el guion del consultor `ordenar-escritorio-2026-12-01.ps1`,
+verificados por sha256 (10 330 ficheros, 0 distintos). `Bot v3`, `Backtest-costes-2024` y `TRADING`
+no se movieron.
+
+De dónde sale: copiado con `cp -n` de
+`C:\Users\USER\Desktop\Bot v3 - archivo\_manifiesto\MAPA-ESCRITORIO-2026-12-01.csv` el 2026-12-02,
+sin abrir nada más de `_manifiesto` (el manifiesto por fichero no entra), y pasado a LF (el repo
+guarda el texto en LF: `.gitattributes`, `test_no_crlf_in_tracked_text_files`). Solo cambian los
+finales de línea:
+
+| | Bytes | sha256 |
+|---|---|---|
+| El original (UTF-8 sin BOM, CRLF) | 8060 | `f64c5e6ae405e3ff5d02dc725576b7decfe5d797eafcd58a949ec8d4c005dd74` |
+| Esta copia (LF) | 8006 | `13be0b56b559d8f393067c518f5dd0c3060b9ebb9d8c918134cfc0e73d944e1d` |
+
+Separador `;`; cabecera `ruta_vieja;ruta_nueva;ficheros;bytes;estado`; 53 filas, todas
+«movido y verificado».
+
+**Cómo se usa:** una ruta del Escritorio citada en un documento anterior al 2026-12-01 (por ejemplo
+`C:\Users\USER\Desktop\sesion-08-audio`) se busca en la columna `ruta_vieja`; su sitio de hoy es la
+`ruta_nueva` de la misma fila. Los documentos cerrados no se corrigen.

@@ -571,3 +571,28 @@ En particular:
    ¿Dice «siempre» en algún sitio?
 
 Las frases que citaría: las de la tabla de A.4', con tu versión donde corrijas.
+
+## 4. Bloque C · Pagos pequeños
+
+### C.1 · Las rutas del Escritorio desde el 2026-12-01
+
+El 2026-12-01 Aleks movió 53 elementos del Escritorio a `Desktop\Bot v3 - archivo\` y a
+`Desktop\2026-II UP\` con el guion del consultor `ordenar-escritorio-2026-12-01.ps1`, verificados por
+sha256 (10 330 ficheros, 0 distintos); `Bot v3`, `Backtest-costes-2024` y `TRADING` no se movieron.
+El mapa de ese traslado entra como
+`docs/validation/anexos/ACTIVAR-RESPUESTAS-2026-12-02/MAPA-ESCRITORIO-2026-12-01.csv`:
+
+- de dónde sale: `cp -n` de `C:\Users\USER\Desktop\Bot v3 - archivo\_manifiesto\MAPA-ESCRITORIO-2026-12-01.csv`,
+  sin abrir nada más de `_manifiesto` (el manifiesto por fichero no entra);
+- pasado a LF con un guion de la carpeta de trabajo de la sesión que comprueba antes que la copia es
+  byte a byte el original; solo cambian los finales de línea;
+- **el original: 8060 bytes, sha256 `f64c5e6ae405e3ff5d02dc725576b7decfe5d797eafcd58a949ec8d4c005dd74`**
+  (UTF-8 sin BOM, 54 CRLF); **la copia en LF: 8006 bytes, sha256
+  `13be0b56b559d8f393067c518f5dd0c3060b9ebb9d8c918134cfc0e73d944e1d`**; 53 filas de 5 columnas,
+  todas «movido y verificado»; la suma de `ficheros`, 10 330.
+
+**Una ruta del Escritorio citada en un documento anterior se busca en la columna `ruta_vieja`**; su
+sitio de hoy es la `ruta_nueva` de la misma fila. Los documentos cerrados no se tocan. Lo dice
+también el README del anexo. Ninguna guardia se quejó del CSV (el `make check` de su commit, abajo).
+Una primera copia, hecha antes del primer `make check` de la rama, se sacó del árbol para no romper
+su sello y se rehízo con `cp -n` en este commit.
