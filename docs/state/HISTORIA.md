@@ -23911,3 +23911,58 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 92 (2026-12-02).
+
+# Registro de cierre · `trabajo/preparacion-sesion-9` (2026-12-03)
+
+- Orden de cierre de Aleks del 2026-12-03, junto a la respuesta del consultor a la segunda PARADA
+  final, pegada en la conversación de la sesión; después, Aleks lanzó
+  `/cerrar-rama trabajo/preparacion-sesion-9`. La rama tenía 7 commits sobre `main` (`e8d22ea0`), y
+  `git log --oneline main..HEAD` dio los 7, de `eb9a93f3` a `d68c1a85`. No hizo falta un commit para
+  la fila de HOLDOUT del cierre: el 2026-12-03 ya tenía dos filas de la rama. Con este, 8 commits.
+- Tag: `stable/F39y-preparacion-sesion-9`. El merge es
+  `git rev-parse "stable/F39y-preparacion-sesion-9^{commit}"` (su sha queda en `Last Stable Commit`).
+- **Lo hecho** (tramo R4, R4.6; PREPARACION-SESION-9.md):
+  - la fase 0 con la lista «0.0 · Afirmaciones del consultor»: 14 afirmaciones, 10 CIERTAS, 4 MATIZ
+    (7, 9, 10, 11) y 0 FALSAS (cuarta y última rama de la serie decidida el 2026-11-29);
+  - F1: las láminas dibujan las esperas de ADR-0097 (`Foto.esperas`, la frase de la espera y la
+    marca discontinua en M1), con tests que rompen con el código de `main` y un recuadro en ADR-0097;
+  - F2: la corrida diaria de diagnóstico (`motor arnes --simular --diagnostico-cuenta-diaria`), una
+    vez, con su veredicto «no» por ser diagnóstico (cobertura 22.2 %, precisión 17.3 %), sin medir R
+    ni la meta sobre ella; y la lista para clasificar sin R (`para_clasificar_9.py`, 435 filas, con
+    la marca de las frenadas por la cuenta por mes);
+  - F3: `docs/sesion-9/PREGUNTAS.md`: S-1 (A-35 con A-43), S-2 (A-59) y S-3 (A-58), el bloque de
+    seis días (las técnicas, dentro del bloque y cada una tras su sesión), §2b y «Las que no caben»
+    (A-48 en B-7, sin condición, por la segunda respuesta del consultor);
+  - F4: la hoja 09 en `scripts/transcribir_sesion.py` (`SESION_EN_CURSO = "09"`) y sus tests;
+  - F5: las láminas del bloque, en orden barajado, fuera del repo
+    (`C:\Users\USER\Desktop\laminas-sesion-9`), sin `LaminaError`.
+- **Next Action:** la F se sustituye entera por el texto del recuadro de F6 de «Para la orden de
+  cierre» del informe, con «; su D0, el recuadro de Aleks con las dos reglas de enero en ADR-0100 §2
+  (RESPUESTAS-TRADER-2026-12-01.md)» detrás de «(ADR-0100: enero y julio de 2024)». Su texto
+  anterior queda literal en el Archivo 93. No sale ninguna entrada como HECHA: la F sigue viva.
+- **Hoja de ruta:** la fila del Marcador del 2026-12-03 (`— (solo diagnóstico)`, `22.2 / 17.3`) tras la
+  del 2026-11-22, y el Estado de R4.6: la sesión 9, preparada, sin grabar hasta que cierre R4.7.
+- **Commits de la rama** (8):
+  - `eb9a93f3` la apertura y la fase 0 (encargo, contrato, Archivo 93, 0.0 a 0.7 y anexos);
+  - `3e81d73a` F1, las láminas dibujan las esperas de ADR-0097;
+  - `555cc9cc` el informe completo, la primera PARADA final, el revisor y sus arreglos;
+  - `b91d356a` F2, la corrida diaria y la lista para clasificar sin R;
+  - `311138be` F3 a F5, las preguntas de la sesión 9, la hoja 09 y las láminas;
+  - `3bfe00a3` los arreglos del segundo revisor, su informe y la segunda PARADA final;
+  - `d68c1a85` la respuesta del consultor a la segunda PARADA final (A-48 a B-7);
+  - y este, `chore(cierre)`: sale el contrato; entran este registro, la fila de ERRORES-RECURRENTES,
+    la Next Action y la hoja de ruta.
+- **CI** (de Linux, por `fix/preparacion-sesion-9`): runs 47037570369 sobre `3e81d73a`, 47042970321
+  sobre `555cc9cc`, 47059296751 sobre `311138be`, 47066568695 sobre `3bfe00a3` y 47129839475 sobre
+  `d68c1a85`, cada uno con un solo fallo, el aceptado (`test_state_check_ok_on_real_repo`, por el
+  nombre `fix/`).
+- **Filas de HOLDOUT-EXPOSICIONES de la rama** (cuatro): del 2026-12-02, la fase 0 y F1 (21:45) y lo
+  que esa no nombró, la transcripción filtrada de v12 y v13 y `motor decisiones` (23:53); del
+  2026-12-03, el `make check` del informe completo (00:01) y el diagnóstico sin rama de la noche con
+  la respuesta a la PARADA final: la corrida diaria, los guiones de la lista, `motor laminas` y los
+  `make check` (01:27). Julio de 2026 es construcción; las corridas calientan con marzo y junio, por
+  recuento.
+- **Revisor** (opus, dos pasadas, pegadas en PREPARACION-SESION-9.md con lo hecho por hallazgo):
+  2026-12-02, eje (a) 1 bloquea, 0 importa, 2 menor; eje (b) 0 bloquea, 3 importa, 1 menor.
+  2026-12-03, eje (a) 0 bloquea, 1 importa, 1 menor; eje (b) 2 bloquea, 3 importa, 4 menor. Todo
+  arreglado. Lo que se le escapó y los errores del consultor, en la fila de ERRORES-RECURRENTES.

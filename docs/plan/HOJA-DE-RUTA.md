@@ -437,7 +437,7 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
 - **Depende de:** R4.3 (la 7b activada y el pivote leído); para grabar, R4.7.
 - **Quién:** el consultor prepara cada sesión; Aleks la dirige; la sesión ingiere y activa.
 - **Hecho cuando:** julio cumple los dos mínimos del pivote (ADR-0093 §6), o la lectura del pivote cambia el objetivo, o la lectura de ADR-0098 cambia el objetivo.
-- **Estado:** método acordado, sin rama; la sesión siguiente a la 7b se prepara y no se graba hasta que cierre R4.7 (salida C de ADR-0098 §3). La lista para clasificar, sin R, la hace la rama que la prepare.
+- **Estado:** método acordado; la sesión 9, preparada en `trabajo/preparacion-sesion-9` (PREPARACION-SESION-9.md; docs/sesion-9/PREGUNTAS.md), con la lista para clasificar sin R (anexos/PREPARACION-SESION-9/lista-para-clasificar-9.txt) y sus láminas, fuera del repo; no se graba hasta que cierre R4.7 (salida C de ADR-0098 §3).
 
 ### R4.7 · La salida C de ADR-0098: los costes y la premisa, antes de seguir
 - **Refs:** NA:F · ID:ADR-0098 · ID:ADR-0099 · ID:ADR-0100 · ID:A-16 · F:F17
@@ -954,6 +954,7 @@ Una fila por corrida del arnés sobre toda la construcción (cobertura y precisi
 | 2026-10-29 | RESPALDO-M1.md | 3.5 / 13.2 | 20.2 / 15.4 | — | — |
 | 2026-11-08 | RECORRIDA-CONSTRUCCION-2.md | 15.7 / 13.9 | 20.2 / 14.6 | -0.533 | 425 |
 | 2026-11-22 | RECORRIDA-CONSTRUCCION-3.md | 15.2 / 14.4 | 22.7 / 16.3 | -0.429 | 321 |
+| 2026-12-03 | PREPARACION-SESION-9.md | — (solo diagnóstico) | 22.2 / 17.3 | — | — |
 
 Cada rama que corra el arnés sobre toda la construcción añade su fila en su orden de cierre.
 Diagnóstico de construcción (ADR-0092 §6): ninguna cifra de aquí justifica una rama.
