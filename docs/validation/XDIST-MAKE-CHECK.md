@@ -100,6 +100,120 @@ Lo que el repo pide y el encargo no recoge (para «Para la orden de cierre» o p
    «1.425» y «loadfile»: nada). No es de esta rama ni de esta sesión (su informe está fuera del repo);
    va a la PARADA final para que el consultor decida si entra una fila «escrita tarde» y en qué rama.
 
+## Los make check, con su DURACION y su PICO (copiados al salir)
+
+Todos lanzados por la sesión, con el Makefile de `main` (en serie), con la fila de HOLDOUT del día
+estadiada. La RAM libre, la de antes de lanzarlo.
+
+| make check | Commit | RAM libre antes | Tests | DURACION (línea entera) | PICO DE MEMORIA (línea entera) |
+|---|---|---|---|---|---|
+| C1, la apertura | `8379ff0d` | 2.883 MiB (82 % en uso), 11:49 | 3862 passed, 6 xfailed in 1374.90s | `DURACION de make check: 1497 s en total; por paso (s): test 1376, knowledge 116, state 1, types 1, lint 1, contracts 0, contrato 0, sellar 0, config 0, desellar 0` | PICO DE MEMORIA de make check: 579 MiB en \`test\` (suma de sus procesos, memoria comprometida, Windows; el mayor proceso, 556 MiB) |
+| la fase 0 | `bd073350` | 2.984 MiB (81 %), 12:18 | 3862 passed, 6 xfailed in 1400.08s | `DURACION de make check: 1526 s en total; por paso (s): test 1402, knowledge 119, types 2, state 1, lint 1, contracts 0, contrato 0, sellar 0, config 0, desellar 0` | PICO DE MEMORIA de make check: 581 MiB en \`test\` (suma de sus procesos, memoria comprometida, Windows; el mayor proceso, 559 MiB) |
+
+El de C2 (este commit) no puede citarse en su propio informe: va en el mensaje a Aleks y en el
+informe del commit siguiente.
+
+## F1 · La corrida en serie
+
+Sobre `bd073350` (con `contrato.yaml` en el árbol), a las 12:44, RAM libre antes 3.345 MiB (79 % en
+uso):
+
+```
+uv run python scripts/pico_memoria.py ejecutar -- pytest --junitxml=<scratchpad>/xdist/serie.xml
+3862 passed, 6 xfailed in 1404.14s (0:23:24)
+PICO DE MEMORIA: 592 MiB (suma de sus procesos, memoria comprometida, Windows; el mayor proceso, 569 MiB); codigo de salida 0
+```
+
+`git status --porcelain --ignored` antes y después: idénticos (`cmp` → 0). El junit: 3.868 casos,
+3.862 passed y 6 xfailed.
+
+## F2 · xdist instalado, Makefile sin tocar
+
+`uv add --group dev pytest-xdist` → «Resolved 49 packages», `+ execnet==2.1.2`, `+ pytest-xdist==3.8.0`
+y `~ botsito` (reinstalado). En `pyproject.toml`, una línea en `dev`: `"pytest-xdist>=3.8.0"`. En
+`uv.lock`, 26 líneas añadidas: los paquetes `execnet` y `pytest-xdist`, las dos referencias en
+`botsito`, y **dos wheels de `grimp` 3.16 para cp314 en macOS** que `uv` añadió al volver a resolver
+(no las pidió nada de la rama; no cambian lo que se instala en Windows ni en la CI, que es cp312).
+`faster-whisper` 1.2.1 y `ctranslate2` 4.8.2 siguen instalados (0.0, 18): no hubo que reponer el
+grupo `asr`.
+
+### La corrida 1 con `-n 3 --dist=loadfile`
+
+A las 13:09, RAM libre antes 3.927 MiB (75 % en uso):
+
+```
+uv run python scripts/pico_memoria.py ejecutar -- pytest -n 3 --dist=loadfile --junitxml=<scratchpad>/xdist/n3-1.xml
+3862 passed, 6 xfailed in 726.60s (0:12:06)
+PICO DE MEMORIA: 1057 MiB (suma de sus procesos, memoria comprometida, Windows; el mayor proceso, 574 MiB); codigo de salida 0
+```
+
+- `git status --porcelain --ignored` antes y después: idénticos (`cmp` → 0); y también después de la
+  corrida de (d).
+- **Comparación con la serie** (`comparar_junit.py`, en el scratchpad; resumen en
+  `anexos/XDIST-MAKE-CHECK/comparacion.txt`): 3.868 casos en los dos, los mismos recuentos (3.862
+  passed, 6 xfailed) y **0 diferencias** por nombre y estado (faltan 0, sobran 0, cambian 0).
+- **(d)** `uv run pytest -n 3 --dist=each tests/unit/test_guarda_holdout.py -v -p no:cacheprovider` →
+  «created: 3/3 workers», «3 workers [18 items]», «54 passed in 60.49s»: los 18 tests del fichero, una
+  vez en cada uno de los 3 workers. (Con `-v` y `-p no:cacheprovider` de más sobre la orden del
+  encargo: el primero para ver los workers, que `-q` de `addopts` anula; el segundo para no escribir la
+  caché de pytest. Desviación 1.)
+- `validacion_del_repo` por worker: **sin medir** (el junit no dice qué worker corrió cada test, ni
+  cuánto tardó la fixture).
+
+**La corrida 1 no cumple (c)**: 1.057 MiB > 1.000 MiB. Por el criterio («Si algo falla: PARADA con las
+cifras; no se ajusta N ni ninguna opción para pasar»), la rama para aquí: no corre la 2 ni la 3, no
+toca el Makefile (F3) y no lanza nada más. Este commit es C2 (`pyproject.toml` y `uv.lock`, con su
+`make check` en serie, tercera línea base) y el informe con la PARADA.
+
+## El criterio, a la PARADA
+
+| Criterio | Estado | Cifra |
+|---|---|---|
+| (a) duración ≤ 0,70 × el menor total de las líneas base | SIN MEDIR (no hubo `make check` con xdist) | líneas base: 1.497 s y 1.526 s (C2 aparte); el tope sería 0,70 × 1.497 = 1.048 s. Para orientar, no como medida: el paso test de la corrida 1 duró 727 s, frente a 1.376-1.404 s en serie (0,52), y `knowledge` tarda unos 116-119 s |
+| (b) tres corridas con 0 diferencias y los mismos recuentos | PARCIAL: 1 de 3 | la corrida 1: 0 diferencias, 3.862 passed y 6 xfailed como la serie |
+| (c) pico ≤ 1.000 MiB en cada corrida y cada `make check` con xdist; ninguna cortada | **NO CUMPLE** | la corrida 1: **1.057 MiB** (suma del árbol, Windows; el mayor proceso, 574 MiB). Ninguna cortada |
+| (d) la guarda en cada worker y `git status --ignored` igual | CUMPLE en la corrida 1 | 54 = 18 × 3; `cmp` → 0 |
+| (e) CI de Linux | SIN MEDIR | — |
+
+## Desviaciones
+
+1. En la corrida de (d), `-v -p no:cacheprovider` de más (arriba).
+2. La rama no sigue a la 0.0 con una PARADA aunque la skill fase-cero pare por defecto: el encargo solo
+   para tras la 0.0 ante una FALSA (declarado en la 0.0).
+3. El commit C2 entra con la PARADA: el encargo lo pone en F2 tras las tres corridas; aquí va tras la
+   primera, porque el criterio manda parar y `make check` no sella con `pyproject.toml` y `uv.lock`
+   cambiados sin estadiar. Su `make check` sigue en serie (el Makefile no cambia): es la tercera línea
+   base.
+
+## Lo que negó la guardia
+
+- Varias órdenes compuestas (`git status` o `grep` seguidos de `date`, `uv`, `python`): la guardia
+  propone su forma («una llamada por ejecutable»), y se siguió.
+- Un guion del scratchpad que recorría `tests/` desde la raíz del repo con `rglob` (para el recuento
+  de 0.0, 16): «el codigo nombra la carpeta C:\Users\USER\Desktop\Bot v3, que contiene material
+  protegido»; propone rutas literales o la CLI. Se hizo con `grep` sobre `tests/`.
+- g6c (medida, no ejecutada): `--dist loadfile` con espacio, como dice la 0.0, 6.
+
+## Lo que necesito que decidas (PARADA, criterio (c))
+
+0. **xdist con `-n 3` se queda fuera de `make check`.** El pico de la corrida 1 pasa del tope escrito
+   antes de medir (1.057 frente a 1.000 MiB), con la duración del paso test a la mitad (727 frente a
+   1.404 s) y 0 diferencias. Opciones: (a) no se adopta: la rama se entrega como medida, sin F3, y C2
+   se deshace en un commit (sale `pytest-xdist` de `dev`), o se queda como dependencia de desarrollo
+   para correr la suite a mano con `-n 3`; (b) completar las corridas 2 y 3 tal cual, sin cambiar nada,
+   para tener la dispersión del pico antes de decidir (no cambian el NO CUMPLE de (c), que pide cada
+   corrida); (c) otro tope o otra N, que solo puedes fijar tú, con su nueva medida desde la línea base.
+   Recomiendo (b) y después (a) o (c) con las tres cifras: una sola corrida a 57 MiB del tope, con la
+   RAM libre subiendo de 2,9 a 3,9 GB entre corridas, no dice si 1.057 es lo normal o un extremo. Coste
+   de (b): unos 30 minutos más de corridas y otra fila de HOLDOUT si cae en otro día.
+1. **Si se adopta más adelante con otra N o tope**, qué hacer con las dos wheels de `grimp` cp314 que
+   `uv` añadió a `uv.lock` (F2): (a) dejarlas (son inocuas en Windows y en la CI); (b) quitarlas. Recomiendo
+   (a): `uv` las volvería a escribir en la siguiente resolución.
+2. **La exposición posible del diagnóstico del 2026-12-02** («El encargo frente al repo», punto 5):
+   (a) una fila «escrita tarde» en esta rama, si me das lo que leyó; (b) en la rama de limpieza. Recomiendo
+   (a) si el diagnóstico corrió en el repo real: es la regla de ADR-0021 §4, y esta rama ya toca el
+   fichero.
+
 ## Estado
 
-EN CURSO: fase 0 hecha; sigue F1.
+PARADA tras la corrida 1 de F2 (criterio (c)): espero tu respuesta. Rama NO lista para revisión.
