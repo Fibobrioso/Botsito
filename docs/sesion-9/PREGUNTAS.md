@@ -20,7 +20,10 @@ la fase 0 del mismo informe (0.2 a 0.5) y de su F2 (la lista para clasificar).
 **La hoja es el PDF del consultor**, hecho con este documento, como en las sesiones 4 a 7. Al PDF van,
 de cada pregunta: el título, «Lo que nos has dicho», «Lo que todavía no sabemos», la pregunta con sus
 opciones, «Para precisar» y «Para confirmar al final». **No van al PDF**: las líneas «Para Aleks», el
-§1 (el bloque de días) y el §3.
+§1 (el bloque de días), el §2b (las preguntas sobre láminas del bloque, que hace Aleks en el bloque)
+y el §3. En «Lo que nos has dicho» van los ids de las citas y, donde no hay id, el nombre del fichero
+de la nota o del vídeo con su instante: los ids y esos nombres llevan la fecha de la sesión o del
+mensaje, no la de ningún día de mercado.
 
 **Los códigos S-1 a S-3 son de la sesión 9 (sesion-09)**, no los de la 7a ni la 7b. Cada pregunta se
 abre diciendo en voz «pregunta» y su código («pregunta ese uno» … «pregunta ese tres») y se cierra con
@@ -36,8 +39,9 @@ A-46 (decidido, sin REOPEN; ACTIVAR-SESION-08.md:691-693).
 
 - Evidencia y feedback de `knowledge/evidence/` y `knowledge/feedback/` citados abajo; los anexos
   commiteados de RECORRIDA-CONSTRUCCION-3 y de PREPARACION-SESION-9 (la lista para clasificar, sin R);
-  y la frase de [07:28]-[07:35] del vídeo del trader del 2026-12-02 tal como la confirmó Aleks
-  (ACTIVAR-RESPUESTAS-2026-12-02.md:304). Ninguna transcripción cruda, ningún fotograma, ningún libro,
+  y, en las versiones que escuchó Aleks, la frase de [07:28] del vídeo del trader del 2026-12-02
+  (ACTIVAR-RESPUESTAS-2026-12-02.md:443) y las de las notas de voz del 2026-12-01 de las 7:12, [01:36], y
+  de las 7:16, [01:09] (RESPUESTAS-TRADER-2026-12-01.md:501 y :506). Ninguna transcripción cruda, ningún fotograma, ningún libro,
   ningún caso. Declarado en `docs/validation/HOLDOUT-EXPOSICIONES.md`, filas del 2026-12-02 y del
   2026-12-03 de esta rama.
 - Las láminas de las seis sesiones del bloque las generó esta rama (F5), fuera del repositorio, en
@@ -111,30 +115,34 @@ qué liquidez de M15 vale para entrar; S-2, si la orden se pone o espera; S-3, e
     sesión no es válido» (v19 1:25:29, `ev-v19-012529-685ae24d`); «la toma de liquidez tiene que ser la
     liquidez está marcada antes de la sesión vale pero tiene la toma tiene que ser con las velas de
     menos después de 7» (v19 1:26:50, `ev-v19-012650-4f9f20ec`);
-  - de la mecha que pasa tu nivel: «La respuesta es la punta de la mecha.» (v18 0:25:11,
+  - del alto que forma la vela roja con su mecha: «La respuesta es la punta de la mecha.» (v18 0:25:11,
     `ev-v18-002511-eec0acec`) y «pero bueno, mi alto de M15 es la punta de la mecha en el esquema
-    planteado» (v18 0:27:29, `ev-v18-002729-38609240`).
+    planteado» (v18 0:27:29, `ev-v18-002729-38609240`);
+  - de una vela de un minuto que pasa ese alto solo con la mecha y vuelve: «que en este caso lo hace con
+    mecha, no se actualizaría el alto, todavía seguiría quedando en el alto A marcado porque ahí es
+    donde ha cerrado la vela» (tu nota de voz, `audio-whatsapp-2026-12-01-0712-s1-mecha-alto-m15.ogg`,
+    [01:36]).
 - **Lo que todavía no sabemos:** (1) si, cuando una vela pasa tu nivel de 15 minutos antes de las 7 y
-  otra lo vuelve a pasar después de las 7, la de después te vale para entrar; (2) si, cuando una vela
-  de un minuto pasa tu nivel de 15 minutos solo con la mecha y vuelve, tu nivel se queda donde estaba.
+  otra lo vuelve a pasar después de las 7, la de después te vale para entrar; (2) si lo de la mecha
+  que pasa tu alto y vuelve es siempre así, también cuando son varias velas seguidas.
 - **Sobre la lámina** (no es un esquema: es la que acabas de corregir).
-- **Pregunta 1:** «En esta lámina, el precio había pasado tu nivel de 15 minutos antes de las 7, y tú
-  entras después de las 7. Cuando una vela pasa tu nivel antes de las 7 y otra lo vuelve a pasar
-  después de las 7, ¿la de después te vale para entrar?
+- **Pregunta 1:** «En esta lámina, con nuestras velas, el precio ya había pasado el nivel de 15 minutos
+  antes de las 7, y tú entras después de las 7. Cuando una vela pasa tu nivel antes de las 7 y otra lo
+  vuelve a pasar después de las 7, ¿la de después te vale para entrar?
   - (a) sí, me vale la de después de las 7;
   - (b) no: ese nivel ya está tomado y busco otro;
   - (c) otra, ¿cuál?»
-- **Pregunta 2:** «Cuando una vela de un minuto pasa tu nivel de 15 minutos solo con la mecha y vuelve,
-  ¿tu nivel se queda donde estaba o pasa a la punta de esa mecha?
-  - (a) se queda donde estaba;
-  - (b) pasa a la punta de esa mecha;
+- **Pregunta 2:** «Cuando una vela de un minuto pasa tu alto de 15 minutos solo con la mecha y vuelve,
+  nos dijiste que tu alto no se actualiza. ¿Es así siempre?
+  - (a) sí, siempre, también si son varias velas seguidas las que lo pasan con la mecha;
+  - (b) depende: ¿de qué?;
   - (c) otra, ¿cuál?»
 - **Para precisar:**
   - ¿Lo haces igual en una venta, al revés?
   - ¿Y si la vela de antes de las 7 y la de después son la misma liquidez de 15 minutos o son dos
     distintas?
 - **Para confirmar al final:** «Cuando mi nivel de 15 minutos se pasa antes de las 7 y otra vez
-  después, ______; y cuando una vela de un minuto lo pasa solo con la mecha, mi nivel ______».
+  después, ______; y cuando una vela de un minuto pasa mi alto solo con la mecha y vuelve, ______».
 - *Para Aleks (no va a la hoja): se hace dos veces, en el bloque, tras las láminas del 2026-07-07 de
   07 a 11 (la del trader de las 07:02) y del 2026-07-13 de 07 a 11 (la del trader de las 07:17).
   Salida (c) de la respuesta del consultor a la PARADA final, punto 1. De dónde sale:
@@ -148,12 +156,18 @@ qué liquidez de M15 vale para entrar; S-2, si la orden se pone o espera; S-3, e
   06:45 cruzado por la M1 que cierra a las 06:53 (ACTIVAR-RESPUESTAS-2026-12-02.md:687-690; nuestras
   velas son Dukascopy y las suyas Oanda, A-16). **Hipótesis del consultor, solo para Aleks y nunca en
   la pregunta: lo de antes de las 7 pudo ser para él una mecha y no una toma**, así que la pregunta 2
-  puede ser la misma duda que la 1. En qué valor cae: pregunta 1, (a) → la retoma vale: una opción
-  nueva de `toma_antes_de_la_ventana` (o un parámetro de la retoma), con ADR y motor; (b) → lo de hoy
-  (`no_cuenta`), y con «siempre» A-43 se cierra por sus sitios (`docs/runbooks/AMBIGUEDADES.md`);
+  puede ser la misma duda que la 1. **Lo que ya contestó de A-35** (el 2026-12-01, nota de las 7:12,
+  [01:36], en la versión de Aleks, RESPUESTAS-TRADER-2026-12-01.md:501): el alto no se actualiza con una
+  mecha que lo pasa y vuelve; el consultor lo dejó ABIERTO porque no dice «siempre», no nombra la vela
+  contraria y lo de varias velas solo lo explica sobre el gráfico (ACTIVAR-RESPUESTAS-2026-12-02.md:456).
+  Por eso la pregunta 2 pregunta solo eso, y no otra vez dónde queda el alto. La nota se cita por su
+  fichero y su instante, como el vídeo de A-58 en S-3 (punto 6 de la respuesta del consultor), con la
+  frase que Aleks escuchó; no tiene `ev-` ni `fb-`. En qué valor cae: pregunta 1, (a) → la retoma vale:
+  una opción nueva de `toma_antes_de_la_ventana` (o un parámetro de la retoma), con ADR y motor; (b) →
+  lo de hoy (`no_cuenta`), y con «siempre» A-43 se cierra por sus sitios (`docs/runbooks/AMBIGUEDADES.md`);
   pregunta 2, (a) → `liquidez_m15_mecha_que_vuelve` = `solo_la_contraria` (lo de hoy, DEFAULT_AMBIGUOUS,
-  `parametros.yaml:597`), un CORRECT que lo fija; (b) → `cualquier_mecha`; «otra» → A-35 sigue
-  abierta. Filas de la lista: las dos sesiones, 8 (julio); A-43 en toda la construcción, las 17
+  `parametros.yaml:597`), un CORRECT con su «siempre» y A-35 se cierra por sus sitios; (b) → A-35 sigue
+  abierta con la condición que diga; «otra» → A-35 sigue abierta. Filas de la lista: las dos sesiones, 8 (julio); A-43 en toda la construcción, las 17
   sesiones con una toma de antes de las 7 (`sesiones-9.txt`), 8 en julio / 46 en total; A-35, toda fila
   que dependa de qué nivel de M15 es la liquidez (P2 a P5 y T0), 100 en julio / 338 en total.*
 
@@ -166,8 +180,8 @@ qué liquidez de M15 vale para entrar; S-2, si la orden se pone o espera; S-3, e
   - antes, en la sesión 6: «si, o sea, se pone la orden igual, aquí ya se activaría la orden, es más, o
     sea, al ocurrir este rompimiento de aquí, ya a mí me habilita» (v17 1:41:03,
     `ev-v17-014103-8cf3e7fb`).
-- **Lo que todavía no sabemos:** en un día real, si cuando se forma la caja y el precio ya está más allá
-  del 0 esperas siempre a que vuelva, o depende de algo.
+- **Lo que todavía no sabemos:** en un día real, qué haces con la orden cuando se forma la caja y el
+  precio ya está más allá del 0, y si lo haces siempre así.
 - **Sobre la lámina** (la que acabas de corregir).
 - **Pregunta:** «En esta lámina, cuando se forma la caja el precio ya está más allá del 0. ¿Qué haces
   con la orden?
@@ -202,11 +216,14 @@ qué liquidez de M15 vale para entrar; S-2, si la orden se pone o espera; S-3, e
   - «pues como se ha comentado para nosotros poder definir nuestro nuevo rango tenemos que ver qué vela
     o sea si es alcista o bajista y rompe o por encima o por debajo» (v18 0:08:22,
     `ev-v18-000822-57145b90`);
-  - en tu vídeo de respuestas, sobre un gráfico: «El rango de aquí se podría pasar aquí, ¿vale? Porque
-    esto sería como una… esta parte de este impulso. Pero no ha roto por debajo»
-    (`video-whatsapp-2026-12-02-0833-respuestas.mp4`, [07:28]-[07:35]).
-- **Lo que todavía no sabemos:** cuando una vela de 4 horas rompe tu rango y cierra de su color, de
-  dónde a dónde va tu rango nuevo.
+  - del rango nuevo cuando una vela verde rompe el alto: «va de esa misma vela verde, se traza el punto
+    alto y el punto bajo» (tu nota de voz, `audio-whatsapp-2026-12-01-0716-s4-rango-h4.ogg`, [01:09]);
+  - y después, en tu vídeo de respuestas, sobre un gráfico: «el rango de aquí se podría pasar aquí,
+    porque esa zona es como un impulso que no ha roto por debajo para seguir buscando operaciones
+    alcistas» (`video-whatsapp-2026-12-02-0833-respuestas.mp4`, [07:28]).
+- **Lo que todavía no sabemos:** cuando una vela de 4 horas rompe tu rango y cierra de su color, si tu
+  rango nuevo va siempre del alto al bajo de esa vela, o puede pasar a una zona de impulso, y de qué
+  depende.
 - **Sobre el panel de 4 horas de la lámina** (la que acabas de corregir).
 - **Pregunta:** «En este gráfico de 4 horas, esta vela rompe tu rango y cierra de su color. ¿De dónde a
   dónde va tu rango nuevo?
@@ -221,11 +238,19 @@ qué liquidez de M15 vale para entrar; S-2, si la orden se pone o espera; S-3, e
 - *Para Aleks (no va a la hoja): se hace en el bloque, tras las láminas del 2026-07-06 de 07 a 11, sobre
   el panel de 4 horas de una en la que la vela que fija el sesgo esté dentro de la ventana (lo dice la
   clave); Aleks señala la vela. La cita del vídeo va por fichero e instante, con la frase que Aleks
-  confirmó escuchando (ACTIVAR-RESPUESTAS-2026-12-02.md:304), sin evidencia nueva (respuesta del
-  consultor, punto 6): el vídeo no tiene entrada vN ni ningún tramo en
-  `knowledge/corpus/tramos_no_citables.yaml`, y su transcripción va «con la cuarentena de siempre, sin
-  tramos» (`knowledge/corpus/fuentes.yaml:503-508`). De dónde sale: ACTIVAR-SESION-08.md:746-747 y
-  ACTIVAR-RESPUESTAS-2026-12-02.md:1321-1322 (S-4, con 07:28). Qué hace hoy el bot:
+  confirmó escuchando, sin evidencia nueva (respuesta del consultor, punto 6). **Esa frase es la de
+  ACTIVAR-RESPUESTAS-2026-12-02.md:443** (las respuestas de Aleks a la PARADA 1: «En 07:28 dice: …»),
+  la misma que lleva `ambiguedades.yaml` como «version de Aleks»; la de :304, que cita el punto 6, es
+  la columna «Lo que dice la filtrada», la del ASR: gana la medida (revisor de esta rama, b1). El vídeo
+  no tiene entrada vN ni ningún tramo en `knowledge/corpus/tramos_no_citables.yaml`, y su
+  transcripción va «con la cuarentena de siempre, sin tramos» (`knowledge/corpus/fuentes.yaml:503-508`).
+  **Lo que ya contestó** (el 2026-12-01, nota de las 7:16, [01:09], en la versión de Aleks,
+  RESPUESTAS-TRADER-2026-12-01.md:506; eligió la (a), :344): el rango nuevo va del alto al bajo de la
+  vela verde que rompe. El consultor lo dejó ABIERTO por 07:28, que da otro criterio con un «podría»
+  (ACTIVAR-RESPUESTAS-2026-12-02.md:458): por eso la pregunta es la de las dos lecturas sobre un gráfico
+  real. La nota va también por fichero e instante (la misma vía del punto 6, en A-58). De dónde sale:
+  ACTIVAR-SESION-08.md:746-747 y ACTIVAR-RESPUESTAS-2026-12-02.md:1321-1322 (S-4, con 07:28). Qué hace
+  hoy el bot:
   `sesgo_h4_rango_nuevo` = `vela_que_rompe_con_su_color` (DEFAULT_AMBIGUOUS,
   `knowledge/spec/parametros.yaml:475`), ADR-0094: el rango nuevo es la vela que rompe y cierra de su
   color, con su alto y su bajo (`src/botsito/domain/sesgo.py`). En qué valor cae: (a) → lo de hoy, un
@@ -233,7 +258,7 @@ qué liquidez de M15 vale para entrar; S-2, si la orden se pone o espera; S-3, e
   que diga qué es el impulso; «otra» → A-58 sigue abierta. Filas de la lista: las P1 (sesgo), 1 en
   julio / 23 en total.*
 
-### 2b. Sobre las láminas del bloque (Para Aleks: no van al PDF como técnicas)
+### 2b. Sobre las láminas del bloque (Para Aleks: no van al PDF)
 
 - **Qué ves como zona de control** (ACTIVAR-SESION-08.md:726-727; F4 de esa rama, punto 7): sobre las
   láminas del 2026-04-27 de 11 a 15, que el trader no opera, «En esta lámina, ¿qué ves como zona de
@@ -244,11 +269,15 @@ qué liquidez de M15 vale para entrar; S-2, si la orden se pone o espera; S-3, e
   encuentra en la clave por su corte), dibujan **una** zona de control que el bot cuenta y admite
   (coloca la orden). Son las candidatas. Que esté «completamente validada» como la pide el trader no
   lo dice ninguna medida: **Aleks la mira antes de la sesión**. Si la ve así, tras corregir esas
-  láminas: «En esta lámina, ¿dónde pones tu 0?
-  - (a) donde lo pone el bot;
-  - (b) en otro sitio: ¿dónde?;
-  - (c) otra, ¿cuál?»
-  Si no, A-48 va a §3 (B-7). No pregunta cuántas zonas de control puede haber (A-20, RESUELTA).
+  láminas, con dos posibles 0 rotulados en la lámina por Aleks, A (el último pivote de M1 antes de la
+  orden) y B (el de la vela de la toma), como en la 7b (PREGUNTAS-7B.md, S-3): «En esta lámina, ¿dónde
+  pones tu 0?
+  - (a) en A;
+  - (b) en B;
+  - (c) en otro sitio, ¿cuál?»
+  (a) → `orden_stop_punto` = `ultimo_pivote_m1` (lo de hoy); (b) → `referencia_de_la_toma`
+  (`parametros.yaml:762`). Si no, A-48 va a §3 (B-7). No pregunta cuántas zonas de control puede haber
+  (A-20, RESUELTA).
 
 ## 3. Las que no caben en las tres (Para Aleks: no van al PDF)
 

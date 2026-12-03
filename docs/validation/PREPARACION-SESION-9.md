@@ -9,7 +9,10 @@ estado sobre el merge 73b5e705 del tag `stable/F39x-activar-respuestas`). Encarg
 `docs/encargos/trabajo-preparacion-sesion-9.md`. Tramo: R4 (R4.6 de `docs/plan/HOJA-DE-RUTA.md`; la
 letra F de la Next Action). Riesgo: alto. Tag previsto al cerrar: F39y (no se crea en esta rama).
 
-Sin R, sin PnL y sin ninguna fecha reservada en este informe ni en sus anexos: todas las fechas que
+Sin R, sin PnL y sin ninguna fecha reservada en este informe ni en sus anexos, **salvo la salida del
+diagnóstico de cuenta diaria de F2** (`anexos/PREPARACION-SESION-9/diaria.DIAGNOSTICO.cuenta=diaria.txt`),
+que lleva, como toda salida del arnés, las posiciones con su R, la curva de equity y la rentabilidad
+(desviación 6; revisor de 2026-12-03, a1). Todas las fechas que
 salen son de construcción (enero del 2 al 30, abril, julio del 1 al 17 y agosto de 2026), y los
 días se leen por la compuerta (`casos_reservados` y `casos_ocultos`, contados: 34 y 34; 0 días dev
 en cualquiera de los dos; `anexos/PREPARACION-SESION-9/compuerta-9.txt`, cabecera).
@@ -207,7 +210,10 @@ solo se comprueba sobre un día, y A-43 solo por la retoma.
 **Cómo se citaría 07:28 de A-58.** No tiene `ev-` ni `fb-`: está en
 `video-whatsapp-2026-12-02-0833-respuestas.mp4` (material del trader del 2026-12-02,
 `fuentes.yaml:490-508`, sin entrada vN), y el literal [07:28]-[07:35] es de los que Aleks confirmó
-escuchando (ACTIVAR-RESPUESTAS-2026-12-02.md:304, :337). En la hoja 09, como «Lo que nos has dicho»,
+escuchando (ACTIVAR-RESPUESTAS-2026-12-02.md:304, :337). **[Corregido el 2026-12-03, revisor b1: :304
+es la columna «Lo que dice la filtrada», la del ASR; la frase que confirmó Aleks es la de :443, «el
+rango de aquí se podría pasar aquí, porque esa zona es como un impulso que no ha roto por debajo para
+seguir buscando operaciones alcistas», la que lleva `ambiguedades.yaml:2061`.]** En la hoja 09, como «Lo que nos has dicho»,
 se citaría por el fichero y el instante, con la frase confirmada tal cual y la remisión a esa línea
 del informe. Si hace falta un id, la vía es un ítem de evidencia nuevo con fuente ese fichero, en la
 rama de la hoja (decisión en la PARADA final, punto 6).
@@ -384,6 +390,10 @@ transcripción cruda, ningún fotograma, ninguna fecha reservada.
    de no commitear resultados de operación. Va a la PARADA final.
 7. **`para_clasificar_9.py` lleva sus rutas literales** por una negativa de la guardia (F2), la misma
    salida que el punto 7 de la respuesta dio por válida.
+8. **Las notas de voz del 2026-12-01 se citan por fichero e instante en S-1 y en S-3** (F3, tras el
+   revisor del 2026-12-03, b2 y b3): el punto 6 de la respuesta da esa vía para A-58; en S-3 es A-58, y
+   en S-1 (A-35) la uso para que la hoja no vuelva a preguntar lo que ya contestó. Son frases que Aleks
+   escuchó (RESPUESTAS-TRADER-2026-12-01.md:501 y :506), sin `ev-` ni `fb-`.
 
 ## Comandos, tal como se ejecutaron (fase 0)
 
@@ -538,7 +548,7 @@ ADR-0097…», que deja de ser verdad (solo presente), y `Tests Currently Passin
    la hoja 09. Recomiendo (a), sobre la corrida del punto 3. ADR-0093 §1 hace salir las preguntas de
    esa clasificación, y es la rama que prepara.
 6. **Cómo se cita 07:28 de A-58.** Opciones: (a) por el fichero y el instante, con la frase que Aleks
-   confirmó (ACTIVAR-RESPUESTAS-2026-12-02.md:304); (b) un ítem de evidencia nuevo con ese fichero
+   confirmó (ACTIVAR-RESPUESTAS-2026-12-02.md:304 [:443: corregido, ver 0.4]); (b) un ítem de evidencia nuevo con ese fichero
    de fuente. Recomiendo (a) para la hoja 09: el literal ya está confirmado y escrito. Coste de (b):
    una rama que toca `knowledge/evidence/`.
 7. **La desviación 1** (la ruta literal en `compuerta_9.py` por la negativa de la guardia):
@@ -627,6 +637,11 @@ Empujada sin tocar la local: `git push origin trabajo/preparacion-sesion-9:refs/
   (encargo; RITUAL.md). Ruff y el resto, en verde.
 - El commit del informe completo se empuja igual y su run se anota en el mensaje final a Aleks (el
   informe no puede citar el run de su propio commit).
+- **Run 47042970321** sobre `555cc9cc` (el informe de la primera PARADA final): el mismo fallo
+  aceptado y nada más (1 failed, 3761 passed, 103 skipped).
+- **Run 47059296751** sobre `311138be` (F3 a F5 de la respuesta a la PARADA final): `failure` con un
+  solo test, `test_state_check_ok_on_real_repo` («1 failed, 3764 passed, 103 skipped in 388.89s»): el
+  fallo aceptado.
 
 ## Lo que se hizo con los hallazgos del revisor
 
@@ -860,7 +875,11 @@ del trader, 1 P5 del bot); 2026-01-22 11-15, 6 (2 P2 y 1 P3 del trader, 3 P5 del
 le llegaba por argumento («el codigo nombra la carpeta ., que contiene material protegido, y no se
 puede decidir que abrira dentro»). Su mensaje pide rutas literales; la versión commiteada lleva
 literales la salida, la carpeta y los 20 días con bitácora, que es la salida que el consultor dio
-por válida para `compuerta_9.py` (punto 7). Desviación 7.
+por válida para `compuerta_9.py` (punto 7). Desviación 7. **El comando exacto que negó** (con la
+primera versión del guion, que leía la salida y la carpeta de `sys.argv` y recorría la carpeta con
+`carpeta.glob("bitacora.DIAGNOSTICO.*.txt")`), para que Aleks lo lance con «!» si prefiere esa forma:
+`uv run python docs/validation/anexos/PREPARACION-SESION-9/para_clasificar_9.py "docs/validation/anexos/PREPARACION-SESION-9/diaria.DIAGNOSTICO.cuenta=diaria.txt" data/preparacion-sesion-9/decisiones`
+(revisor de 2026-12-03, a2).
 
 F2, commit `b91d356a` (make check: 3859 passed, 6 xfailed, `SELLO` sobre `e71de96e…`).
 
@@ -884,17 +903,22 @@ Lo que hay que decir de cómo quedó:
   una se hace justo después de la sesión que la lleva. Choca con «Primero el bloque técnico, en
   abstracto» y con los «esquemas inventados» de ADR-0093 §1-§2; va a la PARADA final.
 - **«Lo que nos has dicho», solo citable**: ítems de evidencia (`ev-*`) y el registro de feedback de
-  A-43 (`fb-2026-11-20-sesion-08-08c80619`), con su literal; y en S-3, la frase de [07:28]-[07:35] por
-  el fichero y el instante, tal como la confirmó Aleks (ACTIVAR-RESPUESTAS-2026-12-02.md:304), sin
-  evidencia nueva (punto 6). **Comprobado (punto 6)**: el vídeo
+  A-43 (`fb-2026-11-20-sesion-08-08c80619`), con su literal; y, por el fichero y el instante, sin
+  evidencia nueva (punto 6), las frases que Aleks escuchó: en S-3, la de [07:28] del vídeo **en su
+  versión, la de ACTIVAR-RESPUESTAS-2026-12-02.md:443, y no la de :304 que cita el punto 6** (es la del
+  ASR, «Lo que dice la filtrada»: gana la medida; revisor b1), y la nota de las 7:16 del 2026-12-01,
+  [01:09] (RESPUESTAS-TRADER-2026-12-01.md:506; su respuesta (a) a A-58); y en S-1, la nota de las 7:12,
+  [01:36] (RESPUESTAS-TRADER-2026-12-01.md:501; su respuesta a A-35), por la misma vía, aunque el punto
+  6 solo la nombraba para A-58 (desviación 8). **Comprobado (punto 6)**: el vídeo
   `video-whatsapp-2026-12-02-0833-respuestas.mp4` no tiene entrada vN ni ningún tramo en
   `knowledge/corpus/tramos_no_citables.yaml` (`grep -c whatsapp` da 0), y su transcripción se hizo «con
   la cuarentena de siempre, sin tramos» (`knowledge/corpus/fuentes.yaml:503-508`): la cita va. Las
   demás citas, contra los tramos no citables de v17 a v20: ninguna cae dentro (la más cercana,
   `ev-v18-002511-eec0acec`, 0:25:11-0:25:16, acaba antes del tramo de v18 que empieza a las 0:25:18).
-- **El nombre del fichero del vídeo lleva la fecha del mensaje** (2026-12-02), en «Lo que nos has
-  dicho» de S-3, que va al PDF: no es un día de mercado; lo pide el punto 6 («por el fichero y el
-  instante»). Las demás fechas, solo en §0, §1 y «Para Aleks».
+- **Los nombres de fichero y los ids de las citas llevan fechas** (la del mensaje en los de las notas y
+  el vídeo; la de la sesión 8 en el id `fb-`), en «Lo que nos has dicho», que va al PDF: no son días de
+  mercado; lo pide el punto 6 («por el fichero y el instante») y la regla de citar con su id. Las demás
+  fechas, solo en §0, §1, §2b y «Para Aleks» (revisor b4).
 - **Ninguna repregunta lo decidido**: ni cuántas zonas de control (A-20) ni S-23 frente a A-46.
 - **Las filas**, de la lista de F2 (`filas_tecnicas.py`, en la carpeta de trabajo de la sesión): S-1,
   las dos sesiones, 8; A-43 en toda la construcción (las 17 sesiones con toma previa), 8 en julio / 46
@@ -951,6 +975,27 @@ lámina en el bloque (§2b) si Aleks la ve validada, o B-7 de §3 si no. Va a la
 del Marcador del punto 3, la F de la Next Action y el Estado de R4.6, simulados sobre copias contra
 `test_project_state` y `test_hoja_de_ruta` (todo en 0). La CI y el revisor, abajo.
 
+## La respuesta a la PARADA final, punto por punto
+
+| # | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| 0 | Paso 0: git limpio, HEAD 555cc9cc, nada corriendo; CI 47042970321 solo con el fallo aceptado | Hecho | §Aplicación, paso 0 |
+| 0b | Fila de HOLDOUT del 2026-12-03, estadiada antes de correr, que nombre todo | Hecho | fila de las 01:27 |
+| 1 | Salida (c), con la línea del 07-13 en «Para Aleks» | Hecho | PREGUNTAS.md §1 |
+| 2 | Tres técnicas y el bloque de seis; B-15 fuera; A-48 según su lámina | Hecho; A-48, condicionada (declarado) | PREGUNTAS.md §1-§3; F5; PARADA, punto 1 |
+| 3 | La corrida diaria exacta, una vez, sin la que cuenta, sin NOTA, sin medir R; veredicto tal cual; fila del Marcador | Hecho | F2; «Para la orden de cierre» |
+| 4 | Ningún fotograma | Hecho | ninguno abierto en la rama |
+| 5 | La lista sin R, con su guion; «al repo, solo la lista y su guion» | Hecho; la diaria también va al repo (declarado) | F2; desviación 6; PARADA, punto 3 |
+| 6 | A-58 por fichero e instante, con la frase de Aleks; tramos y cuarentena | Hecho, con la frase de :443 y no la de :304 (revisor b1) | F3; PARADA, punto 7 |
+| 7 | Desviación 1, válida | Hecho | sin cambios |
+| C | Contrato ampliado | Hecho | `contrato.yaml` |
+| F2 | La corrida y la lista, commit propio | Hecho | `b91d356a` |
+| F3 | PREGUNTAS.md con todas sus partes; ninguna repregunta lo decidido; sin días fuera de «Para Aleks» | Hecho (tras el revisor: b1, b2, b3, b6, b7, b8, b9) | `docs/sesion-9/PREGUNTAS.md` |
+| F4 | La hoja 09, con el test que sustituye al de la 08 y uno que rompe a propósito | Hecho | F4; `311138be` |
+| F5 | Una llamada de `motor laminas`, recuentos solo por terminal, b1 y LaminaError en 0 | Hecho | F5 |
+| F6 | «Para la orden de cierre» simulado; push y CI; revisor | Hecho | «Para la orden de cierre»; §CI; revisor, abajo |
+| P | PARADA final: dónde están las láminas, A-48, lo que no convence; «Rama lista para revisión, NO cerrada.» | Hecho | abajo |
+
 ## Lo que necesito que decidas (PARADA final, tras tu respuesta)
 
 0. **Las láminas**: en `C:\Users\USER\Desktop\laminas-sesion-9` (una carpeta por sesión y `clave.txt`
@@ -980,16 +1025,176 @@ del Marcador del punto 3, la F de la Next Action y el Estado de R4.6, simulados 
    mes frena (55 filas de julio), la regla que sale es el freno, no lo que decidió la diaria. Opciones:
    (a) se queda, con la marca; (b) bitácoras de la diaria, que pide la cuenta diaria en `motor
    decisiones` (G.2). Recomiendo (a) para la sesión 9; (b) en su rama de G.2.
-5. **La fecha del mensaje en «Lo que nos has dicho» de S-3**: el nombre del fichero del vídeo
-   (`video-whatsapp-2026-12-02-0833-respuestas.mp4`) va al PDF, como pide el punto 6. Opciones: (a) se
-   queda; (b) en el PDF, «tu vídeo de respuestas, [07:28]-[07:35]», y el nombre del fichero solo en
-   «Para Aleks». Recomiendo (b): no es un día de mercado, pero así ninguna pregunta del PDF lleva una
-   fecha. Coste de (b): ninguno.
+5. **Las fechas de los ids y de los nombres de fichero en «Lo que nos has dicho»** (revisor b4): van
+   al PDF la del id `fb-2026-11-20-sesion-08-…` en S-1 y las de los nombres de las notas y del vídeo
+   (2026-12-01 y 2026-12-02) en S-1 y S-3. Ninguna es un día de mercado: son la de la sesión 8 y las de
+   los mensajes. Opciones: (a) se quedan, porque tu regla es citar con su id y, sin id, por fichero e
+   instante (punto 6); (b) en el PDF, «tu nota de voz» o «tu vídeo de respuestas» con su instante, y los
+   ids y nombres solo en «Para Aleks». Recomiendo (a): (b) quitaría los ids, que es lo que hace citable
+   la frase; y lo que protege «sin fechas» (no nombrar días de mercado ni reservados) se cumple. Coste de
+   (b): una hoja sin la fuente de cada frase a la vista. (Lo que decía aquí antes, que con (b) ninguna
+   pregunta llevaría fecha, no era cierto: quedaba el id de S-1.)
+7. **La frase de 07:28 en tu punto 6** (revisor b1, bloquea, arreglado): citabas
+   ACTIVAR-RESPUESTAS-2026-12-02.md:304, que es la versión del ASR («Lo que dice la filtrada»); la que
+   confirmó Aleks es la de :443, y es la que va en S-3, con la nota de las 7:16 en la que eligió la (a).
+   El error nacía en mi 0.4 (corregido con su marca). Opciones: (a) la de :443, como está; (b) otra.
+   Recomiendo (a): es la regla de `fuentes.yaml:505-506` («solo entran como literales las frases que
+   Aleks confirmo escuchandolas»).
 6. **`para_clasificar_9.py` con rutas literales** (desviación 7), por una negativa de la guardia: la
    misma salida que diste por válida en el punto 7. Opciones: (a) válida; (b) que Aleks lance con «!»
    la versión con argumentos. Recomiendo (a).
 
-## Estado
+## Lo que se hizo con los hallazgos del revisor (2026-12-03)
 
-EN CURSO: aplicando la respuesta del consultor a la PARADA final (F2 hecha; F3, F4 y F5 escritas;
-faltan el commit, la CI y el revisor).
+| # | Gravedad | Qué se hizo |
+|---|---|---|
+| b1 | bloquea | Arreglado: S-3 cita la frase de 07:28 en la versión de Aleks (ACTIVAR-RESPUESTAS-2026-12-02.md:443, la de `ambiguedades.yaml:2061`), no la del ASR (:304); el 0.4 del informe, corregido con su marca; F3 y §0 de PREGUNTAS.md, al día; va a la PARADA (punto 7), porque el punto 6 de la respuesta citaba :304 |
+| b2 | bloquea | Arreglado: en S-1 las dos citas de v18 van rotuladas «del alto que forma la vela roja con su mecha» (como en PREGUNTAS-7B); entra su respuesta del 2026-12-01 (nota de las 7:12, [01:36], la versión de Aleks); la pregunta 2 ya no pregunta dónde queda el alto, sino si es siempre así, también con varias velas (lo que dejó abierto el consultor, ACTIVAR-RESPUESTAS:456) |
+| b3 | importa | Arreglado: S-3 cita su respuesta (a) del 2026-12-01 (nota de las 7:16, [01:09]) junto a la de 07:28, con «Lo que todavía no sabemos» sobre las dos lecturas; «Para Aleks» de S-1 y S-3 dice qué contestó y por qué siguen abiertas. Las notas, por fichero e instante (desviación 8) |
+| b4 | importa | Arreglado: el punto 5 de la PARADA dice ahora qué fechas van al PDF (las de los ids y los nombres de fichero) y que la afirmación anterior no era cierta; PREGUNTAS.md lo explica junto a «qué va al PDF» |
+| b5 | importa | Arreglado: «La respuesta a la PARADA final, punto por punto» |
+| b6 | menor | Arreglado: «Lo que todavía no sabemos» de S-2, neutral («qué haces con la orden … y si lo haces siempre así») |
+| b7 | menor | Arreglado: la pregunta 1 de S-1 dice «con nuestras velas, el precio ya había pasado el nivel de 15 minutos» |
+| b8 | menor | Arreglado: A-48 en §2b con las opciones de la 7b (A, el último pivote de M1; B, el de la vela de la toma; otro sitio), rotuladas por Aleks en la lámina |
+| b9 | menor | Arreglado: §2b, en la lista de lo que no va al PDF, y su título sin «como técnicas» |
+| a1 | importa | Arreglado: la frase del principio del informe dice la excepción de la salida diaria |
+| a2 | menor | Arreglado: el comando exacto que negó la guardia, en F2 |
+
+Tras los arreglos: `uv run pytest tests/unit/test_transcribir_sesion.py` (los títulos de S-1 a S-3 no
+cambiaron), el `make check` del commit final y su CI.
+
+## Informe del revisor (subagente `revisor`, 2026-12-03), tal cual
+
+> ## Informe del revisor · trabajo/preparacion-sesion-9 · 2026-12-03
+>
+> Rama revisada en su HEAD 311138be (merge-base e8d22ea0). Hoy entran dos commits sobre 555cc9cc: b91d356a (F2) y 311138be (F3 a F5). El árbol está limpio y `fix/preparacion-sesion-9` está en 311138be.
+>
+> **Lo más urgente** (los dos bloquea del eje (b), ambos en partes de PREGUNTAS.md que van al PDF del trader):
+> - La cita de A-58 en S-3 es la versión del ASR, no la frase que confirmó Aleks.
+> - S-1 presenta dos citas de la 7a como si respondieran a «la mecha que pasa tu nivel», y no responden a eso.
+>
+> ### Eje (a) · Reglas de la casa
+> Resumen: 0 bloquea, 1 importa, 1 menor.
+>
+> | # | Gravedad | Hallazgo | Evidencia |
+> |---|---|---|---|
+> | a1 | importa | **El informe sigue diciendo que ningún anexo trae R ni PnL, y ahora uno sí los trae.** La salida diaria commiteada lleva posiciones con R, curva de equity, esperanza en R y rentabilidad. La desviación 6 lo declara, pero la frase general no se ha corregido. | `PREPARACION-SESION-9.md:12`: «Sin R, sin PnL y sin ninguna fecha reservada en este informe ni en sus anexos». Frente a `anexos/PREPARACION-SESION-9/diaria.DIAGNOSTICO.cuenta=diaria.txt:1390` («### Curva de equity»), `:3398` («### Posiciones»), `:3698` y `:3703` («esperanza … (media del R neto)»). El README del anexo sí lo dice («R y rentabilidad incluidos») |
+> | a2 | menor | **Falta en el informe el comando exacto que negó la guardia con la primera versión de `para_clasificar_9.py`.** Con la desviación 1 sí se dio, y la respuesta pide «el comando exacto en el informe» para cualquier negativa. La salida con rutas literales es la misma que el punto 7 dio por válida, y está declarada (desviación 7 y punto 6 de la nueva PARADA), así que no la cuento como rodear la guardia. | `PREPARACION-SESION-9.md:859-863` da solo el mensaje de la guardia. En cambio `:367-369` (desviación 1) trae el comando. Encargo:131 |
+>
+> Comprobado sin hallazgos:
+> - **El contrato.** `uv run python scripts/contrato_rama.py` → «CONTRATO: 25 ficheros dentro del contrato de trabajo/preparacion-sesion-9 (riesgo alto, artefacto docs/validation/PREPARACION-SESION-9.md, tramo 'R4', 1 comprobaciones para el revisor)» / «G2: fila de HOLDOUT-EXPOSICIONES del 2026-12-03 para trabajo/preparacion-sesion-9, estadiada», exit 0. La ampliación es exactamente la que dio el consultor (`contrato.yaml:19-34`).
+> - **`make check`.** No lo lancé porque escribe. En `make-check.log` (02:35): «3862 passed, 6 xfailed in 1244.52s», «SELLO: make check en verde sobre el arbol 05d0fecf…», que es igual a `HEAD^{tree}`, y «PICO DE MEMORIA … 580 MiB». El árbol de b91d356a (e71de96e…) coincide con el sello que cita el informe.
+> - **Trailers `Fuente:`, ambigüedades, tres guardias de `cita`, evidencia nueva.** Ningún commit toca `knowledge/`, `docs/plan/`, `docs/spec/`, `.claude/`, las cuatro rutas de `scripts/` protegidas ni los anexos cerrados: `git diff --name-status main...HEAD -- <rutas protegidas>` sale vacío.
+> - **Holdout y fechas.** Nada en `knowledge/cases/holdout/`. Las fechas de mercado que entran hoy (en la lista, la diaria, PREGUNTAS y el informe) son solo de enero, abril, julio del 1 al 17 y agosto. La única mención de 2025-06…11 está en `diaria…txt:3700`: es el texto fijo de ADR-0092 §6, sin cifras. Ningún fotograma.
+> - **HOLDOUT-EXPOSICIONES.** Solo añade filas: 4 añadidas y 0 quitadas.
+> - **Informes cerrados.** Ninguno tocado.
+> - **PROJECT_STATE.** 24.712 bytes. «Tests Currently Passing», 2266: 2263 + 3 nuevos, con uno sustituido.
+> - **CI.** Run 47059296751 sobre 311138be: «1 failed, 3764 passed, 103 skipped», y el único fallo es `test_state_check_ok_on_real_repo`, el aceptado. El run 47042970321 del paso 0 da lo mismo.
+> - **Citas contra su fuente, todas casan** salvo la de A-58, que va en (b):
+>   - `parametros.yaml:475`, `:597`, `:813` y `:912`, con sus opciones y estados;
+>   - `primitivas.py:317-347` (`:338-341`, `:344-346`) y `primitivas_broker.py:665-682`;
+>   - `ACTIVAR-RESPUESTAS-2026-12-02.md:687-690`, `HOJA-DE-RUTA.md:436` y `:440`, ADR-0093:59-64, `SESION-08-EXTRACCION.md:931`;
+>   - los nueve ítems `ev-` y el `fb-` de PREGUNTAS: literales exactos o subcadenas exactas de su `cita_literal` o `respuesta_literal`, ninguno superado por otro, y ninguno dentro de un tramo no citable de v17 a v20 (el más justo, `ev-v18-002511`, acaba a las 0:25:16 y el tramo empieza a las 0:25:18).
+>
+> ### Eje (b) · Encargo (la respuesta del consultor a la PARADA final)
+> Resumen: 2 bloquea, 3 importa, 4 menor. Requisitos: 24 hechos (y 2 hechos de otra forma, declarados), 5 parciales, 0 no hechos.
+>
+> | # | Requisito | Estado | Evidencia |
+> |---|---|---|---|
+> | 1 | Paso 0: git limpio, HEAD 555cc9cc, CI 47042970321 | Hecho | informe:790-793; `gh run view 47042970321 --log-failed`: solo el fallo aceptado |
+> | 2 | Fila de HOLDOUT del 2026-12-03 antes de correr, que nombre todo | Hecho | La fila de las 01:27 nombra la diaria, `patrones.py`, `para_clasificar_9.py`, `motor laminas` y los `make check`. El orden temporal no lo puedo comprobar |
+> | 3 | Respuesta copiada tal cual en el informe y al final del encargo | Hecho | `diff` de encargo:103-131 contra informe:758-786 → IGUALES |
+> | 4 | D1: salida (c) y la línea del 07-13 en «Para Aleks» | Hecho | PREGUNTAS:95-97 (en §1, que es «Para Aleks») |
+> | 5 | D2: tres técnicas S-1/S-2/S-3 y el bloque de seis | Hecho | PREGUNTAS:60-80, :104, :160, :196. Las seis pasan la compuerta (`compuerta-9.txt`) |
+> | 6 | D2: B-15 a «Las que no caben»; A-48 según su lámina | Hecho de otra forma, declarado | B-6 en :265. A-48 queda condicionada a que Aleks la mire (§2b y B-7), con la razón en el punto 1 de la nueva PARADA (informe:959-964) |
+> | 7 | D3: la corrida exacta, una vez, sin NOTA y sin tocar la línea base | Hecho | informe:812-813. El fichero se llama `diaria.DIAGNOSTICO.cuenta=diaria.txt`. No cambian RECORRIDA-3 ni ADR-0070 |
+> | 8 | D3: nada de R ni de la meta sobre ella | Hecho, según la evidencia que hay | En el anexo no hay ninguna salida de `pivote_julio`/`techo_parejas`. La fila de HOLDOUT solo nombra `patrones.py` y `para_clasificar_9.py`. El texto añadido hoy no lleva cifras de R |
+> | 9 | D3: veredicto tal cual y fila del Marcador | Hecho | informe:820 igual a `diaria…txt:16`. Fila del Marcador en informe:589, con las columnas de `HOJA-DE-RUTA.md:950` |
+> | 10 | D4: ningún fotograma | Hecho, según el informe | informe:803 |
+> | 11 | D5: lista sin R/PnL/lotes/precios, columnas pedidas, marca RN-032/RN-036 | Hecho | `para_clasificar_9.py:127-143` descarta entrada y resultado, y el detalle con cifras. En `lista-para-clasificar-9.txt`: 0 decimales fuera de la cabecera, 0 precios, 56 «FRENADA POR LA CUENTA POR MES». El recuento por mes es igual a informe:845-851 |
+> | 12 | D5: «Al repo, solo la lista y su guion» | Hecho de otra forma, declarado | La diaria con R también se commitea. La desviación 6 y el punto 3 de la nueva PARADA lo declaran. Es el `--salida` que dio el propio consultor, y hay precedente en RECORRIDA-3 |
+> | 13 | D6: A-58 por fichero e instante, «con la frase que Aleks confirmó»; tramos y cuarentena | Parcial | La comprobación de tramos está hecha. La frase no es la de Aleks (b1) |
+> | 14 | D7 | Hecho | — |
+> | 15 | Contrato ampliado | Hecho | `contrato.yaml:19-34` |
+> | 16 | F2, commit propio | Hecho | b91d356a |
+> | 17 | F3: recuadro, «Qué se abrió», bloque de días con la regla de R4.6 | Hecho | PREGUNTAS:8-10, :35-45, :47-97 |
+> | 18 | F3: tres técnicas con todas sus partes | Hecho | PREGUNTAS:104-234 |
+> | 19 | F3: «Lo que nos has dicho», solo citable | Parcial | b1, b2 |
+> | 20 | F3: «Para Aleks» completo; la hipótesis de S-1 solo ahí | Hecho, con la omisión de b3 | PREGUNTAS:149-151 |
+> | 21 | F3: §2b y «Las que no caben», con sus filas | Hecho | :236-266. Reproduje las filas: A-43 da 8/46, S-2 da 30/85, A-35 da 100/338, P1 da 1/23, y las seis sesiones de §1 |
+> | 22 | F3: ninguna repregunta lo decidido | Hecho | Zonas: solo «qué ves» (:238-240). B-5 coincide con A-46 (`ambiguedades.yaml:1551-1552`, «la sesion 7 pregunta por la toma») y con PREGUNTAS-7B:366 |
+> | 23 | F3: sin días ni fechas fuera de «Para Aleks» | Parcial | b4 |
+> | 24 | F4: `ORDEN_SESION_09`, `CODIGOS_DE_SESION_TEXTO["09"]`, `HOJAS["09"]`, `SESION_EN_CURSO = "09"` | Hecho | diff de `scripts/transcribir_sesion.py`. `codigos_validos` lee `CODIGOS_DE_SESION_TEXTO[sesion]` (:789-799) |
+> | 25 | F4: el test que sustituye al de la 08, uno que rompe a propósito, 07/08 intactas, commit | Hecho | `pytest … -k "09 or la_07_y_la_08 or en_curso" -v` → «5 passed». El fichero entero, en verde. 311138be |
+> | 26 | F5: una llamada, comando saneado, recuentos solo por terminal, b1 y LaminaError en 0 | Hecho, según el informe | informe:919-930 |
+> | 27 | F6: «Para la orden de cierre», simulado | Hecho | informe:580-610 (el guion está fuera del repo) |
+> | 28 | F6: push a `fix/` y CI | Hecho en el remoto, falta en el informe | `git ls-remote`: `311138be… refs/heads/fix/preparacion-sesion-9`. Run 47059296751: solo el fallo aceptado |
+> | 29 | F6: informe al día | Parcial | Sigue «EN CURSO» (informe:994-995), y b5 |
+> | 30 | PARADA final (dónde están las láminas, A-48, lo que no convence, línea final) | Parcial | Las secciones están (informe:954-990). Falta «Rama lista para revisión, NO cerrada.» |
+> | 31 | Rutas protegidas y lo que no cambia | Hecho | diff de las rutas protegidas vacío |
+>
+> | # | Gravedad | Hallazgo | Evidencia |
+> |---|---|---|---|
+> | b1 | bloquea | **La cita de A-58 en S-3 es la del ASR, no la que confirmó Aleks.** PREGUNTAS dice dos veces que es «tal como la confirmó Aleks (…:304)». Pero :304 es la columna «Lo que dice la filtrada». La versión de Aleks es otra y es la que lleva `ambiguedades.yaml`. El error nace en el 0.4 del propio informe (:210, «de los que Aleks confirmó … :304, :337») y el punto 6 del consultor lo repitió. CLAUDE.md manda medir la afirmación y, si la medida la contradice, ganar la medida y decirlo. | PREGUNTAS:205-207: «El rango de aquí se podría pasar aquí, ¿vale? Porque esto sería como una… esta parte de este impulso. Pero no ha roto por debajo». En ACTIVAR-RESPUESTAS-2026-12-02.md, :299 es la cabecera «Lo que dice la filtrada», y Aleks dice en :443: «el rango de aquí se podría pasar aquí, porque esa zona es como un impulso que no ha roto por debajo para seguir buscando operaciones alcistas». Lo mismo en `ambiguedades.yaml:2061-2063` («version de Aleks») y en ACTIVAR-RESPUESTAS:1463. `fuentes.yaml:505-506`: «solo entran como literales las frases que Aleks confirmo escuchandolas». Lo afirman PREGUNTAS:39-40, :223-224 e informe:887-889 |
+> | b2 | bloquea | **S-1 presenta dos citas de la 7a como respuesta a «la mecha que pasa tu nivel», y no lo son.** Las citas dicen dónde está el alto (la punta de la mecha de la propia roja), no qué pasa cuando una vela posterior pasa el nivel con la mecha. PREGUNTAS-7B las rotulaba bien. Así, la hoja le dice al trader que ya contestó «la punta de la mecha» a la pregunta 2, junto a la opción (b) «pasa a la punta de esa mecha». Pero su respuesta del 2026-12-01 a esta misma pregunta fue la contraria. Falla el alcance (3), «ninguna sugiere la respuesta», en A-35, que bloquea. | PREGUNTAS:114-116, «de la mecha que pasa tu nivel: «La respuesta es la punta de la mecha.»». `ev-v18-002511-eec0acec`, afirmación: «el alto de M15 es la punta de la mecha de la roja». `parametros.yaml` (descripción de `liquidez_m15_mecha_que_vuelve`): «¿tu alto es la punta de la mecha de la roja o el alto de las verdes?». PREGUNTAS-7B:123: «del alto que forma la vela roja con su mecha». RESPUESTAS-TRADER-2026-12-01.md:501, 7:12, 01:36 [corrige Aleks]: «no se actualizaría el alto, todavía seguiría quedando en el alto A marcado…» |
+> | b3 | importa | **S-3 (y S-1 en «Para Aleks») no dicen lo que el trader contestó el 2026-12-01.** Para A-58, con un literal que corrigió Aleks, eligió la (a). S-3 no lo cita en «Lo que nos has dicho», aunque podría ir por fichero e instante, la misma vía que 07:28. Ni S-1 ni S-3 lo cuentan en «Para Aleks», ni dicen por qué siguen abiertas. Lo que queda en el PDF son citas que no dicen alto y bajo, más la del «impulso». El informe no lo declara. | RESPUESTAS-TRADER-2026-12-01.md:506, 7:16, 01:09: «va de esa misma vela verde, se traza el punto alto y el punto bajo» [corrige Aleks]; :344, «Elige la (a)». ACTIVAR-RESPUESTAS:302, :388-393 (proponía un CONFIRM con ese literal) y :458 (el consultor lo dejó abierto por 07:28). `ev-v18-000822-57145b90`, afirmación: «no dice que el rango nuevo sean el alto y el bajo de esa vela» |
+> | b4 | importa | **Hay dos fechas en partes que van al PDF, y el punto 5 de la nueva PARADA dice algo que no es cierto.** La del nombre del vídeo en S-3 está declarada. La del id `fb-2026-11-20-…` en S-1 no. Según la PARADA, la opción (b) haría que «ninguna pregunta del PDF lleva una fecha», pero el id de S-1 seguiría llevándola. Y si (b) no cuesta nada y cumple «sin fechas», según el propio informe, la razón para dejar el nombre del fichero es débil. | PREGUNTAS:109 (`fb-2026-11-20-sesion-08-08c80619`) y :207 (`video-whatsapp-2026-12-02-0833-respuestas.mp4`), las dos en «Lo que nos has dicho». PREGUNTAS:20-23 (qué va al PDF). Informe:983-987: «así ninguna pregunta del PDF lleva una fecha. Coste de (b): ninguno» |
+> | b5 | importa | **«El encargo, punto por punto» no cubre la respuesta.** La tabla se queda en las 22 filas del encargo del 2026-12-02. F2 a F6 y las decisiones 1-7 solo aparecen en prosa. | informe:547-576, frente a :788-952 |
+> | b6 | menor | **S-2 da por supuesto que espera.** «Lo que todavía no sabemos» va al PDF, deja fuera la (a), la (c) y la (d) de su propia pregunta y parte de «espera», que es la (b) y lo que hace hoy el bot. | PREGUNTAS:169-170: «si … esperas siempre a que vuelva, o depende de algo». Frente a :174-178 |
+> | b7 | menor | **La premisa de la pregunta 1 de S-1 llama «tu nivel» al nivel del bot**, que se dibuja con velas Dukascopy. El propio repo dice que con las velas del trader (Oanda) puede no estar cruzado. | PREGUNTAS:121-122 frente a :148-149 y ACTIVAR-RESPUESTAS:693-695: «con las suyas (Oanda) puede no estarlo» |
+> | b8 | menor | **Las opciones de A-48 en §2b se solapan, y la (a) nombra la respuesta del bot.** | PREGUNTAS:248-250: (a) «donde lo pone el bot», (b) «en otro sitio: ¿dónde?», (c) «otra, ¿cuál?» |
+> | b9 | menor | **La lista de lo que no va al PDF no nombra §2b**, que lleva días de mercado. Su título dice «no van al PDF como técnicas», que es ambiguo. | PREGUNTAS:22-23 frente a :236 y :239-243 |
+>
+> ### Lo que no pude comprobar
+> - **Las láminas** (`C:\Users\USER\Desktop\laminas-sesion-9`): no las abrí ni abrí `clave.txt`, por tu instrucción.
+>   - Que exista la lámina de las 07:02 del 07-07 en la que se apoya S-1. `elegir` no limita las láminas b (`laminas.py:1417-1420`), así que debería salir, pero no lo he visto.
+>   - Que la tabla de §1 de PREGUNTAS no coincida con el orden barajado de las carpetas.
+> - **Que la diaria corriera una sola vez, en segundo plano y sin ningún `make check` a la par, y que no se lanzara `pivote_julio.py` ni `techo_parejas.py`.** Solo tengo el informe, la fila de HOLDOUT y que en el anexo no hay esas salidas.
+> - **Si F5 coincidió con un `make check`.** b91d356a es de las 01:59:25. El `make check` de HEAD duró 1244,5 s y terminó a las 02:35, así que empezó hacia las 02:14. F5 tardó 545,7 s según el informe. Las horas son justas, pero no prueban nada.
+> - **Que la fila de las 01:27 se estadiara antes de la corrida.** G2 solo la mira al lanzar `make check`.
+> - **`simular_cierre_9.py` y `filas_tecnicas.py`**, que están fuera del repo. Las filas de PREGUNTAS sí las reproduje sobre la lista. La simulación de PROJECT_STATE y de la hoja de ruta, no.
+> - **`make check`**: escribe; me fío de `make-check.log`. Tampoco vi la transcripción del vídeo de WhatsApp, que está fuera del repo; para b1 me basta lo que hay en el repo.
+>
+> ### Comandos ejecutados
+> 1. `git branch --show-current && git rev-parse HEAD && git merge-base main HEAD && git log --format='%h %s' main..HEAD && git status --short`; `git diff --stat main...HEAD`
+> 2. Read: el encargo, `contrato.yaml` y el informe (cuatro tramos)
+> 3. `uv run python scripts/contrato_rama.py`
+> 4. `git diff --stat 555cc9cc HEAD && git diff --name-status main...HEAD`
+> 5. `ls -la make-check.log`, `grep` de SELLO/PICO/passed/failed, `git rev-parse HEAD^{tree}`, `git log -1`
+> 6. `git log --format='%h%n%B' main..HEAD -- knowledge/spec knowledge/cases`; `git diff --name-status main...HEAD -- <rutas protegidas>`; `git log --format='--- %h%n%B' 555cc9cc..HEAD`
+> 7. `git diff main...HEAD -- docs/validation/HOLDOUT-EXPOSICIONES.md`
+> 8. La diaria: Read de :1-40 y :3682-3709; `grep` de fechas por mes, de días de julio y de cabeceras; `git ls-files` de RECORRIDA-3 con `grep diaria`; `wc -c`
+> 9. Read de `para_clasificar_9.py`; `grep` y Read de `RECORRIDA-CONSTRUCCION-2/patrones.py:60-179`
+> 10. La lista: Read de :1-30; `grep` de precios, R/PnL/lote, decimales y meses; `tail`; `grep -c FRENADA`; `grep` de las seis sesiones
+> 11. Read de `docs/sesion-9/PREGUNTAS.md`
+> 12. Un bucle `for` sobre los ids (negado por la guardia); Glob de la evidencia; Read de los nueve `ev-` y del `fb-`; Grep y Read de SESION-08-EXTRACCION.md:501-525
+> 13. Grep y Read de ACTIVAR-RESPUESTAS-2026-12-02.md (:290-344, :440-447, :950-965, :1458-1467, «07:28», «7:12|7:16») y de su encargo:207
+> 14. Grep de `tramos_no_citables.yaml` (v17-v20 y whatsapp); Read de `fuentes.yaml:486-511`; Grep y Read de `ambiguedades.yaml` (A-46, A-58 en :2056-2067, «7:12»)
+> 15. Read de ACTIVAR-SESION-08.md:686-751 y de PREGUNTAS-7B.md (:55-66, :121-156, :355-379); Grep de PREGUNTAS-7B (CORRECT, PDF, secciones)
+> 16. Grep y Read de `knowledge/feedback/README.md`; Grep de `docs/runbooks`
+> 17. `sed`/`awk` de `parametros.yaml`; `sed` de `primitivas.py:315-348` y de `primitivas_broker.py:660-690`
+> 18. `git diff main...HEAD -- scripts/transcribir_sesion.py tests/unit/test_transcribir_sesion.py`; `grep` de los helpers del test
+> 19. `uv run pytest tests/unit/test_transcribir_sesion.py -q -p no:cacheprovider`; `uv run pytest tests/unit/test_transcribir_sesion.py -p no:cacheprovider -k "09 or la_07_y_la_08 or en_curso" -v` → 5 passed
+> 20. `git diff 555cc9cc HEAD -- PROJECT_STATE.md …/README.md contrato.yaml`; `wc -c PROJECT_STATE.md`; `sed -n '10,17p' PROJECT_STATE.md`
+> 21. `diff <(sed -n '103,131p' encargo) <(sed -n '758,786p' informe)` → IGUALES
+> 22. `grep -c`/`grep -E` de las filas de A-43 y S-2 sobre la lista; una forma con `<(...)` negada por la guardia, rehecha con los patrones escritos a mano
+> 23. `sed` del Marcador y de R4.6 en HOJA-DE-RUTA.md; Grep de ADR-0093, SESION-08-EXTRACCION.md, SESION-DE-PREGUNTAS.md y «principio a fin»
+> 24. `git ls-remote --heads origin`; `gh run list --branch fix/preparacion-sesion-9 --limit 3 --json …`; `gh run view 47059296751 --log-failed`; `gh run view 47042970321 --log-failed`
+> 25. Grep de `supersede:` de los ids citados (en evidencia y feedback)
+> 26. `grep` de fechas en PREGUNTAS.md y en el diff de hoy; `grep` de R/PnL en el diff de hoy
+> 27. `grep` de `def elegir` en `laminas.py`; `head` y `grep` de `compuerta-9.txt`
+> 28. Grep y `sed` de RESPUESTAS-TRADER-2026-12-01.md (:318-324, :341-345, :500-508)
+> 29. `git rev-parse b91d356a^{tree} 555cc9cc^{tree}`; `git log -3 --date=iso`
+
+**Sobre lo que el revisor no pudo comprobar**: las láminas en que se apoyan S-1 y S-2 existen: la clave
+tiene una línea con «2026-07-07, sesion 07-11, corte en el cierre de M1 de las 07:02», otra con
+«2026-07-13, sesion 07-11, … de las 07:17» y otra con «2026-07-08, sesion 11-15, … de las 13:43»
+(`grep -c` sobre `clave.txt`, 1 cada una; sin escribir su carpeta); el orden de §1 de PREGUNTAS no
+es el de las carpetas (el barajado se eligió distinto a propósito); y F5 no coincidió con ningún
+`make check`: el de F2 acabó antes del commit `b91d356a` (01:59) y F5 corrió después, y el de F3-F5
+se lanzó cuando F5 ya había terminado (lo dice el orden de los avisos de las tareas de fondo de la
+sesión).
+
+## Estado final
+
+Rama lista para revisión, NO cerrada.
