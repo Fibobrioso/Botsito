@@ -355,33 +355,257 @@ revisar», «Como reescribirlo: no se reescribe; lo lanza Aleks en su terminal c
 **C3**: el `make check` de este commit lo lanza Aleks con «!». Su DURACION y su PICO, contra (a) y (c),
 van en el commit siguiente.
 
+## Los make check con xdist (Makefile con `-n 2`), lanzados por Aleks con «!»
+
+| make check | Commit | RAM libre antes | Tests | DURACION (línea entera) | PICO DE MEMORIA (línea entera) | (a) ≤ 1.048 s | (c) ≤ 1.000 MiB |
+|---|---|---|---|---|---|---|---|
+| C3, el Makefile | `a9bc9528` | 4.478 MiB (72 % en uso), 15:33, medida por la sesión justo antes de pedirlo | 3862 passed, 6 xfailed in 854.34s | `DURACION de make check: 989 s en total; por paso (s): test 855, knowledge 129, types 1, state 1, lint 1, sellar 1, contracts 0, config 0, contrato 0, desellar 0` | PICO DE MEMORIA de make check: 902 MiB en \`test\` (suma de sus procesos, memoria comprometida, Windows; el mayor proceso, 671 MiB) | CUMPLE (989 s = 0,66 × 1.497) | CUMPLE (902 MiB) |
+
+C3: exit 0, ningún `failed`, `SELLO: make check en verde sobre el arbol 804fb921…`, `CONTRATO:` y
+`G2:` en verde. El de C4 (este commit) no puede citarse en su propio informe: va en el mensaje a Aleks
+y, si la rama sigue, en el commit siguiente; si se cierra, en el registro de HISTORIA del cierre.
+
+## F4 · La documentación
+
+- **`docs/runbooks/DECISIONES-DE-PROCESO.md`, «Decisions and Rationale»**: la entrada del 2026-12-03,
+  «El paso `test` de `make check` corre con `pytest -n 2 --dist=loadfile`», con su formato (Problema,
+  el criterio escrito antes de medir, las cifras de esta rama, Alternativas, Estado: ACTIVE), «Esta
+  entrada NACE AQUI, en `trabajo/xdist-make-check` (2026-12-03)», que N = 2 se eligió después de ver
+  fallar `-n 3` por el tope de memoria (1.057 MiB) y conociendo los 795 s del diagnóstico; las cifras de
+  `-n 4` y `-n auto`, citadas como del diagnóstico del 2026-12-02 y de ENTORNO-CODE.md, no de esta rama;
+  cómo se corre en serie; y el riesgo de `index.lock`. Sin ids de ADR, evidencia ni feedback.
+- Este informe, con los dos intentos, cada uno con su tabla y su veredicto (abajo).
+- **C4**: el `make check` de este commit también lo lanza Aleks con «!», y cuenta para (a) y (c).
+
+## Los dos intentos y su veredicto
+
+**Primer intento, `-n 3`: NO CUMPLE** (definitivo; respuesta a la PARADA, punto 1).
+
+| Corrida | RAM libre antes | Segundos | Pico | Diferencias | (d) |
+|---|---|---|---|---|---|
+| `-n 3` · 1 | 3.927 MiB | 726,60 | **1.057 MiB** | 0 | 54 = 18 × 3 |
+
+**Segundo y último intento, `-n 2`: CUMPLE** (a falta de C4 y de la CI de Linux, que se dicen en el
+mensaje a Aleks y en la sección de la CI).
+
+| Criterio | Estado | Cifra |
+|---|---|---|
+| (a) cada `make check` con xdist ≤ 0,70 × la menor línea base (1.497 s → 1.048 s) | CUMPLE en C3 | C3: 989 s (0,66). C4: en el mensaje a Aleks |
+| (b) tres corridas con 0 diferencias y los mismos recuentos que la serie | CUMPLE | 3.862 passed y 6 xfailed en las tres; 0 diferencias (`anexos/XDIST-MAKE-CHECK/comparacion.txt`) |
+| (c) pico ≤ 1.000 MiB en cada corrida y cada `make check` con xdist; ninguna cortada | CUMPLE en las tres corridas y en C3 | 908, 912 y 910 MiB; C3, 902 MiB; ninguna cortada. C4: en el mensaje a Aleks |
+| (d) la guarda en cada worker y `git status --ignored` igual | CUMPLE | 36 = 18 × 2 tras cada corrida; `cmp` → 0 antes, después y tras (d) |
+| (e) CI de Linux con un solo fallo, el aceptado | ver «CI de Linux» | — |
+
+## CI de Linux
+
+Empujada sin tocar la local: `git push origin trabajo/xdist-make-check:refs/heads/fix/xdist-make-check`.
+El run de `a9bc9528` (C3) y el de este commit se anotan en el mensaje a Aleks y en la sección del
+revisor (un informe no puede citar el run de su propio commit). La referencia: el run de `main` de la
+base, 47146842634, job `python` de 16:07:36Z a 16:14:51Z (7 min 15 s).
+
+## El encargo, punto por punto (con la respuesta a la PARADA)
+
+| # | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| 1 | Abrir con abrir-rama: encargo tal cual, contrato, Archivo 94, fila de HOLDOUT, informe con cabecera | Hecho | `8379ff0d` |
+| 2 | La base, comprobada; PARADA si no cuadra | Hecho, cuadra | «La base, comprobada al abrir» |
+| 3 | 0.0: las 19 afirmaciones, CIERTA / FALSA / MATIZ; la guardia por JSON con «< fichero» | Hecho: 0 FALSAS; MATIZ 9, 11 y 16 | «0.0»; `bd073350` |
+| 4 | El auditor | Hecho | «El encargo frente al repo» |
+| 5 | La fila de HOLDOUT del día antes del primer make check; una por cada día con suites | Hecho (todo el 2026-12-03; la hora de la primera fila, revisor a5) | `HOLDOUT-EXPOSICIONES.md`, filas de las 11:50 y de hacia las 14:15 |
+| 6 | Condiciones de medida: laptop en uso, la RAM libre antes de cada corrida | Hecho | todas las tablas |
+| 7 | El criterio (a)-(e) escrito antes, sin moverlo | Hecho | el tope y el 0,70 intactos |
+| 8 | Las líneas base: los make check en serie de la rama, al menos dos | Hecho: cuatro (1.497, 1.526, 1.873 y 1.545 s) | las dos tablas de make check en serie |
+| 9 | F1: la corrida en serie con su junit fuera del repo, segundos, pico, RAM y recuentos | Hecho | «F1» |
+| 10 | F2: `uv add`, versiones de xdist y execnet; faster-whisper | Hecho (3.8.0, 2.1.2; faster-whisper sigue) | «F2» |
+| 11 | F2: tres corridas con `-n 3` | Hecho de otra forma: PARADA tras la 1.ª por (c); NO CUMPLE definitivo (respuesta, punto 1) | «La corrida 1 con `-n 3`» |
+| 12 | (d) tras cada corrida, con el recuento por worker | Hecho (54 y tres veces 36) | desviación 1 (`-v -p no:cacheprovider`) |
+| 13 | La comparación por nombre y estado; al repo solo recuentos; ids con fecha contados | Hecho: 0 diferencias en las cuatro corridas | `anexos/XDIST-MAKE-CHECK/comparacion.txt` |
+| 14 | `validacion_del_repo` por worker, o «sin medir» | Hecho: sin medir | «F2» |
+| 15 | C2: `pyproject.toml` y `uv.lock`, make check de la sesión | Hecho (con la PARADA; desviación 3) | `544f0f77` |
+| 16 | La respuesta, tal cual en el encargo y en el informe; aplicada punto por punto | Hecho | «Respuesta del consultor a la PARADA» y «Aplicación» |
+| 17 | La fila de HOLDOUT de lo escrito tarde del 2026-12-02 y de lo de hoy | Hecho | fila de hacia las 14:15 |
+| 18 | El commit de la respuesta con make check de la sesión | Hecho | `d857dfc9` |
+| 19 | F2b: `serie.xml` presente; tres corridas `-n 2` con segundos, pico, RAM y `git status` | Hecho, las tres cumplen (b), (c) y (d) | «F2b» |
+| 20 | F3: la receta literal; el comentario de `.NOTPARALLEL`; nada más | Hecho | `Makefile:7-13`, `:54` |
+| 21 | C3 lanzado por Aleks con «!»; (a) y (c) | Hecho: 989 s ≤ 1.048 y 902 MiB ≤ 1.000 | `a9bc9528` |
+| 22 | F4: la entrada de DECISIONES-DE-PROCESO | Hecho | `DECISIONES-DE-PROCESO.md`, entrada del 2026-12-03 |
+| 23 | F4: el informe con los dos intentos, cada uno con tabla y veredicto | Hecho | «Los dos intentos y su veredicto» |
+| 24 | C4 lanzado por Aleks con «!»; (a) y (c) | En el mensaje a Aleks (no puede citarse aquí) | este commit |
+| 25 | F5: push a `fix/` y CI de Linux, con la duración del job frente a la base | Hecho para C3; el de C4, en el mensaje a Aleks | «CI de Linux» |
+| 26 | F5: el revisor, su informe pegado y sus hallazgos atendidos | Hecho | abajo |
+| 27 | Para la orden de cierre: G.4, G.1, G.2, deuda con bytes, fila de ERRORES | Hecho | «Para la orden de cierre» |
+| 28 | Lo que no cambia (src/, tests/, knowledge/, scripts/, .claude/, .github/, CLAUDE.md, docs/plan/) | Hecho | `git diff --name-status main...HEAD` |
+
+## CI de Linux, resultado
+
+- **Run 47201597434** sobre `a9bc9528` (C3, con el Makefile con `-n 2`): `failure` con un solo test,
+  `tests/unit/test_cli.py::test_state_check_ok_on_real_repo` (`assert 1 == 0`, por el nombre `fix/`): «1
+  failed, 3764 passed, 103 skipped in 186.92s (0:03:06)». Es el fallo aceptado: **(e) CUMPLE en C3**.
+  El paso `uv sync --locked --group dev`, en verde: el lock es coherente (desviación 4). El job `python`,
+  de 20:58:18Z a 21:02:14Z: **3 min 56 s**, frente a **7 min 15 s** del run de `main` de la base
+  (47146842634).
+- El run del último commit (C4), en el mensaje a Aleks.
+
+## Lo que se hizo con los hallazgos del revisor (2026-12-03)
+
+| # | Gravedad | Qué se hizo |
+|---|---|---|
+| a1 | bloquea | Arreglado: Current Feature de `PROJECT_STATE.md` dice ahora `-n 2` y que `-n 3` no cumplió el tope (23.682 bytes) |
+| a2 | importa | Arreglado: la frase del `index.lock` de la entrada de DECISIONES-DE-PROCESO dice lo que dice la documentación de git (el cerrojo puede hacer fallar a OTRO proceso que escriba; dentro de la suite no hay dos `git status`) y que un fallo deja `make check` en rojo, sin sello |
+| a3 | menor | Arreglado: «entre 1,7 y 5,0 GiB» |
+| a4 | menor | Arreglado: la entrada dice que los picos del diagnóstico no se comparan con los de esta rama |
+| a5 | menor | A la fila de ERRORES-RECURRENTES (en «Para la orden de cierre»): la hora de la primera fila de HOLDOUT; la fila no se edita |
+| b1 | importa | Arreglado: «El encargo, punto por punto», arriba |
+
 ## Para la orden de cierre (preparado, SIN aplicar)
 
-Se completa al terminar la rama (con el veredicto de `-n 2`). Lo que ya se sabe:
-
-- **Hoja de ruta.** G.4: xdist medido, con la cifra y el veredicto de cada intento; **G.4 no se cierra
-  con esta rama**, solo su parte de xdist (su «Hecho cuando» abarca los huecos de ENTORNO-CODE §0.c,
-  `HOJA-DE-RUTA.md:860-869`). **La frase de G.2 sobre la RAM** (`HOJA-DE-RUTA.md:815-817`, «la decisión
-  de `pytest-xdist` (G.4) necesita la RAM de la máquina, que dará Aleks») cambia junto a la de G.4: la
-  RAM la midió esta rama (0.0, 17). G.1, tres notas de guardia para su rama: añadir `--dist` a
-  `PYTEST_CON_VALOR`; que el mensaje de la negativa proponga la forma con «=»; y que
-  «`pico_memoria.py ejecutar --`» no analiza los argumentos de pytest. La de `cerrar-rama` (quién lanza
-  los `make check` cuando la rama cambia el Makefile) **ya está en G.1** (`HOJA-DE-RUTA.md:796-798`):
-  va como pendiente que ya existe, no como nota nueva.
+- **Hoja de ruta, G.4** (`HOJA-DE-RUTA.md:860-869`): en «Qué es», «Y volver a medir `pytest-xdist` con la
+  cifra nueva de E3 (respuesta 1).» → «`pytest-xdist`, medido y adoptado en `trabajo/xdist-make-check`
+  (XDIST-MAKE-CHECK.md): `-n 3` NO CUMPLE (pico 1.057 MiB, tope 1.000); `-n 2`, en `make check` (C3:
+  989 s frente a 1.497 s en serie, pico 902 MiB).» **G.4 no se cierra con esta rama**: su «Hecho
+  cuando» abarca los demás huecos de ENTORNO-CODE §0.c.
+- **Hoja de ruta, G.2** (`HOJA-DE-RUTA.md:815-817`, dentro de lo que viene de
+  `trabajo/activar-sesion-04`): la frase «la decisión de `pytest-xdist` (G.4) necesita la RAM de la
+  máquina, que dará Aleks» → «la RAM de la máquina la midió `trabajo/xdist-make-check` (16.147 MiB en
+  total; libres, entre 1,7 y 5,0 GiB con la laptop en uso), y `pytest-xdist` entró con `-n 2` (G.4)».
+- **Hoja de ruta, G.1** (`HOJA-DE-RUTA.md:794-808`): tres notas de guardia nuevas:
+  añadir `--dist` a `PYTEST_CON_VALOR`; que el mensaje de la negativa de un valor suelto proponga la
+  forma con «=»; y que «`pico_memoria.py ejecutar --`» no analiza los argumentos de pytest. La de
+  `cerrar-rama` (quién lanza los `make check` cuando la rama cambia el Makefile) **ya está en G.1**
+  (`HOJA-DE-RUTA.md:796-798`): queda como pendiente que ya existe.
 - **X-05 de `docs/validation/AUDITORIA-PROFUNDA-2026-11.md`** (`:1279`, «Que a 16 GB el pico o el reaper
   lo hagan inviable») queda contestada con las cifras de esta rama; se cita, no se edita.
 - **El recuento de la noche:** el resumen del diagnóstico de la noche que llegó al consultor decía 19
   ficheros que lanzan git; son 42 (0.0, 16, y la fila de las 01:27 del 2026-12-03): la rama de limpieza
   parte de 42.
-- **Propuestas de deuda para PROJECT_STATE** (redactadas al terminar, con su recuento de bytes): la del
-  M1 de marzo **amplía la línea que ya existe** en Technical Debt, no añade otra.
-- **ERRORES-RECURRENTES**, errores del consultor: (1) encargó un diagnóstico sin rama que corre la
-  suite y no pidió su fila de HOLDOUT del día (respuesta a la PARADA, punto 5; lección: un diagnóstico
-  sin rama que corra tests o el motor nombra en su propio encargo la fila de HOLDOUT que deja y la rama
-  que la escribe); (2) RUMBO §6 citado sin su enmienda del 2026-11-24; (3) la regla del 2026-10-21 citada
-  sin «o el clasificador». La 0.0: 19 afirmaciones, 0 FALSAS.
+- **Propuestas de deuda para PROJECT_STATE** (Technical Debt), sin escribirlas en la rama, con sus
+  bytes (`PROJECT_STATE.md` de la rama: 23.682; las cuatro suman +660, hasta 24.342, bajo el tope de
+  25.000):
+  1. «- Con xdist, `validacion_del_repo` (knowledge validate, ~120 s) se calcula una vez en cada worker
+     que la pide: compartirla entre workers (XDIST-MAKE-CHECK.md).» (160 bytes)
+  2. «- `knowledge validate` recorre el historial de git en cada llamada (el paso `knowledge` y la
+     fixture): perfilarlo, sin medir en esta rama (XDIST-MAKE-CHECK.md).» (161 bytes)
+  3. «- Con `make check` en paralelo, los tests con plazo (test_estado_sesion.py, < 2 s, y los de
+     hypothesis con el plazo por defecto) corren con más contención: si uno falla por tiempo, se mira
+     antes de relanzar (XDIST-MAKE-CHECK.md).» (232 bytes)
+  4. La palanca de RUMBO-2026-11.md §5 **amplía la línea que ya existe** (`PROJECT_STATE.md:99`, 183
+     bytes) en vez de añadir otra: «- `test_visor.py` y `test_preparar_a35.py` hacen leer el M1 de marzo
+     (calienta abril) en cada make check (HOLDOUT-EXPOSICIONES, 2026-10-18 y 2026-10-26;
+     VISOR-CONSTRUCCION.md §4.3); cuánto tiempo pesan en el paso test, la palanca de RUMBO-2026-11.md
+     §5, sin medir (XDIST-MAKE-CHECK.md).» (290 bytes, +107)
+- **La fila de ERRORES-RECURRENTES** (cuatro columnas): el revisor, con sus hallazgos; lo que vio el
+  consultor: la 0.0, 19 afirmaciones, **0 FALSAS** (MATIZ 9, 11 y 16); errores del consultor: (1)
+  encargó un diagnóstico sin rama que corre la suite y no pidió su fila de HOLDOUT del día (lección: un
+  diagnóstico sin rama que corra tests o el motor nombra en su propio encargo la fila de HOLDOUT que
+  deja y la rama que la escribe); (2) RUMBO §6 citado sin su enmienda del 2026-11-24; (3) la regla del
+  2026-10-21 citada sin «o el clasificador»; y el «19» del resumen de la noche, que eran 42. De la
+  sesión: la hora de una fila de HOLDOUT escrita por adelantado («14:20» antes de las 14:17),
+  corregida parando el `make check` a los segundos de lanzarlo; y la primera fila de la rama dice
+  «escrita a las 11:50 ANTES del primer `make check`», cuando C1 se lanzó a las 11:49 (la fila sí
+  estaba estadiada antes, como prueba la línea G2 de C1; lo que falla es la hora, y una fila no se
+  edita: revisor, a5). Lección: la hora de una fila se escribe al final, mirando el reloj.
+- **Las cifras de C4 y de la CI**, en el registro de HISTORIA del cierre.
+
+## Informe del revisor (subagente `revisor`, 2026-12-03), tal cual
+
+> ## Informe del revisor · trabajo/xdist-make-check · 2026-12-03
+>
+> Revisé los commits 8379ff0d..a9bc9528 sobre main 51f33d33 y lo estadiado de C4 (`docs/runbooks/DECISIONES-DE-PROCESO.md` y `docs/validation/XDIST-MAKE-CHECK.md`). Hay 1 bloquea, 1 importa y 3 menores en el eje (a), y 1 importa en el eje (b). Faltan C4, la CI y la tabla punto por punto.
+>
+> ### Eje (a) · Reglas de la casa
+> Resumen: 1 bloquea, 1 importa, 3 menor.
+>
+> | # | Gravedad | Hallazgo | Evidencia |
+> |---|---|---|---|
+> | a1 | **bloquea** | `PROJECT_STATE.md` debe contar solo el presente (CLAUDE.md, «Regimenes de cambio»: «lo que deja de ser verdad se SUSTITUYE»), y su Current Feature sigue diciendo `-n 3`. Desde la respuesta del consultor (punto 1), `-n 3` es NO CUMPLE definitivo y el objetivo es `-n 2`. Ni C3 ni lo estadiado de C4 lo cambian. Se arregla con una línea, en C4. | `PROJECT_STATE.md:10` (diff de la rama): «trabajo/xdist-make-check EN CURSO (…): pytest-xdist (-n 3, por fichero) en el paso test de make check…». El `make-check.log` de C3, línea 104, lo vuelve a imprimir: «funcionalidad actual: … pytest-xdist (-n 3, por fichero)…». |
+> | a2 | importa | Lo que dice del index.lock la entrada nueva de DECISIONES-DE-PROCESO no lo sostiene su fuente. Afirma «dos `git status` a la vez fallarían con «Unable to create index.lock»». Pero la misma frase dice que `git status` toma el lock «de forma oportunista», y la documentación de git dice que quien puede fallar es OTRO proceso que escriba a la vez, no `status`. Además, según la propia 0.0, 16, solo un test lanza `git status` sobre el repo real, así que dos a la vez dentro de la suite no pueden darse. El riesgo real es otra escritura de git (de otro worker o de Aleks) mientras corre ese test. La frase viene copiada del diagnóstico del 2026-12-02 sin medirla. Además, «un fallo intermitente que no rompe el sello» es ambiguo: un test que falla deja `make check` en rojo y sin sello. | Entrada estadiada en `DECISIONES-DE-PROCESO.md:30`: «Riesgo conocido: `git status` toma `.git/index.lock` de forma oportunista, … dos `git status` a la vez fallarían con «Unable to create index.lock»». La documentación de git, `C:\Program Files\Git\mingw64\share\doc\git-doc\git-status.html:1334-1336`: «When status is run in the background, the lock held during the write may conflict with other simultaneous processes, causing them to fail». El origen: `DIAGNOSTICO-MAKE-CHECK-XDIST.md:126-127` (en el scratchpad 7ea76277…). |
+> | a3 | menor | La cifra de RAM libre que se propone para G.2 está mal convertida. Lo medido va de 1.731 a 5.093 MiB, que son 1,69 y 4,97 GiB: el tope es «5,0», no «5,1». | `XDIST-MAKE-CHECK.md:416` («libres, entre 1,7 y 5,1 GiB»); las medidas, en `:315` (1.731 MiB) y `:336` (5.093 MiB). |
+> | a4 | menor | La entrada de DECISIONES da los 781 MiB de `-n 4` del diagnóstico sin avisar de que sus picos no se comparan con los de esta rama. En el diagnóstico, `-n 3` dio 662 MiB y aquí 1.057; la serie, 332 MiB frente a 592. Al lado de un tope de 1.000 MiB, «781» parece cumplir. | `DECISIONES-DE-PROCESO.md:30` (estadiada); `DIAGNOSTICO-MAKE-CHECK-XDIST.md:90-93`; `XDIST-MAKE-CHECK.md:128`, `:151`. |
+> | a5 | menor | La primera fila de HOLDOUT de la rama dice que se escribió «a las 11:50 ANTES del primer `make check`», pero la libreta da C1 «lanzado 11:49», con la RAM medida a las 11:49:27. La fila sí estaba estadiada a tiempo, porque C1 selló con la línea G2. Lo que falla es la hora, y una fila no se edita: basta decirlo en la fila de ERRORES. | `docs/validation/HOLDOUT-EXPOSICIONES.md:247`; `scratchpad\xdist-medidas.md:3-4`. |
+>
+> Comprobado sin hallazgos:
+> - **Contrato.** `contrato_rama.py`: «CONTRATO: 11 ficheros dentro del contrato… / G2: fila de HOLDOUT-EXPOSICIONES del 2026-12-03 para trabajo/xdist-make-check, estadiada», exit 0. La única comprobación del contrato es `make check`, que no ejecuto. Lo que la sustituye:
+>   - El `make-check.log` de C3 da «3862 passed, 6 xfailed», «SELLO: … 804fb921c7d1…», DURACION 989 s y PICO 902 MiB.
+>   - Cada SELLO de la libreta coincide con el árbol de su commit (`git rev-parse <c>^{tree}`): 8379ff0d→2e46164a, bd073350→f52e8122, 544f0f77→66ffc073, d857dfc9→e51eab30, a9bc9528→804fb921.
+> - **Trailers `Fuente:`.** Ningún commit toca `knowledge/spec` ni `knowledge/cases`.
+> - **Holdout y regímenes.** Nada en `knowledge/`, `data/manifests`, el corpus ni los ADR. HOLDOUT-EXPOSICIONES solo gana 2 líneas, sin borrar ninguna (numstat 2 0); las filas están dentro de la tabla, con la fecha de hoy y la rama entera.
+> - **Lo escrito tarde del 2026-12-02** se contrastó con `DIAGNOSTICO-MAKE-CHECK-XDIST.md`:
+>   - una corrida en el repo real, con `--durations` (§2);
+>   - cuatro en un clon con el `data/` real y sin `corpus/` (§3, `:82`, `:96`);
+>   - ningún `make check` (`:9`).
+>   Todo coincide con la fila.
+> - **Fechas reservadas y junit.** No entra ninguna fecha reservada (grep de fechas en `git diff main`: solo upload-time de uv.lock, 2026-10-18/26 y 2026-11/12). Ningún junit en el repo (`git status --porcelain --ignored`). El anexo `comparacion.txt` lleva solo recuentos.
+> - **Archivo 94.** Igual byte a byte que `main:PROJECT_STATE.md` (`diff`: «ARCHIVO_IGUAL»).
+> - No aplican: ambigüedades, ADR, citas de la spec ni items de evidencia nuevos. HOLDOUT-EXPOSICIONES es el único fichero preexistente de `docs/validation/` que se toca, y solo crece.
+> - **Citas del informe** comprobadas contra su fuente:
+>   - `Makefile:50-51/:82/:7-10` en main;
+>   - `guardia.py:2810-2815` (sin `--dist`);
+>   - `pico_memoria.py:163-171`, `:184-187`;
+>   - `HOJA-DE-RUTA.md:796-798`, `:815-817`, `:860-869`;
+>   - `AUDITORIA-PROFUNDA-2026-11.md:1279`;
+>   - `ENTORNO-CODE.md:156`, `:172`, `:223` (243 → ~1.150);
+>   - `PROJECT_STATE.md:99`.
+> - **Las cifras de las corridas** coinciden con las colas de `serie.log`, `n3-1.log` y `n2-{1,2,3}.log`.
+> - **`git status --ignored`**: los `cmp` antes, después y tras (d) son idénticos en las cinco corridas («TODOS_IGUALES»).
+> - **Bytes de la deuda:** 160 + 161 + 232 + 107 = 660, al ejecutar `deuda_bytes.py`. PROJECT_STATE pesa 23.645 bytes.
+> - **uv.lock:** solo `execnet`, `pytest-xdist`, sus dos referencias y las dos wheels de grimp cp314, como declara la desviación 4.
+>
+> ### Eje (b) · Encargo
+> Resumen: 0 bloquea, 1 importa, 0 menor. Requisitos: 30 hechos (uno de otra forma, aceptado por el consultor), 3 parciales, 2 no hechos (pendientes).
+>
+> | # | Requisito | Estado | Evidencia |
+> |---|---|---|---|
+> | 1 | Apertura con abrir-rama; encargo copiado; contrato; Archivo | Hecho | `docs/encargos/trabajo-xdist-make-check.md`, `contrato.yaml`; Archivo 94 idéntico |
+> | 2 | Base comprobada (main, tag, CI de la base, ramas, 23.485 bytes) | Hecho | informe `:15-24`; `gh run view 47146842634` → 51f33d33, success, 16:07:36Z–16:14:51Z |
+> | 3 | 0.0: las 19 afirmaciones medidas | Hecho | informe `:44-64` (0 FALSAS; MATIZ 9, 11 y 16); 16 da 42 (mi grep también da 42) |
+> | 4 | La guardia medida por JSON con «< fichero» | Hecho | `scratchpad\guardia-json\g6a…g9b.json` |
+> | 5 | Fila de HOLDOUT del día, antes del primer make check | Hecho (hora: a5) | `HOLDOUT-EXPOSICIONES.md:247`; G2 en C1 |
+> | 6 | Condiciones de medida y RAM libre antes de cada corrida | Hecho | informe `:26-32` y tablas |
+> | 7 | El criterio (a)-(e) no se mueve | Hecho | el tope de 1.000 MiB y el 0,70 intactos; `:174-185`, `:391-397` |
+> | 8 | Líneas base: C1 y fase 0 con make check | Hecho | `:110-111`; los sellos coinciden con su árbol |
+> | 9 | F1, serie con junit fuera del repo | Hecho | `:120-132`; `serie.log` |
+> | 10 | `uv add`: xdist 3.8.0 y execnet 2.1.2 | Hecho | `:136-140`; diff de uv.lock |
+> | 11 | faster-whisper, volver a mirar | Hecho | `:141-142` |
+> | 12 | Tres corridas con `-n 3` | Hecho de otra forma | PARADA tras la 1.ª (1.057 MiB); declarado y aceptado (respuesta, punto 1) |
+> | 13 | (d) tras cada corrida | Hecho | 54 = 18 × 3; 36 = 18 × 2 tres veces (desviación 1, `-v -p no:cacheprovider`) |
+> | 14 | Comparación por nombre; al repo solo recuentos, sin fechas | Hecho | `anexos/XDIST-MAKE-CHECK/comparacion.txt` |
+> | 15 | `validacion_del_repo` por worker, o «sin medir» | Hecho | `:164-165` |
+> | 16 | C2 con make check en serie | Hecho | 544f0f77, sello 66ffc073 |
+> | 17 | La respuesta, copiada tal cual en el encargo y en el informe | Hecho | `diff` de encargo `:133-185` contra informe `:242-294`: IGUALES |
+> | 18 | `-n 3` NO CUMPLE, en el commit del punto 6 | Hecho | d857dfc9; `:174-177` |
+> | 19 | Líneas base; la línea de C2 en el commit del punto 6 | Hecho | «1873 s»: 0 en 544f0f77, 1 en d857dfc9 |
+> | 20 | Las wheels de grimp, como desviación con sus líneas | Hecho | `:196-205` |
+> | 21 | Fila de HOLDOUT (1) escrita tarde por recuento, (2) lo de hoy | Hecho | `HOLDOUT-EXPOSICIONES.md:248`, contrastada con el DIAGNOSTICO |
+> | 22 | Commit de la respuesta con make check de la sesión | Hecho | d857dfc9, sello e51eab30; `:315` |
+> | 23 | F2b: serie.xml presente; tres corridas `-n 2` con segundos, pico, RAM y `git status` | Hecho | `:325-342`; logs y `cmp` comprobados |
+> | 24 | F3: receta literal; comentario de `.NOTPARALLEL`; nada más | Hecho | diff del Makefile: solo el comentario y `pytest -n 2 --dist=loadfile` |
+> | 25 | C3 lanzado por Aleks; (a) y (c) | Hecho | `make-check.log`: 989 s ≤ 1.048; 902 MiB ≤ 1.000; sello = árbol de a9bc9528 |
+> | 26 | F4, DECISIONES: formato, NACE AQUI, alternativas, N=2 tras `-n 3`, `-n 4`/`-n auto` atribuidas, cómo en serie, index.lock, sin ids | Hecho (el index.lock, mal: a2) | `DECISIONES-DE-PROCESO.md:30` (estadiada) |
+> | 27 | Informe con los dos intentos, cada uno con tabla y veredicto | Hecho | `:380-397` |
+> | 28 | C4 lanzado por Aleks; (a) y (c) | No hecho (pendiente) | `make-check.log` es todavía el de C3 |
+> | 29 | F5: push a `fix/` | Hecho | run 47201597434, headBranch fix/xdist-make-check, sha a9bc9528 |
+> | 30 | (e): CI de Linux con un solo fallo, el aceptado | Parcial | el run sigue `in_progress` (paso «Run make check»); `uv sync --locked` ya en success |
+> | 31 | Duración del job frente a la de la base | Parcial | la base, 7 min 15 s (`:404`); la de la rama, pendiente |
+> | 32 | Para la orden de cierre: G.4, G.2, G.1, X-05, el 42, deuda con bytes, fila de ERRORES | Hecho | `:406-450` |
+> | 33 | El informe del revisor pegado | No hecho (es este) | — |
+> | 34 | El informe acaba en su estado | Parcial | `:452-454`, EN CURSO |
+> | 35 | «El encargo, punto por punto» (skill entregar-rama) | Hecho de otra forma, sin declarar (b1) | solo hay «Aplicación, punto por punto» de la respuesta (`:296`) |
+> | 36 | Lo que no se toca: src/, tests/, knowledge/, scripts/, .claude/, .github/, CLAUDE.md, docs/plan/ | Hecho | `git diff --name-status main...HEAD` y `--cached` |
+>
+> | # | Gravedad | Hallazgo | Evidencia |
+> |---|---|---|---|
+> | b1 | importa | El encargo pedía FASE 0 y el informe no tiene la tabla «El encargo, punto por punto» de la skill entregar-rama (E5 de `trabajo/entorno-code`). Solo trae la aplicación de la respuesta del consultor. Hace falta antes de declarar la rama lista. | `grep -n "punto por punto" docs/validation/XDIST-MAKE-CHECK.md` → solo `:5`, `:244` y `:296` («### Aplicación, punto por punto») |
+>
+> ### Lo que no pude comprobar
+> - **El make check de C4.** No lo ejecuto (escribe). El sello del árbol estadiado tampoco, porque calcularlo exigiría `git write-tree`. Sus líneas DURACION y PICO, contra (a) y (c), faltan.
+> - **El criterio (e).** El run 47201597434 estaba `in_progress` en el paso «Run make check» cuando lo consulté, con una sola llamada suelta a `gh run view`. Lo que sí se ve: `uv sync --locked --group dev` terminó en success, lo que confirma el lock (desviación 4).
+> - **Que C3 lo lanzara Aleks con «!».** El log no dice quién lo lanzó.
+> - **El N de cada corrida en sus logs.** Los logs de `n2-*` y `n3-1` no imprimen el número de workers, solo «bringing up nodes…». Lo dan el JSON g9a, con la orden `-n 2`, y la libreta.
+> - **La salida de (d).** Los recuentos 36 y 54 solo están en la libreta (`xdist-medidas.md:47`, `:54`, `:61`, `:80`). No hay un log guardado de esas corridas.
+> - **Si la entrada de DECISIONES queda en ACTIVE si la CI falla.** Entra en C4 antes de conocer (e). No es hallazgo mientras la rama no se cierre.
+>
+> (La lista de 28 comandos que ejecutó el revisor —git de lectura, `contrato_rama.py`, `diff`, `gh run view` sueltos, `grep`, `cmp`, `tail` y Read; ningún `make check` ni pytest de la suite— va en el mensaje a Aleks; dos formas le fueron negadas por la guardia: un `python -c` en el mismo comando que `git show` y un bucle `for`; y una por `solo_lectura`: un `ls` de la documentación de git.)
 
 ## Estado
 
-EN CURSO: F2b cumple (tres corridas con `-n 2`); F3 escrita, a la espera del `make check` de C3, que
-lanza Aleks con «!». Siguen F4 y F5.
+Rama lista para revisión, NO cerrada. (Con el `make check` de C4, que lanza Aleks con «!», y su CI de Linux: sus cifras, en el mensaje a Aleks.)

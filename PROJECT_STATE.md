@@ -7,7 +7,7 @@
 trabajo/xdist-make-check
 
 ## Current Feature
-trabajo/xdist-make-check EN CURSO (carril de guardias y deuda, G.4): pytest-xdist (-n 3, por fichero) en el paso test de make check, si cumple el criterio escrito antes de medir. Encargo docs/encargos/trabajo-xdist-make-check.md; informe docs/validation/XDIST-MAKE-CHECK.md.
+trabajo/xdist-make-check EN CURSO (carril de guardias y deuda, G.4): pytest-xdist (-n 2, por fichero; -n 3 no cumplió el tope de memoria) en el paso test de make check, si cumple el criterio escrito antes de medir. Encargo docs/encargos/trabajo-xdist-make-check.md; informe docs/validation/XDIST-MAKE-CHECK.md.
 
 ## Stable Main State
 ed4f45e2 · merge de `trabajo/preparacion-sesion-9` (tag `stable/F39y-preparacion-sesion-9`), sobre `stable/F39x-activar-respuestas` (73b5e705). Informe docs/validation/PREPARACION-SESION-9.md; el registro del cierre, al final de HISTORIA.
