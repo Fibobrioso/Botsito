@@ -1,0 +1,47 @@
+filas leidas de patrones-cuenta-por-mes.txt: 403
+
+## A-43: sesiones con una toma de antes de las 7 (spec vigente, sesiones-9.txt): 17 en 17 sesiones
+2026-01-05 07-11 | 7 filas | P2 trader 1, P3 trader 3, P5 bot 3
+2026-01-06 07-11 | 5 filas | P3 trader 1, P5 bot 4
+2026-01-08 07-11 | 5 filas | P1 trader 3, P5 bot 2
+2026-01-23 07-11 | 7 filas | P2 trader 1, P3 trader 2, P5 bot 4
+2026-01-29 07-11 | 4 filas | P3 trader 2, P5 bot 2
+2026-04-03 07-11 | 3 filas | P2 trader 1, P5 bot 2
+2026-04-10 07-11 | 3 filas | P3 trader 1, P5 bot 1, T0 trader 1
+2026-04-15 07-11 | 1 filas | P6 bot 1
+2026-04-23 07-11 | 5 filas | P3 trader 2, P5 bot 2, T0 trader 1
+2026-04-27 07-11 | 4 filas | P6 bot 4
+2026-07-07 07-11 | 6 filas | P2 trader 1, P3 trader 2, P5 bot 2, T0 trader 1
+2026-07-13 07-11 | 1 filas | P4 trader 1
+2026-08-05 07-11 | 2 filas | P6 bot 2
+2026-08-13 07-11 | 4 filas | P3 trader 2, P5 bot 2
+2026-08-17 07-11 | 2 filas | P3 trader 1, P5 bot 1
+2026-08-20 07-11 | 3 filas | P3 trader 1, P5 bot 2
+2026-08-24 07-11 | 1 filas | P6 bot 1
+total en julio: 7 filas (P2 trader 1, P3 trader 2, P4 trader 1, P5 bot 2, T0 trader 1)
+total en toda la construccion: 63 filas (P1 trader 3, P2 trader 4, P3 trader 17, P4 trader 1, P5 bot 27, P6 bot 8, T0 trader 3)
+
+## A-59: sesiones con una espera de ADR-0097 (cuenta-por-mes.txt de RECORRIDA-3): 25 en 21 sesiones
+2026-01-06 07-11 | 5 filas | P3 trader 1, P5 bot 4
+2026-01-07 11-15 | 2 filas | P6 bot 2
+2026-01-23 07-11 | 7 filas | P2 trader 1, P3 trader 2, P5 bot 4
+2026-04-03 07-11 | 3 filas | P2 trader 1, P5 bot 2
+2026-04-03 11-15 | 4 filas | P2 trader 1, P5 bot 3
+2026-04-07 11-15 | 1 filas | P6 bot 1
+2026-04-09 07-11 | 3 filas | P5 bot 2, T0 trader 1
+2026-04-10 07-11 | 3 filas | P3 trader 1, P5 bot 1, T0 trader 1
+2026-04-14 07-11 | 2 filas | P5 bot 1, T0 trader 1
+2026-04-17 07-11 | 2 filas | P3 trader 1, T0 trader 1
+2026-04-20 11-15 | 3 filas | P6 bot 3
+2026-04-27 07-11 | 4 filas | P6 bot 4
+2026-07-06 07-11 | 7 filas | P2 trader 2, P3 trader 1, P5 bot 3, T0 trader 1
+2026-07-08 11-15 | 1 filas | P4 trader 1
+2026-07-10 07-11 | 9 filas | P2 trader 1, P3 trader 3, P5 bot 1, P7 trader 1, T0 trader 3
+2026-08-05 07-11 | 2 filas | P6 bot 2
+2026-08-06 07-11 | 2 filas | P1 trader 1, P5 bot 1
+2026-08-10 11-15 | 5 filas | P3 trader 1, P5 bot 3, T0 trader 1
+2026-08-12 07-11 | 2 filas | P5 bot 1, T0 trader 1
+2026-08-17 11-15 | 3 filas | P6 bot 3
+2026-08-21 07-11 | 3 filas | P5 bot 2, T0 trader 1
+total en julio: 17 filas (P2 trader 3, P3 trader 4, P4 trader 1, P5 bot 4, P7 trader 1, T0 trader 4)
+total en toda la construccion: 73 filas (P1 trader 1, P2 trader 6, P3 trader 10, P4 trader 1, P5 bot 28, P6 bot 15, P7 trader 1, T0 trader 11)

@@ -1,0 +1,45 @@
+construccion: ('2026-04', '2026-07', '2026-08', '2026-01'); dias dev: 76
+casos_ocultos: 34; casos_reservados: 34
+dias dev que estan en ocultos: 0; en reservados: 0
+condicion b) sobre los 76 dias dev: excluye ['2026-01-02', '2026-04-01', '2026-07-01', '2026-08-03']
+filas posible M (RC3): 24 en 11 sesiones
+filas posible M (RC2): 18 en 7 sesiones
+
+## julio del 1 al 17 (todas las sesiones)
+2026-07-01 07-11: a) si; b) anterior NO (no es de construccion; sin la fecha); c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 134 -> NO PASA
+2026-07-01 11-15: a) si; b) anterior NO (no es de construccion; sin la fecha); c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 135 -> NO PASA
+2026-07-02 07-11: a) si; b) anterior 2026-07-01 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 140 -> PASA
+2026-07-02 11-15: a) si; b) anterior 2026-07-01 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 141 -> PASA; ya operada en la 7a
+2026-07-03 07-11: a) si; b) anterior 2026-07-02 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 146 -> PASA; ya operada en la 7a (gastada)
+2026-07-03 11-15: a) si; b) anterior 2026-07-02 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 147 -> PASA
+2026-07-06 07-11: a) si; b) anterior 2026-07-03 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 152 -> PASA
+2026-07-06 11-15: a) si; b) anterior 2026-07-03 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 153 -> PASA
+2026-07-07 07-11: a) si; b) anterior 2026-07-06 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 158 -> PASA
+2026-07-07 11-15: a) si; b) anterior 2026-07-06 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 159 -> PASA; ya operada en la 7a
+2026-07-08 07-11: a) si; b) anterior 2026-07-07 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 164 -> PASA
+2026-07-08 11-15: a) si; b) anterior 2026-07-07 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 165 -> PASA
+2026-07-09 07-11: a) si; b) anterior 2026-07-08 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 170 -> PASA
+2026-07-09 11-15: a) si; b) anterior 2026-07-08 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 171 -> PASA
+2026-07-10 07-11: a) si; b) anterior 2026-07-09 si; c) horas perdidas dentro ['2026-07-10T05Z'], posible M RC3 2 (RC2 2); H4 cargadas 176 -> NO PASA
+2026-07-10 11-15: a) si; b) anterior 2026-07-09 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 177 -> PASA
+2026-07-13 07-11: a) si; b) anterior 2026-07-10 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 182 -> PASA
+2026-07-13 11-15: a) si; b) anterior 2026-07-10 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 183 -> PASA
+2026-07-14 07-11: a) si; b) anterior 2026-07-13 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 188 -> PASA
+2026-07-14 11-15: a) si; b) anterior 2026-07-13 si; c) horas perdidas dentro ['2026-07-14T12Z'], posible M RC3 0 (RC2 0); H4 cargadas 189 -> NO PASA
+2026-07-15 07-11: a) si; b) anterior 2026-07-14 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 194 -> PASA
+2026-07-15 11-15: a) si; b) anterior 2026-07-14 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 195 -> PASA; ya operada en la 7a
+2026-07-16 07-11: a) si; b) anterior 2026-07-15 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 200 -> PASA
+2026-07-16 11-15: a) si; b) anterior 2026-07-15 si; c) horas perdidas dentro ['2026-07-16T11Z'], posible M RC3 2 (RC2 3); H4 cargadas 201 -> NO PASA
+2026-07-17 07-11: a) si; b) anterior 2026-07-16 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 206 -> PASA
+2026-07-17 11-15: a) si; b) anterior 2026-07-16 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 207 -> PASA
+pasan 21 de 26; de ellas, dia nuevo (no operado en la 7a ni la 7b): 17
+
+## abril y enero (herencias de 0.1)
+2026-04-27 11-15: a) si; b) anterior 2026-04-24 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 243 -> PASA; ya operada en la 7b
+2026-04-24 07-11: a) si; b) anterior 2026-04-23 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 236 -> PASA; ya operada en la 7b
+2026-04-15 11-15: a) si; b) anterior 2026-04-14 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 195 -> PASA; ya operada en la 7b
+2026-04-13 07-11: a) si; b) anterior 2026-04-10 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 182 -> PASA; ya operada en la 7a (reserva)
+2026-01-19 11-15: a) si; b) anterior 2026-01-16 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 69 -> PASA; ya operada en la 7b
+2026-01-21 07-11: a) si; b) anterior 2026-01-20 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 80 -> PASA; ya operada en la 7b (reserva)
+2026-01-22 11-15: a) si; b) anterior 2026-01-21 si; c) horas perdidas dentro ninguna, posible M RC3 0 (RC2 0); H4 cargadas 87 -> PASA
+pasan 7 de 7; de ellas, dia nuevo (no operado en la 7a ni la 7b): 1

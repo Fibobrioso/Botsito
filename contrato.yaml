@@ -1,0 +1,36 @@
+rama: trabajo/preparacion-sesion-9
+riesgo: alto  # toca engine/laminas.py y prepara una sesión con el trader
+artefacto: docs/validation/PREPARACION-SESION-9.md
+tramo: R4  # R4.6 de docs/plan/HOJA-DE-RUTA.md; la F de la Next Action
+rutas_permitidas:
+  - contrato.yaml
+  - docs/encargos/trabajo-preparacion-sesion-9.md
+  - docs/validation/PREPARACION-SESION-9.md
+  - docs/validation/anexos/PREPARACION-SESION-9/
+  - docs/validation/HOLDOUT-EXPOSICIONES.md  # la fila de cada dia (G2)
+  - docs/state/HISTORIA.md  # el Archivo 93 de la apertura
+  - PROJECT_STATE.md
+  - src/botsito/engine/laminas.py
+  - src/botsito/engine/laminas_svg.py
+  - tests/unit/test_laminas.py
+  - tests/unit/test_laminas_svg.py
+  - tests/unit/test_laminas_registro.py
+  - docs/adr/0097-la-orden-cuyo-0-queda-del-lado-malo-espera.md  # solo el recuadro de correccion en «Impacto»
+rutas_protegidas:
+  - knowledge/
+  - data/manifests/
+  - docs/plan/
+  - docs/spec/
+  - docs/sesion-7/
+  - .claude/
+  - scripts/
+  - Makefile
+  - pyproject.toml
+  - uv.lock
+  - docs/validation/anexos/RECORRIDA-CONSTRUCCION-3/
+  - docs/validation/anexos/RECORRIDA-CONSTRUCCION-2/
+  - docs/validation/anexos/PREPARACION-SESION-7/
+  - docs/validation/anexos/LAMINAS-7B/
+  - docs/validation/anexos/ACTIVAR-RESPUESTAS-2026-12-02/
+comprobaciones:
+  - make check > make-check.log 2>&1
