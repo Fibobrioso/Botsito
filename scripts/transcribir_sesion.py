@@ -157,6 +157,10 @@ ORDEN_SESION_06 = (
 # del final (S-7). Los codigos son de cada id, NO de la 06. Entran antes de grabar.
 ORDEN_SESION_07 = ("S-1", "S-2", "S-3", "S-4", "S-5", "S-6")
 ORDEN_SESION_08 = ("S-1", "S-2", "S-3", "S-4", "S-5", "S-6", "S-7")
+# La sesion 9 (`<AAAA-MM-DD>-sesion-09`; trabajo/preparacion-sesion-9, respuesta del consultor a la
+# PARADA final, F4): las tres tecnicas de docs/sesion-9/PREGUNTAS.md. Se prepara y no se graba hasta
+# R4.7 (HOJA-DE-RUTA.md).
+ORDEN_SESION_09 = ("S-1", "S-2", "S-3")
 # Los codigos de sesion con su texto, POR SESION: el mismo codigo vuelve con otro texto (S-1 era en
 # la 03 «como decide el sesgo del dia» y en la 04 es la pregunta 1 de PREGUNTAS.md), asi que un
 # diccionario comun se pisaria. Los de la 03 se definieron en la revision del consultor del
@@ -278,6 +282,12 @@ CODIGOS_DE_SESION_TEXTO: dict[str, dict[str, str]] = {
         "S-6": "el precio ya está más allá del 0 cuando se forma la caja",
         "S-7": "una tarde que no está en el vídeo",
     },
+    # la 09, los titulos de docs/sesion-9/PREGUNTAS.md, igual (trabajo/preparacion-sesion-9, F4)
+    "09": {
+        "S-1": "tu liquidez de M15 pasada antes de las 7 y otra vez después",
+        "S-2": "el precio ya está más allá del 0 cuando iba a ponerse la orden",
+        "S-3": "tu rango de 4 horas después de una ruptura, en un gráfico real",
+    },
 }
 # La hoja con la que se agrupa la version filtrada de cada sesion (`--sesion`).
 HOJAS: dict[str, tuple[str, ...]] = {
@@ -288,11 +298,12 @@ HOJAS: dict[str, tuple[str, ...]] = {
     "06": ORDEN_SESION_06,
     "07": ORDEN_SESION_07,
     "08": ORDEN_SESION_08,
+    "09": ORDEN_SESION_09,
 }
-# La 08 desde el 2026-11-18, antes de grabar la 7b: la paso `trabajo/laminas-sesion-7b` (F3), que
-# heredo el paso de la activacion de la 7a (ACTIVAR-SESION-07.md 0.5; encargo de
-# `trabajo/preparacion-sesion-7`, D2). La 07, la 7a, ya esta grabada e ingerida.
-SESION_EN_CURSO = "08"
+# La 09 desde el 2026-12-03, antes de grabarla (trabajo/preparacion-sesion-9, F4). Hasta entonces
+# fue la 08, desde el 2026-11-18 (trabajo/laminas-sesion-7b, F3); la 7a y la 7b ya estan grabadas
+# e ingeridas.
+SESION_EN_CURSO = "09"
 
 
 # ------------------------------------------------------------------------------ cuarentena

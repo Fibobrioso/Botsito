@@ -577,6 +577,38 @@ ADR-0097, `laminas.py`, `laminas_svg.py`, `test_laminas.py` y `test_laminas_svg.
 
 ## Para la orden de cierre (preparado, SIN aplicar)
 
+> **Recuadro (2026-12-03, F6 de la respuesta del consultor a la PARADA final).** Lo de debajo de este
+> recuadro, escrito antes de la respuesta, queda superado por esto. Las tres propuestas, simuladas
+> sobre COPIAS de `PROJECT_STATE.md` y de `docs/plan/HOJA-DE-RUTA.md` con el guion
+> `simular_cierre_9.py` (en la carpeta de trabajo de la sesión): PROJECT_STATE con la F nueva pesa
+> 23.472 bytes (hoy 24.712; tope 25.000: OK) con las mismas secciones en el mismo orden
+> (`test_project_state`); la hoja de ruta da **a 0, b 0, c 0 y d 0** (`problemas_a` a `problemas_d`
+> de `tests/unit/test_hoja_de_ruta.py`), y las dos sustituciones de la hoja casan una vez cada una.
+>
+> - **Marcador** (`HOJA-DE-RUTA.md`, «## Marcador», tras la fila del 2026-11-22), la fila del punto 3:
+>   `| 2026-12-03 | PREPARACION-SESION-9.md | — (solo diagnóstico) | 22.2 / 17.3 | — | — |`
+> - **Next Action, F** (`PROJECT_STATE.md:28`, entera; 2.225 → 985 bytes): «F. La sesión 7 (7a y 7b,
+>   R4.3), ingerida y ACTIVADA; A-35, A-43, A-48 y A-58, respondidas en parte el 2026-12-02
+>   (ACTIVAR-RESPUESTAS-2026-12-02.md): toma_antes_de_la_ventana pasó a no_cuenta; A-43, abierta solo
+>   por la retoma. La sesión 9, preparada (PREPARACION-SESION-9.md y docs/sesion-9/PREGUNTAS.md: S-1
+>   A-35 con A-43, S-2 A-59 y S-3 A-58, el bloque de días y sus láminas, fuera del repo), sin grabar
+>   hasta R4.7; las láminas ya dibujan las esperas de ADR-0097. La corrida (3) de ADR-0070 §3 dio «no»
+>   (RECORRIDA-CONSTRUCCION-3.md); la línea base vigente es
+>   anexos/RECORRIDA-CONSTRUCCION-3/cuenta-por-mes.txt; el pivote de ADR-0093 §6, «una sesión más».
+>   La meta de ADR-0098 (salida C), ADR-0099 (F17, sin correr) y el backtest del trader con costes
+>   (ADR-0100: enero y julio de 2024), en R4.7 y R4.10 de la hoja de ruta. El vídeo de mapeo (recibido
+>   el 2026-11-18): SIN ABRIR y fuera del repo, no se ingiere; octubre y noviembre de 2026,
+>   reservados. R6a, en los huecos.» Lo que sale de la F vive en la hoja de ruta (R4.6 `:436`, R4.7
+>   `:444`, R4.8 `:456`, R4.10 `:472`, R4.3 `:408`) o en su informe (el recorte de 1.569 bytes del
+>   diagnóstico de la noche, bloque C, partía de esta misma F).
+> - **HOJA-DE-RUTA.md, R4.6, «Estado»** (`:440`): «- **Estado:** método acordado, sin rama; la sesión
+>   siguiente a la 7b se prepara y no se graba hasta que cierre R4.7 (salida C de ADR-0098 §3). La lista
+>   para clasificar, sin R, la hace la rama que la prepare.» → «- **Estado:** método acordado; la sesión
+>   9, preparada en `trabajo/preparacion-sesion-9` (PREPARACION-SESION-9.md; docs/sesion-9/PREGUNTAS.md),
+>   con la lista para clasificar sin R (anexos/PREPARACION-SESION-9/lista-para-clasificar-9.txt) y sus
+>   láminas, fuera del repo; no se graba hasta que cierre R4.7 (salida C de ADR-0098 §3).»
+> - Technical Debt: la línea de las esperas ya salió en F1 (`3e81d73a`).
+
 - **Next Action, F**: «Lo siguiente: la rama que prepara la sesión 9 (R4.6), que paga la deuda de las
   láminas y no graba hasta R4.7.» → «La deuda de las láminas, pagada (las esperas se dibujan;
   PREPARACION-SESION-9.md, F1). Lo siguiente: la respuesta del consultor a la PARADA final de
@@ -830,6 +862,134 @@ puede decidir que abrira dentro»). Su mensaje pide rutas literales; la versión
 literales la salida, la carpeta y los 20 días con bitácora, que es la salida que el consultor dio
 por válida para `compuerta_9.py` (punto 7). Desviación 7.
 
+F2, commit `b91d356a` (make check: 3859 passed, 6 xfailed, `SELLO` sobre `e71de96e…`).
+
+### F3 · docs/sesion-9/PREGUNTAS.md
+
+En la forma de `docs/sesion-7/PREGUNTAS-7B.md`: el recuadro de arriba («Se prepara; no se graba
+hasta R4.7»); «Qué se abrió (exposición)»; el bloque de días (§1, Para Aleks: no va al PDF), con la
+regla de R4.6 (Aleks presente de principio a fin; las láminas desde su pantalla, nunca la carpeta ni
+el ZIP; en su orden, y el trader corrige cada una antes de ver la siguiente); las tres técnicas
+(**S-1** A-35 con A-43, **S-2** A-59, **S-3** A-58) con sus títulos «**S-n. …**», «Lo que nos has
+dicho», «Lo que todavía no sabemos», la pregunta cerrada con «otra, ¿cuál?», «Para precisar», «Para
+confirmar al final» y «Para Aleks» (de dónde sale, qué hace hoy el bot con `fichero:línea`, en qué
+valor cae cada opción, qué filas de la lista toca y, en S-1, la hipótesis del consultor, solo ahí);
+las preguntas sobre láminas del bloque (§2b: «qué ves como zona de control» sobre el 2026-04-27 de 11
+a 15, y A-48 según F5); y «Las que no caben en las tres» (§3: A-13, S-22, A-53, la reentrada con
+RN-019, B-10, B-15 y A-48 si no entra), con sus filas.
+
+Lo que hay que decir de cómo quedó:
+- **Las técnicas van dentro del bloque, no antes** (recuadro de PREGUNTAS.md): son sobre láminas de
+  días del bloque, y ADR-0093 §2 exige que el trader opere cada sesión ANTES de ver sus láminas. Cada
+  una se hace justo después de la sesión que la lleva. Choca con «Primero el bloque técnico, en
+  abstracto» y con los «esquemas inventados» de ADR-0093 §1-§2; va a la PARADA final.
+- **«Lo que nos has dicho», solo citable**: ítems de evidencia (`ev-*`) y el registro de feedback de
+  A-43 (`fb-2026-11-20-sesion-08-08c80619`), con su literal; y en S-3, la frase de [07:28]-[07:35] por
+  el fichero y el instante, tal como la confirmó Aleks (ACTIVAR-RESPUESTAS-2026-12-02.md:304), sin
+  evidencia nueva (punto 6). **Comprobado (punto 6)**: el vídeo
+  `video-whatsapp-2026-12-02-0833-respuestas.mp4` no tiene entrada vN ni ningún tramo en
+  `knowledge/corpus/tramos_no_citables.yaml` (`grep -c whatsapp` da 0), y su transcripción se hizo «con
+  la cuarentena de siempre, sin tramos» (`knowledge/corpus/fuentes.yaml:503-508`): la cita va. Las
+  demás citas, contra los tramos no citables de v17 a v20: ninguna cae dentro (la más cercana,
+  `ev-v18-002511-eec0acec`, 0:25:11-0:25:16, acaba antes del tramo de v18 que empieza a las 0:25:18).
+- **El nombre del fichero del vídeo lleva la fecha del mensaje** (2026-12-02), en «Lo que nos has
+  dicho» de S-3, que va al PDF: no es un día de mercado; lo pide el punto 6 («por el fichero y el
+  instante»). Las demás fechas, solo en §0, §1 y «Para Aleks».
+- **Ninguna repregunta lo decidido**: ni cuántas zonas de control (A-20) ni S-23 frente a A-46.
+- **Las filas**, de la lista de F2 (`filas_tecnicas.py`, en la carpeta de trabajo de la sesión): S-1,
+  las dos sesiones, 8; A-43 en toda la construcción (las 17 sesiones con toma previa), 8 en julio / 46
+  en total; A-35 (P2 a P5 y T0), 100 / 338; S-2 (las 24 sesiones con espera en la diaria), 30 / 85;
+  S-3 (P1), 1 / 23.
+
+### F4 · La hoja 09
+
+`scripts/transcribir_sesion.py`: `ORDEN_SESION_09 = ("S-1", "S-2", "S-3")`,
+`CODIGOS_DE_SESION_TEXTO["09"]` con los títulos de PREGUNTAS.md, `HOJAS["09"]` y `SESION_EN_CURSO =
+"09"`. Las hojas 07 y 08 no cambian. Tests (`tests/unit/test_transcribir_sesion.py`):
+`test_la_sesion_en_curso_es_la_09` sustituye A PROPÓSITO a `test_la_sesion_en_curso_es_la_08`;
+`test_la_hoja_09_es_la_de_preguntas_09`; `test_un_codigo_de_la_hoja_09_que_no_esta_en_preguntas_rompe`
+(rompe a propósito: un S-4 de más, «S-4: no esta en PREGUNTAS.md»); y `test_la_07_y_la_08_no_cambian_con_la_09`.
+El fichero entero, en verde; `ruff check` y `ruff format --check`, limpios. `Tests Currently Passing`,
+2266.
+
+### F5 · Las láminas
+
+Una sola llamada, sin ensayo (el mismo comando de F1), con las seis sesiones del bloque en un orden
+barajado que no se escribe en el repositorio:
+`uv run botsito motor laminas --sesiones <las sesiones de la 9, en el orden de clave.txt> --salida C:\Users\USER\Desktop\laminas-sesion-9`
+(log fuera del repo). Exit 0: «base con el recolector: (31, 157, 26, 928, 0, 0, 0)» y «base sin el
+recolector: (31, 157, 26, 928, 0, 0, 0)», la comprobación interna pasa; 545,7 s; pico 639,7 MiB. Los
+recuentos de láminas, solo por terminal.
+
+**Dónde están**: `C:\Users\USER\Desktop\laminas-sesion-9`, una carpeta por sesión, cada una con su
+`indice.html` y sus `lamina-NN.html`, y `clave.txt` en la raíz. **Para el ZIP que Aleks sube al
+consultor: sin `clave.txt`.**
+
+**b1 y el LaminaError sobre esta corrida** (como en F1 y en LAMINAS-7B F2.2): (a) `LaminaError` =
+**0** (la llamada escribió); (b) b1, cortes con `detenido_por_tope` encendido = **0** (ninguna lámina
+lleva la frase de RN-020 ni la de RN-029; búsqueda con conteo en los HTML).
+
+**Lo que se comprobó en los HTML, por conteo y sin abrir nada más**:
+- la espera de ADR-0097 (F1) se dibuja en la lámina del 2026-07-08 de 11 a 15 (la de S-2), con sus dos
+  marcas «espera»;
+- la del 2026-07-13 de 07 a 11 lleva la frase del freno de la cuenta («el riesgo de la operación no cabe
+  antes del límite de la cuenta»), como dice la salida (c) del punto 1;
+- en las del 2026-07-06 de 07 a 11, la vela de 4 horas que fija el sesgo cae dentro de la ventana en
+  todas (lo dice la clave): S-3 se puede hacer sobre cualquiera.
+
+**A-48** (punto 2 de la respuesta): dos láminas del 2026-07-06 de 07 a 11, las de corte en el cierre
+de las 07:10 y de las 08:04, dibujan **una** zona de control (dos marcas `zona-control`, una por panel
+de M1) que el bot cuenta y admite: coloca la orden, y ninguna dice que el esquema tenga más zonas de
+las que admite. Son las candidatas. **Que esa zona esté «completamente validada»**, como la pide el
+trader (RESPUESTAS-TRADER-2026-12-01.md:343), **no lo dice ninguna medida del bot**: lo ve Aleks
+mirándolas antes de la sesión. En PREGUNTAS.md, A-48 queda condicionada a eso: pregunta sobre esa
+lámina en el bloque (§2b) si Aleks la ve validada, o B-7 de §3 si no. Va a la PARADA final.
+
+### F6 · El informe, el cierre preparado, la CI y el revisor
+
+«Para la orden de cierre», con su recuadro del 2026-12-03 (arriba, antes de «CI de Linux»): la fila
+del Marcador del punto 3, la F de la Next Action y el Estado de R4.6, simulados sobre copias contra
+`test_project_state` y `test_hoja_de_ruta` (todo en 0). La CI y el revisor, abajo.
+
+## Lo que necesito que decidas (PARADA final, tras tu respuesta)
+
+0. **Las láminas**: en `C:\Users\USER\Desktop\laminas-sesion-9` (una carpeta por sesión y `clave.txt`
+   en la raíz). Para el ZIP que te sube Aleks: **sin `clave.txt`**. No hay nada que decidir; es
+   dónde están.
+1. **A-48** (punto 2): encontró dos láminas candidatas, las del 2026-07-06 de 07 a 11 con corte en el
+   cierre de las 07:10 y de las 08:04, que dibujan una zona de control que el bot cuenta y admite;
+   «completamente validada» no lo mide el bot. Opciones: (a) Aleks las mira antes de la sesión y, si la
+   ve validada, A-48 se pregunta sobre esa lámina en el bloque (§2b de PREGUNTAS.md); si no, B-7; (b)
+   A-48 va a «Las que no caben» desde ya. Recomiendo (a): es tu regla del punto 2, y la decisión que
+   falta es visual. Coste de (b): A-48 se queda otra sesión sin pregunta.
+2. **Las técnicas, dentro del bloque y no antes** (lo que no me convence del todo): son sobre láminas
+   de días del bloque, y ADR-0093 §2 exige que el trader opere cada sesión antes de ver sus láminas; por
+   eso cada una va tras su sesión, y no «primero el bloque técnico, en abstracto», ni con «esquemas
+   inventados» (§1). Opciones: (a) como está, con el recuadro de PREGUNTAS.md; (b) las técnicas antes
+   del bloque sobre esquemas, como en la 7b, y las láminas solo para las correcciones. Recomiendo (a):
+   es lo que pediste, y cumple lo que protege §2 (que la lámina no influya en cómo opera). Coste de
+   (b): S-1 y S-2 pierden el día real, que era su razón.
+3. **La salida de la corrida diaria se commitea con sus secciones de R y rentabilidad** (desviación
+   6), como la de RECORRIDA-3, porque tu orden la manda al anexo; choca con la regla del encargo de no
+   commitear resultados de operación. Opciones: (a) se queda; (b) sale del repo en el cierre y queda
+   solo la lista (que entonces no se puede reproducir desde el repo). Recomiendo (a): es el precedente
+   de RECORRIDA-3, y `para_clasificar_9.py` la necesita para reproducirse. Coste de (a): un fichero de
+   726 KB con R de diagnóstico en git.
+4. **La lista mezcla dos corridas, como pide el punto 5**: la clase P sale de la diaria y «la regla que
+   la decide», de las bitácoras de la cuenta por mes (solo 20 días). En las sesiones que la cuenta por
+   mes frena (55 filas de julio), la regla que sale es el freno, no lo que decidió la diaria. Opciones:
+   (a) se queda, con la marca; (b) bitácoras de la diaria, que pide la cuenta diaria en `motor
+   decisiones` (G.2). Recomiendo (a) para la sesión 9; (b) en su rama de G.2.
+5. **La fecha del mensaje en «Lo que nos has dicho» de S-3**: el nombre del fichero del vídeo
+   (`video-whatsapp-2026-12-02-0833-respuestas.mp4`) va al PDF, como pide el punto 6. Opciones: (a) se
+   queda; (b) en el PDF, «tu vídeo de respuestas, [07:28]-[07:35]», y el nombre del fichero solo en
+   «Para Aleks». Recomiendo (b): no es un día de mercado, pero así ninguna pregunta del PDF lleva una
+   fecha. Coste de (b): ninguno.
+6. **`para_clasificar_9.py` con rutas literales** (desviación 7), por una negativa de la guardia: la
+   misma salida que diste por válida en el punto 7. Opciones: (a) válida; (b) que Aleks lance con «!»
+   la versión con argumentos. Recomiendo (a).
+
 ## Estado
 
-EN CURSO: aplicando la respuesta del consultor a la PARADA final (F2 hecha; faltan F3 a F6).
+EN CURSO: aplicando la respuesta del consultor a la PARADA final (F2 hecha; F3, F4 y F5 escritas;
+faltan el commit, la CI y el revisor).
