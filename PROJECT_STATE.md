@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/preparacion-sesion-9
 
 ## Current Feature
-Ninguna abierta: trabajo/activar-respuestas-2026-12-02 cerrada en main (stable/F39x-activar-respuestas). Lo siguiente, en la Next Action (F).
+trabajo/preparacion-sesion-9 EN CURSO (F, R4.6): fase 0 de la sesión 9 y las esperas en las láminas. Encargo docs/encargos/trabajo-preparacion-sesion-9.md; informe docs/validation/PREPARACION-SESION-9.md.
 
 ## Stable Main State
 73b5e705 · merge de `trabajo/activar-respuestas-2026-12-02` (tag `stable/F39x-activar-respuestas`), sobre `stable/F39w-respuestas-trader` (522a2b96). Informe docs/validation/ACTIVAR-RESPUESTAS-2026-12-02.md; el registro del cierre, al final de HISTORIA.
@@ -16,7 +16,7 @@ Ninguna abierta: trabajo/activar-respuestas-2026-12-02 cerrada en main (stable/F
 73b5e705 · merge trabajo/activar-respuestas-2026-12-02: el vídeo y las notas del trader del 2026-12-02 (A-43 a no_cuenta) y los pagos de G.2, deuda y FTMO · tag stable/F39x-activar-respuestas
 
 ## Tests Currently Passing
-2257 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2266 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 
@@ -25,7 +25,7 @@ Ninguna abierta: trabajo/activar-respuestas-2026-12-02 cerrada en main (stable/F
 D. Endurecer la guardia por formas raras de bash, git, awk, sed y PowerShell que ninguna sesión usa (lista en GUION-MISMO-COMANDO.md §1.26). Rama propia, sin prisa: la barrera real sigue siendo el código.
 
 
-F. La sesión 7, en dos días con el método de ADR-0093 (R4.3), ingerida y ACTIVADA: la 7a (F39e: ADR-0094, A-58 abierta; break even al cierre, A-13 abierta por el margen) y la 7b (F39k: la stop cuyo 0 queda del lado malo espera, ADR-0097, A-59 abierta); A-35, A-43, A-48 y A-58, respondidas en parte el 2026-12-02 (ACTIVAR-RESPUESTAS-2026-12-02.md): toma_antes_de_la_ventana pasó a no_cuenta por palabras del trader y le quita dos parejas en julio con cuenta diaria (07-07 y 07-13, de 07 a 11), que van a la sesión 9 como contradicción entre lo dicho y lo hecho; A-43, abierta solo por la retoma; A-35, A-48 y A-58, a la sesión 9. Lo siguiente: la rama que prepara la sesión 9 (R4.6), que paga la deuda de las láminas y no graba hasta R4.7. La corrida (3) de ADR-0070 §3 dio «no» (cobertura 15.2 %, precisión 14.4 %; RECORRIDA-CONSTRUCCION-3.md). La línea base vigente es anexos/RECORRIDA-CONSTRUCCION-3/cuenta-por-mes.txt. El pivote de ADR-0093 §6, por su contingencia sobre la diaria (19 parejas de julio y 40 de más): «una sesión más». La meta de ADR-0098: salida C (el techo no gana), que manda sobre el pivote; lo que pide antes de seguir, en R4.7: hasta el ADR de Aleks que la resuelva no se graba ninguna sesión de fidelidad, y la siguiente (R4.6) se prepara. ADR-0099: se mide primero; el puente del techo, hecho (PUENTE-TECHO.md, lectura «solo_juntas»); F17 (ADR-0099 §5; F17-HISTORIAL.md y F17-ORDENES.md, sin correr), pendiente; el backtest del trader con costes (ADR-0100, R4.10): enero de 2024 entrado sin medir (ENTRADA-ENERO-2024.md) y sus vídeos: v22, sin voz, del 3 al 26 (VIDEO-ENERO-2024.md), y v23, la voz del trader sobre v22 (VOZ-ENERO-2024.md: «Cuándo vale», sin comprobar); el trader (2026-12-01): nunca operó enero ni julio de 2024; las 7 filas preguntadas, hechas; costes 0,2 y 5, riesgo sin ver; una grabación nueva de enero sobre días ya operados no se mide; julio de 2024 pendiente, con voz en directo, y §3 y §4, en la rama de julio con los dos meses; su D0: el recuadro de enero (RESPUESTAS-TRADER-2026-12-01.md). El vídeo de mapeo (recibido el 2026-11-18): SIN ABRIR y fuera del repo, no se ingiere; octubre y noviembre de 2026, reservados. R6a, en los huecos.
+F. La sesión 7 (7a y 7b, R4.3), ingerida y ACTIVADA; A-35, A-43, A-48 y A-58, respondidas en parte el 2026-12-02 (ACTIVAR-RESPUESTAS-2026-12-02.md): toma_antes_de_la_ventana pasó a no_cuenta; A-43, abierta solo por la retoma. La sesión 9, preparada (PREPARACION-SESION-9.md y docs/sesion-9/PREGUNTAS.md: S-1 A-35 con A-43, S-2 A-59 y S-3 A-58, el bloque de días y sus láminas, fuera del repo), sin grabar hasta R4.7; las láminas ya dibujan las esperas de ADR-0097. La corrida (3) de ADR-0070 §3 dio «no» (RECORRIDA-CONSTRUCCION-3.md); la línea base vigente es anexos/RECORRIDA-CONSTRUCCION-3/cuenta-por-mes.txt; el pivote de ADR-0093 §6, «una sesión más». La meta de ADR-0098 (salida C), ADR-0099 (F17, sin correr) y el backtest del trader con costes (ADR-0100: enero y julio de 2024); su D0, el recuadro de Aleks con las dos reglas de enero en ADR-0100 §2 (RESPUESTAS-TRADER-2026-12-01.md), en R4.7 y R4.10 de la hoja de ruta. El vídeo de mapeo (recibido el 2026-11-18): SIN ABRIR y fuera del repo, no se ingiere; octubre y noviembre de 2026, reservados. R6a, en los huecos.
 
 
 
@@ -152,7 +152,6 @@ Una linea por deuda ABIERTA; texto entero y criterio de salida: `docs/state/READ
 - No existe el comando que mida F26 sobre una partición: la puerta protege solo `kit kappa --incluir-holdout`, y el arnés y la ingesta excluyen lo oculto. Dueño: la rama del comando de medida, que nace abriendo una sola partición (ADR-0096 §4).
 - El libro de septiembre no está en libros.yaml: no se lee, ni por la puerta, sin su declaración (ADR-0039). Dueño: la rama que vaya a leer septiembre.
 - El día quemado de holdout-2 no está en retirados.yaml (lo excluyen HOLDOUT-EXPOSICIONES, «Lo que esto obliga», 4, y PREREGISTRO.md) y casos_medidos lo cuenta. Dueño: la rama que dé uso a holdout-2 lo retira antes (ADR-0096 §2).
-- `motor laminas` no dibuja las esperas de ADR-0097 (ACTIVAR-SESION-08.md). Dueño: la rama que genere las láminas de la sesión siguiente.
 - Tests que no miran el estado en los días sin ticks (`test_sello_respaldo`; ACTIVAR-SESION-08.md, F2). Dueño: la rama que vuelva a tocar el respaldo M1 o test_sello_respaldo.
 
 ## Reglas vivas
@@ -168,8 +167,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 92 (2026-12-02).
+— ninguna desde el Archivo 93 (2026-12-02).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 92 (2026-12-02).
+— ninguna desde el Archivo 93 (2026-12-02).

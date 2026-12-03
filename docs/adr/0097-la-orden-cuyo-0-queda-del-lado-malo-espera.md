@@ -162,6 +162,15 @@ Es la que se inclina a decir el trader en la 7b y la que el consultor dejó escr
 - Las láminas (`engine/laminas.py`) no enseñan la espera: leen los no envíos de ADR-0081 y no esta
   lista. Lo dice el informe de la rama.
 
+  > **RECUADRO DE CORRECCIÓN (2026-12-02, rama `trabajo/preparacion-sesion-9`).** Desde esta rama
+  > las láminas SÍ dibujan la espera: la foto copia `ContextoDia.esperas`; la lámina de tipo b cuyo
+  > corte cae en el cierre en que el bot espera con el 0 del lado malo lo dice en la sustentación
+  > (antes era `LaminaError`), la orden enviada tras esperar dice que esperó, y el M1 y el M1 de
+  > cerca marcan con una vertical rotulada «espera» la vela cuyo cierre empezó la espera. Solo
+  > `engine/laminas.py` y `engine/laminas_svg.py`; el motor no cambia
+  > (`docs/validation/PREPARACION-SESION-9.md`, 0.7 y F1). El párrafo de arriba queda como se
+  > escribió.
+
 ## Fecha / fase
 
 2026-11-22; post-F14, rama `trabajo/activar-sesion-08` (R4.3).

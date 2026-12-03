@@ -25,7 +25,12 @@ un corte o una causa que no cumple: `LaminaError`, y no se escribe nada.
 
 **Las cifras:** el 0,8 es `stop_fraccion_caja` del registro, el huso el de las sesiones, el anclaje
 `anclaje_h4`; las ventanas (cuatro dias de H4, uno de M15, una hora de M1) son constantes de dibujo
-que no deciden nada (respuesta del consultor a la fase 0, punto 7)."""
+que no deciden nada (respuesta del consultor a la fase 0, punto 7).
+
+**Las esperas de ADR-0097** (rama `trabajo/preparacion-sesion-9`): la foto copia
+`ContextoDia.esperas`; la lamina de tipo b cuyo corte cae en el cierre en que el bot espera con el 0
+del lado malo lo dice (antes era `LaminaError`), la orden que se envio tras esperar dice que espero,
+y el dibujo marca en el M1 la vela cuyo cierre empezo la espera."""
 
 from __future__ import annotations
 
@@ -204,6 +209,10 @@ class Foto:
     bloqueos: tuple[tuple[str, str, str, tuple[tuple[str, str], ...]], ...]
     disparadas: tuple[str, ...]
     no_enviadas: tuple[tuple[int, str, str], ...]  # (ms, zona, motivo) de este cierre
+    # las esperas de ADR-0097 del dia hasta este cierre, en COPIA de `ContextoDia.esperas`: (ms del
+    # primer cierre sin enviar, zona, orden que se envio despues o None) (rama
+    # trabajo/preparacion-sesion-9, la deuda de las laminas)
+    esperas: tuple[tuple[int, str, str | None], ...] = ()
 
     def hecho(self, nombre: str) -> str | None:
         return dict(self.hechos).get(nombre)
@@ -444,6 +453,9 @@ class Recolector:
             ),
             disparadas=tuple(sorted(str(r) for r in ev.disparadas)),
             no_enviadas=no_enviadas,
+            esperas=tuple(
+                (int(ms), str(z), None if o is None else str(o)) for ms, z, o in c.ctx.esperas
+            ),
         )
 
 
@@ -667,6 +679,29 @@ LIMITE_NO_ENVIO = {
 }
 PREFIJO_NO_OPERAR = "no_operar:"
 FRASE_NO_ENVIADA = "Iba a colocar la orden y no la envía: no cabe en la cuenta ({limites})."
+# La stop cuyo 0 queda del lado malo espera sin enviarse (ADR-0097; rama
+# trabajo/preparacion-sesion-9): en la compra el lado malo es el precio por encima del 0, y en la
+# venta por debajo. La hora es la de APERTURA de la vela cuyo cierre empezo la espera, como toda
+# hora que nombra una vela
+LADO_MALO = {"compra": ("por encima", "por debajo"), "venta": ("por debajo", "por encima")}
+FRASE_ESPERA = (
+    "Iba a colocar la orden de {lado} y no la envía todavía: desde el cierre de la vela de las "
+    "{hora}, el precio está {malo} del 0 de la caja. La enviará cuando un cierre de M1 deje el "
+    "precio {bueno} del 0, y la caja sigue valiendo."
+)
+FRASE_ESPERA_FUERA = (
+    "Iba a colocar la orden de {lado} y no la envía todavía: desde antes de la ventana, el precio "
+    "está {malo} del 0 de la caja. La enviará cuando un cierre de M1 deje el precio {bueno} del 0, "
+    "y la caja sigue valiendo."
+)
+FRASE_TRAS_ESPERA = (
+    "Antes esperó: desde el cierre de la vela de las {hora}, el precio estaba {malo} del 0 de la "
+    "caja, y envía la orden cuando un cierre de M1 lo deja {bueno}."
+)
+FRASE_TRAS_ESPERA_FUERA = (
+    "Antes esperó, desde antes de la ventana: el precio estaba {malo} del 0 de la caja, y envía la "
+    "orden cuando un cierre de M1 lo deja {bueno}."
+)
 FRASE_OPERACION_ABIERTA = "Tiene una operación abierta."
 FRASE_TERMINADO = {
     "ganancia": "Este escenario ya terminó con una ganadora: espera otra liquidez de M15.",
@@ -752,6 +787,9 @@ class Dibujo:
     ordenes: tuple[OrdenFoto, ...]
     # el rango vigente de H4 (ADR-0094), (alto, bajo), si el sesgo tiene lado
     rango: tuple[int, int] | None = None
+    # el INICIO de la vela de M1 cuyo cierre empezo la espera de ADR-0097 que dice la lamina, si
+    # nace dentro de la ventana de M1 (rama trabajo/preparacion-sesion-9)
+    espera: int | None = None
 
 
 @dataclass(frozen=True)
@@ -980,6 +1018,7 @@ def componer(lam: Lamina, lectura: Lectura) -> Composicion:
     caja: ZonaFoto | None = None
     niveles: tuple[tuple[str, int], ...] = ()
     punto: tuple[int, int] | None = None
+    espera: int | None = None  # la marca de la espera en el dibujo (ADR-0097)
     if zona is not None:
         # `formada` es el cierre del breaker: nace en la M1 que empieza un minuto antes
         if zona.formada is not None and dentro(zona.formada - 1, f.desde_m1):
@@ -1015,6 +1054,18 @@ def componer(lam: Lamina, lectura: Lectura) -> Composicion:
                 objetivo=precio(o.objetivo, f.escala),
             )
         )  # fmt: skip
+        # la orden que se envio tras esperar con el 0 del lado malo (ADR-0097)
+        tras = next((e for e in f.esperas if e[2] == o.id), None)
+        if tras is not None:
+            inicio = tras[0] // MS_POR_MINUTO
+            malo, bueno = LADO_MALO[o.lado]
+            if dentro(inicio, f.desde_m1):
+                espera = inicio
+                frases.append(
+                    FRASE_TRAS_ESPERA.format(hora=hora(inicio, f.huso), malo=malo, bueno=bueno)
+                )
+            else:
+                frases.append(FRASE_TRAS_ESPERA_FUERA.format(malo=malo, bueno=bueno))
 
     # lo de antes del corte, en esta sesion
     frases += _antes(f, {o.id for o in ordenes}, escenario)
@@ -1032,13 +1083,28 @@ def componer(lam: Lamina, lectura: Lectura) -> Composicion:
 
     # por que no hay orden (tipo b sin orden viva)
     if lam.tipo == TIPO_B and not vivas:
-        frases += _sin_orden(f, escenario, zona, contadas, lectura)
+        abierta = _espera_del_cierre(f, zona)
+        frase_espera: str | None = None
+        if abierta is not None and zona is not None:
+            if zona.lado not in LADO_MALO:
+                raise LaminaError(f"espera en una caja de lado {zona.lado!r}: sin frase")
+            inicio = abierta // MS_POR_MINUTO
+            malo, bueno = LADO_MALO[zona.lado]
+            lado = LADO_ORDEN[zona.lado]
+            if dentro(inicio, f.desde_m1):
+                espera = inicio
+                frase_espera = FRASE_ESPERA.format(
+                    lado=lado, hora=hora(inicio, f.huso), malo=malo, bueno=bueno
+                )
+            else:
+                frase_espera = FRASE_ESPERA_FUERA.format(lado=lado, malo=malo, bueno=bueno)
+        frases += _sin_orden(f, escenario, zona, contadas, lectura, frase_espera)
 
     salida = tuple(dict.fromkeys(frases))  # sin repetir, en su orden
     dibujo = Dibujo(
         f.corte, f.huso, f.escala, h4, m15, m1,
         fija if fija_dentro else None, h4_saltadas, tuple(lineas), toma, caja, niveles, punto,
-        control, tuple(ordenes), rango_dibujo,
+        control, tuple(ordenes), rango_dibujo, espera,
     )  # fmt: skip
     return Composicion(dibujo, salida, fija_dentro)
 
@@ -1179,14 +1245,26 @@ def _motivos(
     return salida
 
 
+def _espera_del_cierre(f: Foto, zona: ZonaFoto | None) -> int | None:
+    """El ms del primer cierre de la espera de ADR-0097 que esta en curso EN ESTE cierre, o None:
+    RN-011 o RN-015 disparan (la orden se prepara), la caja que se ensena tiene una espera abierta
+    (ninguna orden se envio tras ella) y la colocacion no nace en el cierre. Una espera abierta de
+    otro cierre en que ya no se prepara la orden no se dice: la lista solo anota el primero."""
+    if zona is None or f.colocadas or not any(r in f.disparadas for r in REGLAS_QUE_COLOCAN):
+        return None
+    return next((ms for ms, zid, oid in f.esperas if zid == zona.id and oid is None), None)
+
+
 def _sin_orden(
     f: Foto,
     escenario: EscenarioFoto | None,
     zona: ZonaFoto | None,
     contadas: int | None,
     lectura: Lectura,
+    espera: str | None = None,
 ) -> list[str]:
-    """Por que no hay orden: una lista cerrada de causas, cada una de un campo de la foto."""
+    """Por que no hay orden: una lista cerrada de causas, cada una de un campo de la foto. `espera`
+    es la frase de la espera de ADR-0097 en curso en el cierre, si la hay (`_espera_del_cierre`)."""
     causas: list[str] = []
     sesgo = f.hecho(HECHO_SESGO)
     hay = sesgo not in (SESGO_ALCISTA, SESGO_BAJISTA) or any(
@@ -1240,6 +1318,8 @@ def _sin_orden(
         causas.append(
             FRASE_NO_ENVIADA.format(limites=" y ".join(LIMITE_NO_ENVIO[p] for p in partes))
         )
+    if espera is not None:
+        causas.append(espera)
     for efectos, tipo in ((f.prohibido, "dispara"), (f.quizas, "desconocido")):
         for efecto, prohiben in efectos:
             if efecto in EFECTOS:

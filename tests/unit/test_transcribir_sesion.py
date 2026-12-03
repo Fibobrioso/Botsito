@@ -712,13 +712,15 @@ def _problemas_de_hoja(orden: tuple[str, ...], textos: dict[str, str], ruta: Pat
     return salida
 
 
-def test_la_sesion_en_curso_es_la_08(m: ModuleType) -> None:
-    """La hoja por defecto de `--sesion`: la de la 7b (sesion-08), desde el 2026-11-18, antes de
-    grabar. Sustituye A PROPOSITO a test_la_sesion_en_curso_es_la_07, como aquel a la de la 06
-    (encargo de `trabajo/laminas-sesion-7b`, F3; la 7a ya esta grabada e ingerida)."""
-    assert m.SESION_EN_CURSO == "08"
+def test_la_sesion_en_curso_es_la_09(m: ModuleType) -> None:
+    """La hoja por defecto de `--sesion`: la de la sesion 9 (sesion-09), desde el 2026-12-03, antes
+    de grabarla (no se graba hasta R4.7). Sustituye A PROPOSITO a test_la_sesion_en_curso_es_la_08,
+    como aquel a la de la 07 (trabajo/preparacion-sesion-9, respuesta del consultor a la PARADA
+    final, F4); la 7a y la 7b ya estan grabadas e ingeridas, y sus hojas no cambian."""
+    assert m.SESION_EN_CURSO == "09"
     assert m.HOJAS["07"] is m.ORDEN_SESION_07
     assert m.HOJAS["08"] is m.ORDEN_SESION_08
+    assert m.HOJAS["09"] is m.ORDEN_SESION_09
 
 
 def test_la_hoja_07_es_la_de_preguntas_7a(m: ModuleType) -> None:
@@ -762,6 +764,37 @@ def test_la_filtrada_de_la_07_agrupa_con_su_hoja(m: ModuleType) -> None:
     lineas, _ = m.lineas_filtradas(_segs(m, textos), m.codigos_validos("07"))
     texto = m.version_filtrada(lineas, "prueba", m.HOJAS["07"])
     assert texto.index("## S-1\n") < texto.index("## S-5")
+
+
+# ------------------------------- la hoja 09 (la sesion 9; trabajo/preparacion-sesion-9, F4)
+
+PREGUNTAS_09 = RAIZ / "docs" / "sesion-9" / "PREGUNTAS.md"
+
+
+def test_la_hoja_09_es_la_de_preguntas_09(m: ModuleType) -> None:
+    """S-1 a S-3, las tres tecnicas de docs/sesion-9/PREGUNTAS.md, en su orden y con sus titulos."""
+    assert m.ORDEN_SESION_09 == ("S-1", "S-2", "S-3")
+    assert (
+        _problemas_de_hoja(m.ORDEN_SESION_09, m.CODIGOS_DE_SESION_TEXTO["09"], PREGUNTAS_09) == []
+    )
+    assert m.CODIGOS_DE_SESION_TEXTO["09"] == _titulos_de(PREGUNTAS_09)
+
+
+def test_un_codigo_de_la_hoja_09_que_no_esta_en_preguntas_rompe(m: ModuleType) -> None:
+    """Rompe a proposito: la hoja 09 con un S-4 de mas, que docs/sesion-9/PREGUNTAS.md no tiene."""
+    orden = (*m.ORDEN_SESION_09, "S-4")
+    textos = {**m.CODIGOS_DE_SESION_TEXTO["09"], "S-4": "una pregunta que no esta"}
+    assert _problemas_de_hoja(orden, textos, PREGUNTAS_09) == ["S-4: no esta en PREGUNTAS.md"]
+
+
+def test_la_07_y_la_08_no_cambian_con_la_09(m: ModuleType) -> None:
+    """Los codigos se cuentan por sesion: S-4 vale en la 07 y la 08 y no en la 09, y S-3 tiene en la
+    09 su propio texto."""
+    v08, v09 = m.codigos_validos("08"), m.codigos_validos("09")
+    assert "S-4" in v08 and "S-4" not in v09
+    assert m.codigo_en("pregunta ese tres", v09) == "S-3"
+    assert m.codigo_en("pregunta ese cuatro", v09) is None
+    assert m.CODIGOS_DE_SESION_TEXTO["08"]["S-3"] != m.CODIGOS_DE_SESION_TEXTO["09"]["S-3"]
 
 
 # ---------------------------------------------- el modo de audio suelto (`--suelto`, G.9 en parte)

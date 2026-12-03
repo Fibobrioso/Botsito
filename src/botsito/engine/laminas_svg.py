@@ -418,6 +418,23 @@ def _m1(p: _Panel, d: Dibujo) -> tuple[list[str], list[str], list[Marca]]:
                 f'y="{_f(p.y(nivel) - 4)}" width="8" '
                 f'height="8" fill="{COLOR["control"]}"/>'
             )
+    if d.espera is not None:
+        # la vela de M1 cuyo cierre empezo la espera de ADR-0097: una vertical discontinua, y
+        # delante su rotulo (rama trabajo/preparacion-sesion-9)
+        x = p.centro(d.espera)
+        if x is not None:
+            arriba, abajo = p.y0 + MARGEN_SUP, p.y0 + ALTO_PANEL - MARGEN_INF
+            partes.append(
+                f'<line class="espera" x1="{_f(x)}" y1="{_f(arriba)}" x2="{_f(x)}" '
+                f'y2="{_f(abajo)}" stroke="{COLOR["orden"]}" stroke-width="2" '
+                'stroke-dasharray="3 3"/>'
+            )
+            ancla = "end" if x > p.derecha - 80 else "start"
+            delante.append(
+                f'<text class="espera" x="{_f(x + (-4 if ancla == "end" else 4))}" '
+                f'y="{_f(arriba + TAMANO_ROTULO)}" font-size="{TAMANO_ROTULO}" '
+                f'text-anchor="{ancla}" fill="{COLOR["orden"]}" {HALO}>espera</text>'
+            )
     for o in d.ordenes:
         # desde el INICIO de la M1 que la coloca: en una lamina de tipo a la orden nace en el
         # mismo cierre del corte, y desde su cierre la linea no tendria largo (lo enseno la
