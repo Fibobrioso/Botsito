@@ -379,6 +379,8 @@ y, si la rama sigue, en el commit siguiente; si se cierra, en el registro de HIS
 
 ## Los dos intentos y su veredicto
 
+> **Superada por la PARADA 2** (2026-12-03): C4 dio 1.220 s y `-n 2` NO CUMPLE (a). El veredicto final, en «Tabla final de los dos intentos», tras la respuesta a la PARADA 2.
+
 **Primer intento, `-n 3`: NO CUMPLE** (definitivo; respuesta a la PARADA, punto 1).
 
 | Corrida | RAM libre antes | Segundos | Pico | Diferencias | (d) |
@@ -430,8 +432,8 @@ base, 47146842634, job `python` de 16:07:36Z a 16:14:51Z (7 min 15 s).
 | 21 | C3 lanzado por Aleks con «!»; (a) y (c) | Hecho: 989 s ≤ 1.048 y 902 MiB ≤ 1.000 | `a9bc9528` |
 | 22 | F4: la entrada de DECISIONES-DE-PROCESO | Hecho | `DECISIONES-DE-PROCESO.md`, entrada del 2026-12-03 |
 | 23 | F4: el informe con los dos intentos, cada uno con tabla y veredicto | Hecho | «Los dos intentos y su veredicto» |
-| 24 | C4 lanzado por Aleks con «!»; (a) y (c) | En el mensaje a Aleks (no puede citarse aquí) | este commit |
-| 25 | F5: push a `fix/` y CI de Linux, con la duración del job frente a la base | Hecho para C3; el de C4, en el mensaje a Aleks | «CI de Linux» |
+| 24 | C4 lanzado por Aleks con «!»; (a) y (c) | Hecho: 1.220 s, (a) NO CUMPLE → PARADA 2; 909 MiB, (c) cumple | «PARADA 2»; `628a97c9` |
+| 25 | F5: push a `fix/` y CI de Linux, con la duración del job frente a la base | Hecho para C3 y C4 (runs 47201597434 y 47208706536); el de la punta, tras la respuesta a la PARADA 2 | «CI de Linux, resultado» y «PARADA 2» |
 | 26 | F5: el revisor, su informe pegado y sus hallazgos atendidos | Hecho | abajo |
 | 27 | Para la orden de cierre: G.4, G.1, G.2, deuda con bytes, fila de ERRORES | Hecho | «Para la orden de cierre» |
 | 28 | Lo que no cambia (src/, tests/, knowledge/, scripts/, .claude/, .github/, CLAUDE.md, docs/plan/) | Hecho | `git diff --name-status main...HEAD` |
@@ -459,15 +461,18 @@ base, 47146842634, job `python` de 16:07:36Z a 16:14:51Z (7 min 15 s).
 
 ## Para la orden de cierre (preparado, SIN aplicar)
 
-- **Hoja de ruta, G.4** (`HOJA-DE-RUTA.md:860-869`): en «Qué es», «Y volver a medir `pytest-xdist` con la
-  cifra nueva de E3 (respuesta 1).» → «`pytest-xdist`, medido y adoptado en `trabajo/xdist-make-check`
-  (XDIST-MAKE-CHECK.md): `-n 3` NO CUMPLE (pico 1.057 MiB, tope 1.000); `-n 2`, en `make check` (C3:
-  989 s frente a 1.497 s en serie, pico 902 MiB).» **G.4 no se cierra con esta rama**: su «Hecho
-  cuando» abarca los demás huecos de ENTORNO-CODE §0.c.
+- **Hoja de ruta, G.4** (`HOJA-DE-RUTA.md:860-869`; reescrito tras la respuesta a la PARADA 2, punto
+  4): en «Qué es», «Y volver a medir `pytest-xdist` con la cifra nueva de E3 (respuesta 1).» →
+  «`pytest-xdist`, medido y NO adoptado en `trabajo/xdist-make-check` (XDIST-MAKE-CHECK.md): `-n 3`
+  NO CUMPLE (c) (pico 1.057 MiB, tope 1.000); `-n 2` NO CUMPLE (a) (`make check` C3, 989 s, y C4,
+  1.220 s, tope 1.048 s; picos 902 y 909 MiB), y cumple (b), (c), (d) y (e). Queda instalado en
+  `dev` para correr la suite a mano con `uv run pytest -n 2 --dist=loadfile`.» **G.4 no se cierra con
+  esta rama**: su «Hecho cuando» abarca los demás huecos de ENTORNO-CODE §0.c.
 - **Hoja de ruta, G.2** (`HOJA-DE-RUTA.md:815-817`, dentro de lo que viene de
   `trabajo/activar-sesion-04`): la frase «la decisión de `pytest-xdist` (G.4) necesita la RAM de la
   máquina, que dará Aleks» → «la RAM de la máquina la midió `trabajo/xdist-make-check` (16.147 MiB en
-  total; libres, entre 1,7 y 5,0 GiB con la laptop en uso), y `pytest-xdist` entró con `-n 2` (G.4)».
+  total; libres, entre 0,8 y 5,0 GiB con la laptop en uso), y `pytest-xdist` se midió y NO se adoptó
+  en `make check` (`-n 3` por el pico, `-n 2` por la duración de C4); queda en `dev` (G.4)».
 - **Hoja de ruta, G.1** (`HOJA-DE-RUTA.md:794-808`): tres notas de guardia nuevas:
   añadir `--dist` a `PYTEST_CON_VALOR`; que el mensaje de la negativa de un valor suelto proponga la
   forma con «=»; y que «`pico_memoria.py ejecutar --`» no analiza los argumentos de pytest. La de
@@ -479,13 +484,15 @@ base, 47146842634, job `python` de 16:07:36Z a 16:14:51Z (7 min 15 s).
   ficheros que lanzan git; son 42 (0.0, 16, y la fila de las 01:27 del 2026-12-03): la rama de limpieza
   parte de 42.
 - **Propuestas de deuda para PROJECT_STATE** (Technical Debt), sin escribirlas en la rama, con sus
-  bytes (`PROJECT_STATE.md` de la rama: 23.682; las cuatro suman +660, hasta 24.342, bajo el tope de
-  25.000):
+  bytes. **Tras la respuesta a la PARADA 2:** la 3 se retira (`make check` no corre en paralelo) y
+  entra la 5, la del consultor; las cuatro que quedan (1, 2, 4 y 5) suman +498 bytes sobre los 23.710
+  de `PROJECT_STATE.md` de la rama tras el commit de la respuesta, hasta 24.208, bajo el tope de 25.000
+  (antes: 23.682 bytes y +660 con las cuatro primeras):
   1. «- Con xdist, `validacion_del_repo` (knowledge validate, ~120 s) se calcula una vez en cada worker
      que la pide: compartirla entre workers (XDIST-MAKE-CHECK.md).» (160 bytes)
   2. «- `knowledge validate` recorre el historial de git en cada llamada (el paso `knowledge` y la
      fixture): perfilarlo, sin medir en esta rama (XDIST-MAKE-CHECK.md).» (161 bytes)
-  3. «- Con `make check` en paralelo, los tests con plazo (test_estado_sesion.py, < 2 s, y los de
+  3. **RETIRADA tras la PARADA 2** (`make check` sigue en serie): «- Con `make check` en paralelo, los tests con plazo (test_estado_sesion.py, < 2 s, y los de
      hypothesis con el plazo por defecto) corren con más contención: si uno falla por tiempo, se mira
      antes de relanzar (XDIST-MAKE-CHECK.md).» (232 bytes)
   4. La palanca de RUMBO-2026-11.md §5 **amplía la línea que ya existe** (`PROJECT_STATE.md:99`, 183
@@ -493,6 +500,8 @@ base, 47146842634, job `python` de 16:07:36Z a 16:14:51Z (7 min 15 s).
      (calienta abril) en cada make check (HOLDOUT-EXPOSICIONES, 2026-10-18 y 2026-10-26;
      VISOR-CONSTRUCCION.md §4.3); cuánto tiempo pesan en el paso test, la palanca de RUMBO-2026-11.md
      §5, sin medir (XDIST-MAKE-CHECK.md).» (290 bytes, +107)
+  5. La del consultor (respuesta a la PARADA 2, punto 4): «- pytest-xdist está en dev y no en make
+     check (XDIST-MAKE-CHECK.md).» (70 bytes)
 - **La fila de ERRORES-RECURRENTES** (cuatro columnas): el revisor, con sus hallazgos; lo que vio el
   consultor: la 0.0, 19 afirmaciones, **0 FALSAS** (MATIZ 9, 11 y 16); errores del consultor: (1)
   encargó un diagnóstico sin rama que corre la suite y no pidió su fila de HOLDOUT del día (lección: un
@@ -504,7 +513,19 @@ base, 47146842634, job `python` de 16:07:36Z a 16:14:51Z (7 min 15 s).
   «escrita a las 11:50 ANTES del primer `make check`», cuando C1 se lanzó a las 11:49 (la fila sí
   estaba estadiada antes, como prueba la línea G2 de C1; lo que falla es la hora, y una fila no se
   edita: revisor, a5). Lección: la hora de una fila se escribe al final, mirando el reloj.
-- **Las cifras de C4 y de la CI**, en el registro de HISTORIA del cierre.
+  **Y, de la respuesta a la PARADA 2, otro error del consultor:** el criterio (a) comparaba cada
+  `make check` con xdist, con la carga que tuviera la laptop en ese momento, contra la línea base MÁS
+  CORTA del día; en serie hubo una de 1.873 s por carga, así que la comparación no era pareja.
+  Lección: un criterio de duración medido en una máquina en uso se escribe por parejas (la serie y el
+  candidato seguidos, en las mismas condiciones) o con la carga acotada. Y, de la sesión: el estado
+  «Rama lista para revisión» de `628a97c9` se escribió antes de ver la cifra de su propio `make
+  check`; lo avisó su mensaje y lo corrige el commit siguiente.
+- **Propuesta para la rama de limpieza**, que solo se hace si Aleks lo decide, declarando lo ya visto
+  en esta rama (las cifras de este informe): volver a medir `-n 2` por parejas, con el criterio escrito
+  antes.
+- **Las cifras de C4 y de su CI** ya están en este informe («PARADA 2»); al registro de HISTORIA del
+  cierre van, además, la línea base del `make check` del commit que devuelve el Makefile y el run de
+  la CI de la punta.
 
 ## Informe del revisor (subagente `revisor`, 2026-12-03), tal cual
 
@@ -606,6 +627,123 @@ base, 47146842634, job `python` de 16:07:36Z a 16:14:51Z (7 min 15 s).
 >
 > (La lista de 28 comandos que ejecutó el revisor —git de lectura, `contrato_rama.py`, `diff`, `gh run view` sueltos, `grep`, `cmp`, `tail` y Read; ningún `make check` ni pytest de la suite— va en el mensaje a Aleks; dos formas le fueron negadas por la guardia: un `python -c` en el mismo comando que `git show` y un bucle `for`; y una por `solo_lectura`: un `ls` de la documentación de git.)
 
+## PARADA 2 · El make check de C4 no cumple (a)
+
+| make check | Commit | RAM libre antes | Tests | DURACION (línea entera) | PICO DE MEMORIA (línea entera) | (a) ≤ 1.048 s | (c) ≤ 1.000 MiB |
+|---|---|---|---|---|---|---|---|
+| C4, F4 y el revisor (Makefile con `-n 2`; lo lanzó Aleks con «!») | `628a97c9` | **802 MiB (95 % en uso)**, 16:12, medida por la sesión justo antes de pedirlo | 3862 passed, 6 xfailed in 1091.94s | `DURACION de make check: 1220 s en total; por paso (s): test 1094, knowledge 119, types 2, lint 1, state 1, contracts 1, contrato 1, desellar 0, sellar 0, config 0` | PICO DE MEMORIA de make check: 909 MiB en \`test\` (suma de sus procesos, memoria comprometida, Windows; el mayor proceso, 673 MiB) | **NO CUMPLE** (1.220 s = 0,81 × 1.497) | CUMPLE (909 MiB) |
+
+Exit 0, ningún `failed`, `SELLO: make check en verde sobre el arbol e1e75a5d…`: el `make check` está
+verde; lo que falla es el criterio (a), que pide **cada** `make check` con xdist ≤ 1.048 s. El commit
+`628a97c9` entró con el estado «Rama lista para revisión», escrito antes de ver esta cifra: queda
+superado por esta PARADA (lo dice su mensaje de commit). Por la respuesta a la PARADA, punto 2 («si
+-n 2 no cumple cualquiera de los cinco, PARADA con las cifras y xdist no entra en make check»), la
+rama para aquí. No se ha deshecho nada (el Makefile sigue con `-n 2`, y la entrada de
+DECISIONES-DE-PROCESO en ACTIVE): eso lo decides tú.
+
+Lo que se ve, sin investigarlo: C4 corrió con la máquina más cargada de toda la rama (802 MiB libres,
+frente a 1.731-5.093 MiB del resto). El paso test pasó de 855 s en C3 a 1.094 s en C4 (+28 %); la serie
+también se movió así con la carga (C2, 1.661 s de test, frente a 1.376-1.427 en las demás). Sin
+diagnóstico en serie de ningún fichero: no falló ningún test.
+
+**Todas las cifras de `-n 2`**: corridas 915, 864 y 809 s (picos 908, 912 y 910 MiB); `make check` C3
+989 s (902 MiB) y C4 1.220 s (909 MiB). La CI de C3 (run 47201597434): solo el fallo aceptado; la de C4 (run
+47208706536, sobre `628a97c9`): también solo `test_state_check_ok_on_real_repo` («1 failed, 3764
+passed, 103 skipped in 203.29s»), job de 4 min 9 s frente a 7 min 15 s de la base. **(e) CUMPLE.**
+
+### Lo que necesito que decidas (PARADA 2)
+
+0. **xdist con `-n 2` y el criterio (a).** Opciones: (a) no entra en `make check`, como dice tu punto 2:
+   un commit deshace el Makefile (la receta vuelve a `$(MEDIR) test -- pytest` y el comentario de
+   `.NOTPARALLEL`, al de `main`) y la entrada de DECISIONES-DE-PROCESO (que pasaría a decir que no se
+   adoptó, con las cifras, o sale), y `pytest-xdist` queda o sale de `dev` según digas; (b) otra cosa
+   que solo puedes decidir tú (por ejemplo, que (a) se mida con otra regla de carga), con su nueva
+   medida. Recomiendo (a): el criterio era de cada `make check`, la condición de medida era la laptop en
+   uso normal, y C4 es una de esas condiciones; el caso de 802 MiB libres es justo el que el tope debía
+   cubrir. Coste de (a): el sello sigue en unos 25 minutos; `pytest-xdist` en `dev` (si se queda)
+   permite correr la suite a mano con `-n 2` en unos 14.
+1. **Quién lanza el `make check` del commit siguiente.** Si (a) deshace el Makefile, el árbol vuelve a
+   tener el Makefile de `main` y lo lanza la sesión; si no, Aleks con «!».
+
+## Respuesta del consultor a la PARADA 2 (2026-12-03, criterio (a))
+
+Copiada tal cual:
+
+> Modelo: Opus 5.5 · Esfuerzo: medio
+>
+> Respuesta del consultor a la PARADA 2 de trabajo/xdist-make-check (2026-12-03, criterio (a)). Cópiala tal cual al final del encargo y en el informe, y aplícala punto por punto (skill fase-cero).
+>
+> 0. LO QUE ACEPTO
+> La PARADA 2 es correcta, y tu recomendación también. El aviso del mensaje de 628a97c9 sobre su estado «Rama lista para revisión», escrito antes de ver la cifra, queda aceptado: lo corrige el commit del punto 2.
+>
+> 1. XDIST CON -n 2: NO CUMPLE (a), Y NO ENTRA EN make check
+> C3 cumple (989 s) y C4 no (1.220 s, tope 1.048 s); el criterio pide cada make check. Como escribí en la respuesta a la PARADA 1, no hay tercer intento en esta rama y el criterio no se mueve después de ver las cifras. Los dos intentos quedan en el informe con su veredicto por criterio: -n 3, NO CUMPLE (c); -n 2, NO CUMPLE (a), y cumple (b), (c), (d) y (e).
+>
+> 2. EL COMMIT QUE DEVUELVE EL MAKEFILE
+> - El Makefile vuelve a ser el de main, byte a byte: «git diff main -- Makefile» tiene que salir vacío. Compruébalo antes de estadiar.
+> - pytest-xdist y execnet se quedan en el grupo dev (pyproject.toml y uv.lock no se tocan): la suite se puede correr a mano con «uv run pytest -n 2 --dist=loadfile».
+> - La entrada de DECISIONES-DE-PROCESO.md se reescribe como la decisión que queda: xdist NO se adopta en make check; se queda en dev para correr a mano. Con su formato (Problema; Alternativas: serie, -n 2 y -n 3 con las cifras de esta rama, y -n 4 y -n auto citadas como del diagnóstico del 2026-12-02 y de ENTORNO-CODE.md; Estado: ACTIVE), el veredicto de cada intento y la frase «Esta entrada NACE AQUI, en `trabajo/xdist-make-check` (2026-12-03)». Sin ids que no existan.
+> - El informe: la PARADA 2 y esta respuesta; la tabla final de los dos intentos; el Estado corregido; y, como observaciones que no son criterio, la RAM libre de cada make check (C4 con 802 MiB), el paso test de C3 y de C4, y la duración del job de la CI con xdist frente a la del run de main de la base.
+> - Quién lanza el make check de este commit: con el Makefile igual al de main, la sesión. Mídelo antes con el JSON de la guardia; si aun así lo niega, lo lanza Aleks con «!» y se dice en el informe. Es un make check en serie: su línea DURACION y su línea PICO se apuntan como una línea base más, en el commit siguiente o en el del revisor.
+>
+> 3. F5 OTRA VEZ, SOBRE LA PUNTA
+> Push con «git push origin trabajo/xdist-make-check:refs/heads/fix/xdist-make-check», CI de Linux con un solo fallo, el aceptado, y su número de run. Revisor (.claude/agents/revisor.md) sobre la rama entera, con su informe pegado al final y sus hallazgos atendidos. Si algo pasa de la medianoche, la fila de HOLDOUT del día nuevo, con la rama entera, antes de cualquier corrida o make check.
+>
+> 4. PARA LA ORDEN DE CIERRE (añade a la sección del informe, sin tocarlo en la rama)
+> - Hoja de ruta: G.4 y G.2, xdist medido y NO adoptado, con las cifras de los dos intentos; queda instalado en dev.
+> - Error del consultor, para la fila de ERRORES-RECURRENTES: el criterio (a) comparaba cada make check con xdist, con la carga que tuviera la laptop en ese momento, contra la línea base MÁS CORTA del día; en serie hubo una de 1.873 s por carga, así que la comparación no era pareja. Lección: un criterio de duración medido en una máquina en uso se escribe por parejas (la serie y el candidato seguidos, en las mismas condiciones) o con la carga acotada.
+> - Propuesta para la rama de limpieza, que solo se hace si Aleks lo decide, declarando lo ya visto en esta rama: volver a medir -n 2 por parejas, con el criterio escrito antes.
+> - Deuda propuesta para PROJECT_STATE, con su recuento de bytes: «pytest-xdist está en dev y no en make check (XDIST-MAKE-CHECK.md)».
+>
+> Al terminar: «Rama lista para revisión, NO cerrada.»
+
+### Aplicación, punto por punto (PARADA 2)
+
+| # | Punto | Estado |
+|---|---|---|
+| 0 | Lo aceptado; el aviso de `628a97c9` lo corrige el commit del punto 2 | Hecho: este commit |
+| 1 | `-n 2` NO CUMPLE (a) y no entra en `make check`; sin tercer intento | Hecho: «Tabla final de los dos intentos», abajo |
+| 2 | El Makefile, el de `main` byte a byte | Hecho: `git restore --source=main --worktree Makefile`; `git diff main -- Makefile`, vacío; `git hash-object Makefile` = `git rev-parse main:Makefile` = `0cb536c0be4ce57d08e009248214773910863384`, comprobado antes de estadiar |
+| 2 | `pytest-xdist` y `execnet` se quedan en `dev` | Hecho: `pyproject.toml` y `uv.lock` sin tocar en este commit |
+| 2 | La entrada de DECISIONES-DE-PROCESO, reescrita como la decisión que queda | Hecho: «`pytest-xdist` NO se adopta en `make check`…», con Problema, el criterio, Alternativas (la serie, `-n 3` y `-n 2` con las cifras de esta rama y su veredicto; `-n 4` del diagnóstico del 2026-12-02 y `-n auto` de ENTORNO-CODE.md), «Esta entrada NACE AQUI, en `trabajo/xdist-make-check` (2026-12-03)» y Estado: ACTIVE. Sin ids de ADR, evidencia ni feedback. Sale de ella lo que solo valía con xdist en `make check` (el comentario de `.NOTPARALLEL` y el riesgo del `index.lock`) |
+| 2 | El informe: la PARADA 2, esta respuesta, la tabla final, el Estado, las observaciones | Hecho: aquí y abajo. Y la Current Feature de `PROJECT_STATE.md` dice «medido … y NO adoptado» (23.710 bytes) |
+| 2 | Quién lanza el `make check` de este commit | La sesión: el JSON g10 (`make check > make-check.log 2>&1`, con el Makefile de `main`) da exit 0 en la guardia. Su DURACION y su PICO, como línea base en serie, en el commit siguiente |
+| 3 | F5 sobre la punta: push a `fix/`, CI, revisor | Tras este commit |
+| 4 | Para la orden de cierre | Hecho: G.4 y G.2 reescritos, el error del consultor en la fila de ERRORES, la propuesta para la rama de limpieza y la deuda nueva con sus bytes (+498 en total; sale la 3) |
+
+## Tabla final de los dos intentos
+
+| Intento | (a) cada `make check` ≤ 1.048 s | (b) 0 diferencias | (c) pico ≤ 1.000 MiB | (d) la guarda por worker y `git status` igual | (e) CI de Linux | Veredicto |
+|---|---|---|---|---|---|---|
+| `-n 3` | sin `make check` (paró antes) | 0 diferencias en la corrida 1 | **NO CUMPLE**: 1.057 MiB | 54 = 18 × 3; `cmp` → 0 | sin CI | **NO CUMPLE (c)** |
+| `-n 2` | **NO CUMPLE**: C3, 989 s; C4, 1.220 s | CUMPLE: 0 en las tres corridas | CUMPLE: 908, 912 y 910 MiB; C3, 902; C4, 909 | CUMPLE: 36 = 18 × 2 en las tres; `cmp` → 0 | CUMPLE: runs 47201597434 (C3) y 47208706536 (C4), solo el fallo aceptado | **NO CUMPLE (a)** |
+
+`pytest-xdist` no entra en `make check`; queda en `dev` (3.8.0, con `execnet` 2.1.2) para correr la
+suite a mano con `uv run pytest -n 2 --dist=loadfile`. La sección «Los dos intentos y su veredicto»,
+más arriba, se escribió antes de C4 y queda superada por esta tabla.
+
+## Observaciones que no son criterio
+
+**La RAM libre antes de cada `make check`** (medida por la sesión con `GlobalMemoryStatusEx`; 16.147 MiB
+en total):
+
+| `make check` | Commit | Pasos | RAM libre antes | Paso `test` | Total |
+|---|---|---|---|---|---|
+| C1 | `8379ff0d` | serie | 2.883 MiB (82 % en uso) | 1.376 s | 1.497 s |
+| fase 0 | `bd073350` | serie | 2.984 MiB (81 %) | 1.402 s | 1.526 s |
+| C2 | `544f0f77` | serie | 2.931 MiB (81 %) | 1.661 s | 1.873 s |
+| la respuesta | `d857dfc9` | serie | 1.731 MiB (89 %) | 1.427 s | 1.545 s |
+| C3 | `a9bc9528` | `-n 2` | 4.478 MiB (72 %) | **855 s** | 989 s |
+| C4 | `628a97c9` | `-n 2` | **802 MiB (95 %)** | **1.094 s** | 1.220 s |
+
+- **El paso `test`** pasó de 855 s en C3 a 1.094 s en C4 (+28 %), con 3.676 MiB menos libres. En
+  serie, C2 (1.661 s de `test`) también salió por encima de las demás (1.376-1.427 s), con 2.931 MiB
+  libres: queda sin explicar (respuesta a la PARADA, punto 3). De la carga de la laptop solo se midió
+  la RAM libre.
+- **La duración del job `python` de la CI** con xdist en `make check`: 3 min 56 s (run 47201597434,
+  C3) y 4 min 9 s (run 47208706536, C4), frente a 7 min 15 s del run de `main` de la base
+  (47146842634).
+
 ## Estado
 
-Rama lista para revisión, NO cerrada. (Con el `make check` de C4, que lanza Aleks con «!», y su CI de Linux: sus cifras, en el mensaje a Aleks.)
+Respuesta a la PARADA 2 aplicada: xdist medido y NO adoptado en `make check`; el Makefile, el de `main`. Faltan F5 sobre la punta (push, CI de Linux) y el revisor. Rama NO lista para revisión.

@@ -183,3 +183,35 @@ Copiada tal cual:
 > - Mis dos imprecisiones que señaló tu auditor (RUMBO §6 sin su enmienda del 2026-11-24, y la regla del 2026-10-21 sin «o el clasificador»), a la fila de ERRORES-RECURRENTES.
 >
 > Al terminar: «Rama lista para revisión, NO cerrada», o PARADA con las cifras.
+
+## Respuesta del consultor a la PARADA 2 (2026-12-03, criterio (a))
+
+Copiada tal cual:
+
+> Modelo: Opus 5.5 · Esfuerzo: medio
+>
+> Respuesta del consultor a la PARADA 2 de trabajo/xdist-make-check (2026-12-03, criterio (a)). Cópiala tal cual al final del encargo y en el informe, y aplícala punto por punto (skill fase-cero).
+>
+> 0. LO QUE ACEPTO
+> La PARADA 2 es correcta, y tu recomendación también. El aviso del mensaje de 628a97c9 sobre su estado «Rama lista para revisión», escrito antes de ver la cifra, queda aceptado: lo corrige el commit del punto 2.
+>
+> 1. XDIST CON -n 2: NO CUMPLE (a), Y NO ENTRA EN make check
+> C3 cumple (989 s) y C4 no (1.220 s, tope 1.048 s); el criterio pide cada make check. Como escribí en la respuesta a la PARADA 1, no hay tercer intento en esta rama y el criterio no se mueve después de ver las cifras. Los dos intentos quedan en el informe con su veredicto por criterio: -n 3, NO CUMPLE (c); -n 2, NO CUMPLE (a), y cumple (b), (c), (d) y (e).
+>
+> 2. EL COMMIT QUE DEVUELVE EL MAKEFILE
+> - El Makefile vuelve a ser el de main, byte a byte: «git diff main -- Makefile» tiene que salir vacío. Compruébalo antes de estadiar.
+> - pytest-xdist y execnet se quedan en el grupo dev (pyproject.toml y uv.lock no se tocan): la suite se puede correr a mano con «uv run pytest -n 2 --dist=loadfile».
+> - La entrada de DECISIONES-DE-PROCESO.md se reescribe como la decisión que queda: xdist NO se adopta en make check; se queda en dev para correr a mano. Con su formato (Problema; Alternativas: serie, -n 2 y -n 3 con las cifras de esta rama, y -n 4 y -n auto citadas como del diagnóstico del 2026-12-02 y de ENTORNO-CODE.md; Estado: ACTIVE), el veredicto de cada intento y la frase «Esta entrada NACE AQUI, en `trabajo/xdist-make-check` (2026-12-03)». Sin ids que no existan.
+> - El informe: la PARADA 2 y esta respuesta; la tabla final de los dos intentos; el Estado corregido; y, como observaciones que no son criterio, la RAM libre de cada make check (C4 con 802 MiB), el paso test de C3 y de C4, y la duración del job de la CI con xdist frente a la del run de main de la base.
+> - Quién lanza el make check de este commit: con el Makefile igual al de main, la sesión. Mídelo antes con el JSON de la guardia; si aun así lo niega, lo lanza Aleks con «!» y se dice en el informe. Es un make check en serie: su línea DURACION y su línea PICO se apuntan como una línea base más, en el commit siguiente o en el del revisor.
+>
+> 3. F5 OTRA VEZ, SOBRE LA PUNTA
+> Push con «git push origin trabajo/xdist-make-check:refs/heads/fix/xdist-make-check», CI de Linux con un solo fallo, el aceptado, y su número de run. Revisor (.claude/agents/revisor.md) sobre la rama entera, con su informe pegado al final y sus hallazgos atendidos. Si algo pasa de la medianoche, la fila de HOLDOUT del día nuevo, con la rama entera, antes de cualquier corrida o make check.
+>
+> 4. PARA LA ORDEN DE CIERRE (añade a la sección del informe, sin tocarlo en la rama)
+> - Hoja de ruta: G.4 y G.2, xdist medido y NO adoptado, con las cifras de los dos intentos; queda instalado en dev.
+> - Error del consultor, para la fila de ERRORES-RECURRENTES: el criterio (a) comparaba cada make check con xdist, con la carga que tuviera la laptop en ese momento, contra la línea base MÁS CORTA del día; en serie hubo una de 1.873 s por carga, así que la comparación no era pareja. Lección: un criterio de duración medido en una máquina en uso se escribe por parejas (la serie y el candidato seguidos, en las mismas condiciones) o con la carga acotada.
+> - Propuesta para la rama de limpieza, que solo se hace si Aleks lo decide, declarando lo ya visto en esta rama: volver a medir -n 2 por parejas, con el criterio escrito antes.
+> - Deuda propuesta para PROJECT_STATE, con su recuento de bytes: «pytest-xdist está en dev y no en make check (XDIST-MAKE-CHECK.md)».
+>
+> Al terminar: «Rama lista para revisión, NO cerrada.»
