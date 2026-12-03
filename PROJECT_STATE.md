@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/preparacion-sesion-9
+main
 
 ## Current Feature
-trabajo/preparacion-sesion-9 EN CURSO (F, R4.6): fase 0 de la sesión 9 y las esperas en las láminas. Encargo docs/encargos/trabajo-preparacion-sesion-9.md; informe docs/validation/PREPARACION-SESION-9.md.
+Ninguna abierta: trabajo/preparacion-sesion-9 cerrada en main (stable/F39y-preparacion-sesion-9). Lo siguiente, en la Next Action (F).
 
 ## Stable Main State
-73b5e705 · merge de `trabajo/activar-respuestas-2026-12-02` (tag `stable/F39x-activar-respuestas`), sobre `stable/F39w-respuestas-trader` (522a2b96). Informe docs/validation/ACTIVAR-RESPUESTAS-2026-12-02.md; el registro del cierre, al final de HISTORIA.
+ed4f45e2 · merge de `trabajo/preparacion-sesion-9` (tag `stable/F39y-preparacion-sesion-9`), sobre `stable/F39x-activar-respuestas` (73b5e705). Informe docs/validation/PREPARACION-SESION-9.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-73b5e705 · merge trabajo/activar-respuestas-2026-12-02: el vídeo y las notas del trader del 2026-12-02 (A-43 a no_cuenta) y los pagos de G.2, deuda y FTMO · tag stable/F39x-activar-respuestas
+ed4f45e2 · merge trabajo/preparacion-sesion-9: la sesión 9 preparada (tres técnicas, bloque de días, láminas con las esperas de ADR-0097, lista para clasificar sin R) · tag stable/F39y-preparacion-sesion-9
 
 ## Tests Currently Passing
 2266 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
