@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/xdist-make-check
 
 ## Current Feature
-Ninguna abierta: trabajo/preparacion-sesion-9 cerrada en main (stable/F39y-preparacion-sesion-9). Lo siguiente, en la Next Action (F).
+trabajo/xdist-make-check EN CURSO (carril de guardias y deuda, G.4): pytest-xdist (-n 3, por fichero) en el paso test de make check, si cumple el criterio escrito antes de medir. Encargo docs/encargos/trabajo-xdist-make-check.md; informe docs/validation/XDIST-MAKE-CHECK.md.
 
 ## Stable Main State
 ed4f45e2 · merge de `trabajo/preparacion-sesion-9` (tag `stable/F39y-preparacion-sesion-9`), sobre `stable/F39x-activar-respuestas` (73b5e705). Informe docs/validation/PREPARACION-SESION-9.md; el registro del cierre, al final de HISTORIA.
@@ -167,8 +167,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 93 (2026-12-02).
+— ninguna desde el Archivo 94 (2026-12-03).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 93 (2026-12-02).
+— ninguna desde el Archivo 94 (2026-12-03).

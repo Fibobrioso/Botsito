@@ -1,0 +1,27 @@
+rama: trabajo/xdist-make-check
+riesgo: medio  # cambia el Makefile y las dependencias de desarrollo; no la spec ni el motor
+artefacto: docs/validation/XDIST-MAKE-CHECK.md
+tramo: "Carril: guardias y deuda"  # G.4 de docs/plan/HOJA-DE-RUTA.md: «volver a medir pytest-xdist»
+rutas_permitidas:
+  - contrato.yaml
+  - Makefile
+  - pyproject.toml
+  - uv.lock
+  - docs/encargos/trabajo-xdist-make-check.md
+  - docs/validation/XDIST-MAKE-CHECK.md
+  - docs/validation/anexos/XDIST-MAKE-CHECK/
+  - docs/validation/HOLDOUT-EXPOSICIONES.md  # la fila de cada dia (G2)
+  - docs/state/HISTORIA.md  # el Archivo 94 de la apertura
+  - PROJECT_STATE.md
+  - docs/runbooks/DECISIONES-DE-PROCESO.md
+rutas_protegidas:
+  - src/
+  - tests/
+  - knowledge/
+  - scripts/
+  - .claude/
+  - .github/
+  - CLAUDE.md
+  - docs/plan/
+comprobaciones:
+  - make check > make-check.log 2>&1
