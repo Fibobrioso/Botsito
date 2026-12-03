@@ -196,7 +196,7 @@ cualquier cifra de abajo se lee con eso. Por guion: `anexos/PREPARACION-SESION-9
 | S-22 sobre un día real («¿cuál es tu punto?») | ACTIVAR-SESION-08.md:730 | S-22 en la 7b (SESION-08-EXTRACCION.md) | Activada en la 7b: «S-22 no cambia el motor» (ACTIVAR-SESION-08.md:702-704) | Ninguna fila que cambie hoy | — (comprueba lo activado) |
 | A-53 | ACTIVAR-SESION-08.md:731-732 | `ev-v9-013205-85840dcc` | ABIERTA, `se_mueve` DEFAULT_AMBIGUOUS | P5 y P7 de julio (18 + 2) y total (143 + 3) como techo; la ablación no está medida | `orden_pendiente_al_abrir_escenario` |
 | La reentrada (ADR-0083 D1, con RN-019) | ACTIVAR-SESION-08.md:733-734 | La 7b, S-4 («igual») | RN-019 no dispara nunca (`PROJECT_STATE.md:92`) | P7 entradas repetidas: **2 / 3** | ADR-0083 D1; RN-019 (sin parámetro) |
-| B-10 | ACTIVAR-SESION-08.md:737; PREGUNTAS-7B.md | — | Tal como está en PREGUNTAS-7B | Las suyas, en PREGUNTAS-7B.md | — |
+| B-10 | ACTIVAR-SESION-08.md:737; `docs/sesion-7/PREGUNTAS-7B.md:366` | Lo de A-46 (RESUELTA) y S-23 de la 7b; la pregunta va solo por la toma, que no contestó (ACTIVAR-SESION-06.md:602-605) | **S-23 frente a A-46: ya estaba decidido y no hay REOPEN** (ACTIVAR-SESION-08.md:691-693). Queda solo la parte de la toma: si la toma de la mañana vale por la tarde con el mismo sesgo | Sin recuento por fila en PREGUNTAS-7B (`—`); en la línea base, las sesiones de 11 a 15 cuya liquidez se tomó en la de 07 a 11 no están contadas aquí | A-46 por la toma: `toma_antes_de_la_ventana` no aplica (es de antes de las 7); la toma de una sesión anterior del día no cuenta (`primitivas.py:320-324`, A-46) |
 | A-59 | ACTIVAR-SESION-08.md:738-739 | `ev-v17-014103-8cf3e7fb`, `ev-v17-014235-f3375358`, `ev-v17-014350-ec133d13`, `ev-v20-010243-21636d5f`, `ev-v20-010354-ada60dca` | ABIERTA, `espera` DEFAULT_AMBIGUOUS (ADR-0097) | Las 21 sesiones con espera: **17 / 73** (julio: P2 3, P3 4, P4 1, P5 4, P7 1, T0 4). **2026-07-08 de 11 a 15**: el trader compra a las 13:43:35 y el bot esperaba, en ese mismo cierre, con el 0 de la caja del lado malo (zona:132). Es su fila P4 «sin orden». La lámina b de esa sesión cae justo en el cierre de la espera (0.7) | `orden_stop_lado_malo` |
 | A-48 | ACTIVAR-SESION-08.md:740-745; RESPUESTAS-TRADER-2026-12-01.md:343 | `ev-v3-010818-010bd2b3`, `ev-v3-011540-5425b533`, `ev-v3-010648-0039e34d`, `ev-v7-002403-8344331d`; nota del 2026-12-01 [00:00]-[00:27] (S-3, sin `fb-`); CONTRASTE-TRADER §7 | ABIERTA, `ultimo_pivote_m1` DEFAULT_AMBIGUOUS | P2 entrada (dónde va el 0): **8 / 34** | `orden_stop_punto`, `caja_bloque` |
 | B-15 | ACTIVAR-SESION-08.md:748 | — | Para el bloque | Su sesión, 2026-07-01 11-15: **NO PASA** la compuerta (§3 b)) | — |
@@ -269,7 +269,7 @@ grabación».
 |---|---|---|---|---|
 | 07-07 07-11 | v12 0:14:00 (`fr-v12-3eeb8cf9/840000`) | VIDEO-JULIO.md:311 y :471-472 (trazos del trader sobre ~07:00-07:21; la compra de las 07:50 con «Stop order executed») | El gráfico de la sesión con lo que trazó el trader al empezar | **Ya abierto: se reutiliza** |
 | 07-07 07-11 | Los precios de la toma previa: bajo de M15 formado a las 06:45, cruzado con cuerpo por la M1 que cierra a las 06:59 (Dukascopy) | ACTIVAR-RESPUESTAS-2026-12-02.md:687-695 | Lo que vio el bot antes de las 7 | **Ya medido: se reutiliza** |
-| 07-07 07-11 | v12 0:10:10 y 0:10:49 (voz activa `tr-v12-…cb502503`: «no se rompe el rango todavía, entonces, nos enfocamos en 3 alcistas»; «tres días, dos días creo que lo…») | Transcripción filtrada (`corpus transcript show --video v12`) | Puede ser el arranque del 07-07 (o el final del 06): el fotograma decide el día. Entre 0:10:49 y 0:17:25 no hay más texto | **Nuevo**, fuera de huecos (v12 tiene huecos en 481-610 s y desde 1661 s: VAD-JULIO.md:99) y fuera de tramos no citables (v12 no tiene ninguno) |
+| 07-07 07-11 | Antes de las 7 en la voz: **ningún instante nuevo**. La voz más cercana, v12 0:10:10 («no se rompe el rango todavía, entonces, nos enfocamos en 3 alcistas»), es del **07-06 de 11 a 15** según VIDEO-JULIO.md:612, y 0:10:49 va pegada a ella; después no hay texto hasta 0:17:25, que ya es posterior al fotograma del 07-07 (0:14:00) | Transcripción filtrada (`corpus transcript show --video v12`, activa `tr-v12-…cb502503`, la única de v12); VIDEO-JULIO.md:612 | — | **NO LOCALIZABLE por la voz**: lo que hay que ver del 07-07 antes de las 7 se mira en `…/840000`, ya abierto, y nada más |
 | 07-13 07-11 | v13 0:05:30 (`fr-v13-8c1e06fb/330000`) y 0:06:37 (`…/397000`) | VIDEO-JULIO.md:318, :517-518 (caja de Gann ~07:10-07:20; la venta de las 07:17:55) | El gráfico con la venta del trader y su caja | **Ya abiertos: se reutilizan** |
 | 07-13 07-11 | Los precios de la toma previa: alto de M15 formado a las 06:45, cruzado por la M1 que cierra a las 06:53 | ACTIVAR-RESPUESTAS:688-690 | Lo que vio el bot antes de las 7 | **Ya medido: se reutiliza** |
 | 07-13 07-11 | Antes de las 7 en la voz: **ningún instante nuevo**. La voz del arranque (0:00:06) cae en el tramo no citable 0:00:00-0:00:35; de 0:00:29 a 0:04:56 la activa (`tr-v13-…7f5333a0`) tiene un hueco, y la vieja (`…1aeb45d5`) no tiene texto hasta 0:05:03. Lo siguiente (0:04:56-0:05:32, el break even y la zona de control) es después de la entrada, junto a 0:05:30, ya abierto | Transcripciones filtradas, las dos versiones | — | **NO LOCALIZABLE** (tramo no citable + hueco del ASR): no se abre nada |
@@ -280,9 +280,17 @@ fotograma ya abierto o NO LOCALIZABLE; esos se reutilizan. Para las candidatas q
 - 2026-07-07 07-11: las operaciones 1-2 (07:02 y 07:17) en `…/840000` (APARECE, débil); la 3 en
   `…/840000` (COINCIDE); la 4 en `…/900000-915000` (VIDEO-JULIO.md:471-473). Ninguna nueva.
 - 2026-07-13 07-11: la venta de las 07:17:55 en `…/330000` (APARECE; :517). Ninguna nueva.
-- 2026-07-08 11-15 (A-59): su operación, por VIDEO-JULIO §3.3; si su fotograma no está abierto, se
-  localiza por la voz de v12 en torno a «continuamos con la siguiente sesión» (0:20:05, día 8; :313)
-  antes de la del día 9 (0:24:52). No se ha buscado esta noche: va a la lista de la PARADA final.
+- 2026-07-08 11-15 (A-59): la compra de las 13:43:35 en `fr-v12-3eeb8cf9/1442000` (APARECE: «Order
+  Added · Stop loss added!» con el cursor en ~13:41; VIDEO-JULIO.md:477). Ya abierto. Ninguna nueva.
+- 2026-07-06 07-11 (A-59, la espera enviada después): las operaciones 1-3 (08:22-08:34) son NO
+  LOCALIZABLES (hueco del ASR de v12, 481-610 s; VIDEO-JULIO.md:468) y la 4 está en `…/615000` y
+  `…/690000` (:469). Ninguna nueva.
+
+**Resumen del mirador: ningún instante nuevo hace falta, ni es localizable sin muestrear.** Todo lo
+que se puede mirar ya está abierto (`fr-v12-3eeb8cf9/840000`, `…/900000-915000`, `…/1442000`,
+`…/615000`, `…/690000`; `fr-v13-8c1e06fb/330000` y `…/397000`) o medido
+(ACTIVAR-RESPUESTAS-2026-12-02.md:687-695). Lo de antes de las 7 en v13 cae en el tramo no citable o
+en el hueco del ASR, y en v12 no hay voz del 07-07 antes de 0:14:00.
 
 ### 0.7 · Las esperas en las láminas
 
@@ -344,7 +352,10 @@ fichero. Sigo con F1.
 
 La fila del día de `HOLDOUT-EXPOSICIONES.md` (21:45): cada `make check`, la corrida de 0.2, el guion
 de la compuerta y la prueba de F1 calientan con el M1 de marzo y de junio (meses con días
-reservados). Nada más: ninguna transcripción cruda, ningún fotograma, ninguna fecha reservada.
+reservados). Y una segunda fila del mismo día (23:53, tras el hallazgo a1 del revisor): las
+lecturas de la transcripción FILTRADA de v12 y v13 por la CLI para el mirador (julio, material de
+desarrollo), y la precisión de que `motor decisiones` corrió con los cuatro meses enteros. Ninguna
+transcripción cruda, ningún fotograma, ninguna fecha reservada.
 
 ## Desviaciones
 
@@ -361,6 +372,13 @@ reservados). Nada más: ninguna transcripción cruda, ningún fotograma, ninguna
    construcción (siempre lo hace `motor laminas`). Leo la prohibición del encargo como de `motor
    arnes` (ADR-0070 §3); ninguna de las dos escribe el informe del arnés ni da veredicto.
 3. **0.4 no hace la lista para clasificar** que el repo deja a esta rama (H5): el encargo no la pide.
+4. **0.2 no da, sesión a sesión, la frase de cada lámina** (revisor, b2): da lo que la bitácora tiene
+   en la sesión (si coloca, sus esperas y qué freno dispara) y la frase solo donde importa para la
+   pregunta fija (07-07 y 07-13, leídas de la bitácora) y para F1 (07-08 de 11 a 15, generada). Las
+   láminas de todas las sesiones son trabajo de la rama que las genere, tras la PARADA final.
+5. **Los hallazgos del revisor y la fila de HOLDOUT de las 23:53** (a1): la primera fila del día no
+   nombraba las lecturas de la transcripción filtrada de v12 y v13; entra una segunda fila del mismo
+   día, antes de medianoche.
 
 ## Comandos, tal como se ejecutaron (fase 0)
 
@@ -437,7 +455,7 @@ añadidas).
 `uv run botsito motor laminas --sesiones 2026-07-08:11-15 --salida <carpeta de trabajo de la sesión>/laminas-f1`
 (fuera del repo, borrada después). Exit 0. Por terminal: «base con el recolector: (31, 157, 26,
 928, 0, 0, 0)» y «base sin el recolector: (31, 157, 26, 928, 0, 0, 0)»: la comprobación interna
-pasa. 1 lámina (0 de tipo a, 1 de tipo b); 707,7 s; pico 637,1 MiB.
+pasa. Los recuentos de láminas, solo por terminal (encargo). 707,7 s; pico 637,1 MiB.
 - **Qué se ve** (abierto el HTML): el corte, a las 13:43 (la vela de las 13:42), con el sesgo, la
   toma de M15, la caja y su punto, y en la sustentación: «Iba a colocar la orden de compra y no la
   envía todavía: desde el cierre de la vela de las 13:42, el precio está por encima del 0 de la
@@ -454,6 +472,244 @@ pasa. 1 lámina (0 de tipo a, 1 de tipo b); 707,7 s; pico 637,1 MiB.
 **PROJECT_STATE.md**: sale de Technical Debt la línea «`motor laminas` no dibuja las esperas de
 ADR-0097…», que deja de ser verdad (solo presente), y `Tests Currently Passing` dice 2263.
 
-## Estado
+**Comandos de F1, tal como se ejecutaron:**
+- `uv run pytest tests/unit/test_laminas.py tests/unit/test_laminas_svg.py tests/unit/test_laminas_registro.py -q -p no:cacheprovider`;
+  `uv run ruff check …`, `uv run ruff format --check …` y `uv run mypy src/botsito/engine/laminas.py src/botsito/engine/laminas_svg.py`.
+- La regresión: `git worktree add --detach C:/cm9/main main`; `cp` de los dos tests; en el clon,
+  `uv run pytest tests/unit/test_laminas_svg.py tests/unit/test_laminas.py -q -p no:cacheprovider -k espera -rA`;
+  `git worktree remove --force C:/cm9/main`; `git worktree prune`.
+- `uv run botsito motor laminas --sesiones 2026-07-08:11-15 --salida <carpeta de trabajo>/laminas-f1`
+  (log fuera del repo), y sobre su salida `grep` de las frases, de `class="espera"` y de las frases
+  de RN-020 y RN-029 (conteo); `rm -r` de la carpeta.
+- `uv run botsito state check` (pedía 2263); `make check > make-check.log 2>&1` (exit 0, 3859 passed,
+  6 xfailed, `SELLO` sobre `c3b10293…`); commit `3e81d73a`.
+- `git push origin trabajo/preparacion-sesion-9:refs/heads/fix/preparacion-sesion-9`.
 
-EN CURSO: fase 0 y F1 hechas; falta la PARADA final (informe, CI de Linux y revisor).
+## Lo que necesito que decidas
+
+1. **La salida para la pregunta fija (0.3).** Opciones: (a) cuenta diaria en `motor laminas` y
+   `motor decisiones` (rama propia o ampliación del contrato: `cli.py` y sus tests, unas 40-70
+   líneas; el motor ya la admite); (b) preguntar sobre el 07-13 sin lámina; (c) el 07-07 como lámina
+   de A-43 (la cuenta por mes lo enseña limpio, sin ningún freno) y el 07-13 con su lámina tal cual,
+   con el freno de la cuenta dicho. Recomiendo (c): el 07-07 ya es la lámina limpia, con la cuenta de
+   la corrida que cuenta, y no hace falta tocar `cli.py` antes de R4.7. Coste de (a): una rama de
+   CLI y láminas con una cuenta que no es la pre-registrada (ADR-0092 §8), que la clave tendría que
+   decir. La paga mejor G.2.
+2. **Las técnicas y el bloque de días.** Propongo tres preguntas técnicas: **A-35 con A-43** (la
+   retoma, sobre la lámina del 07-07 de 07 a 11 y la del 07-13 de 07 a 11); **A-59** (sobre la lámina
+   del 2026-07-08 de 11 a 15, donde el bot esperó con el precio pasado el 0 en el mismo cierre en
+   que el trader compró: la pregunta de ACTIVAR-SESION-08.md:738-739, sobre ese día real); y **A-58**
+   sobre una H4 real con [07:28]-[07:35] como «Lo que nos has dicho». Y un bloque de 6 sesiones, todas
+   PASA (0.5):
+
+   | Sesión | Sirve a | Trader (sin pareja) / bot llenadas | Freno en la sesión | Día nuevo |
+   |---|---|---|---|---|
+   | 2026-07-07 07-11 | A-35 con A-43 | 4 (4) / 2 | ninguno | sí |
+   | 2026-07-13 07-11 | A-35 con A-43 | 1 (1) / 0 | RN-032 | sí |
+   | 2026-07-08 11-15 | A-59 | 1 (1) / 0 | ninguno | sí |
+   | 2026-07-06 07-11 | A-59 (la espera que se envía después) y A-58 (P1, VIDEO-JULIO.md:611) | 4 (3) / 4 | ninguno | sí |
+   | 2026-04-27 11-15 | «qué ves como zona de control» (la herencia; solo la lámina, no se opera) | 2 (2) / 1 | ninguno | no (7b) |
+   | 2026-01-22 11-15 | reserva (la de la 7b que no se hizo; P1 por una ruptura de 2 puntos, toca A-16: PREPARACION-SESION-7.md:358) | 3 (3) / 3 | ninguno | sí |
+
+   Filas de la línea base que tocan (RECORRIDA-3, cuenta por mes, 0.4): el 07-07, 6; el 07-13, 1;
+   el 07-08 de 11 a 15, 1; el 07-06 de 07 a 11, 7; el 04-27 de 11 a 15, 3. B-15 (el 07-01 de 11 a
+   15) NO PASA la compuerta (§3 b)): fuera del bloque, salvo que decidas otra cosa. A-48 (la zona de
+   control completamente validada) no tiene aún una sesión medida: hace falta mirar una lámina, y
+   eso es tuyo o de Aleks.
+3. **¿Corrida sobre toda la construcción con la spec vigente?** Opciones: (a) una corrida de
+   **diagnóstico** con `motor arnes --simular` y la spec 19.1.6, que no cuenta (ADR-0070 §3), para
+   la lista para clasificar del punto 5, porque la línea base vigente (RECORRIDA-3) es anterior a
+   A-43 = `no_cuenta` y a todo lo activado desde entonces; (b) ninguna: la lista se hace sobre
+   RECORRIDA-3, diciendo que es de la spec anterior. Recomiendo (a): unos 12 minutos, y la lista de
+   la sesión 9 saldría de la spec con la que se van a hacer las láminas. Coste de (b): la lista
+   clasificaría filas que A-43 ya ha movido (las 63 de 0.4).
+4. **El mirador (0.6).** Ningún instante nuevo hace falta ni es localizable sin muestrear: todo lo
+   que sirve ya está abierto (v12 `…/840000`, `…/900000-915000`, `…/1442000`, `…/615000`,
+   `…/690000`; v13 `…/330000`, `…/397000`) o medido (los precios de las dos tomas previas,
+   ACTIVAR-RESPUESTAS-2026-12-02.md:687-695). Lo de antes de las 7 del 07-13 cae en el tramo no
+   citable de v13 o en su hueco del ASR. Recomiendo no abrir nada nuevo.
+5. **La lista para clasificar, sin R** (la herencia H5, que el encargo no pedía). Opciones: (a) la
+   hace esta rama tras tu respuesta, con un guion propio que no imprima R; (b) la hace la rama de
+   la hoja 09. Recomiendo (a), sobre la corrida del punto 3. ADR-0093 §1 hace salir las preguntas de
+   esa clasificación, y es la rama que prepara.
+6. **Cómo se cita 07:28 de A-58.** Opciones: (a) por el fichero y el instante, con la frase que Aleks
+   confirmó (ACTIVAR-RESPUESTAS-2026-12-02.md:304); (b) un ítem de evidencia nuevo con ese fichero
+   de fuente. Recomiendo (a) para la hoja 09: el literal ya está confirmado y escrito. Coste de (b):
+   una rama que toca `knowledge/evidence/`.
+7. **La desviación 1** (la ruta literal en `compuerta_9.py` por la negativa de la guardia):
+   ¿válida, o prefieres que Aleks lance con «!» la forma de `main`?
+
+## El encargo, punto por punto
+
+| # | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| 1 | Abrir con `abrir-rama`, riesgo alto, encargo tal cual, contrato del encargo | Hecho | `eb9a93f3`; `docs/encargos/trabajo-preparacion-sesion-9.md`; `contrato.yaml` |
+| 2 | La base comprobada con git; PARADA si no cuadra | Hecho, cuadra | §Base |
+| 3 | Fila de HOLDOUT del día, estadiada antes de la primera corrida y el primer make check | Hecho | fila del 2026-12-02 de esta rama (21:45) |
+| 4 | 0.0, las 14 afirmaciones | Hecho | §0.0; `auditor-encargo.md` |
+| 5 | 0.1 herencias | Hecho | §0.1 (H1-H14) |
+| 6 | 0.2 con `motor decisiones --bitacora`: si coloca, qué freno, y qué contaría su lámina | Parcial: por sesión, recuentos, esperas y frenos de la bitácora (una corrida de los cuatro meses por un guion que observa, desviación 2); la frase de la lámina, solo para el 07-07, el 07-13 y el 07-08 de 11 a 15 (en F1, generada). Las demás, sin generar: hacerlo son dos corridas sobre toda la construcción por llamada (desviación 4) | §0.2; `sesiones-9.txt`; «Lo que no pude medir» |
+| 7 | 0.3 las tres salidas con su coste y una recomendación | Hecho | §0.3 |
+| 8 | 0.4 las candidatas, con fuentes, ids, filas y parámetros; 07:28; sin repreguntar lo decidido | Hecho | §0.4; `filas-9.txt` |
+| 9 | 0.5 la compuerta con guion propio y 60 H4 | Hecho | §0.5; `compuerta-9.txt` |
+| 10 | 0.6 el mirador, solo la lista, con las reglas copiadas | Hecho | §0.6 |
+| 11 | 0.7 las esperas: hoy, de dónde, propuesta | Hecho | §0.7 |
+| 12 | Commit de la apertura, la fase 0 y los anexos | Hecho | `eb9a93f3` |
+| 13 | PARADA condicional | No saltó | §0.0, §0.7 |
+| 14 | F1: solo `laminas.py` y `laminas_svg.py` y sus tests; un test que rompe en main | Hecho | §F1; `git diff main --stat -- src` |
+| 15 | F1: la comprobación interna sigue pasando | Hecho | «base con/sin el recolector» iguales |
+| 16 | F1: el recuadro de ADR-0097, cuerpo intacto | Hecho | §F1 |
+| 17 | F1: una prueba real fuera del repo, borrada; qué se ve; b1 y LaminaError | Hecho: 0 y 0 | §F1 |
+| 18 | F1: commit propio | Hecho | `3e81d73a` |
+| 19 | Informe con todo y «Lo que necesito que decidas» (1)-(4) | Hecho, con (5)-(7) añadidos | este informe |
+| 20 | Push como `fix/` y CI de Linux | Ver §CI | §CI |
+| 21 | Revisor con los tres alcances | Ver su informe | §Revisor |
+| 22 | QUÉ NO CAMBIA: la spec, parametros, ambiguedades, feedback, evidencia, knowledge/, holdout, guardias, .claude/, Makefile, pyproject, uv.lock, HOJA-DE-RUTA, transcribir_sesion.py, informes cerrados y sus anexos; ninguna decisión del motor; ningún fotograma | Hecho | `git diff --stat main...HEAD`: solo rutas del contrato (abajo) |
+
+`git diff --stat main...HEAD` (sin contar este commit): `PROJECT_STATE.md`, `contrato.yaml`, el
+encargo, `docs/state/HISTORIA.md`, `HOLDOUT-EXPOSICIONES.md`, este informe y su carpeta de anexos,
+ADR-0097, `laminas.py`, `laminas_svg.py`, `test_laminas.py` y `test_laminas_svg.py`.
+
+## Para la orden de cierre (preparado, SIN aplicar)
+
+- **Next Action, F**: «Lo siguiente: la rama que prepara la sesión 9 (R4.6), que paga la deuda de las
+  láminas y no graba hasta R4.7.» → «La deuda de las láminas, pagada (las esperas se dibujan;
+  PREPARACION-SESION-9.md, F1). Lo siguiente: la respuesta del consultor a la PARADA final de
+  trabajo/preparacion-sesion-9 (salida de A-43, bloque de días, la lista para clasificar), y no se
+  graba hasta R4.7.»
+- **HOJA-DE-RUTA.md, R4.6, «Estado»**: añadir «la fase 0 de la sesión 9, medida
+  (PREPARACION-SESION-9.md); las láminas dibujan las esperas de ADR-0097».
+- Technical Debt: la línea de las esperas ya salió en F1 (`3e81d73a`).
+
+## CI de Linux
+
+Empujada sin tocar la local: `git push origin trabajo/preparacion-sesion-9:refs/heads/fix/preparacion-sesion-9`.
+- **Run 47037570369** sobre `3e81d73a` (F1): `failure` con **un solo test**,
+  `tests/unit/test_cli.py::test_state_check_ok_on_real_repo` (`assert 1 == 0`: la rama declarada no
+  es `fix/…`), «1 failed, 3761 passed, 103 skipped in 489.85s». Es el único fallo aceptado
+  (encargo; RITUAL.md). Ruff y el resto, en verde.
+- El commit del informe completo se empuja igual y su run se anota en el mensaje final a Aleks (el
+  informe no puede citar el run de su propio commit).
+
+## Lo que se hizo con los hallazgos del revisor
+
+| # | Gravedad | Qué se hizo |
+|---|---|---|
+| a1 | bloquea | Arreglado: segunda fila del 2026-12-02 en HOLDOUT-EXPOSICIONES (23:53), con las lecturas de la transcripción filtrada de v12 y v13 por la CLI; §Exposiciones y desviación 5 |
+| a2 | menor | Arreglado en la misma fila: `motor decisiones` corrió con los cuatro meses enteros |
+| a3 | menor | Este commit lleva su `make check` sellado; «Estado» deja de decir EN CURSO |
+| b1 | importa | Arreglado: el recuento de láminas de la prueba real sale del informe (solo por terminal) |
+| b2 | importa | Arreglado en el informe: la fila 6 de «El encargo, punto por punto» pasa a Parcial con su motivo, y la desviación 4 lo declara |
+| b3 | importa | Arreglado: la fila de B-10 de 0.4 dice lo decidido (S-23 frente a A-46, sin REOPEN; ACTIVAR-SESION-08.md:691-693), lo que queda (la toma) y dónde vive |
+| b4 | menor | Arreglado: `docs/sesion-7/PREGUNTAS-7B.md:366` |
+
+## Informe del revisor (subagente `revisor`, 2026-12-02), tal cual
+
+> ## Informe del revisor · trabajo/preparacion-sesion-9 · 2026-12-02
+>
+> Rama revisada: eb9a93f3 y 3e81d73a sobre main e8d22ea0 (merge-base e8d22ea04272…). El informe lo leí del árbol de trabajo, con 122 líneas añadidas y 5 quitadas sin commitear.
+>
+> **Lo más urgente:** la fila de HOLDOUT-EXPOSICIONES de hoy no declara las lecturas de la transcripción filtrada de v12 y v13 (hallazgo a1). El último commit es de las 23:44 y la fila tiene que entrar hoy, o pasa a ser «escrita tarde».
+>
+> ### Eje (a) · Reglas de la casa
+> Resumen: 1 bloquea, 0 importa, 2 menor.
+>
+> | # | Gravedad | Hallazgo | Evidencia |
+> |---|---|---|---|
+> | a1 | bloquea | **Faltan en HOLDOUT-EXPOSICIONES las lecturas de la transcripción filtrada de v12 y v13** (julio de 2026, material de desarrollo). CLAUDE.md pide declarar también el material de desarrollo el mismo día («Material de DESARROLLO… se declara igual el mismo día»), y las filas anteriores lo hacen con `transcript show` de v11 y de v23. La fila de esta rama no las nombra. El informe dice «Nada más», cuando sí se leyeron. Se arregla con una fila (o un añadido) de hoy antes de las 00:00 | `PREPARACION-SESION-9.md:380`: `corpus transcript show --video v12 --t0 0:09:00 --t1 0:22:00`; `--video v13 --t0 0:00:36 --t1 0:06:40`, y la misma con `--transcripcion tr-v13-…1aeb45d5`. `PREPARACION-SESION-9.md:353-355`: «Nada más: ninguna transcripción cruda, ningún fotograma…». En `git diff main...HEAD -- docs/validation/HOLDOUT-EXPOSICIONES.md`, la fila nueva solo trae (1) make check, (2) motor decisiones, (3) la compuerta y (4) motor laminas. Antecedentes: `grep -c 'transcript show' HOLDOUT-EXPOSICIONES.md` → 7 |
+> | a2 | menor | **La fila (2) se queda corta sobre lo que corrió `motor decisiones`.** Dice que corrió «sobre las sesiones de julio del 1 al 17 y las candidatas de abril, enero y agosto», pero corrió sobre los cuatro meses enteros. Los meses reservados que se leen al calentar son los mismos (marzo y junio, PS:101), así que no cambia la exposición | `sesiones-9.txt:1`: `--meses 2026-01,2026-04,2026-07,2026-08` |
+> | a3 | menor | **El informe todavía no está terminado ni sellado.** Los cambios sin commitear del informe no tienen sello, y el commit que los lleve necesita su propio make check. «Estado» sigue en EN CURSO | `git diff --stat -- docs/validation/PREPARACION-SESION-9.md`: 127 líneas. El SELLO de `make-check.log` es del árbol c3b10293…, que es el `HEAD^{tree}` de 3e81d73a |
+>
+> Comprobado sin hallazgos:
+> - **El contrato.** `uv run python scripts/contrato_rama.py` → «CONTRATO: 19 ficheros dentro del contrato de trabajo/preparacion-sesion-9 (riesgo alto, artefacto docs/validation/PREPARACION-SESION-9.md, tramo 'R4', 1 comprobaciones para el revisor)» / «G2: fila de HOLDOUT-EXPOSICIONES del 2026-12-02 para trabajo/preparacion-sesion-9, estadiada», exit 0.
+> - **`make check`.** No lo ejecuté porque escribe. Su evidencia, `make-check.log`: «3859 passed, 6 xfailed», «SELLO: make check en verde sobre el arbol c3b102937e…» (igual al árbol de HEAD) y «PICO DE MEMORIA … 578 MiB».
+> - **Fuente:, ambigüedades, tres guardias de `cita`, evidencia nueva.** La rama no toca `knowledge/`, así que no aplican: no hay trailers que comprobar ni regímenes que vigilar (evidence, feedback, manifests, corpus, libros.yaml), ni cambios en ambiguedades.yaml, ni sitios nuevos con `cita`, ni ítems de evidencia nuevos (`git diff --name-status main...HEAD`).
+> - **Holdout.** Nada en `knowledge/cases/holdout/`. Ningún fotograma abierto: el mirador solo reutiliza los ya abiertos.
+> - **ADR-0097.** Solo líneas añadidas: un recuadro `>` con fecha y rama, junto al pasaje de «Impacto». `## Estado` sigue empezando por `ACTIVE`. Pasan los tests de laminas y `test_adr.py`.
+> - **Ficheros con régimen.** HISTORIA, 178 líneas añadidas y 0 quitadas: el Archivo 93 es el PS de main (175 líneas más la cabecera). PROJECT_STATE sustituye sin «Lo anterior:», saca la deuda pagada y pesa 24.712 bytes. HOLDOUT, una fila añadida.
+> - **Ningún informe cerrado tocado.** Los únicos `docs/validation/*.md` que cambian son el informe nuevo y HOLDOUT.
+> - **Citas comprobadas contra su fuente:**
+>   - `cableado.py:289/334/917` (`cuenta_diaria`), `decisiones.py:125` y `cli.py:2465`, `:2769`;
+>   - `primitivas_broker.py:180-181` y `:677-687`;
+>   - en main, `laminas.py:1252` «sin orden y sin ninguna causa de la lista cerrada» y `:302-304`;
+>   - VIDEO-JULIO.md:1171-1178 y :1387-1392, copiadas tal cual, y :936 para la regla de la PARADA final.
+> - **Desviación 1** (la ruta literal en `compuerta_9.py`). Es la salida que ya se aceptó en `SELLO-RESPALDO-M1.md:385-386` («Las rutas, literales en la llamada: así corre»). Está declarada y va como decisión (7): no la cuento como rodear la guardia.
+>
+> ### Eje (b) · Encargo
+> Resumen: 0 bloquea, 3 importa, 1 menor. Requisitos: 20 hechos, 3 parciales, 1 no hecho (pendiente).
+>
+> | # | Requisito | Estado | Evidencia |
+> |---|---|---|---|
+> | 1 | Abrir con abrir-rama, encargo tal cual, contrato | Hecho | eb9a93f3; `contrato.yaml` igual al del encargo:19-54 |
+> | 2 | Base comprobada | Hecho | informe:17-24 (no repetí el `gh run view` de main) |
+> | 3 | Fila de HOLDOUT estadiada antes de correr nada | Hecho, pero incompleta (a1) | G2 del contrato; la hora (21:45), según la propia fila |
+> | 4 | 0.0, las 14 afirmaciones | Hecho | informe:44-59 |
+> | 5 | 0.1 herencias | Hecho | informe:75-90 |
+> | 6 | 0.2 «qué contaría hoy su lámina», sesión a sesión, sin R | Parcial | La tabla da recuentos y frenos (informe:109-143). La frase de la lámina solo está para 07-07 y 07-13 (informe:152-165), y «Lo que no pude medir» (:346-347) lo admite. En «El encargo, punto por punto» (:541) sale como «Hecho (otra forma)», por otra razón (b2) |
+> | 7 | 0.3 tres salidas con coste y recomendación | Hecho | informe:169-178 |
+> | 8 | 0.4 candidatas: origen, ids, decidido, filas julio/total, parámetro por opción, cita de 07:28 | Parcial | Falta casi todo en la fila de B-10 (b3) |
+> | 9 | 0.5 compuerta con guion propio, ≥60 H4, contada | Hecho | `compuerta_9.py:103-116` imprime `casos_ocultos`/`casos_reservados` solo como `len()`. En `compuerta-9.txt:2-3`: «34; 34», «0; 0» |
+> | 10 | 0.6 mirador, solo lista, reglas copiadas | Hecho | informe:241-293 |
+> | 11 | 0.7 esperas: hoy, de dónde, propuesta | Hecho | informe:297-340 |
+> | 12 | Commit de apertura y fase 0 | Hecho | eb9a93f3 |
+> | 13 | PARADA condicional evaluada | Hecho (no salta) | informe:61, :339 |
+> | 14 | F1: el diff de src solo toca los dos laminas*.py | Hecho | `git diff main --stat -- src`: laminas.py 88 y laminas_svg.py 17, «2 files changed, 101 insertions(+), 4 deletions(-)» |
+> | 15 | F1: un test sintético que rompe en main | Hecho (según el informe) | Salida de la regresión pegada en informe:423-434: 5 FAILED y el control PASSED en main. En la rama pasan las 6 funciones nuevas (lo comprobé) |
+> | 16 | F1: comprobación interna con y sin recolector | Hecho (según el informe) | informe:446-447 |
+> | 17 | F1: recuadro de ADR-0097 con el cuerpo intacto | Hecho | diff: solo `+` |
+> | 18 | F1: prueba real fuera del repo, qué se ve | Hecho, con los recuentos en el informe (b1) | informe:444-456 |
+> | 19 | F1: b1 y LaminaError = 0 | Hecho (según el informe) | informe:457-460 |
+> | 20 | F1: commit propio | Hecho | 3e81d73a |
+> | 21 | Informe con «Lo que necesito que decidas» (1)-(4) | Hecho, y añade (5)-(7) | informe:478-530 |
+> | 22 | Push como fix/ y CI de Linux | Parcial | `git ls-remote --heads origin`: `3e81d73a… refs/heads/fix/preparacion-sesion-9`. `gh run list`: run 47037570369, `in_progress`. El informe aún no tiene §CI |
+> | 23 | QUÉ NO CAMBIA | Hecho | `--name-status`: solo rutas del contrato; la línea `base:` es igual con y sin observador |
+> | 24 | Estado final «Rama lista para la respuesta del consultor a la PARADA final, NO cerrada.» | No hecho (pendiente de la CI y del revisor) | informe:576, EN CURSO |
+>
+> | # | Gravedad | Hallazgo | Evidencia |
+> |---|---|---|---|
+> | b1 | importa | **El informe trae los recuentos de láminas, y el encargo los quería solo por terminal.** Dice: «en el informe di qué sesión era y qué se ve; los recuentos de láminas, solo por terminal» | encargo:90. Informe:448: «1 lámina (0 de tipo a, 1 de tipo b)» |
+> | b2 | importa | **0.2 no da, sesión a sesión, lo que contaría cada lámina.** La tabla de «El encargo, punto por punto» lo pone como «Hecho (otra forma)», citando la desviación 2, que trata de otra cosa (una sola corrida). Lo que falta solo lo admite «Lo que no pude medir» | encargo:77. Informe:541 frente a :346-347 |
+> | b3 | importa | **La fila de B-10 en 0.4 está casi vacía.** Sin ids, sin filas, sin parámetro, y «Lo decidido: Tal como está en PREGUNTAS-7B». No dice lo que trae ACTIVAR-SESION-08: que el fondo de B-10 (S-23 frente a A-46) «ya estaba decidido y no hay REOPEN». Eso pesa en «Ninguna repregunta lo decidido» | informe:199. ACTIVAR-SESION-08.md:691-692. encargo:79 |
+> | b4 | menor | **«PREGUNTAS-7B.md» se cita sin ruta.** En `docs/validation/` no existe: está en `docs/sesion-7/PREGUNTAS-7B.md` | informe:199. Un `grep` sobre `docs/validation/PREGUNTAS-7B.md` da «No such file» |
+>
+> Los tres alcances que pediste:
+> - **(1) Sin R y sin fechas reservadas: se cumple.**
+>   - En el informe, los anexos, el ADR y los tests, las fechas de mercado son todas de 2026-01, -04, -07 (solo del 1 al 17) y -08. El resto son fechas de documento (2026-10/11/12) o sintéticas (2030-01-15).
+>   - Ningún R, PnL ni lote: `grep` de patrones de R, PnL y lote en los .txt y el informe, solo texto que dice «sin R».
+>   - La compuerta, solo contada (fila 9).
+>   - Que esas fechas no estén en `casos_reservados` no lo pude cruzar directamente (abajo). Lo que lo sostiene: `compuerta-9.txt:3` da 0 días dev en reservados, y todas las fechas de mercado son de construcción.
+> - **(2) F1: se cumple.** El test rompe en main según la regresión pegada; el diff de src está acotado; el ADR, intacto.
+> - **(3) HOLDOUT-EXPOSICIONES: la fila cubre las cuatro cosas que nombras**, pero no las lecturas de la transcripción (a1).
+>
+> ### Lo que no pude comprobar
+> - **El cruce de fechas contra `casos_reservados`/`casos_ocultos`, solo por recuento.** La guardia negó el `python -c` que lo hacía: «el codigo nombra la carpeta ., que contiene material protegido». No lo reescribí para rodearla. Lo sustituyen `compuerta-9.txt:1-3` y el reparto de fechas por mes descrito arriba.
+> - **Volver a ejecutar la regresión contra main.** Necesita un worktree, y eso escribe. Me fío de la salida pegada (informe:423-434).
+> - **`make check`.** Escribe. Evidencia: `make-check.log`, con su SELLO y su PICO.
+> - **La prueba real de `motor laminas` y lo que se ve en su HTML.** La carpeta ya está borrada y correrla escribe. Solo tengo lo que dice el informe.
+> - **Que `auditor-encargo.md` esté copiado tal cual,** y la hora de estadiado de la fila (21:45).
+> - **La CI de `fix/preparacion-sesion-9`:** sigue en curso.
+> - **Si enero calienta con diciembre de 2025.** `arnes.dias_de_mercado` (arnes.py:~206) intenta leer el mes anterior. Tomo como buena la práctica de PS:101 (marzo y junio).
+>
+> ### Comandos ejecutados
+> 1. `git branch --show-current && git merge-base main HEAD && git log --format='%h %s' main..HEAD && git diff --stat main...HEAD && git status --short`
+> 2. Read: encargo, `contrato.yaml`, el informe (dos tramos), `compuerta_9.py`, `compuerta-9.txt`, `sesiones_9.py`, `sesiones-9.txt`, `filas-9.txt`, ACTIVAR-SESION-08.md:686-749, GUARDIA-G1.md:664-677
+> 3. `uv run python scripts/contrato_rama.py`
+> 4. `uv run python -c "…casos_ocultos/casos_reservados…"` → negado por la guardia
+> 5. `grep -ohE '20[0-9]{2}-…'` (fechas por mes, luego las distintas de construcción, luego las demás con su línea) sobre el informe, los anexos, ADR-0097 y los tests de laminas
+> 6. `grep -nE` de patrones de R, PnL y lote sobre los .txt de los anexos y el informe
+> 7. `git diff main --stat -- src`; `git diff main...HEAD -- docs/adr/0097-…md`; `git diff main...HEAD --name-status`
+> 8. `git diff main...HEAD -- docs/validation/HOLDOUT-EXPOSICIONES.md PROJECT_STATE.md`; `--numstat` de HISTORIA y recuento de líneas quitadas
+> 9. `grep` de «calienta con» y «transcript show» en HOLDOUT-EXPOSICIONES.md; `grep` de «calient» en PROJECT_STATE.md; `grep` de `def dias_de_mercado` en arnes.py
+> 10. `ls -la make-check.log`; `grep` de SELLO, PICO, passed y failed; `git log -1`; `git rev-parse HEAD^{tree}`
+> 11. `git ls-remote --heads origin`; `grep -n '^## '` del informe; `gh run list --branch fix/preparacion-sesion-9 --limit 3 --json …`
+> 12. `sed`/`grep` de citas: cableado.py, decisiones.py, cli.py, primitivas_broker.py, `git show main:src/botsito/engine/laminas.py`
+> 13. `git diff main...HEAD -- src/botsito/engine/laminas.py src/botsito/engine/laminas_svg.py`
+> 14. `git diff main...HEAD -- tests/ | grep '^+def test_'` (antes, una forma combinada con pytest, negada por la guardia)
+> 15. `uv run pytest tests/unit/test_laminas.py tests/unit/test_laminas_svg.py tests/unit/test_laminas_registro.py tests/unit/test_adr.py -q -p no:cacheprovider` → todo verde
+> 16. `git diff … HISTORIA.md | grep '^+' | head`; `git show main:PROJECT_STATE.md | wc -l`; `wc -c PROJECT_STATE.md`; `git diff --stat` del informe; `grep Estado` de ADR-0097
+> 17. `grep` de B-10 en ACTIVAR-SESION-08.md; Glob de `**/PREGUNTAS-7B.md`
+> 18. `sed`/`grep` de VIDEO-JULIO.md:1171-1178, :1387-1392 y :929-936; `grep 'sitúen ese tramo'`; `grep` de la regla sobre rutas calculadas y `sed` de SELLO-RESPALDO-M1.md:380-395
+
+## Estado final
+
+Rama lista para la respuesta del consultor a la PARADA final, NO cerrada.
