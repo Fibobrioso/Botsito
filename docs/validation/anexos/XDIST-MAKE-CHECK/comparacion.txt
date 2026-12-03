@@ -8,6 +8,14 @@ referencia: la corrida en serie de F1 (sobre bd073350), 2026-12-03 12:44
 corrida 1, pytest -n 3 --dist=loadfile (pyproject.toml y uv.lock con pytest-xdist), 2026-12-03 13:09
   n3-1.xml: 3868 casos; {'passed': 3862, 'xfailed': 6}; diferencias 0 (faltan 0, sobran 0, cambian 0)
 
-diferencias en total: 0
+corridas 2 y 3 con -n 3: no se corrieron (PARADA por el criterio (c) tras la corrida 1; -n 3 NO
+CUMPLE, definitivo: respuesta del consultor a la PARADA, punto 1).
 
-corridas 2 y 3: no se corrieron (PARADA por el criterio (c) tras la corrida 1).
+segundo intento, pytest -n 2 --dist=loadfile (sobre d857dfc9), 2026-12-03, las tres contra la misma
+serie (salida del guion con los cinco junit a la vez):
+  serie.xml: 3868 casos; {'passed': 3862, 'xfailed': 6}
+  n3-1.xml: 3868 casos; {'passed': 3862, 'xfailed': 6}; diferencias 0 (faltan 0, sobran 0, cambian 0)
+  n2-1.xml: 3868 casos; {'passed': 3862, 'xfailed': 6}; diferencias 0 (faltan 0, sobran 0, cambian 0)
+  n2-2.xml: 3868 casos; {'passed': 3862, 'xfailed': 6}; diferencias 0 (faltan 0, sobran 0, cambian 0)
+  n2-3.xml: 3868 casos; {'passed': 3862, 'xfailed': 6}; diferencias 0 (faltan 0, sobran 0, cambian 0)
+  diferencias en total: 0

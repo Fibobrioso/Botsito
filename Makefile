@@ -6,7 +6,10 @@ export PYTHONHASHSEED = 0
 
 # El orden de `check` importa: `desellar` primero y `sellar` el ultimo, y `make` para en el primer
 # objetivo que falla, asi que el sello solo se escribe con todo en verde. Sin paralelismo: con
-# `-j`, `sellar` podria escribir el sello antes de que acabaran los tests.
+# `-j`, `sellar` podria escribir el sello antes de que acabaran los tests. El paralelismo va DENTRO
+# del paso `test`: pytest-xdist reparte los tests en 2 workers por fichero (`-n 2 --dist=loadfile`,
+# trabajo/xdist-make-check), el paso acaba cuando acaban todos y el sello se sigue escribiendo al
+# final, en `sellar`. En serie, la suite se corre con `uv run pytest`, sin `-n`.
 .NOTPARALLEL:
 
 sync:
@@ -48,7 +51,7 @@ contracts:
 	$(MEDIR) contracts -- lint-imports
 
 test:
-	$(MEDIR) test -- pytest
+	$(MEDIR) test -- pytest -n 2 --dist=loadfile
 
 state:
 	$(MEDIR) state -- botsito state check

@@ -308,6 +308,53 @@ Copiada tal cual:
 | 8 | F3, F4 y F5 con `-n 2`, si las tres cumplen | Pendiente |
 | 9 | Para la orden de cierre | Hecho: «Para la orden de cierre», abajo |
 
+## Los make check en serie posteriores a C2
+
+| make check | Commit | RAM libre antes | Tests | DURACION (línea entera) | PICO DE MEMORIA (línea entera) |
+|---|---|---|---|---|---|
+| el de la respuesta (punto 6) | `d857dfc9` | 1.731 MiB (89 % en uso), 14:17 | 3862 passed, 6 xfailed in 1424.62s | `DURACION de make check: 1545 s en total; por paso (s): test 1427, knowledge 113, types 1, state 1, contracts 1, contrato 0, desellar 0, sellar 0, config 0, lint 0` | PICO DE MEMORIA de make check: 581 MiB en \`test\` (suma de sus procesos, memoria comprometida, Windows; el mayor proceso, 557 MiB) |
+
+Un primer lanzamiento de este `make check`, a las 14:17, se paró a los pocos segundos (sin llegar al
+paso test) para corregir la hora de la fila de HOLDOUT, que decía 14:20 cuando se escribió antes; se
+relanzó con la fila corregida y estadiada.
+
+**Las líneas base, todas en serie y con el Makefile de `main`:** 1.497 s (C1), 1.526 s (fase 0),
+1.873 s (C2) y 1.545 s (la respuesta). La menor es **1.497 s**, y el tope de (a) es **0,70 × 1.497 =
+1.048 s**.
+
+## F2b · Las tres corridas con `-n 2 --dist=loadfile` (Makefile sin tocar)
+
+Antes de empezar, `serie.xml` seguía fuera del repo, donde lo dejó F1 (`ls -la` → 559.852 bytes, de
+las 13:06). **La serie de F1 sigue valiendo como referencia**: desde entonces la rama solo ha cambiado
+`pyproject.toml`, `uv.lock` y documentos, y la corrida 1 con `-n 3`, ya con xdist instalado, dio los
+mismos recuentos y 0 diferencias. Las dos formas con `-n 2` pasan la guardia (el JSON de cada una,
+antes de correr: exit 0).
+
+| Corrida | Hora | RAM libre antes | Tests | Segundos (pytest) | PICO DE MEMORIA (suma del árbol, Windows) | Mayor proceso | Diferencias con la serie | (d): `--dist=each` | `git status --ignored` antes / después / tras (d) |
+|---|---|---|---|---|---|---|---|---|---|
+| `-n 2` · 1 | 14:44 | 4.484 MiB (72 %) | 3862 passed, 6 xfailed | 914,85 | **908 MiB** | 680 MiB | 0 | 2/2 workers, 18 items, 36 passed | iguales (`cmp` → 0) |
+| `-n 2` · 2 | 15:00 | 5.093 MiB (68 %) | 3862 passed, 6 xfailed | 863,93 | **912 MiB** | 675 MiB | 0 | 2/2 workers, 18 items, 36 passed | iguales |
+| `-n 2` · 3 | 15:16 | 4.326 MiB (73 %) | 3862 passed, 6 xfailed | 808,62 | **910 MiB** | 675 MiB | 0 | 2/2 workers, 18 items, 36 passed | iguales |
+
+Las tres cumplen (b), (c) y (d): los mismos recuentos que la serie y 0 diferencias por nombre y estado
+(`anexos/XDIST-MAKE-CHECK/comparacion.txt`), el pico por debajo de 1.000 MiB en las tres, ninguna
+cortada, y la guarda del holdout en los dos workers (36 = 18 × 2). Por la respuesta a la PARADA,
+punto 8, sigue F3.
+
+## F3 · El Makefile
+
+La receta, literal y sin variable: `$(MEDIR) test -- pytest -n 2 --dist=loadfile` (`Makefile:54`). El
+comentario de `.NOTPARALLEL:` dice además que xdist reparte los tests dentro del paso test, que el
+sello se sigue escribiendo al final, en `sellar`, y que en serie se corre con `uv run pytest`, sin
+`-n` (`Makefile:7-13`). Nada más en el Makefile (`git diff Makefile`: esas dos cosas).
+
+**La 0.0, punto 8, medida con el Makefile cambiado** (el JSON g8, `make check > make-check.log 2>&1`):
+exit 2, «ejecutar `make check`: …Makefile no es el de `main`: sus recetas son codigo de la rama sin
+revisar», «Como reescribirlo: no se reescribe; lo lanza Aleks en su terminal con «!»». CIERTA.
+
+**C3**: el `make check` de este commit lo lanza Aleks con «!». Su DURACION y su PICO, contra (a) y (c),
+van en el commit siguiente.
+
 ## Para la orden de cierre (preparado, SIN aplicar)
 
 Se completa al terminar la rama (con el veredicto de `-n 2`). Lo que ya se sabe:
@@ -336,4 +383,5 @@ Se completa al terminar la rama (con el veredicto de `-n 2`). Lo que ya se sabe:
 
 ## Estado
 
-EN CURSO: respuesta a la PARADA aplicada (puntos 1 a 6); siguen F2b con `-n 2` y, si cumple, F3 a F5.
+EN CURSO: F2b cumple (tres corridas con `-n 2`); F3 escrita, a la espera del `make check` de C3, que
+lanza Aleks con «!». Siguen F4 y F5.
