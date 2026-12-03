@@ -16,6 +16,10 @@ rutas_permitidas:
   - tests/unit/test_laminas_svg.py
   - tests/unit/test_laminas_registro.py
   - docs/adr/0097-la-orden-cuyo-0-queda-del-lado-malo-espera.md  # solo el recuadro de correccion en «Impacto»
+  # ampliado por el consultor en su respuesta a la PARADA final (2026-12-03)
+  - docs/sesion-9/
+  - scripts/transcribir_sesion.py
+  - tests/unit/test_transcribir_sesion.py
 rutas_protegidas:
   - knowledge/
   - data/manifests/
@@ -23,7 +27,11 @@ rutas_protegidas:
   - docs/spec/
   - docs/sesion-7/
   - .claude/
-  - scripts/
+  # «scripts/» cambiado por estas cuatro (respuesta del consultor a la PARADA final, 2026-12-03)
+  - scripts/git-hooks/
+  - scripts/contrato_rama.py
+  - scripts/pico_memoria.py
+  - scripts/ficheros_con_ocultos.py
   - Makefile
   - pyproject.toml
   - uv.lock

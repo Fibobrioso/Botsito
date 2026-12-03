@@ -379,6 +379,11 @@ transcripción cruda, ningún fotograma, ninguna fecha reservada.
 5. **Los hallazgos del revisor y la fila de HOLDOUT de las 23:53** (a1): la primera fila del día no
    nombraba las lecturas de la transcripción filtrada de v12 y v13; entra una segunda fila del mismo
    día, antes de medianoche.
+6. **La salida de la corrida diaria (F2) se commitea con sus secciones de R y rentabilidad**, como
+   la de RECORRIDA-3: la orden del consultor la manda al anexo, y eso choca con la regla del encargo
+   de no commitear resultados de operación. Va a la PARADA final.
+7. **`para_clasificar_9.py` lleva sus rutas literales** por una negativa de la guardia (F2), la misma
+   salida que el punto 7 de la respuesta dio por válida.
 
 ## Comandos, tal como se ejecutaron (fase 0)
 
@@ -710,6 +715,121 @@ Empujada sin tocar la local: `git push origin trabajo/preparacion-sesion-9:refs/
 > 17. `grep` de B-10 en ACTIVAR-SESION-08.md; Glob de `**/PREGUNTAS-7B.md`
 > 18. `sed`/`grep` de VIDEO-JULIO.md:1171-1178, :1387-1392 y :929-936; `grep 'sitúen ese tramo'`; `grep` de la regla sobre rutas calculadas y `sed` de SELLO-RESPALDO-M1.md:380-395
 
-## Estado final
+## Estado al llegar a la PARADA final (2026-12-03, 00:35)
 
-Rama lista para la respuesta del consultor a la PARADA final, NO cerrada.
+Rama lista para la respuesta del consultor a la PARADA final, NO cerrada (commit 555cc9cc; CI run 47042970321, solo el fallo aceptado de state check).
+
+## Respuesta del consultor a la PARADA final (2026-12-03)
+
+Copiada tal cual (también al final del encargo):
+
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> RESPUESTA DEL CONSULTOR A LA PARADA FINAL de trabajo/preparacion-sesion-9 (2026-12-03). Empieza SOLO cuando hayas terminado el diagnóstico sin rama de esta noche (su RESUMEN entregado). Copia esta respuesta tal cual en el informe, en una sección «Respuesta del consultor a la PARADA final», y aplícala punto por punto. La rama sigue sin cerrar.
+>
+> PASO 0. git status limpio; estás en trabajo/preparacion-sesion-9 con HEAD 555cc9cc; ningún make check ni pytest corriendo. Mira la CI del run 47042970321 (gh run view suelto): si tiene otro fallo además de test_state_check_ok_on_real_repo, PARADA. Fila de HOLDOUT-EXPOSICIONES de hoy (2026-12-03) para esta rama, estadiada antes de la primera corrida o del primer make check de hoy, nombrando todo lo que corre abajo (la corrida del arnés, motor laminas y los make check calientan con el M1 de marzo y de junio).
+>
+> DECISIONES (una por punto de «Lo que necesito que decidas»):
+> 1. Salida (c): el 2026-07-07 07-11 es la lámina de A-43 y el 2026-07-13 07-11 lleva su lámina tal cual, con el freno de la cuenta dicho. Por qué: el 07-07 enseña la toma limpia con la cuenta que cuenta, y no hace falta tocar cli.py antes de R4.7. La cuenta diaria en motor laminas y motor decisiones queda para su rama de G.2. En «Para Aleks» del 07-13, una línea: en esa lámina el bot no abre por el límite de la cuenta simulada del mes, que no es una regla del trader; la pregunta es solo sobre lo de antes de las 7.
+> 2. Las técnicas, tres: S-1 A-35 con A-43 (la retoma, sobre 07-07 y 07-13), S-2 A-59 (sobre 2026-07-08 11-15) y S-3 A-58 (sobre una H4 real, con [07:28]-[07:35]). Bloque de días, el que propones: 07-07 07-11, 07-13 07-11, 07-08 11-15 y 07-06 07-11, que opera el trader; 04-27 11-15, solo lámina, para «qué ves como zona de control» (no se opera); y 01-22 11-15 de reserva. B-15 fuera (no pasa §3 b)) y a «Las que no caben». A-48: no es técnica. Si una de las láminas del bloque enseña una zona de control completamente validada, va como pregunta sobre esa lámina en el bloque de días; si no, a «Las que no caben». Lo dices en la PARADA final con la sesión.
+> 3. CORRECCIÓN A TU RECOMENDACIÓN. `motor arnes --simular` sobre toda la construcción y sin ningún --diagnostico-* ES la corrida que cuenta por ADR-0070 §3 (punto 3, y su NOTA del 2026-11-22): no es diagnóstico. No la lances. La corrida con la spec 19.1.6 va como diagnóstico de cuenta diaria, que no cuenta, no toca la línea base vigente (anexos/RECORRIDA-CONSTRUCCION-3/cuenta-por-mes.txt) y no lleva NOTA en ADR-0070. Además no se frena en julio desde el 10, que es donde se lee el pivote (ADR-0093 §6, su contingencia):
+>    `uv run botsito motor arnes --simular --diagnostico-cuenta-diaria --salida docs/validation/anexos/PREPARACION-SESION-9/diaria.txt`
+>    (el nombre final lo pone diagnostico.nombre_etiquetado; la carpeta ya existe). Una sola vez, en segundo plano, nunca a la par de un make check. Prohibido correr pivote_julio.py, techo_parejas.py o cualquier medida de R o de la meta sobre ella. Su línea de veredicto dirá «no» por ser diagnóstico: cópiala tal cual. Para el Marcador, en «Para la orden de cierre»: una fila con «— (solo diagnóstico)» en la corrida que cuenta, la diaria con sus dos cifras, «—» en Esperanza y en Operaciones de más.
+> 4. Mirador: no se abre ningún fotograma. Se reutiliza lo ya abierto y lo medido que listas en 0.6.
+> 5. La lista para clasificar, sin R, la hace esta rama sobre la corrida del punto 3: un guion nuevo en anexos/PREPARACION-SESION-9/ (para_clasificar_9.py) que no imprima R, PnL, lotes ni precios. Por fila: día, sesión, lado, instante, clase P de la diaria y, donde la haya, la regla que la decide según la bitácora de motor decisiones (data/preparacion-sesion-9/decisiones). Las filas que la cuenta por mes frena por RN-032 o RN-036 se marcan así. Al repo, solo la lista y su guion.
+> 6. A-58 se cita por el fichero y el instante, con la frase que Aleks confirmó (ACTIVAR-RESPUESTAS-2026-12-02.md:304), sin evidencia nueva. Comprueba antes que [07:28]-[07:35] no cae en ningún tramo no citable ni en cuarentena; si cae, esa cita no va y lo dices.
+> 7. La desviación 1 (la ruta literal en compuerta_9.py) es válida: es la salida aceptada en SELLO-RESPALDO-M1.md:385-386, declarada y sin esconder nada.
+>
+> CONTRATO, ampliado por el consultor para lo que sigue: añade a rutas_permitidas docs/sesion-9/, scripts/transcribir_sesion.py y tests/unit/test_transcribir_sesion.py; en rutas_protegidas cambia «scripts/» por «scripts/git-hooks/», «scripts/contrato_rama.py», «scripts/pico_memoria.py» y «scripts/ficheros_con_ocultos.py». Nada más cambia.
+>
+> FASES:
+> F2 · La corrida del punto 3 y la lista del punto 5. Commit propio.
+> F3 · docs/sesion-9/PREGUNTAS.md, en la forma de docs/sesion-7/PREGUNTAS-7B.md: un recuadro arriba («Se prepara; no se graba hasta R4.7»); «Qué se abrió (exposición)»; el bloque de días (Para Aleks: no va al PDF), con la regla de R4.6 (Aleks presente de principio a fin; las láminas desde su pantalla, nunca la carpeta ni el ZIP al trader; en orden, y el trader corrige cada una antes de ver la siguiente, recuadro de ADR-0093 §2); las tres técnicas con sus títulos «**S-n. …**», «Lo que nos has dicho» (solo citable, con su id o, en A-58, con el fichero y el instante), «Lo que todavía no sabemos», la pregunta cerrada con opciones y «otra, ¿cuál?», «Para precisar», «Para confirmar al final» y «Para Aleks» (de dónde sale, qué hace hoy el bot con fichero:línea, en qué valor cae cada opción, qué filas de la lista toca y, en S-1, la hipótesis del consultor: lo de antes de las 7 pudo ser para él una mecha y no una toma; la hipótesis va solo ahí, nunca en la pregunta); las preguntas sobre láminas del bloque («qué ves como zona de control» sobre 04-27 y, si sale, A-48); y «Las que no caben en las tres» (A-13, S-22, A-53, la reentrada con RN-019, B-10, B-15 y A-48 si no entra), con sus filas. Ninguna repregunta lo decidido (A-20, S-23 frente a A-46). Sin días ni fechas fuera de «Para Aleks».
+> F4 · La hoja 09 en scripts/transcribir_sesion.py: ORDEN_SESION_09 = ("S-1", "S-2", "S-3"), su entrada en HOJAS y en lo que case los códigos con el texto, y SESION_EN_CURSO = "09"; test_la_sesion_en_curso_es_la_09 sustituye a propósito a test_la_sesion_en_curso_es_la_08; un test que rompe a propósito (un código de la hoja que no está en PREGUNTAS.md). Las hojas 07 y 08 no cambian. Commit propio, junto con F3 si quieres ahorrar un make check.
+> F5 · Las láminas: `uv run botsito motor laminas --sesiones <las seis del bloque, en un orden barajado que eliges tú y no escribes en el repo> --salida C:\Users\USER\Desktop\laminas-sesion-9`, una sola llamada buena, sin ensayo (es el mismo comando que ya corrió en F1). En el informe, el comando con la lista sustituida por «<las sesiones de la 9, en el orden de clave.txt>»; los recuentos de láminas, solo por terminal. Si da LaminaError, PARADA sin otra llamada. Repite sobre esta corrida la medida de b1 y del LaminaError (deben dar 0).
+> F6 · Informe al día, «Para la orden de cierre» con la fila del Marcador del punto 3, la Next Action F y R4.6 (la sesión 9 preparada, sin grabar hasta R4.7), cada propuesta simulada contra test_project_state y test_hoja_de_ruta sobre copias. Push como fix/preparacion-sesion-9 y CI de Linux con su run (solo el fallo aceptado; si se cancela instalando ffmpeg, gh run rerun). Revisor con estos alcances: (1) que la corrida sea la del punto 3, con --diagnostico-cuenta-diaria, y que nada mida R sobre ella; (2) la lista sin R; (3) las preguntas: tres técnicas, ninguna sugiere la respuesta ni repregunta lo decidido, ninguna lleva días, cada cita literal y citable; (4) la hoja 09 casada con PREGUNTAS.md; (5) HOLDOUT-EXPOSICIONES de cada día.
+>
+> PARADA FINAL (no detiene la entrega): dónde están las láminas, para que Aleks me las suba en un ZIP sin clave.txt; si A-48 encontró su lámina; lo que no te convenza. «Rama lista para revisión, NO cerrada.»
+>
+> PARADAS DURANTE LA NOCHE (solo estas): la CI del paso 0 con otro fallo; un LaminaError; una corrida cortada por memoria (no se relanza); una negativa de la guardia a algo legítimo (el comando exacto en el informe para que lo lance Aleks con «!»; no se reescribe para que no lo vea); que algo pida tocar una ruta fuera del contrato ampliado.
+
+## Aplicación de la respuesta a la PARADA final
+
+**Paso 0** (2026-12-03, 01:25): `git status --short` vacío; rama `trabajo/preparacion-sesion-9`, HEAD
+555cc9cc; nada corriendo. La CI del run 47042970321 (`gh run view` suelto): `completed` /
+`failure` con un solo test, `test_state_check_ok_on_real_repo` (1 failed, 3761 passed): el fallo
+aceptado, no hay PARADA. La respuesta, copiada tal cual al final del encargo y arriba. El contrato,
+ampliado como dice el consultor (tres rutas permitidas más; `scripts/` cambiado por las cuatro rutas
+protegidas). Fila de HOLDOUT-EXPOSICIONES del 2026-12-03 de las 01:27, estadiada antes de la primera
+corrida: lo que corrió el diagnóstico sin rama de la noche (00:35 a 01:23) y lo de abajo.
+
+**Punto por punto:**
+1. Salida (c): hecho en F3 (`docs/sesion-9/PREGUNTAS.md`), con la línea de «Para Aleks» del 07-13.
+2. Las tres técnicas y el bloque de días: F3.
+3. La corrida: hecha (F2, abajo), la del diagnóstico de cuenta diaria, una vez; no se lanzó la que
+   cuenta. Nada de R ni de la meta sobre ella.
+4. Mirador: no se abre ningún fotograma (ninguno abierto en la rama).
+5. La lista: F2.
+6. La cita de A-58: F3.
+7. La desviación 1, válida: queda como está.
+
+### F2 · La corrida del punto 3 y la lista del punto 5
+
+**La corrida**, con la orden exacta del consultor, una vez, en segundo plano y sin ningún `make
+check` a la par:
+`uv run botsito motor arnes --simular --diagnostico-cuenta-diaria --salida docs/validation/anexos/PREPARACION-SESION-9/diaria.txt`
+→ «OK: informe del arnes en docs\validation\anexos\PREPARACION-SESION-9\diaria.DIAGNOSTICO.cuenta=diaria.txt»
+(el nombre lo puso `diagnostico.nombre_etiquetado`); «TIEMPO: 299.8 s; MEMORIA: pico del proceso de
+643.9 MiB». Conjunto: construcción (2026-01, 2026-04, 2026-07, 2026-08), 76 días, 104 sesiones con
+operaciones del trader, 198 operaciones del trader y 255 del bot puntuables.
+
+Su línea de veredicto, tal cual (línea 16 de la salida):
+
+> [DIAGNOSTICO-CUENTA-diaria] habilita medir el conjunto de medida (2026-05) (ADR-0070): no (opción fuera de la lista: --diagnostico-cuenta-diaria; cobertura 22.2 % por debajo de 70.0 %; precision 17.3 % por debajo de 60.0 %)
+
+Las dos cifras: **cobertura 44/198 (22,2 %)** y **precisión 44/255 (17,3 %)** (líneas 13-14). No se
+corrió `pivote_julio.py`, `techo_parejas.py` ni ninguna medida de R o de la meta sobre ella. No toca
+la línea base vigente (`anexos/RECORRIDA-CONSTRUCCION-3/cuenta-por-mes.txt`, intacta) ni lleva NOTA
+en ADR-0070.
+
+**La salida se commitea en el anexo**, como la del mismo diagnóstico de RECORRIDA-3
+(`anexos/RECORRIDA-CONSTRUCCION-3/diaria.DIAGNOSTICO.cuenta=diaria.txt`, en git): la orden del
+consultor la manda ahí. **Lleva, como aquella, las secciones que el arnés escribe siempre**: las
+posiciones con su R, la curva de equity y la rentabilidad de ADR-0092 (diagnóstico). Choca con la
+regla del encargo «en lo que se commitea, ningún resultado de operación (ni R, ni PnL)»: lo declaro
+(desviación 6) y va a «Lo que necesito que decidas» de la PARADA final, por si la quieres fuera del
+repo en el cierre. Sin fechas reservadas: solo los cuatro meses de construcción.
+
+**La lista para clasificar, sin R**: `anexos/PREPARACION-SESION-9/para_clasificar_9.py` →
+`lista-para-clasificar-9.txt` (435 filas, 104 sesiones con rn003). Clasifica la salida diaria con
+`patrones.py` de `anexos/RECORRIDA-CONSTRUCCION-2/` (cargado por su ruta, sin copiarlo: las reglas
+literales del consultor, T0 y P1 a P7, y la marca «posible M») y, por fila, da día, sesión, quién,
+lado, instante UTC, la clase de la diaria (con su detalle solo si no lleva cifras), si toca una hora
+perdida y, donde hay bitácora de `motor decisiones` (`data/preparacion-sesion-9/decisiones/`, la
+cuenta por mes con la spec 19.1.6, de 0.2: 20 días), las reglas que prohíben abrir en ese instante y
+las que bloquean la colocación en ese cierre; con RN-032 o RN-036 entre ellas, la fila lleva
+«FRENADA POR LA CUENTA POR MES». No imprime precios, entradas, R, PnL, lotes ni resultados.
+
+| mes | P1 | P2 | P3 | P4 | P5 | P6 | P7 | T0 | frenadas por la cuenta por mes (días con bitácora) |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-01 | 9 | 17 | 20 | 1 | 62 | 15 | 1 | 6 | 1 |
+| 2026-04 | 5 | 5 | 11 | 4 | 27 | 28 | 0 | 10 | 0 |
+| 2026-07 | 1 | 18 | 26 | 1 | 38 | 2 | 4 | 17 | 55 |
+| 2026-08 | 8 | 7 | 11 | 4 | 42 | 23 | 1 | 11 | 0 |
+| total | 23 | 47 | 68 | 10 | 169 | 68 | 6 | 44 | 56 |
+
+Las sesiones del bloque, en la lista: 2026-07-07 07-11, 6 filas (el trader, 3 P3 y 1 P2; el bot, 2
+P5); 2026-07-13 07-11, 2 (1 P3 del trader y 1 P5 del bot), **las dos frenadas por RN-032 con la
+cuenta por mes**; 2026-07-08 11-15, 1 (el P4 del trader, la compra del cierre de la espera);
+2026-07-06 07-11, 7 (el trader, 1 T0, 2 P2 y 1 P3; el bot, 3 P5); 2026-04-27 11-15, 3 (1 P2 y 1 P3
+del trader, 1 P5 del bot); 2026-01-22 11-15, 6 (2 P2 y 1 P3 del trader, 3 P5 del bot).
+
+**La guardia negó la primera versión de `para_clasificar_9.py`**: recorría con `glob` una carpeta que
+le llegaba por argumento («el codigo nombra la carpeta ., que contiene material protegido, y no se
+puede decidir que abrira dentro»). Su mensaje pide rutas literales; la versión commiteada lleva
+literales la salida, la carpeta y los 20 días con bitácora, que es la salida que el consultor dio
+por válida para `compuerta_9.py` (punto 7). Desviación 7.
+
+## Estado
+
+EN CURSO: aplicando la respuesta del consultor a la PARADA final (F2 hecha; faltan F3 a F6).

@@ -1,0 +1,448 @@
+# Para clasificar, sin R (trabajo/preparacion-sesion-9). Salida: diaria.DIAGNOSTICO.cuenta=diaria.txt; bitacoras (cuenta por mes, spec 19.1.6): 20 dias
+# 435 filas, 104 sesiones con rn003
+
+## Por fila
+dia | sesion | quien | lado | instante UTC | clase (diaria) | hora perdida | con la cuenta por mes: prohiben abrir en ese instante | bloquean la colocacion en ese cierre | marca
+2026-04-01 | 11-15 | trader | compra | 12:30:20 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-01 | 07-11 | bot | compra | 07:56:07 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-01 | 07-11 | bot | compra | 08:03:21 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-01 | 11-15 | bot | compra | 12:30:23 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-02 | 11-15 | bot | venta | 12:11:26 | P6 donde el trader no opero [en dia] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-02 | 11-15 | bot | venta | 12:54:03 | P6 donde el trader no opero [en dia] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-03 | 07-11 | trader | compra | 05:27:10 | P4 sin orden | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-03 | 11-15 | trader | compra | 11:43:35 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-03 | 11-15 | bot | compra | 09:53:59 | P5 de mas [mismo lado] | si | sin bitacora | sin bitacora | sin bitacora
+2026-04-03 | 11-15 | bot | compra | 11:43:37 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-03 | 11-15 | bot | compra | 12:41:05 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-06 | 07-11 | trader | compra | 06:34:15 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-06 | 07-11 | bot | compra | 08:57:01 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-06 | 11-15 | bot | compra | 10:01:59 | P6 donde el trader no opero [en sesion] | si | sin bitacora | sin bitacora | sin bitacora
+2026-04-07 | 07-11 | bot | compra | 05:50:13 | P6 donde el trader no opero [en dia] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-07 | 11-15 | bot | compra | 10:28:59 | P6 donde el trader no opero [en dia] | si | sin bitacora | sin bitacora | sin bitacora
+2026-04-08 | 07-11 | bot | compra | 07:15:28 | P6 donde el trader no opero [en dia] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-08 | 07-11 | bot | compra | 08:16:20 | P6 donde el trader no opero [en dia] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-08 | 11-15 | bot | compra | 12:26:09 | P6 donde el trader no opero [en dia] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-09 | 07-11 | trader | venta | 07:12:50 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-09 | 11-15 | trader | venta | 09:15:30 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-09 | 07-11 | bot | venta | 07:05:11 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-09 | 07-11 | bot | venta | 08:40:48 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-09 | 11-15 | bot | venta | 11:23:15 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-09 | 11-15 | bot | venta | 11:24:34 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-09 | 11-15 | bot | venta | 11:26:18 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-10 | 07-11 | trader | compra | 06:33:55 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-10 | 07-11 | trader | compra | 08:05:45 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-10 | 11-15 | bot | compra | 11:34:02 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-10 | 11-15 | bot | compra | 11:36:48 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-10 | 11-15 | bot | compra | 11:41:10 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-10 | 11-15 | bot | compra | 12:26:46 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-13 | 07-11 | trader | compra | 06:47:45 | P1 sesgo [sesgo bajista] | no | RN-005 [dispara], RN-009 [dispara] | RN-005 [dispara], RN-009 [dispara] | -
+2026-04-13 | 07-11 | trader | compra | 06:50:00 | P1 sesgo [sesgo bajista] | no | RN-005 [dispara], RN-009 [dispara] | RN-005 [dispara], RN-009 [dispara] | -
+2026-04-13 | 07-11 | trader | compra | 08:21:35 | P1 sesgo [sesgo bajista] | no | RN-005 [dispara], RN-009 [dispara] | RN-005 [dispara], RN-009 [dispara] | -
+2026-04-13 | 11-15 | trader | compra | 10:26:50 | P1 sesgo [sesgo bajista] | no | ninguna | ninguna | -
+2026-04-13 | 11-15 | trader | compra | 12:02:20 | P1 sesgo [sesgo bajista] | no | RN-005 [dispara], RN-009 [dispara] | RN-005 [dispara], RN-009 [dispara] | -
+2026-04-13 | 07-11 | bot | venta | 06:06:05 | P5 de mas [otro lado] | no | ninguna | ninguna | -
+2026-04-13 | 07-11 | bot | venta | 07:37:00 | P5 de mas [otro lado] | no | ninguna | ninguna | -
+2026-04-13 | 11-15 | bot | venta | 12:37:07 | P5 de mas [otro lado] | no | ninguna | ninguna | -
+2026-04-14 | 07-11 | trader | compra | 06:23:35 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-14 | 11-15 | trader | compra | 12:06:35 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-14 | 07-11 | bot | compra | 05:24:04 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-14 | 11-15 | bot | compra | 12:10:38 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-15 | 07-11 | bot | venta | 06:14:16 | P6 donde el trader no opero [en dia] | no | ninguna | ninguna | -
+2026-04-15 | 11-15 | bot | compra | 09:14:00 | P6 donde el trader no opero [en dia] | no | RN-009 [dispara] | ninguna | -
+2026-04-15 | 11-15 | bot | compra | 10:32:09 | P6 donde el trader no opero [en dia] | no | ninguna | ninguna | -
+2026-04-15 | 11-15 | bot | compra | 10:36:04 | P6 donde el trader no opero [en dia] | no | ninguna | ninguna | -
+2026-04-15 | 11-15 | bot | compra | 10:40:53 | P6 donde el trader no opero [en dia] | no | RN-009 [dispara] | ninguna | -
+2026-04-15 | 11-15 | bot | compra | 11:49:12 | P6 donde el trader no opero [en dia] | no | ninguna | ninguna | -
+2026-04-16 | 07-11 | trader | compra | 06:13:30 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-16 | 11-15 | trader | venta | 11:13:10 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-16 | 07-11 | bot | compra | 06:08:17 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-16 | 07-11 | bot | compra | 06:11:29 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-16 | 07-11 | bot | compra | 07:56:02 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-16 | 11-15 | bot | venta | 11:10:27 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-17 | 07-11 | trader | venta | 08:10:00 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-17 | 07-11 | trader | venta | 08:36:10 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-20 | 07-11 | bot | venta | 06:33:31 | P6 donde el trader no opero [en dia] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-20 | 11-15 | bot | venta | 09:54:40 | P6 donde el trader no opero [en dia] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-20 | 11-15 | bot | venta | 11:01:08 | P6 donde el trader no opero [en dia] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-20 | 11-15 | bot | venta | 11:04:16 | P6 donde el trader no opero [en dia] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-21 | 07-11 | trader | venta | 05:12:55 | P4 sin orden | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-21 | 11-15 | bot | venta | 11:09:28 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-22 | 07-11 | trader | venta | 08:02:15 | P3 otra zona [otra entrada] | si | sin bitacora | sin bitacora | sin bitacora
+2026-04-22 | 07-11 | trader | venta | 08:19:00 | P3 otra zona [otra entrada] | si | sin bitacora | sin bitacora | sin bitacora
+2026-04-22 | 07-11 | bot | venta | 05:15:02 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-22 | 07-11 | bot | venta | 07:45:59 | P5 de mas [mismo lado] | si | sin bitacora | sin bitacora | sin bitacora
+2026-04-23 | 07-11 | trader | venta | 05:30:00 | P3 otra zona [otra entrada] | si | sin bitacora | sin bitacora | sin bitacora
+2026-04-23 | 07-11 | trader | venta | 05:53:30 | P3 otra zona [otra entrada] | si | sin bitacora | sin bitacora | sin bitacora
+2026-04-23 | 07-11 | trader | venta | 06:49:35 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-23 | 07-11 | bot | venta | 06:55:12 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-24 | 07-11 | trader | venta | 06:44:30 | T0 pareja | no | ninguna | ninguna | -
+2026-04-24 | 11-15 | trader | venta | 11:06:25 | P4 sin orden | no | RN-009 [dispara] | RN-009 [dispara] | -
+2026-04-24 | 11-15 | trader | venta | 11:30:35 | P4 sin orden | no | RN-009 [dispara] | RN-009 [dispara] | -
+2026-04-24 | 07-11 | bot | venta | 05:43:18 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-04-24 | 07-11 | bot | venta | 08:01:31 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-04-24 | 07-11 | bot | venta | 08:22:57 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-04-27 | 11-15 | trader | compra | 11:45:35 | P2 entrada | no | RN-005 [dispara], RN-018 [dispara] | ninguna | -
+2026-04-27 | 11-15 | trader | compra | 12:00:00 | P3 otra zona [otra entrada] | no | RN-009 [dispara] | RN-009 [dispara] | -
+2026-04-27 | 07-11 | bot | compra | 06:04:52 | P6 donde el trader no opero [en sesion] | no | ninguna | ninguna | -
+2026-04-27 | 11-15 | bot | compra | 11:42:47 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-04-28 | 07-11 | trader | venta | 08:12:05 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-28 | 11-15 | bot | venta | 11:14:06 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-28 | 11-15 | bot | venta | 12:54:41 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-29 | 07-11 | trader | venta | 07:55:40 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-29 | 07-11 | trader | venta | 07:58:35 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-29 | 11-15 | trader | venta | 09:36:25 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-29 | 11-15 | trader | venta | 11:02:00 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-04-29 | 07-11 | bot | venta | 07:14:06 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-07-01 | 07-11 | trader | compra | 06:15:55 | P3 otra zona [otra entrada] | no | ninguna | ninguna | -
+2026-07-01 | 07-11 | trader | compra | 07:33:05 | P3 otra zona [otra entrada] | no | RN-009 [dispara] | RN-009 [dispara] | -
+2026-07-01 | 11-15 | trader | venta | 10:59:05 | P1 sesgo [sesgo alcista] | no | RN-005 [dispara], RN-009 [dispara] | RN-005 [dispara], RN-009 [dispara] | -
+2026-07-01 | 07-11 | bot | compra | 07:09:12 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-07-01 | 11-15 | bot | compra | 09:25:16 | P5 de mas [otro lado] | no | ninguna | ninguna | -
+2026-07-01 | 11-15 | bot | compra | 11:53:41 | P5 de mas [otro lado] | no | ninguna | ninguna | -
+2026-07-02 | 11-15 | trader | compra | 09:34:25 | P3 otra zona [otra entrada] | no | RN-009 [dispara] | RN-009 [dispara] | -
+2026-07-02 | 11-15 | trader | compra | 10:25:50 | P3 otra zona [otra entrada] | no | RN-009 [dispara] | RN-009 [dispara] | -
+2026-07-02 | 11-15 | trader | compra | 10:45:20 | P3 otra zona [otra entrada] | no | RN-009 [dispara] | RN-009 [dispara] | -
+2026-07-02 | 11-15 | trader | compra | 11:59:30 | T0 pareja | no | ninguna | ninguna | -
+2026-07-02 | 11-15 | trader | compra | 12:10:00 | P2 entrada | no | RN-001 [dispara], RN-009 [dispara], RN-016 [dispara] | RN-001 [dispara], RN-009 [dispara], RN-016 [dispara] | -
+2026-07-02 | 11-15 | trader | compra | 12:23:05 | P3 otra zona [otra entrada] | no | RN-001 [dispara], RN-009 [dispara], RN-016 [dispara] | RN-001 [dispara], RN-009 [dispara], RN-016 [dispara] | -
+2026-07-02 | 07-11 | bot | compra | 05:37:32 | P6 donde el trader no opero [en sesion] | no | ninguna | ninguna | -
+2026-07-02 | 07-11 | bot | compra | 05:40:20 | P6 donde el trader no opero [en sesion] | no | ninguna | ninguna | -
+2026-07-02 | 11-15 | bot | compra | 09:13:30 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-07-02 | 11-15 | bot | compra | 10:07:11 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-07-02 | 11-15 | bot | compra | 12:02:09 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-07-02 | 11-15 | bot | compra | 12:05:03 | P5 de mas [mismo lado] | no | RN-009 [dispara] | ninguna | -
+2026-07-03 | 07-11 | trader | compra | 07:24:00 | P2 entrada | no | RN-036 [dispara] | RN-036 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-03 | 07-11 | trader | compra | 07:43:00 | T0 pareja | no | RN-009 [dispara], RN-036 [dispara] | RN-009 [dispara], RN-036 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-03 | 11-15 | trader | compra | 10:02:00 | P3 otra zona [otra entrada] | no | RN-009 [dispara], RN-036 [dispara] | RN-009 [dispara], RN-036 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-03 | 07-11 | bot | compra | 06:02:06 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-07-03 | 07-11 | bot | compra | 06:03:31 | P5 de mas [mismo lado] | no | RN-036 [dispara] | RN-036 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-03 | 07-11 | bot | compra | 07:24:42 | P5 de mas [mismo lado] | no | RN-036 [dispara] | RN-036 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-03 | 07-11 | bot | compra | 07:35:41 | P5 de mas [mismo lado] | no | RN-036 [dispara] | RN-036 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-03 | 11-15 | bot | compra | 09:13:34 | P5 de mas [mismo lado] | no | RN-036 [dispara] | RN-036 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-06 | 07-11 | trader | compra | 06:22:05 | T0 pareja | no | RN-018 [dispara] | ninguna | -
+2026-07-06 | 07-11 | trader | compra | 06:29:45 | P2 entrada | no | RN-009 [dispara] | RN-009 [dispara] | -
+2026-07-06 | 07-11 | trader | compra | 06:33:55 | P2 entrada | no | RN-009 [dispara] | RN-009 [dispara] | -
+2026-07-06 | 07-11 | trader | compra | 08:51:10 | P3 otra zona [otra entrada] | no | RN-009 [dispara] | RN-009 [dispara] | -
+2026-07-06 | 11-15 | trader | compra | 10:11:25 | T0 pareja | no | RN-009 [dispara] | RN-009 [dispara] | -
+2026-07-06 | 07-11 | bot | compra | 05:12:11 | P5 de mas [mismo lado] | no | RN-009 [dispara] | ninguna | -
+2026-07-06 | 07-11 | bot | compra | 06:05:00 | P5 de mas [mismo lado] | no | RN-009 [dispara] | ninguna | -
+2026-07-06 | 07-11 | bot | compra | 08:15:37 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-07-07 | 07-11 | trader | compra | 05:02:50 | P3 otra zona [otra entrada] | no | ninguna | ninguna | -
+2026-07-07 | 07-11 | trader | compra | 05:17:40 | P3 otra zona [otra entrada] | no | ninguna | ninguna | -
+2026-07-07 | 07-11 | trader | compra | 05:50:00 | P3 otra zona [otra entrada] | no | ninguna | ninguna | -
+2026-07-07 | 07-11 | trader | compra | 06:14:00 | P2 entrada | no | ninguna | ninguna | -
+2026-07-07 | 11-15 | trader | compra | 10:01:35 | T0 pareja | no | ninguna | ninguna | -
+2026-07-07 | 11-15 | trader | compra | 10:08:05 | P2 entrada | no | RN-009 [dispara] | RN-009 [dispara] | -
+2026-07-07 | 11-15 | trader | compra | 11:51:25 | P7 entradas repetidas | no | RN-005 [dispara], RN-009 [dispara] | RN-005 [dispara], RN-009 [dispara] | -
+2026-07-07 | 11-15 | trader | compra | 11:57:35 | T0 pareja | no | ninguna | ninguna | -
+2026-07-07 | 07-11 | bot | compra | 06:15:29 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-07-07 | 07-11 | bot | compra | 08:00:23 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-07-08 | 07-11 | trader | compra | 07:19:15 | T0 pareja | no | ninguna | ninguna | -
+2026-07-08 | 11-15 | trader | compra | 11:43:35 | P4 sin orden | no | ninguna | ninguna | -
+2026-07-08 | 07-11 | bot | compra | 08:25:52 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-07-09 | 07-11 | trader | compra | 07:59:00 | P2 entrada | no | RN-009 [dispara] | RN-009 [dispara] | -
+2026-07-09 | 11-15 | trader | compra | 11:02:05 | P2 entrada | no | RN-009 [dispara], RN-018 [dispara] | ninguna | -
+2026-07-09 | 07-11 | bot | compra | 07:52:19 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-07-09 | 07-11 | bot | compra | 08:45:25 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-07-09 | 11-15 | bot | compra | 10:59:01 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-07-10 | 07-11 | trader | compra | 05:36:35 | T0 pareja | si | RN-009 [dispara] | RN-009 [dispara] | -
+2026-07-10 | 07-11 | trader | compra | 05:45:20 | P3 otra zona [misma entrada, otra hora] | si | RN-009 [dispara] | RN-009 [dispara] | -
+2026-07-10 | 07-11 | trader | compra | 07:10:50 | T0 pareja | no | ninguna | ninguna | -
+2026-07-10 | 07-11 | trader | compra | 07:17:40 | P7 entradas repetidas | no | RN-009 [dispara] | RN-009 [dispara] | -
+2026-07-10 | 07-11 | trader | compra | 07:50:15 | T0 pareja | no | ninguna | ninguna | -
+2026-07-10 | 07-11 | trader | compra | 08:01:25 | P2 entrada | no | RN-009 [dispara], RN-032 [dispara] | RN-009 [dispara], RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-10 | 07-11 | trader | compra | 08:28:15 | P3 otra zona [otra entrada] | no | RN-009 [dispara], RN-032 [dispara] | RN-009 [dispara], RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-10 | 07-11 | trader | compra | 08:42:50 | P3 otra zona [otra entrada] | no | RN-009 [dispara], RN-032 [dispara] | RN-009 [dispara], RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-10 | 11-15 | trader | venta | 10:55:30 | P7 entradas repetidas | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-10 | 11-15 | trader | venta | 10:56:25 | P7 entradas repetidas | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-10 | 11-15 | trader | venta | 10:58:40 | T0 pareja | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-10 | 07-11 | bot | compra | 07:10:01 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-07-10 | 07-11 | bot | compra | 07:59:02 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-07-13 | 07-11 | trader | venta | 05:17:55 | P3 otra zona [otra entrada] | no | RN-032 [dispara] | ninguna | FRENADA POR LA CUENTA POR MES
+2026-07-13 | 11-15 | trader | compra | 09:44:05 | P2 entrada | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-13 | 11-15 | trader | compra | 09:54:45 | P2 entrada | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-13 | 11-15 | trader | compra | 11:25:05 | P3 otra zona [otra entrada] | no | RN-005 [dispara], RN-032 [dispara] | RN-005 [dispara], RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-13 | 07-11 | bot | venta | 07:13:34 | P5 de mas [mismo lado] | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-13 | 11-15 | bot | compra | 09:02:14 | P5 de mas [mismo lado] | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-13 | 11-15 | bot | compra | 09:55:33 | P5 de mas [mismo lado] | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-13 | 11-15 | bot | compra | 10:38:30 | P5 de mas [mismo lado] | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-14 | 07-11 | trader | compra | 06:30:30 | T0 pareja | no | RN-009 [dispara], RN-032 [dispara] | RN-009 [dispara], RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-14 | 07-11 | trader | compra | 06:55:30 | T0 pareja | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-14 | 11-15 | trader | compra | 09:35:15 | P2 entrada | no | RN-009 [dispara], RN-032 [dispara] | RN-009 [dispara], RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-14 | 11-15 | trader | compra | 09:48:20 | P3 otra zona [otra entrada] | no | RN-009 [dispara], RN-032 [dispara] | RN-009 [dispara], RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-14 | 11-15 | trader | compra | 10:29:05 | P2 entrada | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-14 | 11-15 | trader | compra | 10:33:40 | T0 pareja | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-14 | 11-15 | trader | compra | 10:44:05 | P2 entrada | no | RN-009 [dispara], RN-032 [dispara] | RN-009 [dispara], RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-14 | 11-15 | trader | compra | 11:06:45 | P3 otra zona [otra entrada] | no | RN-009 [dispara], RN-032 [dispara] | RN-009 [dispara], RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-14 | 11-15 | bot | compra | 09:21:03 | P5 de mas [mismo lado] | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-14 | 11-15 | bot | compra | 09:26:44 | P5 de mas [mismo lado] | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-15 | 07-11 | trader | compra | 05:06:55 | T0 pareja | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-15 | 07-11 | trader | compra | 07:12:25 | P3 otra zona [otra entrada] | no | RN-009 [dispara], RN-032 [dispara] | RN-009 [dispara], RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-15 | 11-15 | trader | compra | 10:05:50 | P3 otra zona [otra entrada] | no | RN-009 [dispara], RN-032 [dispara] | RN-009 [dispara], RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-15 | 11-15 | trader | compra | 10:45:45 | P3 otra zona [otra entrada] | no | RN-009 [dispara], RN-032 [dispara] | RN-009 [dispara], RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-15 | 11-15 | trader | compra | 12:00:55 | P3 otra zona [otra entrada] | no | RN-005 [dispara], RN-032 [dispara] | RN-005 [dispara], RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-15 | 11-15 | trader | compra | 12:14:10 | P3 otra zona [otra entrada] | no | RN-009 [dispara], RN-032 [dispara] | RN-009 [dispara], RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-15 | 07-11 | bot | compra | 05:04:01 | P5 de mas [mismo lado] | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-15 | 07-11 | bot | compra | 05:16:10 | P5 de mas [mismo lado] | no | RN-009 [dispara], RN-032 [dispara] | RN-009 [dispara], RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-15 | 07-11 | bot | compra | 06:45:00 | P5 de mas [mismo lado] | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-15 | 11-15 | bot | compra | 09:40:54 | P5 de mas [mismo lado] | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-16 | 07-11 | trader | compra | 06:00:10 | T0 pareja | no | RN-009 [dispara], RN-032 [dispara] | RN-009 [dispara], RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-16 | 11-15 | trader | compra | 09:36:00 | P2 entrada | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-16 | 11-15 | trader | compra | 11:19:40 | P3 otra zona [misma entrada, otra hora] | si | RN-009 [dispara], RN-032 [dispara] | RN-009 [dispara], RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-16 | 11-15 | trader | compra | 11:55:40 | P3 otra zona [otra entrada] | si | RN-005 [dispara], RN-009 [dispara], RN-032 [dispara] | RN-005 [dispara], RN-009 [dispara], RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-16 | 11-15 | bot | compra | 09:35:57 | P5 de mas [mismo lado] | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-16 | 11-15 | bot | compra | 11:03:59 | P5 de mas [mismo lado] | si | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-16 | 11-15 | bot | compra | 12:40:41 | P5 de mas [mismo lado] | si | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-17 | 07-11 | trader | venta | 05:46:05 | T0 pareja | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-17 | 07-11 | trader | venta | 06:27:45 | P2 entrada | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-17 | 07-11 | trader | venta | 06:45:05 | P2 entrada | no | RN-009 [dispara], RN-032 [dispara] | RN-009 [dispara], RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-17 | 07-11 | trader | venta | 07:05:35 | P3 otra zona [otra entrada] | no | RN-009 [dispara], RN-032 [dispara] | RN-009 [dispara], RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-17 | 11-15 | trader | venta | 11:44:50 | P2 entrada | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-17 | 07-11 | bot | venta | 06:32:32 | P5 de mas [mismo lado] | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-07-17 | 11-15 | bot | venta | 11:49:48 | P5 de mas [mismo lado] | no | RN-032 [dispara] | RN-032 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-08-03 | 07-11 | trader | venta | 06:03:05 | P1 sesgo [sesgo alcista] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-03 | 07-11 | trader | venta | 06:07:40 | P1 sesgo [sesgo alcista] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-03 | 11-15 | trader | venta | 09:46:15 | P1 sesgo [sesgo alcista] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-03 | 11-15 | trader | venta | 09:52:50 | P1 sesgo [sesgo alcista] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-03 | 11-15 | trader | venta | 12:03:25 | P1 sesgo [sesgo alcista] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-03 | 11-15 | trader | venta | 12:10:55 | P1 sesgo [sesgo alcista] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-03 | 07-11 | bot | compra | 06:46:25 | P5 de mas [otro lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-03 | 07-11 | bot | compra | 07:09:30 | P5 de mas [otro lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-03 | 11-15 | bot | compra | 10:20:00 | P5 de mas [otro lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-04 | 11-15 | trader | venta | 11:34:50 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-04 | 11-15 | bot | venta | 10:54:04 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-05 | 07-11 | bot | compra | 06:24:06 | P6 donde el trader no opero [en dia] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-05 | 11-15 | bot | compra | 12:47:25 | P6 donde el trader no opero [en dia] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-06 | 07-11 | trader | venta | 06:07:25 | P1 sesgo [sesgo alcista] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-06 | 07-11 | bot | compra | 06:40:01 | P5 de mas [otro lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-06 | 11-15 | bot | venta | 10:34:53 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-07 | 07-11 | trader | venta | 05:14:55 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-07 | 11-15 | trader | venta | 11:47:55 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-07 | 11-15 | trader | venta | 12:09:10 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-07 | 11-15 | trader | venta | 12:14:55 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-07 | 07-11 | bot | venta | 05:17:16 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-07 | 07-11 | bot | venta | 08:47:41 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-07 | 11-15 | bot | venta | 09:03:41 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-07 | 11-15 | bot | venta | 10:01:15 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-07 | 11-15 | bot | venta | 11:06:26 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-07 | 11-15 | bot | venta | 11:42:13 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-10 | 11-15 | trader | compra | 11:57:15 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-10 | 11-15 | trader | compra | 12:38:45 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-10 | 11-15 | bot | compra | 09:39:10 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-10 | 11-15 | bot | compra | 09:42:02 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-10 | 11-15 | bot | compra | 11:16:11 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-11 | 07-11 | trader | compra | 08:08:55 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-11 | 07-11 | bot | compra | 05:57:13 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-11 | 07-11 | bot | compra | 07:52:35 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-11 | 11-15 | bot | compra | 12:31:40 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-12 | 07-11 | trader | compra | 05:25:20 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-12 | 07-11 | bot | compra | 08:08:10 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-12 | 11-15 | bot | compra | 09:58:21 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-12 | 11-15 | bot | compra | 10:53:14 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-13 | 07-11 | trader | venta | 07:33:55 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-13 | 07-11 | trader | venta | 07:49:40 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-13 | 07-11 | bot | venta | 08:51:21 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-14 | 07-11 | trader | compra | 06:30:10 | P4 sin orden | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-17 | 07-11 | trader | compra | 05:17:15 | P4 sin orden | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-17 | 11-15 | bot | compra | 10:12:19 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-17 | 11-15 | bot | compra | 10:42:34 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-17 | 11-15 | bot | compra | 11:24:59 | P6 donde el trader no opero [en sesion] | si | sin bitacora | sin bitacora | sin bitacora
+2026-08-18 | 07-11 | bot | venta | 05:51:15 | P6 donde el trader no opero [en dia] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-18 | 07-11 | bot | venta | 07:08:15 | P6 donde el trader no opero [en dia] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-18 | 07-11 | bot | venta | 07:11:38 | P6 donde el trader no opero [en dia] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-18 | 07-11 | bot | venta | 07:32:00 | P6 donde el trader no opero [en dia] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-18 | 11-15 | bot | venta | 09:36:18 | P6 donde el trader no opero [en dia] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-18 | 11-15 | bot | venta | 09:40:20 | P6 donde el trader no opero [en dia] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-18 | 11-15 | bot | venta | 12:10:07 | P6 donde el trader no opero [en dia] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-19 | 11-15 | trader | compra | 09:03:00 | P4 sin orden | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-19 | 11-15 | trader | compra | 11:46:15 | P4 sin orden | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-20 | 07-11 | trader | compra | 05:47:10 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-20 | 11-15 | trader | compra | 11:00:00 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-20 | 11-15 | trader | compra | 11:49:10 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-20 | 07-11 | bot | compra | 05:38:15 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-20 | 11-15 | bot | compra | 10:50:01 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-21 | 07-11 | trader | compra | 05:32:55 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-21 | 11-15 | trader | compra | 11:56:10 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-21 | 07-11 | bot | compra | 07:49:14 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-21 | 07-11 | bot | compra | 07:51:12 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-21 | 11-15 | bot | compra | 11:37:05 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-21 | 11-15 | bot | compra | 12:21:03 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-24 | 11-15 | trader | venta | 11:29:50 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-24 | 11-15 | bot | venta | 12:31:22 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-25 | 07-11 | trader | venta | 06:16:30 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-25 | 07-11 | trader | venta | 06:37:00 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-25 | 07-11 | trader | venta | 08:48:30 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-25 | 11-15 | trader | venta | 11:55:00 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-25 | 07-11 | bot | venta | 06:21:07 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-25 | 07-11 | bot | venta | 07:23:47 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-25 | 07-11 | bot | venta | 08:31:03 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-25 | 07-11 | bot | venta | 08:32:02 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-25 | 11-15 | bot | venta | 11:54:00 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-25 | 11-15 | bot | venta | 12:53:10 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-26 | 07-11 | trader | venta | 05:49:25 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-26 | 07-11 | trader | venta | 07:03:00 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-26 | 07-11 | trader | venta | 08:31:15 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-26 | 11-15 | trader | compra | 11:26:30 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-26 | 07-11 | bot | venta | 05:42:54 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-26 | 07-11 | bot | venta | 05:44:11 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-26 | 07-11 | bot | venta | 07:07:02 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-26 | 11-15 | bot | compra | 10:31:00 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-27 | 07-11 | trader | venta | 08:04:45 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-27 | 07-11 | trader | venta | 08:12:25 | P7 entradas repetidas | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-27 | 11-15 | trader | venta | 12:13:40 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-27 | 07-11 | bot | venta | 05:16:01 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-28 | 11-15 | trader | venta | 10:42:10 | P1 sesgo [sesgo alcista] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-28 | 07-11 | bot | compra | 05:02:31 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-28 | 07-11 | bot | compra | 05:05:06 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-28 | 07-11 | bot | compra | 05:07:28 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-28 | 07-11 | bot | compra | 05:52:52 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-28 | 07-11 | bot | compra | 07:29:21 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-28 | 07-11 | bot | compra | 07:30:01 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-28 | 11-15 | bot | compra | 09:41:13 | P5 de mas [otro lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-28 | 11-15 | bot | compra | 09:43:54 | P5 de mas [otro lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-28 | 11-15 | bot | compra | 11:54:50 | P5 de mas [otro lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-28 | 11-15 | bot | compra | 11:56:12 | P5 de mas [otro lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-31 | 07-11 | trader | compra | 06:30:15 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-31 | 07-11 | trader | compra | 06:58:10 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-31 | 07-11 | bot | compra | 05:40:41 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-31 | 07-11 | bot | compra | 06:32:27 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-08-31 | 11-15 | bot | compra | 12:41:16 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-02 | 07-11 | trader | compra | 07:38:25 | P1 sesgo [sesgo insuficiente] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-02 | 07-11 | trader | compra | 08:34:25 | P1 sesgo [sesgo insuficiente] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-02 | 11-15 | trader | venta | 12:12:20 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-02 | 11-15 | trader | venta | 12:20:20 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-02 | 11-15 | trader | venta | 12:45:20 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-02 | 11-15 | trader | venta | 13:21:50 | P7 entradas repetidas | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-02 | 11-15 | trader | venta | 13:28:15 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-02 | 11-15 | bot | venta | 12:12:26 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-05 | 07-11 | trader | venta | 06:25:05 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-05 | 07-11 | trader | venta | 06:48:25 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-05 | 07-11 | trader | venta | 07:00:05 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-05 | 07-11 | trader | venta | 08:33:50 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-05 | 11-15 | trader | venta | 10:57:45 | P2 entrada | si | sin bitacora | sin bitacora | sin bitacora
+2026-01-05 | 11-15 | trader | venta | 11:04:15 | P2 entrada | si | sin bitacora | sin bitacora | sin bitacora
+2026-01-05 | 07-11 | bot | venta | 08:33:08 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-05 | 07-11 | bot | venta | 09:28:17 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-05 | 11-15 | bot | venta | 10:21:59 | P5 de mas [mismo lado] | si | sin bitacora | sin bitacora | sin bitacora
+2026-01-05 | 11-15 | bot | venta | 10:23:59 | P5 de mas [mismo lado] | si | sin bitacora | sin bitacora | sin bitacora
+2026-01-05 | 11-15 | bot | venta | 10:55:59 | P5 de mas [mismo lado] | si | sin bitacora | sin bitacora | sin bitacora
+2026-01-06 | 07-11 | trader | compra | 09:22:00 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-06 | 07-11 | bot | compra | 07:26:51 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-06 | 07-11 | bot | compra | 07:27:34 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-06 | 07-11 | bot | compra | 08:02:05 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-06 | 11-15 | bot | venta | 12:19:29 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-06 | 11-15 | bot | venta | 13:43:00 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-06 | 11-15 | bot | venta | 13:44:30 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-07 | 07-11 | trader | venta | 06:34:15 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-07 | 07-11 | bot | venta | 06:39:03 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-07 | 07-11 | bot | venta | 06:55:07 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-07 | 07-11 | bot | venta | 06:57:57 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-07 | 11-15 | bot | venta | 10:03:27 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-07 | 11-15 | bot | venta | 13:00:00 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-08 | 07-11 | trader | compra | 08:21:25 | P1 sesgo [sesgo bajista] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-08 | 07-11 | trader | compra | 08:28:15 | P1 sesgo [sesgo bajista] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-08 | 07-11 | trader | compra | 08:58:55 | P1 sesgo [sesgo bajista] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-08 | 11-15 | trader | venta | 13:29:05 | P4 sin orden | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-09 | 07-11 | trader | venta | 09:07:50 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-09 | 07-11 | bot | venta | 08:04:03 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-09 | 11-15 | bot | venta | 13:38:25 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-12 | 11-15 | trader | compra | 13:03:45 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-12 | 11-15 | bot | compra | 10:27:27 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-13 | 07-11 | trader | venta | 07:42:25 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-13 | 11-15 | trader | compra | 11:12:20 | T0 pareja | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-13 | 11-15 | trader | compra | 12:45:15 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-13 | 11-15 | trader | compra | 13:14:55 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-13 | 07-11 | bot | venta | 07:35:42 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-13 | 07-11 | bot | venta | 07:36:00 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-13 | 07-11 | bot | venta | 07:44:43 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-13 | 07-11 | bot | venta | 08:02:25 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-13 | 07-11 | bot | venta | 09:06:56 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-13 | 07-11 | bot | venta | 09:35:09 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-13 | 07-11 | bot | venta | 09:37:02 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-13 | 11-15 | bot | compra | 12:44:54 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-13 | 11-15 | bot | compra | 13:21:52 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-14 | 07-11 | trader | compra | 06:03:15 | P1 sesgo [sesgo bajista] | si | sin bitacora | sin bitacora | sin bitacora
+2026-01-14 | 07-11 | bot | venta | 07:05:59 | P5 de mas [otro lado] | si | sin bitacora | sin bitacora | sin bitacora
+2026-01-14 | 07-11 | bot | venta | 08:07:19 | P5 de mas [otro lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-14 | 07-11 | bot | venta | 09:41:37 | P5 de mas [otro lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-14 | 11-15 | bot | venta | 10:33:11 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-14 | 11-15 | bot | venta | 10:34:31 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-14 | 11-15 | bot | venta | 10:55:51 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-14 | 11-15 | bot | venta | 13:03:02 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-15 | 07-11 | trader | venta | 08:42:10 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-15 | 07-11 | bot | venta | 06:12:00 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-15 | 07-11 | bot | venta | 07:07:43 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-15 | 07-11 | bot | venta | 08:30:20 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-15 | 11-15 | bot | venta | 10:36:44 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-16 | 07-11 | trader | venta | 07:20:15 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-16 | 07-11 | bot | venta | 09:27:42 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-16 | 11-15 | bot | venta | 10:38:17 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-16 | 11-15 | bot | venta | 11:25:34 | P6 donde el trader no opero [en sesion] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-19 | 07-11 | trader | compra | 08:32:40 | P3 otra zona [otra entrada] | no | RN-009 [dispara] | RN-009 [dispara] | -
+2026-01-19 | 11-15 | trader | venta | 10:15:50 | P1 sesgo [sesgo alcista] | no | ninguna | ninguna | -
+2026-01-19 | 11-15 | trader | venta | 13:25:05 | P1 sesgo [sesgo alcista] | no | RN-005 [dispara], RN-009 [dispara] | RN-005 [dispara], RN-009 [dispara] | -
+2026-01-19 | 11-15 | trader | venta | 13:36:00 | P1 sesgo [sesgo alcista] | no | RN-005 [dispara], RN-009 [dispara] | RN-005 [dispara], RN-009 [dispara] | -
+2026-01-19 | 07-11 | bot | compra | 06:48:30 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-01-19 | 07-11 | bot | compra | 07:49:14 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-01-19 | 07-11 | bot | compra | 08:16:01 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-01-19 | 07-11 | bot | compra | 09:23:08 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-01-19 | 11-15 | bot | compra | 10:37:32 | P5 de mas [otro lado] | no | ninguna | ninguna | -
+2026-01-19 | 11-15 | bot | compra | 10:50:52 | P5 de mas [otro lado] | no | RN-009 [dispara] | ninguna | -
+2026-01-20 | 11-15 | trader | compra | 13:32:20 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-20 | 11-15 | bot | compra | 12:59:00 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-20 | 11-15 | bot | compra | 13:00:11 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-20 | 11-15 | bot | compra | 13:31:00 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-21 | 07-11 | trader | venta | 06:56:45 | P2 entrada | no | RN-009 [dispara] | RN-009 [dispara] | -
+2026-01-21 | 07-11 | trader | venta | 09:32:10 | P3 otra zona [otra entrada] | no | RN-005 [dispara] | RN-005 [dispara] | -
+2026-01-21 | 11-15 | trader | venta | 11:55:35 | P3 otra zona [otra entrada] | no | RN-009 [dispara] | RN-009 [dispara] | -
+2026-01-21 | 07-11 | bot | venta | 06:46:24 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-01-21 | 11-15 | bot | venta | 11:31:16 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-01-21 | 11-15 | bot | venta | 12:18:20 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-01-21 | 11-15 | bot | venta | 12:25:09 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-01-21 | 11-15 | bot | venta | 13:58:06 | P5 de mas [mismo lado] | no | RN-036 [dispara] | RN-036 [dispara] | FRENADA POR LA CUENTA POR MES
+2026-01-22 | 11-15 | trader | venta | 11:13:50 | P2 entrada | no | ninguna | ninguna | -
+2026-01-22 | 11-15 | trader | venta | 11:51:30 | P2 entrada | no | RN-009 [dispara] | RN-009 [dispara] | -
+2026-01-22 | 11-15 | trader | venta | 12:27:45 | P3 otra zona [otra entrada] | no | RN-009 [dispara] | RN-009 [dispara] | -
+2026-01-22 | 07-11 | bot | venta | 06:35:32 | P6 donde el trader no opero [en sesion] | no | ninguna | ninguna | -
+2026-01-22 | 07-11 | bot | venta | 07:28:14 | P6 donde el trader no opero [en sesion] | no | ninguna | ninguna | -
+2026-01-22 | 11-15 | bot | venta | 11:16:04 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-01-22 | 11-15 | bot | venta | 11:36:15 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-01-22 | 11-15 | bot | venta | 11:43:08 | P5 de mas [mismo lado] | no | ninguna | ninguna | -
+2026-01-23 | 07-11 | trader | compra | 07:00:05 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-23 | 07-11 | trader | compra | 07:31:15 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-23 | 07-11 | trader | compra | 08:23:00 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-23 | 11-15 | trader | venta | 11:52:10 | P3 otra zona [otra entrada] | si | sin bitacora | sin bitacora | sin bitacora
+2026-01-23 | 11-15 | trader | venta | 12:55:35 | P3 otra zona [otra entrada] | si | sin bitacora | sin bitacora | sin bitacora
+2026-01-23 | 07-11 | bot | compra | 06:53:22 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-23 | 07-11 | bot | compra | 06:55:52 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-23 | 11-15 | bot | venta | 11:03:59 | P5 de mas [mismo lado] | si | sin bitacora | sin bitacora | sin bitacora
+2026-01-26 | 07-11 | trader | compra | 08:01:30 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-26 | 07-11 | bot | compra | 07:49:56 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-27 | 07-11 | trader | compra | 08:42:50 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-27 | 07-11 | trader | compra | 08:45:45 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-27 | 07-11 | bot | compra | 06:33:03 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-27 | 07-11 | bot | compra | 07:04:55 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-27 | 07-11 | bot | compra | 08:07:11 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-28 | 07-11 | trader | compra | 07:54:45 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-28 | 07-11 | bot | compra | 07:54:45 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-28 | 07-11 | bot | compra | 08:55:32 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-29 | 07-11 | trader | compra | 07:50:05 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-29 | 07-11 | trader | compra | 08:59:50 | P3 otra zona [misma entrada, otra hora] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-29 | 11-15 | trader | venta | 13:01:15 | P2 entrada | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-29 | 07-11 | bot | compra | 08:42:23 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-29 | 07-11 | bot | compra | 08:44:44 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-29 | 11-15 | bot | venta | 12:54:12 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-29 | 11-15 | bot | venta | 12:55:00 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-30 | 07-11 | trader | venta | 08:08:25 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-30 | 11-15 | trader | venta | 11:21:05 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-30 | 11-15 | trader | venta | 12:04:10 | P3 otra zona [otra entrada] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-30 | 07-11 | bot | venta | 07:35:25 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+2026-01-30 | 11-15 | bot | venta | 10:54:26 | P5 de mas [mismo lado] | no | sin bitacora | sin bitacora | sin bitacora
+
+## Recuento por mes (clases de la diaria) y filas frenadas por la cuenta por mes
+mes | P1 sesgo | P2 entrada | P3 otra zona | P4 sin orden | P5 de mas | P6 donde el trader no opero | P7 entradas repetidas | T0 pareja | frenadas por la cuenta por mes (dias con bitacora)
+2026-01 | 9 | 17 | 20 | 1 | 62 | 15 | 1 | 6 | 1
+2026-04 | 5 | 5 | 11 | 4 | 27 | 28 | 0 | 10 | 0
+2026-07 | 1 | 18 | 26 | 1 | 38 | 2 | 4 | 17 | 55
+2026-08 | 8 | 7 | 11 | 4 | 42 | 23 | 1 | 11 | 0
+total | 23 | 47 | 68 | 10 | 169 | 68 | 6 | 44 | 56
