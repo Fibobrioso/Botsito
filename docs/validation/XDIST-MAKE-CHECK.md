@@ -109,9 +109,13 @@ estadiada. La RAM libre, la de antes de lanzarlo.
 |---|---|---|---|---|---|
 | C1, la apertura | `8379ff0d` | 2.883 MiB (82 % en uso), 11:49 | 3862 passed, 6 xfailed in 1374.90s | `DURACION de make check: 1497 s en total; por paso (s): test 1376, knowledge 116, state 1, types 1, lint 1, contracts 0, contrato 0, sellar 0, config 0, desellar 0` | PICO DE MEMORIA de make check: 579 MiB en \`test\` (suma de sus procesos, memoria comprometida, Windows; el mayor proceso, 556 MiB) |
 | la fase 0 | `bd073350` | 2.984 MiB (81 %), 12:18 | 3862 passed, 6 xfailed in 1400.08s | `DURACION de make check: 1526 s en total; por paso (s): test 1402, knowledge 119, types 2, state 1, lint 1, contracts 0, contrato 0, sellar 0, config 0, desellar 0` | PICO DE MEMORIA de make check: 581 MiB en \`test\` (suma de sus procesos, memoria comprometida, Windows; el mayor proceso, 559 MiB) |
+| C2 (`pyproject.toml` y `uv.lock` con xdist; Makefile de `main`) | `544f0f77` | 2.931 MiB (81 %), 13:26 | 3862 passed, 6 xfailed in 1659.23s | `DURACION de make check: 1873 s en total; por paso (s): test 1661, knowledge 204, state 2, types 2, lint 1, contracts 1, sellar 1, config 1, contrato 0, desellar 0` | PICO DE MEMORIA de make check: 576 MiB en \`test\` (suma de sus procesos, memoria comprometida, Windows; el mayor proceso, 554 MiB) |
 
-El de C2 (este commit) no puede citarse en su propio informe: va en el mensaje a Aleks y en el
-informe del commit siguiente.
+La de C2 entra en el commit siguiente (no podía citarse en el suyo). Lo que tardó de más C2 (test
+1.661 s y knowledge 204 s, frente a 1.376-1.402 y 116-119) queda **sin explicar, medido con la laptop
+en uso** (respuesta a la PARADA, punto 3); no se investiga aquí. El make check del commit de la
+respuesta (punto 6) y los que sigan con el Makefile de `main` se añaden a esta tabla en el commit que
+les siga.
 
 ## F1 · La corrida en serie
 
@@ -167,6 +171,11 @@ toca el Makefile (F3) y no lanza nada más. Este commit es C2 (`pyproject.toml` 
 
 ## El criterio, a la PARADA
 
+> **Veredicto del primer intento, `-n 3` (respuesta del consultor a la PARADA, punto 1): NO CUMPLE,
+> y es definitivo.** El pico de la corrida 1 (1.057 MiB) pasa del tope escrito antes de medir (1.000
+> MiB); no se corren la 2 ni la 3 con `-n 3`, porque el criterio pide cada corrida y no cambiarían el
+> veredicto. El segundo y último intento, con `-n 2` y el mismo criterio, va en F2b.
+
 | Criterio | Estado | Cifra |
 |---|---|---|
 | (a) duración ≤ 0,70 × el menor total de las líneas base | SIN MEDIR (no hubo `make check` con xdist) | líneas base: 1.497 s y 1.526 s (C2 aparte); el tope sería 0,70 × 1.497 = 1.048 s. Para orientar, no como medida: el paso test de la corrida 1 duró 727 s, frente a 1.376-1.404 s en serie (0,52), y `knowledge` tarda unos 116-119 s |
@@ -184,6 +193,18 @@ toca el Makefile (F3) y no lanza nada más. Este commit es C2 (`pyproject.toml` 
    primera, porque el criterio manda parar y `make check` no sella con `pyproject.toml` y `uv.lock`
    cambiados sin estadiar. Su `make check` sigue en serie (el Makefile no cambia): es la tercera línea
    base.
+4. **Las dos wheels de `grimp` en `uv.lock`** se quedan (respuesta a la PARADA, punto 4). Son las dos
+   líneas del diff de `uv.lock` frente a `main` que no son de `pytest-xdist` ni de `execnet`, dentro de
+   la lista `wheels` del paquete `grimp` 3.16:
+   ```
+   +    { url = "https://files.pythonhosted.org/packages/02/ed/a610e125d26dd4009a07d0926f597a7d2a7910ec376e1af63b8132aedf63/grimp-3.16-cp314-cp314-macosx_10_12_x86_64.whl", hash = "sha256:effd08231942…", … },
+   +    { url = "https://files.pythonhosted.org/packages/71/13/7a6474d44b6815f30d6aa7862c464976ebf2c40b88f6abc1ecd65f5bd87c/grimp-3.16-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:c98876370f8d88…", … },
+   ```
+   (`git diff main -- uv.lock`, recortadas en el hash). Las demás líneas añadidas son los paquetes
+   `execnet` 2.1.2 y `pytest-xdist` 3.8.0 y sus dos referencias en `botsito`. La CI de Linux, con `uv sync
+   --locked`, es la que confirma que el lock es coherente (F5).
+5. **N = 2 en vez de N = 3** (respuesta a la PARADA, punto 2): lo decide el consultor, y enmienda el
+   OBJETIVO del encargo y su «N = 3 queda decidido aquí». El criterio no cambia.
 
 ## Lo que negó la guardia
 
@@ -214,6 +235,105 @@ toca el Makefile (F3) y no lanza nada más. Este commit es C2 (`pyproject.toml` 
    (a) si el diagnóstico corrió en el repo real: es la regla de ADR-0021 §4, y esta rama ya toca el
    fichero.
 
+## Respuesta del consultor a la PARADA (2026-12-03, criterio (c))
+
+Copiada tal cual:
+
+> Modelo: Opus 5.5 · Esfuerzo: medio
+>
+> Respuesta del consultor a la PARADA de trabajo/xdist-make-check (2026-12-03, criterio (c)). Cópiala tal cual al final del encargo y en el informe, y aplícala punto por punto (skill fase-cero).
+>
+> 0. LO QUE ACEPTO
+> La fase 0 (0 FALSAS; los MATIZ 9, 11 y 16), las tres desviaciones del informe y lo que negó la guardia. La PARADA es correcta: paraste donde mandaba el criterio.
+>
+> 1. XDIST CON -n 3: NO CUMPLE, Y ES DEFINITIVO
+> El pico de la corrida 1 (1.057 MiB) pasa del tope escrito antes de medir (1.000 MiB). El tope no se mueve después de ver la cifra, y no se corren la 2 ni la 3 con -n 3: el criterio pide cada corrida, así que no cambiarían el veredicto. El informe lo deja como NO CUMPLE, con sus cifras, en el commit del punto 6.
+>
+> 2. SEGUNDO Y ÚLTIMO INTENTO: -n 2, CON EL MISMO CRITERIO
+> Lo decido yo, y esto enmienda el OBJETIVO del encargo y su «N = 3 queda decidido aquí». Declaro lo que ya he visto al decidirlo: la corrida 1 con -n 3 (727 s, 1.057 MiB, 0 diferencias, la guarda en los tres workers) y las cifras del diagnóstico del 2026-12-02 que cita el encargo (-n 2, 795 s en un clon, sin pico apuntado). Cambia el candidato y nada más: (a), (b), (c), (d) y (e) quedan como están escritos, con el tope de 1.000 MiB y el 0,70, leyendo «-n 2» donde (b) y (d) dicen «-n 3». No habrá tercer intento en esta rama: si -n 2 no cumple cualquiera de los cinco, PARADA con las cifras y xdist no entra en make check.
+> Las PARADAS del encargo valen igual, con el diagnóstico en serie del fichero que falle.
+>
+> 3. LÍNEAS BASE
+> Cuentan todos los make check en serie de la rama, los que ya hay (1.497 s en C1, 1.526 s en la fase 0 y 1.873 s en C2) y cualquier otro que se lance con el Makefile de main, empezando por el del punto 6. El criterio (a) se compara con el MENOR; hoy el tope sería 0,70 × 1.497 = 1.048 s, y baja si alguno sale más corto. La línea DURACION y la línea PICO de C2 entran en el informe en el commit del punto 6; las de cada make check posterior, en el commit que le siga. Lo que tardó de más C2 queda como «sin explicar, medido con la laptop en uso»; no se investiga aquí.
+>
+> 4. LAS DOS WHEELS DE grimp EN uv.lock
+> Se quedan. Dilo en el informe como desviación, con las líneas del diff de uv.lock que no son de pytest-xdist ni de execnet. La CI de Linux, con uv sync --locked, es la que confirma que el lock es coherente.
+>
+> 5. LA EXPOSICIÓN SIN FILA DEL DIAGNÓSTICO DEL 2026-12-02, Y LA FILA DE HOY
+> Va en esta rama, en una fila nueva de HOLDOUT-EXPOSICIONES.md, dentro de la tabla, con la fecha de HOY en la primera columna y la rama entera, sin editar ninguna fila anterior. Dos apartados:
+> (1) «Escrita tarde para el 2026-12-02, desviación de ADR-0021 §4». La fila de las 01:27 del 2026-12-03 declara el diagnóstico de la noche (de 00:35 a 01:23), no este.
+> - Qué declarar: lo que diga DIAGNOSTICO-MAKE-CHECK-XDIST.md si sigue en el scratchpad de aquella sesión: qué corrió en el repo real y qué en un clon, cuántas veces, y si el clon tenía data/. Léelo y decláralo por recuento, sin fechas.
+> - Si el informe ya no está: declara lo que yo cité de él el 2026-12-02 y que no lo tienes a la vista: el paso test en serie, una vez, en el repo real (1.425 s), y corridas en serie y con -n 2, -n 3 y -n 4 en un clon. En el repo real, el paso test lee lo mismo que cualquier make check: el M1 de marzo en test_visor.py y test_preparar_a35.py, y el calentamiento de marzo y junio.
+> - Quién: la sesión de Claude Code de aquel día, con el encargo de diagnóstico del consultor. No quema ninguna partición: solo velas para calentar.
+> (2) Lo que corre hoy por esta respuesta, si la fila de hoy de la rama no lo nombra ya: el make check del punto 6, las tres corridas con -n 2, las tres comprobaciones de la guarda y los make check de C3 y C4, por recuento (marzo y junio, como velas para calentar).
+> Si algo de esto pasa de la medianoche, antes de cualquier corrida o make check del día nuevo va su fila con esa fecha y la rama entera: los pytest sueltos no los vigila ninguna guardia, así que depende de ti.
+> Es un error mío y va a la fila de ERRORES-RECURRENTES del cierre: encargué un diagnóstico sin rama que corre la suite y no pedí su fila del día. Lección: un diagnóstico sin rama que corra tests o el motor nombra en su propio encargo la fila de HOLDOUT que deja y la rama que la escribe.
+>
+> 6. EL COMMIT DE ESTA RESPUESTA
+> Antes de correr nada: esta respuesta al final del encargo y en el informe, el NO CUMPLE de -n 3 del punto 1, la línea de C2, la desviación de grimp y la fila del punto 5, estadiados, con make check lanzado por la sesión (el Makefile sigue siendo el de main).
+>
+> 7. F2b · LAS TRES CORRIDAS CON -n 2 (Makefile sin tocar)
+> - Antes de empezar, comprueba que serie.xml sigue fuera del repo, donde lo dejó F1. Si no está, PARADA.
+> - Tres corridas «uv run python scripts/pico_memoria.py ejecutar -- pytest -n 2 --dist=loadfile --junitxml=<fuera del repo>/n2-<k>.xml», una detrás de otra, cada una con los segundos, el pico, la RAM libre antes y git status --porcelain --ignored antes y después. Con la laptop en uso normal, como todo.
+> - Después de cada una, «uv run pytest -n 2 --dist=each tests/unit/test_guarda_holdout.py -v -p no:cacheprovider» (la forma que ya usaste; esperado, 36 = 18 × 2).
+> - La comparación de cada una con serie.xml, por nombre y estado. La serie de F1 sigue valiendo: desde entonces la rama solo ha cambiado pyproject.toml, uv.lock y documentos, y la corrida 1 con -n 3, ya con xdist instalado, dio los mismos recuentos y 0 diferencias; dilo así en el informe.
+> - Si una corrida no cumple (b), (c) o (d), PARADA en esa corrida, sin correr las siguientes.
+> - Si la guardia negara alguna de estas formas con -n 2, PARADA.
+>
+> 8. SI LAS TRES CUMPLEN: F3, F4 Y F5 DEL ENCARGO, CON -n 2
+> - F3: la receta, literal y sin variable: «$(MEDIR) test -- pytest -n 2 --dist=loadfile», y el comentario de .NOTPARALLEL como dice el encargo. C3 con make check lanzado por Aleks con «!».
+> - F4: la entrada de DECISIONES-DE-PROCESO.md dice que N = 2 se eligió después de ver fallar -n 3 por el tope de memoria (1.057 MiB) y conociendo los 795 s del diagnóstico; las cifras de -n 4 y de -n auto se citan como del diagnóstico del 2026-12-02 y de ENTORNO-CODE.md, no como de esta rama. El informe lleva los dos intentos, cada uno con su tabla y su veredicto. C4, también lanzado por Aleks con «!».
+> - F5, igual que en el encargo.
+> - (a) y (c) se miran en cada make check con xdist (C3, C4 y los que haya).
+>
+> 9. PARA LA ORDEN DE CIERRE (añade a la sección del informe, sin tocarlo en la rama)
+> - Lo que encontró tu auditor: la frase de G.2 sobre la RAM cambia junto a la de G.4; G.4 no se cierra con esta rama, solo su parte de xdist; X-05 de AUDITORIA-PROFUNDA-2026-11.md queda contestada con las cifras de esta rama (se cita, no se edita); la propuesta de deuda del M1 de marzo amplía la línea que ya existe.
+> - El resumen del diagnóstico de la noche que me llegó decía 19 ficheros que lanzan git; son 42 (0.0, 16, y la propia fila de las 01:27 del 2026-12-03): la rama de limpieza parte de 42.
+> - Mis dos imprecisiones que señaló tu auditor (RUMBO §6 sin su enmienda del 2026-11-24, y la regla del 2026-10-21 sin «o el clasificador»), a la fila de ERRORES-RECURRENTES.
+>
+> Al terminar: «Rama lista para revisión, NO cerrada», o PARADA con las cifras.
+
+### Aplicación, punto por punto
+
+| # | Punto | Estado |
+|---|---|---|
+| 0 | Lo aceptado | Sin cambios |
+| 1 | `-n 3`: NO CUMPLE, definitivo | Hecho: recuadro en «El criterio, a la PARADA» |
+| 2 | Segundo y último intento con `-n 2`, mismo criterio | En F2b, abajo; desviación 5 |
+| 3 | Líneas base: todas las de la rama en serie; C2 sin explicar | Hecho: la fila de C2 en la tabla de make check, con su nota |
+| 4 | Las wheels de `grimp` se quedan, como desviación con sus líneas | Hecho: desviación 4 |
+| 5 | La fila de HOLDOUT de hoy, con lo escrito tarde del 2026-12-02 y lo de hoy | Hecho: fila nueva del 2026-12-03 en `HOLDOUT-EXPOSICIONES.md`, sin tocar ninguna anterior. `DIAGNOSTICO-MAKE-CHECK-XDIST.md` sigue en el scratchpad de aquella sesión y se declara lo que dice |
+| 6 | Este commit, con su `make check` en serie | Este commit |
+| 7 | F2b, tres corridas con `-n 2` | Tras este commit |
+| 8 | F3, F4 y F5 con `-n 2`, si las tres cumplen | Pendiente |
+| 9 | Para la orden de cierre | Hecho: «Para la orden de cierre», abajo |
+
+## Para la orden de cierre (preparado, SIN aplicar)
+
+Se completa al terminar la rama (con el veredicto de `-n 2`). Lo que ya se sabe:
+
+- **Hoja de ruta.** G.4: xdist medido, con la cifra y el veredicto de cada intento; **G.4 no se cierra
+  con esta rama**, solo su parte de xdist (su «Hecho cuando» abarca los huecos de ENTORNO-CODE §0.c,
+  `HOJA-DE-RUTA.md:860-869`). **La frase de G.2 sobre la RAM** (`HOJA-DE-RUTA.md:815-817`, «la decisión
+  de `pytest-xdist` (G.4) necesita la RAM de la máquina, que dará Aleks») cambia junto a la de G.4: la
+  RAM la midió esta rama (0.0, 17). G.1, tres notas de guardia para su rama: añadir `--dist` a
+  `PYTEST_CON_VALOR`; que el mensaje de la negativa proponga la forma con «=»; y que
+  «`pico_memoria.py ejecutar --`» no analiza los argumentos de pytest. La de `cerrar-rama` (quién lanza
+  los `make check` cuando la rama cambia el Makefile) **ya está en G.1** (`HOJA-DE-RUTA.md:796-798`):
+  va como pendiente que ya existe, no como nota nueva.
+- **X-05 de `docs/validation/AUDITORIA-PROFUNDA-2026-11.md`** (`:1279`, «Que a 16 GB el pico o el reaper
+  lo hagan inviable») queda contestada con las cifras de esta rama; se cita, no se edita.
+- **El recuento de la noche:** el resumen del diagnóstico de la noche que llegó al consultor decía 19
+  ficheros que lanzan git; son 42 (0.0, 16, y la fila de las 01:27 del 2026-12-03): la rama de limpieza
+  parte de 42.
+- **Propuestas de deuda para PROJECT_STATE** (redactadas al terminar, con su recuento de bytes): la del
+  M1 de marzo **amplía la línea que ya existe** en Technical Debt, no añade otra.
+- **ERRORES-RECURRENTES**, errores del consultor: (1) encargó un diagnóstico sin rama que corre la
+  suite y no pidió su fila de HOLDOUT del día (respuesta a la PARADA, punto 5; lección: un diagnóstico
+  sin rama que corra tests o el motor nombra en su propio encargo la fila de HOLDOUT que deja y la rama
+  que la escribe); (2) RUMBO §6 citado sin su enmienda del 2026-11-24; (3) la regla del 2026-10-21 citada
+  sin «o el clasificador». La 0.0: 19 afirmaciones, 0 FALSAS.
+
 ## Estado
 
-PARADA tras la corrida 1 de F2 (criterio (c)): espero tu respuesta. Rama NO lista para revisión.
+EN CURSO: respuesta a la PARADA aplicada (puntos 1 a 6); siguen F2b con `-n 2` y, si cumple, F3 a F5.
