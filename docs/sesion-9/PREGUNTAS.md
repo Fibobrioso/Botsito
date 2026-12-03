@@ -66,7 +66,7 @@ Las filas, de la lista para clasificar de esta rama sobre el diagnóstico de cue
 | 1 | 2026-07-07, 07-11 | opera | S-1 | 6 (4 / 2) | sí |
 | 2 | 2026-07-13, 07-11 | opera | S-1 | 2 (1 / 1), las dos frenadas por la cuenta por mes | sí |
 | 3 | 2026-07-08, 11-15 | opera | S-2 | 1 (1 / 0) | sí |
-| 4 | 2026-07-06, 07-11 | opera | S-3 (su panel de 4 horas) y, si Aleks la ve validada, A-48 (§2b) | 7 (4 / 3) | sí |
+| 4 | 2026-07-06, 07-11 | opera | S-3 (su panel de 4 horas) | 7 (4 / 3) | sí |
 | 5 | 2026-04-27, 11-15 | **no opera: solo la lámina** | «qué ves como zona de control» (§2b) | 3 (2 / 1) | no (la operó en la 7b) |
 | reserva | 2026-01-22, 11-15 | opera, si falta una | — | 6 (3 / 3) | sí |
 
@@ -263,21 +263,7 @@ qué liquidez de M15 vale para entrar; S-2, si la orden se pone o espera; S-3, e
 - **Qué ves como zona de control** (ACTIVAR-SESION-08.md:726-727; F4 de esa rama, punto 7): sobre las
   láminas del 2026-04-27 de 11 a 15, que el trader no opera, «En esta lámina, ¿qué ves como zona de
   control?». No pregunta cuántas puede haber (A-20, RESUELTA).
-- **A-48** (`orden_stop_punto`, `caja_bloque`; la zona de control completamente validada que pidió el
-  trader, RESPUESTAS-TRADER-2026-12-01.md:343). Medido en F5 (informe de la rama): en el bloque, dos
-  láminas del 2026-07-06 de 07 a 11, las de corte en el cierre de las 07:10 y de las 08:04 (Aleks las
-  encuentra en la clave por su corte), dibujan **una** zona de control que el bot cuenta y admite
-  (coloca la orden). Son las candidatas. Que esté «completamente validada» como la pide el trader no
-  lo dice ninguna medida: **Aleks la mira antes de la sesión**. Si la ve así, tras corregir esas
-  láminas, con dos posibles 0 rotulados en la lámina por Aleks, A (el último pivote de M1 antes de la
-  orden) y B (el de la vela de la toma), como en la 7b (PREGUNTAS-7B.md, S-3): «En esta lámina, ¿dónde
-  pones tu 0?
-  - (a) en A;
-  - (b) en B;
-  - (c) en otro sitio, ¿cuál?»
-  (a) → `orden_stop_punto` = `ultimo_pivote_m1` (lo de hoy); (b) → `referencia_de_la_toma`
-  (`parametros.yaml:762`). Si no, A-48 va a §3 (B-7). No pregunta cuántas zonas de control puede haber
-  (A-20, RESUELTA).
+- A-48 no va aquí: queda en §3 (B-7), por la respuesta del consultor a la segunda PARADA final, punto 1.
 
 ## 3. Las que no caben en las tres (Para Aleks: no van al PDF)
 
@@ -292,4 +278,4 @@ lista de esta rama, según se diga. Ninguna repregunta lo decidido.
 | B-4 | La reentrada (ADR-0083 D1, con RN-019, que no dispara nunca): «Después de un stop, ¿vuelves a entrar en el mismo punto? ¿Cuántas veces, y con qué caja?» | ACTIVAR-SESION-08.md:733-734; PROJECT_STATE.md (Technical Debt, RN-019) | P7 de la línea base: 2 / 3 |
 | B-5 | B-10 de la 7b: si la toma de la mañana vale por la tarde con el mismo sesgo (solo la toma; S-23 frente a A-46 ya está decidido, sin REOPEN) | `docs/sesion-7/PREGUNTAS-7B.md:366`; ACTIVAR-SESION-08.md:691-693 | — |
 | B-6 | B-15: en la sesión de las 11 del 2026-07-01, por qué vende con el rango alcista. Fuera: su día no pasa la compuerta (§3 b), el día anterior no es de construcción) | ACTIVAR-SESION-08.md:748; PREPARACION-SESION-9.md, 0.5 | 3 / — (PREGUNTAS-7B.md:371) |
-| B-7 | A-48, si Aleks no ve completamente validada la zona de control de las dos láminas candidatas del 2026-07-06 (§2b): «¿dónde pones aquí tu 0?» | ACTIVAR-SESION-08.md:740-745; RESPUESTAS-TRADER-2026-12-01.md:343 | P2 de la línea base: 8 / 34 |
+| B-7 | A-48: «¿dónde pones aquí tu 0?», sobre una lámina con la zona de control completamente validada que pidió el trader. Para Aleks: no va en la sesión 9; en las dos láminas candidatas del 2026-07-06 de 07 a 11 (cortes de las 07:10 y 08:04) la zona de control aparece como un marcador pequeño sin rótulo, y así no se le puede enseñar al trader como «completamente validada» (respuesta del consultor a la segunda PARADA final, punto 1) | ACTIVAR-SESION-08.md:740-745; RESPUESTAS-TRADER-2026-12-01.md:343 | P2 de la línea base: 8 / 34 |

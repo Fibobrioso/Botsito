@@ -129,3 +129,47 @@ Dada por Aleks (consultor) el 2026-12-03, tras el RESUMEN del diagnóstico sin r
 > PARADA FINAL (no detiene la entrega): dónde están las láminas, para que Aleks me las suba en un ZIP sin clave.txt; si A-48 encontró su lámina; lo que no te convenza. «Rama lista para revisión, NO cerrada.»
 >
 > PARADAS DURANTE LA NOCHE (solo estas): la CI del paso 0 con otro fallo; un LaminaError; una corrida cortada por memoria (no se relanza); una negativa de la guardia a algo legítimo (el comando exacto en el informe para que lo lance Aleks con «!»; no se reescribe para que no lo vea); que algo pida tocar una ruta fuera del contrato ampliado.
+
+## Respuesta del consultor a la segunda PARADA final (2026-12-03)
+
+Copiada tal cual (el mensaje entero, con la orden de cierre de Aleks, que se ejecuta aparte con
+`cerrar-rama`):
+
+> Modelo: Opus 5.5 · Esfuerzo: medio
+>
+> RESPUESTA DEL CONSULTOR A LA SEGUNDA PARADA FINAL de trabajo/preparacion-sesion-9 (2026-12-03) Y ORDEN DE CIERRE DE ALEKS.
+>
+> PASO 0. git status limpio; rama trabajo/preparacion-sesion-9 en 3bfe00a; nada corriendo. La CI de 3bfe00a es el run 47066568695, con solo el fallo aceptado (lo comprobaste tú). Si hoy no es 2026-12-03, fila nueva de HOLDOUT-EXPOSICIONES para esta rama antes del primer make check del día.
+>
+> PARTE 1 · LA RESPUESTA. Cópiala tal cual en el informe, en una sección «Respuesta del consultor a la segunda PARADA final (2026-12-03)», y commitéala sola antes del cierre:
+> 0. Las láminas: revisadas por el consultor a escala (ZIP sin clave.txt). La espera del 2026-07-08 11-15 se ve bien; la del 2026-07-07 07-11 enseña A-43 limpio; la del 2026-07-13 07-11, con el freno, como se decidió.
+> 1. A-48: (b). En las dos láminas candidatas del 2026-07-06 07-11 (cortes de las 07:10 y 08:04), la zona de control aparece como un marcador pequeño sin rótulo, y así no se le puede enseñar al trader como «completamente validada». En docs/sesion-9/PREGUNTAS.md, A-48 sale de §2b y queda en B-7 de §3, sin condición, con esa razón en «Para Aleks». Los códigos S-1 a S-3 no cambian.
+> 2. Las técnicas, dentro del bloque y cada una tras su sesión: (a), como está. Cumple ADR-0093 §2, y S-1 y S-2 existen por el día real.
+> 3. La salida diaria se queda en el anexo, con sus secciones de R de diagnóstico: (a), por el precedente de anexos/RECORRIDA-CONSTRUCCION-3/ y porque para_clasificar_9.py la necesita. La regla «ni R ni PnL» del encargo chocaba con la salida que el propio encargo mandaba al anexo: error de redacción del consultor.
+> 4. La lista mezcla las dos corridas, con la marca: (a). Las bitácoras de la diaria, en la rama de G.2.
+> 5. Las fechas de ids y nombres de fichero: (a) en PREGUNTAS.md. El PDF lo hace el consultor, y allí la fuente de cada cita va en el idioma del trader, sin ids, como en la 7a y la 7b. Nada que cambiar.
+> 6. para_clasificar_9.py con rutas literales: (a), válida.
+> 7. La frase de 07:28: (a), la de ACTIVAR-RESPUESTAS-2026-12-02.md:443. Citar :304 (la del ASR) fue un error del consultor; va a ERRORES-RECURRENTES.
+> Ese commit con su make check sellado; push a fix/preparacion-sesion-9; dime su run de CI (solo el fallo aceptado).
+>
+> PARTE 2 · ORDEN DE CIERRE. Aleks la da con este mensaje. La ejecutas con la skill cerrar-rama cuando escriba /cerrar-rama trabajo/preparacion-sesion-9 solo en una línea.
+> - Tag: stable/F39y-preparacion-sesion-9.
+> - La rama lleva 7 commits antes del chore(cierre): eb9a93f, 3e81d73, 555cc9c, b91d356, 311138b, 3bfe00a y el de la PARTE 1. Compruébalo con git log main..HEAD; si no son 7, dilo antes de seguir.
+> - En el commit chore(cierre), que solo toca contrato, HISTORIA, ERRORES-RECURRENTES, PROJECT_STATE y HOJA-DE-RUTA:
+>   · sale contrato.yaml;
+>   · entra en HISTORIA el registro del cierre, con stable/F39y-preparacion-sesion-9^{commit} en lugar del sha, como el de activar-respuestas: los commits de la rama con su sha y de qué trata cada uno; todos los runs de CI (47037570369 sobre 3e81d73a, 47042970321 sobre 555cc9cc, 47059296751 sobre 311138be, 47066568695 sobre 3bfe00a y el de la PARTE 1, todos con solo el fallo aceptado); una línea «Next Action:» con el cambio de la F (su texto anterior queda literal en el Archivo 93); la hoja de ruta; las filas de HOLDOUT; y el revisor;
+>   · Next Action F: se sustituye ENTERA por el texto del recuadro de F6 de «Para la orden de cierre» del informe, AÑADIENDO, detrás de «(ADR-0100: enero y julio de 2024)», esto: «; su D0, el recuadro de Aleks con las dos reglas de enero en ADR-0100 §2 (RESPUESTAS-TRADER-2026-12-01.md)». No sale ninguna entrada como HECHA: la F sigue viva. Comprueba que PROJECT_STATE queda por debajo de 25.000 bytes;
+>   · HOJA-DE-RUTA.md: la fila del Marcador «| 2026-12-03 | PREPARACION-SESION-9.md | — (solo diagnóstico) | 22.2 / 17.3 | — | — |» tras la del 2026-11-22, y el Estado de R4.6, los dos tal cual el recuadro de F6;
+>   · ERRORES-RECURRENTES.md, la fila de esta rama en las cuatro columnas de la tabla, como las últimas:
+>     - Revisor (opus, dos pasadas): 2026-12-02, eje (a) 1 bloquea, 0 importa, 2 menor; eje (b) 0 bloquea, 3 importa, 1 menor. 2026-12-03, eje (a) 0 bloquea, 1 importa, 1 menor; eje (b) 2 bloquea, 3 importa, 4 menor. Todo arreglado.
+>     - Lo que vio el consultor y no el revisor (importa): la recomendación 3 de la primera PARADA final llamaba «diagnóstico» a `motor arnes --simular` sobre toda la construcción sin --diagnostico-*, que es la corrida que cuenta por ADR-0070 §3. Lección para el revisor: toda propuesta de corrida del arnés se contrasta con la lista cerrada de ADR-0070 §3.
+>     - Lista 0.0: 14 afirmaciones, 10 CIERTA, 4 MATIZ (7, 9, 10, 11), 0 FALSA. Es la cuarta y última rama de la serie decidida el 2026-11-29: las cuatro con 0 FALSAS.
+>     - Errores del consultor que llegaron a Claude Code: 2. (1) En la respuesta a la primera PARADA final, punto 6, citó ACTIVAR-RESPUESTAS-2026-12-02.md:304 (la del ASR) en lugar de :443 (la confirmada por Aleks); lo cazó el revisor (b1). Lección: una cita de un audio del trader se toma de la versión confirmada por Aleks, nunca de «Lo que dice la filtrada». (2) El encargo prohibía commitear R o PnL y en la misma rama mandaba al anexo una salida del arnés que los lleva (desviación 6). Lección: una prohibición del encargo se contrasta con las salidas que el propio encargo pide. Al margen, dos imprecisiones del encargo declaradas como desviaciones 2 y 3: «ninguna corrida del arnés sobre toda la construcción», cuando motor laminas siempre la hace, y no pedir la lista para clasificar que R4.6 asigna a la rama que prepara.
+>   · la fila de exposiciones ya está dentro de la rama (2026-12-02 y 2026-12-03); si los make check del cierre caen otro día, fila nueva antes del primero, que nombre la rama.
+> - Después, el ritual de RITUAL.md: merge, tag, commit de estado que solo reemplaza Current Branch, Current Feature, Stable Main State y Last Stable Commit (la Next Action ya cambió en el chore), make check sellado, push atómico de main y el tag (Aleks confirma con «1. Yes»), CI de main en verde, y borrar la rama local y fix/preparacion-sesion-9.
+> - Informe final: sha de main, tag, run de la CI de main y su resultado, ramas que quedan, tamaño de PROJECT_STATE y Tests Currently Passing.
+
+**Aplicado (PARTE 1)**: A-48 sale de §2b de `docs/sesion-9/PREGUNTAS.md` y queda en B-7 de §3, sin
+condición, con la razón del punto 1 en su columna; la fila 4 del bloque (§1) deja de nombrar A-48. Los
+códigos S-1 a S-3 no cambian. Lo demás (puntos 0 y 2 a 7), sin cambios. Commit propio, con su make
+check.
