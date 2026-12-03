@@ -16,7 +16,7 @@ trabajo/preparacion-sesion-9 EN CURSO (F, R4.6): fase 0 de la sesión 9 y las es
 73b5e705 · merge trabajo/activar-respuestas-2026-12-02: el vídeo y las notas del trader del 2026-12-02 (A-43 a no_cuenta) y los pagos de G.2, deuda y FTMO · tag stable/F39x-activar-respuestas
 
 ## Tests Currently Passing
-2257 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2263 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 
@@ -152,7 +152,6 @@ Una linea por deuda ABIERTA; texto entero y criterio de salida: `docs/state/READ
 - No existe el comando que mida F26 sobre una partición: la puerta protege solo `kit kappa --incluir-holdout`, y el arnés y la ingesta excluyen lo oculto. Dueño: la rama del comando de medida, que nace abriendo una sola partición (ADR-0096 §4).
 - El libro de septiembre no está en libros.yaml: no se lee, ni por la puerta, sin su declaración (ADR-0039). Dueño: la rama que vaya a leer septiembre.
 - El día quemado de holdout-2 no está en retirados.yaml (lo excluyen HOLDOUT-EXPOSICIONES, «Lo que esto obliga», 4, y PREREGISTRO.md) y casos_medidos lo cuenta. Dueño: la rama que dé uso a holdout-2 lo retira antes (ADR-0096 §2).
-- `motor laminas` no dibuja las esperas de ADR-0097 (ACTIVAR-SESION-08.md). Dueño: la rama que genere las láminas de la sesión siguiente.
 - Tests que no miran el estado en los días sin ticks (`test_sello_respaldo`; ACTIVAR-SESION-08.md, F2). Dueño: la rama que vuelva a tocar el respaldo M1 o test_sello_respaldo.
 
 ## Reglas vivas

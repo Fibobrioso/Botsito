@@ -262,6 +262,27 @@ class Vivo(ConFreno):
         return self._foto(self._dias[CLAVE], self.cierre_vivo, f.colocadas, f.movidas, ())
 
 
+class ConEspera(laminas.Recolector):
+    """Mete en `ctx.esperas` una espera ANTES del cierre de la colocacion de o1 y otra despues
+    (trabajo/preparacion-sesion-9): la foto de o1 lleva la primera y no la segunda, porque copia."""
+
+    def __call__(self, c: Cierre) -> None:
+        if c.instante == MINUTO_ZONA:
+            c.ctx.esperas.append((c.instante * 60_000 - 1, "zona:1", "o1"))
+        super().__call__(c)
+        if c.instante == FRENO_EN:
+            c.ctx.esperas.append((c.instante * 60_000 - 1, "zona:9", None))
+
+
+def test_la_foto_copia_las_esperas_del_cierre(
+    registro: Registro, vocabulario: dict[str, Any]
+) -> None:
+    rec = _con(registro, vocabulario, ConEspera)
+    f = rec.fotos_a[(CLAVE, "o1")]
+    assert f.esperas == ((MINUTO_ZONA * 60_000 - 1, "zona:1", "o1"),)
+    assert isinstance(f.esperas, tuple)
+
+
 def lo_del_futuro(f: laminas.Foto) -> list[str]:
     """Lo que la foto de la colocacion de o1 (corte MINUTO_ZONA) no puede llevar: todo nace
     despues. Es la comprobacion que la mutacion tiene que romper."""

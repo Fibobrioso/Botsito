@@ -372,6 +372,88 @@ reservados). Nada más: ninguna transcripción cruda, ningún fotograma, ninguna
 - `uv run botsito corpus transcript show --video v12 --t0 0:09:00 --t1 0:22:00`; `--video v13 --t0 0:00:36 --t1 0:06:40`, y la misma con `--transcripcion tr-v13-large-v3-int8-float16-1aeb45d5`.
 - Lecturas de las bitácoras de `data/preparacion-sesion-9/decisiones/` con `grep` y los precios tapados.
 
+## F1 · Las esperas en las láminas
+
+Con la propuesta de 0.7, sin esperar al consultor (el encargo lo manda así). Commit de la fase 0:
+`eb9a93f3`.
+
+**El cambio**, solo en `src/botsito/engine/laminas.py` y `src/botsito/engine/laminas_svg.py`
+(`git diff main --stat -- src`: esos dos ficheros, 101 líneas añadidas y 4 quitadas):
+- `Foto.esperas`: copia de `c.ctx.esperas` en cada foto, en tuplas, con valor por defecto vacío;
+  el recolector la llena en `_foto`.
+- `_espera_del_cierre`: la espera en curso EN ESE cierre (RN-011 o RN-015 disparan, la caja que se
+  enseña tiene una espera abierta y no nace ninguna orden). Una espera abierta de un cierre
+  anterior en que la orden ya no se prepara no se dice: la lista solo guarda el primero, y en julio
+  la caja cambia de id en el cierre siguiente (bitácora del 07-08, zona:132 → 133).
+- En la lámina b sin orden viva, esa espera es una causa de la lista cerrada (`FRASE_ESPERA`, o
+  `FRASE_ESPERA_FUERA` si la vela nace antes de la ventana), en vez del `LaminaError`. En la orden
+  de una lámina (a, o la viva de una b) que se envió tras esperar, `FRASE_TRAS_ESPERA`. El lado:
+  `LADO_MALO` (en la compra, el precio por encima del 0; en la venta, por debajo).
+- `Dibujo.espera` y, en `laminas_svg._m1`, una vertical discontinua con el rótulo «espera» en la
+  vela cuyo cierre empezó la espera, en el M1 y en el M1 de cerca, si cae dentro del panel.
+- `comprobar_texto` no cambia: las frases nuevas no llevan fechas, ids, lote ni dinero (lo comprueba
+  el test de la lámina b).
+
+**Los tests** (6 funciones nuevas; `Tests Currently Passing` 2257 → 2263):
+`tests/unit/test_laminas_svg.py`: `test_la_lamina_b_en_el_cierre_de_la_espera_la_dice_y_la_marca`,
+`test_sin_la_espera_ese_mismo_cierre_sigue_siendo_un_error` (el control: el cierre de antes),
+`test_una_espera_de_otra_caja_o_sin_preparar_la_orden_no_se_dice`,
+`test_la_orden_enviada_tras_esperar_lo_dice` y `test_la_espera_dice_su_lado`;
+`tests/unit/test_laminas.py`: `test_la_foto_copia_las_esperas_del_cierre` (un recolector que mete
+una espera antes de la colocación de o1 y otra después: la foto lleva la primera y no la segunda).
+Los 82 tests de `test_laminas.py`, `test_laminas_svg.py` y `test_laminas_registro.py` pasan; `ruff
+check`, `ruff format --check` y `mypy` de los dos módulos, limpios.
+
+**Regresión contra main (skill `comparar-con-main`, «probar un test con el código de main»).**
+Antes: `git status --short` con los 4 ficheros de F1 sin estadiar, ramas `main` y la de trabajo, 184
+tags, un solo worktree. Clon `git worktree add --detach C:/cm9/main main` (una carpeta nueva de un
+nivel: `C:\cm` ya tenía restos de otras sesiones y no se tocó), con su `config/settings.local.toml`
+apuntando al `data/` real; los dos ficheros de test de la rama copiados dentro; los tests de las
+láminas son sintéticos y no escriben en `data/`. `uv run pytest tests/unit/test_laminas_svg.py
+tests/unit/test_laminas.py -q -p no:cacheprovider -k espera -rA` en el clon de `main`:
+
+```
+PASSED tests/unit/test_laminas_svg.py::test_sin_la_espera_ese_mismo_cierre_sigue_siendo_un_error
+FAILED tests/unit/test_laminas_svg.py::test_la_lamina_b_en_el_cierre_de_la_espera_la_dice_y_la_marca
+FAILED tests/unit/test_laminas_svg.py::test_una_espera_de_otra_caja_o_sin_preparar_la_orden_no_se_dice
+FAILED tests/unit/test_laminas_svg.py::test_la_orden_enviada_tras_esperar_lo_dice
+FAILED tests/unit/test_laminas_svg.py::test_la_espera_dice_su_lado - Attribut...
+FAILED tests/unit/test_laminas.py::test_la_foto_copia_las_esperas_del_cierre
+```
+
+(`TypeError: Foto.__init__() got an unexpected keyword argument 'esperas'`, `module
+'botsito.engine.laminas' has no attribute 'LADO_MALO'`, `'Foto' object has no attribute
+'esperas'`.) El control pasa en `main`: **en `main`, el cierre de la espera es `LaminaError`**. Después:
+`git worktree remove --force C:/cm9/main` (`--force` porque quedaban los dos tests copiados y el
+`settings.local.toml`, sin seguir), `git worktree prune`; `git worktree list`, `git status --short`,
+`git branch --list` y los 184 tags, como antes. La carpeta vacía `C:\cm9` se queda: la comprobación
+de seguridad de Claude Code no dejó borrarla con `rmdir` (para Aleks).
+
+**El recuadro de ADR-0097**, junto al pasaje de «Impacto» que corrige, con fecha y rama; el cuerpo,
+intacto (`git diff main -- docs/adr/0097-la-orden-cuyo-0-queda-del-lado-malo-espera.md`: solo líneas
+añadidas).
+
+**La prueba real**, una:
+`uv run botsito motor laminas --sesiones 2026-07-08:11-15 --salida <carpeta de trabajo de la sesión>/laminas-f1`
+(fuera del repo, borrada después). Exit 0. Por terminal: «base con el recolector: (31, 157, 26,
+928, 0, 0, 0)» y «base sin el recolector: (31, 157, 26, 928, 0, 0, 0)»: la comprobación interna
+pasa. 1 lámina (0 de tipo a, 1 de tipo b); 707,7 s; pico 637,1 MiB.
+- **Qué se ve** (abierto el HTML): el corte, a las 13:43 (la vela de las 13:42), con el sesgo, la
+  toma de M15, la caja y su punto, y en la sustentación: «Iba a colocar la orden de compra y no la
+  envía todavía: desde el cierre de la vela de las 13:42, el precio está por encima del 0 de la
+  caja. La enviará cuando un cierre de M1 deje el precio por debajo del 0, y la caja sigue
+  valiendo.». En el dibujo, dos verticales discontinuas rotuladas «espera», una en el M1 y otra en
+  el M1 de cerca, en la vela de las 13:42. Es justo el cierre en que el trader compra (13:43:35):
+  la lámina enseña al trader que el bot quería entrar donde él entró y esperó porque el precio ya
+  había pasado el 0 (A-59).
+- **b1 y el LaminaError de la Technical Debt, sobre esta corrida**: (a) `LaminaError` = **0** (la
+  llamada escribió; sin F1 esta sesión era el `LaminaError` de 0.7); (b) b1, cortes con
+  `detenido_por_tope` encendido = **0** (ni la frase de RN-020 ni la de RN-029 en el HTML, por
+  conteo). Como en LAMINAS-7B F2.2.
+
+**PROJECT_STATE.md**: sale de Technical Debt la línea «`motor laminas` no dibuja las esperas de
+ADR-0097…», que deja de ser verdad (solo presente), y `Tests Currently Passing` dice 2263.
+
 ## Estado
 
-EN CURSO: fase 0 hecha; sigue F1 (la PARADA condicional no saltó).
+EN CURSO: fase 0 y F1 hechas; falta la PARADA final (informe, CI de Linux y revisor).

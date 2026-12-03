@@ -913,3 +913,83 @@ def test_un_rango_anotado_que_no_es_la_h4_que_fija_el_sesgo_se_niega() -> None:
     sin_rango = tuple((k, v) for k, v in foto_base().anotaciones if k != "sesgo_h4_rango")
     with pytest.raises(laminas.LaminaError, match="el rango anotado"):
         _pagina(foto_base(anotaciones=sin_rango))
+
+
+# ---- las esperas de ADR-0097 (trabajo/preparacion-sesion-9, la deuda de las laminas)
+
+# la espera empieza en el cierre de la vela de M1 del corte: su ms es el ultimo de esa vela, como
+# `ctx.instante_ms` del cierre (primitivas_broker.py, la espera)
+MS_ESPERA = (CORTE - 1) * 60_000 + 59_999
+PREPARA = ("RN-011", "RN-015")  # en el cierre de la espera, la orden se prepara y no nace
+
+
+def test_la_lamina_b_en_el_cierre_de_la_espera_la_dice_y_la_marca() -> None:
+    """Sin las esperas, este cierre era `LaminaError` (la prueba de abajo): RN-011 y RN-015
+    disparan, no hay orden, ni bloqueo, ni no envio. Rompe en main, donde la foto no tiene
+    `esperas` ni la lamina la frase."""
+    texto, comp = _pagina(foto_base(disparadas=PREPARA, esperas=((MS_ESPERA, "zona:1", None),)))
+    frase = (
+        "Iba a colocar la orden de compra y no la envía todavía: desde el cierre de la vela de las "
+        f"{laminas.hora(CORTE - 1, HUSO)}, el precio está por encima del 0 de la caja. La enviará "
+        "cuando un cierre de M1 deje el precio por debajo del 0, y la caja sigue valiendo."
+    )
+    assert frase in comp.frases
+    assert "Con la caja formada, todavía no le toca colocar la orden." not in comp.frases
+    assert comp.dibujo.espera == CORTE - 1
+    assert en_panel(texto, "espera", 2) == 2 and en_panel(texto, "espera", 3) == 2  # linea y rotulo
+    assert all(en_panel(texto, "espera", k) == 0 for k in (0, 1))
+    laminas.comprobar_texto("lamina-01.html", texto)  # sin fechas, ids, lote ni dinero
+
+
+def test_sin_la_espera_ese_mismo_cierre_sigue_siendo_un_error() -> None:
+    with pytest.raises(laminas.LaminaError, match="sin ninguna causa"):
+        _pagina(foto_base(disparadas=PREPARA))
+
+
+def test_una_espera_de_otra_caja_o_sin_preparar_la_orden_no_se_dice() -> None:
+    # una espera que ya tuvo su orden, la de otra caja, o una abierta en un cierre en que la orden
+    # no se prepara: ninguna es la de este cierre
+    for cambios in (
+        {"disparadas": PREPARA, "esperas": ((MS_ESPERA, "zona:1", "o9"),)},
+        {"disparadas": PREPARA, "esperas": ((MS_ESPERA, "zona:2", None),)},
+        {"esperas": ((MS_ESPERA, "zona:1", None),)},
+    ):
+        f = foto_base(**cambios)
+        if f.disparadas:
+            with pytest.raises(laminas.LaminaError, match="sin ninguna causa"):
+                _pagina(f)
+        else:
+            texto, comp = _pagina(f)
+            assert not any("no la envía todavía" in x for x in comp.frases)
+            assert comp.dibujo.espera is None and 'class="espera"' not in texto
+
+
+def test_la_orden_enviada_tras_esperar_lo_dice() -> None:
+    orden = laminas.OrdenFoto(
+        "o1", "compra", 110_010, 109_986, 110_100, (CORTE - 1) * 60_000 + 59_999, "colocada",
+        "07-11", "zona:1",
+    )  # fmt: skip
+    desde = (CORTE - 4) * 60_000 + 59_999
+    f = foto_base(
+        ordenes=(orden,),
+        colocadas=frozenset({"o1"}),
+        broker=(("operacion_abierta", "False"), ("orden_limite_pendiente", "True")),
+        esperas=((desde, "zona:1", "o1"),),
+    )
+    texto, comp = _pagina(f, laminas.TIPO_A, "o1")
+    assert (
+        f"Antes esperó: desde el cierre de la vela de las {laminas.hora(CORTE - 4, HUSO)}, el "
+        "precio estaba por encima del 0 de la caja, y envía la orden cuando un cierre de M1 lo "
+        "deja por debajo."
+    ) in comp.frases
+    assert comp.dibujo.espera == CORTE - 4 and en_panel(texto, "espera", 2) == 2
+    # sin espera, la misma lamina no dice nada de esperar
+    _, sin = _pagina(dataclasses.replace(f, esperas=()), laminas.TIPO_A, "o1")
+    assert not any(x.startswith("Antes esperó") for x in sin.frases)
+
+
+def test_la_espera_dice_su_lado() -> None:
+    assert laminas.LADO_MALO == {
+        "compra": ("por encima", "por debajo"),
+        "venta": ("por debajo", "por encima"),
+    }
