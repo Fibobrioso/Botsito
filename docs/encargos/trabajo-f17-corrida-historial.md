@@ -108,3 +108,18 @@ Pegada por Aleks. Copiada tal cual.
 > 2. El grabador: como dice el encargo, después del último mes. Solo si se llega a (b) por el punto 0.d se arranca en ese momento, para no perder días de la prueba.
 >
 > Mañana, cuando Aleks escriba, dale los pasos de 0.a a 0.c uno por uno y espera en cada uno.
+
+## Precisión del consultor a la regla de 0.d, sobre el 1 de enero (fechada por el consultor el 2026-12-04, 09:10)
+
+Pegada por Aleks. Copiada tal cual. La hora es la que escribe el consultor; llegó a la sesión antes
+de las 09:08 del reloj de la máquina (hora de Lima).
+
+> Del consultor, sobre el 1 de enero (2026-12-04, 09:10). Sustituye a cualquier mensaje anterior mío sobre relanzar enero. Cópialo al informe junto a la regla de 0.d.
+>
+> Enero NO se relanza. La regla de 0.d estaba mal escrita por el consultor: decía «días laborables» y tenía que decir «los días que cuenta el criterio», que es lo que ya fija docs/plan/F17-HISTORIAL.yaml (dias.regla: los laborables de cada mes menos los días con algún cierre del calendario de cierres de FTMO que toque la ventana de ese día). Con esa definición, que es anterior a cualquier dato de FTMO, el 1 de enero no entra: el calendario commiteado lo da cerrado entero.
+>
+> La regla queda así, para los cuatro meses: se relanza un mes una vez más si algún día de los que cuenta el criterio trae M1 menor o igual que 0 o un error de descarga distinto de 0. Los fines de semana y los días con cierre en el calendario no cuentan. No cambia nada más de 0.d ni de F4c.
+>
+> Lo visto al precisarla, para «Lo visto»: el control de enero (0 ticks y M1 0 el día 1, error 0; ningún precio). La precisión no sale de ese dato: alinea la regla con la definición de días del yaml y con el calendario de cierres, los dos commiteados antes. Aplícala con el calendario del repo, no a ojo: si algún otro día de enero que el criterio sí cuenta trae M1 ≤ 0 o error, entonces sí se relanza.
+>
+> Para la fila de ERRORES-RECURRENTES del cierre, error del consultor: escribió una regla de relanzamiento sobre «laborables» sin copiar la definición de días ya pre-registrada en el yaml. Lección: una regla nueva sobre una pieza con criterio pre-registrado usa las definiciones de ese criterio, no otras parecidas.

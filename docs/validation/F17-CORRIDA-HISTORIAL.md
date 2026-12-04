@@ -269,7 +269,288 @@ Pegada por Aleks. Copiada tal cual.
 >
 > Mañana, cuando Aleks escriba, dale los pasos de 0.a a 0.c uno por uno y espera en cada uno.
 
+## Precisión del consultor a la regla de 0.d, sobre el 1 de enero (fechada por el consultor el 2026-12-04, 09:10)
+
+Pegada por Aleks. Copiada tal cual (también al final del encargo). La hora es la que escribe el
+consultor; llegó a la sesión antes de las 09:08 del reloj de la máquina (hora de Lima), después de
+la duda del 1 de enero que la sesión dejó en «F2 · Enero».
+
+> Del consultor, sobre el 1 de enero (2026-12-04, 09:10). Sustituye a cualquier mensaje anterior mío sobre relanzar enero. Cópialo al informe junto a la regla de 0.d.
+>
+> Enero NO se relanza. La regla de 0.d estaba mal escrita por el consultor: decía «días laborables» y tenía que decir «los días que cuenta el criterio», que es lo que ya fija docs/plan/F17-HISTORIAL.yaml (dias.regla: los laborables de cada mes menos los días con algún cierre del calendario de cierres de FTMO que toque la ventana de ese día). Con esa definición, que es anterior a cualquier dato de FTMO, el 1 de enero no entra: el calendario commiteado lo da cerrado entero.
+>
+> La regla queda así, para los cuatro meses: se relanza un mes una vez más si algún día de los que cuenta el criterio trae M1 menor o igual que 0 o un error de descarga distinto de 0. Los fines de semana y los días con cierre en el calendario no cuentan. No cambia nada más de 0.d ni de F4c.
+>
+> Lo visto al precisarla, para «Lo visto»: el control de enero (0 ticks y M1 0 el día 1, error 0; ningún precio). La precisión no sale de ese dato: alinea la regla con la definición de días del yaml y con el calendario de cierres, los dos commiteados antes. Aplícala con el calendario del repo, no a ojo: si algún otro día de enero que el criterio sí cuenta trae M1 ≤ 0 o error, entonces sí se relanza.
+>
+> Para la fila de ERRORES-RECURRENTES del cierre, error del consultor: escribió una regla de relanzamiento sobre «laborables» sin copiar la definición de días ya pre-registrada en el yaml. Lección: una regla nueva sobre una pieza con criterio pre-registrado usa las definiciones de ese criterio, no otras parecidas.
+
+**Medido antes de aplicarla.** `docs/plan/F17-HISTORIAL.yaml`:10-13 dice `dias.regla` «los laborables,
+de lunes a viernes, de cada mes, menos los días con algún cierre del calendario de cierres de FTMO
+que toque la ventana de ese día», con el calendario `knowledge/cuentas/cierres/ftmo-2step-swing-100k.yaml`:
+lo que la precisión cita es cierto.
+
+**Cómo se aplica, con el calendario del repo y no a ojo.** Un guion de la carpeta de trabajo
+(`dias_criterio_f17.py`, fuera del repo) toma los días con `dias_del_mes` de
+`scripts/leer_historial_f17.py` (código de `main`) y el calendario, la ventana y el reloj de las
+sesiones como los carga su `main`, y mira en el control `dia_*_m1` y `dia_*_error` de esos días:
+
+    uv run python <carpeta de trabajo>/dias_criterio_f17.py <AAAA-MM> <F17_control_*.csv>
+
+| Mes | Control | De lunes a viernes | Los que cuenta el criterio | Fuera por un cierre | Con M1 ≤ 0 o error ≠ 0 | Regla |
+|---|---|---|---|---|---|---|
+| 2026-01 | `F17_control_20261204_155027.csv` | 22 | 21 | 2026-01-01 | ninguno | no se relanza |
+| 2026-04 | `F17_control_20261204_154318.csv` | 22 | 22 | ninguno | ninguno | no se relanza |
+| 2026-07 | `F17_control_20261204_160629.csv` | 23 | 23 | ninguno | ninguno | no se relanza |
+| 2026-08 | `F17_control_20261204_161026.csv` | 21 | 21 | ninguno | ninguno | no se relanza |
+
+## La respuesta a la PARADA 1, aplicada punto por punto (2026-12-04)
+
+El procedimiento (0.a a 0.c) y la regla de la M1 (0.d) son los de la respuesta copiada arriba, que
+quedó commiteada (`40ae1162`) antes de volver a exportar nada. La sesión le dio a Aleks los pasos de
+uno en uno y esperó en cada uno.
+
+**0.a · «Max bars in chart»** (dicho por Aleks a las 08:32 del 2026-12-04, hora de Lima; el control no
+lo guarda):
+
+| | Valor |
+|---|---|
+| Antes | 100000 |
+| Después | Unlimited |
+
+Aleks cerró MetaTrader, lo volvió a abrir, esperó la conexión en verde y abrió un gráfico de EURUSD
+en M1. Como el valor no era «Unlimited», la hipótesis de la PARADA 1 (100.000 barras de M1 dejan abril
+fuera de `TERMINAL_MAXBARS`) sigue en pie; la contesta el relanzamiento (0.c) con la regla de 0.d.
+
+**0.b · El intento 1 de abril, apartado** (Aleks lo movió; la sesión contó por nombre con `ls -A`
+a las 08:39 del 2026-12-04). **Por qué**: es la exportación de la PARADA 1, con `dia_*_m1` = -1 en
+los 30 días; se conserva, y su control no va a ningún manifiesto.
+
+| Carpeta | Ficheros |
+|---|---|
+| `data\f17\2026-04\` (en el repo, fuera de git) | 0: vacía |
+| `Desktop\f17-descartado\2026-04-intento-1\` (fuera del repo) | 23: los 22 `F17_2026-04-<día>_ticks.csv` y `F17_control_20261204_064619.csv` |
+| `MQL5\Files\intento-1\` (del terminal) | 23: los mismos nombres |
+| `MQL5\Files\` | ningún `F17_*` |
+
+Aleks creó las dos carpetas primero con espacios en el nombre (`f17 -descartado\2026-04-descartado`
+e `intento - 1`); la sesión le pidió renombrarlas a las de la respuesta, y se contaron ya con su
+nombre. No se abrió ningún fichero.
+
+**0.e · Hasta dónde llega la M1, por control** (metadatos de la serie, no precios; la fecha es la
+del instante en segundos, convertida con `datetime.fromtimestamp(…, timezone.utc)`):
+
+| Control | `primera_m1_servidor_s` | `primera_m1_terminal_s` |
+|---|---|---|
+| `F17_control_20261204_064619.csv` (abril, intento 1, apartado) | 954288000 = 2000-03-29 | 1672617600 = 2023-01-02 |
+| `F17_control_20261204_154318.csv` (abril, relanzamiento de 0.c) | 954288000 = 2000-03-29 | 1672617600 = 2023-01-02 |
+| `F17_control_20261204_155027.csv` (enero) | 954288000 = 2000-03-29 | 1672617600 = 2023-01-02 |
+| `F17_control_20261204_160629.csv` (julio) | 954288000 = 2000-03-29 | 1672617600 = 2023-01-02 |
+| `F17_control_20261204_161026.csv` (agosto) | 954288000 = 2000-03-29 | 1672617600 = 2023-01-02 |
+
+**0.c · Abril, relanzado una vez.** Aleks lo lanzó a las 08:43 del 2026-12-04 (hora de Lima) con
+`InpDesde` 2026.04.01 e `InpHasta` 2026.04.30, comprobadas las dos casillas antes de OK, y salió
+«terminado» a las 08:43:26: **26 segundos** (el intento 1 tardó algo más de 2 minutos). Copió a
+`data/f17/2026-04/` los `F17_*` nuevos de `MQL5\Files`, sin ningún `make check` en marcha.
+
+**Lo que hay en la carpeta, por nombre** (`ls -A data/f17/2026-04`): 45 ficheros: 22
+`F17_2026-04-<día>_ticks.csv`, **22 `F17_2026-04-<día>_m1.csv`**, uno de cada por laborable, y el
+control `F17_control_20261204_154318.csv` (el nombre va en la hora del servidor: 15:43:18 = 08:43:18
+en Lima).
+
+**Lo que dice el control** (F4b; leído a las 08:47, después de escribir su fila en
+`HOLDOUT-EXPOSICIONES.md` a las 08:46; sin precios):
+
+- `version_script` 1.01, `cuenta_demo` si, `servidor` FTMO-Demo, `empresa` FTMO Global Markets Ltd,
+  `build` 6230, `digits` 5; `desde` 2026.04.01 y `hasta` 2026.04.30; `terminado` si.
+- `desfase_servidor_gmt_min` 120 (`time_trade_server_s` − `time_gmt_s` = 7.200 s);
+  `desfase_local_gmt_min` -300 (Lima). El cálculo con `control_cuadra_con_registro` va con el
+  manifiesto (F4d).
+- **Ticks**: los 22 laborables con ticks, entre 39.939 y 169.546 por día (los mismos extremos que el
+  intento 1), `error` 0 e `intentos` 1; los 8 días de sábado y domingo con 0 ticks, `error` 0.
+  **Ningún `dia_*_error` distinto de 0: F4c no manda relanzar.**
+- **M1**: los 22 laborables con M1 > 0: 1.430 en 18 días, 1.428 en dos, 1.421 en uno y 1.412 en
+  uno. Los 8 días de fin de semana, `dia_*_m1` 0 (en el intento 1 era -1 en los 30). Cuántos de esos
+  minutos cuadran con los ticks lo dice el lector (F5), no el control.
+
+**0.d · La regla de la M1, aplicada a abril: ningún laborable con M1 ≤ 0, así que abril no se
+relanza otra vez.** Con «Max bars in chart» en Unlimited y el terminal reiniciado (0.a), la misma
+versión del exportador devuelve la M1 que antes daba -1: la hipótesis de la PARADA 1
+(`TERMINAL_MAXBARS`) queda sostenida por este par de intentos, no demostrada (entre los dos también
+cambió que el terminal ya había pedido la serie una vez). No se ha abierto ningún fichero de ticks ni
+de M1.
+
+## F2 · Enero (2026-12-04)
+
+**Un primer lanzamiento, negado por el propio exportador.** A las 08:49:41 (hora de Lima), con la
+fecha final mal puesta (Aleks la escribió hacia las 08:48 y no la recuerda), el script salió con el
+aviso «ExportarTicksFTMO: el dia <fecha> no es de un mes de construccion: no se pide nada» (literal
+salvo la fecha, que no se copia porque es de un mes que no es de construcción). Es la guarda
+`RangoDeConstruccion` (`tools/mql5/ExportarTicksFTMO.mq5`:113-129), que en `OnStart` (:203-207) corre
+ANTES de pedir nada al servidor y antes de crear el control: no se pidió ningún dato y no se escribió
+ningún fichero (`ls -A` de `MQL5\Files`: solo los `F17_*` de abril y de enero y sus dos controles).
+No es una exposición.
+
+**El lanzamiento que vale.** A las 08:50 con `InpDesde` 2026.01.01 e `InpHasta` 2026.01.31;
+«terminado» a las 08:54:07: unos **4 minutos**. Aleks copió a `data/f17/2026-01/` solo los `F17_*`
+de enero y su control, sin ningún `make check` en marcha.
+
+**Lo que hay en la carpeta, por nombre** (`ls -A data/f17/2026-01`): 43 ficheros: 21
+`F17_2026-01-<día>_ticks.csv`, 21 `F17_2026-01-<día>_m1.csv` y el control
+`F17_control_20261204_155027.csv`. De los 22 días de lunes a viernes, falta el 1 de enero.
+
+**Lo que dice el control** (F4b; leído a las 09:03, después de escribir su fila en
+`HOLDOUT-EXPOSICIONES.md` a las 09:02; sin precios):
+
+- Lo mismo que abril en `version_script` (1.01), `cuenta_demo`, `servidor`, `empresa`, `build` y
+  `digits`; `desde` 2026.01.01 y `hasta` 2026.01.31; `terminado` si. `desfase_servidor_gmt_min` 120
+  (`time_trade_server_s` − `time_gmt_s` = 7.200 s).
+- **Ticks**: 21 días con ticks, entre 45.954 y 154.724 por día, `error` 0 e `intentos` 1. Los 9 de
+  sábado y domingo y **el 1 de enero (jueves)** con 0 ticks y `error` 0; el 1 de enero con
+  `intentos` 2. **Ningún `dia_*_error` distinto de 0: F4c no manda relanzar.**
+- **M1**: los 21 días con ticks tienen M1 > 0: 1.430 en 15, y 1.414, 1.419 (dos), 1.425, 1.427 y
+  1.428 en los otros seis. Los 9 de fin de semana y el 1 de enero, `dia_*_m1` 0 (no -1).
+
+**0.d en enero, y la duda del 1 de enero.** El 1 de enero es de lunes a viernes y trae M1 0. Leída al
+pie de la letra («si algún laborable trae M1 menor o igual que 0»), la regla manda relanzar enero.
+Pero lo medido dice que es un día sin mercado, no un fallo de la M1:
+
+- el calendario de cierres de FTMO lo tiene cerrado entero
+  (`knowledge/cuentas/cierres/ftmo-2step-swing-100k.yaml`:48-52, «1st January: Closed», de las 16:55
+  del 31 a las 17:05 del 1 en Nueva York, que en el reloj del servidor, siete horas por delante en
+  invierno, son las 23:55 del 31 y las 00:05 del 2);
+- el control da 0 ticks ese día, y su M1 es 0, no el -1 del fallo de la PARADA 1;
+- el lector no lo cuenta: sus días son «los laborables del mes menos los que tienen un cierre que
+  toca su ventana» (`scripts/leer_historial_f17.py`:156-171).
+
+La sesión no relanzó enero por este motivo y lo dejó dicho para el consultor. **Lo resolvió su
+precisión de las 09:10** (copiada arriba, tras la respuesta a la PARADA 1): la regla de 0.d cuenta
+los días del criterio, no los de lunes a viernes; aplicada con el calendario del repo, enero no se
+relanza (tabla de esa sección).
+
+## F2 · Julio (2026-12-04)
+
+Lanzado a las 09:06 (hora de Lima) con `InpDesde` 2026.07.01 e `InpHasta` 2026.07.31; «terminado» a
+las 09:06:31: **31 segundos**. Aleks copió a `data/f17/2026-07/` solo los `F17_*` de julio y su
+control, sin ningún `make check` en marcha.
+
+**Lo que hay en la carpeta, por nombre** (`ls -A data/f17/2026-07`): 47 ficheros: 23
+`F17_2026-07-<día>_ticks.csv`, 23 `F17_2026-07-<día>_m1.csv`, uno de cada por día de lunes a
+viernes, y el control `F17_control_20261204_160629.csv`.
+
+**Lo que dice el control** (F4b; leído a las 09:08, después de escribir su fila en
+`HOLDOUT-EXPOSICIONES.md` a las 09:08; sin precios):
+
+- Lo mismo que abril y enero en `version_script` (1.01), `cuenta_demo`, `servidor`, `empresa`,
+  `build` y `digits`; `desde` 2026.07.01 y `hasta` 2026.07.31; `terminado` si.
+  `desfase_servidor_gmt_min` 120 (`time_trade_server_s` − `time_gmt_s` = 7.200 s, el desfase de
+  hoy, en invierno; el de julio, con horario de verano, lo pone el registro al leer).
+- **Ticks**: los 23 días de lunes a viernes con ticks, entre 70.802 y 125.385 por día, `error` 0 e
+  `intentos` 1; los 8 de sábado y domingo con 0 ticks y `error` 0. **Ningún `dia_*_error` distinto
+  de 0: F4c no manda relanzar.**
+- **M1**: los 23 con M1 > 0, entre 1.408 y 1.430 por día; los 8 de fin de semana, 0.
+
+**0.d en julio** (con el calendario del repo, tabla de la precisión del consultor): el criterio
+cuenta los 23 días; ninguno con M1 ≤ 0 ni error: **julio no se relanza**.
+
+## F2 · Agosto (2026-12-04)
+
+Lanzado a las 09:10 (hora de Lima) con `InpDesde` 2026.08.01 e `InpHasta` 2026.08.31; «terminado» a
+las 09:10:27: **27 segundos**. Aleks copió a `data/f17/2026-08/` solo los `F17_*` de agosto y su
+control, sin ningún `make check` en marcha.
+
+**Lo que hay en la carpeta, por nombre** (`ls -A data/f17/2026-08`): 43 ficheros: 21
+`F17_2026-08-<día>_ticks.csv`, 21 `F17_2026-08-<día>_m1.csv`, uno de cada por día de lunes a
+viernes, y el control `F17_control_20261204_161026.csv`.
+
+**Lo que dice el control** (F4b; leído a las 09:11, después de escribir su fila en
+`HOLDOUT-EXPOSICIONES.md` a las 09:11; sin precios):
+
+- Lo mismo que los otros tres en `version_script` (1.01), `cuenta_demo`, `servidor`, `empresa`,
+  `build` y `digits`; `desde` 2026.08.01 y `hasta` 2026.08.31; `terminado` si.
+  `desfase_servidor_gmt_min` 120 (`time_trade_server_s` − `time_gmt_s` = 7.200 s).
+- **Ticks**: los 21 días de lunes a viernes con ticks, entre 75.344 y 116.945 por día, `error` 0 e
+  `intentos` 1; los 10 de sábado y domingo con 0 ticks y `error` 0. **Ningún `dia_*_error` distinto
+  de 0: F4c no manda relanzar.**
+- **M1**: los 21 con M1 > 0, entre 1.407 y 1.427 por día; los 10 de fin de semana, 0.
+
+**0.d en agosto** (con el calendario del repo): el criterio cuenta los 21 días; ninguno con M1 ≤ 0
+ni error: **agosto no se relanza**.
+
+**F2, cerrada.** Los cuatro meses de construcción exportados, cada uno con su control y en su
+carpeta; ninguno pide relanzar ni por F4c ni por 0.d. Ningún fichero de ticks ni de M1 abierto.
+
+**Cuánto tarda cada mes** (el runbook dice que no está medido): enero, unos 4 minutos; abril, algo
+más de 2 minutos el intento 1 y 26 s el relanzamiento; julio, 31 s; agosto, 27 s. Medido por Aleks
+entre el OK y «terminado»; la diferencia entre el primer mes pedido y los siguientes no está
+explicada (puede ser que el terminal ya tuviera bajada parte de la serie).
+
+## F3 · El grabador (2026-12-04)
+
+Aleks arrastró **GrabarTicksFTMO** al gráfico de EURUSD M1 a las **09:14** (hora de Lima; 16:14 del
+servidor), después del último mes, como dice el encargo y el punto 2 de la respuesta a la PARADA 1.
+Su nombre aparece en el gráfico y no salió ningún aviso. Sus `F17G_*` se quedan en `MQL5\Files`: no
+se copian al repo ni se abren. Que aparece el primer `F17G_*.csv` entero al cerrar la hora se
+comprueba por el nombre, después de las 17:00 del servidor (10:00 en Lima).
+
+## F4 · Congelar: el guion de los manifiestos, negado por la guardia (PARADA 2)
+
+**Antes**, el 2026-12-04 a las 09:14, `casos_reservados(repo)` contado otra vez por mes con el guion
+de la fase 0 (`reservados_por_mes.py`, sin imprimir claves): 34 casos reservados; 0 en 2026-01, 0 en
+2026-04, 0 en 2026-07 y 0 en 2026-08.
+
+**El guion.** Para no copiar a mano 178 entradas de fichero, la sesión escribió en la carpeta de
+trabajo `manifiesto_f17.py` (sha256 `87665b0efa3a125f9d539fc054a8027420f11b293dd0a652e2dc1f343237d023`),
+con dos cabeceras de comentario (`cabecera_f17.txt`, `65e826a4…`, y `cabecera_f17_abril.txt`,
+`1a5db083…`, la de abril, que dice que el intento 1 no entra). Para un mes: recorre la carpeta del
+mes, mide de cada fichero bytes, sha256, filas sin la cabecera y fin de línea (sin imprimir ninguna
+fila), lee el control con `leer_control`, calcula `cuadra` con `control_cuadra_con_registro` y el
+sufijo con `sufijo_de`, rellena los campos del README, valida con `validar_manifiesto` (todo de
+`scripts/leer_historial_f17.py`, código de `main`) y escribe el YAML **en la carpeta de trabajo**, no
+en el repo. Para si la carpeta trae otra cosa que ticks, M1 y un solo control.
+
+**La negativa** (09:16, al lanzarlo para enero):
+
+    GUARDIA (.claude/hooks/guardia.py) bloquea: el codigo nombra la carpeta C:/Users/USER/Desktop/Bot v3,
+    que contiene material protegido, y no se puede decidir que abrira dentro.
+    Regla: CLAUDE.md, «Que se puede mirar y que no», punto 3: las capturas de Analytics de FX Replay,
+    EN BLOQUE y de cualquier mes; una imagen del material adicional no se abre para ver que es (ADR-0038).
+    Como reescribirlo: rutas LITERALES de ficheros que se puedan leer, o la CLI del proyecto.
+
+Es el caso que el encargo nombra: «La guardia niega un guion NUEVO del scratchpad (el de validar los
+manifiestos): PARADA corta con el guion pegado, para que el consultor lo revise y lo lance Aleks».
+La sesión no lo reescribió ni probó variantes contra la guardia. (La guardia propone una forma, y
+`docs/runbooks/DECISIONES-DE-PROCESO.md`, entrada del 2026-10-21, deja seguirla declarándolo; pero
+el encargo fija PARADA para este guion sin esa salvedad, y manda el encargo.)
+
+## Lo que necesito que decidas (PARADA 2)
+
+0. El guion de los manifiestos. Opciones: (a) el consultor lo revisa y Aleks lo lanza con «!», un
+   mensaje por mes (cuatro), escribiendo cada YAML en la carpeta de trabajo; la sesión revisa cada
+   uno, lo vuelve a validar con `validar_f17.py` (el de la fase 0, que la guardia deja correr) y lo
+   copia a `data/manifests/f17/<dataset_id>.yaml`; después, `make check` y commit propio (F4d).
+   (b) La sesión sigue la forma que propone la guardia: el mismo guion, pero con cada fichero del mes
+   pasado por argumento (rutas que el shell expande en el comando) en vez de recorrer la carpeta, y
+   lo declara. Recomiendo (a): es lo que el encargo fija para este caso, y lo que escribe unos
+   manifiestos inmutables lo revisa alguien que no lo escribió. Coste de (b): apartarse del encargo
+   en el guion que congela los datos; ahorra la revisión y cuatro mensajes.
+
+## Para la orden de cierre
+
+- **Technical Debt (0.f de la respuesta a la PARADA 1)**: `ExportarTicksFTMO.mq5` llama a
+  `CopyRates` una sola vez, sin reintento, y no guarda en el control ni el código de error ni
+  `TERMINAL_MAXBARS`; y el runbook `docs/runbooks/F17-HISTORIAL.md` no avisa del ajuste «Max bars in
+  chart». No se arregla en esta rama.
+- **Fila de `docs/runbooks/ERRORES-RECURRENTES.md` (precisión del consultor del 2026-12-04, 09:10)**:
+  error del consultor: escribió una regla de relanzamiento sobre «laborables» sin copiar la definición
+  de días ya pre-registrada en `docs/plan/F17-HISTORIAL.yaml` (`dias.regla`). Lección: una regla
+  nueva sobre una pieza con criterio pre-registrado usa las definiciones de ese criterio, no otras
+  parecidas.
+
 ## Estado
 
-EN CURSO: respuesta del consultor a la PARADA 1 copiada; la rama espera a Aleks para los pasos 0.a a 0.c
-(el valor de «Max bars in chart», el reinicio, apartar el intento 1 y relanzar abril).
+EN CURSO: PARADA 2 (F4): la guardia negó el guion nuevo de los manifiestos; la rama espera la
+decisión del consultor. Hecho hasta aquí: la respuesta a la PARADA 1 (0.a a 0.f, con la precisión de
+0.d); F2 cerrada, los cuatro meses exportados (enero 21 días que cuenta el criterio, abril 22, julio
+23, agosto 21; ninguno con M1 ≤ 0 ni error, ninguno se relanza); F3, el grabador arrancado a las
+09:14. Ningún tick ni ninguna vela de FTMO leídos.
