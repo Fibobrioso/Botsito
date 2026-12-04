@@ -1,5 +1,5 @@
 rama: trabajo/f17-corrida-historial
-riesgo: medio  # no cambia codigo, spec ni motor, pero instala dos scripts de solo lectura en un terminal de FTMO (prueba gratuita) y commitea manifiestos de data/manifests/f17/, que son inmutables tras el commit; ninguna orden se envia
+riesgo: alto  # abre material nuevo (los ticks y la M1 de FTMO de los meses de construccion; CONTRATO-DE-RAMA.md, «Como elegir el riesgo»); no cambia codigo, spec ni motor; instala dos scripts de solo lectura en un terminal de FTMO (prueba gratuita) y commitea manifiestos de data/manifests/f17/, que son inmutables tras el commit; ninguna orden se envia
 artefacto: docs/validation/F17-CORRIDA-HISTORIAL.md
 tramo: R4  # R4.7 de docs/plan/HOJA-DE-RUTA.md (depende de F17, A.5); el mismo de trabajo/f17-historial y trabajo/f17-ordenes
 rutas_permitidas:
