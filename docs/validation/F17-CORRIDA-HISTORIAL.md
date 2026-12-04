@@ -154,6 +154,28 @@ Ninguna de material reservado. Los `make check` de hoy, por la fila del día. Lo
 construcción se hashearon con `data check-ticks --hashes` (los lee para el sha256; no imprime nada de
 ellos).
 
+## F1 · Instalar (2026-12-03, 23:25)
+
+Antes: Aleks confirmó que en `MQL5\Files` del terminal no había ningún `F17_*`, `F17G_*` ni `F17M_*`.
+Las dos rutas, dadas por Aleks: MetaEditor en `C:\Program Files\MetaTrader 5\MetaEditor64.exe` y la
+carpeta de datos del terminal bajo `C:\Users\USER\AppData\Roaming\MetaQuotes\Terminal\`. La lanzó la
+sesión (la guardia la deja, 0.0.4 a), sin ningún `make check` en marcha, después del commit de la
+fase 0:
+
+    uv run python src/botsito/mql5bridge/compilar.py herramienta --repo . --metaeditor "C:\Program Files\MetaTrader 5\MetaEditor64.exe" --salida docs/validation/anexos/F17-CORRIDA-HISTORIAL --instalar "C:\Users\USER\AppData\Roaming\MetaQuotes\Terminal\<id del terminal>" tools/mql5/ExportarTicksFTMO.mq5 tools/mql5/GrabarTicksFTMO.mq5
+
+Salida: `PASA (0 errores, 0 avisos)` los dos, cada uno «instalado en …\MQL5\Scripts\Botsito\<nombre>.ex5»;
+salida 0.
+
+| Log (en `anexos/F17-CORRIDA-HISTORIAL/`) | `Result:` | sha256 de la fuente en el log | `sha256sum` del fichero commiteado |
+|---|---|---|---|
+| `ExportarTicksFTMO.log` | `0 errors, 0 warnings, 803 ms` | `eb9ccdb99043932c82362cd0fba8a880daf1f9f721348d8ec563a7151ad79b6c` | igual |
+| `GrabarTicksFTMO.log` | `0 errors, 0 warnings, 685 ms` | `46b229dc8e4e20f69fe2bdb8ea94ea15def6dde088e3acddb8667b48eb1548a9` | igual |
+
+Desviación declarada (auditor, H1): la instalación escribe sus dos logs en el repo sin ensayo previo
+en un clon (CLAUDE.md, «Ensayos aislados», 1). Es código de `main`, leído en 0.0.3, que solo escribe
+en `--salida` y en el terminal; se lanzó sin ningún `make check` en marcha.
+
 ## Estado
 
-EN CURSO: fase 0 hecha, sin PARADA; lo siguiente, F1 (instalar).
+EN CURSO: fase 0 y F1 hechas; lo siguiente, F2 (Aleks exporta los cuatro meses).
