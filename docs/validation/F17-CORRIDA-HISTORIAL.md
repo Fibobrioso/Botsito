@@ -28,6 +28,8 @@ depende de F17, A.5). Riesgo: medio. Tag previsto al cerrar: F40a (no se crea en
 | Momento | Hora (Lima) | Uso semanal (todos los modelos) | Sesión | Fable | Fuente |
 |---|---|---|---|---|---|
 | Al abrir | 22:18 del 2026-12-03, antes de pegar el encargo | 64 % | 33 % | 41 % | `/usage`, dicho por Aleks |
+| Con la exportación hecha | 09:16 del 2026-12-04 | 71 % | — | — | la decisión adelantada del consultor, punto 5 (no dice sesión ni Fable) |
+| Al entregar | — | pendiente de Aleks | — | — | lo apunta él al volver (decisión adelantada, punto 5) |
 
 ## 0.0 · Afirmaciones del consultor
 
@@ -535,6 +537,107 @@ el encargo fija PARADA para este guion sin esa salvedad, y manda el encargo.)
    manifiestos inmutables lo revisa alguien que no lo escribió. Coste de (b): apartarse del encargo
    en el guion que congela los datos; ahorra la revisión y cuatro mensajes.
 
+## Respuesta del consultor a la PARADA 2 (fechada por el consultor el 2026-12-04, 09:30, hora de Lima)
+
+Pegada por Aleks. Copiada tal cual (también al final del encargo). La hora es la que escribe el
+consultor; llegó a la sesión antes de las 09:27 del reloj de la máquina, con el `make check` del
+commit `ce7c9b6e` en marcha.
+
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> RESPUESTA DEL CONSULTOR A LA PARADA 2 de trabajo/f17-corrida-historial (2026-12-04, 09:30, hora de Lima). Cópiala tal cual al informe y aplícala. Aleks está fuera unas seis horas.
+>
+> 0. El guion de los manifiestos: opción (b), la forma que propone la guardia (rutas literales de ficheros por argumento), declarada en el informe. La regla del consultor del 2026-10-21 permite seguir la forma que la propia guardia propone, declarándolo; y lo que pedía el encargo, que el guion lo revise alguien que no lo escribió, queda hecho: el consultor ha leído manifiesto_f17.py entero (sha256 87665b0e…d023, el pegado en la PARADA). Revisión: mide bytes, sha256, filas y fin de línea sin imprimir contenido; usa leer_control, control_cuadra, control_cuadra_con_registro, sufijo_de y validar_manifiesto del lector de main; exige un solo control; escribe fuera del repo. Aprobado con estos cuatro cambios, y ninguno más:
+>    a) Cada fichero de ticks y de M1 tiene que llamarse F17_<mes>-…, con <mes> el del argumento; y las filas desde y hasta del control tienen que caer dentro de ese mes. Si no, PARA con código 2 y no escribe nada.
+>    b) Un fichero vacío (0 bytes) es PARA con código 2, no una fila con filas = -1.
+>    c) Si cuadra es False o validar_manifiesto devuelve algún problema, imprime el motivo, sale con código 2 y NO escribe el YAML.
+>    d) Al recibir los ficheros por argumento se pierde la comprobación de que en la carpeta no hay nada más. Se repone así: el guion recibe además el número de ficheros esperado y se niega si no coincide con los argumentos; y tú, antes de lanzarlo, listas la carpeta del mes por nombres y apuntas en el informe que el recuento del listado, el de los argumentos y el de la tabla de F2 son el mismo (enero 43, abril 45, julio 47, agosto 43).
+>    Apunta en el informe el sha256 del guion final y pégalo entero en un anexo del informe, para que el revisor y el consultor lo vean.
+> 1. Después, como proponías: revisas cada YAML, lo vuelves a validar con el guion de la fase 0, lo copias a data/manifests/f17/ y haces el commit propio con su make check. Antes de commitear, comprueba a mano en un mes (abril) tres ficheros elegidos por posición (el primero, el del medio y el último de la lista): que el sha256 y los bytes del manifiesto son los que da sha256sum y el tamaño del fichero. Los manifiestos son inmutables tras el commit.
+> 2. Si la guardia niega también la forma con rutas literales, entonces sí es PARADA y esperas a Aleks: no pruebes una tercera forma.
+> 3. Para la fila de ERRORES-RECURRENTES del cierre: el encargo mandaba PARADA con Aleks lanzando el guion, sin prever que la guardia propondría una forma que la sesión puede seguir sola.
+
+## F4 · Congelar, con la respuesta a la PARADA 2 aplicada (2026-12-04)
+
+**0 · El guion, con los cuatro cambios y ninguno más.** Además de recibir los ficheros por argumento
+(la opción (b)), `manifiesto_f17.py` lleva: (a) un fichero de ticks o de M1 cuyo nombre no es del
+mes del argumento, o un control con `desde` o `hasta` fuera de ese mes, para con código 2; (b) un
+fichero de 0 bytes para con código 2; (c) `cuadra` False o un problema de `validar_manifiesto` para
+con código 2 antes de escribir; (d) recibe el número de ficheros esperado y para si no coincide con
+los argumentos. Todas las paradas pasan por una función `para`, que imprime el motivo y sale con
+código 2 sin escribir; la línea final del resumen dice «ESQUEMA: OK» porque solo se llega a ella sin
+problemas. **sha256 del guion final: `8bffd9587fd3052af007988b746e9021bc6536b132446334916bc686f3f8f89f`**;
+el guion entero y sus dos cabeceras, en el anexo
+`docs/validation/anexos/F17-CORRIDA-HISTORIAL/manifiesto_f17.md`.
+
+**(d) · Los tres recuentos**, tomados entre las 09:17 y las 09:27 (sin hora exacta), justo antes de lanzarlo (`ls -A
+data/f17/<mes> | wc -l`; los nombres, los de F2), los argumentos de cada comando y la tabla de F2:
+
+| Mes | Listado | Argumentos | Tabla de F2 |
+|---|---|---|---|
+| 2026-01 | 43 | 43 | 43 |
+| 2026-04 | 45 | 45 | 45 |
+| 2026-07 | 47 | 47 | 47 |
+| 2026-08 | 43 | 43 | 43 |
+
+**La guardia lo dejó correr** con cada fichero escrito literal en el comando (la forma que ella
+propuso; regla del consultor del 2026-10-21, declarada aquí):
+
+    uv run python <carpeta de trabajo>/manifiesto_f17.py <AAAA-MM> <carpeta de trabajo>/cabecera_f17.txt 958ffec35791da1c2c578f9c4bed4f4e14c94eb3 <carpeta de trabajo>/m_<AAAA-MM>.yaml <n> data/f17/<AAAA-MM>/F17_… (los n ficheros, uno a uno)
+
+(en abril, con `cabecera_f17_abril.txt`). El commit del `.mq5` es el último que tocó
+`tools/mql5/ExportarTicksFTMO.mq5` (`git log -- tools/mql5/ExportarTicksFTMO.mq5`: `958ffec3`, del
+2026-11-26); su sha256 (`eb9ccdb9…6c`) es el del log de compilación de F1.
+
+| Mes | `dataset_id` | Ticks | M1 | Control | Fin de línea | `pedidos` / `con_ticks` | `cuadra` | Esquema |
+|---|---|---|---|---|---|---|---|---|
+| 2026-01 | `f17-historial-2026-01-7540fa98` | 21 | 21 | 1 | CRLF | 31 / 21 | True (120 = 120) | OK |
+| 2026-04 | `f17-historial-2026-04-8f1cff53` | 22 | 22 | 1 | CRLF | 30 / 22 | True (120 = 120) | OK |
+| 2026-07 | `f17-historial-2026-07-81de72dd` | 23 | 23 | 1 | CRLF | 31 / 23 | True (120 = 120) | OK |
+| 2026-08 | `f17-historial-2026-08-a0430266` | 21 | 21 | 1 | CRLF | 31 / 21 | True (120 = 120) | OK |
+
+**1 · Revisados, vueltos a validar y comprobados a mano.**
+
+- La sesión leyó cada YAML: los `sin_ticks` son los fines de semana de cada mes y, en enero, el día
+  1; `primer_tick_msc_servidor` y `primera_m1_servidor_s` son las filas del control; las `filas` de
+  ticks y de M1 de los días mirados son los recuentos `dia_*_ticks` y `dia_*_m1` del control (en
+  abril, por ejemplo, el 1, el 8 y el 30 de ticks y el 6 de M1); `script` y `cuenta`, los de F1 y del
+  control; ningún número de cuenta.
+- `validar_f17.py` (el de la fase 0) sobre cada uno con su control: «ESQUEMA: OK», desfase del CSV
+  120 y del registro 120, `cuadra` escrito True e igual al calculado, y `time_trade_server_s`,
+  `time_gmt_s` y `desfase_servidor_gmt_min` iguales a los del control, en los cuatro.
+- **A mano, en abril, tres ficheros por su posición en la lista de 45** (el primero, el 23.º y el
+  último), con `sha256sum` y `stat -c %s`:
+
+| Posición | Fichero | sha256 (`sha256sum`) | Bytes (`stat`) | El manifiesto |
+|---|---|---|---|---|
+| 1.ª | `F17_2026-04-01_m1.csv` | `aaa984fb…6d79` | 73.270 | igual |
+| 23.ª | `F17_2026-04-16_m1.csv` | `a62390b1…2510` | 72.999 | igual |
+| 45.ª | `F17_control_20261204_154318.csv` | `623bde54…00b3` | 7.267 | igual |
+
+Después se copiaron los cuatro a `data/manifests/f17/<dataset_id>.yaml`. Son inmutables tras el commit.
+
+## Decisión adelantada del consultor para la PARADA FINAL (fechada por el consultor el 2026-12-04, 09:20, hora de Lima)
+
+Pegada por Aleks. Copiada tal cual (también al final del encargo), aquí, en la sección de la PARADA
+final, como pide. La hora es la que escribe el consultor; llegó a la sesión después de la respuesta a
+la PARADA 2 y antes de las 09:45 del reloj de la máquina, antes de F5: no se había leído ningún tick
+ni ninguna vela.
+
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> DECISIÓN ADELANTADA DEL CONSULTOR PARA LA PARADA FINAL de trabajo/f17-corrida-historial (2026-12-04, 09:20, hora de Lima; escrita antes de F5, sin haber visto ningún tick, ninguna vela ni ningún punto del criterio). Cópiala tal cual al informe, en la sección de la PARADA final. Aleks estará fuera unas seis horas: con esto la rama no espera al consultor si todo sale limpio.
+>
+> 1. La regla del puente se aplica A LA LETRA y POR MES, y la aplicas tú, de forma mecánica: para cada mes que CUBRA, con la diferencia mediana que da el lector para ese mes, la regla de docs/plan/F17-HISTORIAL.yaml (solo_si_cubre.diferencia_mediana.lectura): si la diferencia es negativa, vale la fila spread_menos_1 o spread_menos_2 de docs/plan/PUENTE-TECHO.yaml cuyo número sea el mayor que no pase de su valor absoluto; si no es negativa, ninguna. Una tabla, un mes por fila: la diferencia, la fila que da la regla (o «ninguna») y los días sobre los que sale (julio y abril salen de menos días de Dukascopy: dilo en la fila).
+>    No se junta nada: ni media, ni mediana, ni «lo más frecuente» entre meses. ADR-0099 §5 habla de una sola diferencia y no dice cómo se combinan los meses; cómo se combinan, si hace falta, lo decide el ADR de Aleks que resuelva la salida C, declarando lo visto. Es diagnóstico: ninguna cifra cambia un valor.
+> 2. El grabador sigue corriendo. Qué se le pide y cómo se compara su spread con el de Dukascopy se decide en su propia rama, con este informe delante. Esta rama no lo decide.
+> 3. Si F4, F5 y F6 salen sin ninguna de las PARADAS del encargo, NO esperes al consultor: escribe la sección de la PARADA final con lo que el encargo pide (la tabla de F5, la del punto 1, «Lo visto», las desviaciones y «Para la orden de cierre» con sus bytes), y sigue con «Después de la respuesta»: push como fix/f17-corrida-historial, la CI de Linux, el revisor con su alcance, y la entrega. Termina con «Rama lista para revisión, NO cerrada.» y no cierres.
+> 4. Siguen siendo PARADA, y ahí sí esperas: que el lector salga con error o con traza; que el control de un mes no cuadre con el registro; que una salida lleve un precio o la fecha de un día que no es de construcción; que un manifiesto no valide; y cualquier negativa de la guardia o del clasificador que no proponga la forma alternativa. Que un mes salga NO CUBRE no es PARADA: es un resultado, se apunta y se sigue.
+> 5. El uso del plan al entregar queda «pendiente de Aleks»; lo apunta él al volver. El de la apertura fue 64 % semanal a las 22:18 del 2026-12-03; a las 09:16 del 2026-12-04, con la exportación hecha, 71 %.
+> 6. Para «Para la orden de cierre», además de lo ya apuntado: la desviación del orden de los meses, el intento rechazado de las 08:49 (el exportador se negó sin pedir nada), las dos precisiones del consultor a la regla de relanzamiento con sus errores, y esta decisión adelantada.
+
+La sección de la PARADA final, con lo que pide el punto 3, se escribe después de F5 y F6.
+
 ## Para la orden de cierre
 
 - **Technical Debt (0.f de la respuesta a la PARADA 1)**: `ExportarTicksFTMO.mq5` llama a
@@ -546,11 +649,26 @@ el encargo fija PARADA para este guion sin esa salvedad, y manda el encargo.)
   de días ya pre-registrada en `docs/plan/F17-HISTORIAL.yaml` (`dias.regla`). Lección: una regla
   nueva sobre una pieza con criterio pre-registrado usa las definiciones de ese criterio, no otras
   parecidas.
+- **Fila de `docs/runbooks/ERRORES-RECURRENTES.md` (respuesta del consultor a la PARADA 2, punto 3)**:
+  el encargo mandaba PARADA con Aleks lanzando el guion de los manifiestos, sin prever que la guardia
+  propondría una forma (rutas literales por argumento) que la sesión puede seguir sola.
+- **Desviaciones** (decisión adelantada, punto 6): el orden de los meses (abril primero, porque la
+  ventana de entradas traía sus fechas; aceptado en la respuesta a la PARADA 1, punto 1); el
+  lanzamiento de enero de las 08:49:41, rechazado por el propio exportador antes de pedir nada
+  (`RangoDeConstruccion`), sin ningún fichero; y el guion de los manifiestos, que siguió la forma de
+  la guardia en vez de pararse (respuesta a la PARADA 2).
+- **Los errores del consultor de hoy** (decisión adelantada, punto 6, «las dos precisiones del
+  consultor a la regla de relanzamiento con sus errores»): la regla de 0.d, escrita sobre
+  «laborables» y precisada a las 09:10 a «los días que cuenta el criterio»; y el encargo, que mandaba
+  PARADA para el guion de los manifiestos sin prever la forma de la guardia (PARADA 2, punto 3). La
+  sesión solo encuentra una precisión escrita a la regla de relanzamiento (la de las 09:10); si el
+  consultor cuenta otra, no está en el repo.
+- **La decisión adelantada del consultor para la PARADA final** (copiada arriba): la rama no esperó
+  al consultor tras F6 si no saltó ninguna de sus PARADAS.
 
 ## Estado
 
-EN CURSO: PARADA 2 (F4): la guardia negó el guion nuevo de los manifiestos; la rama espera la
-decisión del consultor. Hecho hasta aquí: la respuesta a la PARADA 1 (0.a a 0.f, con la precisión de
-0.d); F2 cerrada, los cuatro meses exportados (enero 21 días que cuenta el criterio, abril 22, julio
-23, agosto 21; ninguno con M1 ≤ 0 ni error, ninguno se relanza); F3, el grabador arrancado a las
-09:14. Ningún tick ni ninguna vela de FTMO leídos.
+EN CURSO: F4 hecha (la respuesta a la PARADA 2 aplicada: los cuatro manifiestos congelados en
+`data/manifests/f17/`, validados y comprobados a mano). Sigue F5 (leer), con la fila de la lectura ya
+escrita; después F6 y la PARADA final según la decisión adelantada del consultor. Ningún tick ni
+ninguna vela de FTMO leídos hasta aquí.

@@ -123,3 +123,39 @@ de las 09:08 del reloj de la máquina (hora de Lima).
 > Lo visto al precisarla, para «Lo visto»: el control de enero (0 ticks y M1 0 el día 1, error 0; ningún precio). La precisión no sale de ese dato: alinea la regla con la definición de días del yaml y con el calendario de cierres, los dos commiteados antes. Aplícala con el calendario del repo, no a ojo: si algún otro día de enero que el criterio sí cuenta trae M1 ≤ 0 o error, entonces sí se relanza.
 >
 > Para la fila de ERRORES-RECURRENTES del cierre, error del consultor: escribió una regla de relanzamiento sobre «laborables» sin copiar la definición de días ya pre-registrada en el yaml. Lección: una regla nueva sobre una pieza con criterio pre-registrado usa las definiciones de ese criterio, no otras parecidas.
+
+## Respuesta del consultor a la PARADA 2 (fechada por el consultor el 2026-12-04, 09:30, hora de Lima)
+
+Pegada por Aleks. Copiada tal cual. La hora es la que escribe el consultor; llegó a la sesión antes
+de las 09:27 del reloj de la máquina.
+
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> RESPUESTA DEL CONSULTOR A LA PARADA 2 de trabajo/f17-corrida-historial (2026-12-04, 09:30, hora de Lima). Cópiala tal cual al informe y aplícala. Aleks está fuera unas seis horas.
+>
+> 0. El guion de los manifiestos: opción (b), la forma que propone la guardia (rutas literales de ficheros por argumento), declarada en el informe. La regla del consultor del 2026-10-21 permite seguir la forma que la propia guardia propone, declarándolo; y lo que pedía el encargo, que el guion lo revise alguien que no lo escribió, queda hecho: el consultor ha leído manifiesto_f17.py entero (sha256 87665b0e…d023, el pegado en la PARADA). Revisión: mide bytes, sha256, filas y fin de línea sin imprimir contenido; usa leer_control, control_cuadra, control_cuadra_con_registro, sufijo_de y validar_manifiesto del lector de main; exige un solo control; escribe fuera del repo. Aprobado con estos cuatro cambios, y ninguno más:
+>    a) Cada fichero de ticks y de M1 tiene que llamarse F17_<mes>-…, con <mes> el del argumento; y las filas desde y hasta del control tienen que caer dentro de ese mes. Si no, PARA con código 2 y no escribe nada.
+>    b) Un fichero vacío (0 bytes) es PARA con código 2, no una fila con filas = -1.
+>    c) Si cuadra es False o validar_manifiesto devuelve algún problema, imprime el motivo, sale con código 2 y NO escribe el YAML.
+>    d) Al recibir los ficheros por argumento se pierde la comprobación de que en la carpeta no hay nada más. Se repone así: el guion recibe además el número de ficheros esperado y se niega si no coincide con los argumentos; y tú, antes de lanzarlo, listas la carpeta del mes por nombres y apuntas en el informe que el recuento del listado, el de los argumentos y el de la tabla de F2 son el mismo (enero 43, abril 45, julio 47, agosto 43).
+>    Apunta en el informe el sha256 del guion final y pégalo entero en un anexo del informe, para que el revisor y el consultor lo vean.
+> 1. Después, como proponías: revisas cada YAML, lo vuelves a validar con el guion de la fase 0, lo copias a data/manifests/f17/ y haces el commit propio con su make check. Antes de commitear, comprueba a mano en un mes (abril) tres ficheros elegidos por posición (el primero, el del medio y el último de la lista): que el sha256 y los bytes del manifiesto son los que da sha256sum y el tamaño del fichero. Los manifiestos son inmutables tras el commit.
+> 2. Si la guardia niega también la forma con rutas literales, entonces sí es PARADA y esperas a Aleks: no pruebes una tercera forma.
+> 3. Para la fila de ERRORES-RECURRENTES del cierre: el encargo mandaba PARADA con Aleks lanzando el guion, sin prever que la guardia propondría una forma que la sesión puede seguir sola.
+
+## Decisión adelantada del consultor para la PARADA FINAL (fechada por el consultor el 2026-12-04, 09:20, hora de Lima)
+
+Pegada por Aleks. Copiada tal cual. La hora es la que escribe el consultor; llegó a la sesión
+después de la respuesta a la PARADA 2 y antes de las 09:45 del reloj de la máquina.
+
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> DECISIÓN ADELANTADA DEL CONSULTOR PARA LA PARADA FINAL de trabajo/f17-corrida-historial (2026-12-04, 09:20, hora de Lima; escrita antes de F5, sin haber visto ningún tick, ninguna vela ni ningún punto del criterio). Cópiala tal cual al informe, en la sección de la PARADA final. Aleks estará fuera unas seis horas: con esto la rama no espera al consultor si todo sale limpio.
+>
+> 1. La regla del puente se aplica A LA LETRA y POR MES, y la aplicas tú, de forma mecánica: para cada mes que CUBRA, con la diferencia mediana que da el lector para ese mes, la regla de docs/plan/F17-HISTORIAL.yaml (solo_si_cubre.diferencia_mediana.lectura): si la diferencia es negativa, vale la fila spread_menos_1 o spread_menos_2 de docs/plan/PUENTE-TECHO.yaml cuyo número sea el mayor que no pase de su valor absoluto; si no es negativa, ninguna. Una tabla, un mes por fila: la diferencia, la fila que da la regla (o «ninguna») y los días sobre los que sale (julio y abril salen de menos días de Dukascopy: dilo en la fila).
+>    No se junta nada: ni media, ni mediana, ni «lo más frecuente» entre meses. ADR-0099 §5 habla de una sola diferencia y no dice cómo se combinan los meses; cómo se combinan, si hace falta, lo decide el ADR de Aleks que resuelva la salida C, declarando lo visto. Es diagnóstico: ninguna cifra cambia un valor.
+> 2. El grabador sigue corriendo. Qué se le pide y cómo se compara su spread con el de Dukascopy se decide en su propia rama, con este informe delante. Esta rama no lo decide.
+> 3. Si F4, F5 y F6 salen sin ninguna de las PARADAS del encargo, NO esperes al consultor: escribe la sección de la PARADA final con lo que el encargo pide (la tabla de F5, la del punto 1, «Lo visto», las desviaciones y «Para la orden de cierre» con sus bytes), y sigue con «Después de la respuesta»: push como fix/f17-corrida-historial, la CI de Linux, el revisor con su alcance, y la entrega. Termina con «Rama lista para revisión, NO cerrada.» y no cierres.
+> 4. Siguen siendo PARADA, y ahí sí esperas: que el lector salga con error o con traza; que el control de un mes no cuadre con el registro; que una salida lleve un precio o la fecha de un día que no es de construcción; que un manifiesto no valide; y cualquier negativa de la guardia o del clasificador que no proponga la forma alternativa. Que un mes salga NO CUBRE no es PARADA: es un resultado, se apunta y se sigue.
+> 5. El uso del plan al entregar queda «pendiente de Aleks»; lo apunta él al volver. El de la apertura fue 64 % semanal a las 22:18 del 2026-12-03; a las 09:16 del 2026-12-04, con la exportación hecha, 71 %.
+> 6. Para «Para la orden de cierre», además de lo ya apuntado: la desviación del orden de los meses, el intento rechazado de las 08:49 (el exportador se negó sin pedir nada), las dos precisiones del consultor a la regla de relanzamiento con sus errores, y esta decisión adelantada.
