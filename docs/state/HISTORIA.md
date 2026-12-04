@@ -24143,3 +24143,72 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 93 (2026-12-02).
+
+# Registro de cierre · `trabajo/xdist-make-check` (2026-12-03)
+
+- Orden de cierre de Aleks del 2026-12-03, junto a la revisión del consultor, pegada en la
+  conversación de la sesión; después, Aleks lanzó `/cerrar-rama trabajo/xdist-make-check`. La rama
+  tenía 8 commits sobre `main` (`51f33d33`), y `git log --oneline main..HEAD` dio los 8, de
+  `8379ff0d` a `2ac29047`. No hizo falta un commit para la fila de HOLDOUT del cierre: el 2026-12-03
+  ya tenía dos filas de la rama. Con este, 9 commits. Los `make check` del cierre los lanzó la sesión:
+  el Makefile es el de `main`.
+- Tag: `stable/F39z-xdist-make-check`. El merge es
+  `git rev-parse "stable/F39z-xdist-make-check^{commit}"` (su sha queda en `Last Stable Commit`).
+- **Lo hecho** (carril «Guardias y deuda», G.4; XDIST-MAKE-CHECK.md):
+  - la fase 0 con la lista «0.0 · Afirmaciones del consultor»: 19 afirmaciones, 14 CIERTAS, 3 MATIZ
+    (9, 11 y 16), 2 DATO y 0 FALSAS;
+  - el criterio, escrito por el consultor antes de medir: (a) cada `make check` con xdist ≤ 0,70 × la
+    menor línea base en serie (1.497 s → 1.048 s); (b) tres corridas con 0 diferencias por nombre y
+    estado frente a la serie; (c) pico ≤ 1.000 MiB; (d) la guarda del holdout en cada worker y
+    `git status --porcelain --ignored` igual; (e) la CI de Linux con un solo fallo, el aceptado;
+  - el intento con `-n 3 --dist=loadfile`: NO CUMPLE (c) (la corrida 1, 727 s, 0 diferencias, pico
+    1.057 MiB); PARADA 1 y respuesta del consultor: definitivo;
+  - el intento con `-n 2 --dist=loadfile`: NO CUMPLE (a): tres corridas de 915, 864 y 809 s (picos 908,
+    912 y 910 MiB, 0 diferencias, la guarda en los dos workers); `make check` C3 (`a9bc9528`, lanzado
+    por Aleks con «!») 989 s y 902 MiB; C4 (`628a97c9`, lanzado por Aleks con «!», con 802 MiB libres)
+    1.220 s y 909 MiB. Cumple (b), (c), (d) y (e). PARADA 2 y respuesta del consultor: no entra;
+  - el Makefile, el de `main` byte a byte (`f40d534a`); `pytest-xdist` 3.8.0 y `execnet` 2.1.2
+    quedan en el grupo `dev` para correr la suite a mano con `uv run pytest -n 2 --dist=loadfile`;
+    la entrada del 2026-12-03 de DECISIONES-DE-PROCESO.md, «`pytest-xdist` NO se adopta en `make
+    check`», con el veredicto de cada intento.
+- **Las líneas base en serie** (todas con el Makefile de `main`, lanzadas por la sesión): C1
+  (`8379ff0d`) 1.497 s y 579 MiB; fase 0 (`bd073350`) 1.526 s y 581 MiB; C2 (`544f0f77`) 1.873 s y
+  576 MiB; la respuesta a la PARADA 1 (`d857dfc9`) 1.545 s y 581 MiB; la respuesta a la PARADA 2
+  (`f40d534a`) 2.032 s y 580 MiB; y el del revisor (`2ac29047`): «DURACION de make check: 1532 s en
+  total; por paso (s): test 1399, knowledge 129, types 1, state 1, lint 1, sellar 0, config 0,
+  contracts 0, contrato 0, desellar 0» y «PICO DE MEMORIA de make check: 582 MiB en `test` (suma de sus
+  procesos, memoria comprometida, Windows; el mayor proceso, 560 MiB)». Y la corrida de pytest en
+  serie de F1, 1.404 s y 592 MiB.
+- **Next Action:** no cambia. No sale ninguna entrada como HECHA.
+- **PROJECT_STATE, Technical Debt:** entran las propuestas 2 (el historial de git en `knowledge
+  validate`) y 5 (pytest-xdist en dev y no en make check), y la 4 amplía la línea de
+  `test_visor.py` y `test_preparar_a35.py`; la 1 no entra (revisión del consultor) y la 3 se retiró
+  tras la PARADA 2. 24.048 bytes.
+- **Hoja de ruta:** G.4 y G.2, xdist medido y NO adoptado, con las cifras de los dos intentos (G.4
+  sigue viva); en G.1, las tres notas de la guardia de esta rama (`--dist` en `PYTEST_CON_VALOR`, la
+  negativa que proponga la forma con «=» y `pico_memoria.py ejecutar --`).
+- **Commits de la rama** (9):
+  - `8379ff0d` la apertura (encargo, contrato, Archivo 94 y la fila de HOLDOUT);
+  - `bd073350` la fase 0 (0.0, el auditor y las condiciones de medida);
+  - `544f0f77` C2, pytest-xdist en dev, y la PARADA 1 por el criterio (c);
+  - `d857dfc9` la respuesta del consultor a la PARADA 1 y el segundo intento con `-n 2`;
+  - `a9bc9528` F2b y F3, el paso test con `pytest -n 2 --dist=loadfile`;
+  - `628a97c9` C4, la documentación (F4), el revisor y sus arreglos; su `make check` dio la PARADA 2;
+  - `f40d534a` la respuesta a la PARADA 2: xdist no entra en `make check` y el Makefile vuelve al de
+    `main`;
+  - `2ac29047` F5 sobre la punta, la segunda pasada del revisor y sus arreglos;
+  - y este, `chore(cierre)`: sale el contrato; entran este registro, la fila de ERRORES-RECURRENTES,
+    la deuda de PROJECT_STATE y la hoja de ruta.
+- **CI** (de Linux, por `fix/xdist-make-check`): runs 47201597434 sobre `a9bc9528`, 47208706536 sobre
+  `628a97c9`, 47227101652 sobre `f40d534a` y 47232697334 sobre `2ac29047`, cada uno con un solo
+  fallo, el aceptado (`test_state_check_ok_on_real_repo`, por el nombre `fix/`). Los jobs: 3 min 56 s
+  y 4 min 9 s con xdist en `make check`; 6 min 30 s y 6 min 36 s en serie; el run de `main` de la
+  base (47146842634), 7 min 15 s.
+- **Filas de HOLDOUT-EXPOSICIONES de la rama** (dos, las dos del 2026-12-03): todas las suites del día
+  (11:50; cada `make check` y cada pytest suelto calientan con el M1 de marzo y de junio, por
+  recuento); y la respuesta a la PARADA 1 con lo escrito tarde del 2026-12-02, el diagnóstico sin
+  rama sobre `make check` y `pytest-xdist` (hacia las 14:15).
+- **Revisor** (opus, dos pasadas, pegadas en XDIST-MAKE-CHECK.md con lo hecho por hallazgo): sobre
+  `628a97c9`, eje (a) 1 bloquea, 1 importa, 3 menor; eje (b) 0 bloquea, 1 importa, 0 menor. Sobre
+  `f40d534a`, eje (a) 0 bloquea, 1 importa, 2 menor; eje (b) 0 bloquea, 1 importa, 1 menor. Todo
+  arreglado. Lo que se le escapó y los errores del consultor, en la fila de ERRORES-RECURRENTES.
