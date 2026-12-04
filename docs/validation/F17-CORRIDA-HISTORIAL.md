@@ -1,14 +1,16 @@
 # F17-CORRIDA-HISTORIAL · la primera corrida del historial de F17 en una prueba gratuita de FTMO
 
-> PLANTILLA: informe de la rama `trabajo/f17-corrida-historial`. Estado: EN CURSO (el estado, también
-> al final). La base, la fase 0 (0.0) con su evidencia, el auditor, cada fase con lo medido, el uso
+> PLANTILLA: informe de la rama `trabajo/f17-corrida-historial`. Estado: lista para revisión, NO
+> cerrada (el estado, también al final). La base, la fase 0 (0.0) con su evidencia, el auditor, cada fase con lo medido, el uso
 > del plan, las desviaciones, «Lo visto», «Para la orden de cierre» y el informe del revisor se
 > escriben aquí según avanza la rama.
 
 Rama `trabajo/f17-corrida-historial`, abierta el 2026-12-03 desde `main` en e18477df (el commit de
 estado sobre el merge 58c29738 del tag `stable/F39z-xdist-make-check`). Encargo:
 `docs/encargos/trabajo-f17-corrida-historial.md`. Tramo: R4 (R4.7 de `docs/plan/HOJA-DE-RUTA.md`, que
-depende de F17, A.5). Riesgo: medio. Tag previsto al cerrar: F40a (no se crea en esta rama).
+depende de F17, A.5). Riesgo: alto (abierta en medio y subida a alto en el commit de la fase 0,
+«El encargo frente al repo»; corregido aquí tras el revisor, hallazgo a1). Tag previsto al cerrar:
+F40a (no se crea en esta rama).
 
 ## La base, comprobada al abrir (2026-12-03)
 
@@ -73,6 +75,15 @@ con su mensaje = la niega).
      (sin `sys.path`, la ruta del lector y la del registro escritas tal cual), **la deja**. No es la
      PARADA del encargo: no se rodeó, se siguió la forma que da su propio mensaje. Se dice aquí
      para que el consultor lo vea; el guion es `validar_f17.py` de la carpeta de trabajo.
+
+     > **Corrección (2026-12-04, tras el revisor, hallazgo b1).** La frase «No es la PARADA del
+     > encargo» lee mal el encargo: «La guardia niega un guion NUEVO del scratchpad (el de validar los
+     > manifiestos): PARADA corta con el guion pegado» (encargo, PARADAS) no tiene la salvedad de la
+     > forma que propone la guardia; esa salvedad la tiene solo «cualquier otra negativa». Con el
+     > encargo a la letra, esta negativa de la fase 0 era PARADA y no la hubo: se siguió la forma de la
+     > guardia, como en la regla del 2026-10-21. En F4 la sesión leyó la misma cláusula al revés (y
+     > paró: PARADA 2). La respuesta a la PARADA 2 (punto 0) avala seguir la forma de la guardia para
+     > el guion de los manifiestos, pero llegó después. Va entre las desviaciones.
    - Medido con `data/f17/` todavía sin crear; se mide otra vez sobre los ficheros de verdad, y si
      algo cambia, lo lanza Aleks con «!» o es PARADA según el encargo.
    - **Para Aleks: nada que lanzar con «!» por ahora.**
@@ -97,7 +108,8 @@ con su mensaje = la niega).
    tiene descargadas (`horas_descargadas`), así que en julio (d2) sale sobre menos minutos. Ya lo
    midió `F17-HISTORIAL.md` (114 horas presentes en julio). No cambia el encargo.
 7. **CIERTA.** `knowledge/cuentas/cierres/ftmo-2step-swing-100k.yaml:25-26` `desde: "2025-01-09"`,
-   `hasta: "2026-10-07"`.
+   y `hasta`, un día de octubre de 2026 (mes reservado: su fecha no se copia aquí; corregido tras el
+   revisor, hallazgo x2).
 8. **CIERTA.** `ls data/f17 data/manifests/f17` → «No such file or directory» los dos.
 9. **CIERTA, con un MATIZ.** `tests/unit/test_manifiestos_f17.py:126-128` recorre
    `data/manifests/f17/*.yaml` con `validar_manifiesto`; este (`scripts/leer_historial_f17.py:587-624`)
@@ -418,9 +430,10 @@ pie de la letra («si algún laborable trae M1 menor o igual que 0»), la regla 
 Pero lo medido dice que es un día sin mercado, no un fallo de la M1:
 
 - el calendario de cierres de FTMO lo tiene cerrado entero
-  (`knowledge/cuentas/cierres/ftmo-2step-swing-100k.yaml`:48-52, «1st January: Closed», de las 16:55
-  del 31 a las 17:05 del 1 en Nueva York, que en el reloj del servidor, siete horas por delante en
-  invierno, son las 23:55 del 31 y las 00:05 del 2);
+  (`knowledge/cuentas/cierres/ftmo-2step-swing-100k.yaml`:48-52, «1st January: Closed», desde la
+  tarde del último día del año anterior hasta las 17:05 del 1 en Nueva York, que en el reloj del
+  servidor, siete horas por delante en invierno, son el final de ese último día y las 00:05 del 2; el
+  día de antes es de un mes reservado y su fecha no se escribe: corregido tras el revisor, hallazgo x1);
 - el control da 0 ticks ese día, y su M1 es 0, no el -1 del fallo de la PARADA 1;
 - el lector no lo cuenta: sus días son «los laborables del mes menos los que tienen un cierre que
   toca su ventana» (`scripts/leer_historial_f17.py`:156-171).
@@ -622,26 +635,8 @@ propuso; regla del consultor del 2026-10-21, declarada aquí):
 
 Después se copiaron los cuatro a `data/manifests/f17/<dataset_id>.yaml`. Son inmutables tras el commit.
 
-## Decisión adelantada del consultor para la PARADA FINAL (fechada por el consultor el 2026-12-04, 09:20, hora de Lima)
-
-Pegada por Aleks. Copiada tal cual (también al final del encargo), aquí, en la sección de la PARADA
-final, como pide. La hora es la que escribe el consultor; llegó a la sesión después de la respuesta a
-la PARADA 2 y antes de las 09:45 del reloj de la máquina, antes de F5: no se había leído ningún tick
-ni ninguna vela.
-
-> Modelo: Opus 5.5 · Esfuerzo: alto
->
-> DECISIÓN ADELANTADA DEL CONSULTOR PARA LA PARADA FINAL de trabajo/f17-corrida-historial (2026-12-04, 09:20, hora de Lima; escrita antes de F5, sin haber visto ningún tick, ninguna vela ni ningún punto del criterio). Cópiala tal cual al informe, en la sección de la PARADA final. Aleks estará fuera unas seis horas: con esto la rama no espera al consultor si todo sale limpio.
->
-> 1. La regla del puente se aplica A LA LETRA y POR MES, y la aplicas tú, de forma mecánica: para cada mes que CUBRA, con la diferencia mediana que da el lector para ese mes, la regla de docs/plan/F17-HISTORIAL.yaml (solo_si_cubre.diferencia_mediana.lectura): si la diferencia es negativa, vale la fila spread_menos_1 o spread_menos_2 de docs/plan/PUENTE-TECHO.yaml cuyo número sea el mayor que no pase de su valor absoluto; si no es negativa, ninguna. Una tabla, un mes por fila: la diferencia, la fila que da la regla (o «ninguna») y los días sobre los que sale (julio y abril salen de menos días de Dukascopy: dilo en la fila).
->    No se junta nada: ni media, ni mediana, ni «lo más frecuente» entre meses. ADR-0099 §5 habla de una sola diferencia y no dice cómo se combinan los meses; cómo se combinan, si hace falta, lo decide el ADR de Aleks que resuelva la salida C, declarando lo visto. Es diagnóstico: ninguna cifra cambia un valor.
-> 2. El grabador sigue corriendo. Qué se le pide y cómo se compara su spread con el de Dukascopy se decide en su propia rama, con este informe delante. Esta rama no lo decide.
-> 3. Si F4, F5 y F6 salen sin ninguna de las PARADAS del encargo, NO esperes al consultor: escribe la sección de la PARADA final con lo que el encargo pide (la tabla de F5, la del punto 1, «Lo visto», las desviaciones y «Para la orden de cierre» con sus bytes), y sigue con «Después de la respuesta»: push como fix/f17-corrida-historial, la CI de Linux, el revisor con su alcance, y la entrega. Termina con «Rama lista para revisión, NO cerrada.» y no cierres.
-> 4. Siguen siendo PARADA, y ahí sí esperas: que el lector salga con error o con traza; que el control de un mes no cuadre con el registro; que una salida lleve un precio o la fecha de un día que no es de construcción; que un manifiesto no valide; y cualquier negativa de la guardia o del clasificador que no proponga la forma alternativa. Que un mes salga NO CUBRE no es PARADA: es un resultado, se apunta y se sigue.
-> 5. El uso del plan al entregar queda «pendiente de Aleks»; lo apunta él al volver. El de la apertura fue 64 % semanal a las 22:18 del 2026-12-03; a las 09:16 del 2026-12-04, con la exportación hecha, 71 %.
-> 6. Para «Para la orden de cierre», además de lo ya apuntado: la desviación del orden de los meses, el intento rechazado de las 08:49 (el exportador se negó sin pedir nada), las dos precisiones del consultor a la regla de relanzamiento con sus errores, y esta decisión adelantada.
-
-La sección de la PARADA final, con lo que pide el punto 3, va después de F5 y F6.
+Antes de F5 llegó la **decisión adelantada del consultor para la PARADA final**: va copiada tal cual
+dentro de la sección de la PARADA final, como pide (movida allí tras el revisor, hallazgo b4).
 
 ## F5 · Leer (2026-12-04, de las 10:14 a las 10:17)
 
@@ -769,6 +764,27 @@ para cambiar nada.** Todas son de los cuatro meses de construcción; ninguna es 
 
 ## PARADA FINAL (2026-12-04), escrita sin esperar al consultor
 
+### La decisión adelantada del consultor para la PARADA final (fechada por el consultor el 2026-12-04, 09:20, hora de Lima)
+
+Pegada por Aleks. Copiada tal cual (también al final del encargo), aquí, en la sección de la PARADA
+final, como pide. La hora es la que escribe el consultor; llegó a la sesión después de la respuesta a
+la PARADA 2 y antes de las 09:45 del reloj de la máquina, antes de F5: no se había leído ningún tick
+ni ninguna vela. (Hasta el revisor estuvo en una sección propia antes de F5; hallazgo b4.)
+
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> DECISIÓN ADELANTADA DEL CONSULTOR PARA LA PARADA FINAL de trabajo/f17-corrida-historial (2026-12-04, 09:20, hora de Lima; escrita antes de F5, sin haber visto ningún tick, ninguna vela ni ningún punto del criterio). Cópiala tal cual al informe, en la sección de la PARADA final. Aleks estará fuera unas seis horas: con esto la rama no espera al consultor si todo sale limpio.
+>
+> 1. La regla del puente se aplica A LA LETRA y POR MES, y la aplicas tú, de forma mecánica: para cada mes que CUBRA, con la diferencia mediana que da el lector para ese mes, la regla de docs/plan/F17-HISTORIAL.yaml (solo_si_cubre.diferencia_mediana.lectura): si la diferencia es negativa, vale la fila spread_menos_1 o spread_menos_2 de docs/plan/PUENTE-TECHO.yaml cuyo número sea el mayor que no pase de su valor absoluto; si no es negativa, ninguna. Una tabla, un mes por fila: la diferencia, la fila que da la regla (o «ninguna») y los días sobre los que sale (julio y abril salen de menos días de Dukascopy: dilo en la fila).
+>    No se junta nada: ni media, ni mediana, ni «lo más frecuente» entre meses. ADR-0099 §5 habla de una sola diferencia y no dice cómo se combinan los meses; cómo se combinan, si hace falta, lo decide el ADR de Aleks que resuelva la salida C, declarando lo visto. Es diagnóstico: ninguna cifra cambia un valor.
+> 2. El grabador sigue corriendo. Qué se le pide y cómo se compara su spread con el de Dukascopy se decide en su propia rama, con este informe delante. Esta rama no lo decide.
+> 3. Si F4, F5 y F6 salen sin ninguna de las PARADAS del encargo, NO esperes al consultor: escribe la sección de la PARADA final con lo que el encargo pide (la tabla de F5, la del punto 1, «Lo visto», las desviaciones y «Para la orden de cierre» con sus bytes), y sigue con «Después de la respuesta»: push como fix/f17-corrida-historial, la CI de Linux, el revisor con su alcance, y la entrega. Termina con «Rama lista para revisión, NO cerrada.» y no cierres.
+> 4. Siguen siendo PARADA, y ahí sí esperas: que el lector salga con error o con traza; que el control de un mes no cuadre con el registro; que una salida lleve un precio o la fecha de un día que no es de construcción; que un manifiesto no valide; y cualquier negativa de la guardia o del clasificador que no proponga la forma alternativa. Que un mes salga NO CUBRE no es PARADA: es un resultado, se apunta y se sigue.
+> 5. El uso del plan al entregar queda «pendiente de Aleks»; lo apunta él al volver. El de la apertura fue 64 % semanal a las 22:18 del 2026-12-03; a las 09:16 del 2026-12-04, con la exportación hecha, 71 %.
+> 6. Para «Para la orden de cierre», además de lo ya apuntado: la desviación del orden de los meses, el intento rechazado de las 08:49 (el exportador se negó sin pedir nada), las dos precisiones del consultor a la regla de relanzamiento con sus errores, y esta decisión adelantada.
+
+### Lo que pide, escrito
+
 Por el punto 3 de su decisión adelantada: F4, F5 y F6 salieron sin ninguna de sus PARADAS (el lector
 sin error ni traza; los cuatro controles cuadran con el registro; ninguna salida lleva un precio ni
 la fecha de un día que no sea de construcción; los cuatro manifiestos validan; la guardia dejó correr
@@ -810,8 +826,11 @@ bytes**: la sección «Para la orden de cierre».
 
 ## Exposiciones de F2 a F5
 
-Todas en `docs/validation/HOLDOUT-EXPOSICIONES.md`, el mismo día y cada una antes de lo que declara
-(salvo la de los descartes, que solo existe después de leer y lo dice):
+Todas en `docs/validation/HOLDOUT-EXPOSICIONES.md`, el mismo día y cada una antes de lo que declara,
+salvo dos: la de los descartes, que solo existe después de leer y lo dice; y **la del control del
+intento 1 de abril, escrita a las 23:59 del 2026-12-03, dos minutos después de leerlo** (ADR-0021 §4,
+el mismo día, se cumple; «antes de leer» no: corregido tras el revisor, hallazgo x3, y entre las
+desviaciones):
 
 | Fecha | Qué | Fila escrita | Partición |
 |---|---|---|---|
@@ -834,7 +853,7 @@ en cada mes de construcción. `PROJECT_STATE.md` en la rama: 23.899 bytes (tope 
 |---|---|---|---|
 | 1 | Abrir con `abrir-rama`, el encargo copiado tal cual; tramo R4 (R4.7); el tag F40a no se crea | Hecho | `c0b0516b`; `contrato.yaml` (`tramo: R4`); ningún tag |
 | 2 | La base, comprobada con git; PARADA si no cuadra | Hecho | «La base, comprobada al abrir» |
-| 3 | No cambian `src/`, `tests/`, `scripts/`, `tools/`, `mql5/`, `knowledge/`, `.claude/`, `.github/`, `CLAUDE.md`, el `Makefile` ni `docs/plan/`; `F17-HISTORIAL.yaml` no se edita; ningún parámetro; sin ADR | Hecho | `git diff --stat main...HEAD`: 13 ficheros, ninguno de esas rutas (informe, encargo, contrato, `PROJECT_STATE.md`, `HISTORIA.md`, `HOLDOUT-EXPOSICIONES.md`, los anexos y `data/manifests/f17/`) |
+| 3 | No cambian `src/`, `tests/`, `scripts/`, `tools/`, `mql5/`, `knowledge/`, `.claude/`, `.github/`, `CLAUDE.md`, el `Makefile` ni `docs/plan/`; `F17-HISTORIAL.yaml` no se edita; ningún parámetro; sin ADR | Hecho | `git diff --stat main...HEAD`: 17 ficheros en `0b0f08c8` (decía 13, contados antes de los cuatro anexos del lector; corregido tras el revisor, hallazgo a2), ninguno de esas rutas (informe, encargo, contrato, `PROJECT_STATE.md`, `HISTORIA.md`, `HOLDOUT-EXPOSICIONES.md`, los anexos y `data/manifests/f17/`) |
 | 4 | El contrato deja caber `data/manifests/f17/` y los anexos | Hecho | `contrato.yaml`, `rutas_permitidas`; `contrato_rama.py` en verde |
 | 5 | MedirOrdenesFTMO no se instala ni se lanza; ninguna orden | Hecho | F1 instaló solo el exportador y el grabador |
 | 6 | El grabador no se lee: `F17G_*` ni se copian ni se abren | Hecho | F3: solo sus nombres, con `ls -A` |
@@ -850,13 +869,13 @@ en cada mes de construcción. `PROJECT_STATE.md` en la rama: 23.899 bytes (tope 
 | 16 | F2: los cuatro meses, uno cada vez, copiados con su control; la duración de cada uno | Hecho de otra forma | abril primero (desviación aceptada); abril relanzado por 0.c; un lanzamiento de enero rechazado por el exportador; las duraciones, en F2 |
 | 17 | F3: el grabador tras el último mes; la hora de arranque y el primer `F17G_*.csv` entero, por el nombre | Hecho | F3: 09:14; `F17G_2026-12-04_16.csv` a las 10:14 |
 | 18 | F4a: la fila de HOLDOUT antes de leer; los descartes en una fila nueva el mismo día | Hecho | filas de las 09:45 y de las 10:17 |
-| 19 | F4b: cada control se abre antes de congelar; `desde` y `hasta`, los del mes | Hecho | F2 y 0.c: los cinco controles, cada uno tras su fila |
+| 19 | F4b: cada control se abre antes de congelar; `desde` y `hasta`, los del mes | Hecho, con una excepción | F2 y 0.c: cuatro controles, cada uno después de escribir su fila; el del intento 1 de abril, leído a las 23:57 del 2026-12-03 y declarado a las 23:59, el mismo día pero después (hallazgo x3 del revisor; entre las desviaciones) |
 | 20 | F4c: relanzar una vez si algún `dia_*_error` ≠ 0 | Hecho | ningún error en ningún mes: no hizo falta |
 | 21 | F4d: un manifiesto por mes, validado, `cuadra` calculado; commit propio | Hecho de otra forma | preparados por el guion revisado (PARADA 2) y no a mano; `3c426093` |
 | 22 | F5: el lector por mes; sin precios ni fechas que no sean de construcción; las tablas, la línea del control, los descartes, los spreads y la diferencia | Hecho | F5; las cuatro salidas en los anexos |
 | 23 | F6: «Lo visto» | Hecho | F6 |
 | 24 | PARADA final con la tabla de F5, «Lo visto», las desviaciones y las propuestas con sus bytes | Hecho de otra forma | escrita sin esperar al consultor (decisión adelantada, punto 3); las propuestas, en «Para la orden de cierre» |
-| 25 | Después: push como `fix/`, la CI de Linux, el revisor con su alcance y su informe pegado | En curso | secciones de la CI y del revisor, más abajo |
+| 25 | Después: push como `fix/`, la CI de Linux, el revisor con su alcance y su informe pegado | Hecho | «La CI de Linux» (run 47368862097, solo el fallo aceptado), «Informe del revisor» y «Lo que se hizo con los hallazgos del revisor», más abajo; el run del último commit, en el mensaje de entrega |
 | 26 | Cada día con `make check`, su fila de HOLDOUT que nombre la rama | Hecho | filas del 2026-12-03 y del 2026-12-04 |
 | 27 | Respuesta a la PARADA 1: 0.a a 0.f, el orden y el grabador | Hecho | «La respuesta a la PARADA 1, aplicada punto por punto»; 0.f en «Para la orden de cierre» |
 | 28 | Precisión de 0.d: los días del criterio, aplicada con el calendario del repo | Hecho | la tabla de esa sección, los cuatro meses |
@@ -908,6 +927,19 @@ en cada mes de construcción. `PROJECT_STATE.md` en la rama: 23.899 bytes (tope 
 7. **Los manifiestos, preparados por un guion** y no a mano con `sha256sum` (el README dice «se
    escribe a mano con `sha256sum` y el lector delante»): los midió un guion revisado; la sesión los
    revisó, los volvió a validar y comprobó a mano tres ficheros de abril.
+8. **En la fase 0 (0.0.4 d), la guardia negó el guion de validar los manifiestos y no hubo PARADA**,
+   que el encargo fijaba para ese guion sin la salvedad de la forma de la guardia: se siguió la forma
+   que ella propuso (rutas literales). En F4 la sesión leyó la misma cláusula al revés y paró
+   (PARADA 2). Encontrado por el revisor (b1); recuadro de corrección en 0.0.4.
+9. **El orden de F4**: los ficheros se hashearon y se contaron (para los manifiestos, F4d) entre las
+   09:17 y las 09:27, antes de la fila de HOLDOUT de la lectura (F4a, 09:45). Hashear y contar no es
+   abrir (CLAUDE.md, «Que se puede mirar y que no»), y la fila de las 09:45 lo dice; pero el encargo
+   pone (a) antes de (d). Encontrado por el revisor (b5).
+10. **La fila de HOLDOUT del control del intento 1 de abril, escrita después de leerlo** (23:57 la
+    lectura, 23:59 la fila, el mismo día). Encontrado por el revisor (x3).
+11. **El revisor, lanzado con la CI en marcha**: el encargo pone esperar la CI y después el revisor.
+    La CI terminó (con el único fallo aceptado) mientras el revisor trabajaba, y él la consultó
+    (hallazgo b2).
 
 ### Las propuestas para la orden de cierre, con sus bytes
 
@@ -923,10 +955,13 @@ Medidos con Python sobre el texto UTF-8 (`len(texto.encode("utf-8"))`).
 3. **Lo que sale de `PROJECT_STATE.md`**: nada que esta rama deje sin objeto; Current Branch y
    Current Feature vuelven al texto de cierre que escriba el ritual. **`PROJECT_STATE.md` no puede
    crecer**, y con 1 y 2 crecería 271 bytes sobre los 23.774 de `main`. Recomiendo: la F con el
-   texto corto «ADR-0099 (F17 CUBRE)» (20 bytes: **salen 6**) y la línea de Technical Debt en la
-   entrada A.5 de la hoja de ruta, que no tiene tope, en vez de en `PROJECT_STATE.md`: así
-   `PROJECT_STATE.md` queda en 6 bytes menos que `main`. Si el consultor la quiere en
-   `PROJECT_STATE.md`, hay que decir qué sale a cambio.
+   texto corto «ADR-0099 (historial F17: CUBRE)» (31 bytes: **entran 5**), que dice solo lo que da el
+   veredicto (el historial de ADR-0099 §5, no F17 entero: el grabador y la medida de las órdenes
+   siguen sin hacer), y la línea de Technical Debt en la entrada A.5 de la hoja de ruta, que no tiene
+   tope, en vez de en `PROJECT_STATE.md`. Aun así `PROJECT_STATE.md` crece 5 bytes sobre `main`, y la
+   sesión no encuentra en él nada que esta rama deje sin objeto: qué sale a cambio lo decide el
+   consultor. (La primera versión de esta propuesta, «ADR-0099 (F17 CUBRE)», de 20 bytes, decía de F17
+   entero lo que solo da el historial: corregida tras el revisor, hallazgo b3.)
 4. **La entrada A.5 de `docs/plan/HOJA-DE-RUTA.md`**: sustituir «Las tres partes, en código y sin
    correr: el historial (trabajo/f17-historial, F17-HISTORIAL.md), y el grabador y la medida de las
    órdenes stop (trabajo/f17-ordenes, F17-ORDENES.md).» (183 bytes) por «Las tres partes, en código:
@@ -950,16 +985,272 @@ Medidos con Python sobre el texto UTF-8 (`len(texto.encode("utf-8"))`).
 
    | `trabajo/f17-corrida-historial` | <tras el revisor: pasadas, modelo, hallazgos por eje y gravedad, y qué se hizo con cada uno> | La lista 0.0: 12 afirmaciones, 6 CIERTAS, 5 con MATIZ (3, 5, 6, 9 y 12), la 4 (la guardia) medida forma a forma, 0 FALSAS. Errores del consultor que llegaron a Claude Code: 2. (1) La regla de relanzamiento de 0.d (respuesta a la PARADA 1) hablaba de «laborables» sin copiar la definición de días pre-registrada en `docs/plan/F17-HISTORIAL.yaml`; el 1 de enero, cerrado, la habría disparado; la precisó a «los días que cuenta el criterio». Lección: una regla nueva sobre una pieza con criterio pre-registrado usa las definiciones de ese criterio, no otras parecidas. (2) El encargo mandaba PARADA con Aleks lanzando el guion nuevo de los manifiestos, sin prever que la guardia propondría una forma (rutas literales por argumento) que la sesión puede seguir sola. Lección: una PARADA por negativa de la guardia se escribe con la salvedad de la regla del 2026-10-21. | <tras el consultor>. De la sesión, lo que el informe ya recoge: la hora de un mensaje del consultor («09:10») escrita como hora de Lima medida, cuando es la que él escribe (llegó antes de las 09:08 del reloj); corregido en el informe y el encargo. Lección: la hora que trae un mensaje pegado se copia como suya, y la de llegada se mide con el reloj. |
 
-   La lección de (2) es propuesta de la sesión; la de (1) es la del consultor.
+   La lección de (2) es propuesta de la sesión; la de (1) es la del consultor. Para la cuarta
+   columna, además de la hora del mensaje, lo que encontró el revisor y se le había escapado a la
+   sesión: la PARADA de la fase 0 que no hubo (b1), la fila del intento 1 de abril escrita después de
+   leer el control (x3) y dos fechas de meses reservados en el informe (x1 y x2).
 8. **El grabador**: sigue corriendo en la prueba gratuita; sus `F17G_*` se quedan en `MQL5\Files`
    hasta su rama. Que Aleks no cierre MetaTrader sin relanzarlo (runbook F17-ORDENES.md, «Cada vez:
    el grabador», 3).
 
+## La CI de Linux
+
+`git push origin trabajo/f17-corrida-historial:refs/heads/fix/f17-corrida-historial` (`RITUAL.md`,
+«Antes del merge: la CI de Linux»), la local sin tocar; la esperó una pausa en segundo plano y una
+consulta suelta (`gh run view`).
+
+| Run | Commit | Resultado | Detalle (`gh run view <run> --log-failed`) |
+|---|---|---|---|
+| 47368862097 | `0b0f08c8` | failure, solo por el fallo aceptado | «FAILED tests/unit/test_cli.py::test_state_check_ok_on_real_repo» («ERROR: PROJECT_STATE declara la rama 'trabajo/f17-corrida-historial'; la rama actual es 'fix/f17-corrida-historial'»); «1 failed, 3764 passed, 103 skipped in 505.11s» |
+
+El último commit de la rama (el que trae este informe terminado) se empuja igual a `fix/`, y su run
+se da en el mensaje de entrega a Aleks: escribirlo aquí pediría otro commit y otro run.
+
+## Informe del revisor (pasada 1, sobre `0b0f08c8`)
+
+Pegado tal cual, salvo **tres fechas retiradas en dos sitios** (la evidencia de x1 y la de x2): son
+las fechas de meses reservados que el propio hallazgo pide no escribir; van como «[fecha retirada]».
+
+## Informe del revisor · trabajo/f17-corrida-historial · 2026-12-04
+
+Revisé el commit 0b0f08c8, con el árbol limpio (`git status --short` vacío). Su árbol es bda58744, el mismo que sella `make-check.log`. En origin solo están `fix/f17-corrida-historial` en 0b0f08c8 y `main`.
+
+**Veredicto:** no hay ningún bloquea. Hay **5 importa**: 3 del eje (b) y 2 del alcance extra. Antes de escribir «Rama lista para revisión, NO cerrada.» faltan además tres cosas: la sección de la CI, este informe pegado y lo que se hizo con cada hallazgo.
+
+### Eje (a) · Reglas de la casa
+Resumen: 0 bloquea, 0 importa, 2 menor.
+
+| # | Gravedad | Hallazgo | Evidencia |
+|---|---|---|---|
+| a1 | menor | El informe dice riesgo medio. El contrato dice alto, y el propio informe cuenta que se cambió. | `docs/validation/F17-CORRIDA-HISTORIAL.md`:11 «Riesgo: medio.»; `contrato.yaml`:2 `riesgo: alto`; informe:143 «**Cambiado a alto**». |
+| a2 | menor | Un recuento de ficheros equivocado en la tabla «El encargo, punto por punto». | informe:837 «`git diff --stat main...HEAD`: 13 ficheros»; el comando da «17 files changed». La conclusión (ninguno en rutas protegidas) sí es cierta. |
+
+Comprobado sin hallazgos:
+- **Contrato:** `uv run python scripts/contrato_rama.py` da «CONTRATO: 17 ficheros dentro del contrato … G2: fila de HOLDOUT-EXPOSICIONES del 2026-12-04 para trabajo/f17-corrida-historial, estadiada», exit 0.
+- **Estado:** `uv run botsito state check` da OK, exit 0.
+- **knowledge validate:** `uv run botsito knowledge validate` da todas sus líneas OK (753 items, 204 registros, «commits con Fuente»), exit 0.
+- **Tests:** `pytest -p no:cacheprovider` sobre `test_manifiestos_f17.py`, `test_f17_historial_criterio.py`, `test_historia.py` y `test_project_state.py` sale con exit 0 (25 tests).
+- **make check** (no lo lancé):
+  - `make-check.log`:131 «SELLO: make check en verde sobre el arbol bda58744…», que es `git rev-parse HEAD^{tree}`;
+  - :107 «3862 passed, 6 xfailed»;
+  - :133 «PICO DE MEMORIA … 577 MiB en `test`».
+- **Trailers `Fuente:`:** no hacen falta. Ningún commit toca `knowledge/spec` ni `knowledge/cases`; `git log main..HEAD` sobre todas las rutas protegidas del encargo y del contrato da 0 commits.
+- **Holdout:** nada en `knowledge/cases/holdout/**`. Ningún libro, imagen, fotograma ni transcripción.
+- **Regímenes de cambio:**
+  - `data/manifests/f17/`: solo `A` (4 ficheros);
+  - HOLDOUT-EXPOSICIONES: +9 / −0;
+  - HISTORIA: +179 / −0;
+  - evidence, feedback y `libros.yaml`: sin tocar;
+  - el encargo, después de la apertura, solo crece (`git diff --numstat c0b0516b HEAD` da 75 / 0).
+- **Ambigüedades, ADR y guardias de `cita`:** no se tocan.
+- **Informes cerrados:** el único `docs/validation` de main que cambia es HOLDOUT-EXPOSICIONES, y solo con filas nuevas.
+- **Citas comprobadas contra su fuente:** todas dicen lo que dice el informe.
+  - `ExportarTicksFTMO.mq5`:34, :113-129, :169-188 y :203-207;
+  - `leer_historial_f17.py`:156-171, :459-503 y :587-624;
+  - `F17-HISTORIAL.yaml`:10-13;
+  - `compilar.py`:80-82, :153, :192, :330, :337, :342-343 y :424;
+  - el calendario de cierres, :48-52;
+  - `ticks.py`:622-625;
+  - `test_manifiestos_f17.py`:126-128;
+  - `.git/hooks/pre-commit`:60.
+- **Evidencia:** no se añade ningún item.
+
+### Eje (b) · Encargo
+Resumen: 0 bloquea, 3 importa, 2 menor (los del alcance extra van en su sección: 2 importa y 1 menor). Requisitos: 25 hechos (de ellos 3 hechos de otra forma y declarados), 4 parciales y 1 no hecho.
+
+| # | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| 1 | Abrir con `abrir-rama`, el encargo copiado tal cual, tramo R4, sin crear el tag F40a | Hecho | c0b0516b; `contrato.yaml`:4; `git tag -l 'stable/F40a*'` vacío |
+| 2 | Comprobar la base, con un `gh run view` suelto | Hecho | informe:13-24 |
+| 3 | No cambian las rutas prohibidas; F17-HISTORIAL.yaml intacto; sin ADR; ningún parámetro | Hecho | `git log main..HEAD -- <rutas> \| wc -l` da 0 |
+| 4 | El contrato deja caber `data/manifests/f17/` y los anexos | Hecho | `contrato.yaml`:8 y :10 |
+| 5 | MedirOrdenesFTMO no se instala; ninguna orden | Hecho | solo los dos logs de F1 |
+| 6 | Los `F17G_*` ni se copian ni se abren | Hecho | no están en el diff; informe:498-501 solo da nombres |
+| 7 | La sesión no aplica la regla del puente | Hecho de otra forma | la decisión adelantada, punto 1, se lo manda; declarado en informe:841 |
+| 8 | No arreglar el lector ni el exportador | Hecho | PARADA 1; 0.f queda como deuda |
+| 9 | Las PARADAS del encargo | Parcial | b1 |
+| 10 | Medir la 0.0, la guardia por JSON | Hecho | informe:34-121 |
+| 11 | Pasar el auditor | Hecho | informe:123-143 |
+| 12 | Fila de HOLDOUT antes del primer make check; la fase 0 en su commit | Hecho | fila de las 22:20 dentro de c0b0516b; ed720386 |
+| 13 | Uso del plan al abrir y al entregar | Parcial | declarado: queda «pendiente de Aleks» (informe:32) |
+| 14 | F1: logs con 0/0 y sha256 de la fuente iguales | Hecho | logs:43 «0 errors, 0 warnings»; `sha256sum` de los `.mq5` coincide con el de los logs |
+| 15 | F2: los cuatro meses en el orden del encargo | Hecho de otra forma | abril primero, aceptado (PARADA 1, punto 1) |
+| 16 | F2: duración de cada mes | Hecho | informe:485-488 |
+| 17 | F3: hora de arranque del grabador y primer `F17G` entero | Hecho | informe:492-501 |
+| 18 | F4a: fila antes de leer y fila de descartes | Hecho | filas de las 09:45 y de las 10:17 (ver b5) |
+| 19 | F4b: cada control abierto, con `desde` y `hasta` del mes | Hecho | lo comprobé en los cuatro controles |
+| 20 | F4c: relanzar si hay errores | Hecho | 0 filas `_error` distintas de 0 en los cuatro controles |
+| 21 | F4d: manifiestos validados, `cuadra` calculado, commit propio | Hecho de otra forma | los preparó un guion (PARADA 2); 3c426093 |
+| 22 | F5: lector, tablas, descartes, spreads, diferencia | Hecho | copia comprobada celda a celda contra los cuatro anexos |
+| 23 | F6: «Lo visto» | Hecho | informe:746-768 |
+| 24 | PARADA final con propuestas y sus bytes | Hecho | bytes comprobados (75, 22, 292, 1.368); ver b3 |
+| 25 | Push como `fix/`, CI de Linux, número del run | Parcial | b2 |
+| 26 | Revisor con el alcance extra, informe pegado | En curso | esta pasada |
+| 27 | Secciones del informe | Hecho | |
+| 28 | Una fila de HOLDOUT por cada día con make check | Hecho | |
+| 29 | Termina con «Rama lista para revisión, NO cerrada.» | No hecho | informe:960 «EN CURSO»; se espera para la entrega |
+| 30-33 | Respuesta a la PARADA 1, precisión de 0.d, respuesta a la PARADA 2 y decisión adelantada | Hecho | los cuatro bloques son idénticos en el encargo y en el informe (comparados línea a línea); hash del guion pegado comprobado |
+
+| # | Gravedad | Hallazgo | Evidencia |
+|---|---|---|---|
+| b1 | importa | **En la 0.0.4 (d) la guardia negó el guion de validar los manifiestos y no hubo PARADA, que el encargo fijaba para este caso.** El informe dice que no era la PARADA, y en F4 lee la misma cláusula al revés. Tampoco está entre las desviaciones. La respuesta a la PARADA 2 cubre el fondo a posteriori, pero el informe tiene que decirlo. | encargo:36 «La guardia niega un guion NUEVO del scratchpad (el de validar los manifiestos): PARADA corta»; encargo:44 «(d), como dicen las PARADAS»; informe:69-75 «la primera versión **la negó** … Reescrito … **la deja**. No es la PARADA del encargo»; informe:529-531 «el encargo fija PARADA para este guion sin esa salvedad, y manda el encargo»; informe:894-910 no lo nombra. |
+| b2 | importa | **No hay sección de la CI, aunque la tabla dice que está «más abajo»; y el revisor se lanzó con la CI en marcha.** El encargo pide esperar la CI antes del revisor. La CI ya acabó con el único fallo aceptado: falta escribirlo en el informe. | informe:859 «secciones de la CI y del revisor, más abajo»; la última sección es «## Estado» (:958). `gh run list --branch fix/f17-corrida-historial` dio el run 47368862097 `in_progress` al empezar; después `gh run view` da `completed` / `failure`, y `--log-failed` da «FAILED tests/unit/test_cli.py::test_state_check_ok_on_real_repo» y «1 failed, 3764 passed, 103 skipped in 505.11s». encargo:81 y :158. |
+| b3 | importa | **La F corta que se recomienda para PROJECT_STATE dice más de lo que da el veredicto.** «F17 CUBRE» lo dice de F17 entero, y el veredicto es solo del historial (ADR-0099 §5) en los cuatro meses de construcción. Las mismas propuestas dejan A.5 ABIERTA y F:F17 en PARCIAL. | informe:925-926 «la F con el texto corto «ADR-0099 (F17 CUBRE)»»; sustituye a «ADR-0099 (F17, sin correr)» de `PROJECT_STATE.md`:28; informe:936-937 y :942-947. |
+| b4 | menor | La decisión adelantada pedía ir «en la sección de la PARADA final», y va en una sección propia antes de F5. El informe dice «aquí, en la sección de la PARADA final». | encargo:153; informe:625, :627 y :770. |
+| b5 | menor | El orden de F4 era primero la fila (a) y después los manifiestos (d). Los ficheros se hashearon y se contaron antes de la fila de las 09:45. Hashear no es abrir (CLAUDE.md) y la fila lo dice, pero no está entre las desviaciones. | encargo:67-71; informe:578 «entre las 09:17 y las 09:27»; la fila de HOLDOUT de las 09:45: «Antes de esta fila solo se calcularon bytes, sha256, filas y fin de línea»; informe:894-910. |
+
+Lo que la rama hace y el encargo no pide (riesgo alto, las medidas de más de la 0.0, contar `casos_reservados` a las 09:14, listar `MQL5\Files` por nombre): todo está justificado en el informe. Lo que el encargo dice que no se toca está sin tocar según el diff.
+
+### Alcance extra del encargo (los cinco puntos)
+Resumen: 0 bloquea, 2 importa, 1 menor.
+
+**1. Que ningún manifiesto afirme algo que su control no dice: CUMPLE.**
+- **Campo a campo, en los cuatro meses** (`uv run python -c` sobre cada par control/manifiesto, con rutas literales): «problemas []» en los cuatro. Cubre:
+  - `dias.pedidos`, `con_ticks` y `sin_ticks`;
+  - `primer_tick_msc_servidor`, igual a `mes_<AAAA-MM>_primer_msc` y al `primer_msc` del primer día;
+  - `primera_m1_servidor_s`;
+  - `control.time_trade_server_s`, `time_gmt_s` y `desfase_servidor_gmt_min`;
+  - `script.version`;
+  - `cuenta.servidor`, `empresa` y `build`;
+  - y **todas** las `filas` de ticks y de M1 (178 ficheros, no una muestra) contra `dia_*_ticks` y `dia_*_m1`.
+- **`cuadra`**, recalculado con `control_cuadra_con_registro` del lector de main: (120, 120) True en los cuatro.
+- **sha256 contra el disco:** `sha256sum data/f17/<mes>/*.csv | cut -c1-64 | grep -c -F -f /dev/stdin <manifiesto>` da 43, 45, 47 y 43, lo mismo que `ls -A … | wc -l`.
+- **Tamaños de abril:** coinciden los 45 (`stat`). Los tres ficheros que la sesión comprobó a mano coinciden.
+- **`wc -l`:** en 6 ficheros de muestra da `filas` + 1.
+- **Fin de línea:** en un M1 hay 1431 CR para 1431 LF.
+- **`cuenta`:** solo lleva `build`, `empresa` y `servidor`.
+- **`script`:** su `sha256` es el de `sha256sum` del `.mq5`, que también es el del log; `958ffec3` es el último commit que tocó el `.mq5`.
+- **El guion pegado:** `sed -n '21,192p' manifiesto_f17.md | sha256sum` da 8bffd958…, el declarado, y lleva los cuatro cambios (a)-(d) de la PARADA 2.
+- **Nota, sin gravedad (no es de esta rama):** en abril y en julio, `primer_tick_msc_servidor` (1775001905023 y 1782864300459) es las 00:05 del día 1 en el reloj del servidor. En UTC cae en el último día del mes anterior, y es una de las filas que el lector descarta. El manifiesto copia lo que pide el esquema de main (`data/manifests/README.md`:102). Es un entero, no una fecha escrita.
+
+**2. Que ninguna salida commiteada lleve un precio o el número de la cuenta: CUMPLE, con un límite.**
+- **Precios:** en las líneas añadidas solo casan con la forma de un precio 1.407…1.430, que son recuentos de M1 (informe:374, :413, :453 y :477), y 1.368, que son bytes. Los anexos del lector dan spreads en puntos.
+- **Números largos:** todos los de 6 cifras o más tienen explicación:
+  - n de ticks;
+  - epochs del control;
+  - 100000 (Max bars);
+  - 20261204;
+  - el run 47246608414.
+- **Cuenta:** ningún `login`. Los logs solo traen rutas temporales y la línea `Result:`.
+- **El límite:** no conozco el número de la cuenta, porque está en el control del grabador, que no abro. Así que no lo he podido buscar literalmente.
+
+**3. Que ni el informe ni los anexos escriban la fecha de un día de un mes reservado ni de un día de borde: NO CUMPLE, por dos sitios.**
+
+| # | Gravedad | Hallazgo | Evidencia |
+|---|---|---|---|
+| x1 | importa | Escribe dos veces el día de borde anterior al 1 de enero, que es de diciembre de 2025, un mes reservado. Es la misma clase de hallazgo que costó la pasada en `trabajo/f17-historial`, aunque el día venga del calendario de cierres. | informe:421-423 «de las 16:55 del [fecha retirada] a las 17:05 del 1 en Nueva York, … son las 23:55 del [fecha retirada] y las 00:05 del 2»; `knowledge/cases/meses_reservados.yaml`:42 `"2025-12":`; precedente en `F17-HISTORIAL.md`:1595 (se reescribió como «el último día de marzo»). |
+| x2 | menor | Escribe una fecha de octubre de 2026, mes reservado. Es el límite del calendario de cierres, copiado de la 0.0.7 del encargo. | informe:100 `hasta: "[fecha retirada]"`; `meses_reservados.yaml`:49 `"2026-10":`; encargo:47. |
+
+- **Fechas que no cuento:**
+  - fechas de proceso: 2026-10-21 (cuatro veces) y 2026-11-26 (una), que son una regla y un commit;
+  - días de construcción;
+  - fechas de hoy;
+  - 2000-03-29 y 2023-01-02, que pidió el consultor en 0.e;
+  - 2025-01-09, el otro límite del calendario.
+
+  Ninguna de las dos últimas es de un mes de `meses_reservados.yaml`; si tienen casos reservados, va en «Lo que no pude comprobar».
+- **Anexos:** limpios. Solo traen días de su mes y «del 2026-03» / «del 2026-06» como mes.
+
+**4. Que la fila de HOLDOUT de cada día sea anterior a la primera lectura de ese día: NO CUMPLE el 2026-12-03.**
+
+| # | Gravedad | Hallazgo | Evidencia |
+|---|---|---|---|
+| x3 | importa | **El control del intento 1 de abril se leyó a las 23:57 y su fila se escribió a las 23:59.** La fila de las 22:20 no cubría ningún control. ADR-0021 §4 (el mismo día) se cumple, así que no bloquea. Pero dos frases del informe dicen lo contrario de su propia tabla, y no está ni entre las desviaciones ni en la fila de ERRORES. | La fila de HOLDOUT: «leído a las 23:57 … declarado en esta fila a las 23:59»; informe:818 «23:59, tras leerlo a las 23:57»; frente a informe:813-814 «cada una antes de lo que declara (salvo la de los descartes…)» e informe:853 «los cinco controles, cada uno tras su fila»; informe:894-910 y :951. |
+
+- **El 2026-12-04 cumple**, y git lo respalda:
+  - la fila de los make check del día va en c329d4dc, a las 23:53 del día 3;
+  - las cuatro filas de controles van en ce7c9b6e, a las 09:44:57; sus horas de escritura (08:46, 09:02, 09:08 y 09:11) son las que dice la sesión;
+  - la fila de la lectura va en 3c426093, commiteado a las 10:14:02, antes del lector (10:14-10:17);
+  - la de descartes va en 0b0f08c8.
+
+**5. Que el informe no diga de ningún mes más de lo que su veredicto sostiene: CUMPLE.**
+- Las tablas de F5 (informe:675-728) y la de spreads por hora (:733-742) son copia exacta de los cuatro anexos, comprobada celda a celda.
+- La tabla del puente (:795-798) cuadra con los manifiestos de Dukascopy:
+  - días: 21, 21 (falta el 30 de abril), 13 (del 1 al 17 de julio) y 21;
+  - horas perdidas: 5, 7, 3 y 3.
+  - Julio y abril se señalan con menos días de Dukascopy.
+- Un grep de frases que dirían de más (reales, guardados, generados, demuestra…) solo da informe:140, que habla de las rutas de Aleks.
+- Lo único que dice de más es una propuesta sobre F17 entero, no sobre un mes: es b3.
+
+### Lo que no pude comprobar
+- **El número de la cuenta**, para buscarlo literalmente: está en el control `F17G_*` del grabador, que no abro.
+- **Si 2000-03, 2023-01 o 2025-01 tienen días de alguna partición:** haría falta `casos_reservados`, y no lo ejecuté.
+- **Las horas al minuto** de lectura y escritura del 2026-12-04 (08:46/08:47 y las demás): las da la sesión. Git solo prueba que esas filas se commitearon a las 09:44:57.
+- **Si Aleks copió los ficheros de abril a `data/f17/2026-04/` con el make check de F1 en marcha.** Por su fila (23:27) y su commit (23:53:22), ese make check corrió más o menos entre las 23:28 y las 23:53, y la exportación entre las 23:46 y las 23:48. La hora de la copia no está registrada.
+- **Los guiones de la carpeta de trabajo** (`validar_f17.py`, `dias_criterio_f17.py`, `contar_csv.py`, `reservados_por_mes.py` y la versión 87665b0e de `manifiesto_f17.py`): no los he visto. Tampoco las salidas originales del lector ni el control apartado del intento 1, que está fuera del repo.
+- **Si el consultor dio una segunda precisión a la regla de relanzamiento:** el informe solo encuentra una (informe:889-890).
+- **make check:** no lo lancé, porque escribe. La evidencia es `make-check.log`.
+- **Mi propia exposición de hoy:** leí los cuatro controles (abril entero con Read; los otros tres con grep de filas) y calculé sha256, tamaños, recuentos de líneas y de CR de los ficheros de `data/f17/`, sin imprimir ningún tick ni ninguna vela. Es la misma clase que ya declaran las filas del día; si el consultor quiere que conste, va en su fila.
+
+### Comandos ejecutados
+1. `git branch --show-current`; `git rev-parse HEAD`; `git merge-base main HEAD`; `git log --format='%h %s' main..HEAD`; `git status --short`
+2. `git diff --stat main...HEAD`; `git diff --name-status main...HEAD`
+3. Read del encargo, de `contrato.yaml` y del informe (en cuatro trozos)
+4. `uv run python scripts/contrato_rama.py`
+5. `git diff main...HEAD -- docs/validation/HOLDOUT-EXPOSICIONES.md`
+6. Read del manifiesto de abril; Grep y Read de `ExportarTicksFTMO.mq5`:195-274
+7. Grep «borde» en `F17-HISTORIAL.md`; Read :1440-1459; `sed -n '1462p'`
+8. Read de `knowledge/cases/meses_reservados.yaml`; Read de los cuatro anexos del lector
+9. `ls -A data/f17/…` dentro de un bucle: **NEGADO por la guardia** (variable del bucle). Lo rehíce con rutas literales: `ls -A data/f17/`, `… | wc -l` y `… | grep F17_control`
+10. Read del control de abril
+11. `uv run python -c` (manifiesto frente a control, los cuatro meses)
+12. `uv run python -c` para rehacer los hashes: **NEGADO** (componía una ruta con `data/`). `sha256sum … | uv run python -c`: **NEGADO** (`python -c` detrás de otro comando). Seguí la forma que propone la guardia: una tubería que acaba en grep o wc
+13. `sha256sum data/f17/2026-04/*.csv | cut | sort | uniq | wc -l`; `sha256sum data/f17/<mes>/*.csv | cut -c1-64 | grep -c -F -f /dev/stdin <manifiesto>` (los cuatro meses)
+14. `stat -c '  bytes: %s' … | grep -c -x -F -f /dev/stdin`; `stat` y `sha256sum` de los tres ficheros de abril; `wc -l` de seis ficheros; `grep -n -A3` y `sed -n` en los manifiestos; `head` y `tail` de los manifiestos
+15. Read de `manifiesto_f17.md`; `sed -n '21,192p' … | sha256sum`; `git log -- tools/mql5/ExportarTicksFTMO.mq5`; `sha256sum` de los dos `.mq5`
+16. Grep de `PATRON_` en el lector; Read del log del exportador; `head` y `grep` del log del grabador
+17. `git diff main...HEAD … | grep` (forma de precio, números largos, números agrupados, login)
+18. `git diff --numstat` de los ficheros de estado; `git diff main...HEAD -- PROJECT_STATE.md`
+19. `grep` de SELLO, PICO, passed y failed en `make-check.log`; `git rev-parse HEAD^{tree}`
+20. `grep` de secciones y de la CI en el informe; `gh run list --branch fix/f17-corrida-historial`
+21. Manifiestos de ticks de Dukascopy: un bucle `for` **NEGADO**; los rehíce con `sed`, `grep -c` y `sed -n '/^horas:/,$p'` con rutas literales
+22. `git log` con horas; `git log -p` de las filas de HOLDOUT
+23. `uv run python -c`: comparar las respuestas del consultor en el encargo y en el informe
+24. `sed -n` de las líneas citadas del `.mq5`, del yaml, del lector y de `compilar.py`; `grep -n '^def '` del lector
+25. `uv run botsito state check`
+26. `uv run python -m pytest -p no:cacheprovider -q` sobre los cuatro tests (dos veces)
+27. `uv run botsito knowledge validate`
+28. `git status --short`; `git tag -l 'stable/F40a*'`; `git log` sobre las rutas protegidas `| wc -l`; `git log --name-status main..HEAD`
+29. `git diff --numstat c0b0516b HEAD`; `git diff 40ae1162 ce7c9b6e` y `git diff ce7c9b6e 3c426093` del encargo
+30. `grep` de `cubre_si`; `grep` de frases que dirían de más; `grep` y `sed` de PROJECT_STATE:28
+31. Bytes de las propuestas: `sed … ; uv run python -c` **NEGADO** (`python -c` detrás de `sed`); lo repetí solo, en su propia llamada
+32. `grep` de 2026-10-21 en DECISIONES-DE-PROCESO; `gh run view 47368862097 --json …`; `gh run view 47368862097 --log-failed | grep`
+33. `sed` de `ticks.py`, de `test_manifiestos_f17.py` y de `pre-commit`; `git ls-remote --heads origin`
+34. `file` de los CSV; `cat <m1> | tr -dc '\r' | wc -c`
+35. Read del lector :579-626; Read de `data/manifests/README.md`:88-111; Read del calendario de cierres :20-59
+36. `grep` de filas de los controles (el 1 de enero, errores, desde y hasta, recuentos de M1, mínimos y máximos de ticks)
+37. `grep` de patrones de fecha en el informe y en los anexos (varias formas)
+38. `uv run python -c`: `control_cuadra_con_registro` del lector de main sobre los cuatro controles
+
+## Lo que se hizo con los hallazgos del revisor
+
+Los números de línea que cita el revisor son los de `0b0f08c8`; con los arreglos se han movido.
+
+| # | Gravedad | Qué se hizo |
+|---|---|---|
+| a1 | menor | Arreglado: la cabecera dice riesgo alto y cuándo se subió. |
+| a2 | menor | Arreglado: 17 ficheros en `0b0f08c8`, con el porqué del 13. |
+| b1 | importa | Arreglado en el informe: recuadro de corrección junto a 0.0.4 (d), que dice que con el encargo a la letra era PARADA y no la hubo; desviación 8; y la cuarta columna de la fila de ERRORES lo recoge. El fondo lo avaló después la respuesta a la PARADA 2. |
+| b2 | importa | Arreglado: sección «La CI de Linux» con el run 47368862097; desviación 11 (el revisor se lanzó con la CI en marcha). El run del último commit, en la entrega. |
+| b3 | importa | Arreglado: la propuesta corta para la F de `PROJECT_STATE.md` pasa a «ADR-0099 (historial F17: CUBRE)», 31 bytes; dice que `PROJECT_STATE.md` crecería 5 bytes y que qué sale lo decide el consultor. |
+| b4 | menor | Arreglado: la decisión adelantada, movida dentro de la sección de la PARADA final; comprobado con Python que el bloque es idéntico al del encargo y a lo pegado por Aleks. |
+| b5 | menor | Arreglado: desviación 9 (los hashes antes de la fila de las 09:45). |
+| x1 | importa | Arreglado: la frase del 1 de enero ya no escribe el día anterior («el último día del año anterior»). En este informe pegado, retirado de su evidencia. |
+| x2 | menor | Arreglado: 0.0.7 ya no escribe el límite del calendario («un día de octubre de 2026»). La copia literal del encargo lo conserva, porque es copia tal cual del consultor y el encargo no se corrige. |
+| x3 | importa | Arreglado: las dos frases (las exposiciones de F2 a F5 y la fila 19 del encargo punto por punto) dicen la excepción; desviación 10; y la cuarta columna de la fila de ERRORES lo recoge. |
+| Alcance 2, el límite | — | Tampoco la sesión ha leído el número de la cuenta: los controles del exportador no tienen ningún campo `login` (sus claves, en F2), y el control del grabador no se abrió. No hay número que se pueda haber colado. |
+| «Lo que no pude comprobar» | — | **Casos reservados de 2000-03, 2023-01 y 2025-01**: contados por la sesión el 2026-12-04, poco antes de las 11:11, con `casos_reservados(repo)` (`uv run python -c`, sin imprimir claves): 0 de 34 en cada uno. **La copia de abril y el `make check` de F1**: Aleks escribió «Aún no he copiado nada; avísame cuando pueda» y copió después del aviso de la sesión; la hora exacta de la copia no consta. **La exposición del revisor**: declarada en su fila de HOLDOUT de hoy, escrita a las 11:11. **La segunda precisión**: no está en el repo. |
+
 ## Estado
 
-EN CURSO: F5 y F6 hechas; los cuatro meses de construcción CUBREN (enero, abril, julio y agosto de
-2026), y la regla del puente, por mes, da `spread_menos_2` en enero, julio y agosto y ninguna en
-abril. PARADA final escrita sin esperar al consultor (su decisión adelantada, punto 3); sigue
-«Después de la respuesta»: push como `fix/f17-corrida-historial`, la CI de Linux, el revisor y la
-entrega (el encargo, punto por punto: todo hecho salvo eso y el uso del plan al entregar, pendiente
-de Aleks). El grabador, en marcha.
+Hecha la corrida del historial de F17 en la prueba gratuita: los cuatro meses de construcción
+CUBREN (enero, abril, julio y agosto de 2026); la regla del puente, a la letra y por mes, da
+`spread_menos_2` en enero, julio y agosto y ninguna en abril (diferencia 0), sin juntar meses y sin
+cambiar ningún valor. Los cuatro meses congelados en `data/manifests/f17/`; el grabador, en marcha
+en la prueba gratuita. PARADA final escrita sin esperar al consultor, por su decisión adelantada;
+la CI de Linux, con solo el fallo aceptado; el revisor, 0 bloquea y 5 importa, todos arreglados. El
+uso del plan al entregar queda pendiente de Aleks. Las propuestas para la orden de cierre, con sus
+bytes, en «Para la orden de cierre»; el consultor decide qué sale de `PROJECT_STATE.md` a cambio de
+los 5 bytes de la F.
+
+Rama lista para revisión, NO cerrada.
