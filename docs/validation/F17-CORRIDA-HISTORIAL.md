@@ -495,6 +495,11 @@ Su nombre aparece en el gráfico y no salió ningún aviso. Sus `F17G_*` se qued
 se copian al repo ni se abren. Que aparece el primer `F17G_*.csv` entero al cerrar la hora se
 comprueba por el nombre, después de las 17:00 del servidor (10:00 en Lima).
 
+**Comprobado a las 10:14** (`ls -A` de `MQL5\Files`, solo nombres; ninguno se abrió):
+`F17G_2026-12-04_16.csv`, la hora de las 16 del servidor, entera; `F17G_2026-12-04_17.part`, la hora
+en curso; y `F17G_control_20261204_161358.csv`, el control del arranque (16:13:58 del servidor, 09:13:58
+en Lima). El grabador graba.
+
 ## F4 · Congelar: el guion de los manifiestos, negado por la guardia (PARADA 2)
 
 **Antes**, el 2026-12-04 a las 09:14, `casos_reservados(repo)` contado otra vez por mes con el guion
@@ -636,7 +641,227 @@ ni ninguna vela.
 > 5. El uso del plan al entregar queda «pendiente de Aleks»; lo apunta él al volver. El de la apertura fue 64 % semanal a las 22:18 del 2026-12-03; a las 09:16 del 2026-12-04, con la exportación hecha, 71 %.
 > 6. Para «Para la orden de cierre», además de lo ya apuntado: la desviación del orden de los meses, el intento rechazado de las 08:49 (el exportador se negó sin pedir nada), las dos precisiones del consultor a la regla de relanzamiento con sus errores, y esta decisión adelantada.
 
-La sección de la PARADA final, con lo que pide el punto 3, se escribe después de F5 y F6.
+La sección de la PARADA final, con lo que pide el punto 3, va después de F5 y F6.
+
+## F5 · Leer (2026-12-04, de las 10:14 a las 10:17)
+
+Después del commit de los manifiestos (`3c426093`) y con la fila de la lectura escrita a las 09:45,
+la sesión lanzó el lector (código de `main`; la guardia lo deja, 0.0.4 b) un mes cada vez, con la
+salida en la carpeta de trabajo:
+
+    uv run python scripts/leer_historial_f17.py data/f17/<AAAA-MM> --salida <carpeta de trabajo>/lector_<AAAA-MM>.txt
+
+Los cuatro salieron sin error ni traza. **Antes de estadiarlas**, cada salida se comprobó sin precios
+(Grep de `\b[01]\.\d{3,}`, la forma de un precio de EURUSD: 0 en las cuatro) y sin la fecha de ningún
+día que no sea de construcción (Grep de los meses 02, 03, 05, 06 y 09 a 12 y de 2025 en forma de día:
+0; y la lista, con Python, de todas las fechas de día de cada salida: solo los fines de semana de su
+mes y, en enero, el día 1). Copiadas tal cual a
+`docs/validation/anexos/F17-CORRIDA-HISTORIAL/leer_historial_f17_<AAAA-MM>.txt` (LF; sha256
+`521ea2e0…`, `54a4d674…`, `10e02d7d…` y `337bdf89…`).
+
+**La línea del control, igual en los cuatro:** «RELOJ: servidor = UTC + 120 min + verano de
+America/New_York (broker_offset_base y broker_dst del registro)» y «CONTROL: desfase servidor-GMT del
+CSV 120 min; el registro da 120 min: cuadra». **Días sin ticks o con error al pedirlos**, todos con
+`error` 0: enero 10 (los 9 de fin de semana y el 1), abril 8, julio 8, agosto 10 (los de fin de
+semana).
+
+Los mínimos del yaml (`docs/plan/F17-HISTORIAL.yaml`, `cubre_si`): (a) 0.99; (b) como mucho 3
+huecos de más de 5 minutos en el mes y ninguno de más de 30; (c) 0.99, con 2 puntos de tolerancia;
+(d1) 0.95 de horas con al menos 3 valores de spread distintos; (d2) la mediana de ticks por minuto
+de FTMO, al menos 0.5 de la de Dukascopy en los mismos minutos.
+
+**Enero de 2026**: 21 días, 10.080 minutos de ventana.
+
+| Punto | El lector | Mínimo del yaml | Cumple |
+|---|---|---|---|
+| (a) minutos con tick | 10080/10080 (100.00 %) | 0.99 | sí |
+| (b) huecos de más de 5 min | 0; el mayor, 0 min | ≤ 3, ninguno > 30 | sí |
+| (c) M1 que cuadran | 10080/10080 (100.00 %) | 0.99 | sí |
+| (d1) horas con spread variable | 168/168 (100.00 %) | 0.95 | sí |
+| (d2) mediana de ticks por minuto, sobre 9780 minutos de horas que Dukascopy tiene | FTMO 51, Dukascopy 47 | FTMO ≥ 0.5 × Dukascopy | sí |
+| **Veredicto** | **CUBRE** | | |
+
+Descartadas sin usar: ninguna. Diferencia mediana del spread (FTMO − Dukascopy, por día-hora):
+**-2 puntos**; la de las medianas globales, sin uso: -2 puntos.
+
+**Abril de 2026**: 22 días, 10.560 minutos de ventana.
+
+| Punto | El lector | Mínimo del yaml | Cumple |
+|---|---|---|---|
+| (a) minutos con tick | 10560/10560 (100.00 %) | 0.99 | sí |
+| (b) huecos de más de 5 min | 0; el mayor, 0 min | ≤ 3, ninguno > 30 | sí |
+| (c) M1 que cuadran | 10560/10560 (100.00 %) | 0.99 | sí |
+| (d1) horas con spread variable | 176/176 (100.00 %) | 0.95 | sí |
+| (d2) mediana de ticks por minuto, sobre 9720 minutos de horas que Dukascopy tiene | FTMO 71, Dukascopy 53 | FTMO ≥ 0.5 × Dukascopy | sí |
+| **Veredicto** | **CUBRE** | | |
+
+Descartadas sin usar: 175 filas de M1 y 5.113 de ticks de 2026-03 (por mes vecino, sin fechas de
+día; declaradas en su fila de HOLDOUT). Diferencia mediana del spread: **0 puntos**; la de las
+medianas globales, sin uso: -1 puntos.
+
+**Julio de 2026**: 23 días, 11.040 minutos de ventana.
+
+| Punto | El lector | Mínimo del yaml | Cumple |
+|---|---|---|---|
+| (a) minutos con tick | 11040/11040 (100.00 %) | 0.99 | sí |
+| (b) huecos de más de 5 min | 0; el mayor, 0 min | ≤ 3, ninguno > 30 | sí |
+| (c) M1 que cuadran | 11040/11040 (100.00 %) | 0.99 | sí |
+| (d1) horas con spread variable | 184/184 (100.00 %) | 0.95 | sí |
+| (d2) mediana de ticks por minuto, sobre 6060 minutos de horas que Dukascopy tiene | FTMO 68, Dukascopy 42 | FTMO ≥ 0.5 × Dukascopy | sí |
+| **Veredicto** | **CUBRE** | | |
+
+Descartadas sin usar: 161 filas de M1 y 2.801 de ticks de 2026-06. Diferencia mediana del spread:
+**-2 puntos**; la de las medianas globales, sin uso: -2 puntos.
+
+**Agosto de 2026**: 21 días, 10.080 minutos de ventana.
+
+| Punto | El lector | Mínimo del yaml | Cumple |
+|---|---|---|---|
+| (a) minutos con tick | 10080/10080 (100.00 %) | 0.99 | sí |
+| (b) huecos de más de 5 min | 0; el mayor, 0 min | ≤ 3, ninguno > 30 | sí |
+| (c) M1 que cuadran | 10080/10080 (100.00 %) | 0.99 | sí |
+| (d1) horas con spread variable | 168/168 (100.00 %) | 0.95 | sí |
+| (d2) mediana de ticks por minuto, sobre 9900 minutos de horas que Dukascopy tiene | FTMO 67, Dukascopy 33 | FTMO ≥ 0.5 × Dukascopy | sí |
+| **Veredicto** | **CUBRE** | | |
+
+Descartadas sin usar: ninguna. Diferencia mediana del spread: **-2 puntos**; la de las medianas
+globales, sin uso: -2 puntos.
+
+**El spread de FTMO por hora nominal de la ventana**, en puntos, como lo da el lector para los meses
+que cubren (n ticks, p50, p90, p99 y máximo; percentiles de `scripts/ticks_spread.py`):
+
+| Hora | Enero: n · p50 · p90 · p99 · máx | Abril | Julio | Agosto |
+|---|---|---|---|---|
+| 07:00 | 53310 · 1 · 4 · 5 · 7 | 61392 · 3 · 5 · 6 · 10 | 69750 · 1 · 4 · 5 · 7 | 53914 · 1 · 4 · 5 · 7 |
+| 08:00 | 78471 · 1 · 3 · 3 · 15 | 100978 · 2 · 4 · 5 · 7 | 101100 · 1 · 2 · 3 · 5 | 87450 · 1 · 2 · 3 · 6 |
+| 09:00 | 89073 · 1 · 3 · 3 · 26 | 114293 · 2 · 4 · 5 · 38 | 107726 · 1 · 2 · 3 · 6 | 95589 · 1 · 2 · 3 · 7 |
+| 10:00 | 76249 · 1 · 3 · 3 · 7 | 114219 · 2 · 4 · 5 · 26 | 109393 · 1 · 2 · 3 · 7 | 97518 · 1 · 2 · 3 · 9 |
+| 11:00 | 68936 · 1 · 3 · 3 · 16 | 99938 · 2 · 4 · 5 · 37 | 92697 · 1 · 2 · 3 · 26 | 87311 · 1 · 2 · 3 · 6 |
+| 12:00 | 63258 · 1 · 3 · 3 · 14 | 97553 · 2 · 4 · 5 · 21 | 84139 · 1 · 2 · 3 · 8 | 79746 · 1 · 2 · 3 · 10 |
+| 13:00 | 65323 · 1 · 2 · 3 · 9 | 111298 · 2 · 4 · 4 · 8 | 97731 · 1 · 2 · 3 · 6 | 95027 · 1 · 2 · 3 · 7 |
+| 14:00 | 93495 · 1 · 3 · 7 · 66 | 144731 · 2 · 4 · 6 · 118 | 126904 · 1 · 2 · 3 · 93 | 133960 · 1 · 2 · 3 · 62 |
+
+Copiado de las salidas, sin promediar meses ni interpretar.
+
+## F6 · Lo visto
+
+Al estilo de ADR-0098 §5 y ADR-0099 §8: cada cifra de FTMO que esta rama ha puesto a la vista, para
+que el ADR de Aleks que resuelva la salida C la declare (ADR-0070, punto 4). **Ninguna se usa aquí
+para cambiar nada.** Todas son de los cuatro meses de construcción; ninguna es un precio.
+
+1. **De los controles del exportador** (F4b), antes de congelar: de cada uno de los cinco controles
+   (abril intento 1, apartado; abril relanzado; enero; julio; agosto), los relojes
+   (`time_trade_server_s`, `time_gmt_s`, `time_local_s`, los dos desfases), `primera_m1_servidor_s`
+   y `primera_m1_terminal_s`, y por día los recuentos de ticks y de M1, el error, los intentos y los
+   instantes del primer y del último tick; en el informe, los rangos de ticks y de M1 por día de
+   cada mes (F2) y las fechas de la primera M1 (0.e). Del intento 1 de abril, la M1 en -1 los 30
+   días (lo único en que se apoyó la PARADA 1). Del control de enero, 0 ticks y M1 0 el día 1,
+   error 0: lo visto al precisar la regla de 0.d (precisión del consultor de las 09:10).
+2. **De los manifiestos** (F4): por fichero, bytes, sha256 y filas (las de ticks y M1 son los
+   recuentos del control).
+3. **Del lector** (F5), por mes: los cuatro veredictos (CUBRE los cuatro); los puntos (a), (b),
+   (c), (d1) y (d2) con sus fracciones y las medianas de ticks por minuto de FTMO y de Dukascopy; la
+   diferencia mediana del spread (enero -2, abril 0, julio -2, agosto -2) y la de las medianas
+   globales (-2, -1, -2, -2); el spread por hora nominal (n, p50, p90, p99 y máximo, la tabla de
+   F5); y el recuento de filas descartadas por mes vecino.
+4. **Del grabador**: nada más que los nombres de sus ficheros (F3).
+5. **Duraciones** de cada exportación (F2).
+
+## PARADA FINAL (2026-12-04), escrita sin esperar al consultor
+
+Por el punto 3 de su decisión adelantada: F4, F5 y F6 salieron sin ninguna de sus PARADAS (el lector
+sin error ni traza; los cuatro controles cuadran con el registro; ninguna salida lleva un precio ni
+la fecha de un día que no sea de construcción; los cuatro manifiestos validan; la guardia dejó correr
+el guion de los manifiestos con la forma que ella propuso y no negó nada más). La rama sigue con
+«Después de la respuesta».
+
+**La tabla de F5**, resumida (el detalle, arriba):
+
+| Mes | Días | (a) | (b) | (c) | (d1) | (d2) FTMO / Dukascopy | Veredicto |
+|---|---|---|---|---|---|---|---|
+| 2026-01 | 21 | 100.00 % | 0 huecos | 100.00 % | 100.00 % | 51 / 47 | CUBRE |
+| 2026-04 | 22 | 100.00 % | 0 huecos | 100.00 % | 100.00 % | 71 / 53 | CUBRE |
+| 2026-07 | 23 | 100.00 % | 0 huecos | 100.00 % | 100.00 % | 68 / 42 | CUBRE |
+| 2026-08 | 21 | 100.00 % | 0 huecos | 100.00 % | 100.00 % | 67 / 33 | CUBRE |
+
+**La regla del puente, a la letra y por mes** (punto 1 de la decisión adelantada): para cada mes que
+cubre, la diferencia mediana que da el lector y la regla de `docs/plan/F17-HISTORIAL.yaml`
+(`solo_si_cubre.diferencia_mediana.lectura`): si es negativa, la fila `spread_menos_1` o
+`spread_menos_2` de `docs/plan/PUENTE-TECHO.yaml` (`spread_menos_puntos: [1, 2]`) cuyo número sea el
+mayor que no pase de su valor absoluto; si no es negativa, ninguna. Mecánica, sin juntar meses.
+
+| Mes | Diferencia mediana (puntos) | Fila que da la regla | Sobre qué días sale |
+|---|---|---|---|
+| 2026-01 | -2 | `spread_menos_2` (\|-2\| = 2; el mayor de {1, 2} que no pasa de 2) | los 21 días del criterio, y Dukascopy los tiene los 21 (`seleccion.dias` de `eurusd-ticks-2026-01-1ce59681`, con 5 horas perdidas); (d2), sobre 9.780 de los 10.080 minutos |
+| 2026-04 | 0 | ninguna (no es negativa) | **de menos días de Dukascopy**: de los 22 días del criterio, Dukascopy tiene 21 (le falta el 30; 7 horas perdidas; `eurusd-ticks-2026-04-1d189bdd`); (d2), sobre 9.720 de los 10.560 minutos |
+| 2026-07 | -2 | `spread_menos_2` | **de menos días de Dukascopy**: de los 23 días del criterio, Dukascopy tiene 13, del 1 al 17 (3 horas perdidas; `eurusd-ticks-2026-07-6e7dc7cd`); (d2), sobre 6.060 de los 11.040 minutos |
+| 2026-08 | -2 | `spread_menos_2` | los 21 días del criterio, y Dukascopy los tiene los 21 (3 horas perdidas; `eurusd-ticks-2026-08-75bd3a08`); (d2), sobre 9.900 de los 10.080 minutos |
+
+La diferencia sale de los pares día-hora de la ventana con ticks de las dos fuentes; el lector no
+imprime cuántos pares son, así que la columna da los días que Dukascopy tiene en su manifiesto y los
+minutos de (d2), que es el conjunto más cercano que el lector sí imprime. **No se junta nada entre
+meses**: cómo se combinan, si hace falta, lo decide el ADR de Aleks que resuelva la salida C,
+declarando lo visto. Es diagnóstico: ninguna cifra cambia un valor.
+
+**El grabador** sigue corriendo (punto 2); qué se le pide se decide en su propia rama.
+
+**«Lo visto»**: la sección F6, arriba. **Las desviaciones** y **«Para la orden de cierre» con sus
+bytes**: la sección «Para la orden de cierre».
+
+## Exposiciones de F2 a F5
+
+Todas en `docs/validation/HOLDOUT-EXPOSICIONES.md`, el mismo día y cada una antes de lo que declara
+(salvo la de los descartes, que solo existe después de leer y lo dice):
+
+| Fecha | Qué | Fila escrita | Partición |
+|---|---|---|---|
+| 2026-12-03 | el control del intento 1 de abril | 23:59, tras leerlo a las 23:57 | ninguna |
+| 2026-12-04 | los `make check` del día (el M1 de marzo y de junio para calentar, por recuento) | 2026-12-03, 23:27 | marzo y junio, por recuento |
+| 2026-12-04 | el control de abril relanzado | 08:46, antes de abrirlo | ninguna |
+| 2026-12-04 | el control de enero (y el lanzamiento rechazado, que no expone nada) | 09:02, antes de abrirlo | ninguna |
+| 2026-12-04 | el control de julio | 09:08, antes de abrirlo | ninguna |
+| 2026-12-04 | el control de agosto | 09:11, antes de abrirlo | ninguna |
+| 2026-12-04 | la lectura de F5 (ticks y M1 de FTMO y ticks de Dukascopy de los cuatro meses) | 09:45, antes de leer | ninguna |
+| 2026-12-04 | lo que la lectura descartó sin usar, por recuento | 10:17, después de leer | marzo y junio: solo el instante de las filas de borde, para descartarlas |
+
+`casos_reservados(repo)`, contado por mes en la fase 0 y otra vez el 2026-12-04 a las 09:14: 0 de 34
+en cada mes de construcción. `PROJECT_STATE.md` en la rama: 23.899 bytes (tope 25.000 de
+`tests/unit/test_project_state.py`; `main`, 23.774).
+
+## El encargo, punto por punto
+
+| # | Requisito (encargo y respuestas del consultor) | Estado | Evidencia |
+|---|---|---|---|
+| 1 | Abrir con `abrir-rama`, el encargo copiado tal cual; tramo R4 (R4.7); el tag F40a no se crea | Hecho | `c0b0516b`; `contrato.yaml` (`tramo: R4`); ningún tag |
+| 2 | La base, comprobada con git; PARADA si no cuadra | Hecho | «La base, comprobada al abrir» |
+| 3 | No cambian `src/`, `tests/`, `scripts/`, `tools/`, `mql5/`, `knowledge/`, `.claude/`, `.github/`, `CLAUDE.md`, el `Makefile` ni `docs/plan/`; `F17-HISTORIAL.yaml` no se edita; ningún parámetro; sin ADR | Hecho | `git diff --stat main...HEAD`: 13 ficheros, ninguno de esas rutas (informe, encargo, contrato, `PROJECT_STATE.md`, `HISTORIA.md`, `HOLDOUT-EXPOSICIONES.md`, los anexos y `data/manifests/f17/`) |
+| 4 | El contrato deja caber `data/manifests/f17/` y los anexos | Hecho | `contrato.yaml`, `rutas_permitidas`; `contrato_rama.py` en verde |
+| 5 | MedirOrdenesFTMO no se instala ni se lanza; ninguna orden | Hecho | F1 instaló solo el exportador y el grabador |
+| 6 | El grabador no se lee: `F17G_*` ni se copian ni se abren | Hecho | F3: solo sus nombres, con `ls -A` |
+| 7 | La regla del puente no la aplica la sesión | Hecho de otra forma | La decisión adelantada (punto 1) la mandó aplicar a la sesión, a la letra, por mes y sin juntar meses: «PARADA FINAL» |
+| 8 | Festivos, R6a.8 y la corrida del EA, fuera | Hecho | nada de eso en el diff |
+| 9 | No se arregla el lector ni el exportador; si fallan, PARADA | Hecho | PARADA 1 (la M1 en -1); 0.f, deuda para la orden de cierre |
+| 10 | PARADAS del encargo | Hecho | PARADA 1 (exportador: M1 -1) y PARADA 2 (la guardia y el guion de los manifiestos), cada una con su respuesta copiada tal cual |
+| 11 | 0.0: las doce afirmaciones medidas; la guardia, por JSON | Hecho | «0.0 · Afirmaciones del consultor»: 6 CIERTAS, 5 con MATIZ, la 4 medida forma a forma, 0 FALSAS |
+| 12 | El auditor; la fila de HOLDOUT antes del primer `make check`; la fase 0 en su commit | Hecho | «El encargo frente al repo»; fila del 2026-12-03, 22:20; `ed720386` |
+| 13 | Quién hace qué: los pasos de Aleks, copiados del runbook; los «!» en mensajes aparte | Hecho | ningún «!» hizo falta: la guardia dejó (a), (b) y (c) de 0.0.4 |
+| 14 | El uso del plan, al abrir y al entregar, con la hora | Parcial | al abrir, 64 % a las 22:18; a las 09:16, 71 %; al entregar, «pendiente de Aleks» (decisión adelantada, punto 5) |
+| 15 | F1: instalar; logs con «0 errors, 0 warnings» y el sha256 de la fuente; commit propio | Hecho | F1; `c329d4dc` |
+| 16 | F2: los cuatro meses, uno cada vez, copiados con su control; la duración de cada uno | Hecho de otra forma | abril primero (desviación aceptada); abril relanzado por 0.c; un lanzamiento de enero rechazado por el exportador; las duraciones, en F2 |
+| 17 | F3: el grabador tras el último mes; la hora de arranque y el primer `F17G_*.csv` entero, por el nombre | Hecho | F3: 09:14; `F17G_2026-12-04_16.csv` a las 10:14 |
+| 18 | F4a: la fila de HOLDOUT antes de leer; los descartes en una fila nueva el mismo día | Hecho | filas de las 09:45 y de las 10:17 |
+| 19 | F4b: cada control se abre antes de congelar; `desde` y `hasta`, los del mes | Hecho | F2 y 0.c: los cinco controles, cada uno tras su fila |
+| 20 | F4c: relanzar una vez si algún `dia_*_error` ≠ 0 | Hecho | ningún error en ningún mes: no hizo falta |
+| 21 | F4d: un manifiesto por mes, validado, `cuadra` calculado; commit propio | Hecho de otra forma | preparados por el guion revisado (PARADA 2) y no a mano; `3c426093` |
+| 22 | F5: el lector por mes; sin precios ni fechas que no sean de construcción; las tablas, la línea del control, los descartes, los spreads y la diferencia | Hecho | F5; las cuatro salidas en los anexos |
+| 23 | F6: «Lo visto» | Hecho | F6 |
+| 24 | PARADA final con la tabla de F5, «Lo visto», las desviaciones y las propuestas con sus bytes | Hecho de otra forma | escrita sin esperar al consultor (decisión adelantada, punto 3); las propuestas, en «Para la orden de cierre» |
+| 25 | Después: push como `fix/`, la CI de Linux, el revisor con su alcance y su informe pegado | En curso | secciones de la CI y del revisor, más abajo |
+| 26 | Cada día con `make check`, su fila de HOLDOUT que nombre la rama | Hecho | filas del 2026-12-03 y del 2026-12-04 |
+| 27 | Respuesta a la PARADA 1: 0.a a 0.f, el orden y el grabador | Hecho | «La respuesta a la PARADA 1, aplicada punto por punto»; 0.f en «Para la orden de cierre» |
+| 28 | Precisión de 0.d: los días del criterio, aplicada con el calendario del repo | Hecho | la tabla de esa sección, los cuatro meses |
+| 29 | Respuesta a la PARADA 2: (b) con los cuatro cambios, los tres recuentos, el sha256 final y el anexo; revisar, revalidar y comprobar a mano tres ficheros de abril; sin tercera forma | Hecho | «F4 · Congelar, con la respuesta a la PARADA 2 aplicada»; `manifiesto_f17.md` |
+| 30 | Decisión adelantada: la regla del puente por mes; el grabador sigue; no esperar si no salta ninguna PARADA; el uso del plan; lo de «Para la orden de cierre» | Hecho | «PARADA FINAL»; «Para la orden de cierre» |
 
 ## Para la orden de cierre
 
@@ -664,11 +889,77 @@ La sección de la PARADA final, con lo que pide el punto 3, se escribe después 
   sesión solo encuentra una precisión escrita a la regla de relanzamiento (la de las 09:10); si el
   consultor cuenta otra, no está en el repo.
 - **La decisión adelantada del consultor para la PARADA final** (copiada arriba): la rama no esperó
-  al consultor tras F6 si no saltó ninguna de sus PARADAS.
+  al consultor tras F6 porque no saltó ninguna de sus PARADAS.
+
+### Las desviaciones, todas
+
+1. **H1, la instalación** (F1): `compilar.py herramienta` escribió sus dos logs en el repo sin ensayo
+   en un clon; código de `main`, sin ningún `make check` en marcha.
+2. **El orden de los meses** (F2): abril primero, porque la ventana de entradas traía sus fechas;
+   aceptado (respuesta a la PARADA 1, punto 1).
+3. **El intento 1 de abril, apartado y relanzado** (0.b y 0.c): por la M1 en -1, con el
+   procedimiento del consultor; sus 23 ficheros, fuera del repo.
+4. **Las carpetas del apartado, con espacios en el nombre** (0.b): Aleks las renombró a las de la
+   respuesta antes de contarlas.
+5. **El lanzamiento de enero de las 08:49:41**, rechazado por el propio exportador antes de pedir nada
+   (`RangoDeConstruccion`): ningún fichero, ningún dato.
+6. **El guion de los manifiestos** (F4): siguió la forma que propuso la guardia en vez de parar a
+   Aleks, por la respuesta a la PARADA 2; revisado por el consultor y pegado entero en el anexo.
+7. **Los manifiestos, preparados por un guion** y no a mano con `sha256sum` (el README dice «se
+   escribe a mano con `sha256sum` y el lector delante»): los midió un guion revisado; la sesión los
+   revisó, los volvió a validar y comprobó a mano tres ficheros de abril.
+
+### Las propuestas para la orden de cierre, con sus bytes
+
+Medidos con Python sobre el texto UTF-8 (`len(texto.encode("utf-8"))`).
+
+1. **La F de `PROJECT_STATE.md`** (la línea que empieza «F. La sesión 7»): sustituir
+   «ADR-0099 (F17, sin correr)» (26 bytes) por «ADR-0099 (F17: el historial CUBRE en los 4 meses,
+   F17-CORRIDA-HISTORIAL.md)» (75 bytes): **entran 49**.
+2. **La línea de Technical Debt de 0.f**, nueva: «- ExportarTicksFTMO.mq5 llama a CopyRates una vez,
+   sin reintento, y no guarda en el control el error ni TERMINAL_MAXBARS; el runbook
+   F17-HISTORIAL.md no avisa de «Max bars in chart» (F17-CORRIDA-HISTORIAL.md, PARADA 1).»
+   (221 bytes más el salto de línea): **entran 222**.
+3. **Lo que sale de `PROJECT_STATE.md`**: nada que esta rama deje sin objeto; Current Branch y
+   Current Feature vuelven al texto de cierre que escriba el ritual. **`PROJECT_STATE.md` no puede
+   crecer**, y con 1 y 2 crecería 271 bytes sobre los 23.774 de `main`. Recomiendo: la F con el
+   texto corto «ADR-0099 (F17 CUBRE)» (20 bytes: **salen 6**) y la línea de Technical Debt en la
+   entrada A.5 de la hoja de ruta, que no tiene tope, en vez de en `PROJECT_STATE.md`: así
+   `PROJECT_STATE.md` queda en 6 bytes menos que `main`. Si el consultor la quiere en
+   `PROJECT_STATE.md`, hay que decir qué sale a cambio.
+4. **La entrada A.5 de `docs/plan/HOJA-DE-RUTA.md`**: sustituir «Las tres partes, en código y sin
+   correr: el historial (trabajo/f17-historial, F17-HISTORIAL.md), y el grabador y la medida de las
+   órdenes stop (trabajo/f17-ordenes, F17-ORDENES.md).» (183 bytes) por «Las tres partes, en código:
+   el historial (trabajo/f17-historial, F17-HISTORIAL.md), y el grabador y la medida de las órdenes
+   stop (trabajo/f17-ordenes, F17-ORDENES.md). El historial, corrido y leído el 2026-12-04
+   (trabajo/f17-corrida-historial, F17-CORRIDA-HISTORIAL.md): los cuatro meses de construcción
+   CUBREN; el grabador, en marcha desde ese día en la prueba gratuita.» (377 bytes): entran 194. A.5
+   sigue ABIERTA: falta lo del grabador (su rama) y la medida de las órdenes stop no se corre.
+5. **El estado de R4.7**: sustituir «- **Estado:** ABIERTA.» (22 bytes) por «- **Estado:** ABIERTA; F17:
+   el historial, corrido (F17-CORRIDA-HISTORIAL.md: los cuatro meses CUBREN; la regla del puente, por
+   mes, en su PARADA final); el grabador, en marcha.» (176 bytes): entran 154. R4.7 sigue ABIERTA
+   hasta el ADR de Aleks.
+6. **La fila F:F17** de la tabla de la hoja de ruta: sustituir su estado y sus documentos (292 bytes
+   la fila entera) por «| F:F17 | PARCIAL: el script de medición (tres ejecuciones, ADR-0071 y
+   ADR-0090) y las tres partes de ADR-0099 §5 en código; el historial, corrido (los cuatro meses
+   CUBREN); el grabador, en marcha; la medida de las órdenes stop, sin correr | `DEMO-EJECUCION-1.md`,
+   `DEMO-EJECUCIONES-2-3.md`, `F17-HISTORIAL.md`, `F17-ORDENES.md`, `F17-CORRIDA-HISTORIAL.md` |»
+   (362 bytes): entran 70.
+7. **La fila de `docs/runbooks/ERRORES-RECURRENTES.md`** (cuatro columnas, 1.368 bytes con las dos
+   marcas que se rellenan tras el revisor y el consultor):
+
+   | `trabajo/f17-corrida-historial` | <tras el revisor: pasadas, modelo, hallazgos por eje y gravedad, y qué se hizo con cada uno> | La lista 0.0: 12 afirmaciones, 6 CIERTAS, 5 con MATIZ (3, 5, 6, 9 y 12), la 4 (la guardia) medida forma a forma, 0 FALSAS. Errores del consultor que llegaron a Claude Code: 2. (1) La regla de relanzamiento de 0.d (respuesta a la PARADA 1) hablaba de «laborables» sin copiar la definición de días pre-registrada en `docs/plan/F17-HISTORIAL.yaml`; el 1 de enero, cerrado, la habría disparado; la precisó a «los días que cuenta el criterio». Lección: una regla nueva sobre una pieza con criterio pre-registrado usa las definiciones de ese criterio, no otras parecidas. (2) El encargo mandaba PARADA con Aleks lanzando el guion nuevo de los manifiestos, sin prever que la guardia propondría una forma (rutas literales por argumento) que la sesión puede seguir sola. Lección: una PARADA por negativa de la guardia se escribe con la salvedad de la regla del 2026-10-21. | <tras el consultor>. De la sesión, lo que el informe ya recoge: la hora de un mensaje del consultor («09:10») escrita como hora de Lima medida, cuando es la que él escribe (llegó antes de las 09:08 del reloj); corregido en el informe y el encargo. Lección: la hora que trae un mensaje pegado se copia como suya, y la de llegada se mide con el reloj. |
+
+   La lección de (2) es propuesta de la sesión; la de (1) es la del consultor.
+8. **El grabador**: sigue corriendo en la prueba gratuita; sus `F17G_*` se quedan en `MQL5\Files`
+   hasta su rama. Que Aleks no cierre MetaTrader sin relanzarlo (runbook F17-ORDENES.md, «Cada vez:
+   el grabador», 3).
 
 ## Estado
 
-EN CURSO: F4 hecha (la respuesta a la PARADA 2 aplicada: los cuatro manifiestos congelados en
-`data/manifests/f17/`, validados y comprobados a mano). Sigue F5 (leer), con la fila de la lectura ya
-escrita; después F6 y la PARADA final según la decisión adelantada del consultor. Ningún tick ni
-ninguna vela de FTMO leídos hasta aquí.
+EN CURSO: F5 y F6 hechas; los cuatro meses de construcción CUBREN (enero, abril, julio y agosto de
+2026), y la regla del puente, por mes, da `spread_menos_2` en enero, julio y agosto y ninguna en
+abril. PARADA final escrita sin esperar al consultor (su decisión adelantada, punto 3); sigue
+«Después de la respuesta»: push como `fix/f17-corrida-historial`, la CI de Linux, el revisor y la
+entrega (el encargo, punto por punto: todo hecho salvo eso y el uso del plan al entregar, pendiente
+de Aleks). El grabador, en marcha.

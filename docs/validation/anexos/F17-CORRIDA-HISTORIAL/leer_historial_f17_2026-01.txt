@@ -1,0 +1,20 @@
+CRITERIO: docs/plan/F17-HISTORIAL.yaml (pre-registrado, ADR-0099 §5)
+RELOJ: servidor = UTC + 120 min + verano de America/New_York (broker_offset_base y broker_dst del registro)
+CONTROL: desfase servidor-GMT del CSV 120 min; el registro da 120 min: cuadra
+DIAS sin ticks o con error al pedirlos: 10 (2026-01-01 (ticks 0, error 0); 2026-01-03 (ticks 0, error 0); 2026-01-04 (ticks 0, error 0); 2026-01-10 (ticks 0, error 0); 2026-01-11 (ticks 0, error 0); 2026-01-17 (ticks 0, error 0); 2026-01-18 (ticks 0, error 0); 2026-01-24 (ticks 0, error 0); 2026-01-25 (ticks 0, error 0); 2026-01-31 (ticks 0, error 0))
+MES 2026-01: 21 dias, 10080 minutos de ventana -> CUBRE
+  (a) minutos con tick 10080/10080 (100.00 %): si
+  (b) huecos de mas de 5 min: 0; el mayor: 0 min: si
+  (c) M1 que cuadran 10080/10080 (100.00 %): si
+  (d1) horas con spread variable 168/168 (100.00 %): si
+  (d2) sobre 9780 minutos de horas que Dukascopy tiene descargadas: mediana de ticks por minuto 51, Dukascopy 47: si
+  DESCARTADAS sin usar (fuera del mes UTC pedido; para HOLDOUT, por recuento): ninguna
+  diferencia mediana del spread (FTMO - Dukascopy, por dia-hora): -2 puntos; la de las medianas globales, sin uso: -2 puntos
+  spread FTMO 07:00: n 53310, p50 1, p90 4, p99 5, max 7
+  spread FTMO 08:00: n 78471, p50 1, p90 3, p99 3, max 15
+  spread FTMO 09:00: n 89073, p50 1, p90 3, p99 3, max 26
+  spread FTMO 10:00: n 76249, p50 1, p90 3, p99 3, max 7
+  spread FTMO 11:00: n 68936, p50 1, p90 3, p99 3, max 16
+  spread FTMO 12:00: n 63258, p50 1, p90 3, p99 3, max 14
+  spread FTMO 13:00: n 65323, p50 1, p90 2, p99 3, max 9
+  spread FTMO 14:00: n 93495, p50 1, p90 3, p99 7, max 66
