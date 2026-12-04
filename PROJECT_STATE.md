@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/f17-corrida-historial
 
 ## Current Feature
-Ninguna abierta: trabajo/xdist-make-check cerrada en main (stable/F39z-xdist-make-check). Lo siguiente, en la Next Action (F).
+trabajo/f17-corrida-historial EN CURSO (R4.7, F17): primera corrida del historial de F17 en una prueba gratuita de FTMO. Encargo docs/encargos/trabajo-f17-corrida-historial.md; informe docs/validation/F17-CORRIDA-HISTORIAL.md.
 
 ## Stable Main State
 58c29738 · merge de `trabajo/xdist-make-check` (tag `stable/F39z-xdist-make-check`), sobre `stable/F39y-preparacion-sesion-9` (ed4f45e2). Informe docs/validation/XDIST-MAKE-CHECK.md; el registro del cierre, al final de HISTORIA.
@@ -169,8 +169,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 94 (2026-12-03).
+— ninguna desde el Archivo 95 (2026-12-03).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 94 (2026-12-03).
+— ninguna desde el Archivo 95 (2026-12-03).

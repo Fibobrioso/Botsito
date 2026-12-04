@@ -1,0 +1,86 @@
+# Encargo · trabajo/f17-corrida-historial
+
+Dado por Aleks (consultor) el 2026-12-03, en un solo mensaje. Copiado tal cual.
+
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> Encargo del consultor (2026-12-03): rama nueva trabajo/f17-corrida-historial. Ábrela con la skill abrir-rama y copia este encargo tal cual en docs/encargos/trabajo-f17-corrida-historial.md. Tramo: R4 (R4.7 de docs/plan/HOJA-DE-RUTA.md, que depende de F17, A.5; el mismo que declararon trabajo/f17-historial y trabajo/f17-ordenes). No es una rama de infraestructura: es del camino crítico, lo que R4.7 pide antes de grabar ninguna sesión. Tag previsto al cerrar: F40a (no lo crees).
+>
+> BASE (compruébala con git al abrir): main y origin/main en e18477df, commit de estado sobre el merge 58c29738, tag stable/F39z-xdist-make-check; ninguna otra rama local ni remota; PROJECT_STATE.md en 23.774 bytes. La CI de main sobre e18477df es, según el informe final del cierre, el run 47246608414, success: verifícalo con un gh run view suelto, porque el repo no lo lleva escrito. Si algo no cuadra, PARADA antes del primer commit.
+>
+> OBJETIVO, en una frase
+> Correr por primera vez la parte del historial de F17 (ADR-0099 §5) en una prueba gratuita de FTMO: instalar el exportador y el grabador, que Aleks exporte los cuatro meses de construcción, congelarlos con su manifiesto y leerlos con el criterio ya pre-registrado, para saber qué meses CUBREN. Y dejar el grabador en marcha. Nada más.
+>
+> QUÉ NO CAMBIA
+> src/, tests/, scripts/, tools/, mql5/, knowledge/, .claude/, .github/, CLAUDE.md, el Makefile y docs/plan/ (la hoja de ruta va en la orden de cierre). docs/plan/F17-HISTORIAL.yaml no se edita: su sha lo fija tests/unit/test_f17_historial_criterio.py, y ninguna cifra del criterio se mueve después de ver un tick. Ningún parámetro cambia de valor: que un mes cubra no autoriza a usar sus ticks como fuente de una medida (ADR-0099 §5; pide un ADR que enmiende ADR-0005 y ADR-0024 §4). Sin ADR en esta rama. El contrato tiene que dejar caber, además de lo de toda rama, data/manifests/f17/ y docs/validation/anexos/F17-CORRIDA-HISTORIAL/.
+>
+> QUÉ NO SE HACE EN ESTA RAMA
+> - La medida de las órdenes stop: MedirOrdenesFTMO.mq5 no se instala ni se lanza (hoja de ruta, A.5: la medida se dejó el 2026-11-27; el historial y el grabador, de solo lectura, siguen). Ninguna orden se envía a la cuenta y no hace falta el botón Algo Trading.
+> - Leer el grabador: sus ficheros F17G_* se quedan en MQL5\Files hasta su propia rama, al final de la prueba. No se copian al repo ni se abren aquí. Cómo se compara su spread con el de Dukascopy lo decide el consultor antes de esa rama, con el veredicto de esta delante.
+> - Aplicar la regla del puente (la fila spread_menos_1 o spread_menos_2 de docs/plan/PUENTE-TECHO.yaml): el lector no la aplica y tú tampoco. La aplica el consultor en su respuesta a la PARADA final.
+> - El calendario de festivos de 2024-25 por las sesiones de MT5, las aperturas H4 del servidor (R6a.8) y la corrida del EA con la capa: cada una en su rama.
+> - Arreglar el lector o el exportador. Si alguno falla o da algo incoherente, PARADA con lo medido.
+>
+> DE DÓNDE VIENE
+> - ADR-0099 §5: el historial va antes que nada; si los meses de construcción cubren, el spread de FTMO sale de ahí sin esperar al grabador.
+> - trabajo/f17-historial (F17-HISTORIAL.md) dejó hechas y sin correr las herramientas: tools/mql5/ExportarTicksFTMO.mq5 (versión 1.01), scripts/leer_historial_f17.py, el esquema schema_f17_historial: 1 de data/manifests/README.md y el runbook docs/runbooks/F17-HISTORIAL.md, que manda en todo lo que este encargo no diga. La instalación en el terminal (--instalar) quedó para la rama de la corrida: es esta.
+> - trabajo/f17-ordenes (F17-ORDENES.md) dejó tools/mql5/GrabarTicksFTMO.mq5 (versión 1.0), compilado sin instalar, y su runbook docs/runbooks/F17-ORDENES.md («Cada vez: el grabador»).
+> - En aquella rama la guardia negó a la sesión tanto compilar.py como el lector, por ser guiones cambiados en la rama, y los lanzó Aleks con «!» (F17-HISTORIAL.md §7, punto 6). Ahora los dos son idénticos a los de main: por eso la 0.0 lo mide antes de nada.
+> - Aleks abre una prueba gratuita nueva de FTMO (MetaTrader 5, Swing, 100.000 USD; docs/runbooks/DEMO-FTMO.md, «Una vez», paso 1) y entra con ella en MetaTrader antes de pegar este encargo. Dura 14 días.
+>
+> PARADAS (no se relanza ni se ajusta nada para pasar)
+> - Una FALSA en la 0.0 que cambie el encargo.
+> - El exportador se niega (la cuenta no es DEMO, un día de otro mes) o termina con algo distinto de «ExportarTicksFTMO: terminado».
+> - El control de un mes no cuadra con broker_offset_base y broker_dst del registro, o el lector sale con error o con una traza (un control de más o de menos en la carpeta, un fichero que no es suyo, ticks de Dukascopy que faltan en disco, el calendario de cierres).
+> - La compilación no dice «0 errors, 0 warnings» para los dos, o el sha256 de la fuente que dice el log no es el del fichero commiteado.
+> - La guardia niega un guion NUEVO del scratchpad (el de validar los manifiestos): PARADA corta con el guion pegado, para que el consultor lo revise y lo lance Aleks. Y cualquier otra negativa que no proponga ella misma la forma alternativa (docs/runbooks/DECISIONES-DE-PROCESO.md, entrada del 2026-10-21). Una guardia no se rodea.
+> No es PARADA: que un mes salga NO CUBRE (por ejemplo, porque el servidor ya no guarde ticks tan atrás). Es un resultado; se apunta con sus puntos (a) a (d2) y se sigue con el mes siguiente. Tampoco lo es que la guardia niegue a la sesión un comando que es código de main (la instalación o el lector): lo lanza Aleks con «!».
+>
+> FASE 0 (skill fase-cero y agente auditor-encargo)
+> 0.0 · Afirmaciones del consultor. Mide cada una y márcala CIERTA, FALSA o MATIZ con su evidencia antes de hacer nada más. Las de la guardia se miden sin ejecutar el comando, pasándole a .claude/hooks/guardia.py el JSON de la llamada escrito con Write en el scratchpad.
+>  1. La base de arriba, entera. (El registro de cierre de xdist en HISTORIA dice 24.048 bytes de PROJECT_STATE; lo medido en e18477df son 23.774.)
+>  2. tools/mql5/ExportarTicksFTMO.mq5 lleva VERSION_SCRIPT "1.01" y tools/mql5/GrabarTicksFTMO.mq5, "1.0"; su sha256 es el que dicen los logs de docs/validation/anexos/F17-HISTORIAL/ExportarTicksFTMO.log y anexos/F17-ORDENES/GrabarTicksFTMO.log.
+>  3. El comando de instalación junta los dos de los runbooks en una llamada del subcomando herramienta: «uv run python src/botsito/mql5bridge/compilar.py herramienta --repo . --metaeditor "<ruta de MetaEditor64.exe>" --salida docs/validation/anexos/F17-CORRIDA-HISTORIAL --instalar "<carpeta de datos del terminal>" tools/mql5/ExportarTicksFTMO.mq5 tools/mql5/GrabarTicksFTMO.mq5». Admite varias fuentes, crea la carpeta de --salida si no existe, exige que cada .mq5 esté en el índice de git, deja un .log por fuente en --salida y los .ex5 en MQL5\Scripts\Botsito\ del terminal, solo si la puerta pasa.
+>  4. La guardia, con compilar.py, el lector y los dos .mq5 idénticos a los de main. Mide, uno por uno, si deja a la sesión: (a) el comando de 0.0.3; (b) «uv run python scripts/leer_historial_f17.py data/f17/2026-04 --salida <fichero fuera del repo>»; (c) sha256sum y el recuento de filas y del fin de línea sobre data/f17/<mes>/*.csv; (d) un guion nuevo del scratchpad que importe validar_manifiesto y control_cuadra_con_registro de scripts/leer_historial_f17.py. Lo que niegue de (a), (b) y (c) lo lanza Aleks con «!» en el cuadro de Claude Code, con las rutas entre comillas; (d), como dicen las PARADAS. Dilo todo junto al acabar la 0.0, para que Aleks sepa qué le toca.
+>  5. scripts/leer_historial_f17.py tiene dos formas, «<carpeta> --salida <fichero>» y «--control-dukascopy --salida <fichero>», y --salida es obligatoria; decide por el nombre de cada CSV antes de abrirlo y sale con 2 ante un día que no sea de construcción o ante cualquier fichero que no sea suyo; exige exactamente un F17_control_*.csv por carpeta; no lee el manifiesto de data/manifests/f17/; y no imprime ninguna fila del puente.
+>  6. Los meses de construcción de knowledge/cases/criterio_fidelidad.yaml son enero, abril, julio y agosto de 2026, y los cuatro tienen manifiesto de ticks de Dukascopy en data/manifests/ticks/. El lector abre esos ticks de Dukascopy siempre, antes de calcular ningún punto, desde la carpeta de datos que diga la configuración: verifica que los cuatro están en disco y enteros, por recuento y sin abrirlos. Si falta alguno, dilo antes de F2.
+>  7. knowledge/cuentas/cierres/ftmo-2step-swing-100k.yaml cubre los cuatro meses (del 2025-01-09 al 2026-10-07).
+>  8. data/manifests/f17/ no existe todavía y data/f17/ tampoco (o está vacía): es la primera corrida. Si hay algo, dilo antes de seguir.
+>  9. tests/unit/test_manifiestos_f17.py recorre data/manifests/f17/*.yaml y valida cada uno con validar_manifiesto, que solo mira el esquema: no recalcula control.cuadra ni mira el disco. Un .yaml commiteado bajo data/manifests/ no se puede modificar, borrar ni renombrar (hook pre-commit y knowledge validate), y el esquema no admite campos de más.
+>  10. Un fichero sin seguir dentro del repo impide sellar: los .log de la instalación se estadian antes de su make check, y las salidas del lector van primero fuera del repo y entran a los anexos estadiadas.
+>  11. docs/validation/anexos/F17-HISTORIAL/ y F17-ORDENES/ no se tocan.
+>  12. PROJECT_STATE.md pesa 23.774 bytes (tope 25.000).
+> Después, la fila de HOLDOUT-EXPOSICIONES del día, estadiada antes del primer make check: cada make check calienta con el M1 de marzo y de junio (PROJECT_STATE, «Technical Debt»), por recuento y sin fechas. La fase 0 va en su commit. No hay PARADA de fase 0 si las doce salen CIERTA o MATIZ que no cambia el encargo.
+>
+> QUIÉN HACE QUÉ
+> - Aleks, en MetaTrader: lanza el exportador mes a mes, copia los ficheros y lanza el grabador. La sesión le da cada paso exacto, copiado del runbook, y espera. Y lanza con «!» lo que la guardia niegue de 0.0.4 (a), (b) y (c); cada comando para «!» va en un mensaje aparte, solo, listo para copiar.
+> - La sesión: todo lo demás (git, make check, manifiestos, informe, push).
+> - Al abrir y al entregar la rama, pídele a Aleks el porcentaje de uso semanal del plan que le da /usage y apúntalo en el informe con la hora. Es una medida que quiere Aleks; no hay que buscarle fuente en el repo.
+>
+> FASES
+> F1 · Instalar. Antes, Aleks confirma que en MQL5\Files del terminal no hay ningún fichero F17_*, F17G_* ni F17M_*; si los hay, los mueve a una carpeta propia (runbook F17-ORDENES.md, «Las pruebas»). Después, el comando de 0.0.3 con las dos rutas que te dé Aleks (MetaEditor64.exe y la carpeta de datos del terminal, la de Archivo → Abrir carpeta de datos). Los dos logs, en docs/validation/anexos/F17-CORRIDA-HISTORIAL/, con «0 errors, 0 warnings» y con el sha256 de la fuente igual al de sha256sum del fichero commiteado. Commit propio, con su make check.
+>
+> F2 · Exportar (Aleks; runbook F17-HISTORIAL.md, «Cada vez: ejecutarlo»). En este orden, un mes entero cada vez: enero (InpDesde 2026.01.01, InpHasta 2026.01.31), abril (2026.04.01 a 2026.04.30), julio (2026.07.01 a 2026.07.31) y agosto (2026.08.01 a 2026.08.31). Tras cada «ExportarTicksFTMO: terminado», y antes de lanzar el mes siguiente, Aleks copia de MQL5\Files a data/f17/<AAAA-MM>/ los F17_<día>_ticks.csv y F17_<día>_m1.csv de ese mes y el F17_control_*.csv más reciente, que es el de esa ejecución, tal cual, sin abrirlos con Excel ni renombrarlos, y nada más en esa carpeta. Apunta cuánto tarda cada mes (el runbook dice que no está medido).
+>
+> F3 · El grabador (Aleks; runbook F17-ORDENES.md, «Cada vez: el grabador»). Cuando acabe el último mes (el runbook pide el historial primero y recomienda exportar sin otros scripts corriendo), Aleks arrastra GrabarTicksFTMO a un gráfico de EURUSD y lo deja corriendo toda la prueba. En el informe solo se apunta la hora de arranque y que aparece el primer F17G_*.csv entero al cerrar la hora (por el nombre; no se abre). El número de la cuenta que apunta su control no se copia a ningún sitio del repo.
+>
+> F4 · Congelar, antes de leer ningún tick ni ninguna vela.
+>  a) La fila de HOLDOUT-EXPOSICIONES del día, que nombre la rama y declare la clase de lo que se va a leer, sin fechas: los ticks y la M1 de FTMO de los cuatro meses de construcción (comprobado antes con casos_reservados(repo), como manda CLAUDE.md para el material de desarrollo); los ticks de Dukascopy de esos meses, que el lector abre; y que el fichero del primer día de cada mes trae las últimas horas del mes anterior en el reloj del servidor, que el lector descarta sin usar (respuesta del consultor a la PARADA 3 de trabajo/f17-historial, punto 0). El recuento de filas descartadas solo existe después de leer: se declara ese mismo día en una fila nueva, sin editar la anterior.
+>  b) El control de cada mes sí se abre aquí: es lo único que se lee antes de congelar, y no trae precios (relojes, lo pedido y recuentos por día). Comprueba que sus filas desde y hasta son las del mes de su carpeta.
+>  c) La descarga. Si el control de un mes trae algún dia_*_error distinto de 0, Aleks relanza ese mes UNA vez, antes de congelar: los ficheros nuevos sustituyen a los anteriores en data/f17/<AAAA-MM>/, con un solo control en la carpeta, y el control anterior se guarda fuera del repo y se cuenta en el informe. Se decide solo por esas filas de error, nunca por nada que se haya visto de los ticks. Si tras el relanzamiento sigue habiendo errores, se congela como está y se dice. Decisión del consultor: después de commitear un manifiesto, ese mes no se vuelve a exportar en esta rama.
+>  d) Un manifiesto por mes en data/manifests/f17/, escrito a mano según el esquema, validado con validar_manifiesto y con control.cuadra calculado con control_cuadra_con_registro (0.0.4 d), no a ojo. Son inmutables tras el commit: revísalos antes. Commit propio.
+>
+> F5 · Leer. Para cada mes: «uv run python scripts/leer_historial_f17.py data/f17/<AAAA-MM> --salida <fichero fuera del repo>». Antes de estadiar cada salida en docs/validation/anexos/F17-CORRIDA-HISTORIAL/, comprueba que no lleva ningún precio ni la fecha de ningún día que no sea de construcción. En el informe, una tabla por mes con los puntos (a), (b), (c), (d1) y (d2), su mínimo del yaml y el veredicto CUBRE o NO CUBRE; la línea del control; cuántas filas descartó, por mes vecino y sin fechas de día; y, solo de los meses que cubran, el spread por hora y la diferencia mediana con Dukascopy que da el lector. Copia lo que da el lector: no promedies meses y no interpretes.
+>
+> F6 · «Lo visto», al estilo de ADR-0098 §5 y ADR-0099 §8: una sección del informe que liste cada cifra de FTMO que esta rama ha puesto a la vista (los veredictos, los spreads por hora, las diferencias), para que el ADR de Aleks que resuelva la salida C la declare (ADR-0070, punto 4). Ninguna se usa aquí para cambiar nada.
+>
+> PARADA FINAL, antes del revisor
+> Con los cuatro veredictos, para que el consultor aplique la regla del puente y decida qué se le pide al grabador. Entrega la tabla de F5, «Lo visto», las desviaciones y tus propuestas para la orden de cierre con sus bytes (la F de PROJECT_STATE, la entrada A.5 y el estado de R4.7 de la hoja de ruta, la fila F:F17 y la fila de ERRORES-RECURRENTES). PROJECT_STATE no puede crecer: di cuántos bytes entran y cuántos salen.
+>
+> DESPUÉS DE LA RESPUESTA
+> Aplícala punto por punto (skill fase-cero), empuja como fix/f17-corrida-historial y espera la CI de Linux, con un solo fallo aceptado (test_state_check_ok_on_real_repo, por el nombre fix/); dame el número del run. Si se cancela instalando ffmpeg, gh run rerun <run> y lo dices. Pasa el revisor (agente revisor), con este alcance además del suyo: que ningún manifiesto afirme algo que su control no dice; que ninguna salida commiteada lleve un precio o el número de la cuenta; que ni el informe ni los anexos escriban la fecha de un día de un mes reservado, tampoco la de un día de borde (el hallazgo que ya costó una pasada en trabajo/f17-historial); que la fila de HOLDOUT de cada día sea anterior a la primera lectura de ese día; y que el informe no diga de ningún mes más de lo que su veredicto sostiene. Pega su informe al final y lo que hiciste con cada hallazgo.
+>
+> INFORME
+> docs/validation/F17-CORRIDA-HISTORIAL.md: la base, la 0.0 con su evidencia, el auditor, cada fase con lo medido, el uso del plan, las desviaciones, «Lo visto», «Para la orden de cierre» y el estado al final. Cada día que corra un make check lleva su fila de HOLDOUT que nombre la rama.
+>
+> Termina con: «Rama lista para revisión, NO cerrada.»
