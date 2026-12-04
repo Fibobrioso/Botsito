@@ -176,6 +176,76 @@ Desviación declarada (auditor, H1): la instalación escribe sus dos logs en el 
 en un clon (CLAUDE.md, «Ensayos aislados», 1). Es código de `main`, leído en 0.0.3, que solo escribe
 en `--salida` y en el terminal; se lanzó sin ningún `make check` en marcha.
 
+## F2 · Exportar: la primera ejecución, y la PARADA 1
+
+**La primera ejecución fue de ABRIL, no de enero.** La sesión le dio a Aleks los pasos de enero
+(`InpDesde` 2026.01.01, `InpHasta` 2026.01.31); la ventana de entradas traía las fechas de abril y
+no se cambiaron. Lo dijo Aleks al copiar. Lanzada a las 23:46 del 2026-12-03 y «ExportarTicksFTMO:
+terminado» a las 23:48:08 (hora de Lima): **algo más de 2 minutos** para un mes. Aleks copió a
+`data/f17/2026-04/` los ficheros de abril y el control `F17_control_20261204_064619.csv` (el nombre
+va en la hora del servidor), sin ningún `make check` en marcha. En `data/f17/2026-01/` no hay nada.
+**Desviación**: el orden del encargo era enero, abril, julio y agosto.
+
+**Lo que hay en la carpeta, por nombre** (`ls data/f17/2026-04`): 23 ficheros: 22
+`F17_2026-04-<día>_ticks.csv`, uno por laborable del mes, **ningún `_m1.csv`**, y el control.
+
+**Lo que dice el control** (F4b: lo único que se abre antes de congelar; sin precios):
+
+- `version_script` 1.01, `cuenta_demo` si, `servidor` FTMO-Demo, `empresa` FTMO Global Markets Ltd,
+  `build` 6230, `digits` 5; `desde` 2026.04.01 y `hasta` 2026.04.30: las de su carpeta.
+- `desfase_servidor_gmt_min` 120. En ese instante (diciembre, horario estándar) el registro da
+  `broker_offset_base` 120 y `broker_dst` us sin verano: cuadra a ojo; el cálculo con
+  `control_cuadra_con_registro` va con el manifiesto.
+- `primera_m1_terminal_s` 1672617600 (el terminal tiene M1 desde el 2023-01-02) y
+  `primera_m1_servidor_s` 954288000 (el servidor, desde marzo de 2000).
+- **Ticks**: los 22 laborables con ticks (entre 39.939 y 169.546 por día), `error` 0 e `intentos` 1;
+  los 8 días de sábado y domingo con 0 ticks y también `error` 0. Esto contesta a la duda del
+  auditor (fila 39): un día sin ticks no trae error. **Ningún `dia_*_error` distinto de 0: F4c no
+  manda relanzar.**
+- **M1: `dia_*_m1` vale -1 en los 30 días, laborables incluidos.** `ExportarM1`
+  (`tools/mql5/ExportarTicksFTMO.mq5`:169-188) llama a `CopyRates` una sola vez, sin reintento, no
+  guarda `GetLastError()` y, con un resultado ≤ 0, no escribe fichero. El control no dice por qué.
+
+**Por qué es PARADA.** Sin ninguna M1 del servidor, el punto (c) del criterio («M1 que cuadran»)
+sale 0 sobre los minutos con tick (`scripts/leer_historial_f17.py`:354-379 y :294), y el mes sale NO
+CUBRE por un fallo del exportador, no por lo que guarda el servidor. Es el caso «si alguno falla o da
+algo incoherente, PARADA con lo medido» del encargo, y relanzar para que pase está prohibido («no se
+relanza ni se ajusta nada para pasar»). No se ha lanzado ningún otro mes, ni el grabador, ni el
+lector, ni ningún manifiesto; no se ha leído ningún tick.
+
+**Lo que no sé, dicho como hipótesis sin medir.** El terminal tiene M1 desde 2023 y aun así
+`CopyRates` falla en todos los días de abril. Una causa conocida de MetaTrader 5 es el ajuste
+**Herramientas → Opciones → Gráficos → «Máx. barras en la ventana»**: la serie que un programa
+puede pedir no pasa de ese número de barras, y con 100.000 barras M1 (unos 70 días) abril ya queda
+fuera. Otra, que `CopyRates` devuelva -1 mientras el terminal sincroniza la serie, y que sin
+reintento nunca llegue a darla. Ninguna de las dos está medida; las dos se distinguen con lo que
+Aleks puede mirar sin lanzar nada (el valor de ese ajuste).
+
+## Lo que necesito que decidas (PARADA 1)
+
+0. **La M1 que no sale.** Opciones: (a) Aleks mira y dice el valor de «Máx. barras en la ventana»,
+   sin tocarlo, y con ese dato decides: si es el tope, ponerlo en «Ilimitado», reiniciar el terminal
+   y relanzar abril una vez con la versión 1.01 (no hay manifiesto, así que la regla de F4c no lo
+   impide); si no lo es, (b). (b) Una rama aparte arregla el exportador (reintentos en `CopyRates`
+   como los de los ticks y su `GetLastError()` en el control, versión 1.02), con su revisión, y esta
+   rama sigue después con la versión nueva. (c) Seguir con la 1.01 tal cual, exportar los otros
+   tres meses y leerlos sin M1: los cuatro saldrán NO CUBRE por (c) y no dirán nada del historial
+   de ticks. Recomiendo (a): cuesta un dato y un reinicio, y separa la configuración del terminal
+   de un defecto del script antes de pagar una rama; es un relanzamiento por un fallo de la
+   herramienta medido en el control, no por nada que se haya visto de los ticks. Coste de (b): una
+   rama y su revisión, días de los 14 de la prueba. Coste de (c): una corrida que no contesta a la
+   pregunta del encargo.
+1. **El orden.** Abril ya está exportado (y, si sale de 0, relanzado). Opciones: (a) seguir con
+   enero, julio y agosto en ese orden y declarar la desviación; (b) volver a empezar por enero.
+   Recomiendo (a): el orden del encargo no lo pide ningún runbook ni el criterio, que lee cada mes
+   por separado. Coste de (b): exportar abril otra vez.
+2. **El grabador mientras tanto.** La prueba corre (14 días) y el grabador no depende del
+   exportador. Opciones: (a) arrancarlo ya, antes de terminar el historial; (b) esperar al último mes,
+   como dice el encargo y recomienda el runbook (exportar sin otros scripts corriendo). Recomiendo
+   (b) si la respuesta llega pronto; (a) si (b) de 0 se elige, porque una rama aparte tarda días y
+   el grabador pierde horas de la prueba.
+
 ## Estado
 
-EN CURSO: fase 0 y F1 hechas; lo siguiente, F2 (Aleks exporta los cuatro meses).
+EN CURSO: PARADA 1 (F2, la M1 del exportador sale -1 en todos los días de abril). Espero la respuesta
+del consultor.
