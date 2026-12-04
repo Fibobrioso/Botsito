@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/xdist-make-check
+main
 
 ## Current Feature
-trabajo/xdist-make-check EN CURSO (carril de guardias y deuda, G.4): pytest-xdist medido para el paso test de make check y NO adoptado (-n 3 no cumplió el tope de memoria; -n 2, la duración en un make check); queda en dev para correr a mano. Encargo docs/encargos/trabajo-xdist-make-check.md; informe docs/validation/XDIST-MAKE-CHECK.md.
+Ninguna abierta: trabajo/xdist-make-check cerrada en main (stable/F39z-xdist-make-check). Lo siguiente, en la Next Action (F).
 
 ## Stable Main State
-ed4f45e2 · merge de `trabajo/preparacion-sesion-9` (tag `stable/F39y-preparacion-sesion-9`), sobre `stable/F39x-activar-respuestas` (73b5e705). Informe docs/validation/PREPARACION-SESION-9.md; el registro del cierre, al final de HISTORIA.
+58c29738 · merge de `trabajo/xdist-make-check` (tag `stable/F39z-xdist-make-check`), sobre `stable/F39y-preparacion-sesion-9` (ed4f45e2). Informe docs/validation/XDIST-MAKE-CHECK.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-ed4f45e2 · merge trabajo/preparacion-sesion-9: la sesión 9 preparada (tres técnicas, bloque de días, láminas con las esperas de ADR-0097, lista para clasificar sin R) · tag stable/F39y-preparacion-sesion-9
+58c29738 · merge trabajo/xdist-make-check: pytest-xdist medido y no adoptado en make check (-n 3 por memoria, -n 2 por duración); queda en dev · tag stable/F39z-xdist-make-check
 
 ## Tests Currently Passing
 2266 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
