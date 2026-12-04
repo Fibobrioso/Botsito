@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/xdist-make-check
 
 ## Current Feature
-Ninguna abierta: trabajo/preparacion-sesion-9 cerrada en main (stable/F39y-preparacion-sesion-9). Lo siguiente, en la Next Action (F).
+trabajo/xdist-make-check EN CURSO (carril de guardias y deuda, G.4): pytest-xdist medido para el paso test de make check y NO adoptado (-n 3 no cumplió el tope de memoria; -n 2, la duración en un make check); queda en dev para correr a mano. Encargo docs/encargos/trabajo-xdist-make-check.md; informe docs/validation/XDIST-MAKE-CHECK.md.
 
 ## Stable Main State
 ed4f45e2 · merge de `trabajo/preparacion-sesion-9` (tag `stable/F39y-preparacion-sesion-9`), sobre `stable/F39x-activar-respuestas` (73b5e705). Informe docs/validation/PREPARACION-SESION-9.md; el registro del cierre, al final de HISTORIA.
@@ -96,7 +96,9 @@ Una linea por deuda ABIERTA; texto entero y criterio de salida: `docs/state/READ
 - Sin guardia contra fechas de días ocultos en lo que añade una rama. … (GUARDIAS-HOLDOUT.md §4.3 y §9; entera en HISTORIA, Technical Debt ACORTADA)
 - VISOR-DIAS.md no recoge las opciones de diagnóstico del visor ni que calienta con el M1 del mes anterior (VISOR-CONSTRUCCION.md §4.3).
 - El visor no enseña las H4 que el sesgo salta por el color (ADR-0080 §10; VISOR-CONSTRUCCION.md §4.3).
-- `test_visor.py` y `test_preparar_a35.py` hacen leer el M1 de marzo (calienta abril) en cada make check (HOLDOUT-EXPOSICIONES, 2026-10-18 y 2026-10-26; VISOR-CONSTRUCCION.md §4.3).
+- `test_visor.py` y `test_preparar_a35.py` hacen leer el M1 de marzo (calienta abril) en cada make check (HOLDOUT-EXPOSICIONES, 2026-10-18 y 2026-10-26; VISOR-CONSTRUCCION.md §4.3); cuánto tiempo pesan en el paso test, la palanca de RUMBO-2026-11.md §5, sin medir (XDIST-MAKE-CHECK.md).
+- `knowledge validate` recorre el historial de git en cada llamada (el paso `knowledge` y la fixture): perfilarlo, sin medir en esta rama (XDIST-MAKE-CHECK.md).
+- pytest-xdist está en dev y no en make check (XDIST-MAKE-CHECK.md).
 - `motor visor --hasta` no recorta las H4 de contexto, las listas ni el resumen del bróker (VISOR-CONSTRUCCION.md §4.3).
 - `arnes.dias_de_mercado` lee para calentar el M1 entero de marzo y de junio (días reservados) en cada corrida del arnés y cada make check, sin declararlo; declarado en HOLDOUT-EXPOSICIONES (2026-10-14); la línea LECTURA: va a G.2 (CORRIDA-CONSTRUCCION.md §1.c).
 - El docstring de `engine/freno.py:7-8` dice que el adaptador real de MetaTrader usará la misma clase; ADR-0082 lo enmienda (el EA la porta). Lo paga R6a.4 (PLATAFORMA-ADELANTADA.md).
@@ -167,8 +169,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 93 (2026-12-02).
+— ninguna desde el Archivo 94 (2026-12-03).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 93 (2026-12-02).
+— ninguna desde el Archivo 94 (2026-12-03).

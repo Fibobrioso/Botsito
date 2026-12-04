@@ -801,7 +801,10 @@ porta código de Python se prueba contra los mismos casos que sus tests.
   en main: un enlace que aparece al recorrer una carpeta del repo fuera de las zonas
   (`grep -R x docs` con `docs/u` como enlace a una copia o a `holdout/1`), un enlace duro
   (`mklink /H`: una copia sin anclaje en su nombre) y un ancestro de la raíz (`C:\`) con un clon
-  fuera del repo; residuo aceptado por ahora (GUARDIA-ENLACES.md §8 y §10).
+  fuera del repo; residuo aceptado por ahora (GUARDIA-ENLACES.md §8 y §10). Y, desde
+  `trabajo/xdist-make-check` (XDIST-MAKE-CHECK.md): añadir `--dist` a `PYTEST_CON_VALOR`; que la
+  negativa de un valor suelto proponga la forma con «=»; y que `pico_memoria.py ejecutar --` no deja a
+  la guardia analizar los argumentos de pytest.
 - **Depende de:** nada.
 - **Quién:** la sesión, en ramas propias.
 - **Hecho cuando:** cada una con su test que la rompe a propósito.
@@ -813,8 +816,11 @@ porta código de Python se prueba contra los mismos casos que sus tests.
   rompe `kit build` (9). Y, desde `trabajo/activar-sesion-04`: `--diagnostico-a47` (A-47 RESUELTA)
   y `--diagnostico-a27` (A-27 DECIDIDA) siguen en la CLI sin deuda que los recoja (`--diagnostico-a21`
   ya salió, ADR-0076), y se retiran en G.1 o en rama propia; dos `make check` de esa rama dieron
-  `MemoryError` de `lzma` en `tests/unit/test_ticks.py`, ajenos a la rama: la decisión de
-  `pytest-xdist` (G.4) necesita la RAM de la máquina, que dará Aleks. Y, desde
+  `MemoryError` de `lzma` en `tests/unit/test_ticks.py`, ajenos a la rama: la RAM de la máquina la
+  midió `trabajo/xdist-make-check` (16.147 MiB en total; libres, entre 0,8 y 5,0 GiB con la laptop en
+  uso), y `pytest-xdist` se midió y NO se adoptó en `make check` (`-n 3` por el pico, 1.057 MiB frente
+  a un tope de 1.000; `-n 2` por la duración de C4, 1.220 s frente a un tope de 1.048 s); queda en
+  `dev` (G.4). Y, desde
   `trabajo/activar-sesion-04-motor` (ACTIVAR-SESION-04-MOTOR.md §6): el token `ambiguo` del sesgo
   sin productor (ADR-0075); `feedback pending` no admite dos CORRECT vivos sobre una regla (RN-003
   cita `fb-2026-10-04-sesion-04-6e7da456` desde ADR-0080, y salen pendientes los dos
@@ -863,7 +869,10 @@ porta código de Python se prueba contra los mismos casos que sus tests.
   PROJECT_STATE a HISTORIA con saldo ≤ 0; material escrito del trader al corpus; registrar
   respuestas de FTMO o de Aleks; congelar un CSV de la demo; demostrar un test por mutación;
   comparar reglas con main caso a caso; recuadros de corrección; las notas del consultor para la
-  orden de cierre. Y volver a medir `pytest-xdist` con la cifra nueva de E3 (respuesta 1).
+  orden de cierre. `pytest-xdist`, medido y NO adoptado en `trabajo/xdist-make-check`
+  (XDIST-MAKE-CHECK.md): `-n 3` NO CUMPLE (c) (pico 1.057 MiB, tope 1.000); `-n 2` NO CUMPLE (a)
+  (`make check` C3, 989 s, y C4, 1.220 s, tope 1.048 s; picos 902 y 909 MiB), y cumple (b), (c), (d)
+  y (e). Queda instalado en `dev` para correr la suite a mano con `uv run pytest -n 2 --dist=loadfile`.
 - **Depende de:** R0.2.
 - **Quién:** la sesión, con el encargo del consultor.
 - **Hecho cuando:** cada hueco tiene skill o se decide que no la necesita.
