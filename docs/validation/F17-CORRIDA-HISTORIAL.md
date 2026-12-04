@@ -245,7 +245,31 @@ Aleks puede mirar sin lanzar nada (el valor de ese ajuste).
    (b) si la respuesta llega pronto; (a) si (b) de 0 se elige, porque una rama aparte tarda días y
    el grabador pierde horas de la prueba.
 
+## Respuesta del consultor a la PARADA 1 (2026-12-04, 00:10, hora de Lima)
+
+Pegada por Aleks. Copiada tal cual.
+
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> RESPUESTA DEL CONSULTOR A LA PARADA 1 de trabajo/f17-corrida-historial (2026-12-04, 00:10, hora de Lima). Cópiala tal cual al informe, en su sección de la PARADA 1. Esta noche solo se copia y se commitea con su make check: Aleks se va a dormir y los pasos 0.a a 0.c los hace mañana. Cuando el commit esté sellado, la rama queda esperando a Aleks, y ese es el punto en el que puede arrancar el diagnóstico sin rama NOCHE-2026-12-04 que viene en el mensaje siguiente.
+>
+> 0. La M1 que no sale: opción (a), con este procedimiento y esta regla, escritos antes de volver a exportar nada.
+>    Por qué: la documentación de MQL5 de CopyRates (mql5.com/en/docs/series/copyrates, leída por el consultor el 2026-12-04) dice que la función devuelve -1 si se piden datos fuera de TERMINAL_MAXBARS, el máximo de barras del gráfico; y el ajuste solo se aplica al reiniciar el terminal. Con 100.000 barras de M1, abril queda fuera. No es relanzar para pasar el criterio: no se ha leído ningún tick ni ninguna vela, no se ha calculado ningún punto, y la decisión sale solo del control (dia_*_m1 = -1 en los 30 días) y de un ajuste del terminal. docs/plan/F17-HISTORIAL.yaml no se toca.
+>    Lo visto antes de decidir, para «Lo visto»: solo el control de la primera exportación de abril (recuentos de ticks por día, errores, el desfase del servidor y la duración). Ningún precio.
+>    a) Mañana, Aleks mira primero el valor de «Max bars in chart» (Tools → Options → Charts) y te lo dice; después lo pone en «Unlimited», cierra MetaTrader, lo vuelve a abrir, espera la conexión en verde y abre un gráfico de EURUSD en M1. Apunta en el informe el valor de antes y el de después, dichos por Aleks: el control no los guarda. Si el valor ya era «Unlimited», no es PARADA: se sigue con (b) y (c), y decide la regla de (d).
+>    b) Antes de relanzar, lo de la primera exportación sale de en medio y se conserva: Aleks mueve todo el contenido de data\f17\2026-04\ a una carpeta fuera del repo (Desktop\f17-descartado\2026-04-intento-1\) y, en MQL5\Files, mueve los F17_* que haya a MQL5\Files\intento-1\. La carpeta data\f17\2026-04\ queda vacía. En el informe se cuenta por recuento qué se apartó y por qué; ese control no va a ningún manifiesto.
+>    c) Aleks relanza abril una vez (InpDesde 2026.04.01, InpHasta 2026.04.30), comprobando las dos casillas antes de pulsar OK, y copia los ficheros y el control nuevo como en F2.
+>    d) La regla de la M1, para abril y para los otros tres meses, decidida solo con las filas dia_*_m1 y dia_*_error del control en los días laborables (los fines de semana con 0 ticks y sin M1 son lo esperado y no cuentan): si algún laborable trae M1 menor o igual que 0, ese mes se relanza UNA vez más por este motivo, porque la primera petición puede haber servido solo para que el terminal baje la serie; lo anterior se aparta igual que en (b). Si tras ese segundo intento sigue faltando, no hay tercero: PARADA, y entonces se elige (b), el exportador 1.02 en su propia rama. Este relanzamiento por la M1 es aparte del de F4c por errores de descarga de ticks, que sigue como estaba.
+>    e) De cada control (también del apartado), apunta en el informe primera_m1_servidor_s y primera_m1_terminal_s pasadas a fecha: dicen hasta dónde llega la serie en el servidor y en el terminal, y son metadatos, no precios.
+>    f) Para «Para la orden de cierre», una línea de Technical Debt: el exportador llama a CopyRates una sola vez, sin reintento, y no guarda en el control ni el código de error ni TERMINAL_MAXBARS; y el runbook F17-HISTORIAL.md no avisa del ajuste «Max bars in chart». No se arregla en esta rama.
+>
+> 1. El orden: de acuerdo. Abril queda primero; siguen enero, julio y agosto. Decláralo como desviación (la ventana de entradas traía las fechas de abril y se aceptaron).
+>
+> 2. El grabador: como dice el encargo, después del último mes. Solo si se llega a (b) por el punto 0.d se arranca en ese momento, para no perder días de la prueba.
+>
+> Mañana, cuando Aleks escriba, dale los pasos de 0.a a 0.c uno por uno y espera en cada uno.
+
 ## Estado
 
-EN CURSO: PARADA 1 (F2, la M1 del exportador sale -1 en todos los días de abril). Espero la respuesta
-del consultor.
+EN CURSO: respuesta del consultor a la PARADA 1 copiada; la rama espera a Aleks para los pasos 0.a a 0.c
+(el valor de «Max bars in chart», el reinicio, apartar el intento 1 y relanzar abril).
