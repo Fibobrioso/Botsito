@@ -275,6 +275,145 @@ En F1 la pública todavía es la referencia; en F2 pasa a ser el lote y los hall
 ninguno saltado (casi todo el tiempo es la validación entera del repo real que piden los que ya
 existían). mypy (los 332 ficheros) y ruff, en verde.
 
+El `make check` del commit de F1 (`8b6ea3aa`): `3898 passed, 6 xfailed`; `DURACION de make check:
+2259 s en total; por paso (s): test 2074, knowledge 179, …`; `PICO DE MEMORIA … 576 MiB`. El paso
+test tardó unos 500 s más que en la fase 0, y los sintéticos solo explican unos 100: la duración
+de un `make check` en esta máquina varía cientos de segundos de una corrida a otra (F5).
+
+## F2 · El lote
+
+**El código** (`src/botsito/comun/historial.py`). La función pública pide a git en lote; sus
+funciones nuevas son privadas: `_git_con_entrada`, `_no_evaluable`, `_rastreados`,
+`_entradas_del_log`, `_grafo`, `_origen_o_motivo` y `_objetos`. `_git` no cambia, ni
+`historial_evaluable`, ni ninguna otra función que usen la puerta del holdout u otros módulos. La
+referencia solo cambia de forma: el cuerpo de su bucle pasa, sin cambios, a
+`_violacion_de_un_fichero` (un `return` donde había un `continue`), que el lote usa para los ficheros
+que no decide. Por directorio, siete procesos:
+
+1. `rev-parse --is-shallow-repository --show-toplevel`: las dos preguntas de `historial_evaluable`
+   en un proceso y con la misma comparación de la raíz. Si la respuesta no es dos líneas con la
+   primera `true` o `false`, pregunta `historial_evaluable` (y sin git, eso es lo que pasa).
+2. `log -m --format=%x01%H --name-only --diff-filter=A --no-renames -- <dir>`: el log de la
+   referencia con una cabecera por commit. Las rutas de `anadidos` salen de las mismas líneas, con
+   el mismo `strip` y el mismo `_es_protegido`. Si falla, `None`, como la referencia.
+3. `ls-files -- <dir>`, como la referencia.
+4. El mismo log con `--full-history`, que no poda ninguna rama en ningún git. Solo sirve para
+   detectar: no añade ninguna ruta a `anadidos`.
+5. `log --topo-order --format=%H %ct %P HEAD`: los padres y la fecha de committer de cada commit, y
+   la fecha más antigua entre los descendientes de cada uno.
+6. `cat-file --batch-check` por la entrada estándar, en bytes: `<alta>:<ruta>` y `HEAD:<ruta>` de
+   cada fichero decidido. Sustituye a los dos `rev-parse` de `_blob`, y `missing` vale `None`. Una
+   línea que no sea `<sha> <tipo> <tamaño>` ni `<nombre> missing`, o un número de líneas distinto,
+   hace caer a la referencia entera.
+7. `hash-object --stdin-paths` por la entrada estándar, en bytes, para los ficheros que hay que
+   mirar en el árbol (los mismos que la referencia hashearía con un veredicto posible). Si falla o
+   responde a medias, se hashea uno a uno, como la referencia.
+
+Un fichero se decide en lote solo con las cuatro condiciones de la fase 0 («Lo que la fase 0 decide
+para F2»): una sola creación en todo el historial, en un commit que no es merge; el log del
+directorio da esa misma alta como única entrada no merge, y la última; el fichero está en HEAD; y
+cada merge que lo lista, y todos sus descendientes, tienen fecha posterior a la del alta. Si no,
+ese fichero se pregunta uno a uno. Si falla el log con `--full-history`, el grafo o `cat-file`, la
+respuesta es la de la referencia entera.
+
+**Los sintéticos de F1, ahora contra el lote**, sin tocar ningún hallazgo esperado: `36 passed`.
+Ninguna diferencia entre la referencia y el lote.
+
+**Los tests de F2** (9 funciones y 12 casos más), en el mismo fichero:
+
+| Test | Qué afirma |
+|---|---|
+| `test_lote_siete_procesos_y_ninguna_ruta_por_la_linea_de_comandos` | con los tres hallazgos a la vez, el lote da lo de la referencia en 7 procesos, y ningún argumento de ninguno acaba en `.yaml` |
+| `test_muchas_rutas_en_siete_procesos` | las 90 rutas largas en 7 procesos, y ninguna línea de comandos pasa de 200 caracteres |
+| `test_un_fichero_dudoso_se_pregunta_uno_a_uno` | un alta doble se pregunta uno a uno (7 + 4 procesos) y da lo de la referencia |
+| `test_no_evaluable_en_un_proceso_cae_a_historial_evaluable` | el `rev-parse` doble que falla → pregunta `historial_evaluable`, una vez |
+| `test_log_completo_o_grafo_que_fallan_caen_a_la_referencia_entera[--full-history / --topo-order]` | → la referencia entera, una vez |
+| `test_cat_file_con_otra_respuesta_cae_a_la_referencia_entera[una linea menos / una que no se entiende / falla]` | → la referencia entera, una vez |
+| `test_hash_object_que_falla_a_medias_pregunta_uno_a_uno[a medias / falla]` | → `hash-object -- <ruta>` de los dos ficheros del árbol, en orden |
+| `test_blob_de_origen_ausente_da_lo_mismo_que_la_referencia_sin_el` | sin el blob del alta (forzado en `cat-file` para el lote y en `_blob` para la referencia), ninguno de los dos afirma nada del fichero |
+| `test_el_lote_y_la_referencia_coinciden_en_el_repo_real[manifiestos / transcripciones / fotogramas]` | F3, abajo |
+
+El encargo pedía también la caída de «ls-tree que falla». El lote no usa `ls-tree` (punto 4 de P-C,
+abajo), así que ese test no aplica; en su lugar está la caída de cada comando que sí usa. Dos tests
+de F2 se corrigieron antes del primer commit, y en los dos el fallo estaba en el test. El de muchas
+rutas pasaba de los 260 caracteres de ruta de Windows por el nombre de su carpeta temporal, y ahora
+usa una corta. Al de un fichero dudoso le faltaba un proceso porque el alta repetida tenía otro
+contenido y la referencia salía antes del `hash-object`; ahora el alta repetida es igual.
+
+**El fichero entero**: `48 passed in 82.14s`; el más lento, `test_muchas_rutas` (12,9 s).
+
+### Las decisiones de P-C, una por una
+
+| P-C | Decisión | Aquí | Por qué |
+|---|---|---|---|
+| §3.1.1 | `historial_evaluable` (2 procesos) | Se sostiene lo que decide; CAMBIA la forma: un `rev-parse` con las dos preguntas, y `historial_evaluable` si la respuesta no es la esperada | Para dejar sitio a las dos consultas nuevas sin pasar de 7 |
+| §3.1.2 | el log del directorio sin `--full-history`, porque este añadiría ficheros que el log actual no ve | El log de `anadidos` es el mismo (se sostiene); el PORQUÉ es falso en este git (0.0.13: con `-m` no poda, y `--full-history` no añade nada). El lote añade el log con `--full-history`, solo para detectar | 0.0.13 |
+| §3.1.3 | `ls-files` | Se sostiene | — |
+| §3.1.4 | `ls-tree -r -z HEAD` para el blob de HEAD | CAMBIA: el blob de HEAD sale del mismo `cat-file` (`HEAD:<ruta>`) | Un proceso menos, y un fichero que no está en HEAD (`missing`) se pregunta uno a uno |
+| §3.1.5 | el primer commit del log del directorio, si hay una sola alta propia y es la última entrada | En este git es exacto: con `-m`, el log del fichero y el del directorio recorren el mismo grafo en el mismo orden. CAMBIA: se añaden las condiciones 1, 3 y 4 | Con un git que podara con `-m`, el alta doble en dos ramas y las fechas desordenadas darían otro primer commit (fase 0). La CI de Linux corre otro git |
+| §3.1.6 | `cat-file --batch-check` por la entrada estándar en bytes | Se sostiene, con la lectura estricta de cada línea | — |
+| §3.1.7 | `hash-object --stdin-paths`, uno a uno si falla a medias | Se sostiene | — |
+| §3 (código) | `not ruta.startswith('"')` para mandar uno a uno las rutas entrecomilladas | NO se pone: es código muerto | Medido en F1: una ruta entrecomillada empieza por `"` y `_es_protegido` ya la descarta; nunca llega a `anadidos` |
+| §3.2, 1 | ¿filtra `hash-object --stdin-paths` como `hash-object -- <ruta>`? | MEDIDO: sí, en los tres modos de CRLF (`test_crlf_en_el_arbol_de_trabajo`, el lote igual a la referencia) | — |
+| §3.2, 2 | ¿cuántos ficheros reales caen uno a uno? | MEDIDO: ninguno (F3, criterio f) | — |
+| §4 | el test de equivalencia con `BOTSITO_EQUIVALENCIA_REAL` | La variable no vale (0.0.12); lo largo va en `historial_real.py`, por su ruta | Encargo, F3 |
+| §4 | muchas rutas: 600 | 90 (34.920 caracteres de entrada al `cat-file`) | 200 tardaban 116 s (F1) |
+| §5, 1-10 | renombrados; rutas raras; orden y simplificación; `-m`; fechas sesgadas; CRLF; altas dobles; línea de comandos; `None`; `hash-object` a mitad | Cada fila tiene su sintético o su test de caída, en verde contra el lote. El «residual declarado» de la fila 3 lo cubre la condición 1 | Tablas de F1 y F2 |
+
+Lo que P-C da por cifras sin medir (unos 4.250 procesos por validación, unos 16.900 por `make
+check`, «≈ 490» después) no se da aquí por medido. Lo medido está en F2, F3 y F5.
+
+## F3 · El historial real, sin variable de entorno
+
+`tests/contract/historial_real.py` no empieza por `test_`. **Medido** (0.0.12): con la
+configuración del repo, `uv run pytest --collect-only -q tests/contract` lista
+`test_historial_en_lote.py` y no lista `historial_real.py`; lanzado por su ruta, pytest lo recoge y
+lo ejecuta, y la guardia lo dejó lanzar (con `-s` y con `-k`). No hizo falta ningún marcador ni
+tocar `pyproject.toml`. mypy y ruff lo cubren, como a todo `tests/`.
+
+`uv run pytest tests/contract/historial_real.py -s -k "test_a_ or test_f_"` (161 s) y
+`-k primer_commit` (56 s), en esta máquina:
+
+    (a) knowledge/evidence: referencia 0 hallazgos, lote 0
+    (a) knowledge/feedback: referencia 0 hallazgos, lote 0
+    (a) data/manifests: referencia 0 hallazgos, lote 0
+    (a) knowledge/corpus/transcripciones: referencia 0 hallazgos, lote 0
+    (a) knowledge/corpus/fotogramas: referencia 0 hallazgos, lote 0
+    (a) knowledge/evidence: 753 primeros commits decididos por el lote, 0 distintos de los de la referencia
+    (a) knowledge/feedback: 204 primeros commits decididos por el lote, 0 distintos de los de la referencia
+    (a) data/manifests: 20 primeros commits decididos por el lote, 0 distintos de los de la referencia
+    (a) knowledge/corpus/transcripciones: 30 primeros commits decididos por el lote, 0 distintos de los de la referencia
+    (a) knowledge/corpus/fotogramas: 23 primeros commits decididos por el lote, 0 distintos de los de la referencia
+    (f) knowledge/evidence: 7 procesos; caen al camino fichero a fichero 0, por clase {}
+    (f) knowledge/feedback: 7 procesos; caen al camino fichero a fichero 0, por clase {}
+    (f) data/manifests: 7 procesos; caen al camino fichero a fichero 0, por clase {}
+    (f) knowledge/corpus/transcripciones: 7 procesos; caen al camino fichero a fichero 0, por clase {}
+    (f) knowledge/corpus/fotogramas: 7 procesos; caen al camino fichero a fichero 0, por clase {}
+
+El historial real no tiene hoy ningún hallazgo, así que el criterio (a) compara dos listas vacías.
+Por eso se añadió la segunda comprobación: para cada uno de los 1.030 ficheros, el primer commit
+que elige el lote es el último del `log -m --diff-filter=A -- <ruta>` de la referencia, el que
+saldría en un «modificado desde». Los 1.030 coinciden.
+
+Y, para siempre, en `test_historial_en_lote.py`:
+`test_el_lote_y_la_referencia_coinciden_en_el_repo_real`, con los tres directorios pequeños
+(manifiestos, transcripciones y fotogramas: 4 + 4·73 + 3·4 = 304 procesos de la referencia y 21 del
+lote en cada `make check`).
+
+## F5 · El tiempo
+
+`uv run pytest tests/contract/historial_real.py -s -k cronometro` (462 s): tres rondas seguidas, la
+referencia y después el lote sobre los cinco directorios, sin nada más corriendo en la sesión:
+
+    (e) ronda 1: referencia 145.47 s, lote 2.23 s, lote/referencia 0.015
+    (e) ronda 2: referencia 158.95 s, lote 2.54 s, lote/referencia 0.016
+    (e) ronda 3: referencia 149.92 s, lote 2.24 s, lote/referencia 0.015
+
+Las nueve cifras: 145,47 / 2,23 / 0,015; 158,95 / 2,54 / 0,016; 149,92 / 2,24 / 0,015. La sospecha
+del auditor (la primera ronda de la referencia con la caché de git en frío) no se ve: la ronda 1 de
+la referencia es la más rápida de las tres.
+
 ## Estado
 
-EN CURSO: fase 0 y F1 hechas; sigue F2.
+EN CURSO: fase 0, F1, F2, F3 y la medida de F5 hechas; falta el `make check` de este commit (la
+medida «después»), F4 y F6.

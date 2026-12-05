@@ -24,7 +24,9 @@ from __future__ import annotations
 import itertools
 import os
 import subprocess
+from collections.abc import Callable
 from pathlib import Path
+from unittest import mock
 
 import pytest
 
@@ -43,6 +45,7 @@ D = DIRECTORIO_EVIDENCIA
 EV = f"{D}/v1/ev-v1-000001-aaaaaaaa.yaml"
 EV2 = f"{D}/v1/ev-v1-000002-bbbbbbbb.yaml"
 EV3 = f"{D}/v1/ev-v1-000003-cccccccc.yaml"
+EV4 = f"{D}/v1/ev-v1-000004-dddddddd.yaml"
 # Segundos Unix: cada llamada a `_git` avanza un minuto, en todos los tests.
 _RELOJ = itertools.count(1_700_000_000, 60)
 # Muchas rutas: el `cat-file --batch-check` del lote recibe dos lineas por fichero
@@ -532,3 +535,222 @@ def test_los_otros_cuatro_directorios(tmp_path: Path, directorio: str) -> None:
     assert _ambas(repo, directorio) == [f"modificado en el arbol de trabajo: {ruta}"]
     _commit(repo, "edita")
     assert _ambas(repo, directorio) == [f"modificado desde {alta[:7]}: {ruta}"]
+
+
+# ------------------------------------------------- F2: los procesos del lote y sus caidas a la red
+
+
+def _procesos(repo: Path, directorio: str = D) -> tuple[list[str] | None, list[list[str]]]:
+    """El resultado de la funcion publica y los argumentos de cada proceso que lanzo."""
+    with mock.patch.object(subprocess, "run", wraps=subprocess.run) as espia:
+        resultado = modificaciones_en_historial(repo, directorio)
+    return resultado, [[str(a) for a in llamada.args[0]] for llamada in espia.call_args_list]
+
+
+def _repo_con_hallazgos(carpeta: Path) -> tuple[Path, list[str]]:
+    """Un repo con los tres hallazgos a la vez y un fichero sin cambios (EV4); y la lista que da
+    la referencia. Lo que el lote hashea del arbol: EV3 y EV4."""
+    repo, alta = _con_un_fichero(carpeta, EV)
+    for ruta in (EV2, EV3, EV4):
+        _escribir(repo, ruta, f"id: {ruta[-13:-5]}\n")
+    _commit(repo, "tres altas mas")
+    _escribir(repo, EV, "id: editado\n")
+    _commit(repo, "edita EV")
+    _git(repo, "rm", "-q", EV2)
+    _git(repo, "commit", "-q", "-m", "borra EV2")
+    _escribir(repo, EV3, "id: sin commitear\n")
+    esperado = [
+        f"modificado desde {alta[:7]}: {EV}",
+        f"borrado o renombrado: {EV2}",
+        f"modificado en el arbol de trabajo: {EV3}",
+    ]
+    assert modificaciones_en_historial_por_fichero(repo, D) == esperado
+    return repo, esperado
+
+
+class _Contador:
+    """Envuelve una funcion de `historial` y apunta con que directorio se la llamo."""
+
+    def __init__(self, funcion: Callable[[Path, str], list[str] | None]) -> None:
+        self.funcion = funcion
+        self.llamadas: list[str] = []
+
+    def __call__(self, repo: Path, directorio: str = D) -> list[str] | None:
+        self.llamadas.append(directorio)
+        return self.funcion(repo, directorio)
+
+
+def _contar_la_referencia(monkeypatch: pytest.MonkeyPatch) -> _Contador:
+    contador = _Contador(historial.modificaciones_en_historial_por_fichero)
+    monkeypatch.setattr(historial, "modificaciones_en_historial_por_fichero", contador)
+    return contador
+
+
+def test_lote_siete_procesos_y_ninguna_ruta_por_la_linea_de_comandos(tmp_path: Path) -> None:
+    repo, esperado = _repo_con_hallazgos(tmp_path)
+    resultado, procesos = _procesos(repo)
+    assert resultado == esperado
+    assert len(procesos) == 7, procesos
+    for args in procesos:  # el directorio si; ningun fichero
+        assert not any(a.endswith(".yaml") for a in args), args
+
+
+def test_muchas_rutas_en_siete_procesos(tmp_path_factory: pytest.TempPathFactory) -> None:
+    repo = _repo(tmp_path_factory.mktemp("m"))  # carpeta corta: la ruta entera, bajo 260
+    for n in range(N_MUCHAS):
+        _escribir(repo, f"{D}/v1/ev-v1-{n:06d}-" + "a" * RELLENO_MUCHAS + ".yaml", f"id: {n}\n")
+    _commit(repo, "muchas")
+    resultado, procesos = _procesos(repo)
+    assert resultado == []
+    assert len(procesos) == 7
+    assert max(len(" ".join(args)) for args in procesos) < 200
+
+
+def test_un_fichero_dudoso_se_pregunta_uno_a_uno(tmp_path: Path) -> None:
+    """EV2 se da de alta dos veces, igual (alta, baja y otra alta): el lote no decide su primer
+    commit y lo pregunta como la referencia, con sus cuatro procesos; EV sigue en el lote."""
+    repo, _ = _con_un_fichero(tmp_path, EV)
+    _escribir(repo, EV2, "id: x\n")
+    _commit(repo, "alta de EV2")
+    _git(repo, "rm", "-q", EV2)
+    _git(repo, "commit", "-q", "-m", "baja de EV2")
+    _escribir(repo, EV2, "id: x\n")
+    _commit(repo, "otra alta de EV2")
+    resultado, procesos = _procesos(repo)
+    assert resultado == modificaciones_en_historial_por_fichero(repo, D)
+    assert len(procesos) == 7 + 4
+    assert sum(1 for args in procesos if args[-1] == EV2) == 2  # su log y su hash-object
+
+
+def test_no_evaluable_en_un_proceso_cae_a_historial_evaluable(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Si el `rev-parse` de las dos preguntas falla, se pregunta como `historial_evaluable`."""
+    repo, esperado = _repo_con_hallazgos(tmp_path)
+    original = historial._git
+
+    def sin_el_rev_parse_doble(r: Path, *args: str) -> str | None:
+        if args[:3] == ("rev-parse", "--is-shallow-repository", "--show-toplevel"):
+            return None
+        return original(r, *args)
+
+    monkeypatch.setattr(historial, "_git", sin_el_rev_parse_doble)
+    llamadas: list[Path] = []
+    evaluable = historial.historial_evaluable
+
+    def contar(r: Path) -> str | None:
+        llamadas.append(r)
+        return evaluable(r)
+
+    monkeypatch.setattr(historial, "historial_evaluable", contar)
+    assert modificaciones_en_historial(repo, D) == esperado
+    assert llamadas == [repo]
+
+
+@pytest.mark.parametrize("que_falla", ["--full-history", "--topo-order"])
+def test_log_completo_o_grafo_que_fallan_caen_a_la_referencia_entera(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, que_falla: str
+) -> None:
+    repo, esperado = _repo_con_hallazgos(tmp_path)
+    original = historial._git
+
+    def falla(r: Path, *args: str) -> str | None:
+        return None if que_falla in args else original(r, *args)
+
+    monkeypatch.setattr(historial, "_git", falla)
+    referencia = _contar_la_referencia(monkeypatch)
+    assert modificaciones_en_historial(repo, D) == esperado
+    assert referencia.llamadas == [D]
+
+
+@pytest.mark.parametrize("respuesta", ["una linea menos", "una linea que no se entiende", "falla"])
+def test_cat_file_con_otra_respuesta_cae_a_la_referencia_entera(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, respuesta: str
+) -> None:
+    repo, esperado = _repo_con_hallazgos(tmp_path)
+    original = historial._git_con_entrada
+
+    def cat_file_raro(r: Path, entrada: bytes, *args: str) -> str | None:
+        salida = original(r, entrada, *args)
+        if args[0] != "cat-file" or salida is None:
+            return salida
+        lineas = salida.splitlines()
+        if respuesta == "una linea menos":
+            return "".join(f"{x}\n" for x in lineas[:-1])
+        if respuesta == "una linea que no se entiende":
+            return "".join(f"{x}\n" for x in ["?", *lineas[1:]])
+        return None
+
+    monkeypatch.setattr(historial, "_git_con_entrada", cat_file_raro)
+    referencia = _contar_la_referencia(monkeypatch)
+    assert modificaciones_en_historial(repo, D) == esperado
+    assert referencia.llamadas == [D]
+
+
+@pytest.mark.parametrize("respuesta", ["a medias", "falla"])
+def test_hash_object_que_falla_a_medias_pregunta_uno_a_uno(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, respuesta: str
+) -> None:
+    repo, esperado = _repo_con_hallazgos(tmp_path)
+    original = historial._git_con_entrada
+
+    def hash_object_roto(r: Path, entrada: bytes, *args: str) -> str | None:
+        salida = original(r, entrada, *args)
+        if args[0] != "hash-object" or salida is None:
+            return salida
+        return salida.splitlines()[0] + "\n" if respuesta == "a medias" else None
+
+    monkeypatch.setattr(historial, "_git_con_entrada", hash_object_roto)
+    resultado, procesos = _procesos(repo)
+    assert resultado == esperado
+    uno_a_uno = [args[-1] for args in procesos if "hash-object" in args and args[-2] == "--"]
+    assert uno_a_uno == [EV3, EV4]
+
+
+def test_blob_de_origen_ausente_da_lo_mismo_que_la_referencia_sin_el(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Si git no encuentra el blob del primer commit, la referencia no afirma nada de ese fichero
+    (`blob_origen` es None, ni en HEAD ni en el arbol); el lote, tampoco."""
+    repo, alta = _con_un_fichero(tmp_path, EV)
+    _escribir(repo, EV, "id: editado\n")
+    _commit(repo, "edita")
+    _escribir(repo, EV, "id: y en el arbol\n")
+    assert _ambas(repo) == [f"modificado desde {alta[:7]}: {EV}"]  # sin forzar nada
+    blob = historial._blob
+
+    def sin_el_del_alta(r: Path, revision: str, ruta: str) -> str | None:
+        return None if revision == alta else blob(r, revision, ruta)
+
+    monkeypatch.setattr(historial, "_blob", sin_el_del_alta)
+    original = historial._git_con_entrada
+
+    def cat_file_sin_el_del_alta(r: Path, entrada: bytes, *args: str) -> str | None:
+        salida = original(r, entrada, *args)
+        if args[0] != "cat-file" or salida is None:
+            return salida
+        nombres = entrada.decode("utf-8").splitlines()
+        return "".join(
+            f"{n} missing\n" if n.startswith(f"{alta}:") else f"{linea}\n"
+            for n, linea in zip(nombres, salida.splitlines(), strict=True)
+        )
+
+    monkeypatch.setattr(historial, "_git_con_entrada", cat_file_sin_el_del_alta)
+    assert _ambas(repo) == []
+
+
+# ------------------------------------------ F3: el lote frente a la referencia en el repo real
+
+DIRECTORIOS_PEQUENOS = (DIRECTORIO_MANIFIESTOS, DIRECTORIO_TRANSCRIPCIONES, DIRECTORIO_FOTOGRAMAS)
+
+
+@pytest.mark.parametrize("directorio", DIRECTORIOS_PEQUENOS)
+def test_el_lote_y_la_referencia_coinciden_en_el_repo_real(repo: Path, directorio: str) -> None:
+    """Cada `make check`, para siempre: la referencia y el lote sobre los tres directorios
+    pequenos del repo real (unos 325 procesos). Los cinco, con la evidencia y el feedback, en
+    `tests/contract/historial_real.py`."""
+    referencia = modificaciones_en_historial_por_fichero(repo, directorio)
+    if referencia is None:
+        assert not historial.hay_git(repo), "hay git pero la referencia no se pudo evaluar"
+        pytest.skip("sin git")
+    assert modificaciones_en_historial(repo, directorio) == referencia
