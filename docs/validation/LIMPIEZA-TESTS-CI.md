@@ -110,6 +110,45 @@ Pasando el comando por JSON a `.claude/hooks/guardia.py` (el de `main`), sin eje
 no se puede medir así es el clasificador de permisos de Claude Code: si negara alguno, lo lanza Aleks
 con «!», y el párrafo de RITUAL lo dice.
 
+El `make check` del commit de la fase 0 (`e684f652`): `3923 passed, 6 xfailed`; `DURACION de make
+check: 1241 s en total; por paso (s): test 1216, knowledge 22, …`; `PICO DE MEMORIA … 575 MiB`.
+
+## A · El test intermitente
+
+**El mecanismo, sin azar.** El fixture `base` de `tests/unit/test_guardia_falsos_positivos.py`, en
+Windows (el temporal de pytest lleva `AppData\`, que casa con el fragmento `data\\`), creaba la carpeta
+del repo inventado con `tempfile.mkdtemp(prefix="gfp-", dir=Path.home())`: 8 caracteres de
+`[a-z0-9_]` al azar (`Python312\Lib\tempfile.py:135` y `:140`). Ensayo en el árbol de la rama, deshecho
+después con `git checkout --`: con un nombre FORZADO, `gfp-forzadoxlsx`, el test
+`test_f2_cmp_con_un_fichero_protegido_se_niega_por_la_lectura` sale con `AssertionError: la carpeta
+limpia no lo es`, en el `assert` del propio fixture (`:101`), antes de llamar a la guardia; y la
+carpeta se queda en la del usuario, porque ese `assert` va antes del `try` que la borra.
+- **El fragmento** es «xlsx», de la lista `SENSIBLES` de la guardia (`.claude/hooks/guardia.py:4512`).
+- **Qué regla de la guardia lo caza**: ninguna regla que decida un comando. Con el `assert` quitado y
+  el mismo nombre forzado, el fichero entero da `48 passed, 6 xfailed`: los comandos de esos tests
+  no se niegan por el fragmento. Lo único que falla es el `assert` del fixture, que comprueba la
+  lista `SENSIBLES` de la guardia.
+- **El fallo real fue este.** En la carpeta del usuario sigue `C:/Users/USER/gfp-bfdxlsx2`, vacía,
+  con fecha del día del fallo que registra ACTIVAR-SESION-07.md: el sufijo aleatorio, «bfdxlsx2»,
+  contiene «xlsx». No se borra en esta rama (está fuera del repo); se dice para Aleks.
+
+**El arreglo** (P-G a.5, con dos cambios): `_carpeta_limpia()` crea `Path.home() /
+f"gfp-{os.getpid()}-{next(_CARPETAS)}"`, sin azar y solo con cifras, y sale el `import tempfile`.
+Primer cambio frente a P-G: si el nombre ya existe (una corrida cortada, un pid reutilizado), prueba
+el número siguiente en vez de fallar, que habría sido otro fallo intermitente. Segundo: lo cubre ya
+el «a.2, matiz» de la verificación (un sufijo que acabara en «data»), porque no queda ninguna letra.
+El `assert` del fixture se queda.
+
+**Los tests** (2 funciones nuevas en el mismo fichero):
+`test_la_carpeta_limpia_no_lleva_azar_ni_fragmento_sensible` (dos carpetas distintas, en la del
+usuario, con `gfp-\d+-\d+` y ningún fragmento) y `test_la_carpeta_limpia_salta_un_nombre_que_ya_existe`
+(con el contador parcheado a 10⁶ y esa carpeta ya creada, da la siguiente).
+
+**Cómo se vio rojo**: antes del arreglo, en el árbol de la rama, con `_carpeta_limpia` hecha con la
+creación de antes (`mkdtemp`), los dos fallan: `AssertionError: gfp-_yefiadc` y `AssertionError:
+gfp-vvn3r54v` (nombres con azar). Con el arreglo: el fichero entero, `50 passed, 6 xfailed`, y ninguna
+carpeta `gfp-*` nueva en la del usuario. ruff y mypy, en verde.
+
 ## Estado
 
-EN CURSO: fase 0 hecha, sin PARADA; siguen A a E.
+EN CURSO: fase 0 y A hechas; siguen B a E.
