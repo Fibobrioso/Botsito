@@ -24676,3 +24676,138 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 95 (2026-12-03).
+
+# Registro de cierre · `trabajo/validar-en-lote` (2026-12-05)
+
+- Orden de cierre de Aleks del 2026-12-05, junto a la revisión del consultor (en GitHub, sobre
+  `fix/validar-en-lote` en `a95f0524`), pegada en la conversación de la sesión. La skill `cerrar-rama`
+  no la puede cargar la sesión (`disable-model-invocation`): la sesión leyó su texto y siguió
+  `docs/runbooks/RITUAL.md`, como dice la propia skill para una orden pegada. La rama tenía 5 commits
+  sobre `main` (`1c336557`), y `git log --oneline main..HEAD` dio los 5, de `51c59c50` a `a95f0524`.
+  No hizo falta un commit para la fila de HOLDOUT del cierre: la del 2026-12-05 ya estaba en la rama.
+  Con este, 6 commits.
+- Tag: `stable/F40b-validar-en-lote`. El merge es
+  `git rev-parse "stable/F40b-validar-en-lote^{commit}"` (su sha queda en `Last Stable Commit`).
+- **La excepción al reparto**: esta rama de infraestructura va detrás de
+  `trabajo/f17-corrida-historial` sin dos de fidelidad de por medio, por decisión de Aleks del
+  2026-12-03. Es una excepción a `docs/plan/RUMBO-2026-11.md` §6 con su enmienda del 2026-11-24, que
+  supedita el reparto a ADR-0098 y ADR-0099 mientras no exista el ADR de Aleks de la salida C. Cómo
+  sigue el reparto lo dirá ese ADR.
+- **Lo hecho** (carril «Guardias y deuda»; VALIDAR-EN-LOTE.md): `modificaciones_en_historial`
+  (`src/botsito/comun/historial.py`) pide a git en lote, siete procesos por directorio en vez de cuatro
+  por fichero, con los mismos hallazgos que su referencia, `modificaciones_en_historial_por_fichero`
+  (el cuerpo de antes, que se queda como red). El lote cae a la referencia, entera o fichero a fichero,
+  en cada caso que no es inequívoco.
+  - La fase 0, con la lista «0.0 · Afirmaciones del consultor»: 13 afirmaciones; 12 CIERTAS (tres con
+    MATIZ: 2, 3 y 5) y la 13 medida: con git 2.55.0.windows.5, `git log -m` no simplifica la historia
+    (ve el alta de una rama descartada con `merge -s ours`), así que la premisa de P-C sobre `log -m`
+    era falsa. 0 FALSAS. La 0.0.13 se midió con un test en `tests/`: la guardia niega `git init` y
+    `merge -s` en un guion suelto.
+  - F1: la referencia y 36 casos sintéticos (27 funciones) con el hallazgo de la función de hoy; F2: el
+    lote y los tests de cada caída; F3: `tests/contract/historial_real.py`, que la corrida normal no
+    recoge, y la equivalencia de los tres directorios pequeños en cada `make check`; F4: tres
+    mutaciones en un clon; F5: el cronómetro. Tras el revisor, 42 funciones y 61 casos en
+    `tests/contract/test_historial_en_lote.py`.
+- **El criterio, escrito antes de medir, punto por punto**:
+  - (a) CUMPLE: la misma lista en los cinco directorios del historial real (hoy, vacía), y los 1.030
+    primeros commits que decide el lote, iguales a los de la referencia;
+  - (b) CUMPLE: los cinco tests de historial de `tests/contract/` y `tests/unit/test_historial_sin_git.py`,
+    sin editarlos, en verde con la referencia y con el lote;
+  - (c) CUMPLE: los 36 casos de F1, fijados con la función de hoy, pasan contra el lote sin cambiar
+    ningún hallazgo;
+  - (d) CUMPLE: las tres roturas del lote ponen en rojo 23, 17 y 4 tests;
+  - (e) CUMPLE: en tres rondas, el lote tarda 0,015, 0,016 y 0,015 de lo que tarda la referencia
+    (145,47 / 2,23 s; 158,95 / 2,54 s; 149,92 / 2,24 s);
+  - (f) CUMPLE: 7 procesos en cada uno de los cinco directorios; ningún fichero cae al camino fichero a
+    fichero.
+- **Los `make check`**, con sus condiciones:
+
+  | `make check` | Condiciones | knowledge (s) | test (s) | total (s) | pico (MiB) |
+  |---|---|---|---|---|---|
+  | el del revisor de `trabajo/xdist-make-check` (este HISTORIA) | otra rama | 129 | 1.399 | 1.532 | 582 |
+  | apertura (`51c59c50`) | con el auditor y las medidas de la 0.0 a la vez | 222 | 2.141 | 2.374 | 580 |
+  | fase 0 (`916c84f5`) | en reposo | 207 | 1.577 | 1.790 | 581 |
+  | F1 (`8b6ea3aa`), con la referencia | en reposo | 179 | 2.074 | 2.259 | 576 |
+  | F2-F5 (`b3d532a8`), con el lote | en reposo | 22 | 1.367 | 1.394 | 575 |
+  | entrega (`a95f0524`), con los arreglos del revisor | en reposo | 22 | 1.112 | 1.138 | 574 |
+
+- **Las tres mutaciones** (en `C:/cm/lote`, un `git worktree --detach` de `b3d532a8`, con su propio
+  `.venv`): no comparar el blob de HEAD con el del primer commit, 23 tests en rojo (5 de ellos de los
+  que ya existían); no hashear el árbol de trabajo, 17 (1 de los que ya existían); aceptar un fichero
+  con más de una creación, 4. En las tres cae la comparación con la referencia. Se hicieron sobre
+  `b3d532a8` y no se repitieron tras los arreglos del revisor.
+- **Las decisiones de P-C, una por una**: se sostienen `ls-files`, el `cat-file --batch-check` y el
+  `hash-object --stdin-paths` por la entrada estándar en bytes. Se apartó el lote en cuatro: las dos
+  preguntas de `historial_evaluable` en un solo `rev-parse` (cae a la función si la respuesta no es
+  la esperada); sin `ls-tree`, el blob de HEAD en el mismo `cat-file`; un segundo log con
+  `--full-history` y el grafo con sus fechas para decidir el primer commit solo si el resultado es el
+  mismo pode o no git con `-m` (P-C §3.1.2 daba un porqué falso en este git, y §3.1.5 no basta con un
+  git que pode); y sin el `not ruta.startswith('"')`, código muerto (una ruta entrecomillada no pasa
+  `_es_protegido`). Muchas rutas, con 90 ficheros y no 600 (200 tardaban 116 s). Lo que P-C daba por
+  cifras sin medir no se dio por medido.
+- **CI** (de Linux, por `fix/validar-en-lote`): run 47487754990 sobre `b3d532a8`, «1 failed, 3815
+  passed, 103 skipped in 326.15s»; run 47493766633 sobre `a95f0524`, «1 failed, 3825 passed, 103
+  skipped in 327.08s» (comprobado con un `gh run view` suelto al cerrar: `completed`, `failure`). En
+  los dos, el único fallo es el aceptado (`test_state_check_ok_on_real_repo`, por el nombre `fix/`). El
+  run de `main` de la base (47466824901), «3764 passed, 104 skipped in 391.38s».
+- **Revisor** (opus, una pasada, sobre `b3d532a8` con el informe estadiado; pegado en
+  VALIDAR-EN-LOTE.md con lo hecho por hallazgo): 0 bloquea, 5 importa y 4 menor (eje (a) 0, 0 y 2;
+  eje (b) 0, 5 y 2), todo arreglado en `a95f0524`. B1 y B3 eran dos caminos donde el lote no daba lo
+  mismo que la referencia: un objeto del alta que `cat-file` no encuentra (el lote callaba) y una ruta
+  con comodines de pathspec (el lote daba más); los dos se preguntan ahora uno a uno.
+- **La revisión del consultor**: se cierra. Leyó entero el código nuevo de `historial.py` y el
+  informe: 9 ficheros, ningún test que ya existía cambia, la referencia se conserva y el lote cae a
+  ella en cada caso que no es inequívoco, y los seis puntos del criterio se cumplen. Hallazgos del
+  consultor que el revisor no vio: ninguno; lección para el revisor: ninguna nueva.
+- **Las decisiones del consultor** sobre «Lo que no se pudo medir o decidir»: 1 y 2 (un alta en una
+  rama descartada con `merge -s ours` da «borrado o renombrado»; depende del git), se queda como está:
+  es un aviso de más, no una modificación que se escape, y el ritual no descarta ramas así; sin deuda.
+  3 y 12 (rutas que git entrecomilla, y rutas con `*`, `?` o `[`), un hueco de la función de siempre,
+  anterior a esta rama: entra como una línea de Technical Debt. 4, 5, 10, 13 y 14, se quedan en el
+  informe; sin deuda. 6, medir la 0.0.13 con un test en `tests/` vale, y es además el sintético que
+  pedía F1.
+- **La lectura del consultor**: el paso `knowledge` del `make check` baja de entre 179 y 222 s (179 con
+  la referencia en reposo, en F1; 222 en la apertura, con otras cosas corriendo) a 22 s; el `make
+  check` entero, en reposo, de 1.790 s en la fase 0 a 1.394 s con el lote; el paso test varía cientos
+  de segundos entre corridas en esta máquina y no se le atribuye ninguna cifra. La función en lote
+  tarda entre un 1,5 y un 1,6 % de lo que tarda la de antes sobre los cinco directorios.
+- **Para la rama de limpieza** (decisión del consultor, puntos 7 y 8): el docstring de
+  `modificaciones_preparadas` (`historial.py`) dice «para el hook pre-commit» y el hook no la usa; y
+  `tests/README.md` dice que `make check` ejecuta todo, y `tests/contract/historial_real.py` queda
+  fuera a propósito.
+- **El uso semanal del plan** (dato de Aleks): 78 % a las 19:52 del 2026-12-04, al abrir, antes del
+  cierre de F40a; y 89 % a las 08:42 del 2026-12-05, al entregar (incluye el diagnóstico
+  NOCHE-2026-12-05, corrido después de la entrega).
+- **Next Action:** no cambia. **Hoja de ruta:** no cambia.
+- **PROJECT_STATE, Technical Debt:** sale la línea de `knowledge validate` y el historial de git
+  (PAGADA; su bloque, abajo) y entra la del hueco de `modificaciones_en_historial` con las rutas
+  entrecomilladas y los comodines. 24.284 bytes en este commit.
+- **Commits de la rama** (6):
+  - `51c59c50` la apertura (encargo, contrato, Archivo 96 y la fila de HOLDOUT del 2026-12-04);
+  - `916c84f5` la fase 0 (0.0, el auditor, la 0.0.13 medida en un test y la fila del 2026-12-05);
+  - `8b6ea3aa` F1, la referencia y los sintéticos, sin cambiar ningún comportamiento;
+  - `b3d532a8` F2, F3 y F5: el lote, `historial_real.py` y el cronómetro;
+  - `a95f0524` la CI, el revisor y sus hallazgos arreglados; lista para revisión;
+  - y este, `chore(cierre)`: sale el contrato; entran este registro, el bloque de la deuda pagada, la
+    fila de ERRORES-RECURRENTES y la deuda nueva de PROJECT_STATE.
+- **Filas de HOLDOUT-EXPOSICIONES de la rama** (dos): la del 2026-12-04 (escrita a las 21:40, antes del
+  primer `make check`: cada `make check` calienta con el M1 de marzo y de junio, por recuento, y los
+  tests y las funciones de historial sobre el repo real leen lo mismo que el paso `knowledge`); y la
+  del 2026-12-05 (escrita el 2026-12-04 a las 22:34, antes del `make check` de la fase 0, que pasó de
+  la medianoche; con el clon de F4 y el cronómetro).
+
+# Technical Debt PAGADA · sale de PROJECT_STATE.md en trabajo/validar-en-lote (2026-12-05)
+
+La paga el lote de `modificaciones_en_historial` (`src/botsito/comun/historial.py`, commit `b3d532a8`),
+con sus tests en `tests/contract/test_historial_en_lote.py` y las medidas de F3 y F5 de
+VALIDAR-EN-LOTE.md: siete procesos por directorio en vez de cuatro por fichero, los mismos hallazgos y
+los mismos 1.030 primeros commits que la referencia, el lote en un 1,5-1,6 % del tiempo de la
+referencia, y el paso `knowledge` del `make check` de entre 179 y 222 s a 22 s. Condición (a), PAGADA.
+Por orden de cierre de Aleks del 2026-12-05 (punto 3). Su texto literal en «Technical Debt»:
+
+- `knowledge validate` recorre el historial de git en cada llamada (el paso `knowledge` y la fixture): perfilarlo, sin medir en esta rama (XDIST-MAKE-CHECK.md).
+
+Decisión del consultor, en la misma orden: lo que queda fuera del lote (libros, retirados, meses
+reservados, anclas y trailers, unas decenas de procesos, y la validación que
+`test_citas_supersedidas.py` lanza por su cuenta) no se abre como deuda; si un día pesa, se mide en
+su rama.
