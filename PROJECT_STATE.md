@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/validar-en-lote
+main
 
 ## Current Feature
-trabajo/validar-en-lote EN CURSO (carril de guardias y deuda; excepción a RUMBO-2026-11.md §6 por decisión de Aleks del 2026-12-03): modificaciones_en_historial pide a git en lote, con los mismos hallazgos que la referencia fichero a fichero, y se mide cuánto acorta make check. Encargo docs/encargos/trabajo-validar-en-lote.md; informe docs/validation/VALIDAR-EN-LOTE.md.
+Ninguna abierta: trabajo/validar-en-lote cerrada en main (stable/F40b-validar-en-lote). Lo siguiente, en la Next Action (F).
 
 ## Stable Main State
-2d56826c · merge de `trabajo/f17-corrida-historial` (tag `stable/F40a-f17-corrida-historial`), sobre `stable/F39z-xdist-make-check` (58c29738). Informe docs/validation/F17-CORRIDA-HISTORIAL.md; el registro del cierre, al final de HISTORIA.
+a39c4396 · merge de `trabajo/validar-en-lote` (tag `stable/F40b-validar-en-lote`), sobre `stable/F40a-f17-corrida-historial` (2d56826c). Informe docs/validation/VALIDAR-EN-LOTE.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-2d56826c · merge trabajo/f17-corrida-historial: el historial de ticks de FTMO cubre los cuatro meses de construcción; congelados con su manifiesto · tag stable/F40a-f17-corrida-historial
+a39c4396 · merge trabajo/validar-en-lote: modificaciones_en_historial pide a git en lote, con los mismos hallazgos; el paso knowledge de make check, de unos 200 s a 22 s · tag stable/F40b-validar-en-lote
 
 ## Tests Currently Passing
 2308 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
