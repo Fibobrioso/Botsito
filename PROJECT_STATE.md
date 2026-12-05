@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/limpieza-tests-ci
 
 ## Current Feature
-Ninguna abierta: trabajo/validar-en-lote cerrada en main (stable/F40b-validar-en-lote). Lo siguiente, en la Next Action (F).
+trabajo/limpieza-tests-ci EN CURSO (carril de guardias y deuda; excepción a RUMBO-2026-11.md §6 por decisión de Aleks del 2026-12-05): el test intermitente, el paso de ffmpeg de la CI, los tests sensibles al reloj y los README y HANDOFF desfasados, cada arreglo con su test. Encargo docs/encargos/trabajo-limpieza-tests-ci.md; informe docs/validation/LIMPIEZA-TESTS-CI.md.
 
 ## Stable Main State
 a39c4396 · merge de `trabajo/validar-en-lote` (tag `stable/F40b-validar-en-lote`), sobre `stable/F40a-f17-corrida-historial` (2d56826c). Informe docs/validation/VALIDAR-EN-LOTE.md; el registro del cierre, al final de HISTORIA.
@@ -170,8 +170,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 96 (2026-12-04).
+— ninguna desde el Archivo 97 (2026-12-05).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 96 (2026-12-04).
+— ninguna desde el Archivo 97 (2026-12-05).
