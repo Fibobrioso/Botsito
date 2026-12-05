@@ -12,8 +12,9 @@ esa guardia, y lo que solo se usa en algunas tareas vive en `docs/runbooks/` con
 1. `PROJECT_STATE.md`: el presente, y manda sobre cualquier otro documento. La historia vive en
    `docs/state/HISTORIA.md`: se lee solo si la tarea la necesita.
 2. `docs/plan/features/<Current Feature>.md`, si hay funcionalidad abierta.
-3. `docs/HANDOFF.md` (contexto humano de la ultima sesion; si contradice a `PROJECT_STATE.md`, manda
-   `PROJECT_STATE.md`).
+3. `docs/HANDOFF.md`: un archivo congelado de las primeras semanas (hasta el 2026-09-21), que ya no
+   se actualiza; se lee solo si la tarea necesita ese contexto, y si contradice a
+   `PROJECT_STATE.md`, manda `PROJECT_STATE.md`.
 4. `make check > make-check.log 2>&1`.
 
 Si `Current Feature` esta en WAITING_FOR_USER_VALIDATION, se pregunta antes de avanzar.

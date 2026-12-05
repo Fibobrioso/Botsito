@@ -18,6 +18,10 @@ import pytest
 
 RAIZ = Path(__file__).resolve().parents[2]
 HOOK = RAIZ / ".claude" / "hooks" / "estado_sesion.py"
+# El tope de `test_nunca_bloquea_y_es_rapido`: 5 s (era 2; decision del consultor en
+# trabajo/limpieza-tests-ci, C), por debajo del `timeout` con que Claude Code corta el hook
+# (`.claude/settings.json`, 10 s), que fija `test_el_tope_es_menor_que_el_timeout_del_hook`.
+TOPE_SEGUNDOS = 5
 
 
 @pytest.fixture(scope="module")
@@ -220,12 +224,27 @@ def test_nunca_bloquea_y_es_rapido(tmp_path: Path) -> None:
     segundos = time.perf_counter() - inicio
     assert r.returncode == 0, r.stderr
     assert r.stdout.strip().splitlines()[-1] == "Para retomar: skill retomar-rama"
-    assert segundos < 2, segundos
+    assert segundos < TOPE_SEGUNDOS, segundos
     # fuera de un repositorio, o con la raiz rota: una linea, y sale con 0
     for raiz in (tmp_path, tmp_path / "no-existe"):
         r = _hook({"CLAUDE_PROJECT_DIR": str(raiz)})
         assert r.returncode == 0, r.stderr
         assert r.stdout.strip(), r.stderr
+
+
+def test_el_tope_es_menor_que_el_timeout_del_hook() -> None:
+    """Si el tope del test llegara al `timeout` del hook en `.claude/settings.json`, el test daria
+    por bueno un hook que Claude Code ya habria cortado (trabajo/limpieza-tests-ci, C)."""
+    ajustes = json.loads((RAIZ / ".claude" / "settings.json").read_text(encoding="utf-8"))
+    timeouts = [
+        h["timeout"]
+        for bloque in ajustes["hooks"]["SessionStart"]
+        for h in bloque["hooks"]
+        if "estado_sesion.py" in h["command"]
+    ]
+    assert len(timeouts) == 1, timeouts
+    assert isinstance(timeouts[0], int | float), timeouts
+    assert timeouts[0] > TOPE_SEGUNDOS, (TOPE_SEGUNDOS, timeouts[0])
 
 
 def test_si_la_guardia_no_se_puede_importar_no_se_lee_nada(

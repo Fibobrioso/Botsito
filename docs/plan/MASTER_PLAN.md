@@ -207,9 +207,9 @@ se cierra: se aplica en la rama, se anade al informe una fila fechada en su tabl
 el informe vuelve a `WAITING_FOR_USER_VALIDATION`. Ha pasado dos veces (F11, once puntos tras el
 informe; F12, 57 hallazgos), asi que es la regla y no la excepcion. Tras el merge y antes de (3),
 `state check` falla a proposito (rama declarada
-y cambios sin tag): no es un error del ritual. `docs/HANDOFF.md` se actualiza DENTRO de la rama,
-antes del merge (citando el tag `stable/F##` futuro, no el SHA): en `main`, tras el tag, solo
-puede cambiar `PROJECT_STATE.md`; un commit `docs(handoff)` en `main` pone `state check` y la CI
+y cambios sin tag): no es un error del ritual. `docs/HANDOFF.md` es un archivo congelado desde el
+2026-09-21 y ya no se actualiza en cada rama (`trabajo/limpieza-tests-ci`). En `main`, tras el tag,
+solo puede cambiar `PROJECT_STATE.md`; un commit `docs(handoff)` en `main` pone `state check` y la CI
 en rojo (paso con F04 3b754f1 y F05 f452e6f, revertido). El run de CI que se anota es el del
 `docs(state)` (el merge se pushea junto y no tiene run propio). Una rama de auditoria global (sin
 numero F) sigue el mismo ritual con tag `stable/F##-auditoria-N` (F## = ultima funcionalidad) y

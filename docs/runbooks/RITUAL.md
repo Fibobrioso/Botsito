@@ -360,6 +360,30 @@ sea que **el push no llegó**.
 → **Puerta:** `"status": "completed"` con `"conclusion": "success"`. La CI que cuenta es la del
 `docs(state)`, que es `HEAD`, no la del merge.
 
+**Si un run de la CI no registra ningún paso en diez minutos, o falla en el paso de ffmpeg**
+(`trabajo/limpieza-tests-ci`). Vale para el run de `main` y para el de `fix/<rama>`. Si `gh run view
+<run> -v` (sin `-v`, un run en marcha no enseña sus pasos) lo enseña `queued` o `in_progress` diez
+minutos después de empujar, sin ningún paso del job empezado, no es un resultado, y no se espera a que
+lo cancele el límite del job (20 minutos, `.github/workflows/ci.yml`): se cancela con `gh run cancel
+<run>` y, en otra llamada, se relanza con `gh run rerun <run>`; después se sigue como arriba, con una
+consulta suelta cada vez. Es el mismo criterio que el de la CI de `fix/<rama>` en «Antes del merge: la
+CI de Linux» (un run cancelado antes de `make check` no es un resultado y se relanza), aplicado a
+`main` y sin esperar al límite. Un run que no registra ningún paso es un runner que no arrancó, y eso
+no lo arregla el límite del paso de ffmpeg: lo cubre solo este párrafo. Desde esa rama, el paso de
+ffmpeg tiene límite propio y reintentos (`ci.yml`), así que un `apt` colgado ya no deja el job
+cancelado a los veinte minutos: lo hace FALLAR en ese paso, antes de `make check`, tras sus tres
+intentos o al vencer el límite del paso. Ese fallo tampoco es un resultado, y se trata como el run
+cancelado: se relanza una vez con `gh run rerun <run>`; si vuelve a fallar en el paso de ffmpeg, no se
+relanza más: se para y se lleva su log (`gh run view <run> --log-failed`) al consultor. No es
+«cualquier otro fallo» de la puerta de `fix/<rama>` ni una CI roja de las de abajo, que son las de
+`make check`. La guardia deja sueltos `gh run cancel`, `gh run rerun` y `gh run view <run> -v`
+(medido el 2026-12-05 en `trabajo/limpieza-tests-ci`); si el clasificador negara alguno, lo lanza
+Aleks con «!». La CI que cuenta sigue siendo la del commit de estado (`HEAD`), y su veredicto es el
+del intento relanzado. Qué run se canceló o se relanzó, a qué minuto y por qué se dice en el informe
+de la rama si era el de `fix/<rama>`, y en el mensaje final del cierre si era el de `main`: el registro
+del cierre ya entró con el merge, y tras el tag en `main` solo puede cambiar `PROJECT_STATE.md`
+(«Antes del merge: el contrato sale de la rama»).
+
 ```
 git branch -d trabajo/<rama>
 ```

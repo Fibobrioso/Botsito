@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import ast
 import importlib.util
+import itertools
 import os
 import re
 import shutil
@@ -37,7 +38,6 @@ import socket
 import stat
 import subprocess
 import sys
-import tempfile
 import time
 from collections.abc import Iterator
 from pathlib import Path
@@ -97,12 +97,78 @@ def base(g: ModuleType, tmp_path: Path) -> Iterator[Path]:
     if not any(s in str(tmp_path).lower() for s in g.SENSIBLES):
         yield tmp_path
         return
-    limpia = Path(tempfile.mkdtemp(prefix="gfp-", dir=Path.home()))
+    limpia = _carpeta_limpia()
     assert not any(s in str(limpia).lower() for s in g.SENSIBLES), "la carpeta limpia no lo es"
     try:
         yield limpia
     finally:
         _borrar(limpia)
+
+
+_CARPETAS = itertools.count()
+
+
+def _carpeta_limpia() -> Path:
+    """Una carpeta nueva en la del usuario con un nombre SIN azar, `gfp-<pid>-<n>`
+    (`trabajo/limpieza-tests-ci`, A). Antes salía de `tempfile.mkdtemp`, cuyos 8 caracteres de
+    `[a-z0-9_]` alguna vez formaban un fragmento de `SENSIBLES` («xlsx»), y el `assert` de `base`
+    fallaba. El pid y el contador solo llevan cifras; si el nombre ya existe (una corrida cortada,
+    un pid reutilizado), se prueba el número siguiente."""
+    while True:
+        limpia = Path.home() / f"gfp-{os.getpid()}-{next(_CARPETAS)}"
+        try:
+            limpia.mkdir()
+        except FileExistsError:
+            continue
+        return limpia
+
+
+def test_la_carpeta_limpia_no_lleva_azar_ni_fragmento_sensible(g: ModuleType) -> None:
+    """El nombre de la carpeta limpia no sale de `mkdtemp`: sus 8 caracteres de `[a-z0-9_]` alguna
+    vez forman un fragmento de `SENSIBLES` («xlsx»), y entonces el `assert` de `base` falla antes de
+    su `try` y la carpeta se queda (así quedó `gfp-bfdxlsx2`, del fallo que registra
+    ACTIVAR-SESION-07.md). Con el pid y un contador, el nombre solo lleva cifras."""
+    carpetas = [_carpeta_limpia(), _carpeta_limpia()]
+    try:
+        assert carpetas[0] != carpetas[1]
+        for carpeta in carpetas:
+            assert carpeta.is_dir() and carpeta.parent == Path.home(), carpeta
+            assert re.fullmatch(r"gfp-\d+-\d+", carpeta.name), carpeta.name
+            assert not any(s in str(carpeta).lower() for s in g.SENSIBLES), carpeta
+    finally:
+        for carpeta in carpetas:
+            _borrar(carpeta)
+
+
+def test_base_usa_la_carpeta_limpia_si_el_temporal_lleva_un_fragmento(
+    g: ModuleType, base: Path, tmp_path: Path
+) -> None:
+    """`base` no vuelve a `mkdtemp` (revisor de trabajo/limpieza-tests-ci, b3): si el temporal de
+    pytest lleva un fragmento de `SENSIBLES` (en Windows, `AppData\\`), la carpeta del repo
+    inventado es la de `_carpeta_limpia`, `gfp-<pid>-<n>` en la del usuario; si no lo lleva, el
+    propio temporal."""
+    if any(s in str(tmp_path).lower() for s in g.SENSIBLES):
+        assert base.parent == Path.home(), base
+        assert re.fullmatch(r"gfp-\d+-\d+", base.name), base.name
+    else:
+        assert base == tmp_path
+
+
+def test_la_carpeta_limpia_salta_un_nombre_que_ya_existe(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Si una corrida anterior dejó `gfp-<pid>-<n>` (un proceso cortado, un pid reutilizado), la
+    siguiente no falla ni la reutiliza: prueba el número siguiente."""
+    inicio = 10**6
+    monkeypatch.setattr(sys.modules[__name__], "_CARPETAS", itertools.count(inicio))
+    ocupada = Path.home() / f"gfp-{os.getpid()}-{inicio}"
+    ocupada.mkdir()
+    try:
+        nueva = _carpeta_limpia()
+        try:
+            assert nueva.name == f"gfp-{os.getpid()}-{inicio + 1}", nueva.name
+        finally:
+            _borrar(nueva)
+    finally:
+        _borrar(ocupada)
 
 
 def _borrar(carpeta: Path) -> None:

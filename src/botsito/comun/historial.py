@@ -516,7 +516,9 @@ def _violacion_de_un_fichero(repo: Path, ruta: str) -> str | None:
 def modificaciones_preparadas(
     repo: Path, directorio: str = DIRECTORIO_EVIDENCIA
 ) -> list[str] | None:
-    """Cambios en el indice que tocan ficheros protegidos (para el hook pre-commit)."""
+    """Cambios en el indice que tocan ficheros protegidos. La llaman los tests de historial
+    (`tests/contract/test_*_history.py`); el hook pre-commit no la usa: comprueba lo estadiado con
+    `git diff --cached` y `awk` (`scripts/git-hooks/pre-commit`)."""
     salida = _git(repo, "diff", "--cached", "--name-status", "--", directorio)
     if salida is None:
         return None

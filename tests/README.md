@@ -15,3 +15,6 @@
   (`MotorFalso`).
 
 `tests/` es un paquete (mypy strict lo cubre). `make check` ejecuta todo; `PYTHONHASHSEED=0`.
+La excepcion, a proposito: `tests/contract/historial_real.py` no empieza por `test_` y pytest no lo
+recoge (son las medidas largas de `trabajo/validar-en-lote` sobre el historial real de git); se
+lanza a mano con `uv run pytest tests/contract/historial_real.py -s`.

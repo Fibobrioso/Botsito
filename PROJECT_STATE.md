@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/limpieza-tests-ci
 
 ## Current Feature
-Ninguna abierta: trabajo/validar-en-lote cerrada en main (stable/F40b-validar-en-lote). Lo siguiente, en la Next Action (F).
+trabajo/limpieza-tests-ci EN CURSO (carril de guardias y deuda; excepción a RUMBO-2026-11.md §6 por decisión de Aleks del 2026-12-05): el test intermitente, el paso de ffmpeg de la CI, los tests sensibles al reloj y los README y HANDOFF desfasados, cada arreglo con su test. Encargo docs/encargos/trabajo-limpieza-tests-ci.md; informe docs/validation/LIMPIEZA-TESTS-CI.md.
 
 ## Stable Main State
 a39c4396 · merge de `trabajo/validar-en-lote` (tag `stable/F40b-validar-en-lote`), sobre `stable/F40a-f17-corrida-historial` (2d56826c). Informe docs/validation/VALIDAR-EN-LOTE.md; el registro del cierre, al final de HISTORIA.
@@ -16,7 +16,7 @@ a39c4396 · merge de `trabajo/validar-en-lote` (tag `stable/F40b-validar-en-lote
 a39c4396 · merge trabajo/validar-en-lote: modificaciones_en_historial pide a git en lote, con los mismos hallazgos; el paso knowledge de make check, de unos 200 s a 22 s · tag stable/F40b-validar-en-lote
 
 ## Tests Currently Passing
-2308 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2317 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 
@@ -146,16 +146,15 @@ Una linea por deuda ABIERTA; texto entero y criterio de salida: `docs/state/READ
 - El sesgo de 20 sesiones de enero con menos de 60 H4 cargadas depende del arranque (ACTIVAR-SESION-07.md F1.3).
 - El texto del sesgo del visor no tiene test (revisor de trabajo/activar-sesion-07, b7).
 - Los guiones de los anexos no pasan por lint en make check.
-- test_guardia_falsos_positivos falla a veces por el nombre aleatorio de una carpeta temporal.
 - b1: la lámina calla la segunda causa de tope si también se cumple (0 casos en la 7b; LAMINAS-7B.md F2).
 - motor laminas da LaminaError si RN-004 abre escenario en el cierre en que RN-016 o RN-001 dispararon por los intentos (0 casos en la 7a y la 7b; LAMINAS-7B.md F2).
-- La CI de Linux se cuelga a veces instalando ffmpeg (dos veces: trabajo/laminas y trabajo/laminas-sesion-7b): cachearlo o ponerle límite al paso.
 - No existe el comando que mida F26 sobre una partición: la puerta protege solo `kit kappa --incluir-holdout`, y el arnés y la ingesta excluyen lo oculto. Dueño: la rama del comando de medida, que nace abriendo una sola partición (ADR-0096 §4).
 - El libro de septiembre no está en libros.yaml: no se lee, ni por la puerta, sin su declaración (ADR-0039). Dueño: la rama que vaya a leer septiembre.
 - El día quemado de holdout-2 no está en retirados.yaml (lo excluyen HOLDOUT-EXPOSICIONES, «Lo que esto obliga», 4, y PREREGISTRO.md) y casos_medidos lo cuenta. Dueño: la rama que dé uso a holdout-2 lo retira antes (ADR-0096 §2).
 - Tests que no miran el estado en los días sin ticks (`test_sello_respaldo`; ACTIVAR-SESION-08.md, F2). Dueño: la rama que vuelva a tocar el respaldo M1 o test_sello_respaldo.
-- ExportarTicksFTMO.mq5 pide la M1 con CopyRates una vez, sin reintento ni error en el control; el runbook F17-HISTORIAL.md no avisa de «Max bars in chart» (F17-CORRIDA-HISTORIAL.md, PARADA 1).
+- ExportarTicksFTMO.mq5 pide la M1 con CopyRates una vez, sin reintento ni error en el control (F17-CORRIDA-HISTORIAL.md, PARADA 1).
 - `modificaciones_en_historial` no vigila las rutas que git entrecomilla ni decide bien las que llevan *, ? o [ (VALIDAR-EN-LOTE.md, «Lo que no se pudo medir o decidir», 3 y 12).
+- Restos desfasados que trabajo/limpieza-tests-ci no tocó: MASTER_PLAN §F, tres README de mql5/, F17-HISTORIAL.md, tres skip que ya no pueden saltar y dos notas de XDIST-MAKE-CHECK.md (LIMPIEZA-TESTS-CI.md, «Lo que no se pudo medir o decidir»).
 
 ## Reglas vivas
 Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de los manifiestos, el LF y UTF-8, Decisions and Rationale y Known Issues: `docs/runbooks/DECISIONES-DE-PROCESO.md`, en sus secciones del mismo nombre.
@@ -170,8 +169,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 96 (2026-12-04).
+— ninguna desde el Archivo 97 (2026-12-05).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 96 (2026-12-04).
+— ninguna desde el Archivo 97 (2026-12-05).

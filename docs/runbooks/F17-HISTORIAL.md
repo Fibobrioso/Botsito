@@ -44,12 +44,20 @@ que decir **0 errors, 0 warnings**. El `.ex5` no entra en git (`.gitignore`).
 
 1. **Cualquier día y hora**: no hace falta el mercado abierto, porque no opera. Mejor sin otros
    scripts corriendo.
-2. **Un gráfico de EURUSD**, como en `DEMO-FTMO.md` («Cada vez», paso 3).
+2. **Un gráfico de EURUSD**, como en `DEMO-FTMO.md` («Cada vez», paso 3). Antes, **«Max bars in
+   chart» en «Unlimited»** (Tools → Options → Charts): si tiene otro valor, cámbialo, **cierra
+   MetaTrader y vuelve a abrirlo** (el ajuste solo se aplica al reiniciar) y espera la conexión en
+   verde. Con 100000, el exportador no recibió la M1 de abril: `dia_*_m1` = -1 en los 30 días
+   (`F17-CORRIDA-HISTORIAL.md`, PARADA 1 y 0.a).
 3. **Lanzarlo** desde **Ver → Navegador → Scripts → Botsito**, arrastrando **ExportarTicksFTMO**
    encima del gráfico. En la ventana de entradas pon **un mes entero cada vez**: `InpDesde`
    `2026.01.01` e `InpHasta` `2026.01.31`; después abril (`2026.04.01` a `2026.04.30`), julio
    (`2026.07.01` a `2026.07.31`) y agosto (`2026.08.01` a `2026.08.31`). Un mes a medias no cubre:
-   el criterio cuenta todos sus laborables.
+   el criterio cuenta todos sus laborables. **La ventana de entradas trae fechas ya puestas**, que no
+   son por fuerza las del mes que toca (la primera vez, las de abril, que son las del script:
+   `tools/mql5/ExportarTicksFTMO.mq5`:42-43): cámbialas y comprueba las dos casillas antes de pulsar
+   OK. Por eso abril salió primero en `trabajo/f17-corrida-historial`, y un enero con la fecha final
+   mal puesta lo negó el propio exportador sin pedir nada (`F17-CORRIDA-HISTORIAL.md`, F2).
 4. **Esperar** a la ventana **«ExportarTicksFTMO: terminado»**. Si sale otra cosa (no es DEMO, un día
    de otro mes), no se ha pedido nada: díselo a la sesión.
 
