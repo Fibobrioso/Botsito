@@ -27,6 +27,185 @@ Esta rama no mira material: ningún fotograma, ninguna transcripción, ningún l
 - `git branch --list` → solo `main`; `git ls-remote --heads origin` → solo `refs/heads/main`.
 - `wc -c PROJECT_STATE.md` en `main` → 24005.
 
+## La apertura y la línea base
+
+Commit `51c59c50` (`chore(rama): abre trabajo/validar-en-lote …`): el encargo, el contrato, el
+Archivo 96, PROJECT_STATE apuntando a la rama, este informe y la fila de HOLDOUT-EXPOSICIONES del
+2026-12-04. Antes del `make check`: `uv run botsito state check` en verde,
+`uv run python scripts/contrato_rama.py` con `CONTRATO:` y `G2:` en verde, y
+`uv run botsito knowledge validate` sin `ERROR` (log en la carpeta de trabajo de la sesión).
+
+**La línea base** es el `make-check.log` de la apertura (lanzado a las 21:47, reloj de la máquina):
+
+    3862 passed, 6 xfailed in 2138.53s (0:35:38)
+    SELLO: make check en verde sobre el arbol 910ac2317b9c030bf1e34832f580b1b7175393e7
+    DURACION de make check: 2374 s en total; por paso (s): test 2141, knowledge 222, types 2, state 2, lint 1, contracts 1, sellar 1, contrato 1, config 1, desellar 1
+    PICO DE MEMORIA de make check: 580 MiB en `test` (suma de sus procesos, memoria comprometida, Windows; el mayor proceso, 556 MiB)
+
+Paso `knowledge` 222 s, paso `test` 2.141 s, total 2.374 s, pico 580 MiB. **No es una medida en
+reposo**: mientras corría trabajaban a la vez el subagente `auditor-encargo` y las medidas de solo
+lectura de la 0.0 (git de lectura y tres guiones pequeños). Por eso sale más larga que el último
+desglose que cita el encargo (129 s, 1.399 s y 1.532 s, del `make check` del revisor de
+`trabajo/xdist-make-check`, `docs/state/HISTORIA.md`). La comparación de F5 se hace contra esta línea
+base y contra aquel desglose, y dice en qué condiciones corrió cada uno. No son puerta.
+
+## Fase 0
+
+P-C.md se leyó entero antes de empezar (935 líneas, en dos lecturas): sus §1 a §5 y «Lo que solo se
+sabrá midiendo». Es una propuesta sin ejecutar: nada de lo que dice de git se da aquí por medido
+hasta que esta rama lo mide.
+
+### 0.0 · Afirmaciones del consultor
+
+| # | Afirmación | Veredicto | Evidencia (medida en esta sesión) |
+|---|---|---|---|
+| 1 | La base | CIERTA | «La base, comprobada al abrir», arriba: `main` = `origin/main` = 1c336557; el tag F40a sobre 2d56826c = `main^1`, en origin; la CI de `main` `completed`/`success`; ninguna otra rama. |
+| 2 | Cuatro procesos por protegido rastreado e intacto, más cuatro fijos por directorio | CIERTA (con el matiz del auditor) | Leído en `src/botsito/comun/historial.py:211-253` y MEDIDO con un espía de `subprocess.run` sobre la función de hoy en el repo real: `data/manifests` 84 = 4 + 4·20 (`rev-parse` 42, `log` 21, `ls-files` 1, `hash-object` 20); `knowledge/corpus/transcripciones` 124 = 4 + 4·30; `knowledge/corpus/fotogramas` 96 = 4 + 4·23. Matiz: son cuatro si el fichero además existe en el árbol de trabajo, y tres si falta o está modificado en HEAD. El bucle recorre lo que el log ve añadido y está rastreado. |
+| 3 | Solo la llama `Historial.modificaciones`, cinco veces; `scripts/` no; ningún test parchea `_git`, cuenta procesos ni enumera las funciones públicas | CIERTA (matiz: cinco si las fases anteriores pasan) | Grep: en `src/` solo `src/botsito/validation/knowledge.py:276-278`; las cinco llamadas en `:757`, `:868`, `:920`, `:947` y `:976` (antes hay retornos tempranos, `:765-766`, si la evidencia no es evaluable). En `scripts/`, ninguna (tampoco en `scripts/git-hooks/`). En `tests/`, ningún `setattr` ni `mock.patch` sobre `historial`, ningún `call_count`, ningún `dir(historial)` ni `__all__` del módulo. |
+| 4 | 1.030 protegidos (753, 204, 20, 30, 23) | CIERTA | `git ls-files -z` de las cinco rutas, literales, con el criterio de `_es_protegido`: `knowledge/evidence` 756 rastreados y 753 protegidos; `knowledge/feedback` 205 / 204; `data/manifests` 21 / 20; `knowledge/corpus/transcripciones` 30 / 30; `knowledge/corpus/fotogramas` 23 / 23. Total, 1.030. |
+| 5 | La validación entera corre tres veces en un `make check`, y cinco tests de `tests/contract/` llaman a la función por su cuenta | CIERTA (matiz del auditor) | `Makefile:59-60` y `:82` (paso `knowledge`); `tests/conftest.py:58-74` (`validacion_del_repo`, de sesión); `tests/unit/test_citas_supersedidas.py:246-256` (`knowledge.validar(repo)` sin compartir: corta en G1, `knowledge.py:1073-1079`, pero después de las cinco llamadas de historial). Los cinco: `test_evidence_history.py:136-141`, `test_feedback_history.py:169-175`, `test_data_manifest_history.py:65-70`, `test_transcripcion_history.py:52-57` y `test_fotogramas_history.py:52-57`. |
+| 6 | El hook `pre-commit` no usa `comun/historial.py`; `modificaciones_preparadas` solo la llaman los tests | CIERTA | `scripts/git-hooks/pre-commit:62` (`git diff --cached --name-status` y `awk`); ninguna mención a `historial` ni a `botsito` salvo el sello. `modificaciones_preparadas` solo aparece en los cinco `test_*_history.py`. El auditor anota que su docstring (`historial.py:259`) dice «para el hook pre-commit», y ya no es verdad; esta rama no lo toca (para el consultor, abajo). |
+| 7 | `test_historial_sin_git.py` prohíbe importar en `validation/` funciones de `comun.historial` fuera de `Historial`; las constantes sí se importan | CIERTA | `tests/unit/test_historial_sin_git.py:215-249`: decide qué es constante por `name.isupper()` (`:230`), y prohíbe también el módulo entero y `subprocess`. |
+| 8 | La CI clona con `fetch-depth: 0`; un clon superficial da «no evaluable» | CIERTA | `.github/workflows/ci.yml:22`; `historial.py:139-141` y `:211-212`; `test_feedback_history.py:132-152`. |
+| 9 | `.gitattributes` con `* text=auto eol=lf`; el `core.autocrlf` de la máquina | CIERTA | `.gitattributes`, segunda línea. `git config --show-origin --get-all core.autocrlf` → `file:C:/Program Files/Git/etc/gitconfig true` (sistema) y `file:.git/config false` (local). `git --version` → 2.55.0.windows.5. La guardia no negó la consulta. |
+| 10 | Ninguna ruta rastreada con espacios ni no ASCII en los cinco directorios | CIERTA | El mismo `git ls-files -z` de 0.0.4: en cada uno de los cinco, 0 rutas con espacio, con un carácter no ASCII, con `"` o con `\`. |
+| 11 | La hoja de ruta, en «Carril: guardias y deuda», no nombra este arreglo | CIERTA | `docs/plan/HOJA-DE-RUTA.md`, desde `## Carril: guardias y deuda` hasta `## Carril: material reservado`: A.5 y G.1 a G.9. Ninguna nombra `knowledge validate`, el historial en lote ni `modificaciones_en_historial`. G.4 y G.2 hablan de la duración de `make check` y de `pytest-xdist`, no de esto. No hay nada que llevar a la orden de cierre. |
+| 12 | La guardia admite solo una lista cerrada de variables de entorno, y `BOTSITO_EQUIVALENCIA_REAL` no está; deja `uv run pytest tests/contract/historial_real.py -s`; pytest recoge el fichero por su ruta y no en la corrida normal | CIERTA (la recogida por ruta, medida en F3) | `.claude/hooks/guardia.py:3217-3230` (`NOMBRES_DE_ENTORNO`: `PYTHONUTF8`, `PYTHONIOENCODING`, `BOTSITO_ALLOW_MAIN`, `S`, `W`, `R`, `d` y `n`). La decisión de la guardia se midió pasando el comando por JSON a `.claude/hooks/guardia.py` (el de `main`), sin ejecutarlo: con `uv run pytest tests/contract/historial_real.py -s` sale con 0 (lo deja); con el control `BOTSITO_EQUIVALENCIA_REAL=1 uv run pytest …` sale con 2 y «el nombre de entorno `BOTSITO_EQUIVALENCIA_REAL` no esta en la lista cerrada». `pyproject.toml` no define `python_files` (por defecto, `test_*.py` y `*_test.py`), y `guardia.py:2854-2859` no lee una ruta bajo `tests/`. Que pytest recoja el fichero por su ruta se mide en F3, cuando exista. |
+| 13 | `git log -m` y la simplificación de historia, con una rama descartada por `merge -s ours` | MEDIDO: P-C se equivoca con este git | Abajo. |
+
+#### 0.0.13 · `git log -m` NO simplifica la historia en este git
+
+Medido con `tests/contract/test_historial_en_lote.py::test_0_0_13_log_m_no_poda_la_rama_descartada_por_merge_ours`,
+lanzado con `-s`. El repo: main da de alta EV; una rama da de alta EV2; main avanza; `merge -s ours`
+descarta la rama, y EV2 no llega nunca a HEAD (`ls-files` no lo tiene). Con git 2.55.0.windows.5:
+
+- `git log -- EV2` → nada: sin `-m`, la simplificación poda la rama descartada.
+- `git log -m -- EV2` → el merge y el alta de la rama; `git log -m --diff-filter=A --no-renames -- EV2`
+  → el alta de la rama.
+- `git log -m --name-only --diff-filter=A --no-renames -- knowledge/evidence` → EV2 y EV, y con
+  `--full-history` la MISMA salida, línea a línea; `git log --full-history -- EV2` da lo mismo que
+  `git log -m -- EV2`.
+- La función de hoy: `['borrado o renombrado: <EV2>']`.
+
+Con `-m`, este git recorre todos los padres de cada merge: el log de un fichero y el del directorio
+recorren el MISMO grafo entero, en el mismo orden, y solo cambia lo que imprimen. Tres consecuencias:
+
+1. **Lo que afirma el sintético.** El hallazgo de hoy es «borrado o renombrado» para un fichero que
+   nunca estuvo en HEAD. El test lo afirma así cuando el git en el que corre no poda con `-m`, y
+   afirma `[]` cuando poda. Las dos expectativas van escritas, porque la documentación instalada de
+   git (`RelNotes`, `rev-list-options.adoc`) no dice nada de `-m` y la simplificación, y la CI de
+   Linux corre otro git. Que la función de hoy dé ese hallazgo no se corrige aquí: va para el
+   consultor en «Lo que no se pudo medir o decidir».
+2. **P-C §3.1.2 no se sostiene.** Dice que no pone `--full-history` porque «añadiría ficheros que el
+   `log` actual no ve (p. ej. añadidos en una rama descartada con `merge -s ours`)». En este git, el
+   log actual ya los ve, y `--full-history` no añade nada.
+3. **P-C §3.2, segunda duda, y §5, filas 3, 5 y 7** suponían que el log del fichero y el del
+   directorio podían recorrer historias distintas. Con este git recorren la misma. Con otro git que
+   sí podara con `-m`, podrían diferir. El lote de F2 se diseña para dar lo mismo en los dos casos
+   (abajo, «Lo que la fase 0 decide para F2»).
+
+**Por qué se mide en un test.** La guardia negó montar el repo temporal en un guion suelto. Primero
+negó una variable (`BASE=...`, fuera de `NOMBRES_DE_ENTORNO`); propuso «sin esa variable» y se
+siguió. Después negó `git init`, «subcomando fuera de la lista cerrada» (`GIT_SUBCOMANDOS`,
+`guardia.py:3165-3175`), y el `merge -s ours` lo niega igual (`GIT_MERGE_ESTRATEGIAS`, vacía,
+`guardia.py:3181-3183`). La forma que proponía («el guion, con la herramienta Write, y su ejecucion
+en OTRA llamada») era la que ya se estaba usando, y no admite esos dos subcomandos. La única vía que
+la guardia admite para un repo temporal es la suite de `tests/` (`guardia.py:2818-2859`: «La suite
+de `tests/` es codigo revisado y corre con la guarda del holdout»), y es también donde el encargo
+pone este sintético (F1). El test entra en el commit de la fase 0, y F1 lo amplía. Se declara como
+negativa sin forma alternativa utilizable, para que el consultor juzgue si este uso de `tests/` vale
+como medida de fase 0. No se reescribió ningún comando para que la guardia no lo viera.
+
+### El auditor (`auditor-encargo`)
+
+28 afirmaciones: 23 correctas, 0 incorrectas y 5 con matiz. Los cinco matices: 0.0.2 (tres
+procesos si el fichero falta del árbol o está modificado en HEAD); 0.0.3 (cinco llamadas si las
+fases anteriores pasan); 0.0.5 (`test_citas_supersedidas.py` corta en G1, después de las cinco
+llamadas); el «None» sin git (sale del `git log` que falla, no de `historial_evaluable`: solo lo
+distingue de `[]` el sintético «sin git» de F1); y la enmienda del 2026-11-24, que está en
+RUMBO-2026-11.md §4 y desde allí supedita el reparto de §6. Ninguno cambia el encargo. Lo que el repo
+pide y el encargo no dice, y lo que hace la rama con cada cosa:
+
+| # | Qué | Qué hace la rama |
+|---|---|---|
+| 1 | Cada commit que añade tests a `test_historial_en_lote.py` cambia el recuento de `Tests Currently Passing` (`src/botsito/cli.py:82-93`); las funciones de `historial_real.py` no cuentan | Se actualiza en cada commit, con `state check` antes de cada `make check` |
+| 2 | Ningún literal de `src/` puede contener «intacto» ni «commits con Fuente» fuera de un docstring o de `.ok(...)` (`tests/unit/test_historial_sin_git.py:123-160`) | El lote no lleva esas palabras en ningún literal |
+| 3 | El contrato de literales (`tests/contract/test_no_business_literals.py`) prohíbe 2000, 0,5 y los demás valores de su lista en `src/` | El lote no usa ninguno |
+| 4 | import-linter: `comun` no importa otra capa | El lote solo usa la biblioteca estándar |
+| 5 | mypy strict y ruff cubren `tests/`, también `historial_real.py`; PLW1514 (`encoding=`) | Se pasan los dos antes de cada `make check`; los CRLF se escriben con `write_bytes` |
+| 6 | `tests/README.md` dice «`make check` ejecuta todo», y con `historial_real.py` deja de ser cierto; ese README está fuera de alcance | Para la orden de cierre |
+| 7 | La línea de Technical Debt solo sale si está PAGADA con evidencia (`docs/state/README.md`); las otras lecturas de git de la validación siguen | «Para la orden de cierre» propondrá la sustitución, con su texto |
+| 8 | `knowledge validate` comprueba los ids citados en todo `docs/**`: los ids sintéticos de los tests no se citan en el informe | El informe nombra los ficheros sintéticos como EV, EV2 y EV3 |
+| 9 | Una salida de `historial_real.py -s` no puede caer en el repo sin seguir | Las salidas se copian al informe a mano; nada escribe en el repo |
+| 10 | F4: la instalación editable del venv apunta al `src` real, así que en el clon hay que usar su propio `.venv` y comprobar `botsito.comun.historial.__file__` | Se hará así en F4 |
+| 11 | `_git` lo usan la puerta del holdout y otros | `_git` no se toca: el lote añade funciones privadas nuevas |
+| 12 | El test intermitente conocido (`test_guardia_falsos_positivos`) choca con la PARADA «un test intermitente» | Si falla en un `make check` de la noche, se para (el encargo no lo exime) |
+| 13 | En `fix/`, la CI no llega al paso `knowledge`: el lote solo se ejercita en el paso `test` | Así se dirá en F6 |
+| 14 | Inspeccionar a mano un repo sintético con `knowledge/feedback/` o `knowledge/cases/` lo niega la guardia | Los sintéticos se miran solo por sus tests |
+| 15 | Un mutante que solo para la última puerta no prueba la aserción | F4 apunta qué aserción cae con cada rotura |
+| 16 | PROJECT_STATE: tope de 25.000 bytes, y una ruta citada en él tiene que existir | PROJECT_STATE no nombra `historial_real.py` |
+
+Las dos sospechas sin medir del auditor se recogen en F5: la primera ronda de la referencia corre
+con la caché de git en frío; y en Windows, `git` puede pasar por un lanzador y ser dos procesos del
+sistema (el criterio (f) cuenta llamadas a `subprocess.run`, como el test de P-C).
+
+### Lo que la guardia negó en la fase 0
+
+Ninguna negativa fue una PARADA: en las cinco primeras, la guardia propuso la forma y se siguió.
+
+1. `date; date -u` en una sola llamada → «una llamada por ejecutable»: se siguió.
+2. `sys.path.insert(...)` en un guion de medida → «sin cargarlo» desde una ruta calculada: el guion
+   importa `botsito` sin tocar `sys.path`.
+3. `git ls-files` con la ruta en una variable → «rutas LITERALES»: el guion lleva las cinco rutas
+   escritas.
+4. `BASE=...` en un guion de bash → «sin esa variable»: rutas literales.
+5. Un ayudante `git(*args)` de Python con los argumentos por parámetro → cada llamada a git, literal.
+6. `git init` (y `merge -s`) en un guion suelto: sin forma alternativa utilizable; se midió en
+   `tests/` (0.0.13, arriba).
+
+### Lo que la fase 0 decide para F2
+
+**P-C §3.1.5**, el primer commit tomado del log del directorio cuando hay una sola alta propia y es
+la última entrada, es exacto con este git (los dos logs recorren el mismo grafo). Con un git que
+podara con `-m` no lo sería: en un alta doble en dos ramas, con el árbol del directorio igual al del
+padre 2 y el fichero igual en los dos padres, el log del fichero sigue el padre 1 y el del
+directorio el 2, y cada uno ve un alta distinta. Tampoco lo sería con fechas de committer
+desordenadas. El lote decide el primer commit de un fichero solo si el resultado es el mismo con los
+dos comportamientos de git:
+
+1. en el log del directorio con `--full-history` (que no poda en ningún git), el fichero se crea una
+   sola vez, en un commit que no es merge (un merge que lo lista como añadido respecto a TODOS sus
+   padres lo crea él);
+2. el log del directorio de la referencia da esa misma alta como su única entrada no merge, y la
+   última;
+3. el fichero está en HEAD;
+4. cada merge que lo lista, y todos sus descendientes, tienen fecha de committer posterior a la del
+   alta. git imprime por fecha, así que el alta sale la última también en el log del fichero.
+
+Si algo no cuadra, ese fichero se pregunta uno a uno, como hoy. Para seguir en siete procesos por
+directorio con las dos consultas nuevas (el log con `--full-history` y el grafo con sus fechas,
+`log --topo-order --format=%H %ct %P HEAD`), el lote hace dos cambios frente a P-C. Las dos
+preguntas de `historial_evaluable` van en un solo `rev-parse`, y si la respuesta no es la esperada
+se pregunta como siempre. Y el blob de HEAD sale del mismo `cat-file --batch-check` que el del alta
+(`HEAD:<ruta>`), en vez de un `ls-tree`.
+
+**Medido antes de escribirlo**, con un prototipo de solo lectura sobre el repo real (fuera del repo,
+sin imprimir ningún sha ni contenido): con esa regla, el lote decide los 1.030 ficheros, 753 + 204 +
+20 + 30 + 23, y ninguno cae al camino fichero a fichero. El grafo real tiene 1.743 commits, 192 merges
+y 1.934 aristas; en ninguna el hijo tiene fecha anterior a la del padre, y en 22 la tienen igual.
+
+### Exposiciones de la fase 0
+
+La fila de HOLDOUT-EXPOSICIONES del 2026-12-04 (escrita a las 21:40, antes del primer `make check`)
+declara cada `make check` (el M1 de marzo y de junio de 2026 para calentar, por recuento) y lo que la
+rama ejecuta sobre el repo real: tests sueltos y las funciones de historial, que leen lo mismo que el
+paso `knowledge`. La del 2026-12-05 se escribe antes del `make check` del commit de la fase 0, que
+pasará de la medianoche. Ningún fotograma, transcripción ni libro; nada de
+`knowledge/cases/holdout/**`.
+
+**Sin PARADA de fase 0**: ninguna afirmación FALSA cambia el encargo, y P-C se pudo leer. La rama
+sigue con F1.
+
 ## Estado
 
-EN CURSO: apertura.
+EN CURSO: fase 0 hecha, sin PARADA; sigue F1.
