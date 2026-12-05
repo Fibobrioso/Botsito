@@ -233,6 +233,70 @@ variable.
 Con los cambios: `test_estado_sesion.py`, `test_hypothesis_perfil.py`, `test_valores.py` y
 `test_agregacion.py`, `53 passed`; ruff y mypy, en verde.
 
+El `make check` del commit de C (`091055d2`): `3930 passed, 6 xfailed`; `DURACION de make check: 1417
+s en total; por paso (s): test 1383, knowledge 29, …`; `PICO DE MEMORIA … 577 MiB`.
+
+## D · Los documentos desfasados
+
+Sin test nuevo: no hay nada ejecutable que sujetar. Los sostienen los tests que ya leen estos
+ficheros, que no se tocan: `test_registro_accessors.py`, `test_tree.py`, `test_ids_citados.py`,
+`test_hoja_de_ruta.py`, `test_documentos_vivos.py` y `test_revisor.py`, que pasan con los cambios
+(`115 passed`). Los dos README se escribieron en la carpeta de trabajo y se copiaron: 0 bytes CR en
+los dos (medido con Python).
+
+**`README.md`, reescrito.** «Cómo orientarse» empieza por `CLAUDE.md` y nombra `HOJA-DE-RUTA.md`;
+quita «35 funcionalidades en 8 fases», cifra de la versión inicial de MASTER_PLAN que no se volvió a
+contar, y no pone otra. Añade que HANDOFF es un archivo. «Flujo de trabajo» describe ramas `feature/`
+o `trabajo/` con `abrir-rama`, el sello de `make check`, «Rama lista para revisión, NO cerrada» y el
+cierre solo con orden de Aleks (`RITUAL.md`). «Arranque» manda `make check > make-check.log 2>&1`
+(antes, `make check` sin fichero, contra CLAUDE.md: auditor, H5); `make sync` es `uv sync --locked
+--group dev` más `make hooks` (`Makefile`). **La lista de la CLI se regeneró en la rama desde
+`cli.py`**: un guion de la carpeta de trabajo (`ltc_arbol_cli.py`, que solo lee) recorre
+`build_parser()` (`src/botsito/cli.py:3158`) y saca 13 grupos con sus órdenes; coincide con el Grep de
+`add_parser(` en `cli.py:3167-3598`. No se ejecutó `--help`. Frente al README de antes entran
+`fidelidad`, `motor`, `casos`, `kit anclar`, `evidence propose | accept | reject | list` y `data
+download-ticks | check-ticks`, y sale el `feedback pending` que salía dos veces.
+
+**`mql5/README.md`, reescrito** sobre el borrador de P-G d.2. Hoy solo hay la capa de R6a (EA, los
+cinco `.mqh` de `Capa/`, script de pruebas, `JOURNAL.md` v2). `Generado.mqh` sale de
+`knowledge/spec/parametros.yaml` y del perfil de `knowledge/cuentas/`
+(`src/botsito/mql5bridge/generar_capa.py:1-25`); P-G decía solo `knowledge/cuentas/`. La lista de lo
+que aún no existe (`Params.mqh`, F28; `RunCases.mq5`, F30; resultados del tester, F32) va aparte.
+**Desviación de P-G**: su borrador remitía a «el README de su carpeta» como descripción, y esos README
+(protegidos, fuera del contrato) tienen títulos del plan original y llaman v1 al journal (auditor,
+H3). El nuevo dice que describen bien lo que hay desde R6a.1, pero que sus títulos nombran lo que
+falta y el de `Include/Botsito/` llama v1 al journal.
+
+**`docs/HANDOFF.md`, congelado.** Los tres pasajes falsos son los de la tabla de P-G (`:3-8`,
+`:1011-1016` y `:1051-1053`):
+- **`:1-6` → cabecera de archivo.** Título «(archivo, hasta el 2026-09-21)» y un recuadro: no se
+  actualiza ni se borra; lo vigente está en PROJECT_STATE, HISTORIA, CLAUDE.md, RITUAL y las skills;
+  la regla de MASTER_PLAN §F ya no se sigue; y dos hechos superados de «Estado» (`:8`), medidos: A-18
+  hoy está RESUELTA (su `estado` en `knowledge/spec/ambiguedades.yaml`) y el reloj de FX Replay es
+  Europe/Madrid con cambio de hora (ADR-0069). La cabecera de «Estado» (`:8`) se queda literal: con
+  el recuadro ya no se presenta como el estado actual.
+- **El paso 4 de «Metodo de trabajo».** El orden del ritual, medido en RITUAL.md: merge `:217`, tag
+  `:254`, `make check` `:312`, `docs(state)` con `BOTSITO_ALLOW_MAIN=1` pegada `:328`, push atómico
+  `:334`. `pre-merge-commit` existe y exige el sello (RITUAL.md:18-21). Una marca dice qué se corrigió
+  y cuándo.
+- **La lección de la CI**: `gh run view <run>` suelto o la API de check-runs, y `--log-failed` para el
+  log de un fallo, con la misma marca.
+
+Se conservan, a propósito, la cadena «`` `botsito spec status` ``» (ahora 4 veces) y ninguna versión
+`manifiesto X.Y.Z` (0), que exige `test_registro_accessors.py:202-212`. No se corrigen, y se declaran:
+`:1005-1010` (los pasos 1 y 3 del método, que P-G da como superados por las skills: la cabecera
+remite al proceso vigente) y lo que P-G dejó sin verificar (`:1006`, `:1024-1041`, `:1049-1050`).
+
+**`CLAUDE.md:15-17`**: HANDOFF pasa de «contexto humano de la ultima sesion» a «un archivo congelado
+de las primeras semanas (hasta el 2026-09-21), que ya no se actualiza; se lee solo si la tarea
+necesita ese contexto», y conserva que manda PROJECT_STATE. **`MASTER_PLAN.md:210-212`**: la frase
+«se actualiza DENTRO de la rama, antes del merge (citando el tag…)» pasa a «es un archivo congelado
+desde el 2026-09-21 y ya no se actualiza en cada rama». La regla de `main` que seguía detrás se queda
+literal. Nada más de CLAUDE.md ni de `docs/plan/`. Se quedan como están, por el encargo: el mensaje
+de `state check` en `cli.py`, el docstring de `test_registro_accessors.py` y el registro de cambios de
+MASTER_PLAN. Por el contrato también se queda `docs/README.md:11` (auditor, H1; para la orden de
+cierre).
+
 ## Estado
 
-EN CURSO: fase 0, A, B y C hechas; siguen D y E.
+EN CURSO: fase 0, A, B, C y D hechas; sigue E.

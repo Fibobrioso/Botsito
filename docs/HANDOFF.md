@@ -1,9 +1,15 @@
-# HANDOFF · continuar Bot v3 desde otra terminal
+# HANDOFF · contexto humano de las primeras semanas (archivo, hasta el 2026-09-21)
 
-Contexto humano que no cabe en `PROJECT_STATE.md`. Lee primero `PROJECT_STATE.md`: si este fichero
-lo contradice, manda `PROJECT_STATE.md`. Regla (MASTER_PLAN §F): el HANDOFF se actualiza DENTRO de la
-rama de cada funcionalidad, antes del merge; en `main`, tras el tag `stable/*`, solo puede cambiar
-`PROJECT_STATE.md` (un `docs(handoff)` en main puso la CI en rojo dos veces, F04 y F05).
+> **Archivo congelado** (`trabajo/limpieza-tests-ci`, 2026-12-05): una narracion con fechas que no
+> se actualiza desde el 2026-09-21 y no se borra. Lo vigente es `PROJECT_STATE.md`, que manda sobre
+> este fichero; la historia, `docs/state/HISTORIA.md`; y el proceso, `CLAUDE.md`,
+> `docs/runbooks/RITUAL.md` y las skills de `.claude/skills/`. Lo de abajo era cierto en su fecha y
+> se conserva por lo que ensena, pero hay hechos superados: A-18, ABIERTA en «Estado», hoy esta
+> RESUELTA (`knowledge/spec/ambiguedades.yaml`), y el reloj de FX Replay no es «UTC+2 fijo» sino
+> Europe/Madrid con cambio de hora (ADR-0069, desde el 2026-10-06). El recuento vivo de la spec lo da
+> `botsito spec status` (y `docs/spec/`): no se copia aqui. La regla antigua de actualizarlo en la
+> rama de cada funcionalidad (MASTER_PLAN §F) ya no se sigue. Al congelarlo se corrigieron dos
+> instrucciones que hoy son falsas: el paso 4 de «Metodo de trabajo» y la leccion de la CI.
 
 ## Estado (2026-09-21, rama `trabajo/abril-y-la-caja` esperando validacion; lo de debajo es anterior)
 - **A-18 SIGUE ABIERTA.** Abril se abrio para poner la CAJA sobre las velas -lo unico que separa
@@ -1008,12 +1014,14 @@ prediccion se queda como comprobacion INDEPENDIENTE.
 3. Auditoria de cierre con dos agentes en paralelo (codigo/tests y docs/proceso) -> aplicar
    correcciones -> informe WAITING_FOR_USER_VALIDATION -> decirle al usuario explicitamente que
    pasos seguir y que debe decidir.
-4. El usuario valida -> ritual, con `BOTSITO_ALLOW_MAIN=1` EXPORTADA durante toda la secuencia
-   (la exige el hook `pre-commit` en el commit `docs(state)`, NO el merge: `git merge --no-ff`
-   no dispara `pre-commit` y no hay `pre-merge-commit`): `git merge --no-ff` -> `git tag -a stable/F##`
-   sobre el merge -> commit `docs(state)` que solo toca PROJECT_STATE.md -> `make check` -> push
-   main + tag. (`state check` falla a proposito entre el merge y el docs(state).) El HANDOFF ya
-   vino actualizado en la rama.
+4. El usuario da la ORDEN DE CIERRE -> el ritual de `docs/runbooks/RITUAL.md`, que recorre la skill
+   `cerrar-rama` (corregido al congelar este fichero, 2026-12-05: decia `BOTSITO_ALLOW_MAIN=1`
+   EXPORTADA durante toda la secuencia y que no habia `pre-merge-commit`). En breve: `git merge
+   --no-ff`, que pasa por el hook `pre-merge-commit` y exige el sello de `make check` -> `git tag -a
+   stable/F##` sobre el merge -> `make check` sobre el `docs(state)` estadiado, que solo toca
+   PROJECT_STATE.md -> su commit, con `BOTSITO_ALLOW_MAIN=1` PEGADA a la linea del `git commit` (cada
+   linea `!` abre una shell nueva) -> push atomico de main + tag. (`state check` falla a proposito
+   entre el merge y el docs(state).) Las puertas de cada paso son las de RITUAL.md.
 5. Commits que toquen `knowledge/spec` o `knowledge/cases` necesitan trailer `Fuente: ADR-NNNN` o
    ids `ev-`/`fb-` existentes. `knowledge/evidence`, `knowledge/feedback`, `data/manifests`,
    `knowledge/corpus/transcripciones` y `knowledge/corpus/fotogramas` son inmutables (hook +
@@ -1048,9 +1056,10 @@ uv run botsito kit hoja                                # hoja de respuestas en W
   DESPUES de commitear cuando el commit toque `knowledge/spec` o `knowledge/cases` (README incluido).
 - El clasificador del modo automatico de Claude Code bloquea `rebase`, `cherry-pick`, `branch -f`
   y a veces el merge a `main` con `BOTSITO_ALLOW_MAIN=1`: el usuario ejecuta esos comandos con `!`.
-- La CI se consulta sin `gh`: `curl -s https://api.github.com/repos/Fibobrioso/Botsito/commits/<sha>/check-runs`
-  (los logs del job requieren el token de `git credential fill`). El merge no tiene run propio: el
-  que cuenta es el del `docs(state)`. Mirar SIEMPRE la CI de main tras el ritual.
+- La CI se consulta con una consulta suelta, `gh run view <run>`, o con la API de check-runs que da
+  `RITUAL.md`; el log de un fallo, con `gh run view <run> --log-failed` (corregido al congelar este
+  fichero, 2026-12-05: decia «sin `gh`»). El merge no tiene run propio: el que cuenta es el del
+  `docs(state)`. Mirar SIEMPRE la CI de main tras el ritual.
 - Heredocs bash con comillas simples anidadas o barras invertidas fallan en Git Bash: escribir el
   script a un fichero del scratchpad y ejecutarlo.
 - Escribir ficheros con `newline="\n"`; git en UTF-8 con `core.quotepath=false`.

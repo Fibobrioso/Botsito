@@ -5,30 +5,51 @@ contra sus decisiones y ejecutable en MetaTrader 5. Sin IA en ejecución.
 
 ## Cómo orientarse
 
-1. `PROJECT_STATE.md` — memoria operativa: dónde estamos, qué funciona, qué viene.
-2. `docs/plan/MASTER_PLAN.md` — plan de desarrollo: 35 funcionalidades en 8 fases, una rama por funcionalidad.
-3. `docs/research/2026-09-03-del-corpus-al-bot.html` — investigación de método que justifica la arquitectura.
+1. `CLAUDE.md` — las reglas de la casa: qué se hace y qué guardia lo hace cumplir.
+2. `PROJECT_STATE.md` — el presente: dónde estamos, qué funciona, qué viene. Manda sobre cualquier
+   otro documento; la historia está en `docs/state/HISTORIA.md`.
+3. `docs/plan/MASTER_PLAN.md` — el plan de desarrollo, por funcionalidades y fases; y
+   `docs/plan/HOJA-DE-RUTA.md`, el orden de lo que queda.
+4. `docs/research/2026-09-03-del-corpus-al-bot.html` — la investigación de método que justifica la
+   arquitectura.
+
+`docs/HANDOFF.md` es un archivo de las primeras semanas (hasta el 2026-09-21) y ya no se actualiza.
 
 ## Flujo de trabajo
 
-`main` siempre estable. Cada funcionalidad se desarrolla en `feature/F##-nombre`, termina con un
-`FUNCTIONALITY VALIDATION REPORT` y solo se integra tras validación explícita.
+`main` siempre estable. Cada trabajo va en su rama (`feature/F##-nombre` o `trabajo/<nombre>`,
+abierta con la skill `abrir-rama`), con un `make check` en verde que sella lo estadiado antes de cada
+commit, y termina en «Rama lista para revisión, NO cerrada». El cierre en `main` (merge, tag, estado,
+push atómico y CI) solo se hace con la orden explícita de Aleks tras la revisión del consultor:
+`docs/runbooks/RITUAL.md`.
 
 ## Arranque
 
 ```
-make sync    # uv sync --locked + instala los hooks de scripts/git-hooks
-make check
+make sync                          # uv sync --locked --group dev, e instala los hooks de git
+make check > make-check.log 2>&1   # siempre a un fichero; se lee: exit 0, ningún failed y SELLO
 ```
 
-Paquete Python: `botsito` (`src/botsito`). CLI: `uv run botsito --help`
-(`state check`, `knowledge validate`, `config validate`, `corpus inventory|check`,
-`evidence new|contradictions`, `feedback new|trace|pending`, `data download|check|aggregate`,
-`corpus transcribe|glossary apply|transcript check|transcript show`,
-`corpus frames extract|check|show` (fotogramas a 1 fps sin perdida, ADR-0008),
-`kb find|at` (busqueda con fuente, F08), `kit build|check|kappa` (paquetes de sesion, F10),
-`feedback apply|pending` y `spec status|manifest` (F11), `spec check` (la capa semantica de la
-spec, F12), `spec docs` (genera `docs/spec/`) y `kit hoja` (la hoja de la sesion en Word, F13);
-la transcripcion con
-faster-whisper necesita `uv sync --locked --group dev --group asr`, ffmpeg y la GPU local: ver
-ADR-0007).
+## La CLI
+
+Paquete Python: `botsito` (`src/botsito`). `uv run botsito --help` lista los grupos, y cada grupo sus
+órdenes. Hoy son estas (sacadas de `build_parser()`, en `src/botsito/cli.py`, el 2026-12-05; la lista
+viva es la de `--help`):
+
+- `state check`
+- `knowledge validate`
+- `corpus inventory | check | transcribe | glossary apply | transcript check | transcript show |
+  frames extract | frames check | frames show`
+- `evidence new | contradictions | propose | accept | reject | list`
+- `kit build | check | anclar | kappa | hoja`
+- `fidelidad build | check | anclar`
+- `motor arnes | visor | decisiones | laminas`
+- `casos ingerir | check | visto`
+- `kb find | at`
+- `feedback new | trace | pending | apply`
+- `spec status | check | docs | manifest`
+- `data download | check | download-ticks | check-ticks | aggregate`
+- `config validate`
+
+La transcripción con faster-whisper necesita `uv sync --locked --group dev --group asr`, ffmpeg y la
+GPU local (ADR-0007).
