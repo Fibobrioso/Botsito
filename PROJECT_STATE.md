@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/limpieza-tests-ci
+main
 
 ## Current Feature
-trabajo/limpieza-tests-ci EN CURSO (carril de guardias y deuda; excepción a RUMBO-2026-11.md §6 por decisión de Aleks del 2026-12-05): el test intermitente, el paso de ffmpeg de la CI, los tests sensibles al reloj y los README y HANDOFF desfasados, cada arreglo con su test. Encargo docs/encargos/trabajo-limpieza-tests-ci.md; informe docs/validation/LIMPIEZA-TESTS-CI.md.
+Ninguna abierta: trabajo/limpieza-tests-ci cerrada en main (stable/F40c-limpieza-tests-ci). Lo siguiente, en la Next Action (F).
 
 ## Stable Main State
-a39c4396 · merge de `trabajo/validar-en-lote` (tag `stable/F40b-validar-en-lote`), sobre `stable/F40a-f17-corrida-historial` (2d56826c). Informe docs/validation/VALIDAR-EN-LOTE.md; el registro del cierre, al final de HISTORIA.
+7102a7e6 · merge de `trabajo/limpieza-tests-ci` (tag `stable/F40c-limpieza-tests-ci`), sobre `stable/F40b-validar-en-lote` (a39c4396). Informe docs/validation/LIMPIEZA-TESTS-CI.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-a39c4396 · merge trabajo/validar-en-lote: modificaciones_en_historial pide a git en lote, con los mismos hallazgos; el paso knowledge de make check, de unos 200 s a 22 s · tag stable/F40b-validar-en-lote
+7102a7e6 · merge trabajo/limpieza-tests-ci: el test intermitente sin azar, el paso de ffmpeg de la CI con límite y reintentos, los tests sensibles al reloj y los README y HANDOFF al día · tag stable/F40c-limpieza-tests-ci
 
 ## Tests Currently Passing
 2317 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
