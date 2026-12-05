@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/validar-en-lote
 
 ## Current Feature
-Ninguna abierta: trabajo/f17-corrida-historial cerrada en main (stable/F40a-f17-corrida-historial). Lo siguiente, en la Next Action (F).
+trabajo/validar-en-lote EN CURSO (carril de guardias y deuda; excepción a RUMBO-2026-11.md §6 por decisión de Aleks del 2026-12-03): modificaciones_en_historial pide a git en lote, con los mismos hallazgos que la referencia fichero a fichero, y se mide cuánto acorta make check. Encargo docs/encargos/trabajo-validar-en-lote.md; informe docs/validation/VALIDAR-EN-LOTE.md.
 
 ## Stable Main State
 2d56826c · merge de `trabajo/f17-corrida-historial` (tag `stable/F40a-f17-corrida-historial`), sobre `stable/F39z-xdist-make-check` (58c29738). Informe docs/validation/F17-CORRIDA-HISTORIAL.md; el registro del cierre, al final de HISTORIA.
@@ -16,7 +16,7 @@ Ninguna abierta: trabajo/f17-corrida-historial cerrada en main (stable/F40a-f17-
 2d56826c · merge trabajo/f17-corrida-historial: el historial de ticks de FTMO cubre los cuatro meses de construcción; congelados con su manifiesto · tag stable/F40a-f17-corrida-historial
 
 ## Tests Currently Passing
-2266 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2308 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 
@@ -97,7 +97,6 @@ Una linea por deuda ABIERTA; texto entero y criterio de salida: `docs/state/READ
 - VISOR-DIAS.md no recoge las opciones de diagnóstico del visor ni que calienta con el M1 del mes anterior (VISOR-CONSTRUCCION.md §4.3).
 - El visor no enseña las H4 que el sesgo salta por el color (ADR-0080 §10; VISOR-CONSTRUCCION.md §4.3).
 - `test_visor.py` y `test_preparar_a35.py` hacen leer el M1 de marzo (calienta abril) en cada make check (HOLDOUT-EXPOSICIONES, 2026-10-18 y 2026-10-26; VISOR-CONSTRUCCION.md §4.3); cuánto tiempo pesan en el paso test, la palanca de RUMBO-2026-11.md §5, sin medir (XDIST-MAKE-CHECK.md).
-- `knowledge validate` recorre el historial de git en cada llamada (el paso `knowledge` y la fixture): perfilarlo, sin medir en esta rama (XDIST-MAKE-CHECK.md).
 - pytest-xdist está en dev y no en make check (XDIST-MAKE-CHECK.md).
 - `motor visor --hasta` no recorta las H4 de contexto, las listas ni el resumen del bróker (VISOR-CONSTRUCCION.md §4.3).
 - `arnes.dias_de_mercado` lee para calentar el M1 entero de marzo y de junio (días reservados) en cada corrida del arnés y cada make check, sin declararlo; declarado en HOLDOUT-EXPOSICIONES (2026-10-14); la línea LECTURA: va a G.2 (CORRIDA-CONSTRUCCION.md §1.c).
@@ -156,6 +155,7 @@ Una linea por deuda ABIERTA; texto entero y criterio de salida: `docs/state/READ
 - El día quemado de holdout-2 no está en retirados.yaml (lo excluyen HOLDOUT-EXPOSICIONES, «Lo que esto obliga», 4, y PREREGISTRO.md) y casos_medidos lo cuenta. Dueño: la rama que dé uso a holdout-2 lo retira antes (ADR-0096 §2).
 - Tests que no miran el estado en los días sin ticks (`test_sello_respaldo`; ACTIVAR-SESION-08.md, F2). Dueño: la rama que vuelva a tocar el respaldo M1 o test_sello_respaldo.
 - ExportarTicksFTMO.mq5 pide la M1 con CopyRates una vez, sin reintento ni error en el control; el runbook F17-HISTORIAL.md no avisa de «Max bars in chart» (F17-CORRIDA-HISTORIAL.md, PARADA 1).
+- `modificaciones_en_historial` no vigila las rutas que git entrecomilla ni decide bien las que llevan *, ? o [ (VALIDAR-EN-LOTE.md, «Lo que no se pudo medir o decidir», 3 y 12).
 
 ## Reglas vivas
 Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de los manifiestos, el LF y UTF-8, Decisions and Rationale y Known Issues: `docs/runbooks/DECISIONES-DE-PROCESO.md`, en sus secciones del mismo nombre.
@@ -170,8 +170,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 95 (2026-12-03).
+— ninguna desde el Archivo 96 (2026-12-04).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 95 (2026-12-03).
+— ninguna desde el Archivo 96 (2026-12-04).
