@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/f17-corrida-historial
+main
 
 ## Current Feature
-trabajo/f17-corrida-historial EN CURSO (R4.7, F17): primera corrida del historial de F17 en una prueba gratuita de FTMO. Encargo docs/encargos/trabajo-f17-corrida-historial.md; informe docs/validation/F17-CORRIDA-HISTORIAL.md.
+Ninguna abierta: trabajo/f17-corrida-historial cerrada en main (stable/F40a-f17-corrida-historial). Lo siguiente, en la Next Action (F).
 
 ## Stable Main State
-58c29738 · merge de `trabajo/xdist-make-check` (tag `stable/F39z-xdist-make-check`), sobre `stable/F39y-preparacion-sesion-9` (ed4f45e2). Informe docs/validation/XDIST-MAKE-CHECK.md; el registro del cierre, al final de HISTORIA.
+2d56826c · merge de `trabajo/f17-corrida-historial` (tag `stable/F40a-f17-corrida-historial`), sobre `stable/F39z-xdist-make-check` (58c29738). Informe docs/validation/F17-CORRIDA-HISTORIAL.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-58c29738 · merge trabajo/xdist-make-check: pytest-xdist medido y no adoptado en make check (-n 3 por memoria, -n 2 por duración); queda en dev · tag stable/F39z-xdist-make-check
+2d56826c · merge trabajo/f17-corrida-historial: el historial de ticks de FTMO cubre los cuatro meses de construcción; congelados con su manifiesto · tag stable/F40a-f17-corrida-historial
 
 ## Tests Currently Passing
 2266 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
