@@ -24391,3 +24391,108 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 94 (2026-12-03).
+
+# Registro de cierre · `trabajo/f17-corrida-historial` (2026-12-04)
+
+- Orden de cierre de Aleks del 2026-12-04, con la revisión del consultor, pegada en la conversación de
+  la sesión (un `/cerrar-rama` dentro de un texto pegado no carga la skill: la sesión siguió su fichero
+  y `RITUAL.md`). La rama tenía 9 commits sobre `main` (`e18477df`), de `c0b0516b` a `de6d613f`. No
+  hizo falta un commit para la fila de HOLDOUT del cierre: el 2026-12-04 ya tenía las suyas. Con este,
+  10 commits.
+- Tag: `stable/F40a-f17-corrida-historial`. El merge es
+  `git rev-parse "stable/F40a-f17-corrida-historial^{commit}"` (su sha queda en `Last Stable Commit`).
+- **Lo hecho** (tramo R4, R4.7, A.5; F17-CORRIDA-HISTORIAL.md): la primera corrida de la parte del
+  historial de F17 (ADR-0099 §5) en una prueba gratuita de FTMO. El exportador y el grabador instalados
+  (F1); los cuatro meses de construcción exportados (F2), congelados con su manifiesto en
+  `data/manifests/f17/` (F4: `f17-historial-2026-01-7540fa98`, `-2026-04-8f1cff53`, `-2026-07-81de72dd` y
+  `-2026-08-a0430266`, con 43, 45, 47 y 43 ficheros) y leídos con el criterio pre-registrado
+  (`docs/plan/F17-HISTORIAL.yaml`, F5); «Lo visto» (F6); el grabador en marcha (F3).
+- **Los cuatro veredictos: CUBREN** enero, abril, julio y agosto de 2026, con (a), (b), (c) y (d1) al
+  100 % y (d2) sobre los minutos que Dukascopy tiene (51/47, 71/53, 68/42 y 67/33 de mediana de ticks por
+  minuto, FTMO/Dukascopy).
+- **La regla del puente, por mes y sin juntar meses** (decisión adelantada del consultor, punto 1;
+  `docs/plan/PUENTE-TECHO.yaml`, `spread_menos_puntos: [1, 2]`):
+
+  | Mes | Diferencia mediana (puntos) | Fila | Días con Dukascopy |
+  |---|---|---|---|
+  | 2026-01 | -2 | `spread_menos_2` | 21 de 21 |
+  | 2026-04 | 0 | ninguna | 21 de 22 (falta el 30) |
+  | 2026-07 | -2 | `spread_menos_2` | 13 de 23 (del 1 al 17) |
+  | 2026-08 | -2 | `spread_menos_2` | 21 de 21 |
+
+- **Las dos PARADAS y sus respuestas:**
+  - PARADA 1 (la M1 del exportador en -1 los 30 días de abril): opción (a): «Max bars in chart» de
+    100000 a Unlimited y el terminal reiniciado, el intento 1 apartado fuera del repo y abril relanzado
+    una vez, con M1 en los 22 laborables; la regla de relanzamiento de 0.d, precisada a las 09:10 a «los
+    días que cuenta el criterio», aplicada con el calendario de cierres del repo: ningún mes se relanzó.
+  - PARADA 2 (la guardia negó el guion nuevo de los manifiestos): opción (b), la forma que propuso la
+    guardia (los ficheros por argumento), con cuatro cambios del consultor; revisado por él y pegado en
+    el anexo `manifiesto_f17.md` (sha256 del final `8bffd958…f89f`).
+- **La decisión adelantada para la PARADA final**: la sesión aplicó la regla del puente y no esperó al
+  consultor porque no saltó ninguna de sus PARADAS (punto 3).
+- **Las 11 desviaciones** (F17-CORRIDA-HISTORIAL.md, «Las desviaciones, todas»): (1) H1, los logs de la
+  instalación en el repo sin ensayo en un clon; (2) abril exportado primero; (3) el intento 1 de abril
+  apartado y relanzado; (4) las carpetas del apartado, con espacios en el nombre, renombradas; (5) el
+  lanzamiento de enero de las 08:49:41, rechazado por el exportador sin pedir nada; (6) el guion de los
+  manifiestos siguió la forma de la guardia; (7) los manifiestos preparados por un guion y no a mano;
+  (8) en la fase 0 no hubo la PARADA que fijaba el encargo; (9) los hashes de F4 antes de la fila de la
+  lectura; (10) la fila del control del intento 1 de abril, escrita dos minutos después de leerlo; (11)
+  el revisor, lanzado con la CI en marcha.
+- **Commits de la rama** (10):
+  - `c0b0516b` la apertura (encargo, contrato, Archivo 95 y la fila de HOLDOUT);
+  - `ed720386` la fase 0 (0.0 medida y el auditor), sin PARADA; riesgo alto;
+  - `c329d4dc` F1, el exportador y el grabador instalados (0 errors, 0 warnings los dos);
+  - `845b2125` la PARADA 1, la M1 del exportador en -1 los 30 días de abril;
+  - `40ae1162` la respuesta del consultor a la PARADA 1, copiada tal cual;
+  - `ce7c9b6e` F2 y F3 (los cuatro meses exportados, el grabador en marcha) y la PARADA 2;
+  - `3c426093` F4, los cuatro meses congelados con su manifiesto (respuesta a la PARADA 2);
+  - `0b0f08c8` F5 y F6, los cuatro meses CUBREN, y la PARADA final sin esperar al consultor;
+  - `de6d613f` la CI, el revisor y sus hallazgos arreglados; lista para revisión;
+  - y este, `chore(cierre)`: sale el contrato; entran este registro, la fila de ERRORES-RECURRENTES,
+    la F y la deuda de PROJECT_STATE y la hoja de ruta.
+- **CI** (de Linux, por `fix/f17-corrida-historial`): run 47368862097 sobre `0b0f08c8` y run 47378169166
+  sobre `de6d613f` (comprobado con un `gh run view` suelto al cerrar), los dos con un solo fallo, el
+  aceptado (`test_state_check_ok_on_real_repo`, por el nombre `fix/`).
+- **Filas de HOLDOUT-EXPOSICIONES de la rama** (diez): del 2026-12-03, la apertura (22:20) y el control
+  del intento 1 de abril (23:59, tras leerlo a las 23:57); del 2026-12-04, los `make check` del día
+  (escrita el 2026-12-03 a las 23:27), los controles de abril relanzado, enero, julio y agosto (08:46,
+  09:02, 09:08 y 09:11, cada una antes de abrir el suyo), la lectura de F5 (09:45, antes de leer), lo que
+  la lectura descartó sin usar (10:17, por recuento: 175 filas de M1 y 5.113 de ticks de 2026-03 en
+  abril, 161 y 2.801 de 2026-06 en julio) y lo que leyó el revisor (11:11, después).
+- **Revisor** (opus, una pasada sobre `0b0f08c8`, pegada en F17-CORRIDA-HISTORIAL.md con lo hecho por
+  hallazgo): 0 bloquea, 5 importa, 5 menor (eje (a): 2 menor; eje (b): 3 importa y 2 menor; el alcance
+  extra del encargo: 2 importa y 1 menor). Todo arreglado en `de6d613f`.
+- **La revisión del consultor** (en GitHub, sobre `fix/f17-corrida-historial` en `de6d613f`, comprobada
+  en un clon): el diff contra `main`, 17 ficheros; los manifiestos declaran 43, 45, 47 y 43 ficheros, un
+  control cada uno, `cuadra` en True, versión 1.01 y todos en CRLF; las cuatro salidas del lector, sin
+  precios; ni el número de la cuenta ni ninguna fecha de un día reservado en lo añadido. Hallazgos del
+  consultor que el revisor no vio: ninguno.
+- **La lectura del consultor** (cada frase comprobada por la sesión contra ADR-0099:163-165,
+  PUENTE-TECHO.md:3-4 y :464-477 y :522-523, y el informe de la rama): el historial del servidor de FTMO
+  cubre los cuatro meses de construcción, así que el spread de FTMO sale del historial sin esperar al
+  grabador (ADR-0099 §5); usarlo como fuente de una medida sigue pidiendo un ADR que enmiende ADR-0005 y
+  ADR-0024 §4. La regla del puente, aplicada por mes y sin juntar meses, da `spread_menos_2` en enero,
+  julio y agosto y ninguna en abril; la diferencia de julio sale de 13 de los 23 días del criterio, los
+  que Dukascopy tiene, y la de abril de 21 de 22. PUENTE-TECHO.md ya midió esas filas sobre la
+  construcción junta (los cuatro meses, 76 días dev): `spread_menos_1`, `spread_menos_2` y `sin_spread`,
+  sueltas, dan no_gana, y la lectura del puente es «solo_juntas». El spread más barato de FTMO, por sí
+  solo, no cambia esa lectura; lo que se haga con ello lo decide el ADR de Aleks de la salida C,
+  declarando lo visto.
+- **El grabador**: en marcha desde las 09:14 del 2026-12-04 y sin leer, en una prueba gratuita de 14 días
+  abierta el 2026-12-03, que vence hacia el 2026-12-17: su rama tiene que leerlo antes. Sus `F17G_*` siguen
+  en `MQL5\Files`; `data\f17\` y `Desktop\f17-descartado\` se quedan en disco, fuera de git.
+- **El uso semanal del plan** (todos los modelos, `/usage`, dicho por Aleks): 64 % a las 22:18 del
+  2026-12-03, al abrir; 71 % a las 09:16 del 2026-12-04, con la exportación hecha; y 78 % a las 19:52 del
+  2026-12-04, que incluye la segunda pasada del diagnóstico sin rama NOCHE-2026-12-04, corrida después de
+  la entrega. (El «pendiente de Aleks» del informe de la rama se resuelve aquí.)
+- **Next Action:** ninguna letra entra ni sale. En la F, «ADR-0099 (F17, sin correr)» pasa a «ADR-0099
+  (historial F17: CUBRE)».
+- **PROJECT_STATE, Technical Debt:** entra la deuda de 0.f (ExportarTicksFTMO.mq5 pide la M1 con
+  CopyRates una vez, sin reintento ni error en el control; el runbook F17-HISTORIAL.md no avisa de «Max
+  bars in chart»). El consultor levantó para estas dos líneas el «no puede crecer» del encargo: no sale
+  nada a cambio, porque la rama no deja nada sin objeto.
+- **Hoja de ruta:** A.5 (el historial, corrido y leído; el grabador, en marcha) y el estado de R4.7, los
+  dos siguen ABIERTOS; y la fila F:F17. El Marcador no cambia: la rama no corrió el arnés.
+- **Deuda para la rama de limpieza:** `data/manifests/README.md` dice que el manifiesto de F17 «se escribe
+  a mano con `sha256sum`», y esta rama lo preparó con un guion revisado (desviación 7); el README no cabía
+  en este commit.
