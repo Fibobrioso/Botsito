@@ -6,6 +6,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+from hypothesis import settings
 
 from tests import guarda_holdout
 
@@ -22,7 +23,16 @@ def repo() -> Path:
     return REPO
 
 
+# Hypothesis da 200 ms por ejemplo, y con la laptop cargada un ejemplo lo supera y el test sale
+# `Flaky`/`DeadlineExceeded` (trabajo/limpieza-tests-ci, C). Este perfil quita SOLO ese plazo, y
+# para TODA la suite: afecta a todos los tests de hypothesis, no solo a los que fallaban. Hereda del
+# perfil que hypothesis tenga activo al importarse (en GitHub Actions, su `ci`, que ya no tiene
+# plazo), asi que no cambia ni los ejemplos ni el azar (tests/unit/test_hypothesis_perfil.py).
+settings.register_profile("botsito", deadline=None)
+
+
 def pytest_configure(config: pytest.Config) -> None:
+    settings.load_profile("botsito")
     guarda_holdout.instalar()
 
 

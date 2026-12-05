@@ -186,6 +186,53 @@ borrador de P-G sobre «el run del merge»: el merge no tiene run propio (audito
 `tests/unit/test_push_atomico.py` y `tests/unit/test_hooks_utf8.py`, sin tocar, pasan con el párrafo
 (con el test nuevo, `11 passed`).
 
+El `make check` del commit de B (`debde53d`): `3927 passed, 6 xfailed`; `DURACION de make check: 1407
+s en total; por paso (s): test 1370, knowledge 34, …`; `PICO DE MEMORIA … 576 MiB`.
+
+## C · El reloj: el tope del hook de arranque y el plazo de hypothesis
+
+**El tope** (`tests/unit/test_estado_sesion.py`, uno de los dos tests existentes que el encargo deja
+tocar): el `< 2` de `test_nunca_bloquea_y_es_rapido` pasa a `< TOPE_SEGUNDOS`, una constante del módulo
+igual a 5 (decisión del consultor) con su porqué en un comentario. **El test nuevo**,
+`test_el_tope_es_menor_que_el_timeout_del_hook` (mismo fichero), lee `.claude/settings.json` con
+`json` (solo lo lee: `.claude/` no se toca), busca el único hook de `SessionStart` cuyo comando nombra
+`estado_sesion.py` y exige que su `timeout` (hoy 10) sea mayor que el tope. **Cómo se vio rojo**: con
+el tope de antes (2), el test nuevo habría pasado, así que se vio rojo por mutación, en el árbol de la
+rama y deshecha con `sed` antes de seguir: con `TOPE_SEGUNDOS = 10`, `AssertionError: (10, 10)`.
+
+**El perfil de hypothesis** (`tests/conftest.py`): `settings.register_profile("botsito",
+deadline=None)` en el nivel del módulo y `settings.load_profile("botsito")` en `pytest_configure`,
+antes de la guarda del holdout. **Afecta a todos los tests de hypothesis de la suite, no solo a los
+que fallaban**: hoy hay 9 `@given` en `tests/`; 4 ya llevaban `@settings(… deadline=None)`
+(`test_agregacion.py:305`, `test_laminas_registro.py:192` y `:270`, `test_valores.py:54`) y 5 no
+(`test_audio.py:68`, `test_evidence.py:218`, `test_feedback.py:193`, `test_valores.py:45`,
+`test_velas.py:174`). **Matiz frente al encargo** («los cinco que fallaban con la laptop cargada»):
+esos cinco son los que no llevaban el parche, no cinco que fallaran. El repo solo registra un
+`Flaky`/`DeadlineExceeded`, el de `test_valores.py` en el cierre de F38n (`test_valores.py:50-54`;
+ACTIVAR-SESION-06-MOTOR.md:187), en un test que ya lleva su `@settings`. Ninguno de los cinco tiene
+un fallo registrado: el perfil los cubre por prevención. (La verificación contaba «ocho tests con
+hypothesis»; con el Grep de hoy son nueve `@given`.)
+
+**Medido al escribirlo** (hypothesis 6.167.1, su `_settings.py`): en GitHub Actions
+(`GITHUB_ACTIONS=true`), hypothesis carga sola su perfil `ci`, que ya no tiene plazo y además fija
+`derandomize=True`, `database=None` y `suppress_health_check=[too_slow]`. Un perfil registrado sin
+`parent` hereda del perfil activo cuando se registra, así que en la CI `botsito` es `ci` sin cambios,
+y en local es `default` sin plazo. Si se hubiera fijado `parent=default`, la CI habría pasado a usar
+azar; eso no se hace.
+
+**El test nuevo** (`tests/unit/test_hypothesis_perfil.py`, 2 funciones):
+`test_la_suite_corre_con_el_perfil_sin_plazo` (el perfil existe sin plazo y el activo no tiene plazo)
+y `test_el_perfil_no_cambia_nada_mas_que_el_plazo` (ejemplos, azar, base de datos y comprobaciones de
+salud iguales a los del perfil del que hereda: `ci` si `is_in_ci()`, `default` si no). **Cómo se vio
+rojo**: escrito antes de tocar `conftest.py`, los dos fallan con `InvalidArgument: Profile 'botsito'
+is not registered`; con el cambio, `2 passed`. **La rama de la CI no se pudo ejecutar en local**: la
+guardia niega `GITHUB_ACTIONS=true` delante de `uv run` (no está en `NOMBRES_DE_ENTORNO`) y propone
+«sin esa variable», que es lo que se hace. La ejecuta la CI de `fix/` (F6), donde GitHub pone esa
+variable.
+
+Con los cambios: `test_estado_sesion.py`, `test_hypothesis_perfil.py`, `test_valores.py` y
+`test_agregacion.py`, `53 passed`; ruff y mypy, en verde.
+
 ## Estado
 
-EN CURSO: fase 0, A y B hechas; siguen C a E.
+EN CURSO: fase 0, A, B y C hechas; siguen D y E.
