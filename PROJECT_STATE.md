@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/validar-en-lote
 
 ## Current Feature
-Ninguna abierta: trabajo/f17-corrida-historial cerrada en main (stable/F40a-f17-corrida-historial). Lo siguiente, en la Next Action (F).
+trabajo/validar-en-lote EN CURSO (carril de guardias y deuda; excepción a RUMBO-2026-11.md §6 por decisión de Aleks del 2026-12-03): modificaciones_en_historial pide a git en lote, con los mismos hallazgos que la referencia fichero a fichero, y se mide cuánto acorta make check. Encargo docs/encargos/trabajo-validar-en-lote.md; informe docs/validation/VALIDAR-EN-LOTE.md.
 
 ## Stable Main State
 2d56826c · merge de `trabajo/f17-corrida-historial` (tag `stable/F40a-f17-corrida-historial`), sobre `stable/F39z-xdist-make-check` (58c29738). Informe docs/validation/F17-CORRIDA-HISTORIAL.md; el registro del cierre, al final de HISTORIA.
@@ -170,8 +170,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 95 (2026-12-03).
+— ninguna desde el Archivo 96 (2026-12-04).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 95 (2026-12-03).
+— ninguna desde el Archivo 96 (2026-12-04).
