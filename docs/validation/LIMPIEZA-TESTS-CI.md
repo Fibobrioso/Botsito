@@ -299,8 +299,19 @@ necesita ese contexto», y conserva que manda PROJECT_STATE. **`MASTER_PLAN.md:2
 desde el 2026-09-21 y ya no se actualiza en cada rama». La regla de `main` que seguía detrás se queda
 literal. Nada más de CLAUDE.md ni de `docs/plan/`. Se quedan como están, por el encargo: el mensaje
 de `state check` en `cli.py`, el docstring de `test_registro_accessors.py` y el registro de cambios de
-MASTER_PLAN. Por el contrato también se queda `docs/README.md:11` (auditor, H1; para la orden de
-cierre).
+MASTER_PLAN. Por el contrato también se quedó `docs/README.md:11` (auditor, H1), hasta la revisión
+del consultor.
+
+**`docs/README.md:11`, tras la revisión del consultor (2026-12-05).** El consultor decidió corregirla
+en un commit más de la rama, antes del cierre, y la ausencia en el contrato la da como error suyo
+(encargo, «Revisión del consultor y orden de cierre»). Antes, ningún test fija su texto: un Grep de
+`docs/README|docs" / "README|"docs", "README` en `tests/` no da ninguna coincidencia, y el de la frase
+«Se actualiza DENTRO de la rama» en todo el repo (sin HISTORIA) solo da esa línea y la cita de este
+informe. En el commit: `docs/README.md` entra en `rutas_permitidas` («solo la línea que presenta
+HANDOFF»), y la línea pasa de «resumen para retomar el proyecto desde otra terminal. Se actualiza
+DENTRO de la rama de cada funcionalidad antes del merge, nunca en `main` tras el tag (…)» a «un
+archivo congelado de las primeras semanas (hasta el 2026-09-21), que ya no se actualiza; si contradice
+PROJECT_STATE.md, manda PROJECT_STATE.md». Nada más de `docs/README.md`.
 
 El `make check` del commit de D (`a24afd81`): `3930 passed, 6 xfailed`; `DURACION de make check: 1295
 s en total; por paso (s): test 1267, knowledge 24, …`; `PICO DE MEMORIA … 577 MiB`.
@@ -400,8 +411,8 @@ que fallan.
   medido por el revisor). Lo que se pierde es la señal POR EJEMPLO de un ejemplo lento: en local
   queda el `HealthCheck.too_slow` de la generación, que en la CI suprime el perfil `ci`, y en los dos
   sitios la duración de cada test y la del paso `test` de `make check` (`DURACION`).
-- **`docs/README.md:11`** manda actualizar HANDOFF en cada rama, la misma regla que D retira; está fuera
-  del contrato y no se toca (auditor, H1). Para la orden de cierre.
+- **`docs/README.md:11`** mandaba actualizar HANDOFF en cada rama, la misma regla que D retira (auditor,
+  H1). Ya no está pendiente: la corrige el commit de la revisión del consultor (D).
 - **MASTER_PLAN §F** (`:196-199` y `:203-204`) conserva cosas que D corrige en HANDOFF; el encargo solo
   deja tocar la frase de HANDOFF (auditor, H2).
 - **Los README de `mql5/Scripts`, `mql5/Include/Botsito` y `mql5/tester`**: títulos del plan original y
@@ -413,7 +424,8 @@ que fallan.
 - **El nombre del menú «Max bars in chart» en otro idioma**: E.4 lo da en inglés, como lo dijo Aleks.
 - **`C:/Users/USER/gfp-bfdxlsx2`**, la carpeta vacía del fallo real (A), sigue en la carpeta del
   usuario: está fuera del repo y no la borra la sesión.
-- **El uso del plan** al abrir y al entregar: pendiente de Aleks.
+- **El uso del plan** al abrir y al entregar: pendiente de Aleks. Preguntado otra vez tras la revisión
+  del consultor (2026-12-05), Aleks contestó «No lo tengo».
 
 ## Para la orden de cierre
 
@@ -483,7 +495,8 @@ ejecutar --`) siguen abiertas y van a su propia rama (P-G e.1, e.2 y e.3; el enc
 
 **Lo que el cierre tiene que llevar además** (auditor, H13): el registro de HISTORIA del cierre y la
 fila de ERRORES-RECURRENTES de la rama. Y para el consultor:
-- `docs/README.md:11` (H1);
+- `docs/README.md:11` (H1): decidido en la revisión del consultor del 2026-12-05; la corrige el commit
+  de la revisión, antes del cierre (D), y ya no queda para el cierre;
 - el grabador de F17 vence hacia el 2026-12-17, y su rama tiene que leerlo antes (H12);
 - `C:/Users/USER/gfp-bfdxlsx2`, para que Aleks la borre si quiere (A).
 
@@ -691,6 +704,12 @@ sesión; las tres con su forma propuesta, separarlas, y separadas): `git diff --
 
 **El run del commit de la revisión.** Ese commit se empuja también a `fix/limpieza-tests-ci`. Su run
 (el del último commit) no puede ir dentro del propio commit: se da en el mensaje final a Aleks.
+Fue el `47560352491` sobre `08e52750`: paso de ffmpeg 13 s (19:34:25Z a 19:34:38Z), `1 failed, 3834
+passed, 103 skipped in 414.29s`, con el único fallo aceptado (`test_state_check_ok_on_real_repo`).
+
+**El commit de la revisión del consultor** (2026-12-05) trae `docs/README.md:11` (D), el mensaje del
+consultor al final del encargo y el uso del plan («No lo tengo»: pendiente de Aleks). Su run, el del
+último commit de la rama, va en el registro del cierre.
 
 ## Estado
 
@@ -698,6 +717,7 @@ Lista para revisión, NO cerrada. Hechos la fase 0 y A a E, cada uno con su comm
 sellado. Hecha la propuesta de F para la orden de cierre, sin tocar «Technical Debt» en la rama. F6
 corrió dos veces sobre `d594d854`, con un solo fallo, el aceptado. El revisor dio 1 bloquea, 6 importa
 y 5 menor: todos arreglados o declarados en el commit de la revisión, que lleva su propio run. Sin
-PARADAS. El uso del plan, al abrir y al entregar: pendiente de Aleks.
+PARADAS. El uso del plan, al abrir y al entregar: pendiente de Aleks. El consultor la revisó el
+2026-12-05 y la da por buena; antes del cierre, un commit más corrige `docs/README.md:11` (D).
 
 Rama lista para revisión, NO cerrada.

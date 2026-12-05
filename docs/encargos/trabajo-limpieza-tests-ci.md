@@ -71,3 +71,44 @@ Dado por Aleks (consultor) el 2026-12-05. Copiado tal cual:
 > docs/validation/LIMPIEZA-TESTS-CI.md: la base, la 0.0, el auditor, la línea base, cada punto con lo que se hizo y cómo se vio rojo su test, en qué te apartaste de P-G y por qué, los dos runs de la CI con la duración del paso de ffmpeg, lo que no se pudo medir o decidir, «Para la orden de cierre» con sus bytes (el punto F, la excepción a RUMBO §6 y lo que haya de la hoja de ruta: las tres notas de G.1 siguen abiertas) y el estado. El uso del plan al abrir y al entregar es un dato de Aleks: pídeselo y, si no está, «pendiente de Aleks». Cada día con make check lleva su fila de HOLDOUT que nombre la rama.
 >
 > Termina con: «Rama lista para revisión, NO cerrada.»
+
+## Revisión del consultor y orden de cierre (2026-12-05)
+
+Copiada tal cual:
+
+> Modelo: Opus 5.5 · Esfuerzo: medio
+>
+> Revisión del consultor (2026-12-05) de trabajo/limpieza-tests-ci, sobre 08e52750, leída en un clon: la rama está bien y se cierra. Antes del cierre va UN commit más en la rama; después, la orden de cierre. Aleks escribirá /cerrar-rama trabajo/limpieza-tests-ci él solo, en su línea, cuando hayas contestado a este mensaje.
+>
+> PASO 1 · Un commit antes del cierre (docs/README.md)
+> docs/README.md, en la línea que presenta HANDOFF.md, sigue diciendo que se actualiza dentro de la rama de cada funcionalidad antes del merge. Es la misma regla que el punto D retiró de CLAUDE.md y de MASTER_PLAN.md, y quedó fuera del contrato por un error del consultor (abajo). Decisión del consultor: se corrige ahora y no se deja para otra rama.
+> - Verifica antes que ningún test fija el texto de esa línea de docs/README.md.
+> - En un solo commit: añade docs/README.md a rutas_permitidas de contrato.yaml (solo esa línea del fichero), cambia la línea para que diga lo que es (un archivo congelado de las primeras semanas, hasta el 2026-09-21, que ya no se actualiza; si contradice a PROJECT_STATE.md, manda PROJECT_STATE.md), copia este mensaje entero al final de docs/encargos/trabajo-limpieza-tests-ci.md, y apúntalo en el informe: en «D», en «Lo que no se pudo medir o decidir» (ese punto deja de estar pendiente) y en «Para la orden de cierre».
+> - En ese mismo commit, el uso del plan en el informe: pídeselo a Aleks ahora (el de este momento; el de la apertura, si lo recuerda). Lo que no tenga se queda como «pendiente de Aleks».
+> - Orden de siempre: estadiar, make check a su fichero, leer el log, commit. La fila de HOLDOUT de hoy ya nombra la rama. Después, push a fix/limpieza-tests-ci y la CI de Linux una vez sobre ese commit, con un solo fallo aceptado (test_state_check_ok_on_real_repo). Si falla otra cosa, PARADA.
+>
+> PASO 2 · Orden de cierre (decisión de Aleks del 2026-12-05)
+> Tag: stable/F40c-limpieza-tests-ci. Sigue docs/runbooks/RITUAL.md con todas sus puertas.
+>
+> En el chore(cierre) (solo contrato.yaml, HISTORIA.md, ERRORES-RECURRENTES.md, PROJECT_STATE.md y, si cambiara, HOJA-DE-RUTA.md):
+> 1. Sale contrato.yaml.
+> 2. El registro del cierre en HISTORIA: el tag, el merge como git rev-parse "stable/F40c-limpieza-tests-ci^{commit}", los commits de la rama con su sha corto y de qué trata cada uno (los ocho de hoy, el del paso 1 y este), y los runs de la CI con su commit y su resultado (47551543909 en sus dos intentos sobre d594d854, 47560352491 sobre 08e52750 y el del paso 1).
+> 3. Technical Debt, como lo propone el informe en «Para la orden de cierre», que apruebo tal cual:
+>  - Salen la línea del test intermitente y la de ffmpeg, con su bloque «# Technical Debt PAGADA · sale de PROJECT_STATE.md en trabajo/limpieza-tests-ci (2026-12-05)», condición (a), con el texto que el informe trae preparado.
+>  - Sale entera la línea del exportador de F17, con su bloque PAGADA «en lo del runbook», y entra en su sitio la línea nueva: «- ExportarTicksFTMO.mq5 pide la M1 con CopyRates una vez, sin reintento ni error en el control (F17-CORRIDA-HISTORIAL.md, PARADA 1).» Es una excepción declarada a «lo que se queda no se resume ni se reescribe» (docs/state/README.md), por decisión del consultor del 2026-12-05: la línea medía 196 bytes y no admitía la condición ACORTADA.
+>  - Entra una línea nueva en Technical Debt: «- Restos desfasados que trabajo/limpieza-tests-ci no tocó: MASTER_PLAN §F, tres README de mql5/, F17-HISTORIAL.md, tres skip que ya no pueden saltar y dos notas de XDIST-MAKE-CHECK.md (LIMPIEZA-TESTS-CI.md, «Lo que no se pudo medir o decidir»).» Si alguno de esos restos no es como lo dice el informe, ajusta la línea al informe y dilo.
+> 4. La fila de la rama en ERRORES-RECURRENTES.md, con las cuatro columnas. Los hallazgos del revisor, del informe (1 bloquea, 6 importa, 5 menor; lo hecho con cada uno). Los del consultor:
+>  - (importa, error del consultor) El contrato dejó fuera docs/README.md, que lleva la misma regla de HANDOFF que D retiraba: antes de escribir el contrato no buscó en docs/ quién más repetía la regla. Lección: antes de retirar o cambiar una regla escrita, se busca con grep en todo el repo quién la repite, y cada sitio entra en el contrato o se nombra como excluido a propósito.
+>  - (menor, error del consultor) El encargo pedía ver cada test rojo «en un clon desechable», y la guardia niega ejecutar en un clon un fichero cambiado en la rama. Es la segunda rama seguida en que el consultor pide una medida en una forma que la guardia no deja (la anterior, trabajo/validar-en-lote). Lección: la forma de ver rojo un test se escribe con la vía que la guardia permite (el test dentro de tests/, o por construcción y declarado), comprobada antes.
+>  - (menor) tests/unit/test_hypothesis_perfil.py importa is_in_ci de hypothesis._settings, un módulo privado: una subida de versión de hypothesis puede romper el test sin que haya cambiado nada nuestro. Se acepta; si rompe, se arregla el test, no el perfil.
+>  - (menor) Dos tests se vieron rojos mutando el árbol real y deshaciéndolo, no en un clon; está declarado y la sesión no rodeó la guardia.
+>  - Lista 0.0: diez afirmaciones, ninguna FALSA, dos con matiz.
+>  - Lo que se le escapó al revisor: nada que bloquee. Enseñanza para él: cuando una rama retira una regla de un documento, buscar si otro documento la repite (aquí lo vio el auditor de la fase 0, no él).
+> 5. Next Action: no cambia. Hoja de ruta: no cambia; las tres notas de G.1 siguen abiertas.
+> 6. Queda escrito en el registro del cierre: es la tercera rama de infraestructura seguida, excepción al reparto de RUMBO-2026-11.md §6 por decisión de Aleks del 2026-12-05, mientras la fidelidad espera al ADR de la salida C y al backtest de julio de 2024.
+>
+> Mensaje del merge: «merge: trabajo/limpieza-tests-ci (el test intermitente, el paso de ffmpeg de la CI, los tests sensibles al reloj y los README y HANDOFF al día)». Si el cierre pasa de medianoche, la fila de HOLDOUT del día nuevo va en su commit antes del chore(cierre), como manda RITUAL.md.
+>
+> Después: merge --no-ff, tag sobre el merge, commit de estado (solo Current Branch, Current Feature, Stable Main State y Last Stable Commit), make check sellado, push atómico de main y el tag (Aleks confirma con «1. Yes»), CI de main en verde con consultas sueltas (si el run no registra pasos en diez minutos o falla en el paso de ffmpeg, el párrafo nuevo de RITUAL.md), y borrado de trabajo/limpieza-tests-ci y de fix/limpieza-tests-ci.
+>
+> Informe final: sha de main, sha del merge, tag, run de la CI de main y su resultado, ramas que quedan (solo main), tamaño de PROJECT_STATE.md, número de funciones de test y el siguiente tag (F40d).

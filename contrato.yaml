@@ -19,6 +19,7 @@ rutas_permitidas:
   - data/manifests/README.md
   - CLAUDE.md  # solo la línea que presenta HANDOFF
   - docs/plan/MASTER_PLAN.md  # solo la línea que manda actualizar HANDOFF
+  - docs/README.md  # solo la línea que presenta HANDOFF (revisión del consultor del 2026-12-05)
   - src/botsito/comun/historial.py  # solo el docstring de modificaciones_preparadas
   - docs/encargos/trabajo-limpieza-tests-ci.md
   - docs/validation/LIMPIEZA-TESTS-CI.md
