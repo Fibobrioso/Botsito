@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/f17-corrida-historial
 
 ## Current Feature
-Ninguna abierta: trabajo/xdist-make-check cerrada en main (stable/F39z-xdist-make-check). Lo siguiente, en la Next Action (F).
+trabajo/f17-corrida-historial EN CURSO (R4.7, F17): primera corrida del historial de F17 en una prueba gratuita de FTMO. Encargo docs/encargos/trabajo-f17-corrida-historial.md; informe docs/validation/F17-CORRIDA-HISTORIAL.md.
 
 ## Stable Main State
 58c29738 · merge de `trabajo/xdist-make-check` (tag `stable/F39z-xdist-make-check`), sobre `stable/F39y-preparacion-sesion-9` (ed4f45e2). Informe docs/validation/XDIST-MAKE-CHECK.md; el registro del cierre, al final de HISTORIA.
@@ -25,7 +25,7 @@ Ninguna abierta: trabajo/xdist-make-check cerrada en main (stable/F39z-xdist-mak
 D. Endurecer la guardia por formas raras de bash, git, awk, sed y PowerShell que ninguna sesión usa (lista en GUION-MISMO-COMANDO.md §1.26). Rama propia, sin prisa: la barrera real sigue siendo el código.
 
 
-F. La sesión 7 (7a y 7b, R4.3), ingerida y ACTIVADA; A-35, A-43, A-48 y A-58, respondidas en parte el 2026-12-02 (ACTIVAR-RESPUESTAS-2026-12-02.md): toma_antes_de_la_ventana pasó a no_cuenta; A-43, abierta solo por la retoma. La sesión 9, preparada (PREPARACION-SESION-9.md y docs/sesion-9/PREGUNTAS.md: S-1 A-35 con A-43, S-2 A-59 y S-3 A-58, el bloque de días y sus láminas, fuera del repo), sin grabar hasta R4.7; las láminas ya dibujan las esperas de ADR-0097. La corrida (3) de ADR-0070 §3 dio «no» (RECORRIDA-CONSTRUCCION-3.md); la línea base vigente es anexos/RECORRIDA-CONSTRUCCION-3/cuenta-por-mes.txt; el pivote de ADR-0093 §6, «una sesión más». La meta de ADR-0098 (salida C), ADR-0099 (F17, sin correr) y el backtest del trader con costes (ADR-0100: enero y julio de 2024); su D0, el recuadro de Aleks con las dos reglas de enero en ADR-0100 §2 (RESPUESTAS-TRADER-2026-12-01.md), en R4.7 y R4.10 de la hoja de ruta. El vídeo de mapeo (recibido el 2026-11-18): SIN ABRIR y fuera del repo, no se ingiere; octubre y noviembre de 2026, reservados. R6a, en los huecos.
+F. La sesión 7 (7a y 7b, R4.3), ingerida y ACTIVADA; A-35, A-43, A-48 y A-58, respondidas en parte el 2026-12-02 (ACTIVAR-RESPUESTAS-2026-12-02.md): toma_antes_de_la_ventana pasó a no_cuenta; A-43, abierta solo por la retoma. La sesión 9, preparada (PREPARACION-SESION-9.md y docs/sesion-9/PREGUNTAS.md: S-1 A-35 con A-43, S-2 A-59 y S-3 A-58, el bloque de días y sus láminas, fuera del repo), sin grabar hasta R4.7; las láminas ya dibujan las esperas de ADR-0097. La corrida (3) de ADR-0070 §3 dio «no» (RECORRIDA-CONSTRUCCION-3.md); la línea base vigente es anexos/RECORRIDA-CONSTRUCCION-3/cuenta-por-mes.txt; el pivote de ADR-0093 §6, «una sesión más». La meta de ADR-0098 (salida C), ADR-0099 (historial F17: CUBRE) y el backtest del trader con costes (ADR-0100: enero y julio de 2024); su D0, el recuadro de Aleks con las dos reglas de enero en ADR-0100 §2 (RESPUESTAS-TRADER-2026-12-01.md), en R4.7 y R4.10 de la hoja de ruta. El vídeo de mapeo (recibido el 2026-11-18): SIN ABRIR y fuera del repo, no se ingiere; octubre y noviembre de 2026, reservados. R6a, en los huecos.
 
 
 
@@ -155,6 +155,7 @@ Una linea por deuda ABIERTA; texto entero y criterio de salida: `docs/state/READ
 - El libro de septiembre no está en libros.yaml: no se lee, ni por la puerta, sin su declaración (ADR-0039). Dueño: la rama que vaya a leer septiembre.
 - El día quemado de holdout-2 no está en retirados.yaml (lo excluyen HOLDOUT-EXPOSICIONES, «Lo que esto obliga», 4, y PREREGISTRO.md) y casos_medidos lo cuenta. Dueño: la rama que dé uso a holdout-2 lo retira antes (ADR-0096 §2).
 - Tests que no miran el estado en los días sin ticks (`test_sello_respaldo`; ACTIVAR-SESION-08.md, F2). Dueño: la rama que vuelva a tocar el respaldo M1 o test_sello_respaldo.
+- ExportarTicksFTMO.mq5 pide la M1 con CopyRates una vez, sin reintento ni error en el control; el runbook F17-HISTORIAL.md no avisa de «Max bars in chart» (F17-CORRIDA-HISTORIAL.md, PARADA 1).
 
 ## Reglas vivas
 Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de los manifiestos, el LF y UTF-8, Decisions and Rationale y Known Issues: `docs/runbooks/DECISIONES-DE-PROCESO.md`, en sus secciones del mismo nombre.
@@ -169,8 +170,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 94 (2026-12-03).
+— ninguna desde el Archivo 95 (2026-12-03).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 94 (2026-12-03).
+— ninguna desde el Archivo 95 (2026-12-03).
