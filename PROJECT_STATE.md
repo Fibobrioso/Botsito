@@ -16,7 +16,7 @@ a39c4396 · merge de `trabajo/validar-en-lote` (tag `stable/F40b-validar-en-lote
 a39c4396 · merge trabajo/validar-en-lote: modificaciones_en_historial pide a git en lote, con los mismos hallazgos; el paso knowledge de make check, de unos 200 s a 22 s · tag stable/F40b-validar-en-lote
 
 ## Tests Currently Passing
-2315 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2317 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 

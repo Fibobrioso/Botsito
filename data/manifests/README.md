@@ -90,7 +90,8 @@ ejecuciones 1, 2 y 3, y no es un dataset de velas del bot (el esquema v2 `mt5_de
 §H no existe en `src/`). Se escribe de una de dos formas, con el lector
 (`scripts/leer_historial_f17.py`) delante: a mano con `sha256sum`, o con un guion que se revisa antes
 de usarlo, como el que preparó los cuatro manifiestos de `trabajo/f17-corrida-historial`
-(`manifiesto_f17.py`, revisado en su PARADA 2 y pegado entero con su sha256 en
+(`manifiesto_f17.py`: el consultor revisó la versión de su PARADA 2, y la final lleva los cambios de
+su respuesta; las dos, con su sha256, y la final pegada entera, en
 `docs/validation/anexos/F17-CORRIDA-HISTORIAL/manifiesto_f17.md`). El esquema lo comprueba su `validar_manifiesto` en
 `tests/unit/test_manifiestos_f17.py` (la CLI del lector todavía no lo llama); el runbook es `docs/runbooks/F17-HISTORIAL.md`. Que un mes
 CUBRA no autoriza a usar sus ticks como fuente de una medida: eso pide un ADR que enmiende ADR-0005 y

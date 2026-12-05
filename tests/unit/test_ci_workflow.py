@@ -2,9 +2,10 @@
 
 Hasta esta rama, `sudo apt-get install ffmpeg` no tenía límite propio: cuando el runner se colgaba
 instalándolo, el job se quedaba parado hasta los 20 minutos de su `timeout-minutes` y se cancelaba
-antes de `make check` (HISTORIA.md lo registra varias veces; PROJECT_STATE, Technical Debt). Este
-test fija que el paso de ffmpeg tenga un límite propio menor que el del job, que cada intento vaya
-con `timeout`, que haya más de un intento y que antes de cada uno se recomponga un `dpkg` que un
+antes de `make check` (HISTORIA.md lo registra varias veces; docs/validation/LIMPIEZA-TESTS-CI.md,
+B). Este test fija que el paso de ffmpeg tenga un límite propio menor que el del job, que cada
+intento vaya con `timeout` y DENTRO de `sudo` (para que su señal de matar llegue a `apt-get`, que
+corre como root), que haya más de un intento y que antes de cada uno se recomponga un `dpkg` que un
 intento matado pudo dejar a medias. Lo que no cubre: un run que no registra ningún paso (un runner
 que no arrancó); eso lo dice `docs/runbooks/RITUAL.md`.
 """
@@ -57,3 +58,13 @@ def test_el_paso_de_ffmpeg_reintenta_con_timeout_y_recompone_dpkg() -> None:
     # todos los intentos, con su margen para matar, caben en el límite propio del paso
     por_intento = int(tope.group(2)) + int(tope.group(1) or 0)
     assert n_intentos * por_intento < int(paso["timeout-minutes"]) * 60, (n_intentos, por_intento)
+
+
+def test_el_timeout_corre_dentro_de_sudo() -> None:
+    """`sudo timeout … sh -c '…apt-get…'` y no `timeout … sudo sh -c '…'` (la forma de P-G b.2).
+    Fuera de `sudo`, el SIGKILL de `--kill-after` mataría a `sudo` y no a `apt-get`, que no lo
+    recibe; dentro, `timeout` es root y lo manda a su grupo de procesos (revisor de
+    trabajo/limpieza-tests-ci, b3)."""
+    run = str(_paso_de_ffmpeg(_job())["run"])
+    assert re.search(r"\bsudo timeout\b", run), run
+    assert not re.search(r"\btimeout\b[^\n]*\bsudo\b", run), run

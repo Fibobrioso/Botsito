@@ -10,6 +10,6 @@ de `Generado.mqh`). Se compila con `src/botsito/mql5bridge/compilar.py`, nunca d
 
 Aun NO existen (estan en `docs/plan/MASTER_PLAN.md`, sin hacer): `Include/Botsito/Params.mqh`,
 generado desde `knowledge/spec/` (F28), `Scripts/RunCases.mq5` (F30) y los `.ini` y resultados del
-Strategy Tester en `tester/` (F32). Los README de las subcarpetas describen bien lo que hay desde
-R6a.1, pero sus titulos aun nombran eso que falta, y el de `Include/Botsito/` llama v1 al journal,
-que es v2.
+Strategy Tester en `tester/` (F32). Los README de las subcarpetas van por detras: sus titulos aun
+nombran eso que falta; el de `Include/Botsito/` no nombra `Generado.mqh` y llama v1 al journal, que
+es v2; y el de `tester/` es solo un titulo.

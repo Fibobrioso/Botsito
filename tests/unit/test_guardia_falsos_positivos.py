@@ -140,6 +140,20 @@ def test_la_carpeta_limpia_no_lleva_azar_ni_fragmento_sensible(g: ModuleType) ->
             _borrar(carpeta)
 
 
+def test_base_usa_la_carpeta_limpia_si_el_temporal_lleva_un_fragmento(
+    g: ModuleType, base: Path, tmp_path: Path
+) -> None:
+    """`base` no vuelve a `mkdtemp` (revisor de trabajo/limpieza-tests-ci, b3): si el temporal de
+    pytest lleva un fragmento de `SENSIBLES` (en Windows, `AppData\\`), la carpeta del repo
+    inventado es la de `_carpeta_limpia`, `gfp-<pid>-<n>` en la del usuario; si no lo lleva, el
+    propio temporal."""
+    if any(s in str(tmp_path).lower() for s in g.SENSIBLES):
+        assert base.parent == Path.home(), base
+        assert re.fullmatch(r"gfp-\d+-\d+", base.name), base.name
+    else:
+        assert base == tmp_path
+
+
 def test_la_carpeta_limpia_salta_un_nombre_que_ya_existe(monkeypatch: pytest.MonkeyPatch) -> None:
     """Si una corrida anterior dejó `gfp-<pid>-<n>` (un proceso cortado, un pid reutilizado), la
     siguiente no falla ni la reutiliza: prueba el número siguiente."""
