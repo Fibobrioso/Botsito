@@ -115,8 +115,14 @@ def test_f_procesos_del_lote_por_directorio(repo: Path, directorio: str) -> None
     motivos: Counter[str] = Counter()
     original = historial._origen_o_motivo
 
-    def anotar(*args: object, **kwargs: object) -> tuple[str | None, str]:
-        alta, motivo = original(*args, **kwargs)  # type: ignore[arg-type]
+    def anotar(
+        del_recorrido: list[str],
+        de_todo: list[str],
+        padres: dict[str, list[str]],
+        fechas: dict[str, int],
+        min_descendiente: dict[str, int],
+    ) -> tuple[str | None, str]:
+        alta, motivo = original(del_recorrido, de_todo, padres, fechas, min_descendiente)
         if alta is None:
             motivos[motivo] += 1
         return alta, motivo

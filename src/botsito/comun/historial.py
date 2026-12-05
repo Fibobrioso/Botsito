@@ -64,8 +64,8 @@ def _git_con_entrada(repo: Path, entrada: bytes, *args: str) -> str | None:
     """Como `_git`, con `entrada` por la entrada estandar: para pedir a git muchas cosas en UN
     proceso (`cat-file --batch-check`, `hash-object --stdin-paths`) sin que las rutas pasen por la
     linea de comandos, que en Windows admite 32.767 caracteres como mucho. La entrada va en BYTES:
-    en modo texto, en Windows, cada salto de linea llegaria a git como CRLF y la ruta, con un
-    retorno de carro pegado. None si git falla, como `_git`."""
+    en modo texto, en Windows, Python escribiria cada salto de linea como CRLF, y asi no se depende
+    de como trate git ese retorno de carro. None si git falla, como `_git`."""
     resultado = subprocess.run(
         ["git", "-c", "core.quotepath=false", *args],
         cwd=repo,
@@ -322,6 +322,9 @@ def _origen_o_motivo(
 
 
 _OBJETO = re.compile(r"([0-9a-f]{40}|[0-9a-f]{64}) \S+ \d+")
+# Lo que la consulta por fichero de la referencia (`log -- <ruta>`) lee como comodin de pathspec:
+# una ruta que los lleve casa tambien con otras, y el lote no la decide.
+_COMODINES = ("*", "?", "[")
 
 
 def _objetos(repo: Path, nombres: list[str]) -> list[str | None] | None:
@@ -362,9 +365,10 @@ def modificaciones_en_historial(
     estandar, no por la linea de comandos.
 
     El primer commit de un fichero se decide sin preguntarlo solo cuando es inequivoco
-    (`_origen_o_motivo`); si no, o si el fichero no esta en HEAD, ese fichero se pregunta uno a
-    uno, como en la referencia. Y si un comando del lote falla o responde algo que no se entiende,
-    la respuesta es la de la referencia entera.
+    (`_origen_o_motivo`); si no, si su ruta lleva un comodin de pathspec, si el fichero no esta en
+    HEAD o si falta el objeto de su alta, ese fichero se pregunta uno a uno, como en la referencia.
+    Y si un comando del lote falla o responde algo que no se entiende, la respuesta es la de la
+    referencia entera.
     """
     if _no_evaluable(repo):
         return None
@@ -405,6 +409,8 @@ def modificaciones_en_historial(
             return modificaciones_en_historial_por_fichero(repo, directorio)
         de_todo = _entradas_del_log(todo, directorio)
         for ruta in vivos:
+            if any(c in ruta for c in _COMODINES):
+                continue  # la consulta por fichero de la referencia la lee como patron: uno a uno
             alta, _ = _origen_o_motivo(del_recorrido[ruta], de_todo.get(ruta, []), *grafo)
             if alta is not None:
                 origenes[ruta] = alta
@@ -424,8 +430,9 @@ def modificaciones_en_historial(
             veredictos[ruta] = f"borrado o renombrado: {ruta}"
             continue
         blob_origen, blob_head = blobs.get(ruta, (None, None))
-        if ruta not in blobs or blob_head is None:
-            # sin primer commit inequivoco, o fuera de HEAD: uno a uno, como la referencia
+        if ruta not in blobs or blob_head is None or blob_origen is None:
+            # sin primer commit inequivoco, fuera de HEAD, o sin el objeto del alta (`cat-file`
+            # mira que exista; el `rev-parse` de la referencia, no): uno a uno, como la referencia
             veredictos[ruta] = _violacion_de_un_fichero(repo, ruta)
         elif blob_origen and blob_origen != blob_head:
             veredictos[ruta] = f"modificado desde {origenes[ruta][:7]}: {ruta}"

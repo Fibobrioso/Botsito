@@ -707,36 +707,172 @@ def test_hash_object_que_falla_a_medias_pregunta_uno_a_uno(
     assert uno_a_uno == [EV3, EV4]
 
 
-def test_blob_de_origen_ausente_da_lo_mismo_que_la_referencia_sin_el(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """Si git no encuentra el blob del primer commit, la referencia no afirma nada de ese fichero
-    (`blob_origen` es None, ni en HEAD ni en el arbol); el lote, tampoco."""
-    repo, alta = _con_un_fichero(tmp_path, EV)
-    _escribir(repo, EV, "id: editado\n")
-    _commit(repo, "edita")
-    _escribir(repo, EV, "id: y en el arbol\n")
-    assert _ambas(repo) == [f"modificado desde {alta[:7]}: {EV}"]  # sin forzar nada
-    blob = historial._blob
+def _cat_file_sin(prefijo: str, original: Callable[..., str | None]) -> Callable[..., str | None]:
+    """Un `_git_con_entrada` cuyo `cat-file` responde `missing` a cada nombre que empieza por
+    `prefijo`, como cuando el objeto no esta en el repositorio (un clon parcial, un objeto
+    perdido). `cat-file` comprueba que el objeto exista; el `rev-parse <rev>:<ruta>` de la
+    referencia lee el sha de la entrada del arbol y no lo comprueba (revisor, B1)."""
 
-    def sin_el_del_alta(r: Path, revision: str, ruta: str) -> str | None:
-        return None if revision == alta else blob(r, revision, ruta)
-
-    monkeypatch.setattr(historial, "_blob", sin_el_del_alta)
-    original = historial._git_con_entrada
-
-    def cat_file_sin_el_del_alta(r: Path, entrada: bytes, *args: str) -> str | None:
+    def falso(r: Path, entrada: bytes, *args: str) -> str | None:
         salida = original(r, entrada, *args)
         if args[0] != "cat-file" or salida is None:
             return salida
         nombres = entrada.decode("utf-8").splitlines()
         return "".join(
-            f"{n} missing\n" if n.startswith(f"{alta}:") else f"{linea}\n"
+            f"{n} missing\n" if n.startswith(prefijo) else f"{linea}\n"
             for n, linea in zip(nombres, salida.splitlines(), strict=True)
         )
 
-    monkeypatch.setattr(historial, "_git_con_entrada", cat_file_sin_el_del_alta)
-    assert _ambas(repo) == []
+    return falso
+
+
+@pytest.mark.parametrize("cual", ["el del alta", "el de HEAD"])
+def test_un_blob_que_cat_file_no_encuentra_pregunta_ese_fichero_uno_a_uno(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, cual: str
+) -> None:
+    """Si `cat-file` no encuentra el objeto del alta o el de HEAD, el lote no decide nada de ese
+    fichero: lo pregunta uno a uno y da lo que da la referencia (nunca menos)."""
+    repo, alta = _con_un_fichero(tmp_path, EV)
+    _escribir(repo, EV, "id: editado\n")
+    _commit(repo, "edita")
+    _escribir(repo, EV, "id: y en el arbol\n")
+    esperado = [f"modificado desde {alta[:7]}: {EV}"]
+    assert modificaciones_en_historial_por_fichero(repo, D) == esperado
+    prefijo = f"{alta}:" if cual == "el del alta" else "HEAD:"
+    monkeypatch.setattr(
+        historial, "_git_con_entrada", _cat_file_sin(prefijo, historial._git_con_entrada)
+    )
+    resultado, procesos = _procesos(repo)
+    assert resultado == esperado
+    assert any("log" in args and args[-1] == EV for args in procesos)  # su log, uno a uno
+
+
+def test_una_linea_del_grafo_que_no_se_entiende_cae_a_la_referencia_entera(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo, esperado = _repo_con_hallazgos(tmp_path)
+    original = historial._git
+
+    def grafo_roto(r: Path, *args: str) -> str | None:
+        salida = original(r, *args)
+        return "esto no es un grafo\n" + (salida or "") if "--topo-order" in args else salida
+
+    monkeypatch.setattr(historial, "_git", grafo_roto)
+    referencia = _contar_la_referencia(monkeypatch)
+    assert modificaciones_en_historial(repo, D) == esperado
+    assert referencia.llamadas == [D]
+
+
+def test_un_commit_fuera_del_grafo_pregunta_el_fichero_uno_a_uno(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Si el log del directorio nombra un commit que el grafo no trae (`KeyError` en
+    `_origen_o_motivo`), los ficheros de ese commit se preguntan uno a uno."""
+    repo, alta = _con_un_fichero(tmp_path, EV)
+    _escribir(repo, EV, "id: editado\n")
+    _commit(repo, "edita")
+    original = historial._git
+
+    def grafo_sin_el_alta(r: Path, *args: str) -> str | None:
+        salida = original(r, *args)
+        if "--topo-order" not in args or salida is None:
+            return salida
+        return "".join(f"{x}\n" for x in salida.splitlines() if not x.startswith(alta))
+
+    monkeypatch.setattr(historial, "_git", grafo_sin_el_alta)
+    resultado, procesos = _procesos(repo)
+    assert resultado == [f"modificado desde {alta[:7]}: {EV}"]
+    assert any("log" in args and args[-1] == EV for args in procesos)
+
+
+def test_una_respuesta_rara_del_rev_parse_doble_pregunta_historial_evaluable(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Dos lineas, pero la primera no es `true` ni `false`: se pregunta `historial_evaluable`."""
+    repo, esperado = _repo_con_hallazgos(tmp_path)
+    original = historial._git
+
+    def rev_parse_raro(r: Path, *args: str) -> str | None:
+        if args[:3] == ("rev-parse", "--is-shallow-repository", "--show-toplevel"):
+            return f"quizas\n{r}\n"
+        return original(r, *args)
+
+    monkeypatch.setattr(historial, "_git", rev_parse_raro)
+    llamadas: list[Path] = []
+    evaluable = historial.historial_evaluable
+
+    def contar(r: Path) -> str | None:
+        llamadas.append(r)
+        return evaluable(r)
+
+    monkeypatch.setattr(historial, "historial_evaluable", contar)
+    assert modificaciones_en_historial(repo, D) == esperado
+    assert llamadas == [repo]
+
+
+def test_rutas_con_acento_y_crlf_van_en_lote(tmp_path: Path) -> None:
+    """La ruta con acento y espacio y el CRLF del arbol pasan por el `cat-file` y el
+    `hash-object --stdin-paths` del lote, sin caer uno a uno (siete procesos; revisor, B7)."""
+    repo = _repo(tmp_path)
+    _escribir(repo, ".gitattributes", "* text=auto eol=lf\n")
+    raro = f"{D}/vídeo 1/ev-x ñ.yaml"
+    _escribir(repo, raro, "id: a\nuno: 1\n")
+    _escribir(repo, EV, "id: x\nuno: 1\n")
+    _commit(repo, "añade")
+    (repo / EV).write_bytes(b"id: x\r\nuno: 1\r\n")  # el mismo contenido, con CRLF
+    _escribir(repo, raro, "id: b\nuno: 1\n")  # cambiado en el arbol
+    esperado = modificaciones_en_historial_por_fichero(repo, D)
+    assert esperado == [f"modificado en el arbol de trabajo: {raro}"]
+    resultado, procesos = _procesos(repo)
+    assert resultado == esperado
+    assert len(procesos) == 7, procesos
+
+
+def test_ruta_con_comodin_de_pathspec(tmp_path: Path) -> None:
+    """`[a]` en el nombre: la consulta por fichero de la referencia lee la ruta como patron y casa
+    tambien con `ev-a.yaml`, dado de alta antes; toma ese commit como primero, su blob no existe
+    para la ruta literal, y no afirma nada. El lote pregunta esa ruta uno a uno y da lo mismo
+    (revisor, B3). Hoy no hay ninguna ruta asi en los cinco directorios."""
+    repo, _ = _con_un_fichero(tmp_path, f"{D}/v1/ev-a.yaml", "id: a\n")
+    con_comodin = f"{D}/v1/ev-[a].yaml"
+    _escribir(repo, con_comodin, "id: corchetes\n")
+    _commit(repo, "alta con corchetes")
+    _escribir(repo, con_comodin, "id: editado\n")
+    _commit(repo, "edita")
+    resultado, procesos = _procesos(repo)
+    assert resultado == modificaciones_en_historial_por_fichero(repo, D)
+    assert resultado == []  # lo que da hoy la referencia
+    assert any("log" in args and args[-1] == con_comodin for args in procesos)
+
+
+@pytest.mark.parametrize(
+    ("del_recorrido", "de_todo", "fecha_del_merge", "esperado"),
+    [
+        # un git que poda con -m: el directorio ve una sola alta (b), --full-history ve dos
+        (["b"], ["b", "a"], 300, None),
+        # una sola creacion, y el merge que la lista es posterior: se decide
+        (["m", "a"], ["m", "a"], 300, "a"),
+        # el merge que la lista es anterior al alta (fechas desordenadas): no se decide
+        (["m", "a"], ["m", "a"], 100, None),
+        # el merge la crea (la lista respecto a sus dos padres): no se decide
+        (["m", "m"], ["m", "m"], 300, None),
+    ],
+)
+def test_origen_o_motivo_con_lo_que_daria_un_git_que_poda(
+    del_recorrido: list[str], de_todo: list[str], fecha_del_merge: int, esperado: str | None
+) -> None:
+    """Las condiciones 1 y 4 de `_origen_o_motivo` no cambian nada con el git de la fase 0, que no
+    poda con `-m` (el log del directorio ya ve todo); este test las fija con las entradas que
+    daria un git que poda (revisor, lo que no pudo comprobar). Grafo: `a` y `b` dan de alta el
+    fichero sobre `r`; `m` es un merge de `a` y de `x`."""
+    padres: dict[str, list[str]] = {"r": [], "a": ["r"], "b": ["r"], "x": ["r"], "m": ["x", "a"]}
+    fechas = {"r": 100, "a": 200, "b": 210, "x": 150, "m": fecha_del_merge}
+    min_descendiente: dict[str, int] = {}  # `m` es HEAD: sin descendientes
+    alta, motivo = historial._origen_o_motivo(
+        del_recorrido, de_todo, padres, fechas, min_descendiente
+    )
+    assert alta == esperado, motivo
+    assert (motivo == "") == (esperado is not None)
 
 
 # ------------------------------------------ F3: el lote frente a la referencia en el repo real
