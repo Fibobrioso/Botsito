@@ -27,6 +27,89 @@ Esta rama no mira material: ningún fotograma, ninguna transcripción, ningún l
 - `git branch --list` → solo `main`; `git ls-remote --heads origin` → solo `refs/heads/main`.
 - `wc -c PROJECT_STATE.md` → 24016.
 
+## La apertura y la línea base
+
+Commit `4bcd15f8` (`chore(rama): abre trabajo/limpieza-tests-ci …`). Antes del `make check`: `state
+check` en verde, `CONTRATO:` y `G2:` en verde, y `knowledge validate` sin `ERROR` (log en la carpeta de
+trabajo de la sesión). **La línea base**, del `make-check.log` de la apertura (lanzado después del
+`date` de las 10:10; mientras corría trabajaba el subagente `auditor-encargo`, que solo lee):
+
+    3923 passed, 6 xfailed in 1349.80s (0:22:29)
+    SELLO: make check en verde sobre el arbol 0e9abb663b206e0cfb34d3363fe7e2013580dca3
+    DURACION de make check: 1378 s en total; por paso (s): test 1351, knowledge 22, types 1, state 1, lint 1, contracts 0, contrato 0, sellar 0, config 0, desellar 0
+    PICO DE MEMORIA de make check: 581 MiB en `test` (suma de sus procesos, memoria comprometida, Windows; el mayor proceso, 558 MiB)
+
+## Fase 0
+
+Los dos documentos de partida se leyeron enteros antes de empezar: P-G.md (507 líneas) y
+2-VERIFICACION-LIMPIEZA.md (la verificación del 2026-12-05). Son propuesta: ningún parche se aplica a
+ciegas ni se da por medida ninguna de sus cifras.
+
+### 0.0 · Afirmaciones del consultor
+
+| # | Afirmación | Veredicto | Evidencia (medida en esta sesión) |
+|---|---|---|---|
+| 1 | La base | CIERTA | «La base, comprobada al abrir», arriba. |
+| 2 | Technical Debt lleva las dos líneas (el test intermitente y ffmpeg) y la del exportador de F17 que nombra el runbook | CIERTA | `PROJECT_STATE.md:149` «- test_guardia_falsos_positivos falla a veces por el nombre aleatorio de una carpeta temporal.»; `:152` «- La CI de Linux se cuelga a veces instalando ffmpeg …»; `:157` «- ExportarTicksFTMO.mq5 pide la M1 con CopyRates una vez, … el runbook F17-HISTORIAL.md no avisa de «Max bars in chart» …» (una línea antes que en P-G y en la verificación, que las ponían en :150, :153 y :158). |
+| 3 | `test_registro_accessors.py` exige que HANDOFF exista, lleve «botsito spec status» y ninguna versión de manifiesto | CIERTA, con MATIZ | `tests/contract/test_registro_accessors.py:202-212`: `read_text` del fichero (`:204`; si falta, excepción), la cadena exacta «`` `botsito spec status` ``» CON sus comillas invertidas (`:205`) y ningún `manifiesto \d+\.\d+\.\d+` (`:208`). HANDOFF ya la lleva (`docs/HANDOFF.md:858`). |
+| 4 | El hook de arranque tiene timeout 10 y el test le exige menos de 2 s | CIERTA | `.claude/settings.json:68-69` (`estado_sesion.py`, `"timeout": 10`); `tests/unit/test_estado_sesion.py:223` «assert segundos < 2, segundos». |
+| 5 | `test_push_atomico.py` solo mira los `git push` de los bloques de código; `test_hooks_utf8.py` también fija texto de RITUAL; ningún otro test fija dónde entra el párrafo | CIERTA | `tests/unit/test_push_atomico.py:110-123` (`_lineas_de_codigo`, `_pushes`): exactamente un `git push` en bloque en RITUAL, el atómico (`:126-129`), y lo mismo para TODOS los runbooks, también `F17-HISTORIAL.md` (`:132-141`); `tests/unit/test_hooks_utf8.py:185-188`: RITUAL lleva «PYTHONUTF8» y no «PYTHONUTF8=1 git commit». El auditor buscó los demás: ningún otro test lee RITUAL.md (`test_guardia_claude.py:1108` y `test_guardia_ci.py:80` usan literales). |
+| 6 | El paso de ffmpeg no tiene límite ni reintentos; el único límite es el del job, 20 min | CIERTA | `.github/workflows/ci.yml:16` «timeout-minutes: 20»; `:24` «- run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg». |
+| 7 | `historial_real.py` no lo recoge la corrida normal | CIERTA | Medido en `trabajo/validar-en-lote` (VALIDAR-EN-LOTE.md, F3: `pytest --collect-only -q tests/contract` no lo lista); no empieza por `test_` y `pyproject.toml` no cambia `python_files`. |
+| 8 | La verificación dice rehacer e.2, e.3 y borrar HANDOFF, y que las cifras de bytes de P-G son de un commit anterior: nada de eso entra | CIERTA, con MATIZ | `C:\Users\USER\Desktop\diagnosticos\NOCHE-2026-12-05\2-VERIFICACION-LIMPIEZA.md`, «Por rehacer». Matiz: «Por rehacer» trae también «a.2, matiz» (un sufijo que acabe en «data»), que toca a A, que sí entra; el arreglo de solo cifras lo cubre. Y de las cifras de P-G solo fallan los totales; las de cada línea (95, 148, 61) siguen valiendo. |
+| 9 | La línea del exportador mide 196 bytes y ACORTADA pide más de 200 | CIERTA | `sed -n 157p PROJECT_STATE.md \| wc -c` → 196; `docs/state/README.md:80` «una línea de Technical Debt de más de 200 bytes», medidos «con el salto de linea» (`:88-89`). |
+| 10 | `state check` comprueba «Tests Currently Passing» | CIERTA | `src/botsito/cli.py:82-93` (`contar_tests`: funciones `test_*` de `tests/**/test_*.py`, por AST) y `:130-137`. |
+
+### El auditor (`auditor-encargo`)
+
+47 afirmaciones: 30 correctas, 2 incorrectas y 15 con matiz, y 13 cosas que el repo pide y el encargo
+no recoge. Ninguna cambia el encargo ni es una FALSA de la 0.0.
+
+**Las dos incorrectas, y qué hace la rama:**
+- **A: «la línea de deuda no sale: se reescribe»** choca con `docs/state/README.md:71-72` («lo que se
+  queda no se resume ni se reescribe») y con el propio punto F. Solo aplicaría si A no reprodujera el
+  fallo; forzando el nombre se reproduce (A, abajo), así que no hace falta.
+- **D: la lista de «otras menciones de HANDOFF» está incompleta**: falta `docs/README.md:11`
+  («`HANDOFF.md`: resumen para retomar… Se actualiza DENTRO de la rama de cada funcionalidad antes del
+  merge»), la misma regla que D retira. Está fuera del contrato: no se toca, y va a «Lo que no se pudo
+  medir o decidir» y a «Para la orden de cierre».
+
+**Los matices que cambian algo en la rama:** A no tiene por qué cazarlo una regla de la guardia: el
+primer síntoma es el `assert` del propio fixture (`test_guardia_falsos_positivos.py:101`); la rama
+mide las dos cosas (A, abajo). D y E no traen test nuevo (los sostienen `test_registro_accessors.py` y
+`test_manifiestos_f17_ordenes.py`), y se dice en cada punto. La línea nueva del exportador tiene que
+apuntar a su informe y declarar el pago parcial como excepción.
+
+**Lo que el repo pide y el encargo no recoge** (H1-H13), con lo que hace la rama:
+
+| # | Qué | Qué hace la rama |
+|---|---|---|
+| H1 | `docs/README.md:11` manda actualizar HANDOFF en cada rama | Fuera del contrato: declarado, para la orden de cierre |
+| H2 | MASTER_PLAN §F (`:196-199`) conserva las falsedades que D corrige en HANDOFF, y `:203-204` dice que los comandos sobre `main` los ejecuta el usuario | Solo se toca la frase de HANDOFF (`:210-213`), como dice el encargo; lo demás, declarado |
+| H3 | Los README de `mql5/Scripts`, `mql5/Include/Botsito` y `mql5/tester` (protegidos) dicen lo mismo de falso que `mql5/README.md`, más un «journal v1» | El `mql5/README.md` nuevo no remite a ellos como si fueran ciertos; declarados |
+| H4 | `docs/runbooks/F17-HISTORIAL.md:66` repite «escrito a mano con `sha256sum`»; `:14`, el tiempo «no está medido»; `:3`, la prueba «que se active después» | E.4 solo añade los dos avisos; lo demás, declarado |
+| H5 | El «Arranque» de README.md manda `make check` sin fichero de salida, contra CLAUDE.md | Se corrige al reescribir README.md (D) |
+| H6 | Tres `skip` que ya no pueden saltar, para «una rama de limpieza» (AUDITORIA-2026-11-21.md, C3) | No entran (tests existentes fuera del contrato): declarados |
+| H7 | Dos notas de XDIST-MAKE-CHECK.md para «la rama de limpieza» (`-n 2` por parejas; los 42 ficheros de test que lanzan git) | No entran: declaradas |
+| H8 | ERRORES-RECURRENTES:82: «Si se repite, rama propia para el workflow» | El commit propio de B lo cumple en la práctica; declarado |
+| H9 | La línea nueva de F17 apunta a su informe; el pago parcial, como excepción | En la propuesta del punto F |
+| H10 | En `main` no se cancela por concurrencia; el merge no tiene run propio (el borrador de P-G habla de «el run del merge») | El párrafo de B no repite esa frase |
+| H11 | Ningún test de la guardia cubre `gh run cancel`, y `test_guardia_claude.py` (existente) no se puede tocar | Medido con el JSON de la guardia (B); declarado |
+| H12 | El grabador de F17 vence hacia el 2026-12-17 y su rama tiene que leerlo antes | Declarado para la orden de cierre |
+| H13 | El cierre lleva el registro de HISTORIA y la fila de ERRORES-RECURRENTES | «Para la orden de cierre» |
+
+**El cuelgue de la CI de `main` del 2026-12-03** (encargo, «De dónde viene») no está en el repo
+(auditor, 8). Consulta suelta de esta sesión: `gh run view 47246608414` → `headSha` e18477df…,
+`attempt` 2, `conclusion` `success`, de 01:48:36Z a 02:17:19Z del 2026-12-04 (el 2026-12-03 en hora de
+Lima). Es un dato de GitHub, no del repo.
+
+### Lo que la guardia deja, medido antes de B
+
+Pasando el comando por JSON a `.claude/hooks/guardia.py` (el de `main`), sin ejecutarlo:
+`gh run cancel 47532587467` → sale con 0 (lo deja); `gh run rerun 47532587467` → sale con 0. Lo que
+no se puede medir así es el clasificador de permisos de Claude Code: si negara alguno, lo lanza Aleks
+con «!», y el párrafo de RITUAL lo dice.
+
 ## Estado
 
-EN CURSO: apertura.
+EN CURSO: fase 0 hecha, sin PARADA; siguen A a E.
