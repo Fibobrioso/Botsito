@@ -297,6 +297,53 @@ de `state check` en `cli.py`, el docstring de `test_registro_accessors.py` y el 
 MASTER_PLAN. Por el contrato también se queda `docs/README.md:11` (auditor, H1; para la orden de
 cierre).
 
+El `make check` del commit de D (`a24afd81`): `3930 passed, 6 xfailed`; `DURACION de make check: 1295
+s en total; por paso (s): test 1267, knowledge 24, …`; `PICO DE MEMORIA … 577 MiB`.
+
+**Tres negativas de la guardia hasta aquí, y las tres con la forma que ella misma propone** (regla del
+2026-10-21; ninguna es PARADA):
+1. Un bucle `for` para leer los cuatro README de las subcarpetas de `mql5/` («el bucle `for` fija
+   `f`…»): se leyeron con un solo `cat` de las cuatro rutas.
+2. `GITHUB_ACTIONS=true` delante de `uv run pytest` («no esta en la lista cerrada
+   (`NOMBRES_DE_ENTORNO`)… Como reescribirlo: sin esa variable»): no se ejecutó; la rama de la CI de
+   `test_hypothesis_perfil.py` la ejecuta la CI de `fix/` (C).
+3. `git diff --stat` y `uv run pytest` en la misma llamada («antes, en el mismo comando, va `git diff
+   --stat`»): en dos llamadas.
+
+## E · Cuatro retoques de documentación
+
+Sin test nuevo (son documentación y un docstring). Los ficheros que los rodean pasan: `test_push_atomico.py`
+(también mira los bloques de código de F17-HISTORIAL.md; E.4 no añade ninguno),
+`test_manifiestos_f17_ordenes.py` (busca claves de esquema en `data/manifests/README.md`, `:128-139`),
+`test_manifiestos_f17.py`, `test_tree.py` y `test_data_manifest_history.py`: `41 passed`.
+
+- **E.1, `data/manifests/README.md`**, solo el pasaje del historial de F17. Antes decía «Se escribe a
+  mano con `sha256sum`». Ahora dice las dos vías, con el lector delante: a mano con `sha256sum`, o con
+  un guion que se revisa antes de usarlo, como `manifiesto_f17.py` de `trabajo/f17-corrida-historial`
+  (revisado en su PARADA 2 y pegado con su sha256 en su anexo `manifiesto_f17.md`). Las otras dos
+  frases iguales (demo de FTMO, `:62`, y órdenes y grabador, `:121`) se quedan: ahí sigue siendo cierto.
+  **Antes de editar** se comprobó que el hook de inmutabilidad de `data/manifests/` solo mira los
+  `.yaml` (`scripts/git-hooks/pre-commit:60-67`).
+- **E.2, `tests/README.md`**: una línea tras «`make check` ejecuta todo». Dice que
+  `tests/contract/historial_real.py` queda fuera a propósito (no empieza por `test_`), qué es, y que
+  se lanza con `uv run pytest tests/contract/historial_real.py -s` (su docstring, `:1-6`).
+- **E.3, el docstring de `modificaciones_preparadas`** (`src/botsito/comun/historial.py:519-521`; el
+  diff es solo el docstring). Ahora dice que la llaman los tests de historial (los cinco
+  `tests/contract/test_*_history.py`, por Grep) y que el hook `pre-commit` no la usa: comprueba lo
+  estadiado con `git diff --cached` y `awk` (`scripts/git-hooks/pre-commit:62`).
+- **E.4, `docs/runbooks/F17-HISTORIAL.md`, en «Cada vez: ejecutarlo»**, sin renumerar los pasos.
+  - En el paso 2: «Max bars in chart» en «Unlimited» (Tools → Options → Charts), y si tenía otro
+    valor, cerrar y reabrir MetaTrader y esperar la conexión en verde, porque el ajuste solo se aplica
+    al reiniciar. Con 100000 no llegó la M1 de abril (F17-CORRIDA-HISTORIAL.md, PARADA 1 y 0.a:
+    100000 antes, Unlimited después, `dia_*_m1` = -1 en los 30 días del intento 1).
+  - En el paso 3: la ventana de entradas trae fechas ya puestas (la primera vez, las de abril, que
+    son las del script: `ExportarTicksFTMO.mq5:42-43`). Hay que cambiarlas y comprobar las dos
+    casillas antes de OK; por eso abril salió primero, y un enero con la fecha final mal puesta lo
+    negó el propio exportador (F17-CORRIDA-HISTORIAL.md, F2).
+  - El menú va en inglés porque así lo dijo Aleks en esa rama; su nombre en otro idioma no está medido.
+  - Lo demás del runbook que el auditor marcó (H4: `:3`, `:14`, `:66`), sin tocar.
+
 ## Estado
 
-EN CURSO: fase 0, A, B, C y D hechas; sigue E.
+EN CURSO: fase 0 y A a E hechas; siguen F (propuesta para la orden de cierre), F6 (CI de `fix/`) y el
+revisor.
