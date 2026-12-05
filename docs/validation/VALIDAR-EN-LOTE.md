@@ -206,6 +206,75 @@ pasará de la medianoche. Ningún fotograma, transcripción ni libro; nada de
 **Sin PARADA de fase 0**: ninguna afirmación FALSA cambia el encargo, y P-C se pudo leer. La rama
 sigue con F1.
 
+El `make check` del commit de la fase 0 (`916c84f5`), en reposo (sin nada más corriendo), sirve de
+segunda referencia «antes» para F5: `3863 passed, 6 xfailed`; `DURACION de make check: 1790 s en
+total; por paso (s): test 1577, knowledge 207, …`; `PICO DE MEMORIA … 581 MiB`.
+
+## F1 · La referencia y los sintéticos, antes que el lote
+
+**El código.** En `src/botsito/comun/historial.py`, el cuerpo de `modificaciones_en_historial` pasa
+sin cambios a `modificaciones_en_historial_por_fichero`, la referencia, que se queda como red. La
+función pública la llama, así que este commit no cambia ningún comportamiento. La firma pública y sus
+llamadores no cambian.
+
+**Los sintéticos**, en `tests/contract/test_historial_en_lote.py`: 27 funciones de test y 36 casos
+con los parámetros. Cada uno afirma dos cosas. `_ambas` comprueba que la referencia y la función
+pública dan lo mismo, orden y `None` incluidos, y el test fija el hallazgo que da la función de hoy.
+En F1 la pública todavía es la referencia; en F2 pasa a ser el lote y los hallazgos no se tocan.
+
+| Caso del encargo | Test | Hallazgo de hoy |
+|---|---|---|
+| sin cambios | `test_sin_cambios` | `[]` |
+| los no protegidos (README y `_*.yaml`) | `test_los_no_protegidos_readme_y_guion_bajo` (y un `.txt`; cambiados, regenerados, en el árbol y borrados) | `[]` |
+| modificar | `test_modificar` | «modificado desde <alta>» |
+| modificar y volver al contenido original | `test_modificar_y_volver_al_contenido_original` | `[]` |
+| borrar | `test_borrar` | «borrado o renombrado» |
+| renombrar | `test_renombrar` (y después editar el renombrado) | «borrado o renombrado» del viejo; después, además, «modificado desde <commit del renombre>» del nuevo |
+| modificar solo en el árbol de trabajo | `test_modificar_solo_en_el_arbol_de_trabajo` (también estadiado) | «modificado en el arbol de trabajo» |
+| un merge que trae el protegido | `test_merge_que_trae_el_protegido[padre 1 / padre 2]` | `[]` |
+| un merge que lo cambia en una rama | `test_merge_que_cambia_el_protegido_en_una_rama[padre 1 / padre 2]` | «modificado desde <alta>» |
+| una edición escondida en un merge | `test_edicion_escondida_en_un_merge` | «modificado desde <alta>» |
+| un alta escondida en un merge | `test_alta_escondida_en_un_merge` (y después retocada y borrada) | `[]`; «modificado desde <el merge>»; «borrado o renombrado» |
+| alta doble en la historia lineal | `test_alta_doble_en_la_historia_lineal[mismo contenido / distinto]` | `[]` / «modificado desde <la primera alta>» |
+| alta doble en dos ramas, con los dos órdenes de padres | `test_alta_doble_en_dos_ramas[a padre 1 / b padre 1]` | `[]`, y tras retocar, «modificado desde <alta de a>» en los dos órdenes (este git no poda con `-m`; con uno que podara, la del padre 1: el test lleva las dos) |
+| el `merge -s ours` de 0.0.13 | `test_0_0_13_log_m_no_poda_la_rama_descartada_por_merge_ours` | «borrado o renombrado» del fichero de la rama descartada (con un git que podara con `-m`, `[]`) |
+| añadir y retocar en el mismo commit | `test_anadir_y_retocar_en_el_mismo_commit` | `[]` |
+| añadir y retocar en el siguiente | `test_anadir_y_retocar_en_el_commit_siguiente` | «modificado desde <alta>» |
+| un fichero en el índice que aún no está en HEAD | `test_un_fichero_en_el_indice_que_no_esta_en_head` (uno nuevo estadiado; y uno borrado en HEAD que vuelve al índice con otro contenido) | `[]`; «modificado en el arbol de trabajo» |
+| fechas de committer desordenadas | `test_fechas_de_committer_desordenadas` (y `test_fechas_de_committer_iguales`) | «modificado desde <el merge 1>»: la referencia toma como primer commit un MERGE, porque git imprime el alta antes que él; con fechas iguales, «modificado desde <alta>» |
+| clon superficial | `test_clon_superficial_no_es_evaluable` | `None` |
+| sin git | `test_sin_git` | `None` |
+| proyecto anidado en otro repo | `test_proyecto_anidado_en_otro_repo_no_es_evaluable` | `None` |
+| CRLF en el árbol en los tres modos de P-C | `test_crlf_en_el_arbol_de_trabajo[gitattributes_lf / autocrlf_true / autocrlf_false]` | el mismo contenido con CRLF: `[]`, `[]` y «modificado en el arbol de trabajo»; un cambio de verdad con CRLF: «modificado en el arbol de trabajo» en los tres |
+| una ruta con espacio y acento | `test_ruta_con_espacio_y_acento` | `[]`; «modificado en el arbol de trabajo»; «modificado desde <alta>» |
+| una ruta que git entrecomilla | `test_ruta_que_git_entrecomilla` | `[]` (ver abajo) |
+| muchas rutas | `test_muchas_rutas` | los tres hallazgos, uno de cada clase |
+| los otros cuatro directorios | `test_los_otros_cuatro_directorios[feedback / manifiestos / transcripciones / fotogramas]` (con README, un `_*.yaml` y un fichero de otro directorio) | `[]`; «modificado en el arbol de trabajo»; «modificado desde <alta>» |
+
+**Se montaron todos los casos.** Tres decisiones de cómo:
+
+- **La ruta que git entrecomilla.** NTFS no admite una comilla doble en un nombre, así que el fichero
+  entra solo en el índice (`update-index --cacheinfo`) y se commitea sin fichero en el árbol. git
+  para Windows también lo negaba («Invalid path»: el primer intento se saltó con ese motivo) hasta
+  poner `core.protectNTFS=false` en el repo temporal. Medido: la ruta sale entrecomillada en el log
+  (empieza por `"`), y `_es_protegido` no la reconoce, porque no empieza por
+  `knowledge/evidence/`. La función de hoy no mira ese fichero; va para el consultor, abajo.
+- **Las fechas.** Cada llamada a git de estos tests lleva fecha de autor y de committer propia y
+  creciente (`_RELOJ`, en formato `@<segundos> +0000`). git imprime el log por fecha, y con la hora
+  real dos commits del mismo segundo podían cambiar de orden de una corrida a otra; habría sido un
+  test intermitente. Los dos casos de fechas las ponen a mano y comprueban que se aplicaron.
+- **Muchas rutas.** Con 200 ficheros, como P-C (600), el test tardó 116 s (medido con
+  `--durations`): la referencia pregunta cuatro veces por fichero y en F1 corre dos veces por
+  comprobación. Queda con 90 rutas de 170 caracteres y una sola comprobación: el `cat-file` del lote
+  recibe dos líneas por fichero, 34.920 caracteres, por encima de los 32.767 de la línea de comandos
+  de Windows, y el test lo afirma. Que ninguna ruta vaya por la línea de comandos lo afirma en F2 un
+  espía de los procesos. Tarda 24 s en F1.
+
+**Criterio (b) en F1:** los cinco tests de historial de `tests/contract/` y
+`tests/unit/test_historial_sin_git.py`, sin editarlos, con los sintéticos: `66 passed in 353.09s`,
+ninguno saltado (casi todo el tiempo es la validación entera del repo real que piden los que ya
+existían). mypy (los 332 ficheros) y ruff, en verde.
+
 ## Estado
 
-EN CURSO: fase 0 hecha, sin PARADA; sigue F1.
+EN CURSO: fase 0 y F1 hechas; sigue F2.

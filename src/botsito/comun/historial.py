@@ -208,6 +208,17 @@ def modificaciones_en_historial(
 
     None si no hay git. Incluye el arbol de trabajo: una edicion sin commitear tambien cuenta.
     """
+    return modificaciones_en_historial_por_fichero(repo, directorio)
+
+
+def modificaciones_en_historial_por_fichero(
+    repo: Path, directorio: str = DIRECTORIO_EVIDENCIA
+) -> list[str] | None:
+    """REFERENCIA de `modificaciones_en_historial`: su cuerpo de antes del lote, sin cambios
+    (`trabajo/validar-en-lote`, docs/validation/VALIDAR-EN-LOTE.md). Pregunta a git cuatro veces
+    por fichero (el `log` de su primer commit, los dos blobs y el `hash-object` del arbol de
+    trabajo). Se queda en el codigo como red: los tests comparan con ella la funcion publica.
+    """
     if historial_evaluable(repo) is not None:
         return None
     historico = _git(

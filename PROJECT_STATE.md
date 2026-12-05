@@ -16,7 +16,7 @@ trabajo/validar-en-lote EN CURSO (carril de guardias y deuda; excepción a RUMBO
 2d56826c · merge trabajo/f17-corrida-historial: el historial de ticks de FTMO cubre los cuatro meses de construcción; congelados con su manifiesto · tag stable/F40a-f17-corrida-historial
 
 ## Tests Currently Passing
-2267 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2293 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 
