@@ -24991,3 +24991,115 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 96 (2026-12-04).
+
+# Registro de cierre · `trabajo/limpieza-tests-ci` (2026-12-05)
+
+- Orden de cierre de Aleks del 2026-12-05, junto a la revisión del consultor (sobre `08e52750`, leída en
+  un clon), pegada en la conversación de la sesión y copiada al final del encargo; Aleks tecleó
+  después `/cerrar-rama trabajo/limpieza-tests-ci` en su línea. Antes del cierre, el consultor pidió un
+  commit más en la rama (`f0373234`, paso 1 de su mensaje). La rama tenía 9 commits sobre `main`
+  (`a32f9477`), de `4bcd15f8` a `f0373234`. No hizo falta un commit para la fila de HOLDOUT del cierre:
+  la del 2026-12-05 ya estaba en la rama. Con este, 10 commits.
+- Tag: `stable/F40c-limpieza-tests-ci`. El merge es
+  `git rev-parse "stable/F40c-limpieza-tests-ci^{commit}"` (su sha queda en `Last Stable Commit`).
+- **La excepción al reparto**: es la tercera rama de infraestructura seguida (tras
+  `trabajo/xdist-make-check` y `trabajo/validar-en-lote`, con `trabajo/f17-corrida-historial` entre
+  medias), excepción al reparto de `docs/plan/RUMBO-2026-11.md` §6 por decisión de Aleks del
+  2026-12-05, mientras la fidelidad espera al ADR de la salida C y al backtest de julio de 2024.
+- **Lo hecho** (carril «Guardias y deuda»; LIMPIEZA-TESTS-CI.md):
+  - A, el test intermitente: `test_guardia_falsos_positivos` fallaba cuando el nombre al azar de
+    `mkdtemp` formaba «xlsx», un fragmento de `SENSIBLES` de la guardia (reproducido con un nombre
+    forzado). La carpeta limpia es ahora `gfp-<pid>-<n>`, sin azar, con tres tests.
+  - B, la CI: el paso de ffmpeg de `ci.yml` tiene límite propio (8 minutos) y tres intentos de 120 s
+    con `timeout` dentro de `sudo` y `dpkg --configure -a`, sujetos por `tests/unit/test_ci_workflow.py`;
+    RITUAL.md gana el párrafo «Si un run de la CI no registra ningún paso en diez minutos, o falla en el
+    paso de ffmpeg».
+  - C, el reloj: el tope de `test_estado_sesion.py` pasa de 2 a 5 s, con un test que lo ata al
+    `timeout` del hook en `.claude/settings.json`; la suite corre con un perfil de hypothesis sin plazo
+    (`tests/conftest.py`) que hereda del activo y en GitHub Actions no cambia nada, con
+    `tests/unit/test_hypothesis_perfil.py`.
+  - D, los documentos: README.md y `mql5/README.md` reescritos (la CLI, sacada de `cli.py`); HANDOFF
+    congelado como archivo con su cabecera y tres pasajes corregidos; la línea de CLAUDE.md, la frase de
+    MASTER_PLAN y, tras la revisión del consultor, la línea de `docs/README.md`.
+  - E, cuatro retoques: `data/manifests/README.md` (F17), `tests/README.md` (`historial_real.py`), el
+    docstring de `modificaciones_preparadas` y dos avisos en F17-HISTORIAL.md («Max bars in chart» y
+    las fechas de la ventana de entradas).
+  - La fase 0, con la lista «0.0 · Afirmaciones del consultor»: diez afirmaciones, ninguna FALSA, dos con
+    MATIZ (3 y 8).
+  - Los tests nuevos, vistos rojos: el de B (`timeout` dentro de `sudo`) en un clon desechable; el
+    mecanismo de A y el tope de C mutando el árbol real y deshaciéndolo; el de `base`, por construcción,
+    porque la guardia niega ejecutar en un clon un fichero cambiado en la rama. Declarado en el informe.
+- **CI** (de Linux, por `fix/limpieza-tests-ci`); en todos, el único fallo es el aceptado
+  (`test_state_check_ok_on_real_repo`, por el nombre `fix/`), y el paso de ffmpeg pasó al primer
+  intento:
+  - run 47551543909, intento 1, sobre `d594d854`: ffmpeg 40 s; «1 failed, 3832 passed, 103 skipped in
+    272.75s»;
+  - run 47551543909, intento 2 (`gh run rerun`), sobre `d594d854`: ffmpeg 12 s; «1 failed, 3832 passed,
+    103 skipped in 325.39s»;
+  - run 47560352491 sobre `08e52750`: ffmpeg 13 s; «1 failed, 3834 passed, 103 skipped in 414.29s»;
+  - run 47571500922 sobre `f0373234`: «1 failed, 3834 passed, 103 skipped in 451.24s» (la duración del
+    paso de ffmpeg no se leyó: la guardia negó la consulta a la API del job con `select` y propuso
+    `gh run view`, que no da duraciones).
+- **Revisor** (una pasada, sobre `d594d854` con el informe sin commitear; pegado en LIMPIEZA-TESTS-CI.md
+  con lo hecho por hallazgo): 1 bloquea, 6 importa y 5 menor (eje (a) 0, 1 y 4; eje (b) 1, 5 y 1), todo
+  arreglado o declarado en `08e52750`. El que bloqueaba (b1): el párrafo de RITUAL mandaba apuntar el
+  run de la CI de `main` en el registro del cierre, que ya entró con el merge; ahora va en el mensaje
+  final del cierre.
+- **La revisión del consultor**: se cierra. Un commit más antes del cierre, `docs/README.md:11`, que
+  seguía mandando actualizar HANDOFF en cada rama y había quedado fuera del contrato por un error del
+  consultor. Sus hallazgos, en la fila de ERRORES-RECURRENTES.
+- **El uso semanal del plan** (dato de Aleks): pendiente de Aleks, al abrir y al entregar (preguntado
+  otra vez tras la revisión: «No lo tengo»).
+- **Next Action:** no cambia. **Hoja de ruta:** no cambia; las tres notas de G.1
+  (`HOJA-DE-RUTA.md:804-807`) siguen abiertas.
+- **PROJECT_STATE, Technical Debt**, como lo propone el informe en «Para la orden de cierre», aprobado
+  tal cual por el consultor: salen la línea del test intermitente y la de ffmpeg (PAGADAS; su bloque,
+  abajo); sale entera la del exportador de F17 (PAGADA en lo del runbook; su bloque, abajo) y entra en su
+  sitio la línea nueva con lo que sigue debiéndose, excepción declarada a «lo que se queda no se resume
+  ni se reescribe» (`docs/state/README.md`) por decisión del consultor del 2026-12-05: la línea medía
+  196 bytes y no admitía la condición ACORTADA; y entra la de los restos desfasados que la rama no
+  tocó, que se comprobó contra el informe y va tal cual la dio el consultor. 24.231 bytes en este
+  commit (24.288 − 306 + 249).
+- **Commits de la rama** (10):
+  - `4bcd15f8` la apertura (encargo, contrato, Archivo 97 y la fila de HOLDOUT del 2026-12-05);
+  - `e684f652` la fase 0 (0.0, el auditor y la línea base);
+  - `1ab0fbf8` A, el test intermitente: la carpeta limpia sin azar;
+  - `debde53d` B, el paso de ffmpeg con límite y reintentos, su test y el run colgado en RITUAL;
+  - `091055d2` C, el tope del hook de arranque a 5 s y el perfil de hypothesis sin plazo;
+  - `a24afd81` D, README y `mql5/README` al día, HANDOFF congelado;
+  - `d594d854` E, los cuatro retoques de documentación;
+  - `08e52750` los hallazgos del revisor; lista para revisión;
+  - `f0373234` `docs/README.md` presenta HANDOFF como archivo congelado (revisión del consultor);
+  - y este, `chore(cierre)`: sale el contrato; entran este registro, los bloques de la deuda pagada, la
+    fila de ERRORES-RECURRENTES y la deuda de PROJECT_STATE.
+- **Fila de HOLDOUT-EXPOSICIONES de la rama** (una, del 2026-12-05): escrita a las 10:10, antes del
+  primer `make check` (cada `make check` calienta con el M1 de marzo y de junio, por recuento; la rama no
+  abre material), con la fila del revisor, escrita a las 13:49 (tres llamadas a `casos_reservados` con
+  solo recuentos y `pytest` que no lee `data/`): ninguna exposición.
+
+# Technical Debt PAGADA · sale de PROJECT_STATE.md en trabajo/limpieza-tests-ci (2026-12-05)
+
+Las paga trabajo/limpieza-tests-ci (LIMPIEZA-TESTS-CI.md). La del test intermitente: A reprodujo
+el mecanismo con un nombre forzado que lleva «xlsx», y el commit `1ab0fbf8` quita el azar del
+nombre de la carpeta (`_carpeta_limpia`, pid y contador), con
+`test_la_carpeta_limpia_no_lleva_azar_ni_fragmento_sensible`,
+`test_la_carpeta_limpia_salta_un_nombre_que_ya_existe` y, desde la revisión,
+`test_base_usa_la_carpeta_limpia_si_el_temporal_lleva_un_fragmento`. La de ffmpeg: el commit
+`debde53d` pone al paso límite propio (8 minutos) y tres intentos con `timeout` dentro de `sudo` y
+`dpkg --configure -a`, con `tests/unit/test_ci_workflow.py`; los dos runs de la CI de `fix/` son
+comprobación, no la condición. Condición (a), PAGADA. Su texto literal en «Technical Debt»:
+
+- test_guardia_falsos_positivos falla a veces por el nombre aleatorio de una carpeta temporal.
+- La CI de Linux se cuelga a veces instalando ffmpeg (dos veces: trabajo/laminas y trabajo/laminas-sesion-7b): cachearlo o ponerle límite al paso.
+
+# Technical Debt PAGADA · sale de PROJECT_STATE.md en trabajo/limpieza-tests-ci (2026-12-05), la del exportador de F17, pagada en lo del runbook
+
+PAGADA en lo del runbook: E.4 de trabajo/limpieza-tests-ci (`d594d854`) añade a
+`docs/runbooks/F17-HISTORIAL.md`, en «Cada vez: ejecutarlo», el aviso de «Max bars in chart»
+(Unlimited y reiniciar el terminal) y el de las fechas de la ventana de entradas. Condición (a), en
+parte: por decisión del consultor del 2026-12-05 sale entera y lo que sigue debiéndose (el
+exportador pide la M1 con CopyRates una vez, sin reintento ni error en el control) entra como
+línea nueva, excepción declarada a «lo que se queda no se resume ni se reescribe». Su texto
+literal en «Technical Debt»:
+
+- ExportarTicksFTMO.mq5 pide la M1 con CopyRates una vez, sin reintento ni error en el control; el runbook F17-HISTORIAL.md no avisa de «Max bars in chart» (F17-CORRIDA-HISTORIAL.md, PARADA 1).
