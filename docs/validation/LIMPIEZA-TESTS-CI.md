@@ -149,6 +149,43 @@ creación de antes (`mkdtemp`), los dos fallan: `AssertionError: gfp-_yefiadc` y
 gfp-vvn3r54v` (nombres con azar). Con el arreglo: el fichero entero, `50 passed, 6 xfailed`, y ninguna
 carpeta `gfp-*` nueva en la del usuario. ruff y mypy, en verde.
 
+El `make check` del commit de A (`1ab0fbf8`): `3925 passed, 6 xfailed`; `DURACION de make check: 1182
+s en total; por paso (s): test 1156, knowledge 22, …`; `PICO DE MEMORIA … 576 MiB`.
+
+## B · La CI: el paso de ffmpeg y qué hacer con un run colgado
+
+**El paso de ffmpeg** (`.github/workflows/ci.yml`): pasa de una línea sin límite a un paso con nombre,
+`timeout-minutes: 8` (el del job sigue en 20) y tres intentos de 120 s; antes de cada intento, `sudo
+dpkg --configure -a || true` recompone lo que un intento matado deje a medias.
+**Desviación de P-G b.2**: P-G ponía `timeout --kill-after=10 120 sudo sh -c '…'`, con `timeout` FUERA
+de `sudo`. Así `timeout` corre sin ser root y no puede matar los procesos de root que lanza `sudo`
+(`apt-get`): si `apt` se cuelga, la señal no llega. Aquí va dentro: `sudo timeout --kill-after=10 120
+sh -c '…'`. Tres intentos de 120 + 10 s caben en los 8 minutos del paso. Que funcione en un runner de
+verdad solo se ve en la CI de `fix/` (F6).
+
+**El test** (nuevo, `tests/unit/test_ci_workflow.py`, 2 funciones): lee el workflow con `yaml.safe_load`;
+`test_el_paso_de_ffmpeg_lleva_limite_propio_menor_que_el_del_job` (un solo paso con `apt-get install`,
+con `timeout-minutes` entero y menor que el del job) y
+`test_el_paso_de_ffmpeg_reintenta_con_timeout_y_recompone_dpkg` (un bucle de al menos dos intentos, un
+`timeout` con sus segundos, `dpkg --configure -a`, y los segundos de todos los intentos, con su margen,
+por debajo del límite del paso). **Cómo se vio rojo**: escrito antes del cambio, con el `ci.yml` de
+`main`, los dos fallan (`AssertionError: {'run': 'sudo apt-get update -qq && sudo apt-get install -y -qq
+ffmpeg'}`); con el cambio, `2 passed`.
+
+**El párrafo de RITUAL.md**, en prosa y sin bloque de código, justo después de la puerta de la CI de
+`main` («La CI que cuenta es la del `docs(state)`…»): si un run (de `main` o de `fix/<rama>`) no
+registra ningún paso en diez minutos, no es un resultado ni se espera al límite del job: `gh run cancel
+<run>` y, en otra llamada, `gh run rerun <run>`, con una consulta suelta cada vez; el criterio es el
+mismo que el del pasaje de la CI de `fix/` («Antes del merge: la CI de Linux», que no se repite ni se
+cambia), aplicado a `main` y sin esperar al límite; el veredicto que cuenta sigue siendo el del commit
+de estado, y se anota qué run se canceló, a qué minuto y que se relanzó. **Lo que dice de un runner que
+no arrancó**: el límite del paso de ffmpeg no lo arregla (no hay ningún paso que limitar); lo cubre
+solo este párrafo. La guardia deja los dos comandos sueltos (fase 0, medido por JSON); si el
+clasificador negara alguno, lo lanza Aleks con «!», y el párrafo lo dice. No repite la frase del
+borrador de P-G sobre «el run del merge»: el merge no tiene run propio (auditor, H10).
+`tests/unit/test_push_atomico.py` y `tests/unit/test_hooks_utf8.py`, sin tocar, pasan con el párrafo
+(con el test nuevo, `11 passed`).
+
 ## Estado
 
-EN CURSO: fase 0 y A hechas; siguen B a E.
+EN CURSO: fase 0, A y B hechas; siguen C a E.

@@ -360,6 +360,21 @@ sea que **el push no llegó**.
 → **Puerta:** `"status": "completed"` con `"conclusion": "success"`. La CI que cuenta es la del
 `docs(state)`, que es `HEAD`, no la del merge.
 
+**Si un run de la CI no registra ningún paso en diez minutos** (`trabajo/limpieza-tests-ci`): sea
+el de `main` o el de `fix/<rama>`, cuando `gh run view <run>` lo enseña `queued` o `in_progress` diez
+minutos después de empujar, sin ningún paso del job empezado, no es un resultado, y no se espera a que
+lo cancele el límite del job (20 minutos, `.github/workflows/ci.yml`). Se cancela con `gh run cancel
+<run>` y, en otra llamada, se relanza con `gh run rerun <run>`; después se sigue como arriba, con una
+consulta suelta cada vez. Es el mismo criterio que el de la CI de `fix/<rama>` en «Antes del merge: la
+CI de Linux» (un run cancelado antes de `make check` no es un resultado y se relanza), aplicado a
+`main` y sin esperar al límite. Desde esa rama, el paso de ffmpeg tiene límite propio y reintentos
+(`ci.yml`), así que un `apt` colgado ya no deja el job parado veinte minutos; un run que no registra
+ningún paso es otra cosa, un runner que no arrancó, y eso no lo arregla ese límite: lo cubre solo este
+párrafo. La guardia deja los dos comandos sueltos (medido el 2026-12-05 en `trabajo/limpieza-tests-ci`);
+si el clasificador negara alguno, lo lanza Aleks con «!». La CI que cuenta sigue siendo la del commit
+de estado (`HEAD`), y su veredicto es el del intento relanzado. Qué run se canceló, a qué minuto y que
+se relanzó se dice en el registro del cierre, o en el informe de la rama si era el de `fix/<rama>`.
+
 ```
 git branch -d trabajo/<rama>
 ```

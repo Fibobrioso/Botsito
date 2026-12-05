@@ -21,7 +21,21 @@ jobs:
         with:
           fetch-depth: 0   # los tests de integridad leen el historial (desde F06)
       - run: git fetch --tags --force   # la trazabilidad se ancla en stable/F06 (y en su SHA)
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg   # F03: tests de ffprobe
+      # F03: tests de ffprobe. Sin limite propio, este paso se quedaba colgado hasta los 20 min del
+      # job, antes de `make check` (HISTORIA.md; trabajo/limpieza-tests-ci): ahora, tres intentos
+      # de 120 s dentro de un limite de 8 min. `timeout` va DENTRO de `sudo` para poder matar los
+      # procesos de root, y `dpkg --configure -a` recompone lo que un intento matado deje a medias.
+      - name: ffmpeg (con limite y reintentos)
+        timeout-minutes: 8
+        run: |
+          for intento in 1 2 3; do
+            sudo dpkg --configure -a || true
+            if sudo timeout --kill-after=10 120 sh -c 'apt-get update -qq && apt-get install -y -qq ffmpeg'; then
+              exit 0
+            fi
+            echo "ffmpeg: el intento $intento no acabo en 120 s o fallo"
+          done
+          exit 1
       - uses: astral-sh/setup-uv@v6
       - run: uv python install   # la version la fija .python-version (la misma que en local)
       - run: uv sync --locked --group dev
