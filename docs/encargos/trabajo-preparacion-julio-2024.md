@@ -134,3 +134,44 @@ opción que eligió Aleks (con su vista previa o su descripción, que es el text
 > **Pregunta 4 (Huecos D3/D4).** «Tres huecos de D3/D4 que resolvería así: (a) al lector se le piden todos los días NATURALES del mes (D3 c), que incluyen los de mercado de D4; así «fila en día no de mercado» y «filas que no cuadran» son errores distintos, como piden los tests de D5; (b) en el control, un resultado en USD igual a 0 con P−c distinto de 0 cuenta como «no casa»; (c) una dirección, entrada, salida o USD ilegibles, o una D que no dé puntos enteros, son error (para sin imprimir filas). ¿De acuerdo?»
 >
 > **Respuesta: «Así (Recomendado)»**: «Van al yaml (errores y control) y al comando tal cual, declarados en el informe.»
+
+## Revisión del consultor y orden de cierre (2026-12-06)
+
+Mensaje de Aleks del 2026-12-06 (revisión del consultor sobre 247c3425 y orden de cierre), copiado
+tal cual:
+
+> Modelo: Opus 5.5 · Esfuerzo: medio
+>
+> Revisión del consultor (2026-12-06) de trabajo/preparacion-julio-2024, sobre 247c3425, leída en fix/preparacion-julio-2024: la rama está bien y se cierra. Antes del cierre va UN commit más; después, la orden de cierre. Aleks escribirá /cerrar-rama trabajo/preparacion-julio-2024 él solo, en su línea, cuando hayas contestado a este mensaje.
+>
+> PASO 1 · Un commit antes del cierre
+> En un solo commit: copia este mensaje entero al final de docs/encargos/trabajo-preparacion-julio-2024.md, y apunta en el informe:
+> a) El cambio del criterio tras su commit (lectura.un_mes_solo y la lista de errores, hallazgos B1 y B5 del revisor), APROBADO por el consultor: aplica D3 i) del encargo (nunca la esperanza ni los percentiles de un mes solo), no se había leído ningún dato entre los dos commits y el sha256 cambió a la vista en su test.
+> b) Los tres cambios que no estaban en la PARADA (los meses de la extensión reconocidos desde construccion, las réplicas descartadas impresas y las negativas de la guardia seguidas por la forma que propuso), aceptados.
+> c) El uso del plan, dato de Aleks. Al abrir no hay captura: la más cercana es la de las 10:54 del 2026-12-06 (semana 18 %, sesión 38 %, Fable 24 %), dos horas antes y con el cierre de F40d en medio. Al entregar, captura de Aleks de las __:__ del 2026-12-06: semana __ %, sesión __ %, Fable __ %.
+> Orden de siempre: estadiar, make check a su fichero, leer el log, commit. Después, push a fix/preparacion-julio-2024 y la CI de Linux una vez sobre ese commit, con un solo fallo aceptado (test_state_check_ok_on_real_repo). Si falla otra cosa, PARADA.
+>
+> PASO 2 · Orden de cierre (decisión de Aleks del 2026-12-06)
+> Tag: stable/F40e-preparacion-julio-2024. Sigue docs/runbooks/RITUAL.md con todas sus puertas.
+>
+> En el chore(cierre) (solo contrato.yaml, HISTORIA.md, ERRORES-RECURRENTES.md, PROJECT_STATE.md y HOJA-DE-RUTA.md):
+> 1. Sale contrato.yaml.
+> 2. El registro del cierre en HISTORIA: el tag; el merge como git rev-parse "stable/F40e-preparacion-julio-2024^{commit}"; los commits de la rama con su sha corto y de qué trata cada uno (los seis de hoy, el del paso 1 y este); los runs de la CI con su commit y su resultado (47701755032 sobre 4c81bc28, 47708111374 sobre 247c3425 y el del paso 1); las filas de HOLDOUT-EXPOSICIONES de la rama, diciendo cuál declara tarde la grabación pausada y cuál corrige a las dos que decían «no copia ninguna cifra»; que ADR-0101 es de Aleks y enmienda ADR-0100 §3 en un solo caso; los dos sha256 del criterio y por qué cambió; y que el comando no se ha ejecutado sobre ningún libro real.
+> 3. PROJECT_STATE.md, como lo propone el informe en «Para la orden de cierre», que apruebo: la frase de la Next Action F y la línea de Technical Debt del lector de libros. Da el tamaño que queda; si pasa de 24.700 bytes, PARADA antes del chore con una propuesta de qué acortar según docs/state/README.md.
+> 4. HOJA-DE-RUTA.md: el añadido al Estado de R4.10 que propone el informe, tal cual. En R4.7, nada. Comprueba antes que test_hoja_de_ruta.py pasa.
+> 5. La fila de la rama en ERRORES-RECURRENTES.md, con las cuatro columnas. Los hallazgos del revisor, del informe (0 bloquea, 3 importa, 4 menor; lo hecho con cada uno). La lista 0.0, del informe. Errores del consultor que llegaron a Claude Code, 3:
+>  - (importa) Escribió el punto 3 de ADR-0101, la declaración de lo ya visto, desde el resumen de su auditor, sin cotejarlo él con las filas de HOLDOUT-EXPOSICIONES: dos datos mal (quién vio la captura; la grabación pausada como ya declarada) y tres exposiciones sin nombrar. Fue PARADA de fase 0. Lección, que ya estaba escrita y no se cumplió: lo que trae un auditor se verifica en la fuente antes de adoptarlo, y una declaración de lo visto se escribe con la tabla de exposiciones delante.
+>  - (menor) Pidió D «en puntos enteros» sin decir de dónde sale el factor de pips a puntos, que no estaba en ningún yaml.
+>  - (menor) D3 y D4 se contradecían sobre qué días se piden al lector, y el control no decía qué hacer con un resultado en USD igual a 0.
+>  Y cuatro que sus auditores cazaron antes de entregar, para la serie: las reglas nuevas iban en un recuadro cuando pedían un ADR que declarase lo visto; el orden de commits citaba ADR-0101 antes de crearlo; proponía publicar julio solo como dato sin regla de uso; y la lista de lo visto no nombraba el agregado declarado el 2026-11-30.
+>  Lo que se le escapó al revisor: nada que bloquee. Enseñanza para él: ninguna nueva.
+> 6. Next Action: solo la frase de la F del punto 3.
+>
+> Mensaje del merge: «merge: trabajo/preparacion-julio-2024 (el recuadro de enero en ADR-0100, ADR-0101 sobre el spread que no se ve, y el criterio y el comando de la medida de costes, sin ejecutar sobre ningún libro)». Si el cierre pasa de medianoche, la fila de HOLDOUT del día nuevo va en su commit antes del chore(cierre).
+>
+> Después: merge --no-ff, tag sobre el merge, commit de estado (solo Current Branch, Current Feature, Stable Main State y Last Stable Commit), make check sellado, push atómico de main y el tag (Aleks confirma con «1. Yes»), CI de main en verde con consultas sueltas (si el run no registra pasos en diez minutos o falla en el paso de ffmpeg, el párrafo de RITUAL.md), y borrado de trabajo/preparacion-julio-2024 y de fix/preparacion-julio-2024. MetaTrader no se toca.
+>
+> Informe final: sha de main, sha del merge, tag, run de la CI de main y su resultado, ramas que quedan (solo main), tamaño de PROJECT_STATE.md, número de funciones de test y el siguiente tag (F40f).
+
+Los huecos de c), rellenados por Aleks en el diálogo de Claude Code el 2026-12-06, a la pregunta
+de la sesión: «17:44, semana 25 %, sesión 26 %, Fable 30 %».

@@ -403,7 +403,7 @@ cuando se escribió), manda el repo.
   cuenta).
 - El comando no se ha ejecutado sobre un libro real, por D5: si la pestaña, las cabeceras y la
   columna del control del libro de julio son las que declare la rama de entrada se sabrá allí.
-- El uso del plan al abrir y al entregar: pendiente de Aleks.
+- El uso del plan al abrir y al entregar: dato de Aleks, en «La revisión del consultor», c).
 
 ## Para la orden de cierre
 
@@ -480,7 +480,7 @@ bytes:
 | 16 | FASE 0: la 0.0 (14), el auditor, la fila de HOLDOUT antes del primer make check con su hora, la línea base, la fase 0 en su commit | Hecho | «Fase 0» y «La línea base» |
 | 17 | F1, F2 y F3, un commit por fase con su make check | Hecho | los tres commits sellados |
 | 18 | F4: push como `fix/preparacion-julio-2024`, la CI sobre el último commit (un fallo aceptado), el revisor después, con su alcance; su informe y lo hecho con cada hallazgo | Hecho | «La CI» y «El revisor», abajo |
-| 19 | El informe, con sus secciones y «Para la orden de cierre» con sus bytes y la lista de herencias | Hecho | este informe; el uso del plan, pendiente de Aleks |
+| 19 | El informe, con sus secciones y «Para la orden de cierre» con sus bytes y la lista de herencias | Hecho | este informe; el uso del plan, dato de Aleks (revisión del consultor, c) |
 | 20 | Cada día con make check, su fila de HOLDOUT que nombre la rama | Hecho | tres filas del 2026-12-06 |
 | 21 | Terminar con «Rama lista para revisión, NO cerrada.» | Hecho | el final de este informe |
 
@@ -666,12 +666,32 @@ encargo. Su informe, tal cual (no cita ningún tramo no citable: ninguna retirad
 | B5 | menor | La lista cerrada de errores del criterio nombra el stop inicial entre lo ilegible y añade «lo que el lector no acepta» (la pestaña, las cabeceras, el sha256 o su declaración, una fecha fuera de su formato); los errores de la declaración que detecta el comando (los días, las cabeceras, la ruta, las no operadas) llevan el prefijo «la declaracion:» del sexto error; el test pide ahora siete errores |
 
 Tras los arreglos: los tres ficheros de tests de la rama en verde, `ruff`, `ruff format` y
-`mypy --strict` limpios, y el `make check` del commit de entrega.
+`mypy --strict` limpios, y el `make check` del commit de entrega (247c3425: 4024 passed, 6 xfailed,
+sellado). Su CI de Linux: run 47708111374 sobre 247c3425, `failure` solo por el fallo aceptado
+(`test_state_check_ok_on_real_repo`, por el nombre `fix/`; 3926 passed, 103 skipped).
+
+## La revisión del consultor (2026-12-06)
+
+Sobre 247c3425, leída en `fix/preparacion-julio-2024`: la rama está bien y se cierra, con un commit
+más antes (este) y la orden de cierre después. El mensaje entero, al final del encargo. Lo que pide
+apuntar aquí:
+
+a) **El cambio del criterio tras su commit** (`lectura.un_mes_solo` y la lista de errores, hallazgos
+   B1 y B5 del revisor): APROBADO por el consultor. Aplica D3 i) del encargo (nunca la esperanza ni
+   los percentiles de un mes solo), no se había leído ningún dato entre los dos commits, y el sha256
+   cambió a la vista en su test (de `f4f0e306…` en 678bde96 a `a9fe1839…` en 247c3425).
+b) **Los tres cambios que no estaban en la PARADA** (los meses de la extensión reconocidos desde
+   `construccion`, las réplicas descartadas impresas y las negativas de la guardia seguidas por la
+   forma que propuso cada una): aceptados.
+c) **El uso del plan**, dato de Aleks. Al abrir no hay captura: la más cercana es la de las 10:54
+   del 2026-12-06 (semana 18 %, sesión 38 %, Fable 24 %), dos horas antes y con el cierre de F40d en
+   medio. Al entregar, captura de Aleks de las 17:44 del 2026-12-06: semana 25 %, sesión 26 %, Fable
+   30 % (los huecos del mensaje del consultor, rellenados por Aleks en el diálogo de Claude Code).
 
 ## Estado
 
-Hechas la fase 0 (con su PARADA contestada por Aleks), F1, F2 y F3, y F4: la CI de Linux sobre F3
-(solo el fallo aceptado), el revisor y sus siete hallazgos atendidos. El run del commit de entrega,
-en el mensaje a Aleks. El uso del plan al abrir y al entregar: pendiente de Aleks.
+Hechas la fase 0 (con su PARADA contestada por Aleks), F1, F2 y F3, y F4: la CI de Linux sobre F3 y
+sobre la entrega (solo el fallo aceptado), el revisor y sus siete hallazgos atendidos; revisada por
+el consultor el 2026-12-06, con el commit previo al cierre. El cierre, solo con la orden de Aleks.
 
 Rama lista para revisión, NO cerrada.
