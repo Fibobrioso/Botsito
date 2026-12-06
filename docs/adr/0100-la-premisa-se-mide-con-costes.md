@@ -119,6 +119,23 @@ C (ADR-0099 §7); ese ADR lo decide Aleks.
 > sesión y sabiendo los resultados, así que no es evidencia de reglas: ningún ítem de evidencia ni
 > ningún fb- sale de él. Julio de 2024 se graba con voz en directo, como pide este §2.
 
+> **RECUADRO (2026-12-06, `trabajo/preparacion-julio-2024`; el cuerpo y los recuadros anteriores no se
+> tocan). Decisión de Aleks.** Del 2026-11-30 son la medida de enero y sus dos reglas (dictadas en el
+> encargo de `trabajo/respuestas-trader-2026-12-01` para el D0 de la rama de julio); del 2026-12-06,
+> que se escriban ya en esta rama, antes de que llegue julio, el rótulo de las cifras, la consecuencia
+> de lo ya visto, la precisión de la regla 1 y que julio no hereda la excepción. Enero de 2024 se mide
+> entero en §3 (el libro del 2 al 29), como insumo para resolver costes frente a rentabilidad, aunque
+> su "Cuándo vale" quedó NO COMPROBADO (VOZ-ENERO-2024.md). Es una excepción a «no se lee ninguna
+> cifra», solo para enero, y toda cifra que incluya a enero lo dice a su lado. Con dos reglas. (1) Una
+> fila de enero que el trader declare por escrito o en audio, antes de la medida, que no operó, sale
+> contada y sin mirar su resultado: sale de N, de las dos medidas y del remuestreo. El 2026-12-01 no
+> declaró ninguna (RESPUESTAS-TRADER-2026-12-01.md). (2) Los costes de enero valen por la voz de v23
+> (0:03:45 a 0:04:01: spread de 0,2 y comisión de 5 por lote); si la configuración que mande el trader
+> dice otra cosa, PARADA. La que entró el 2026-12-01 no la contradice (mismo informe). Lo ya visto de
+> enero antes de medir está declarado en HOLDOUT-EXPOSICIONES.md y resumido en ADR-0101, punto 3; nada
+> de ello saca ni mete ninguna fila ni mueve ninguna cifra de PREMISA-COSTES.yaml, que sigue fijado por
+> su sha256. Julio de 2024 no tiene esta excepción (ADR-0101, punto 2).
+
 ### 3. El backtest del trader: las dos medidas
 
 Por operación, con la entrada, el stop inicial y el precio de salida del libro:
@@ -127,6 +144,10 @@ Por operación, con la entrada, el stop inicial y el precio de salida del libro:
   fuera, contada.
 - **P**, los pips de precio: (salida − entrada) × dirección. Si la plataforma aplica el spread en
   los precios, ya está dentro; si no, la rama de entrada resta 0,2 pips y lo dice.
+
+  > **ENMENDADO POR ADR-0101 (2026-12-06): el caso en que no se puede saber si los precios llevan
+  > el spread; el cuerpo no se toca.**
+
 - **c**, la comisión en pips: 0,5 (5 USD por lote de ida y vuelta, a 10 USD el pip por lote).
 - **R por riesgo** = (P − c) ÷ D: como la de ADR-0092 §3, sin swaps, con cada operación pesando
   lo mismo.

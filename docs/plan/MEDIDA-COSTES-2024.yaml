@@ -1,0 +1,92 @@
+# El criterio de la medida del backtest del trader con costes (ADR-0100 §3 y §4): lo que ADR-0100 y
+# docs/plan/PREMISA-COSTES.yaml no dejaron fijado. Decisión del consultor del 2026-12-06 (encargo de
+# trabajo/preparacion-julio-2024, D3, con la respuesta de Aleks a la PARADA de su fase 0), cubierta
+# por la declaración de lo visto de ADR-0101, punto 4; escrito antes de que llegue julio de 2024 y
+# sin calcular ninguna cifra de §3. Lo ya pre-registrado no se copia: se nombra su clave en
+# PREMISA-COSTES.yaml (premisa), en knowledge/cases/criterio_fidelidad.yaml (criterio, y su bloque
+# rentabilidad), en docs/plan/META-TECHO-PAREJAS.yaml (meta) o en knowledge/spec/parametros.yaml
+# (registro). Lo lee scripts/medir_premisa_costes.py.
+# NO SE EDITA: tests/unit/test_medida_costes_2024.py fija su sha256, así que cambiar un byte exige
+# cambiar ese test a la vista en el mismo commit.
+decidido_el: "2026-12-06"
+decision: ADR-0101
+manda:
+  enero: el recuadro del 2026-12-06 de ADR-0100 §2, sobre el «no se lee ninguna cifra» de premisa backtest_del_trader.lectura.no_valida
+  spread: ADR-0101
+  el_resto: ADR-0100 y PREMISA-COSTES.yaml tal cual
+meses:
+  propuestos: premisa backtest_del_trader.meses.propuestos
+  con_la_excepcion: "2024-01"
+  extension: premisa backtest_del_trader.meses.extension, hasta premisa backtest_del_trader.meses.maximo_de_meses; cada mes de la extensión entra por la declaración con las reglas de julio, sin excepción
+  numero_de_mes_de_la_extension: los números de mes de criterio construccion que no son de un mes propuesto, en el año de los propuestos
+cuando_vale:
+  lo_lee: la rama de entrada de cada mes; el comando lo recibe declarado y no lo decide
+  con_la_excepcion: no comprobado, por el recuadro del 2026-12-06
+  comprobado: comprobado
+  no_valida: no válida
+  con_no_valida: no se calcula nada y se dice qué faltó (ADR-0101, punto 2)
+dias_de_mercado:
+  regla: de lunes a viernes, en registro huso_operativa, del primer al último día que cuentan del mes, ambos incluidos, con o sin operaciones
+  con_la_excepcion: {primero: "2024-01-02", ultimo: "2024-01-29", fuente: ENTRADA-ENERO-2024.md}
+  los_demas: del primer al último día que el trader diga que grabó; lo trae Aleks y la rama de entrada lo escribe en la declaración antes de leer filas
+  al_lector: se le piden todos los días naturales del mes, y cada fila se clasifica por su día en registro huso_operativa
+  remuestreo: los días de mercado de todos los meses declarados, juntos
+columnas:
+  fecha: dateStart
+  direccion: {columna: side, compra: buy, venta: sell}
+  entrada: entryPrice
+  stop_inicial: initialSL
+  salida: avgClosePrice
+  control: la declara la rama de entrada por mes, antes de abrir
+unidades:
+  puntos_por_unidad_de_precio: criterio escala_puntos
+  puntos_por_pip: 10
+  fuente_de_puntos_por_pip: registro instrumento_digitos, «con 5 un punto es 0,00001 y un pip son 10 puntos»
+  calculo: D, P, c y el spread en puntos; las medidas de §3 son cocientes y no cambian con la unidad
+  mediana_de_d_se_imprime_en: pips, la unidad de ADR-0100 §3
+medidas:
+  d: el valor absoluto de entrada menos stop inicial, en puntos enteros
+  sin_stop_inicial: fuera y contada (premisa backtest_del_trader.medidas.d)
+  d_igual_a_0: error
+  p: (salida menos entrada) por la dirección, en puntos
+  formas_del_spread: [tal_cual, menos_spread]
+  menos_spread: p menos premisa backtest_del_trader.condiciones.spread_pips en cada operación (ADR-0101, punto 1)
+  c: premisa backtest_del_trader.medidas.c_pips
+  n: las operaciones medidas de todos los meses juntos
+  mediana_de_d: sobre esas mismas operaciones, todos los meses juntos
+control:
+  contra: el signo de p tal_cual menos c
+  lee: solo el signo del resultado en USD de la columna declarada
+  recuentos: [casan, no_casan, sin_signo]
+  sin_signo: p tal_cual menos c igual a 0; se cuenta aparte, sea cual sea el resultado en USD
+  usd_igual_a_0: con p tal_cual menos c distinto de 0, no casa
+  sin_la_columna: error, el comando se para
+remuestreo: remuestreo_por_dias de src/botsito/cases/criterio_fidelidad.py, con una posición de riesgo 1 por operación y su R como resultado, rentabilidad replicas_remuestreo y semilla_remuestreo, y los percentiles rentabilidad percentil_remuestreo y meta propios.percentil_alto
+lectura:
+  de_cada_forma: premisa backtest_del_trader.lectura (orden, gana, no_gana y no_concluyente) con rentabilidad n_minimo y esperanza_minima_r y meta propios.techo_no_gana_si_percentil_alto_por_debajo_de_r
+  de_cada_medida: ADR-0101, punto 1; si las dos formas dan lecturas distintas, no_concluyente por el spread sin determinar, con las dos a la vista
+  n_por_debajo: con N menor que rentabilidad n_minimo y menos meses que premisa backtest_del_trader.meses.maximo_de_meses, solo N y que aplica la extensión de ADR-0100 §2; ni esperanza, ni percentiles, ni lectura
+  insuficiente: con premisa backtest_del_trader.meses.maximo_de_meses meses y N menor que rentabilidad n_minimo, solo N e insuficiente (premisa backtest_del_trader.lectura.insuficiente)
+  un_mes_solo: si solo uno de los meses declarados aporta operaciones medidas, el total sería el de un mes solo, que no_imprime prohíbe; solo N, sin esperanza, percentiles ni lectura, y se dice por qué
+regla_1_de_enero: una fila de enero declarada no operada, por su número entre las filas del mes en el orden del libro, sale contada y sin mirar su resultado; sale de N, de las dos medidas, de la mediana de D, del control y del remuestreo
+no_calcula:
+  - sin declaración
+  - con un solo mes declarado
+  - con julio o un mes de la extensión en no válida
+  - con una fila de un mes que no es enero marcada como no operada
+errores:
+  - una fila cuyo día no está entre los de mercado de su mes
+  - un número de filas del mes distinto del declarado
+  - una D igual a 0
+  - un libro sin la columna del control
+  - una dirección, una entrada, un stop inicial, una salida o un resultado en USD ilegibles, o una D que no da un número entero de puntos
+  - una declaración que no tiene la forma de scripts/medir_premisa_costes.py, o un estado de cuando_vale fuera de los admitidos
+  - lo que el lector no acepta; la pestaña o las cabeceras declaradas, el sha256 declarado o su declaración en libros.yaml, o una fecha fuera de su formato declarado
+en_un_error: se para sin imprimir ninguna fila, ninguna cifra y ningún recuento del total
+imprime:
+  por_mes: solo recuentos; filas, medidas y fuera con su motivo
+  total: N, la mediana de D, el recuento del control, y para cada medida y cada forma del spread la esperanza, los dos percentiles con las réplicas descartadas (ADR-0092 §3 c) y la lectura de §4, y la lectura de la medida por ADR-0101
+  rotulo: incluye enero de 2024, cuyo Cuándo vale quedó no comprobado (recuadro del 2026-12-06 de ADR-0100 §2)
+  rotulo_va: junto a toda cifra del total
+no_imprime: ningún R, precio, fecha ni resultado de una operación o de un día; ni la esperanza ni los percentiles de un mes solo
+no_decide: el Cuándo vale de ningún mes, que es una lectura de la rama de entrada

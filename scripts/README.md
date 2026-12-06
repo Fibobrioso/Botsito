@@ -111,5 +111,18 @@ Operaciones puntuales sin logica de negocio (llaman al paquete botsito o a git).
   `Generado.mqh` sale el `capa_hash` que cuenta. Ninguna cifra de negocio dentro, ningun precio. En
   su rama solo lo ejercen sus tests (`tests/unit/test_leer_rejilla_h4.py`, con journals
   sinteticos); la lectura de la demo va en su propia rama. Runbook: `docs/runbooks/DEMO-FTMO.md`.
+- `medir_premisa_costes.py`: R4.10 (ADR-0100 §3 y §4 con ADR-0101; rama
+  `trabajo/preparacion-julio-2024`): las dos medidas del backtest del trader con costes (R por
+  riesgo y R con lote fijo), cada una con P tal cual y con P menos el spread, su remuestreo por dias
+  y su lectura, con el criterio pre-registrado de `docs/plan/MEDIDA-COSTES-2024.yaml`. La raiz, la
+  declaracion (un yaml que escribe la rama de entrada antes de leer filas; su forma, en el docstring
+  y en `docs/validation/PREPARACION-JULIO-2024.md`) y cada libro llegan por argumento; lee cada libro
+  con `corpus.libro.filas_de_los_dias` y su declaracion de `libros.yaml`, pidiendo todos los dias
+  naturales del mes, y comprueba el numero de filas. No calcula nada sin declaracion, con un solo
+  mes, con julio o un mes de la extension «no válida» o con una fila no operada fuera de enero.
+  Imprime por mes solo recuentos y del total lo de `imprime`; nunca un R, un precio ni una fecha por
+  operacion. Ninguna cifra dentro. En su rama solo lo ejercen sus tests
+  (`tests/unit/test_medir_premisa_costes.py`, con libros y declaraciones sinteticos); se ejecuta por
+  primera vez en la rama de entrada de julio de 2024.
 - Futuro: exportacion de FXReplay (F26). La transcripcion de un video es un comando del
   paquete (`botsito corpus transcribe`, F04), no un script.
