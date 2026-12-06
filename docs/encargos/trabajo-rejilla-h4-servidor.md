@@ -119,3 +119,39 @@ Copiada tal cual:
 > 3. El uso del plan al abrir la rama, dato de Aleks por su captura de las 20:29 del 2026-12-05, media hora antes de abrir: semana 3 %, sesión 2 %, Fable 5 %.
 >
 > 4. Lo demás, como lo dejaste escrito: tras las salidas en verde, los anexos con sus sha256 y el commit y el sha256 del .ex5 instalado; cuando el EA lleve unos minutos, la copia del journal con el EA puesto como medida, su validación con journal.py sin aplicar el criterio, el commit, otro push a fix/, la CI y el revisor. Si la guardia no te deja lanzar journal.py, dale a Aleks el comando para «!». Si los diagnósticos de la noche están en marcha, se interrumpen mientras la rama te necesite.
+
+## Revisión del consultor y orden de cierre (2026-12-06)
+
+Copiada tal cual:
+
+> Modelo: Opus 5.5 · Esfuerzo: medio
+>
+> Revisión del consultor (2026-12-06) de trabajo/rejilla-h4-servidor, sobre 9f8c87ca, leída en fix/rejilla-h4-servidor: la rama está bien y se cierra. Antes del cierre va UN commit más en la rama; después, la orden de cierre. Aleks escribirá /cerrar-rama trabajo/rejilla-h4-servidor él solo, en su línea, cuando hayas contestado a este mensaje.
+>
+> PASO 1 · Un commit antes del cierre
+> En un solo commit, sin tocar mql5/: copia este mensaje entero al final de docs/encargos/trabajo-rejilla-h4-servidor.md, y apunta en el informe (en «Lo que no se pudo medir o decidir» y en «Para la orden de cierre», puntos 11 y 5) estas dos decisiones del consultor:
+> a) El build. Las pruebas del script NO se repiten ahora en el build 6380: repetirlas obliga a cerrar MetaTrader y mete en la semana de medida un reinicio del terminal sin medir, y lo que protegen (formato, cadena y capa_hash) ya lo enseña el journal real del EA en el 6380, que valida como v3. Lo que queda sin ver en el 6380 es que el script escriba el golden byte a byte: se declara así. Se repiten en la primera ocasión en que MetaTrader tenga que cerrarse por otro motivo, con el mismo .ex5 y el golden v3, apuntando el build de ese día; va al encargo de la rama de la lectura.
+> b) Las deudas que entran en Technical Debt son UNA línea, no tres, por el margen de PROJECT_STATE.md: «- El EA v3 de R6a.8: la lógica de cuándo escribe vela_h4 no tiene prueba dinámica propia, y no está medido qué hace tras un reinicio de MetaTrader ni si una deriva del reloj del ordenador mueve desfase_s (REJILLA-H4.md, «Para la orden de cierre», 5).» Lo de mypy y lint de scripts/ y anexos ya está en Technical Debt y no se repite.
+> Orden de siempre: estadiar, make check a su fichero, leer el log, commit. La fila de HOLDOUT de hoy ya nombra la rama. Después, push a fix/rejilla-h4-servidor y la CI de Linux una vez sobre ese commit, con un solo fallo aceptado (test_state_check_ok_on_real_repo). Si falla otra cosa, PARADA.
+>
+> PASO 2 · Orden de cierre (decisión de Aleks del 2026-12-06)
+> Tag: stable/F40d-rejilla-h4-servidor. Sigue docs/runbooks/RITUAL.md con todas sus puertas.
+>
+> En el chore(cierre) (solo contrato.yaml, HISTORIA.md, ERRORES-RECURRENTES.md, PROJECT_STATE.md y HOJA-DE-RUTA.md):
+> 1. Sale contrato.yaml.
+> 2. El registro del cierre en HISTORIA: el tag; el merge como git rev-parse "stable/F40d-rejilla-h4-servidor^{commit}"; los commits de la rama con su sha corto y de qué trata cada uno (los ocho de hoy, el del paso 1 y este); los runs de la CI con su commit y su resultado (47614323532 sobre a23bc5af, 47665427955 sobre f65408da, el de 9f8c87ca y el del paso 1); las filas de HOLDOUT-EXPOSICIONES de la rama (las del 2026-12-05 y las del 2026-12-06, con la de la copia del journal): ninguna exposición; el commit instalado en la demo (80b6072e), el sha256 entero del Botsito.ex5 y la hora (2026-12-06, 09:37:49 de Lima); los dos builds (pruebas en el 6230, EA en el 6380) con la decisión a) del paso 1; y que es otra rama que no es de fidelidad, excepción a RUMBO-2026-11.md §6 por decisión de Aleks del 2026-12-05.
+> 3. Technical Debt de PROJECT_STATE.md: «El validador del journal (v1 y v2)» pasa a «(v1, v2 y v3)»; y entra la línea de b). Nada más. Da el tamaño que queda; si pasa de 24.700 bytes, PARADA antes del chore con una propuesta de qué línea acortar según docs/state/README.md.
+> 4. HOJA-DE-RUTA.md, R6a.8, como lo propone el informe en «Para la orden de cierre», 2, que apruebo: la línea de Estado nueva (EN MARCHA, con el día y la hora de arriba, el commit y el sha256), el «v2» de su «Qué es», que pasa a «v3» con la comprobación de D7, y el matiz de la M1 de F17 (ADR-0099 §5). Comprueba antes que test_hoja_de_ruta.py pasa con esas líneas.
+> 5. La fila de la rama en ERRORES-RECURRENTES.md, con las cuatro columnas. Los hallazgos del revisor, del informe (0 bloquea, 4 importa, 8 menor; lo hecho con cada uno). La lista 0.0, del informe (las que hubo, cuántas con matiz, 0 FALSAS). Errores del consultor que llegaron a Claude Code o a Aleks, 2:
+>  - (importa) Escribió «fichero a fichero» en D4 a sin comprobar cómo valida journal.py una cadena que sigue entre días; lo cazó el auditor de la fase 0 y lo resolvió la lectura de la sesión, aprobada. Lección: un criterio que se apoya en un validador se escribe con el validador delante.
+>  - (menor) Aconsejó a Aleks aceptar el LiveUpdate de MetaTrader justo antes de poner el EA, sin comprobar que dejaba las pruebas en el build anterior. Lección: antes de aconsejar una actualización del terminal, se comprueba qué deja sin cubrir.
+>  Y dos que su propio auditor cazó antes de entregar el encargo, para la serie: mandaba compilar de noche con compilar.py cambiado en la rama (la guardia lo niega), y pedía una medida con la M1 congelada de F17 que ADR-0099 §5 no autoriza sin ADR.
+>  Del consultor, sobre la sesión: (importa) el error de la sesión que el informe ya prepara en «Para la orden de cierre», 12; (menor) dos lecturas de la fase 0 se escribieron en HOLDOUT-EXPOSICIONES después de hacerlas, el mismo día y declarado en la propia fila.
+>  Lo que se le escapó al revisor: nada que bloquee. Enseñanza para él: ninguna nueva.
+> 6. Next Action: no cambia.
+>
+> Mensaje del merge: «merge: trabajo/rejilla-h4-servidor (el journal v3 con la apertura de la vela H4 del servidor, su criterio pre-registrado y su lector; el EA 1.2, en la demo)». Si el cierre pasa de medianoche, la fila de HOLDOUT del día nuevo va en su commit antes del chore(cierre).
+>
+> Después: merge --no-ff, tag sobre el merge, commit de estado (solo Current Branch, Current Feature, Stable Main State y Last Stable Commit), make check sellado, push atómico de main y el tag (Aleks confirma con «1. Yes»), CI de main en verde con consultas sueltas (si el run no registra pasos en diez minutos o falla en el paso de ffmpeg, el párrafo de RITUAL.md), y borrado de trabajo/rejilla-h4-servidor y de fix/rejilla-h4-servidor. MetaTrader no se toca en ningún momento del cierre.
+>
+> Informe final: sha de main, sha del merge, tag, run de la CI de main y su resultado, ramas que quedan (solo main), tamaño de PROJECT_STATE.md, número de funciones de test, el siguiente tag (F40e), y la salida de git diff --stat 80b6072e stable/F40d-rejilla-h4-servidor -- mql5/, que tiene que estar vacía (D7).

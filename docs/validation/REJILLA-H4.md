@@ -558,7 +558,13 @@ clases, leídas de la conversación de la sesión:
   enseña en el arranque (`vela_h4` detrás de `sesiones`); el de una vela nueva con el EA en marcha
   llega con el journal de la semana.
 - **Los checks del script en el build en que corre el EA:** las pruebas corrieron en el 6230 y el
-  EA corre en el 6380, tras el LiveUpdate de las 09:35 (sección «El EA en la demo»).
+  EA corre en el 6380, tras el LiveUpdate de las 09:35 (sección «El EA en la demo»). **Decisión del
+  consultor (revisión del 2026-12-06, a):** no se repiten ahora, porque obligaría a cerrar MetaTrader
+  y metería en la semana de medida un reinicio del terminal sin medir, y lo que protegen (formato,
+  cadena y `capa_hash`) ya lo enseña el journal real del EA en el 6380, que valida como v3. **Queda
+  sin ver en el 6380 que el script escriba el golden byte a byte.** Se repiten en la primera
+  ocasión en que MetaTrader tenga que cerrarse por otro motivo, con el mismo `.ex5` y el golden v3,
+  apuntando el build de ese día; va al encargo de la rama de la lectura.
 - **Cuándo se hace la lectura:** decisión del consultor, en su encargo (D9).
 - **El uso del plan:** al abrir, semana 3 %, sesión 2 %, Fable 5 % (captura de Aleks de las 20:29 del 2026-12-05, media hora antes de abrir; respuesta del consultor, punto 3); al entregar, semana 18 %, sesión 38 %, Fable 24 % (captura de Aleks de las 10:54 del 2026-12-06, con el último `make check` por lanzar).
 
@@ -603,6 +609,13 @@ en la rama, con la apertura y los recuentos, en 24.280; el tope de `test_project
      de «reloj del ordenador dudoso» del criterio no salta nunca;
    - (ya estaba) `scripts/` no pasa por mypy en `make check`, y los guiones de los anexos no pasan por
      lint: el lector y el generador se pasaron a mano.
+
+   **Decidido por el consultor (revisión del 2026-12-06, b):** entran como UNA línea, no tres, por
+   el margen de `PROJECT_STATE.md`, y esta es la línea: «- El EA v3 de R6a.8: la lógica de cuándo
+   escribe vela_h4 no tiene prueba dinámica propia, y no está medido qué hace tras un reinicio de
+   MetaTrader ni si una deriva del reloj del ordenador mueve desfase_s (REJILLA-H4.md, «Para la orden
+   de cierre», 5).» Lo de mypy y lint de `scripts/` y de los anexos ya está en Technical Debt y no se
+   repite.
 6. **`DEMO-FTMO.md:299`** dice «Desde R6a.2 … el EA es la versión 1.1»: habla de R6a.2 y se dejó (D8,
    «No reescribas el resto»); la sección nueva dice 1.2.
 7. **La lectura de R6a.8** es de su propia rama, con el journal de la semana; R6a.8 no queda HECHA.
@@ -616,9 +629,14 @@ en la rama, con la apertura y los recuentos, en 24.280; el tope de `test_project
     la primera copia del 2026-12-06, pero no se toca ni en esta rama ni en su cierre: cualquier
     cambio en `mql5/` rompe la comprobación de D7. Lo corrige la rama de la lectura, después de
     comprobar D7.
-11. **Las pruebas en el build 6230 y el EA en el 6380** (sección «El EA en la demo»): si hay que
-    repetir las pruebas en el 6380, y cuándo, lo decide el consultor; repetirlas obliga a cerrar
-    MetaTrader y a parar el EA y el grabador.
+11. **Las pruebas en el build 6230 y el EA en el 6380** (sección «El EA en la demo»). **Decidido
+    por el consultor (revisión del 2026-12-06, a):** las pruebas del script NO se repiten ahora en
+    el 6380 (repetirlas obliga a cerrar MetaTrader y mete un reinicio del terminal sin medir en la
+    semana de medida; lo que protegen, formato, cadena y `capa_hash`, ya lo enseña el journal real
+    del EA en el 6380, que valida como v3). Queda sin ver en el 6380 que el script escriba el golden
+    byte a byte, y se declara así. Se repiten en la primera ocasión en que MetaTrader tenga que
+    cerrarse por otro motivo, con el mismo `.ex5` y el golden v3, apuntando el build de ese día: va
+    al encargo de la rama de la lectura. Al registro del cierre en HISTORIA, con los dos builds.
 12. **Para la misma fila de ERRORES-RECURRENTES, un error de la sesión** (revisor, a3): la guardia
     negó `git clone` y la sesión ni siguió la forma que proponía ni paró, como pide el encargo;
     hizo las mutaciones en el árbol de trabajo, y el informe no declaró ninguna de las negativas
@@ -675,7 +693,9 @@ su tabla del eje (b), comprobada y puesta al día.
 
 ## Estado
 
-LISTA PARA REVISIÓN, NO cerrada. La fase 0, F1, F2, F3 y F4, hechas; la PARADA DE LA MAÑANA, hecha,
+LISTA PARA REVISIÓN, NO cerrada. Revisada por el consultor el 2026-12-06 sobre `9f8c87ca` («la rama
+está bien y se cierra»), con dos decisiones apuntadas en «Lo que no se pudo medir o decidir» y en
+«Para la orden de cierre», 5 y 11; el cierre, cuando Aleks lo ordene. La fase 0, F1, F2, F3 y F4, hechas; la PARADA DE LA MAÑANA, hecha,
 con todo lo predicho (la compilación, las pruebas, las dos roturas y la recompilación final); el EA
 1.2 en la demo desde las 09:37:49 de Lima del 2026-12-06 (commit `80b6072e`, `.ex5` `5ee3c876…c3a5`,
 build 6380, distinto del 6230 de las pruebas: lo decide el consultor), y la primera copia de su
