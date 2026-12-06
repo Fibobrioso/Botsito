@@ -165,6 +165,98 @@ sesión y van como punto 0 a la PARADA DE LA MAÑANA:
 Además dos lecturas que el yaml deja escritas para que no haya dos: una apertura es el par
 (`apertura`, instante UTC), y el veredicto se decide en el orden NO CASA, CASA, INSUFICIENTE.
 
+## F2 · El formato v3
+
+**Lo que cambia.**
+
+- `src/botsito/mql5bridge/journal.py`: `VERSIONES = (1, 2, 3)`; la v3 exige `capa_hash` como la v2
+  (`NULAS`); el evento `vela_h4` con una sola clave, `apertura`, de tipo hora; `DESDE` dice que
+  `vela_h4` solo existe desde la v3 (una línea v2 o v1 con `vela_h4` no valida); la cadena mixta se
+  sigue rechazando como antes; el resumen de la CLI lista también las `vela_h4`; y `leer` gana
+  `sigue_de_fuera` (por defecto, apagada), que solo deja que la primera línea siga una cadena que no
+  se ve, para el lector de F3.
+- `src/botsito/mql5bridge/compilar.py`, lo mínimo de D3: la comprobación del journal aparte del
+  `CAPA_HASH` exige la versión que escribe hoy el script, `VERSION_DEL_SCRIPT = 3`, y la ayuda (el
+  docstring) nombra `tests/golden/journal_v3`. Cambian además los textos que describen esa
+  comprobación (su mensaje de error y la línea que imprime «valida como v3»), que con la letra de
+  «nada más» habrían quedado diciendo v2 (auditor, 36; «Desviaciones»).
+- `mql5/Include/Botsito/Capa/Journal.mqh`: `JOURNAL_VERSION 3` y sus comentarios.
+- `mql5/Include/Botsito/Capa/Reloj.mqh`: `AperturaNueva(apertura, ultima)` (la decisión de D2: ni 0
+  ni la misma) y `DatosVelaH4(apertura)` (los `datos`), junto a las de los otros eventos, para que las
+  use también el script.
+- `mql5/Experts/Botsito.mq5`, 1.20 y `VERSION_EA "1.2"`: la global `g_ultima_h4`, a 0 en `OnInit`
+  con las demás; `EscribirVelaH4`, que lee `iTime(_Symbol, PERIOD_H4, 0)`, no escribe si
+  `AperturaNueva` dice que no, y si no escribe `vela_h4` y la recuerda; llamada al final de
+  `AlConectar`, detrás de `sesiones`, y en `OnTimer` con `if(g_cuenta_leida)`, tras el bloque de
+  `cambio_de_dia` y `sesiones` y antes del `latido`. Sin ninguna función de trading y sin otra
+  petición de series.
+- `mql5/Scripts/BotsitoPruebasCapa.mq5`, 1.20: escribe el golden v3 byte a byte (las cuatro
+  `vela_h4` en su sitio; el seq tras la primera sesión pasa de 7 a 8); prueba la decisión y los
+  datos de `vela_h4` con horas inyectadas (`VelaH4()`, seis casos); suma el caso «una última línea
+  v2 no sigue en v3» (auditor, herencia 7) junto al de la v1; y en la lectura real, sin comparar,
+  apunta `iTime(_Symbol, PERIOD_H4, 0)` una vez (`LECTURA|vela_h4=`), la misma petición que el EA.
+- El golden nuevo, `tests/golden/journal_v3/` (`continua`: dos ficheros, `rota`: uno), generado
+  desde `journal_v2/` por `docs/validation/anexos/REJILLA-H4/fase2/generar_golden_v3.py` (origen y
+  salida por argumento): hash final de `continua`
+  `09de984cf3833b89d64232a8e8e0fa56d8fb370266bde993f82e496bd9a14170`, de `rota`
+  `54c4db678dd91ab83b965d93c8d5117e2ac217fa99aea5e095b6fbc86aaba44e`. `version_ea` sigue en `"1.0"`,
+  el valor de prueba del v2 (auditor, 35). La `vela_h4` de `rota` **no sigue el orden del EA** (tras
+  una `negativa` el EA se quita): está porque D3 pide al menos una en cada cadena, y lo dicen el
+  generador, el script y `tests/golden/README.md`. `tests/golden/journal/` y `journal_v2/` no
+  cambian ni un byte (`git diff --stat` vacío).
+- `mql5/JOURNAL.md`: la v3, la columna v3 de las claves, la fila de `vela_h4`, la cita de `iTime` de
+  la documentación de MQL5 (leída el 2026-12-05 por el consultor y por la sesión, con un subagente
+  `web-fetch`), lo de D2 (tras cada arranque se repite la apertura; se cuentan aperturas distintas),
+  la precisión de que `cambio_de_dia` es la primera línea del día con el EA corriendo seguido
+  (auditor, 31), y una frase en «Cómo lo leerán F23 y F34».
+- De los README de `mql5/`, solo las frases que la rama dejaba falsas: `mql5/README.md:8` (qué
+  versión del journal) y `:15` (la deuda dice «que es v3»; la línea de deuda sigue abierta),
+  `mql5/Experts/README.md:6` y `mql5/Scripts/README.md:5`. `tests/golden/README.md`, la entrada de
+  `journal_v3/`.
+
+**Los tests, y cómo se vio rojo cada uno** (2323 → 2337; las 14 funciones nuevas, y tres cambiadas):
+
+| test | qué fija | cómo se vio rojo |
+|---|---|---|
+| `test_journal_mql5.py`: `test_el_golden_v3_valida_con_una_vela_h4_en_cada_cadena` | el golden v3 valida, todo v3, el hash fijo, una `vela_h4` por cadena y sus hashes finales | antes del golden y con el `journal.py` de `main` (con el golden ya escrito: «version 3») |
+| `test_el_golden_v3_es_el_v2_mas_las_lineas_vela_h4` | sin las `vela_h4`, los mismos eventos y datos que el v2; las tres aperturas de `continua` | antes del golden (no compara el validador: no podía caer con el `journal.py` de `main`, y no cayó) |
+| `test_una_linea_vela_h4_valida_en_v3_y_no_en_v2` | la línea v3 valida; la misma con `v` 2 (y 1) no | con el `journal.py` de `main`, y con la mutación «`DESDE` vacío» (solo cae este) |
+| `test_apertura_con_otra_forma_no_valida` (9 casos) | `apertura` con otra forma no valida | con el de `main`, y con la mutación «`apertura` de tipo texto» (caen los siete casos de texto; `0` y `None` siguen cayendo, bien) |
+| `test_los_datos_de_vela_h4_son_solo_la_apertura` | una clave de más, de menos u otra no valida | con el de `main` |
+| `test_en_v3_capa_hash_es_un_hash_y_las_demas_reservadas_null` | en v3, `capa_hash` es un hash y las demás reservadas `null` | con el de `main`, y con la mutación «`capa_hash` solo en v2» (solo cae este) |
+| `test_no_hay_cadena_mixta_de_v2_y_v3` | v2 y v3 no se mezclan, ni entre ficheros ni en un fichero | con el de `main` |
+| `test_sigue_de_fuera_solo_deja_que_la_primera_linea_siga_otra_cadena` | la opción nueva solo relaja la primera línea; el enlace, el seq y la cadena nueva se siguen comprobando | con el de `main`, y con la mutación «la primera línea siempre puede seguir otra cadena» (cae este y `test_el_prev_encadena…`, que ya existía) |
+| `test_la_cli_dice_formato_v3_y_lista_las_vela_h4` | la CLI dice `formato v3` y lista las `vela_h4` | con el de `main` |
+| `test_version_seq_y_desfase` (cambiado) | la versión desconocida pasa de 3 a 4 | — (pasa con los dos `journal.py`; con 3 ya no probaría una versión desconocida) |
+| `test_compilar_mql5.py`: `test_el_capa_hash_del_script_en_los_dos_sentidos` (cambiado) | la comprobación aparte exige v3; una v1 o una v2 dan «es vN, no v3» | con el `compilar.py` de `main` (exigía v2) |
+| `test_el_capa_hash_del_script_no_esta_bajo_el_golden` (cambiado) | tampoco bajo `journal_v3/` | — |
+| `test_capa_mt5.py`: `test_la_lista_de_series_es_la_de_la_documentacion` | las 32 funciones del grupo «Timeseries and Indicators Access» | — (es una lista) |
+| `test_las_series_en_los_dos_sentidos` | solo `iTime(_Symbol,PERIOD_H4,0)` pasa; otro índice, otro marco, otro símbolo, `Copy*`, `Bars`, `iClose`... no | rotura construida dentro del test, en los dos sentidos |
+| `test_la_capa_solo_pide_la_vela_h4_en_curso` | en el EA una sola petición de series, la de D2; en el script la misma; en los includes ninguna | con el MQL5 de antes de F2 (el EA no pedía ninguna) |
+| `test_el_orden_de_d2_en_los_dos_sentidos` | lo que D2 pide del EA, leído en su texto, contra siete roturas (sin la condición de la cuenta, detrás del latido, antes de `sesiones`, sin recordar, otra vela, sin la comprobación, un tercer sitio) | rotura construida dentro del test |
+| `test_el_ea_escribe_la_vela_h4_donde_dice_d2` | lo mismo sobre `Botsito.mq5` | con el MQL5 de antes de F2 («no hay void EscribirVelaH4») |
+
+Las mutaciones del `journal.py` de la rama se hicieron en el árbol de trabajo, con `sed` sobre una
+copia guardada fuera del repo, de una en una y fuera de cualquier `make check`, y el fichero se
+restauró después (`cmp` contra la copia: igual). Los tres tests de fuera del contrato que importan
+helpers de `test_capa_mt5.py` (`test_exportar_ticks_ftmo.py`, `test_grabar_ticks_ftmo.py`,
+`test_medir_ordenes_ftmo.py`) pasan sin cambios: el test de series es una función aparte (auditor,
+herencia 2).
+
+**El MQL5 de esta fase queda SIN COMPILAR hasta la PARADA DE LA MAÑANA** (la guardia no deja lanzar
+`compilar.py` cambiado, y MetaTrader no se toca esta noche). Repasado a mano contra lo que ya
+compila: `Reloj.mqh` usa `JPar`, `JTexto` e `Iso` de `Journal.mqh`, que el EA y el script incluyen
+antes; `AperturaNueva` compara `datetime` con 0 como `CambioDeDia`; el script le pasa enteros 0 como
+ya hace con `CambioDeDia(0, …)`; `iTime` devuelve `datetime` (su firma, de la documentación:
+`datetime iTime(const string symbol, ENUM_TIMEFRAMES timeframe, int shift)`); `EscribirVelaH4` se
+define antes de `AlConectar` y de `OnTimer`, que la llaman; `Generado.mqh` no cambia, así que
+`CAPA_HASH` tampoco. Lo que este repaso no garantiza lo dice la compilación de la mañana.
+
+**Lo que las pruebas de la mañana probarán y lo que no.** El script ejerce las funciones compartidas
+(`DatosVelaH4`, `AperturaNueva`, el escritor) y escribe el golden; **no ejerce el EA**: que el EA
+llame a `EscribirVelaH4` donde dice D2 lo fija un test estático sobre su texto, y el orden real de
+las líneas en el terminal solo lo enseña el journal de la demo.
+
 ## Estado
 
 EN CURSO.

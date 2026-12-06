@@ -1,29 +1,33 @@
 //+------------------------------------------------------------------+
 //| BotsitoPruebasCapa.mq5 - las pruebas dinamicas de la capa de MT5 |
 //| (D4 (2) de trabajo/ea-conexion, R6a.1; v2 en R6a.2,              |
-//| trabajo/capa-generada). No opera.                                |
+//| trabajo/capa-generada; v3 en R6a.8, trabajo/rejilla-h4-servidor).|
+//| No opera.                                                        |
 //|                                                                  |
 //| Con los mismos include que el EA:                                |
 //| - la negativa con DEMO, CONTEST y REAL;                          |
 //| - el escritor del journal: escribe en MQL5\Files\Botsito\pruebas\|
-//|   las cadenas de tests/golden/journal_v2/ (continua: un reinicio |
+//|   las cadenas de tests/golden/journal_v3/ (continua: un reinicio |
 //|   que sigue la cadena y un cambio de dia; rota: tras una ultima  |
-//|   linea truncada), con el capa_hash FIJO de prueba, que se       |
-//|   comparan byte a byte con el golden fuera de MT5                |
+//|   linea truncada), con el capa_hash FIJO de prueba y sus lineas  |
+//|   vela_h4, que se comparan byte a byte con el golden fuera de MT5|
 //|   (src/botsito/mql5bridge/compilar.py);                          |
 //| - aparte, fuera del golden, pruebas\capa\capa_hash.jsonl: una    |
-//|   linea v2 de JournalLinea con el CAPA_HASH REAL de Generado.mqh,|
+//|   linea v3 de JournalLinea con el CAPA_HASH REAL de Generado.mqh,|
 //|   que compilar.py compara con el recalculado desde el repo;      |
 //| - el cambio de dia con fechas inyectadas;                        |
+//| - la decision y los datos de vela_h4 con horas inyectadas (las   |
+//|   funciones de Reloj.mqh que usa el EA; no el EA);               |
 //| - el SHA-256 y el texto JSON;                                    |
-//| - y, sin comparar, la lectura real de la cuenta, el reloj y las  |
-//|   sesiones del simbolo del grafico.                              |
+//| - y, sin comparar, la lectura real de la cuenta, el reloj, las   |
+//|   sesiones y la apertura de la vela H4 en curso del simbolo del  |
+//|   grafico.                                                       |
 //| Resultado: MQL5\Files\Botsito\pruebas\resultado.txt, una linea   |
 //| OK|... o FALLO|... por prueba y un RESUMEN al final.             |
 //+------------------------------------------------------------------+
 #property copyright "Bot v3"
-#property version   "1.10"
-#property description "Pruebas dinamicas de la capa de MT5 (R6a.2, journal v2). No opera."
+#property version   "1.20"
+#property description "Pruebas dinamicas de la capa de MT5 (R6a.8, journal v3). No opera."
 
 #include <Botsito/Capa/Generado.mqh>
 #include <Botsito/Capa/Journal.mqh>
@@ -62,11 +66,12 @@ datetime T(const string texto)
    return StringToTime(texto);
   }
 
-//--- los casos del golden (docs/validation/anexos/EA-CONEXION/fase1/generar_golden.py, y el v2 de
-//--- docs/validation/anexos/CAPA-GENERADA/fase1/generar_golden_v2.py) ---------------------------
+//--- los casos del golden (docs/validation/anexos/EA-CONEXION/fase1/generar_golden.py, el v2 de
+//--- docs/validation/anexos/CAPA-GENERADA/fase1/generar_golden_v2.py y el v3 de
+//--- docs/validation/anexos/REJILLA-H4/fase2/generar_golden_v3.py) -----------------------------
 
-// El capa_hash FIJO del golden v2: no es el de Generado.mqh, para que el golden no cambie al
-// regenerar (respuesta del consultor a la PARADA, punto 6).
+// El capa_hash FIJO del golden v2 y v3: no es el de Generado.mqh, para que el golden no cambie al
+// regenerar (respuesta del consultor a la PARADA de R6a.2, punto 6).
 string CapaHashPrueba()
   {
    string r = "";
@@ -125,20 +130,26 @@ void Continua()
    E("2026.10.26 23:52:00", "2026.10.26 21:52:00", "cuenta", CuentaGolden("ACCOUNT_TRADE_MODE_DEMO"));
    E("2026.10.26 23:52:00", "2026.10.26 21:52:00", "reloj", RelojGolden());
    E("2026.10.26 23:52:00", "2026.10.26 21:52:00", "sesiones", SesionesGolden());
+   // v3: la vela H4 detras de sesiones, como al final de AlConectar (D2 de R6a.8)
+   E("2026.10.26 23:52:00", "2026.10.26 21:52:00", "vela_h4", DatosVelaH4(T("2026.10.26 20:00:00")));
    E("2026.10.26 23:53:00", "2026.10.26 21:53:00", "latido", DatosLatido(true, T("2026.10.26 23:52:59")));
    E("2026.10.26 23:54:00", "2026.10.26 21:54:00", "fin", DatosFin(REASON_REMOVE));
    JournalCerrar();
    // el reinicio: la cadena sigue en el mismo fichero
    cadena = JournalAbrir(c, CapaHashPrueba());
    Comprobar(cadena == "sigue", "continua: tras el reinicio, cadena sigue", cadena);
-   Comprobar(g_journal_seq == 7, "continua: el seq sigue en 7", JEntero(g_journal_seq));
+   Comprobar(g_journal_seq == 8, "continua: el seq sigue en 8", JEntero(g_journal_seq));
    E("2026.10.26 23:56:00", "2026.10.26 21:56:00", "arranque", ArranqueGolden(cadena, true));
    E("2026.10.26 23:56:00", "2026.10.26 21:56:00", "cuenta", CuentaGolden("ACCOUNT_TRADE_MODE_DEMO"));
+   // v3: tras el arranque se repite la apertura de la vela en curso (D2 de R6a.8)
+   E("2026.10.26 23:56:00", "2026.10.26 21:56:00", "vela_h4", DatosVelaH4(T("2026.10.26 20:00:00")));
    E("2026.10.26 23:59:00", "2026.10.26 21:59:00", "latido", DatosLatido(true, T("2026.10.26 23:58:59")));
    // el cambio de dia: otro fichero, la misma cadena
    E("2026.10.27 00:00:00", "2026.10.26 22:00:00", "cambio_de_dia",
      DatosCambioDeDia(T("2026.10.26 23:59:00"), T("2026.10.27 00:00:00")));
    E("2026.10.27 00:00:00", "2026.10.26 22:00:00", "sesiones", SesionesGolden());
+   // v3: la vela nueva tras cambio_de_dia y sesiones, como en OnTimer (D2 de R6a.8)
+   E("2026.10.27 00:00:00", "2026.10.26 22:00:00", "vela_h4", DatosVelaH4(T("2026.10.27 00:00:00")));
    E("2026.10.27 00:01:00", "2026.10.26 22:01:00", "fin", DatosFin(REASON_PROGRAM));
    JournalCerrar();
   }
@@ -161,20 +172,28 @@ void Rota()
    cadena = JournalAbrir(c, CapaHashPrueba());
    Comprobar(cadena == "rota", "rota: ultima linea sin LF, cadena rota", cadena);
    JournalCerrar();
-   // en los dos sentidos: la misma ultima linea sigue en v2 y es rota en v1 (no hay cadena mixta)
+   // en los dos sentidos: la misma ultima linea sigue en la version vigente (v3) y es rota en v1 y
+   // en v2 (no hay cadena mixta; por eso DEMO-FTMO.md manda apartar los journals sueltos)
    h = FileOpen(c + "\\journal_20261027.jsonl", FILE_WRITE | FILE_BIN);
    Utf8(v + "\"prev\":\"" + Genesis() + "\"}\n", b);
    FileWriteArray(h, b);
    FileClose(h);
    cadena = JournalAbrir(c, CapaHashPrueba());
-   Comprobar(cadena == "sigue" && g_journal_seq == 5, "rota: una ultima linea v2 sigue", cadena);
+   Comprobar(cadena == "sigue" && g_journal_seq == 5, "rota: una ultima linea v3 sigue", cadena);
    JournalCerrar();
    h = FileOpen(c + "\\journal_20261027.jsonl", FILE_WRITE | FILE_BIN);
    Utf8("{\"v\":1,\"seq\":5,\"prev\":\"" + Genesis() + "\"}\n", b);
    FileWriteArray(h, b);
    FileClose(h);
    cadena = JournalAbrir(c, CapaHashPrueba());
-   Comprobar(cadena == "rota", "rota: una ultima linea v1 no sigue en v2, cadena rota", cadena);
+   Comprobar(cadena == "rota", "rota: una ultima linea v1 no sigue en v3, cadena rota", cadena);
+   JournalCerrar();
+   h = FileOpen(c + "\\journal_20261027.jsonl", FILE_WRITE | FILE_BIN);
+   Utf8("{\"v\":2,\"seq\":5,\"prev\":\"" + Genesis() + "\"}\n", b);
+   FileWriteArray(h, b);
+   FileClose(h);
+   cadena = JournalAbrir(c, CapaHashPrueba());
+   Comprobar(cadena == "rota", "rota: una ultima linea v2 no sigue en v3, cadena rota", cadena);
    JournalCerrar();
    h = FileOpen(c + "\\journal_20261027.jsonl", FILE_WRITE | FILE_BIN);
    Utf8(v + "\"prev\":\"no-es-hex\"}\n", b);
@@ -187,12 +206,16 @@ void Rota()
    E("2026.10.28 09:00:00", "2026.10.28 07:00:00", "arranque", ArranqueGolden(cadena, true));
    E("2026.10.28 09:00:00", "2026.10.28 07:00:00", "cuenta", CuentaGolden("ACCOUNT_TRADE_MODE_REAL"));
    E("2026.10.28 09:00:00", "2026.10.28 07:00:00", "negativa", DatosNegativa("ACCOUNT_TRADE_MODE_REAL", motivo));
+   // v3: una vela_h4 en esta cadena porque D3 de R6a.8 pide una en cada una. NO es el orden del EA:
+   // tras una negativa el EA se quita y no la escribe. El golden prueba los bytes del escritor.
+   E("2026.10.28 09:00:00", "2026.10.28 07:00:00", "vela_h4", DatosVelaH4(T("2026.10.28 08:00:00")));
    E("2026.10.28 09:00:01", "2026.10.28 07:00:01", "fin", DatosFin(REASON_REMOVE));
    JournalCerrar();
   }
 
-// Aparte del golden: una linea v2 de JournalLinea con el CAPA_HASH real de Generado.mqh, que
-// compilar.py valida y compara con el recalculado desde el Generado.mqh del repo (punto 6).
+// Aparte del golden: una linea de JournalLinea (v3 desde R6a.8) con el CAPA_HASH real de
+// Generado.mqh, que compilar.py valida y compara con el recalculado desde el Generado.mqh del repo
+// (punto 6).
 void Capa()
   {
    Comprobar(EsHex64(CAPA_HASH), "capa: CAPA_HASH de Generado.mqh son 64 hexadecimales", CAPA_HASH);
@@ -228,6 +251,20 @@ void CambioDeDiaInyectado()
              "{\"dia_anterior\":\"2026-10-26\",\"dia_nuevo\":\"2026-10-27\"}", "dia: los datos del cambio");
   }
 
+// R6a.8 (D2): la decision y los datos de vela_h4, con horas inyectadas. Son las funciones de
+// Reloj.mqh que usa el EA; el orden en que el EA las llama solo lo ensena el journal de la demo.
+void VelaH4()
+  {
+   Comprobar(DatosVelaH4(T("2026.10.26 20:00:00")) == "{\"apertura\":\"2026-10-26T20:00:00\"}",
+             "vela_h4: los datos de la apertura");
+   Comprobar(!AperturaNueva(0, 0), "vela_h4: iTime da 0 (error): no se escribe");
+   Comprobar(!AperturaNueva(0, T("2026.10.26 20:00:00")), "vela_h4: iTime da 0 tras una apertura: no se escribe");
+   Comprobar(AperturaNueva(T("2026.10.26 20:00:00"), 0), "vela_h4: la primera apertura tras arrancar se escribe");
+   Comprobar(!AperturaNueva(T("2026.10.26 20:00:00"), T("2026.10.26 20:00:00")),
+             "vela_h4: la misma apertura no se repite");
+   Comprobar(AperturaNueva(T("2026.10.27 00:00:00"), T("2026.10.26 20:00:00")), "vela_h4: una apertura nueva se escribe");
+  }
+
 void HashYTexto()
   {
    uchar b[];
@@ -252,6 +289,8 @@ void LecturaReal()
    Resultado("LECTURA|cuenta=" + LeerCuenta());
    Resultado("LECTURA|reloj=" + LeerReloj());
    Resultado("LECTURA|sesiones=" + LeerSesiones(_Symbol));
+   // R6a.8: la misma peticion que el EA (solo la vela en curso), sin comparar nada
+   Resultado("LECTURA|vela_h4=" + DatosVelaH4(iTime(_Symbol, PERIOD_H4, 0)));
   }
 
 void OnStart()
@@ -265,6 +304,7 @@ void OnStart()
    Resultado("PRUEBAS|BotsitoPruebasCapa|build=" + JEntero(TerminalInfoInteger(TERMINAL_BUILD)));
    Negativa();
    CambioDeDiaInyectado();
+   VelaH4();
    HashYTexto();
    Continua();
    Rota();

@@ -1,6 +1,7 @@
 //+------------------------------------------------------------------+
 //| Reloj.mqh - el reloj del servidor y el cambio de dia             |
 //| (R6a.1, rama trabajo/ea-conexion). Lee, no decide A-28 (D6).     |
+//| Desde R6a.8, los datos de vela_h4 (journal v3).                  |
 //|                                                                  |
 //| Las lecturas son las del paso 2 de tools/mql5/MedirDemoFTMO.mq5  |
 //| (MedirReloj, :386-399). TimeGMT sale del reloj del ordenador,    |
@@ -67,6 +68,20 @@ string TextoMotivo(const int motivo)
 string DatosFin(const int motivo)
   {
    return "{" + JPar("motivo", JEntero(motivo)) + "," + JPar("motivo_texto", JTexto(TextoMotivo(motivo))) + "}";
+  }
+
+// R6a.8 (D2 del encargo de trabajo/rejilla-h4-servidor): si hay que escribir la apertura de la vela
+// H4 en curso. iTime devuelve 0 si hay error (documentacion de MQL5, series/itime): 0 no se escribe;
+// la misma apertura que la ultima escrita, tampoco. La usan el EA y el script de pruebas.
+bool AperturaNueva(const datetime apertura, const datetime ultima)
+  {
+   return apertura != 0 && apertura != ultima;
+  }
+
+// Los datos de vela_h4 (journal v3): la hora de apertura, en el reloj del servidor y sin huso.
+string DatosVelaH4(const datetime apertura)
+  {
+   return "{" + JPar("apertura", JTexto(Iso(apertura))) + "}";
   }
 
 string DatosArranque(const string version_ea, const long build, const string simbolo, const bool conectado,

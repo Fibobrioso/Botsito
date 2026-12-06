@@ -1,11 +1,12 @@
-"""El journal de la capa de MT5, formatos v1 y v2: lector y validador (R6a.1, ADR-0082 D7; la v2,
-R6a.2, rama trabajo/capa-generada).
+"""El journal de la capa de MT5, formatos v1, v2 y v3: lector y validador (R6a.1, ADR-0082 D7; la
+v2, R6a.2, rama trabajo/capa-generada; la v3, R6a.8, rama trabajo/rejilla-h4-servidor).
 
 Cada linea se valida con el esquema de la version que declara (`v`): la v1 lleva las seis claves
 reservadas a `null`; la v2, igual salvo `capa_hash`, que en todas sus lineas es el hash de lo que la
-capa recibe generado (64 hexadecimales en minusculas; `mql5bridge/generar_capa.py`). Todo lo demas
-es igual en las dos. Una llamada que mezcle versiones se rechaza: no hay cadena mixta (un EA v2
-sobre un journal v1 empieza su cadena de cero).
+capa recibe generado (64 hexadecimales en minusculas; `mql5bridge/generar_capa.py`); la v3 es la v2
+mas un evento, `vela_h4`, que no existe en las anteriores (`DESDE`). Todo lo demas es igual en las
+tres. Una llamada que mezcle versiones se rechaza: no hay cadena mixta (un EA v3 sobre un journal
+v2 empieza su cadena de cero).
 
 El formato se define una sola vez, en `mql5/JOURNAL.md`; lo escribe
 `mql5/Include/Botsito/Capa/Journal.mqh` y lo valida este modulo, que recalcula la cadena de hashes
@@ -19,14 +20,19 @@ sobre los mismos bytes:
   la primera linea de una cadena lleva `GENESIS`. Una cadena nueva en medio solo la abre un
   `arranque` con `cadena_anterior: rota`;
 - `seq` empieza en 1 en cada cadena y sube de uno en uno, entre ficheros y reinicios;
-- `desfase_s` es `srv - gmt` en segundos, y las claves reservadas valen `null` (en v2, todas salvo
-  `capa_hash`);
+- `desfase_s` es `srv - gmt` en segundos, y las claves reservadas valen `null` (en v2 y v3, todas
+  salvo `capa_hash`);
 - los `datos` de cada evento llevan exactamente las claves de `DATOS`: ni login ni dinero (D2f).
 
 Uso, para validar uno o varios ficheros en orden como una sola cadena (por su ruta: la guardia de
 Claude Code no ejecuta `python -m` de un modulo que no sea pytest):
 
     uv run python src/botsito/mql5bridge/journal.py <fichero> [<fichero>...]
+
+`leer(..., sigue_de_fuera=True)` admite que la primera linea siga una cadena que empezo en un
+fichero que no se da (su `prev` y su `seq` no se comprueban contra nada); todo lo demas se valida
+igual. Es para el lector de la rejilla H4 (`scripts/leer_rejilla_h4.py`, `fichero_que_valida` de
+`docs/plan/REJILLA-H4.yaml`), que valida los ficheros uno a uno.
 """
 
 from __future__ import annotations
@@ -42,7 +48,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-VERSIONES = (1, 2)
+VERSIONES = (1, 2, 3)
 CLAVES = (
     "v",
     "seq",
@@ -60,9 +66,10 @@ CLAVES = (
     "prev",
 )
 RESERVADAS = ("regla", "condicion", "capa_hash", "spec_hash", "risk_hash", "ambiguas")
-# Las reservadas que valen `null` en cada version; en v2, `capa_hash` es un hash en todas las
+# Las reservadas que valen `null` en cada version; en v2 y v3, `capa_hash` es un hash en todas las
 # lineas.
-NULAS = {1: RESERVADAS, 2: tuple(c for c in RESERVADAS if c != "capa_hash")}
+_SIN_CAPA_HASH = tuple(c for c in RESERVADAS if c != "capa_hash")
+NULAS = {1: RESERVADAS, 2: _SIN_CAPA_HASH, 3: _SIN_CAPA_HASH}
 GENESIS = "0" * 64
 CADENA_ANTERIOR = ("ninguna", "sigue", "rota")
 DIAS = ("SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY")
@@ -98,7 +105,11 @@ DATOS: dict[str, dict[str, str]] = {
     "latido": {"conectado": "logico", "time_current": "hora"},
     "cambio_de_dia": {"dia_anterior": "dia", "dia_nuevo": "dia"},
     "fin": {"motivo": "entero", "motivo_texto": "texto"},
+    # R6a.8 (v3): la hora de apertura de la vela H4 en curso, en el reloj del servidor (`iTime`)
+    "vela_h4": {"apertura": "hora"},
 }
+# Los eventos que no existen en todas las versiones: la primera en la que existen.
+DESDE: dict[str, int] = {"vela_h4": 3}
 
 _HORA = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}")
 _DIA = re.compile(r"\d{4}-\d{2}-\d{2}")
@@ -107,7 +118,7 @@ _BOM = b"\xef\xbb\xbf"
 
 
 class JournalError(ValueError):
-    """Un journal que no cumple su formato (v1 o v2); el mensaje dice el fichero, la linea y el
+    """Un journal que no cumple su formato (v1, v2 o v3); el mensaje dice el fichero, la linea y el
     motivo."""
 
 
@@ -194,13 +205,15 @@ def _comprobar_objeto(obj: object) -> str | None:
     for clave in NULAS[v]:
         if obj[clave] is not None:
             return f"{clave} esta reservada y vale null en v{v}"
-    if v == 2 and not (isinstance(obj["capa_hash"], str) and _HEX64.fullmatch(obj["capa_hash"])):
-        return "capa_hash no son 64 hexadecimales en minusculas (v2)"
+    if v >= 2 and not (isinstance(obj["capa_hash"], str) and _HEX64.fullmatch(obj["capa_hash"])):
+        return f"capa_hash no son 64 hexadecimales en minusculas (v{v})"
     if not isinstance(obj["prev"], str) or not _HEX64.fullmatch(obj["prev"]):
         return "prev no son 64 hexadecimales en minusculas"
     esquema = DATOS.get(obj["ev"]) if isinstance(obj["ev"], str) else None
     if esquema is None:
         return f"evento desconocido: {obj['ev']!r}"
+    if DESDE.get(obj["ev"], VERSIONES[0]) > v:
+        return f"evento {obj['ev']!r}: no existe en v{v} (desde la v{DESDE[obj['ev']]})"
     datos = obj["datos"]
     if not isinstance(datos, dict) or list(datos) != list(esquema):
         return f"los datos de {obj['ev']} no son {list(esquema)}"
@@ -211,8 +224,10 @@ def _comprobar_objeto(obj: object) -> str | None:
     return None
 
 
-def leer(ficheros: Sequence[tuple[str, bytes]]) -> list[Linea]:
-    """Valida uno o varios ficheros, en orden, como una sola cadena. Lanza `JournalError`."""
+def leer(ficheros: Sequence[tuple[str, bytes]], sigue_de_fuera: bool = False) -> list[Linea]:
+    """Valida uno o varios ficheros, en orden, como una sola cadena. Lanza `JournalError`. Con
+    `sigue_de_fuera`, la primera linea puede seguir una cadena que no se ve (su `prev` y su `seq`
+    no se comprueban contra nada); todo lo demas, igual."""
     lineas: list[Linea] = []
     previa: Linea | None = None
     for nombre, contenido in ficheros:
@@ -247,9 +262,10 @@ def leer(ficheros: Sequence[tuple[str, bytes]]) -> list[Linea]:
                     raise JournalError(f"{donde}: cadena nueva sin un arranque con cadena rota")
                 if obj["seq"] != 1:
                     raise JournalError(f"{donde}: una cadena empieza en seq 1, no en {obj['seq']}")
-            else:
-                if previa is None:
+            elif previa is None:
+                if not sigue_de_fuera:
                     raise JournalError(f"{donde}: prev sin linea anterior (la primera lleva ceros)")
+            else:
                 if obj["prev"] != previa.hash:
                     raise JournalError(f"{donde}: prev no es el hash de la linea anterior")
                 if obj["seq"] != previa.objeto["seq"] + 1:
@@ -280,7 +296,7 @@ def resumen(lineas: Sequence[Linea]) -> str:
     if hashes:
         salida.append("capa_hash: " + ", ".join(hashes))
     for x in lineas:
-        if x.objeto["ev"] in ("cuenta", "negativa", "cambio_de_dia", "sesiones", "fin"):
+        if x.objeto["ev"] in ("cuenta", "negativa", "cambio_de_dia", "sesiones", "vela_h4", "fin"):
             datos = json.dumps(x.objeto["datos"], ensure_ascii=False)
             salida.append(f"{x.fichero}:{x.numero} {x.objeto['ev']} {datos}")
     return "\n".join(salida)
@@ -288,7 +304,7 @@ def resumen(lineas: Sequence[Linea]) -> str:
 
 def main(argv: Sequence[str] | None = None) -> int:
     p = argparse.ArgumentParser(
-        description="Valida el journal v1 o v2 de la capa de MT5 (mql5/JOURNAL.md)."
+        description="Valida el journal v1, v2 o v3 de la capa de MT5 (mql5/JOURNAL.md)."
     )
     p.add_argument(
         "ficheros", nargs="+", type=Path, help="en orden; se validan como una sola cadena"

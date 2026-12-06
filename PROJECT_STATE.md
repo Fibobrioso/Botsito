@@ -16,7 +16,7 @@ trabajo/rejilla-h4-servidor EN CURSO (R6a.8; excepción a RUMBO-2026-11.md §6 p
 7102a7e6 · merge trabajo/limpieza-tests-ci: el test intermitente sin azar, el paso de ffmpeg de la CI con límite y reintentos, los tests sensibles al reloj y los README y HANDOFF al día · tag stable/F40c-limpieza-tests-ci
 
 ## Tests Currently Passing
-2323 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2337 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 

@@ -212,6 +212,7 @@ def test_comparar_con_el_golden_en_los_dos_sentidos(tmp_path: Path) -> None:
 
 
 GOLDEN_V2 = RAIZ / "tests" / "golden" / "journal_v2"
+GOLDEN_V3 = RAIZ / "tests" / "golden" / "journal_v3"
 
 
 def _generado_de_ejemplo(cuerpo: bytes) -> tuple[bytes, str]:
@@ -220,16 +221,19 @@ def _generado_de_ejemplo(cuerpo: bytes) -> tuple[bytes, str]:
     return cuerpo + f'const string CAPA_HASH = "{h}";\n'.encode(), h
 
 
-def _journal_con(h: str, v: int = 2) -> bytes:
-    """Una linea `arranque` del golden v2 con `capa_hash` = h (y la version `v`)."""
+def _journal_con(h: str, v: int = 3) -> bytes:
+    """Una linea `arranque` del golden v2 con `capa_hash` = h (y la version `v`; desde R6a.8, la
+    que escribe el script es la 3)."""
     o = json.loads((GOLDEN_V2 / "rota" / "journal_20261028.jsonl").read_bytes().split(b"\n")[0])
-    o = {**o, "v": v, "seq": 1, "prev": GENESIS, "capa_hash": h if v == 2 else None}
+    o = {**o, "v": v, "seq": 1, "prev": GENESIS, "capa_hash": h if v >= 2 else None}
     return canonica({k: o[k] for k in CLAVES}) + b"\n"
 
 
 def test_el_capa_hash_del_script_en_los_dos_sentidos(tmp_path: Path) -> None:
-    """Respuesta del consultor a la PARADA, punto 6: el journal aparte que escribe el script con el
-    CAPA_HASH real tiene que validar como v2 y llevar el hash recalculado del Generado.mqh."""
+    """Respuesta del consultor a la PARADA de R6a.2, punto 6: el journal aparte que escribe el
+    script con el CAPA_HASH real tiene que validar en la version que escribe hoy el script (la v3
+    desde R6a.8, D3 de trabajo/rejilla-h4-servidor) y llevar el hash recalculado del
+    Generado.mqh."""
     generado, h = _generado_de_ejemplo(b"// cuerpo\nconst int P_X = 1;\n")
     f = tmp_path / FICHERO_CAPA
     f.parent.mkdir(parents=True)
@@ -239,9 +243,10 @@ def test_el_capa_hash_del_script_en_los_dos_sentidos(tmp_path: Path) -> None:
     otro, _ = _generado_de_ejemplo(b"// cuerpo\nconst int P_X = 2;\n")
     malos = comprobar_capa_hash(tmp_path, otro)
     assert len(malos) == 1 and "no es el del Generado.mqh del repo" in malos[0]
-    # un journal v1 (capa_hash null) no sirve
-    f.write_bytes(_journal_con(h, v=1))
-    assert "no v2" in comprobar_capa_hash(tmp_path, generado)[0]
+    # un journal v1 (capa_hash null) no sirve, ni uno v2 (la version de antes de R6a.8)
+    for v in (1, 2):
+        f.write_bytes(_journal_con(h, v=v))
+        assert f"es v{v}, no v3" in comprobar_capa_hash(tmp_path, generado)[0]
     # un journal que no valida
     f.write_bytes(_journal_con(h)[:-1])
     assert "no valida" in comprobar_capa_hash(tmp_path, generado)[0]
@@ -257,8 +262,9 @@ def test_el_capa_hash_del_script_en_los_dos_sentidos(tmp_path: Path) -> None:
 
 def test_el_capa_hash_del_script_no_esta_bajo_el_golden() -> None:
     """Si estuviera, `comparar_con_golden` exigiria un fichero que cambia con cada regeneracion."""
-    assert not (GOLDEN_V2 / FICHERO_CAPA).exists()
-    assert not list(GOLDEN_V2.rglob(FICHERO_CAPA.name))
+    for golden in (GOLDEN_V2, GOLDEN_V3):
+        assert not (golden / FICHERO_CAPA).exists()
+        assert not list(golden.rglob(FICHERO_CAPA.name))
 
 
 def test_el_resumen_del_script() -> None:

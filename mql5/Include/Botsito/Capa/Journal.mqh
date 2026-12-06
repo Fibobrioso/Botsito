@@ -1,8 +1,9 @@
 //+------------------------------------------------------------------+
 //| Journal.mqh - el escritor del journal de la capa de MT5          |
 //| (R6a.1, rama trabajo/ea-conexion, ADR-0082 D7). Desde R6a.2      |
-//| (trabajo/capa-generada) escribe v2: el capa_hash que recibe      |
-//| JournalAbrir, en todas las lineas.                               |
+//| (trabajo/capa-generada) lleva el capa_hash que recibe            |
+//| JournalAbrir, en todas las lineas; desde R6a.8                   |
+//| (trabajo/rejilla-h4-servidor) escribe v3, que suma vela_h4.      |
 //|                                                                  |
 //| El formato esta en mql5/JOURNAL.md y lo valida                   |
 //| src/botsito/mql5bridge/journal.py sobre los mismos bytes: JSON   |
@@ -10,7 +11,7 @@
 //| prev en la siguiente. Se escribe en modo binario: en modo texto  |
 //| MT5 pone CRLF (medido, EA-CONEXION.md 0.c).                      |
 //+------------------------------------------------------------------+
-#define JOURNAL_VERSION 2
+#define JOURNAL_VERSION 3
 
 string g_journal_carpeta = "";
 string g_journal_capa    = "";
@@ -117,7 +118,7 @@ string Genesis()
 //--- la linea --------------------------------------------------------
 
 // capa_hash va como argumento: el EA pasa el CAPA_HASH de Generado.mqh y el script de pruebas, el
-// fijo del golden v2, que asi no depende de lo generado (respuesta del consultor, punto 6).
+// fijo del golden (v2 y v3), que asi no depende de lo generado (respuesta del consultor, punto 6).
 string JournalLinea(const long seq, const datetime srv, const datetime gmt, const string ev,
                     const string datos, const string capa_hash, const string prev)
   {
@@ -153,9 +154,9 @@ bool EsHex64(const string s)
   }
 
 // Valida la ultima linea de un journal (JOURNAL.md, «Los ficheros»): acaba en LF, empieza por
-// {"v":2,"seq":<n>, y acaba en "prev":"<64 hex>"}. Devuelve su seq y su hash. Una ultima linea v1
-// no sigue: no hay cadena mixta, y el arranque dice rota (por eso DEMO-FTMO.md manda apartar el
-// journal v1 antes del primer arranque v2).
+// {"v":<JOURNAL_VERSION>,"seq":<n>, y acaba en "prev":"<64 hex>"}. Devuelve su seq y su hash. Una
+// ultima linea de otra version (v1 o v2) no sigue: no hay cadena mixta, y el arranque dice rota
+// (por eso DEMO-FTMO.md manda apartar los journals sueltos antes del primer arranque v3).
 bool UltimaLinea(const uchar &todo[], long &seq, string &hash)
   {
    int n = ArraySize(todo);

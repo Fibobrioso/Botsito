@@ -1,7 +1,9 @@
 """El journal de la capa de MT5: la v1 (trabajo/ea-conexion, R6a.1) contra el golden de
-`tests/golden/journal/`, y la v2 (trabajo/capa-generada, R6a.2: `capa_hash` lleno en todas las
-lineas) contra el de `tests/golden/journal_v2/`; cada regla del formato rota a proposito en los dos
-sentidos (lo bueno pasa, lo roto no). El lector lee cada fichero por la version que declara.
+`tests/golden/journal/`, la v2 (trabajo/capa-generada, R6a.2: `capa_hash` lleno en todas las
+lineas) contra el de `tests/golden/journal_v2/`, y la v3 (trabajo/rejilla-h4-servidor, R6a.8: el
+evento `vela_h4`) contra el de `tests/golden/journal_v3/`; cada regla del formato rota a proposito
+en los dos sentidos (lo bueno pasa, lo roto no). El lector lee cada fichero por la version que
+declara.
 
 El golden lo escribe en MQL5 el script de pruebas (`mql5/Scripts/BotsitoPruebasCapa.mq5`) con el
 mismo escritor que el EA, byte a byte (la prueba cruzada; la salida del script, en los anexos de la
@@ -192,9 +194,10 @@ def test_las_reservadas_valen_null_en_v1() -> None:
 def test_version_seq_y_desfase() -> None:
     objetos = _objetos(ROTA)
     assert leer([("x", _reencadenar(objetos))])
-    # una version que el lector no conoce (hasta trabajo/capa-generada era la 2; desde alli la 2 es
-    # la v2 del formato, y sus reglas las prueban los tests del final)
-    for v in (3, 0, "1", True):
+    # una version que el lector no conoce (hasta trabajo/capa-generada era la 2 y hasta
+    # trabajo/rejilla-h4-servidor la 3; desde alli son la v2 y la v3 del formato, y sus reglas las
+    # prueban los tests del final)
+    for v in (4, 0, "1", True):
         with pytest.raises(JournalError, match="version"):
             leer([("x", _reencadenar([{**o, "v": v} for o in objetos]))])
     with pytest.raises(JournalError, match="desfase"):
@@ -338,3 +341,159 @@ def test_la_cli_dice_la_version_y_el_capa_hash(capsys: pytest.CaptureFixture[str
     assert main([str(GOLDEN / n) for n in CONTINUA]) == 0
     salida = capsys.readouterr().out
     assert "formato v1" in salida and "capa_hash:" not in salida
+
+
+# --- la v3 (trabajo/rejilla-h4-servidor, R6a.8) ----------------------------------------------
+
+GOLDEN_V3 = Path(__file__).resolve().parents[1] / "golden" / "journal_v3"
+FINAL_CONTINUA_V3 = "09de984cf3833b89d64232a8e8e0fa56d8fb370266bde993f82e496bd9a14170"
+FINAL_ROTA_V3 = "54c4db678dd91ab83b965d93c8d5117e2ac217fa99aea5e095b6fbc86aaba44e"
+
+
+def _golden_v3(*nombres: str) -> list[tuple[str, bytes]]:
+    return [(n, (GOLDEN_V3 / n).read_bytes()) for n in nombres]
+
+
+def _objetos_v3(nombre: str) -> list[dict[str, Any]]:
+    return [json.loads(x) for x in _lineas((GOLDEN_V3 / nombre).read_bytes())]
+
+
+def _vela_v3() -> dict[str, Any]:
+    return next(o for o in _objetos_v3(ROTA) if o["ev"] == "vela_h4")
+
+
+def test_el_golden_v3_valida_con_una_vela_h4_en_cada_cadena() -> None:
+    for cadena, final in ((CONTINUA, FINAL_CONTINUA_V3), ((ROTA,), FINAL_ROTA_V3)):
+        lineas = leer(_golden_v3(*cadena))
+        assert {x.objeto["v"] for x in lineas} == {3}
+        assert {x.objeto["capa_hash"] for x in lineas} == {CAPA_HASH_PRUEBA}
+        assert any(x.objeto["ev"] == "vela_h4" for x in lineas)
+        assert lineas[-1].hash == final
+
+
+def test_el_golden_v3_es_el_v2_mas_las_lineas_vela_h4() -> None:
+    """Sin las `vela_h4`, los mismos eventos y datos que el v2; cambian `v`, `seq` y `prev`. La
+    apertura se repite tras el reinicio de `continua` (D2: tras cada arranque se repite)."""
+    iguales = [k for k in CLAVES if k not in ("v", "seq", "prev")]
+    for nombre in (*CONTINUA, ROTA):
+        v2 = [json.loads(x) for x in _lineas((GOLDEN_V2 / nombre).read_bytes())]
+        v3 = [o for o in _objetos_v3(nombre) if o["ev"] != "vela_h4"]
+        assert [{k: o[k] for k in iguales} for o in v2] == [{k: o[k] for k in iguales} for o in v3]
+    aperturas = [
+        o["datos"]["apertura"] for n in CONTINUA for o in _objetos_v3(n) if o["ev"] == "vela_h4"
+    ]
+    assert aperturas == ["2026-10-26T20:00:00", "2026-10-26T20:00:00", "2026-10-27T00:00:00"]
+
+
+def test_una_linea_vela_h4_valida_en_v3_y_no_en_v2() -> None:
+    vela = _vela_v3()
+    assert leer([("x", _reencadenar([vela]))])
+    with pytest.raises(JournalError, match="vela_h4"):
+        leer([("x", _reencadenar([{**vela, "v": 2}]))])
+    # y en v1 tampoco (con capa_hash null, como pide la v1)
+    with pytest.raises(JournalError, match="vela_h4"):
+        leer([("x", _reencadenar([{**vela, "v": 1, "capa_hash": None}]))])
+
+
+@pytest.mark.parametrize(
+    "apertura",
+    [
+        "2026.10.26 20:00:00",
+        "2026-10-26 20:00:00",
+        "2026-10-26T20:00",
+        "2026-10-26T20:00:00Z",
+        "2026-10-26T20:00:00+02:00",
+        "2026-13-26T20:00:00",
+        "",
+        0,
+        None,
+    ],
+)
+def test_apertura_con_otra_forma_no_valida(apertura: object) -> None:
+    vela = _vela_v3()
+    with pytest.raises(JournalError, match="apertura"):
+        leer([("x", _reencadenar([{**vela, "datos": {"apertura": apertura}}]))])
+
+
+def test_los_datos_de_vela_h4_son_solo_la_apertura() -> None:
+    vela = _vela_v3()
+    for datos in (
+        {**vela["datos"], "precio": 1},
+        {**vela["datos"], "cierre": "2026-10-26T23:59:59"},
+        {},
+        {"hora": vela["datos"]["apertura"]},
+    ):
+        with pytest.raises(JournalError, match="datos"):
+            leer([("x", _reencadenar([{**vela, "datos": datos}]))])
+
+
+def test_en_v3_capa_hash_es_un_hash_y_las_demas_reservadas_null() -> None:
+    objetos = _objetos_v3(ROTA)
+    assert leer([("x", _reencadenar(objetos))])
+    for malo in (None, "", CAPA_HASH_PRUEBA.upper(), 7):
+        with pytest.raises(JournalError, match="capa_hash"):
+            leer([("x", _reencadenar([{**objetos[0], "capa_hash": malo}, *objetos[1:]]))])
+    for clave in ("regla", "condicion", "spec_hash", "risk_hash", "ambiguas"):
+        with pytest.raises(JournalError, match=clave):
+            leer([("x", _reencadenar([{**objetos[0], clave: "algo"}, *objetos[1:]]))])
+
+
+def test_no_hay_cadena_mixta_de_v2_y_v3() -> None:
+    assert leer(_golden_v3(*CONTINUA))
+    # entre ficheros: una v3 tras una v2, o al reves, ni con un arranque con la cadena rota
+    for a, b in (
+        (_golden_v2(*CONTINUA), _golden_v3(ROTA)),
+        (_golden_v3(*CONTINUA), _golden_v2(ROTA)),
+    ):
+        with pytest.raises(JournalError, match="mixta"):
+            leer([*a, *b])
+    # dentro de un fichero: la cadena v2 del golden con sus ultimas lineas en v3
+    objetos = [json.loads(x) for x in _lineas((GOLDEN_V2 / ROTA).read_bytes())]
+    mezcla = [*objetos[:2], *({**o, "v": 3} for o in objetos[2:])]
+    with pytest.raises(JournalError, match="mixta"):
+        leer([("x", _reencadenar(mezcla))])
+
+
+def test_sigue_de_fuera_solo_deja_que_la_primera_linea_siga_otra_cadena() -> None:
+    """Para el lector de la rejilla (D4 a, `fichero_que_valida` de docs/plan/REJILLA-H4.yaml): el
+    segundo dia, solo, no valida; con `sigue_de_fuera`, si. Todo lo demas se valida igual."""
+    a, b = (GOLDEN_V3 / CONTINUA[0]).read_bytes(), (GOLDEN_V3 / CONTINUA[1]).read_bytes()
+    with pytest.raises(JournalError, match="prev sin linea anterior"):
+        leer([("b", b)])
+    lineas = leer([("b", b)], sigue_de_fuera=True)
+    assert lineas[0].objeto["seq"] > 1 and lineas[0].objeto["prev"] != GENESIS
+    assert leer([("a", a), ("b", b)], sigue_de_fuera=True)
+    # una linea cambiada dentro del fichero rompe igual
+    partes = _lineas(b)
+    partes[1] = _un_segundo_mas(partes[1])
+    with pytest.raises(JournalError, match="prev"):
+        leer([("b", _rehacer(partes))], sigue_de_fuera=True)
+    # un hueco de seq dentro del fichero, igual
+    objetos = [json.loads(x) for x in _lineas(b)]
+    objetos[2]["seq"] += 1
+    with pytest.raises(JournalError, match="seq"):
+        leer([("b", _rehacer([canonica(o) for o in objetos]))], sigue_de_fuera=True)
+    # y el enlace con el fichero anterior se sigue comprobando si se da el anterior
+    rota = (GOLDEN_V3 / ROTA).read_bytes()
+    with pytest.raises(JournalError, match="prev no es el hash"):
+        leer([("r", rota), ("b", b)], sigue_de_fuera=True)
+    # una cadena nueva en medio sin arranque rota, igual
+    sin_rota = _reencadenar(
+        [
+            {
+                **_objetos_v3(ROTA)[0],
+                "datos": {**_objetos_v3(ROTA)[0]["datos"], "cadena_anterior": "ninguna"},
+            }
+        ]
+    )
+    assert leer([("b", b), ("r", rota)], sigue_de_fuera=True)
+    with pytest.raises(JournalError, match="cadena nueva"):
+        leer([("b", b), ("r", sin_rota)], sigue_de_fuera=True)
+
+
+def test_la_cli_dice_formato_v3_y_lista_las_vela_h4(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main([str(GOLDEN_V3 / n) for n in CONTINUA]) == 0
+    salida = capsys.readouterr().out
+    assert "formato v3" in salida and f"capa_hash: {CAPA_HASH_PRUEBA}" in salida
+    assert FINAL_CONTINUA_V3 in salida
+    assert 'vela_h4 {"apertura": "2026-10-27T00:00:00"}' in salida
