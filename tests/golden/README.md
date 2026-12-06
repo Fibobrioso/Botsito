@@ -18,7 +18,9 @@ existe la v3: lo sigue leyendo el lector.
 `journal_v3/`: los mismos casos en el formato v3 (trabajo/rejilla-h4-servidor, R6a.8), con el mismo
 hash fijo de prueba y cuatro lineas `vela_h4` intercaladas: tres en `continua` (detras de `sesiones`,
 repetida tras el reinicio y tras el cambio de dia) y una en `rota`, que NO sigue el orden del EA
-(tras una `negativa` el EA no la escribe; esta porque cada cadena lleva al menos una). Lo genera,
+(tras una `negativa` el EA no la escribe; esta porque cada cadena lleva al menos una). La repetida
+tras el reinicio tampoco lo sigue del todo: va detras de `cuenta`, sin `reloj` ni `sesiones`, porque
+el v2 de ese reinicio no los trae (el EA escribe `cuenta`, `reloj`, `sesiones` y `vela_h4`). Lo genera,
 desde `journal_v2/`, `docs/validation/anexos/REJILLA-H4/fase2/generar_golden_v3.py`; el script de
 pruebas de MQL5 lo escribe byte a byte (`compilar.py pruebas --golden tests/golden/journal_v3`), y
 `tests/unit/test_journal_mql5.py` fija el hash de la ultima linea de cada cadena.

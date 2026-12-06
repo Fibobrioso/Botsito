@@ -93,10 +93,13 @@ def test_la_rejilla_que_nombra_es_la_de_anclaje_h4_del_registro() -> None:
     assert "limites_entre" in texto and "limites_del_dia" in texto
 
 
-def test_el_veredicto_tiene_tres_resultados_excluyentes() -> None:
+def test_el_veredicto_tiene_tres_resultados_en_su_orden() -> None:
+    """Los tres, en una cadena de «si no» (que los hace excluyentes); que el lector los aplique asi
+    lo prueba test_leer_rejilla_h4.py (revisor de R6a.8, a7: «"CASA" in» no podia fallar)."""
     v = leer_yaml(RUTA)["veredicto"]
     assert {"casa", "no_casa", "insuficiente"} <= set(v)
-    assert "NO CASA" in v["orden"] and "CASA" in v["orden"] and "INSUFICIENTE" in v["orden"]
+    orden = v["orden"]
+    assert orden.index("NO CASA") < orden.index("si no, CASA") < orden.index("si no, INSUFICIENTE")
     assert "no es un veredicto" in v["insuficiente"]
 
 

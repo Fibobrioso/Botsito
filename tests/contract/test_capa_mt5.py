@@ -644,6 +644,50 @@ FUNCIONES_DE_SERIES = (
     "iVolume",
     "iSpread",
 )
+# El grupo «Technical Indicators» (<https://www.mql5.com/en/docs/indicators>, leida el 2026-12-06:
+# las 39 de su tabla, en su orden). Cada una crea un indicador sobre una serie y carga su historia
+# (revisor de R6a.8, a1). IndicatorCreate, el camino universal, ya esta en la lista de arriba.
+FUNCIONES_DE_INDICADORES = (
+    "iAC",
+    "iAD",
+    "iADX",
+    "iADXWilder",
+    "iAlligator",
+    "iAMA",
+    "iAO",
+    "iATR",
+    "iBearsPower",
+    "iBands",
+    "iBullsPower",
+    "iCCI",
+    "iChaikin",
+    "iCustom",
+    "iDEMA",
+    "iDeMarker",
+    "iEnvelopes",
+    "iForce",
+    "iFractals",
+    "iFrAMA",
+    "iGator",
+    "iIchimoku",
+    "iBWMFI",
+    "iMomentum",
+    "iMFI",
+    "iMA",
+    "iOsMA",
+    "iMACD",
+    "iOBV",
+    "iSAR",
+    "iRSI",
+    "iRVI",
+    "iStdDev",
+    "iStochastic",
+    "iTEMA",
+    "iTriX",
+    "iWPR",
+    "iVIDyA",
+    "iVolumes",
+)
 # La unica peticion de series que la capa puede hacer (D2 del encargo de R6a.8): la hora de apertura
 # de la vela H4 EN CURSO del simbolo del grafico. Indice 0: ninguna vela anterior, ninguna historia.
 SERIE_PERMITIDA = "iTime(_Symbol,PERIOD_H4,0)"
@@ -651,11 +695,13 @@ SCRIPT = "mql5/Scripts/BotsitoPruebasCapa.mq5"
 
 
 def peticiones_de_series(src: str) -> list[str]:
-    """Cada llamada de `src` a una funcion de series, con sus argumentos y sin espacios. Una funcion
-    aparte de `llamadas_de_trading`, que importan otros tests (herencia 2 del auditor de R6a.8)."""
+    """Cada llamada de `src` a una funcion de series o de indicadores, con sus argumentos y sin
+    espacios. Una funcion aparte de `llamadas_de_trading`, que importan otros tests (herencia 2 del
+    auditor de R6a.8)."""
     codigo = re.sub(r"\s+", "", sin_textos(sin_comentarios(src)))
     salida = []
-    for m in re.finditer(r"(?<![\w.])(" + "|".join(FUNCIONES_DE_SERIES) + r")\(", codigo):
+    nombres = FUNCIONES_DE_SERIES + FUNCIONES_DE_INDICADORES
+    for m in re.finditer(r"(?<![\w.])(" + "|".join(nombres) + r")\(", codigo):
         nivel, j = 0, m.end() - 1
         for j in range(m.end() - 1, len(codigo)):
             nivel += {"(": 1, ")": -1}.get(codigo[j], 0)
@@ -671,6 +717,8 @@ def series_no_permitidas(src: str) -> list[str]:
 
 def test_la_lista_de_series_es_la_de_la_documentacion() -> None:
     assert len(FUNCIONES_DE_SERIES) == len(set(FUNCIONES_DE_SERIES)) == 32
+    assert len(FUNCIONES_DE_INDICADORES) == len(set(FUNCIONES_DE_INDICADORES)) == 39
+    assert not set(FUNCIONES_DE_SERIES) & set(FUNCIONES_DE_INDICADORES)
 
 
 def test_las_series_en_los_dos_sentidos() -> None:
@@ -686,6 +734,9 @@ def test_las_series_en_los_dos_sentidos() -> None:
         "int n = Bars(_Symbol, PERIOD_H4);",
         "double c = iClose(_Symbol, PERIOD_H4, 0);",
         "int n = CopyTicksRange(_Symbol, t, 0, 1);",
+        "int h = iMA(_Symbol, PERIOD_H4, 20, 0, MODE_SMA, PRICE_CLOSE);",
+        'int h = iCustom(_Symbol, PERIOD_H4, "Examples\\\\ZigZag");',
+        "int h = iVolumes(_Symbol, PERIOD_M1, VOLUME_TICK);",
     ):
         assert series_no_permitidas(malo), malo
     for bueno in (
@@ -745,9 +796,13 @@ def orden_de_la_vela_h4(src_ea: str) -> list[str]:
     i_dia = timer.find('"cambio_de_dia"')
     i_vela = timer.find("if(g_cuenta_leida)" + llamada)
     i_latido = timer.find('"latido"')
-    if not (0 <= i_dia < i_vela < i_latido):
+    # revisor de R6a.8, a2: fuera del bloque del cambio de dia, o solo se escribiria al cambiarlo
+    i_if = timer.find("if(CambioDeDia(")
+    del_dia = "" if i_if < 0 else bloque(timer, i_if)
+    if i_if < 0 or llamada in del_dia or not (0 <= i_dia < i_vela < i_latido):
         malos.append(
-            "en OnTimer no va tras cambio_de_dia y sesiones, con la cuenta leida, antes del latido"
+            "en OnTimer no va fuera del bloque del cambio de dia y detras de el, con la cuenta "
+            "leida, antes del latido"
         )
     return malos
 
@@ -808,6 +863,19 @@ def test_el_orden_de_d2_en_los_dos_sentidos() -> None:
         ),
         "un tercer sitio": EA_CON_VELA.replace("void OnTick()", "")
         + "void OnTick()\n  {\n   EscribirVelaH4(srv, gmt);\n  }\n",
+        # revisor de R6a.8, a2: dentro del bloque, solo escribiria la vela al cambiar de dia
+        "dentro del bloque del cambio de dia": EA_CON_VELA.replace(
+            '      JournalEscribir(srv, gmt, "sesiones", LeerSesiones(_Symbol));\n'
+            "     }\n"
+            "   g_ultimo_srv = srv;\n"
+            "   if(g_cuenta_leida)\n"
+            "      EscribirVelaH4(srv, gmt);\n",
+            '      JournalEscribir(srv, gmt, "sesiones", LeerSesiones(_Symbol));\n'
+            "      if(g_cuenta_leida)\n"
+            "         EscribirVelaH4(srv, gmt);\n"
+            "     }\n"
+            "   g_ultimo_srv = srv;\n",
+        ),
     }
     for motivo, src in rotos.items():
         assert orden_de_la_vela_h4(src) != [], motivo
