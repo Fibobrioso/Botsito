@@ -16,7 +16,7 @@ trabajo/preparacion-julio-2024 EN CURSO (R4.10 y R4.7): el recuadro de Aleks con
 01d42865 · merge trabajo/rejilla-h4-servidor: el journal v3 con la apertura de la vela H4 del servidor, su criterio pre-registrado y su lector; el EA 1.2, en la demo · tag stable/F40d-rejilla-h4-servidor
 
 ## Tests Currently Passing
-2360 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2382 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 

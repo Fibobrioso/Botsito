@@ -1,0 +1,36 @@
+ROJO  | scripts/medir_premisa_costes.py | lectura de §4: esperanza >= minima pasa a >
+ROJO  | scripts/medir_premisa_costes.py | lectura de §4: el percentil alto bajo el umbral ya no da no_gana
+ROJO  | scripts/medir_premisa_costes.py | ADR-0101: la lectura de la medida es la de tal_cual
+ROJO  | scripts/medir_premisa_costes.py | la mediana: el central de los pares, sin la media
+ROJO  | scripts/medir_premisa_costes.py | sin declaracion: calcula igual
+ROJO  | scripts/medir_premisa_costes.py | un solo mes: no se dice
+ROJO  | scripts/medir_premisa_costes.py | julio no válida: se calcula
+ROJO  | scripts/medir_premisa_costes.py | una fila de julio no operada: se calcula
+ROJO  | scripts/medir_premisa_costes.py | los estados: no se comprueban
+ROJO  | scripts/medir_premisa_costes.py | sin stop: se mide
+ROJO  | scripts/medir_premisa_costes.py | D igual a 0: se mide
+ROJO  | scripts/medir_premisa_costes.py | la regla 1: la fila no sale
+ROJO  | scripts/medir_premisa_costes.py | el remuestreo: solo los dias con operaciones
+ROJO  | scripts/medir_premisa_costes.py | dia que no es de mercado: no se comprueba
+ROJO  | scripts/medir_premisa_costes.py | al lector, solo los dias de mercado (la letra de D4)
+ROJO  | scripts/medir_premisa_costes.py | el recuento de filas: no se comprueba
+ROJO  | scripts/medir_premisa_costes.py | la pestana: la de siempre en lugar de la declarada
+ROJO  | scripts/medir_premisa_costes.py | el control: un P - c igual a 0 casa
+ROJO  | scripts/medir_premisa_costes.py | el control: un USD igual a 0 casa
+ROJO  | scripts/medir_premisa_costes.py | la columna del control: no se pide al lector
+ROJO  | scripts/medir_premisa_costes.py | N por debajo de n_minimo: se lee igual
+ROJO  | scripts/medir_premisa_costes.py | la mediana de D: en puntos
+ROJO  | scripts/medir_premisa_costes.py | menos_spread: no se resta
+ROJO  | scripts/medir_premisa_costes.py | la salida: cada R por operacion
+ROJO  | scripts/medir_premisa_costes.py | la salida: sin el rotulo
+ROJO  | scripts/medir_premisa_costes.py | los estados de julio: no se comprueban
+ROJO  | scripts/medir_premisa_costes.py | una cifra dentro del guion: el sabado como 5
+ROJO  | scripts/medir_premisa_costes.py | un literal del criterio dentro del guion: la pestana
+ROJO  | docs/plan/MEDIDA-COSTES-2024.yaml | el factor de pip a punto, distinto del registro
+ROJO  | docs/plan/MEDIDA-COSTES-2024.yaml | el mes de la excepcion, uno que no es propuesto
+ROJO  | docs/plan/MEDIDA-COSTES-2024.yaml | una forma del spread de menos
+ROJO  | docs/plan/MEDIDA-COSTES-2024.yaml | un salto de linea CRLF
+ROJO  | docs/plan/META-TECHO-PAREJAS.yaml | una clave a la que remite, que falta
+con todo intacto, tests/unit/test_medir_premisa_costes.py: verde
+con todo intacto, tests/unit/test_medida_costes_2024.py: verde
+mutaciones cazadas: 33 de 33

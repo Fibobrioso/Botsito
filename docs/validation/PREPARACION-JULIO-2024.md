@@ -220,6 +220,227 @@ fijarlo>'`); los otros siete, verdes en esa misma pasada. `test_un_estado_cambia
 carpeta temporal y comprueba el sha256 distinto y el problema exacto). Los demás, con el yaml
 mutado en un clon desechable, en «F3», junto a los del comando.
 
+## F3 · El comando y sus tests
+
+`scripts/medir_premisa_costes.py`, con su entrada en `scripts/README.md`. **En esta rama no se
+ejecutó sobre ningún libro real**: solo lo ejercen sus tests, con libros y declaraciones sintéticos
+en un repo temporal (D5).
+
+- **Lo que lee**, todo bajo la raíz que llega por `--raiz` (nada sale de `__file__` ni del
+  directorio de trabajo): PREMISA-COSTES.yaml, MEDIDA-COSTES-2024.yaml, `criterio_fidelidad.yaml`
+  por `cargar_criterio` (el bloque `rentabilidad`, `escala_puntos` y `construccion`),
+  META-TECHO-PAREJAS.yaml y `huso_operativa` del registro. Ninguna cifra dentro: un test lo comprueba
+  sobre su árbol sintáctico (fuera de los docstrings y de las claves con que lee los yaml, ningún
+  entero salvo 0 a 3 y ningún mes, columna, pestaña, huso ni estado).
+- **La orden**: `--raiz <repo> --declaracion <yaml> --libro 2024-01=<ruta> --libro 2024-07=<ruta>`.
+  Sale con 0 si calcula, con 3 si no calcula (y dice por qué) y con 2 ante un error (sin imprimir
+  ninguna fila, cifra ni recuento del total). Un error nombra el mes y la regla, nunca un valor ni
+  una fecha.
+- **El orden de lo que hace**: sin declaración, no calcula. Lee el criterio y la declaración y la
+  comprueba antes de abrir ningún libro (los estados; un solo mes, no calcula; los meses, los
+  propuestos y los de la extensión, hasta `maximo_de_meses`; «no válida» en julio o la extensión, no
+  calcula y dice qué faltó; filas no operadas fuera de enero, no calcula; la cita de
+  `nunca_operados`, que tiene que estar en su fuente, y que cubre cada mes una vez). Después, por
+  mes: las cabeceras, la ruta (absoluta y la declarada), el sha256 de los bytes y su declaración de
+  `libros.yaml` (`declaracion_de`), y `filas_de_los_dias` con todos los días naturales del mes, la
+  pestaña declarada y `huso_operativa`; el recuento de filas y el día de cada una; la regla 1, sin
+  stop, lo ilegible y D igual a 0; y del total, lo de `imprime`.
+- **La lectura y la mediana**: `lectura_de_4` y `mediana_de`, escritas en el guion con la forma de
+  las de `anexos/DIAGNOSTICO-PREMISA/premisa.py`, sin importarlas; el remuestreo, por
+  `remuestreo_por_dias` con una posición de riesgo 1 por operación y su R como resultado, como
+  premisa.py, dos veces por forma (un percentil por llamada).
+
+### La declaración
+
+Un yaml que escribe la rama de entrada antes de leer filas y que vive en sus anexos. Su forma, con
+un ejemplo **inventado** (ninguna ruta, ningún sha256 ni ningún número de filas es de un libro real;
+la pestaña de enero es la declarada en `libros.yaml`, y los días de enero son los de
+MEDIDA-COSTES-2024.yaml):
+
+```yaml
+declarado_el: "2026-12-20"
+rama: trabajo/entrada-julio-2024
+nunca_operados:
+  - cita: Enero y julio 2024 nunca los hice
+    fuente: docs/validation/RESPUESTAS-TRADER-2026-12-01.md
+    meses: ["2024-01", "2024-07"]
+meses:
+  "2024-01":
+    libro:
+      ruta: "C:/ejemplo/inventado/libro-de-enero.xlsx"
+      sha256: "1111111111111111111111111111111111111111111111111111111111111111"
+    pestana: Analytics
+    cabeceras: [dateStart, side, entryPrice, initialSL, avgClosePrice, resultadoInventadoUSD]
+    filas: 50
+    dias_de_mercado: {primero: "2024-01-02", ultimo: "2024-01-29"}
+    cuando_vale: no comprobado, por el recuadro del 2026-12-06
+    no_operadas: []
+    columna_control: resultadoInventadoUSD
+  "2024-07":
+    libro:
+      ruta: "C:/ejemplo/inventado/libro-de-julio.xlsx"
+      sha256: "2222222222222222222222222222222222222222222222222222222222222222"
+    pestana: PestanaInventada
+    cabeceras: [dateStart, side, entryPrice, initialSL, avgClosePrice, resultadoInventadoUSD]
+    filas: 60
+    dias_de_mercado: {primero: "2024-07-01", ultimo: "2024-07-31"}
+    cuando_vale: comprobado
+    no_operadas: []
+    columna_control: resultadoInventadoUSD
+```
+
+- `cabeceras` son exactamente, y en este orden, las cinco de `columnas` del criterio y la del
+  control; el comando las pide al lector y no otras.
+- `filas` es el número de filas del mes en el libro, con fecha: el comando las cuenta pidiendo todos
+  los días naturales del mes, así que una fila de otro mes sale como error de recuento.
+- `no_operadas`: números de fila (la posición entre las filas del mes, en el orden del libro), solo
+  en enero.
+- `que_falto`: solo, y siempre, con `cuando_vale: no válida`.
+- La cita de `nunca_operados` es la línea escrita del trader que el consultor acepta para enero y
+  julio (RESPUESTAS-TRADER-2026-12-01.md:567-568); el comando comprueba que está en su fuente. Un mes
+  de la extensión necesitaría su propia cita.
+
+### Cada test y cómo se vio rojo
+
+`tests/unit/test_medir_premisa_costes.py`, 22 funciones (24 casos; unos 16 s en total). **Rojo,
+primero, antes del arreglo**: con el test escrito y el comando todavía sin copiar al árbol, los 24
+casos fallan (errores de la fixture y del test del árbol sintáctico, `FileNotFoundError`). **Después,
+uno por uno, con su arreglo deshecho** en un clon desechable (`git worktree add --detach` en
+`C:/Users/USER/mut-preparacion-julio-2024`, fuera de AppData por la lección de
+`trabajo/limpieza-tests-ci`; los ficheros de tests del clon, idénticos a los del árbol): 33
+mutaciones, cada una del comando o de un yaml, y las 33 cazadas; con todo intacto, los dos
+ficheros de tests en verde. El registro, `anexos/PREPARACION-JULIO-2024/mutaciones.txt`; las
+mutaciones, `anexos/PREPARACION-JULIO-2024/mutaciones_datos.py`, y el guion que escribe cada paso
+literal, `anexos/PREPARACION-JULIO-2024/generar_runner.py`. Una de ellas se lanzó antes a mano, por
+Bash y con pytest directo, para comprobar que la guardia lo deja (lo deja: `assert 0 == 2`).
+
+| Test (lo que pide D5) | La mutación que lo pone rojo |
+|---|---|
+| `test_las_tres_lecturas_de_4_con_cifras_de_mano` (las tres lecturas, con cifras de mano) | «esperanza >= mínima» pasa a «>»; el percentil alto bajo el umbral ya no da no_gana |
+| `test_las_dos_formas_del_spread_por_adr_0101` | la lectura de la medida es la de `tal_cual` |
+| `test_la_mediana_tiene_la_forma_de_la_de_premisa` | la mediana de un número par, sin la media de los dos centrales |
+| `test_sin_declaracion_no_calcula` | sin declaración, calcula igual |
+| `test_un_solo_mes_declarado_no_calcula` | un solo mes, no se dice |
+| `test_julio_no_valida_no_calcula_y_dice_que_falto` | con julio «no válida», calcula |
+| `test_una_fila_de_julio_marcada_no_operada_no_calcula` | con una fila de julio no operada, calcula |
+| `test_un_estado_fuera_de_los_admitidos_es_error` (enero «comprobado»; julio con el estado de enero; julio «no comprobado») | no se comprueba el estado de enero; no se comprueba el de julio |
+| `test_una_operacion_sin_stop_queda_fuera_y_contada` | una fila sin stop se mide |
+| `test_una_d_igual_a_0_es_error` | una D igual a 0 se mide |
+| `test_una_fila_de_enero_sale_por_la_regla_1` | la fila de la regla 1 no sale |
+| `test_un_dia_de_mercado_sin_operaciones_cuenta_en_el_remuestreo` | el remuestreo, solo con los días que tienen operaciones |
+| `test_una_fila_en_un_dia_que_no_es_de_mercado_es_error` | no se comprueba el día; al lector, solo los días de mercado (la letra de D4) |
+| `test_el_numero_de_filas_que_no_cuadra_es_error` | no se comprueba el recuento |
+| `test_otra_pestana_que_la_de_siempre` | la pestaña de siempre en lugar de la declarada |
+| `test_el_control_que_casa_el_que_no_y_el_sin_signo` | un P − c igual a 0 casa; un USD igual a 0 casa |
+| `test_la_columna_del_control_que_falta_es_error` | la columna del control no se pide al lector |
+| `test_n_por_debajo_de_n_minimo_da_solo_n_y_la_extension` | con N por debajo, se lee igual |
+| `test_gana_y_no_gana_con_las_dos_formas_iguales` | la mediana de D impresa en puntos; sin el rótulo |
+| `test_las_dos_formas_que_dan_lecturas_distintas` | la lectura de la medida es la de `tal_cual`; no se resta el spread |
+| `test_la_salida_no_lleva_ningun_r_precio_ni_fecha_por_operacion` | cada R por operación a la salida; sin el rótulo |
+| `test_el_comando_no_lleva_ninguna_cifra_ni_ningun_literal_del_criterio` | el sábado escrito como 5; la pestaña «Analytics» dentro del guion |
+
+Y los de F2, en el mismo clon: el factor de pip a punto cambiado (`test_el_yaml_es_el_pre_registrado`
+y `test_el_factor_de_pip_a_punto_es_el_del_registro`), el mes de la excepción cambiado
+(`test_el_mes_de_la_excepcion_es_un_propuesto_y_la_extension_sale_de_construccion`), una forma del
+spread de menos (`test_es_la_decision_y_no_copia_ninguna_cifra_pre_registrada`), un salto CRLF
+(`test_el_yaml_va_con_saltos_lf`) y una clave de META-TECHO-PAREJAS.yaml que falta
+(`test_las_claves_a_las_que_remite_existen`).
+
+Dos tests salieron rojos en la primera pasada con el comando ya copiado, y era el test el que
+estaba mal: el del árbol sintáctico prohibía «2024» y cazaba el nombre del propio criterio
+(`MEDIDA-COSTES-2024.yaml`), y prohíbe ahora «2024-», que es lo que delata un mes o un día; además
+no distinguía la clave `cuando["comprobado"]` de un estado escrito, y ahora no cuenta las claves con
+que se leen los yaml. El de N por debajo buscaba la palabra «esperanza», que el propio mensaje usa
+(«ni esperanza, ni percentiles, ni lectura»), y ahora busca las cifras. Un docstring decía que con
++0,08 R la forma `menos_spread` daba «no concluyente»: medido, da «no gana» (el percentil alto queda
+por debajo del umbral); el docstring y el test lo dicen así.
+
+## Las negativas de la guardia, y la forma que propuso cada una
+
+Ninguna fue PARADA: en todas la guardia propuso la forma, que se siguió. (1) `git checkout -b` y
+`date` en la misma llamada: una llamada por ejecutable. (2) `cat >>` y `python -c` juntos: igual,
+y los CR se contaron con un guion de Python con rutas literales (`grep -c $'\r'` lo niega: el
+argumento se construye al ejecutarse). (3) `git add` con `state check`, y `head` con un guion: una
+llamada por ejecutable. (4) El guion de mutaciones: primero lo negó por un `subprocess.run` cuyo
+programa no se calculaba, y luego por un pytest sobre rutas construidas al ejecutarse; la forma que
+pide, lo que se ejecuta legible al inspeccionar, es `generar_runner.py`, que escribe un guion con
+cada fichero, cada cambio y cada orden de pytest literales.
+
+## En qué me aparté del diagnóstico, y por qué
+
+El diagnóstico de la noche (fuera del repo) es la propuesta de partida, y el encargo lo sustituye en
+lo que decide: (a) proponía el criterio en un `ENTRADA-JULIO-2024-CRITERIO.md`; va en
+MEDIDA-COSTES-2024.yaml fijado por su sha256, como manda D3; (b) proponía pasar la pestaña como una
+constante en un anexo de §3; el comando la recibe de la declaración y la verifica el lector, sin
+tocar `src/`; (c) proponía no empezar §3 hasta una PARADA sobre el «Cuándo vale» de los dos meses;
+el recuadro de Aleks y ADR-0101, punto 2, ya dicen qué se lee en cada mes, y el comando lo recibe
+declarado; (d) su lista de lo que no estaba pre-registrado (B.2) queda, en lo que toca a esta rama,
+en el yaml: la regla del spread (ADR-0101), la columna del control (declarada por la rama de
+entrada), los días de mercado, la regla 1, la mediana de todos los meses juntos y lo que se imprime;
+el minuto con un número, el riesgo a la vista y una rama o dos van a la lista de lo que hereda la
+rama de entrada. Donde el diagnóstico y el repo difieren (por ejemplo, `main` estaba en otro commit
+cuando se escribió), manda el repo.
+
+## Lo que no se pudo medir o decidir
+
+- Lo de la fase 0 (la ayuda de FX Replay, que nadie de la rama leyó; si alguien calculó alguna
+  cifra de §3 con las tablas de trabajo de enero; la fila con la fecha vacía, que el lector no
+  cuenta).
+- El comando no se ha ejecutado sobre un libro real, por D5: si la pestaña, las cabeceras y la
+  columna del control del libro de julio son las que declare la rama de entrada se sabrá allí.
+- El uso del plan al abrir y al entregar: pendiente de Aleks.
+
+## Para la orden de cierre
+
+PROJECT_STATE.md tiene hoy 24481 bytes (el tope es 25000); con el `Current Feature` de vuelta a
+«Ninguna abierta…» del cierre queda en torno a los 24318 de `main`. Los textos que propongo, con sus
+bytes:
+
+- **Next Action F**: sustituir «su D0, el recuadro de Aleks con las dos reglas de enero en ADR-0100
+  §2 (RESPUESTAS-TRADER-2026-12-01.md), en R4.7 y R4.10 de la hoja de ruta.» (142 bytes) por «el
+  recuadro de enero, ADR-0101 y el criterio y el comando de la medida, escritos
+  (PREPARACION-JULIO-2024.md); falta la rama de entrada de julio, en R4.7 y R4.10 de la hoja de
+  ruta.» (180 bytes): +38.
+- **Technical Debt**, una línea (158 bytes): «- El lector de libros salta sin contar una fila con la fecha
+  vacía, y el recuento declarado de medir_premisa_costes.py no la ve (PREPARACION-JULIO-2024.md).»
+- Con las dos, sobre el estado de hoy, 24677 bytes: quedan 323. Ninguna herencia sale de la F (la
+  frase sustituida solo nombra el recuadro, que ya está escrito).
+- **El Estado de R4.10** en la hoja de ruta: añadir al final «El recuadro de enero, escrito
+  (`trabajo/preparacion-julio-2024`, PREPARACION-JULIO-2024.md): enero se mide entero con sus dos
+  reglas y su «Cuándo vale» queda NO COMPROBADO por el recuadro del 2026-12-06 de ADR-0100 §2, que
+  sustituye a «la lectura definitiva, en la rama de julio»; el spread que no se ve, de las dos formas
+  (ADR-0101); el criterio, MEDIDA-COSTES-2024.yaml, y el comando, scripts/medir_premisa_costes.py,
+  sin ejecutar sobre ningún libro. Falta la rama de entrada de julio.» Y en R4.7, nada nuevo: R4.10
+  sigue siendo una de sus entradas.
+- **La fila de ERRORES-RECURRENTES** del cierre (RITUAL.md): la PARADA del final de D2 (un resumen
+  de lo visto escrito sin cotejar con HOLDOUT-EXPOSICIONES, con un «la vieron la sesión y el
+  consultor» que la fila desmiente), los dos tests que nacieron demasiado estrictos y el docstring
+  medido mal, y las negativas de la guardia con su forma.
+
+**Lo que hereda la rama de entrada de julio de 2024**, en una lista:
+
+1. **La declaración** de `scripts/medir_premisa_costes.py`, escrita en sus anexos ANTES de leer
+   ninguna fila, con la forma de arriba.
+2. **Los días que grabó el trader** en julio, que trae Aleks, como `dias_de_mercado` de julio; y,
+   por la NOTA de ADR-0039 §1, la mínima y la máxima de `dateStart` que Aleks lee del libro antes de
+   declararlo.
+3. **La columna del control** (el resultado en USD), declarada antes de abrir; sin ella en el libro,
+   el comando para.
+4. **Qué es «falta algo»** en el «Cuándo vale» de julio (en enero fueron las condiciones de
+   VOZ-ENERO-2024.md), y **con qué número se lee el minuto** (VOZ-ENERO-2024.md:885), escritos antes
+   de mirar; con «no válida», el comando no calcula y dice qué faltó (ADR-0101, punto 2).
+5. **El riesgo del 0,5 %** a la vista en la configuración (en enero no se vio).
+6. **El minuto de escucha de Aleks** antes de abrir la rama, solo el audio.
+7. **El `drive_id` del vídeo** al registrarlo (sin él, la guardia lo trata como sesión en
+   cuarentena).
+8. **Las capturas de Analytics** que lleguen, excluidas y sin abrir.
+9. **Una grabación nueva de enero**, si llega, entra sin abrir; no es evidencia, no cambia el libro
+   ni el «Cuándo vale», y si es una sesión nueva sobre días ya operados no se mide.
+10. **Una rama o dos** para julio (entrada y vídeo): lo decide el consultor; enero necesitó cuatro.
+11. **El juicio de si el backtest cumple ADR-0100 §2** (uno de cada mitad, nunca operado, por
+    escrito), que CONTRASTE-TRADER.md:523 deja a la rama de entrada: D4 acepta la línea escrita del
+    trader para enero y julio; un mes de la extensión necesitaría la suya.
+
 ## Estado
 
-EN CURSO: fase 0 hecha, PARADA contestada, F1 y F2 escritas; sigue F3 (el comando).
+EN CURSO: fase 0, PARADA contestada, F1, F2 y F3 hechas; falta F4 (la CI de Linux y el revisor).
