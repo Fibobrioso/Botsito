@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/rejilla-h4-servidor
+main
 
 ## Current Feature
-trabajo/rejilla-h4-servidor EN CURSO (R6a.8; excepción a RUMBO-2026-11.md §6 por decisión de Aleks del 2026-12-05): el EA de la capa escribe en el journal v3 de la demo la apertura de cada vela H4 del servidor, con el criterio de su lectura escrito antes y su lector probado; la lectura, en su propia rama. Encargo docs/encargos/trabajo-rejilla-h4-servidor.md; informe docs/validation/REJILLA-H4.md.
+Ninguna abierta: trabajo/rejilla-h4-servidor cerrada en main (stable/F40d-rejilla-h4-servidor); el EA 1.2 con el journal v3 sigue en la demo para la lectura de R6a.8, en su propia rama. Lo siguiente, en la Next Action (F).
 
 ## Stable Main State
-7102a7e6 · merge de `trabajo/limpieza-tests-ci` (tag `stable/F40c-limpieza-tests-ci`), sobre `stable/F40b-validar-en-lote` (a39c4396). Informe docs/validation/LIMPIEZA-TESTS-CI.md; el registro del cierre, al final de HISTORIA.
+01d42865 · merge de `trabajo/rejilla-h4-servidor` (tag `stable/F40d-rejilla-h4-servidor`), sobre `stable/F40c-limpieza-tests-ci` (7102a7e6). Informe docs/validation/REJILLA-H4.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-7102a7e6 · merge trabajo/limpieza-tests-ci: el test intermitente sin azar, el paso de ffmpeg de la CI con límite y reintentos, los tests sensibles al reloj y los README y HANDOFF al día · tag stable/F40c-limpieza-tests-ci
+01d42865 · merge trabajo/rejilla-h4-servidor: el journal v3 con la apertura de la vela H4 del servidor, su criterio pre-registrado y su lector; el EA 1.2, en la demo · tag stable/F40d-rejilla-h4-servidor
 
 ## Tests Currently Passing
 2352 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
