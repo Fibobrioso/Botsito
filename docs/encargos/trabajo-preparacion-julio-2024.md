@@ -1,13 +1,9 @@
 # Encargo · trabajo/preparacion-julio-2024
 
 Dado por Aleks (consultor) el 2026-12-06, en un solo mensaje. Copiado tal cual. El ADR que el
-encargo manda escribir va declarado aquí en un bloque `ids-inexistentes`, como exige
-`knowledge validate` (la forma del commit de apertura de `trabajo/activar-sesion-07`, 76f163c7); el
-bloque solo exime a este documento, y sale en el commit que crea el ADR (F1):
-
-```ids-inexistentes
-ADR-0101 — el encargo lo manda escribir en F1 (el spread que no se ve en los precios); aún no existe
-```
+encargo manda escribir fue declarado aquí en un bloque `ids-inexistentes`, como exige
+`knowledge validate` (la forma del commit de apertura de `trabajo/activar-sesion-07`, 76f163c7),
+desde la apertura hasta F1, el commit que lo crea, que sacó el bloque.
 
 > Modelo: Opus 5.5 · Esfuerzo: alto
 >

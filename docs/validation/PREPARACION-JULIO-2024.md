@@ -12,12 +12,8 @@ estado sobre el merge 01d42865 del tag `stable/F40d-rejilla-h4-servidor`). Encar
 Tag previsto al cerrar: F40e (no se crea en esta rama). La rama no abre material: ni el de julio de
 2024, que no ha llegado, ni el de enero de 2024.
 
-Este informe nombra el ADR que la rama escribe en F1 antes de que exista; va declarado aquí, como
-pide `knowledge validate`, y el bloque sale en el commit que lo crea:
-
-```ids-inexistentes
-ADR-0101 — el encargo lo manda escribir en F1 (el spread que no se ve en los precios); aún no existe
-```
+Desde la fase 0 hasta F1 este informe nombró ADR-0101 antes de que existiera, declarado en un bloque
+`ids-inexistentes`; F1, el commit que lo crea, sacó el bloque.
 
 ## La base, comprobada con git al abrir (2026-12-06, 13:10 de Lima)
 
@@ -155,7 +151,32 @@ lo que relee la rama (escrita a las 13:16, antes del primer `make check`); la de
 escrita tarde para el 2026-12-01 por la respuesta de Aleks; y la de lo que leyeron la fase 0 y el
 auditor. Ninguna nombra el ADR nuevo.
 
+## F1 · El recuadro y el ADR, tal como quedaron
+
+En un solo commit, como pide D2: `docs/adr/0101-el-spread-que-no-se-ve-en-los-precios-se-mide-de-las-dos-formas.md`
+(nuevo, ACTIVE), su fila en `docs/adr/README.md`, el recuadro del 2026-12-06 al final de ADR-0100
+§2, el recuadro de enmienda junto al pasaje de P de ADR-0100 §3 y la nota de enmienda en la fila de
+ADR-0100 del índice. ADR-0101 sale de los tres bloques `ids-inexistentes` (el encargo, este informe y
+el anexo del auditor).
+
+- **El recuadro de D1**: el texto literal del encargo con un solo cambio, el de la respuesta 2 de
+  Aleks: «…, la consecuencia de lo ya visto, la precisión de la regla 1 y que julio no hereda la
+  excepción». Cada cita, comprobada antes de escribirlo: el encargo de
+  `trabajo/respuestas-trader-2026-12-01` (:64); «del 2 al 29» (ENTRADA-ENERO-2024.md:716-717); NO
+  COMPROBADO (VOZ-ENERO-2024.md:540-541); ninguna fila declarada «no operada»
+  (RESPUESTAS-TRADER-2026-12-01.md:530); la voz de v23 de 0:03:45 a 0:04:01
+  (RESPUESTAS-TRADER-2026-12-01.md:532; VOZ-ENERO-2024.md:563-565); «no la contradice»
+  (RESPUESTAS-TRADER-2026-12-01.md:542); el sha256 de PREMISA-COSTES.yaml, el de
+  `tests/unit/test_premisa_costes.py:27`, sin cambiar.
+- **La «Decision» de ADR-0101**: literal del encargo, con el final del punto 3 que eligió Aleks
+  (respuesta 1); la cabecera del ADR lo dice. Las demás secciones las redacté con lo que da el
+  encargo, sin añadir ninguna regla.
+- **El recuadro de enmienda de §3**: «ENMENDADO POR ADR-0101 (2026-12-06): el caso en que no se
+  puede saber si los precios llevan el spread; el cuerpo no se toca», dentro del punto de P, como el
+  de ADR-0081 §4 con ADR-0090.
+- **El índice**: la fila de 0101 detrás de la de 0100 (que dice que enmienda ADR-0100 §3, como la de
+  0090 dice que enmienda ADR-0081 §4), y en la de 0100 la nota de la enmienda y del recuadro.
+
 ## Estado
 
-EN CURSO: fase 0 hecha y PARADA contestada; siguen F1 (el ADR y los recuadros), F2 (el criterio) y
-F3 (el comando).
+EN CURSO: fase 0 hecha, PARADA contestada y F1 escrita; siguen F2 (el criterio) y F3 (el comando).

@@ -1,12 +1,8 @@
 # El informe del auditor del encargo · trabajo/preparacion-julio-2024 (2026-12-06)
 
 El informe del subagente `auditor-encargo`, lanzado por la sesión hacia las 13:20 y de vuelta antes
-de las 13:50 (hora de Lima), copiado tal cual. Nombra el ADR que la rama escribe en F1 antes de que
-exista; va declarado aquí y sale en el commit que lo crea:
-
-```ids-inexistentes
-ADR-0101 — el encargo lo manda escribir en F1 (el spread que no se ve en los precios); aún no existe
-```
+de las 13:50 (hora de Lima), copiado tal cual. Nombra el ADR que la rama escribe en F1; hasta ese
+commit, que lo crea, lo declaraba un bloque `ids-inexistentes`, que F1 sacó.
 
 ---
 
