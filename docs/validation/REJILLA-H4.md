@@ -257,6 +257,63 @@ define antes de `AlConectar` y de `OnTimer`, que la llaman; `Generado.mqh` no ca
 llame a `EscribirVelaH4` donde dice D2 lo fija un test estático sobre su texto, y el orden real de
 las líneas en el terminal solo lo enseña el journal de la demo.
 
+## F3 · El lector, su entrada y el runbook
+
+**El lector**, `scripts/leer_rejilla_h4.py` (D5): recibe journals o carpetas, `--commit` (el del EA
+instalado, D7: de su `Generado.mqh` sale el `capa_hash` que cuenta) y `--salida`. Lee el yaml y el
+registro y no lleva ninguna cifra de negocio dentro: el símbolo, el múltiplo y la tolerancia del
+desfase y los mínimos salen del yaml; la rejilla, de `anclaje_h4` con `limites_entre` y
+`limites_del_dia` de `botsito.data.agregacion` y `MINUTOS_H4`; el reloj del registro, al lado como
+dato, con el `RelojServidor` de `scripts/leer_historial_f17.py`, cargado sin editarlo (como hace
+`leer_ordenes_f17.py`). Valida con `botsito.mql5bridge.journal` (`leer`, con `sigue_de_fuera` para
+cada fichero suelto) y aplica el yaml tal cual: `fichero_que_valida`, `arranque_que_manda`, el
+instante por `desfase_s` redondeado, el reloj dudoso, las aperturas distintas como pares, el día de
+mercado y el veredicto en su orden. Imprime los ficheros (y por qué no valida cada uno), las líneas
+que no cuentan por motivo, cada apertura con su instante UTC, si es inicio de vela y de su día, si el
+reloj del registro difiere, los recuentos, el veredicto y lo que sigue (de ADR-0027 §4, copiado en el
+yaml). Ningún precio: el journal no los trae. **En esta rama no se ha ejecutado sobre ningún journal
+de la demo**: solo lo ejercen sus tests.
+
+**Sus tests**, `tests/unit/test_leer_rejilla_h4.py` (15 funciones, 20 casos; 2337 → 2352), con
+journals v3 sintéticos de una semana inventada de enero de 2026 (servidor a UTC+2, medianoche del
+servidor = 17:00 de Nueva York): CASA; NO CASA con una apertura a las 21:00; INSUFICIENTE con cuatro
+días, con cinco días y dos inicios (y CASA con el tercero, porque el mínimo es «al menos») y sin
+ninguna línea; el reloj dudoso (121 s no cuenta, 120 s sí); un fichero truncado (no cuenta y los
+demás sí); la línea sin arranque conocido tras un fichero roto; un fichero que no sigue la cadena
+del anterior; la cadena nueva tras un reinicio con `rota`; la apertura repetida tras un arranque
+(cuenta una vez); un arranque en otro símbolo y otro con otro `capa_hash`; un journal v2 (INSUFICIENTE,
+sin error); el reloj del registro que difiere (y la misma apertura con dos instantes); el redondeo del
+desfase; que el lector no lleva cifras del criterio ni del registro (por su árbol sintáctico); y la
+orden entera con `--commit HEAD` y una carpeta, y sus dos errores (sin journals, commit inexistente).
+
+**Cómo se vio rojo:** sin el lector, los 20 casos caen (ERROR al cargar el módulo; el de las cifras,
+FAILED). Con el lector, pasan a la primera, así que se mutó el lector de uno en uno (copia guardada
+fuera del repo, restaurada con `cmp` igual): sin la regla de NO CASA caen `test_no_casa…` y
+`test_el_reloj_del_registro…`; con `>=` en la tolerancia, `test_reloj_dudoso…`; si el arranque
+sobrevive a un fichero roto, `test_tras_un_fichero_que_no_valida…`; sin comprobar el enlace con el
+anterior, `test_un_fichero_que_no_sigue…`. Ruff y mypy (que `make check` no pasa sobre `scripts/`,
+auditor, herencia 9) en verde a mano; mypy pidió un `MinutoUtc` donde iba un entero.
+
+**`scripts/README.md`**, la entrada del guion nuevo, y nada más.
+
+**`docs/runbooks/DEMO-FTMO.md`** (D8): la sección nueva «La corrida de R6a.8: journal v3, una semana
+en la demo», en el lenguaje de Aleks y con la forma de las que hay: la hora de Windows; abrir la
+carpeta y cerrar MetaTrader; apartar los journals sueltos de **Botsito** a una carpeta nueva dentro
+de `data/ea_conexion/` (para no pisar los de R6a.1), sin tocar nada fuera de **Botsito** ni los
+`F17…`; abrir MetaTrader; relanzar PRIMERO el grabador como dice `F17-ORDENES.md`; Botsito en un
+SEGUNDO gráfico de EURUSD; qué mirar para saber que arrancó; ordenador y MetaTrader encendidos toda
+la semana; y qué hacer si MetaTrader se reinicia (el grabador, a mano antes de 72 horas desde el
+final de su último CSV entero; el EA, comprobar que sigue y si no ponerlo, dicho que R6a.1 no midió
+un reinicio del terminal). Además: la copia con el EA puesto a `data/rejilla_h4/` y que la primera lo
+mide, y lo que la sesión comprueba en ella sin aplicar el criterio. La frase de la sección de v2 que
+dejaba la corrida para R6a.8 apunta ahora a la sección nueva; el resto del fichero no cambia.
+
+Dos frases del runbook se apartan de la letra del encargo, por lo medido en la fase 0: «el criterio
+descarta líneas si el reloj del ordenador se va» queda como «sincronizar es una precaución: si una
+deriva del reloj se nota o no en el journal no está medido» (el dato de `desfase_s` de la fase 0), y
+«antes de que pasen 72 horas desde su último CSV entero» se precisa como «desde el final de su último
+CSV entero» (auditor, 10).
+
 ## Estado
 
 EN CURSO.

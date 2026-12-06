@@ -301,8 +301,8 @@ recibe del repo, generado, `mql5/Include/Botsito/Capa/Generado.mqh` (los paráme
 bróker, instrumento y ejecución, el perfil de cuenta y el calendario de cierres), y cada línea de su
 journal es **v2**: lleva el `capa_hash` de ese fichero (`mql5/JOURNAL.md`). R6a.2 lo comprobó con el
 script de pruebas, sin demo (decisión del consultor del 2026-11-12). **La corrida en la demo es de
-R6a.8**, que ya necesita la demo una semana. Este es su procedimiento; la hora y la cuenta las fija
-esa rama.
+R6a.8**, ya con el journal v3: su procedimiento, en «La corrida de R6a.8: journal v3, una semana en
+la demo», abajo.
 
 **Antes del primer arranque v2: apartar el journal v1.** Un EA v2 no sigue una cadena v1 (no hay
 cadena mixta): si en **MQL5 → Files → Botsito** queda un `journal_*.jsonl` de la versión 1.0, el
@@ -333,3 +333,84 @@ es que el primer `arranque` tiene que decir `cadena_anterior: ninguna`, y cada u
   `generar_capa.py --repo . --perfil ftmo-2step-swing-100k --comprobar` sale con 0 en ese tag (lo
   generado es lo de los yaml). Si el hash no coincide, el EA de la demo no es el del tag: se
   recompila y se repite.
+
+## La corrida de R6a.8: journal v3, una semana en la demo
+
+Desde R6a.8 (`trabajo/rejilla-h4-servidor`, `docs/validation/REJILLA-H4.md`) el EA es la versión 1.2
+y su journal es **v3**: el v2 más una línea `vela_h4` con la hora de apertura de la vela H4 del
+servidor (`mql5/JOURNAL.md`). Sirve para comprobar que la rejilla H4 del servidor de FTMO empieza a
+las 17:00 de Nueva York, como supone el repo (`anclaje_h4`; ADR-0027 §4 y ADR-0090 §2). El EA sigue
+sin operar. Esta vez se queda puesto **una semana entera**, en la prueba gratuita que ya tiene
+corriendo el grabador de F17, y **comparte MetaTrader con el grabador**: van en dos gráficos
+distintos de EURUSD.
+
+El EA que va a la demo lo compila e instala la sesión contigo delante, desde el último commit de la
+rama que toca `mql5/`, y no desde el tag vigente que pide el paso 3 de la sección de arriba: es una
+desviación decidida por el consultor (D7 del encargo), para que el EA esté puesto al abrir el
+mercado. El informe de la rama apunta ese commit y el sha256 del `.ex5` instalado.
+
+**Antes de abrir el mercado (el domingo, antes de las 17:00 de Lima):**
+
+1. **La hora de Windows, en hora.** Configuración → Hora e idioma → Fecha y hora → **Sincronizar
+   ahora**. La hora GMT del journal sale del reloj de este ordenador. Es una precaución: si una
+   deriva del reloj se nota o no en el journal no está medido.
+2. **Abre la carpeta y cierra MetaTrader.** **Archivo → Abrir carpeta de datos → MQL5 → Files →
+   Botsito**; deja abierta esa ventana del Explorador y cierra MetaTrader. El grabador se para con
+   él; lo relanzas en el paso 5.
+3. **Aparta los journals sueltos.** Mueve (no borres) los `journal_*.jsonl` sueltos de **Botsito** a
+   una carpeta nueva dentro de **`data/ea_conexion/`** del repositorio (fuera de git), por ejemplo
+   `data/ea_conexion/apartados-<fecha de hoy>/`, para no pisar los que ya hay allí. Las subcarpetas
+   de **Botsito** se quedan donde están, y **nada fuera de Botsito se toca**: ni los ficheros `F17…`
+   de **MQL5 → Files**, que son del grabador. Por qué: un EA v3 no sigue una cadena v1 ni v2 (no hay
+   cadena mixta), y si encuentra un journal suelto, su primer arranque dice `cadena_anterior: rota`
+   y, si es del mismo día del servidor, escribe detrás de las líneas viejas en el mismo fichero, que
+   ya no valida.
+4. **Abre MetaTrader** con la cuenta de la prueba gratuita; la conexión, en verde abajo a la derecha.
+5. **Relanza PRIMERO el grabador**, en su gráfico de EURUSD, como dice
+   `docs/runbooks/F17-ORDENES.md`, «Cada vez: el grabador».
+6. **Después, Botsito en un SEGUNDO gráfico de EURUSD.** Observación del mercado → clic derecho en
+   **EURUSD → Ventana de gráfico**: se abre un gráfico nuevo; el del grabador no se toca. Arrastra
+   **Botsito** (Navegador → **Asesores expertos → Botsito → Botsito**) encima del gráfico nuevo y
+   pulsa **Aceptar** sin cambiar nada. El botón **Algo Trading** da igual: el EA no opera.
+7. **Para saber que arrancó:** arriba a la derecha del gráfico nuevo sale el nombre del EA; en la
+   caja de herramientas (**Ctrl+T**), pestaña **Expertos**, no sale «la cuenta NO es DEMO» ni «no se
+   pudo abrir el journal»; y en **MQL5 → Files → Botsito** aparece el journal del día del servidor
+   (`journal_AAAAMMDD.jsonl`).
+8. **Dile a la sesión la hora** (de Lima) a la que pusiste el EA.
+
+**Durante la semana:**
+
+- El ordenador y MetaTrader, **encendidos toda la semana**: que Windows no se suspenda ni se apague
+  solo. No cierres ninguno de los dos gráficos ni cambies su símbolo.
+- **Si MetaTrader se cierra o se reinicia** (una actualización, un corte de luz, Windows que se
+  reinicia):
+  - **El grabador no vuelve solo**: relánzalo a mano como en el paso 5 **antes de que pasen 72 horas
+    desde el final de su último CSV entero**; si pasan, no rehace las horas que faltan y empieza
+    como la primera vez (`docs/runbooks/F17-ORDENES.md`, «Cada vez: el grabador», punto 3).
+  - **Del EA, comprueba que sigue en su gráfico** (su nombre arriba a la derecha) y, si no está,
+    vuelve a ponerlo como en el paso 6. Qué hace el EA cuando se reinicia el terminal **no está
+    medido**: R6a.1 midió quitarlo y volverlo a poner, no un reinicio de MetaTrader. Apunta la hora
+    y díselo a la sesión.
+- Tras cada arranque el EA vuelve a escribir la apertura de la vela H4 en curso: es lo esperado (la
+  lectura cuenta aperturas distintas, no líneas).
+
+**Copiar el journal.** Cuando la sesión lo pida, copia los `journal_*.jsonl` de **MQL5 → Files →
+Botsito**, tal cual, sin abrirlos ni renombrarlos, a **`data/rejilla_h4/`** del repositorio (fuera de
+git), **con el EA puesto**. Copiarlos con el EA puesto no estaba medido (`mql5/JOURNAL.md`, «Los
+ficheros»): la primera copia, unos minutos después de ponerlo, lo mide. Si una copia sale con la
+última línea cortada, se repite una vez y se dice.
+
+**Lo que comprueba la sesión en la primera copia**, sin aplicar el criterio de la lectura:
+
+    uv run python src/botsito/mql5bridge/journal.py data/rejilla_h4/journal_AAAAMMDD.jsonl
+
+- **`formato v3`** y una sola cadena;
+- el primer `arranque`, con `cadena_anterior: ninguna` y `version_ea` `1.2`;
+- la línea **`capa_hash:`**, igual a la de `const string CAPA_HASH` del `Generado.mqh` del commit
+  instalado;
+- y una línea `vela_h4` detrás de `sesiones`. Si en ese primer instante `iTime` diera 0 (la
+  documentación dice que la primera petición puede tardar), el EA no la escribe ahí y la primera
+  `vela_h4` llega con el latido siguiente: no es un fallo, y la sesión lo dice.
+
+**La lectura de la semana es de otra rama**, con el criterio pre-registrado
+(`docs/plan/REJILLA-H4.yaml`) y su lector (`scripts/leer_rejilla_h4.py`).
