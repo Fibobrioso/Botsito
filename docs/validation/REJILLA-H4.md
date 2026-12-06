@@ -135,6 +135,36 @@ reservados) y los tests del lector usan una semana inventada de enero de 2026. C
 clave: de los 34 casos reservados (los 34 llevan su fecha `AAAA-MM-DD` en el id), **0** caen en
 alguna de esas nueve fechas. Declarado en `HOLDOUT-EXPOSICIONES.md`, fila del día.
 
+## F1 · El criterio, antes que nada
+
+`docs/plan/REJILLA-H4.yaml`, en su propio commit, el primero tras la fase 0, cuando no existe ningún
+journal v3 de la demo (el EA v3 ni siquiera está compilado). sha256
+`6a8d1115d9a023fafdbb4de7deb1b9659cb9df994ad3c1f4cffae85c2c6e600a`, fijado por
+`tests/unit/test_rejilla_h4_criterio.py` (seis tests, con el modelo de
+`test_f17_historial_criterio.py`): el sha256, el LF, las cifras y las frases de D4, que la rejilla
+que nombra es la de `anclaje_h4` del registro y la construyen los límites de la agregación, que el
+veredicto tiene sus tres resultados excluyentes, y una cifra cambiada a propósito (los días mínimos a
+4), que cambia el sha y la rechaza.
+
+**Cómo se vio rojo:** con el test en `tests/` y sin el yaml, los seis fallan (`FileNotFoundError`);
+con el yaml, pasan. El de la cifra cambiada es la rotura construida dentro del propio test.
+
+**El criterio, tal como quedó.** Es D4 del encargo, copiado, con tres precisiones que son de la
+sesión y van como punto 0 a la PARADA DE LA MAÑANA:
+
+1. `fichero_que_valida` (auditor, 40): un fichero valida si `journal.py` lo valida entero por sí
+   solo, admitiendo que su primera línea siga una cadena empezada en un fichero anterior; y, si el
+   anterior de la lista validó y este no abre una cadena nueva, si además valida unido a él. Así un
+   fichero roto no arrastra a los demás, y el enlace entre días se comprueba siempre que se puede.
+2. `arranque_que_manda`: el último `arranque` de la misma cadena en lo que se lee; si entre los dos
+   hay un fichero que no valida, o no hay ninguno, la línea no cuenta («sin arranque conocido»).
+3. La rejilla, por los límites de la agregación (`limites_entre`, `limites_del_dia`, `MINUTOS_H4`)
+   y no por `agregar`, que necesita velas (auditor, 41); y el inicio de un día de mercado, su primer
+   límite con el día entero.
+
+Además dos lecturas que el yaml deja escritas para que no haya dos: una apertura es el par
+(`apertura`, instante UTC), y el veredicto se decide en el orden NO CASA, CASA, INSUFICIENTE.
+
 ## Estado
 
 EN CURSO.

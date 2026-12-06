@@ -1,0 +1,39 @@
+# El criterio de la lectura de la rejilla H4 real del servidor de la demo de FTMO (R6a.8),
+# PRE-REGISTRADO antes de que exista ningún journal v3 de la demo (ADR-0027 §4 y su recuadro de
+# ADR-0090 §2). Rama trabajo/rejilla-h4-servidor: decisión del consultor en su encargo del
+# 2026-12-05 (D4), que no se cambia sin PARADA; «fichero_que_valida» y «arranque_que_manda» son la
+# lectura de la sesión de su «fichero a fichero» y de su «tras un arranque», que el validador de
+# journal.py no permite tomar al pie de la letra (fase 0 de la rama, afirmación 40 del auditor), y
+# van a la PARADA DE LA MAÑANA. Lo lee scripts/leer_rejilla_h4.py.
+# NO SE EDITA: tests/unit/test_rejilla_h4_criterio.py fija su sha256, así que cambiar un byte exige
+# cambiar ese test a la vista en el mismo commit.
+decidido_el: "2026-12-05"
+decision: encargo de trabajo/rejilla-h4-servidor, D4 (ADR-0027 §4; ADR-0090 §2)
+universo:
+  regla: las líneas `vela_h4` de los journals v3 de la demo (mql5/JOURNAL.md), fichero a fichero, en el orden de su nombre (el día del servidor)
+  fichero_que_valida: un fichero valida si journal.py lo valida entero por sí solo, admitiendo que su primera línea siga una cadena que empezó en un fichero anterior (su prev y su seq no se comprueban contra nada); y, si el fichero anterior de la lista validó y la primera línea de este no abre una cadena nueva (prev de 64 ceros), si además journal.py valida los dos juntos, como una sola cadena
+  fichero_que_no_valida: no cuenta ninguna de sus líneas y se lista con el motivo que da journal.py (por ejemplo, la última línea truncada, o que no sigue la cadena del anterior)
+  cuentan: de los ficheros que validan, las líneas `vela_h4` escritas tras un `arranque` cuyo `simbolo` es el de `simbolo` y cuyo `capa_hash` es el del Generado.mqh del commit instalado (D7 del encargo)
+  arranque_que_manda: el último `arranque` anterior a la línea en su misma cadena (desde la última línea con prev de 64 ceros), dentro de los ficheros que validan; si entre los dos hay un fichero que no valida, o no hay ninguno en lo que se lee, la línea no cuenta y se lista como «sin arranque conocido»
+  reinicio: un reinicio que abre cadena nueva no descarta lo anterior
+  distintas: cuentan las aperturas DISTINTAS, no las líneas (tras cada arranque se repite la apertura de la vela en curso); una apertura es el par de su `apertura` y su instante UTC (instante); si una misma `apertura` sale con dos instantes, se dice
+simbolo: EURUSD
+instante:
+  regla: cada `apertura` es reloj del servidor; pasa a UTC restándole el desfase medido en su propia línea (`desfase_s`), redondeado al múltiplo de `multiplo_s` segundos más cercano
+  multiplo_s: 1800
+  tolerancia_s: 120
+  reloj_dudoso: si `desfase_s` se aparta más de `tolerancia_s` segundos de ese múltiplo, la línea no cuenta y se lista como «reloj del ordenador dudoso»
+  registro: al lado, como dato y sin uso en el veredicto, el mismo instante con el reloj del registro (broker_offset_base y broker_dst); si difieren en alguna línea, se dice
+rejilla: la que el repo construye desde anclaje_h4 (17:00 America/New_York) con la agregación de velas que ya usa el motor, sin velas, por sus límites (limites_entre y limites_del_dia de src/botsito/data/agregacion.py, con MINUTOS_H4); una apertura es un inicio de vela si su instante es uno de esos límites; no se escribe otra
+dia_de_mercado: el día de esa rejilla, de las 17:00 de Nueva York (anclaje_h4) a las 17:00 siguientes; el inicio de un día es su primer límite (limites_del_dia con el día entero)
+veredicto:
+  casa: todas las aperturas que cuentan son un inicio de vela de la rejilla, las hay de al menos `dias_minimo` días de mercado distintos, y al menos `inicios_de_dia_minimo` son el inicio de su día (las 17:00 de Nueva York)
+  dias_minimo: 5
+  inicios_de_dia_minimo: 3
+  no_casa: alguna apertura que cuenta no es un inicio de vela de la rejilla
+  insuficiente: ninguna falla pero no se llega a los mínimos, o no hay ninguna; no es un veredicto
+  orden: primero NO CASA; si no, CASA; si no, INSUFICIENTE (los tres son excluyentes y cubren todos los casos)
+  lectura: más estricto que el «Hecho cuando» de R6a.8 en la hoja de ruta (una semana con un cambio de día), a propósito
+lo_que_sigue: no lo decide este yaml; lo tiene escrito ADR-0027 §4 con su recuadro de ADR-0090 §2 -si no coincide, se abre una ambigüedad y el valor no se toca por su cuenta; anclaje_h4 no cambia de valor ni de estado-, y lo aplica la rama de la lectura. Este yaml no cambia ningún valor
+no_imprime: ningún precio (el journal no los trae)
+no_autoriza: nada sobre la estrategia
