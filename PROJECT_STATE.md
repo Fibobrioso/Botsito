@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/preparacion-julio-2024
 
 ## Current Feature
-Ninguna abierta: trabajo/rejilla-h4-servidor cerrada en main (stable/F40d-rejilla-h4-servidor); el EA 1.2 con el journal v3 sigue en la demo para la lectura de R6a.8, en su propia rama. Lo siguiente, en la Next Action (F).
+trabajo/preparacion-julio-2024 EN CURSO (R4.10 y R4.7): el recuadro de Aleks con las dos reglas de enero, el ADR del spread que no se ve en los precios, el criterio de la medida y su comando, antes de que llegue julio de 2024 y sin leer ningún libro. Encargo docs/encargos/trabajo-preparacion-julio-2024.md; informe docs/validation/PREPARACION-JULIO-2024.md.
 
 ## Stable Main State
 01d42865 · merge de `trabajo/rejilla-h4-servidor` (tag `stable/F40d-rejilla-h4-servidor`), sobre `stable/F40c-limpieza-tests-ci` (7102a7e6). Informe docs/validation/REJILLA-H4.md; el registro del cierre, al final de HISTORIA.
@@ -170,8 +170,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 98 (2026-12-05).
+— ninguna desde el Archivo 99 (2026-12-06).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 98 (2026-12-05).
+— ninguna desde el Archivo 99 (2026-12-06).

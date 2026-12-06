@@ -1,0 +1,31 @@
+rama: trabajo/preparacion-julio-2024
+riesgo: alto  # un recuadro y un ADR de Aleks, y el criterio con que se leera una medida que decide la salida C
+artefacto: docs/validation/PREPARACION-JULIO-2024.md
+tramo: R4  # entradas R4.10 (el backtest del trader con costes, ADR-0100 §2 a §4) y R4.7 (la salida C)
+rutas_permitidas:
+  - docs/encargos/trabajo-preparacion-julio-2024.md
+  - docs/adr/0100-la-premisa-se-mide-con-costes.md  # solo el recuadro nuevo al final de §2 y el recuadro de enmienda de §3
+  - docs/adr/0101-el-spread-que-no-se-ve-en-los-precios-se-mide-de-las-dos-formas.md  # nuevo
+  - docs/adr/README.md  # solo la fila nueva y la nota de enmienda en la fila de 0100
+  - docs/plan/MEDIDA-COSTES-2024.yaml  # nuevo
+  - scripts/medir_premisa_costes.py  # nuevo
+  - scripts/README.md  # solo la entrada del guion nuevo
+  - tests/unit/test_medida_costes_2024.py  # nuevo
+  - tests/unit/test_medir_premisa_costes.py  # nuevo
+  - docs/validation/PREPARACION-JULIO-2024.md
+  - docs/validation/anexos/PREPARACION-JULIO-2024/
+  - docs/validation/HOLDOUT-EXPOSICIONES.md  # la fila de cada dia (G2)
+  - docs/state/HISTORIA.md  # el Archivo 99 de la apertura
+  - PROJECT_STATE.md
+rutas_protegidas:
+  - src/
+  - knowledge/
+  - .claude/
+  - config/
+  - CLAUDE.md
+  - docs/plan/HOJA-DE-RUTA.md
+  - docs/plan/PREMISA-COSTES.yaml  # no cambia ni un byte: su sha256 es el de tests/unit/test_premisa_costes.py
+comprobaciones:
+  - uv run botsito state check
+  - uv run pytest tests/unit/test_premisa_costes.py tests/unit/test_medida_costes_2024.py tests/unit/test_medir_premisa_costes.py tests/unit/test_adr.py -q
+  - make check > make-check.log 2>&1
