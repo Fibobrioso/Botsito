@@ -177,6 +177,49 @@ el anexo del auditor).
 - **El índice**: la fila de 0101 detrás de la de 0100 (que dice que enmienda ADR-0100 §3, como la de
   0090 dice que enmienda ADR-0081 §4), y en la de 0100 la nota de la enmienda y del recuadro.
 
+## F2 · El criterio de la medida
+
+`docs/plan/MEDIDA-COSTES-2024.yaml`, decisión del consultor cubierta por ADR-0101, punto 4, con la
+respuesta de Aleks a la PARADA, en su commit, detrás del de F1. Lo fija por su sha256
+`tests/unit/test_medida_costes_2024.py`, con el modelo de `tests/unit/test_premisa_costes.py`.
+
+Lo que fija, por el orden de D3:
+
+| D3 | Clave del yaml | Lo que dice |
+|---|---|---|
+| (cuál manda) | `manda` | enero: el recuadro del 2026-12-06 sobre `lectura.no_valida` de PREMISA-COSTES.yaml; el spread: ADR-0101; el resto: ADR-0100 y PREMISA-COSTES.yaml tal cual |
+| a) | `meses` | los propuestos de PREMISA-COSTES.yaml (`meses.propuestos`); el de la excepción, `"2024-01"`; la extensión, por `meses.extension` y `maximo_de_meses`, con las reglas de julio; los meses de la extensión se reconocen por el número de mes de `construccion` de criterio_fidelidad.yaml que no es de un propuesto, en su año (el test comprueba que salen 4 y 8, los de la prosa de PREMISA-COSTES.yaml) |
+| j) y D4 | `cuando_vale` | lo lee la rama de entrada; los estados admitidos, uno por clave (`con_la_excepcion`, `comprobado`, `no_valida`); con «no válida», nada calculado y lo que faltó |
+| b) y c) | `dias_de_mercado` | de lunes a viernes en `huso_operativa`, del primer al último día que cuentan; enero, del 2 al 29 (ENTRADA-ENERO-2024.md); julio y la extensión, los días que diga el trader; al lector, todos los días naturales del mes (respuesta 4 de Aleks); al remuestreo, los de todos los meses juntos |
+| d) | `columnas`, `unidades`, `medidas` | `dateStart`, `side` (`buy`/`sell`), `entryPrice`, `initialSL`, `avgClosePrice` y el control, que declara la rama de entrada; D en puntos enteros y en valor absoluto, P y c y el spread en puntos con `puntos_por_pip: 10` (respuesta 3 de Aleks; su fuente, `instrumento_digitos` de parametros.yaml, y el test comprueba que casa con él y con `escala_puntos`); la mediana de D, impresa en pips; sin stop, fuera y contada; D igual a 0, error |
+| e) | `medidas.n`, `medidas.mediana_de_d` | todos los meses juntos |
+| ADR-0101 | `medidas.formas_del_spread`, `medidas.menos_spread` | `tal_cual` y `menos_spread` (P menos `condiciones.spread_pips`) |
+| f) | `control` | contra P tal cual menos c, solo el signo; casan, no casan y sin signo (P − c igual a 0); un USD igual a 0 con P − c distinto de 0, no casa (respuesta 4 de Aleks); sin la columna, error |
+| g) | `remuestreo` | `remuestreo_por_dias`, una posición de riesgo 1 por operación, con las réplicas, la semilla y los percentiles de sus yaml |
+| h) | `lectura` | la de PREMISA-COSTES.yaml en cada forma; la de la medida, por ADR-0101; con N por debajo de `n_minimo` y menos meses que `maximo_de_meses`, solo N y la extensión; con `maximo_de_meses`, «insuficiente» |
+| regla 1 | `regla_1_de_enero` | por su número entre las filas del mes en el orden del libro; sale de N, de las dos medidas, de la mediana de D, del control y del remuestreo |
+| D4 | `no_calcula` | los cuatro casos de D4 |
+| c), d), f) y respuesta 4 | `errores`, `en_un_error` | los seis errores (día que no es de mercado, recuento de filas, D igual a 0, sin la columna del control, lo ilegible y una declaración mal formada), y que un error para sin imprimir ninguna fila, cifra ni recuento del total |
+| i) | `imprime`, `no_imprime` | por mes, solo recuentos; del total, lo de D3 i), con las réplicas descartadas de ADR-0092 §3 c; el rótulo, junto a toda cifra del total |
+
+**Nada pre-registrado se copia**: el test junta las cifras de PREMISA-COSTES.yaml, del bloque
+rentabilidad y de META-TECHO-PAREJAS.yaml y comprueba que ninguna es un valor del yaml, y que las
+claves a las que remite existen. Lo que el yaml añade a lo que D3 enumera, y por qué: `puntos_por_pip`
+(D3 d) da D en puntos y PREMISA-COSTES.yaml da c y el spread en pips: respuesta 3 de Aleks); el modo
+de reconocer los meses de la extensión (sin él, el comando no puede rechazar un mes que no sea abril
+ni agosto, y no puede llevar el 4 ni el 8 dentro); las réplicas descartadas (ADR-0092 §3 c, que
+ADR-0100 §3 aplica, dice que se informan); y lo ilegible como error (respuesta 4 de Aleks). D3 d)
+dice además que los valores de `entryPrice`, `initialSL` y `avgClosePrice` de enero «no se han
+mirado»; el yaml no lo afirma, porque las dos primeras las leyeron las sesiones de enero (el punto 3
+de ADR-0101, corregido).
+
+**Cómo se vieron rojos sus tests.** `test_el_yaml_es_el_pre_registrado`, antes de fijar el sha256
+(con el marcador en su lugar: `AssertionError: assert 'f4f0e30675cd...' == '<se escribe al
+fijarlo>'`); los otros siete, verdes en esa misma pasada. `test_un_estado_cambiado_rompe` y
+`test_una_cifra_copiada_rompe` rompen a propósito por construcción (cada uno muta el yaml en una
+carpeta temporal y comprueba el sha256 distinto y el problema exacto). Los demás, con el yaml
+mutado en un clon desechable, en «F3», junto a los del comando.
+
 ## Estado
 
-EN CURSO: fase 0 hecha, PARADA contestada y F1 escrita; siguen F2 (el criterio) y F3 (el comando).
+EN CURSO: fase 0 hecha, PARADA contestada, F1 y F2 escritas; sigue F3 (el comando).
