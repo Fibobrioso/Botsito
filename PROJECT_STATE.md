@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/rejilla-h4-servidor
 
 ## Current Feature
-Ninguna abierta: trabajo/limpieza-tests-ci cerrada en main (stable/F40c-limpieza-tests-ci). Lo siguiente, en la Next Action (F).
+trabajo/rejilla-h4-servidor EN CURSO (R6a.8; excepción a RUMBO-2026-11.md §6 por decisión de Aleks del 2026-12-05): el EA de la capa escribe en el journal v3 de la demo la apertura de cada vela H4 del servidor, con el criterio de su lectura escrito antes y su lector probado; la lectura, en su propia rama. Encargo docs/encargos/trabajo-rejilla-h4-servidor.md; informe docs/validation/REJILLA-H4.md.
 
 ## Stable Main State
 7102a7e6 · merge de `trabajo/limpieza-tests-ci` (tag `stable/F40c-limpieza-tests-ci`), sobre `stable/F40b-validar-en-lote` (a39c4396). Informe docs/validation/LIMPIEZA-TESTS-CI.md; el registro del cierre, al final de HISTORIA.
@@ -169,8 +169,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 97 (2026-12-05).
+— ninguna desde el Archivo 98 (2026-12-05).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 97 (2026-12-05).
+— ninguna desde el Archivo 98 (2026-12-05).

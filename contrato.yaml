@@ -1,0 +1,46 @@
+rama: trabajo/rejilla-h4-servidor
+riesgo: medio  # cambia el EA de la capa (sin compilar hasta la PARADA DE LA MAÑANA), el lector del journal y un guion nuevo; no toca la spec, el motor, ningún parámetro ni la guardia
+artefacto: docs/validation/REJILLA-H4.md
+tramo: "R6a · La capa de MT5 que no decide operaciones (ADR-0082)"  # entrada R6a.8; excepción a RUMBO-2026-11.md §6 por decisión de Aleks del 2026-12-05
+rutas_permitidas:
+  - contrato.yaml
+  - mql5/
+  - src/botsito/mql5bridge/
+  - scripts/leer_rejilla_h4.py
+  - scripts/README.md  # solo la entrada del guion nuevo
+  - tests/unit/test_journal_mql5.py
+  - tests/unit/test_compilar_mql5.py
+  - tests/unit/test_capa_generada.py
+  - tests/unit/test_journal_demo_cierre.py
+  - tests/contract/test_capa_mt5.py
+  - tests/unit/test_leer_rejilla_h4.py
+  - tests/unit/test_rejilla_h4_criterio.py
+  - tests/golden/journal_v3/
+  - tests/golden/README.md
+  - docs/plan/REJILLA-H4.yaml
+  - docs/runbooks/DEMO-FTMO.md
+  - docs/encargos/trabajo-rejilla-h4-servidor.md
+  - docs/validation/REJILLA-H4.md
+  - docs/validation/anexos/REJILLA-H4/
+  - docs/validation/HOLDOUT-EXPOSICIONES.md  # la fila de cada dia (G2)
+  - docs/state/HISTORIA.md  # el Archivo 98 de la apertura
+  - PROJECT_STATE.md
+rutas_protegidas:
+  - tests/golden/journal/
+  - tests/golden/journal_v2/
+  - knowledge/
+  - .claude/
+  - tools/
+  - Makefile
+  - pyproject.toml
+  - uv.lock
+  - docs/adr/
+  - docs/plan/HOJA-DE-RUTA.md
+  - docs/plan/F17-HISTORIAL.yaml
+  - src/botsito/engine/
+  - src/botsito/data/
+  - src/botsito/spec/
+  - src/botsito/domain/
+comprobaciones:
+  - uv run pytest tests/unit/test_journal_mql5.py tests/unit/test_compilar_mql5.py tests/unit/test_capa_generada.py tests/unit/test_journal_demo_cierre.py tests/contract/test_capa_mt5.py tests/unit/test_leer_rejilla_h4.py tests/unit/test_rejilla_h4_criterio.py -q
+  - make check > make-check.log 2>&1
