@@ -26,11 +26,22 @@ ROJO  | scripts/medir_premisa_costes.py | la salida: sin el rotulo
 ROJO  | scripts/medir_premisa_costes.py | los estados de julio: no se comprueban
 ROJO  | scripts/medir_premisa_costes.py | una cifra dentro del guion: el sabado como 5
 ROJO  | scripts/medir_premisa_costes.py | un literal del criterio dentro del guion: la pestana
+ROJO  | scripts/medir_premisa_costes.py | un mes solo con operaciones medidas: se lee igual
+ROJO  | scripts/medir_premisa_costes.py | con maximo_de_meses: la extension en lugar de insuficiente
+ROJO  | scripts/medir_premisa_costes.py | un mes que no es de la extension: entra
+ROJO  | scripts/medir_premisa_costes.py | mas meses que maximo_de_meses: entran
+ROJO  | scripts/medir_premisa_costes.py | lo ilegible: pasa
+ROJO  | scripts/medir_premisa_costes.py | la direccion ilegible: pasa
+ROJO  | scripts/medir_premisa_costes.py | una D que no da puntos enteros: pasa
+ROJO  | scripts/medir_premisa_costes.py | la cita de nunca_operados: no se busca en su fuente
+ROJO  | scripts/medir_premisa_costes.py | la cita de nunca_operados: no se comprueba que cubra cada mes
+ROJO  | scripts/medir_premisa_costes.py | la ruta del libro: no se comprueba
 ROJO  | docs/plan/MEDIDA-COSTES-2024.yaml | el factor de pip a punto, distinto del registro
 ROJO  | docs/plan/MEDIDA-COSTES-2024.yaml | el mes de la excepcion, uno que no es propuesto
 ROJO  | docs/plan/MEDIDA-COSTES-2024.yaml | una forma del spread de menos
 ROJO  | docs/plan/MEDIDA-COSTES-2024.yaml | un salto de linea CRLF
+ROJO  | docs/plan/MEDIDA-COSTES-2024.yaml | un error de menos en la lista cerrada
 ROJO  | docs/plan/META-TECHO-PAREJAS.yaml | una clave a la que remite, que falta
 con todo intacto, tests/unit/test_medir_premisa_costes.py: verde
 con todo intacto, tests/unit/test_medida_costes_2024.py: verde
-mutaciones cazadas: 33 de 33
+mutaciones cazadas: 44 de 44

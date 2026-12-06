@@ -1,7 +1,10 @@
 """Escribe runner_literal.py: cada mutacion con su fichero, su cambio y su orden de pytest
 LITERALES, como pide la guardia (lo que se ejecuta tiene que poder leerse al inspeccionar).
 
-No ejecuta nada: solo lee mutaciones_datos.py (en la misma carpeta) y escribe el runner.
+No ejecuta nada: solo lee mutaciones_datos.py y escribe el runner, los dos en AQUI, la carpeta de
+trabajo de la sesion donde corrio (rutas literales, como pide la guardia: ni argumentos ni
+`__file__`). Para repetirlo: copiar los dos ficheros a una carpeta, poner su ruta en AQUI, crear el
+clon de CLON con `git worktree add --detach` y lanzar el runner_literal.py que escribe.
 """
 
 from __future__ import annotations

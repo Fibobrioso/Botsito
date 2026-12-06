@@ -19,7 +19,7 @@ import re
 import shutil
 import sys
 import zipfile
-from collections.abc import Iterator, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal
@@ -455,6 +455,163 @@ def test_la_columna_del_control_que_falta_es_error(comando: ModuleType, tmp_path
     assert codigo == comando.ERROR and f"faltan las columnas ['{CONTROL}']" in salida
 
 
+# ------------------------------------------ lo ilegible, la cita, la ruta y los meses (revisor, B2)
+
+ABRIL = mercado("2024-04-01", "2024-04-30")
+AGOSTO = mercado("2024-08-01", "2024-08-30")
+FEBRERO = mercado("2024-02-01", "2024-02-29")
+
+
+def varios(
+    tmp_path: Path, por_mes: Mapping[str, tuple[list[str], Sequence[Op]]]
+) -> tuple[Repo, Path, list[str]]:
+    """Un escenario con los meses que se pidan: enero con su estado, los demas «comprobado»."""
+    repo = Repo(tmp_path)
+    meses: dict[str, dict[str, Any]] = {}
+    libros: list[str] = []
+    for mes, (dias, operaciones) in por_mes.items():
+        ruta = repo.libro(mes, [fila(o) for o in operaciones])
+        estado = ENERO_ESTADO if mes == "2024-01" else "comprobado"
+        meses[mes] = bloque(ruta, len(operaciones), dias[0], dias[-1], estado)
+        libros.append(f"{mes}={ruta.as_posix()}")
+    return repo, declarar(repo, meses), libros
+
+
+@pytest.mark.parametrize(
+    ("columna", "valor", "mensaje"),
+    [
+        (1, "long", "la direccion ilegible"),
+        (2, "abc", "la entrada ilegible"),
+        (3, "x", "el stop inicial ilegible"),
+        (3, "1.099995", "una D que no da un numero entero de puntos"),
+        (4, "", "la salida ilegible"),
+        (5, "n/a", "el resultado en USD ilegible"),
+    ],
+)
+def test_lo_ilegible_es_error(
+    comando: ModuleType, tmp_path: Path, columna: int, valor: str, mensaje: str
+) -> None:
+    """Respuesta 4 de Aleks: lo ilegible para, sin dar ni el valor ni la fila."""
+    repo = Repo(tmp_path)
+    mala = fila(Op(ENERO[1]))
+    mala[columna] = valor
+    r1 = repo.libro("2024-01", [fila(Op(ENERO[0])), mala])
+    r7 = repo.libro("2024-07", [fila(o) for o in ops(JULIO, 3)])
+    decl = declarar(
+        repo,
+        {
+            "2024-01": bloque(r1, 2, ENERO[0], ENERO[-1], ENERO_ESTADO),
+            "2024-07": bloque(r7, 3, JULIO[0], JULIO[-1], "comprobado"),
+        },
+    )
+    codigo, salida = medir(
+        comando, repo, decl, [f"2024-01={r1.as_posix()}", f"2024-07={r7.as_posix()}"]
+    )
+    assert codigo == comando.ERROR and mensaje in salida and "filas " not in salida
+
+
+def test_la_cita_de_nunca_operados_tiene_que_estar_y_cubrir_cada_mes(
+    comando: ModuleType, tmp_path: Path
+) -> None:
+    repo, decl, libros = escenario(tmp_path, ops(ENERO, 3), ops(JULIO, 3))
+    doc = leer_yaml(decl)
+    doc["nunca_operados"][0]["cita"] = "una linea que la fuente no trae"
+    decl.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    codigo, salida = medir(comando, repo, decl, libros)
+    assert codigo == comando.ERROR and "no esta en" in salida
+    doc["nunca_operados"][0]["cita"] = CITA
+    doc["nunca_operados"][0]["meses"] = ["2024-01"]
+    decl.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    codigo, salida = medir(comando, repo, decl, libros)
+    assert codigo == comando.ERROR and "una sola vez" in salida
+
+
+def test_la_ruta_del_libro_es_absoluta_y_la_declarada(comando: ModuleType, tmp_path: Path) -> None:
+    repo, decl, libros = escenario(tmp_path, ops(ENERO, 3), ops(JULIO, 3))
+    relativa = [libros[0], "2024-07=libros/libro_2024-07.xlsx"]
+    codigo, salida = medir(comando, repo, decl, relativa)
+    assert codigo == comando.ERROR and "absoluta y la misma que declara" in salida
+    cambiar(decl, "2024-07", "libro", {"ruta": "C:/otra/ruta.xlsx", "sha256": "0" * 64})
+    codigo, salida = medir(comando, repo, decl, libros)
+    assert codigo == comando.ERROR and "absoluta y la misma que declara" in salida
+
+
+def test_un_mes_de_la_extension_entra_y_otro_no(comando: ModuleType, tmp_path: Path) -> None:
+    """Abril entra (número de mes de construcción que no es de un propuesto); febrero, no."""
+    repo, decl, libros = varios(
+        tmp_path / "abril",
+        {
+            "2024-01": (ENERO, ops(ENERO, 3)),
+            "2024-07": (JULIO, ops(JULIO, 3)),
+            "2024-04": (ABRIL, ops(ABRIL, 3)),
+        },
+    )
+    codigo, salida = medir(comando, repo, decl, libros)
+    assert codigo == comando.CALCULO and "N 9  [" in salida
+    repo, decl, libros = varios(
+        tmp_path / "febrero",
+        {
+            "2024-01": (ENERO, ops(ENERO, 3)),
+            "2024-07": (JULIO, ops(JULIO, 3)),
+            "2024-02": (FEBRERO, ops(FEBRERO, 3)),
+        },
+    )
+    codigo, salida = medir(comando, repo, decl, libros)
+    assert codigo == comando.ERROR and "los de la extension" in salida
+
+
+def test_mas_meses_que_maximo_de_meses_es_error(comando: ModuleType, tmp_path: Path) -> None:
+    """Con un mes de construcción de más en la copia del criterio, cinco meses validos uno a uno
+    pasan de maximo_de_meses de PREMISA-COSTES.yaml."""
+    meses = {
+        "2024-01": (ENERO, ops(ENERO, 2)),
+        "2024-07": (JULIO, ops(JULIO, 2)),
+        "2024-04": (ABRIL, ops(ABRIL, 2)),
+        "2024-08": (AGOSTO, ops(AGOSTO, 2)),
+        "2024-02": (FEBRERO, ops(FEBRERO, 2)),
+    }
+    repo, decl, libros = varios(tmp_path, meses)
+    criterio = repo.raiz / "knowledge/cases/criterio_fidelidad.yaml"
+    texto = criterio.read_text(encoding="utf-8")
+    linea = 'construccion: ["2026-04", "2026-07", "2026-08", "2026-01"]'
+    assert texto.count(linea) == 1
+    otra = 'construccion: ["2026-04", "2026-07", "2026-08", "2026-01", "2026-02"]'
+    criterio.write_text(texto.replace(linea, otra), encoding="utf-8")
+    codigo, salida = medir(comando, repo, decl, libros)
+    assert codigo == comando.ERROR and "mas meses que maximo_de_meses" in salida
+
+
+def test_con_maximo_de_meses_y_n_por_debajo_es_insuficiente(
+    comando: ModuleType, tmp_path: Path
+) -> None:
+    repo, decl, libros = varios(
+        tmp_path,
+        {
+            "2024-01": (ENERO, ops(ENERO, 5)),
+            "2024-07": (JULIO, ops(JULIO, 5)),
+            "2024-04": (ABRIL, ops(ABRIL, 5)),
+            "2024-08": (AGOSTO, ops(AGOSTO, 5)),
+        },
+    )
+    codigo, salida = medir(comando, repo, decl, libros)
+    assert codigo == comando.CALCULO
+    assert "N 20  [" in salida and "insuficiente (ADR-0100 §2" in salida
+    assert "aplica la extension" not in salida and "esperanza +" not in salida
+
+
+def test_un_mes_solo_con_operaciones_medidas_no_da_ninguna_lectura(
+    comando: ModuleType, tmp_path: Path
+) -> None:
+    """Revisor, B1: si la regla 1 saca todas las filas de enero, el total seria el de julio solo,
+    que no_imprime prohibe: solo N."""
+    repo, decl, libros = escenario(tmp_path, ops(ENERO, 3), ops(JULIO, 120), no_operadas=[1, 2, 3])
+    codigo, salida = medir(comando, repo, decl, libros)
+    assert codigo == comando.CALCULO
+    assert "N 120  [" in salida and "solo un mes aporta operaciones medidas" in salida
+    for nada in ("esperanza +", "esperanza -", "percentil ", "lectura de", "mediana", "casan"):
+        assert nada not in salida
+
+
 # --------------------------------------------------------------------------- las lecturas, enteras
 
 
@@ -511,14 +668,38 @@ def test_la_salida_no_lleva_ningun_r_precio_ni_fecha_por_operacion(
     assert codigo == comando.CALCULO
     assert not re.search(r"2024[-/]\d\d[-/]\d\d", salida)  # ninguna fecha de una operacion
     assert not [p for o in [*enero, *julio] for p in precios(o) if p in salida]
-    r_de_una = {f"{Decimal(o.p - C_PUNTOS) / o.d:+.3f}" for o in [*enero, *julio]}
-    for linea in salida.splitlines():
+    lineas = salida.splitlines()
+    rotulo = f"[{comando.cargar_el_criterio(repo.raiz).rotulo}]"
+    for linea in lineas:
         cifras = re.findall(r"[+-]\d+\.\d{3}", linea)
         assert len(cifras) in (0, 3)  # solo la esperanza y sus dos percentiles, nunca una lista
         if linea.startswith(("N ", "mediana", "control", "tal_cual", "menos_spread", "lectura")):
-            assert linea.endswith(f"[{comando.cargar_el_criterio(repo.raiz).rotulo}]")
-    assert len(r_de_una) == 120  # cada operacion con su propio R
-    assert sum(len(re.findall(r"[+-]\d+\.\d{3}", ln)) for ln in salida.splitlines()) == 12
+            assert linea.endswith(rotulo)
+    assert sum(len(re.findall(r"[+-]\d+\.\d{3}", ln)) for ln in lineas) == 12
+    # La forma entera de la salida, que no crece con N: ninguna linea de mas, con ningun formato.
+    esperadas = [
+        "## Por mes",
+        "2024-01: ",
+        "2024-07: ",
+        "",
+        "## Total",
+        "N ",
+        "mediana de D: ",
+        "control ",
+        "",
+        "### R por riesgo",
+        "tal_cual: ",
+        "menos_spread: ",
+        "lectura de la medida",
+        "",
+        "### R con lote fijo",
+        "tal_cual: ",
+        "menos_spread: ",
+        "lectura de la medida",
+    ]
+    assert len(lineas) == len(esperadas)
+    for linea, inicio in zip(lineas, esperadas, strict=True):
+        assert linea.startswith(inicio) if inicio else linea == ""
 
 
 def test_el_comando_no_lleva_ninguna_cifra_ni_ningun_literal_del_criterio() -> None:

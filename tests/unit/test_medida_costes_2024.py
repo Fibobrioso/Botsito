@@ -26,7 +26,7 @@ PREMISA = RAIZ / "docs" / "plan" / "PREMISA-COSTES.yaml"
 META = RAIZ / "docs" / "plan" / "META-TECHO-PAREJAS.yaml"
 CRITERIO = RAIZ / "knowledge" / "cases" / "criterio_fidelidad.yaml"
 PARAMETROS = RAIZ / "knowledge" / "spec" / "parametros.yaml"
-SHA256 = "f4f0e30675cd75aa11f8d0c03bba6cdbd12406a5dbd37bd7575a807192cffee6"
+SHA256 = "a9fe1839002bf7954a68db73bd209e595bba28835febd3f4eb917d5f79332425"
 
 CLAVES = [
     "decidido_el", "decision", "manda", "meses", "cuando_vale", "dias_de_mercado", "columnas",
@@ -49,7 +49,7 @@ COLUMNAS = {
 FORMAS = ["tal_cual", "menos_spread"]
 RECUENTOS_DEL_CONTROL = ["casan", "no_casan", "sin_signo"]
 NO_CALCULA = 4
-ERRORES = 6
+ERRORES = 7
 
 
 def _sha256(datos: bytes) -> str:

@@ -331,7 +331,9 @@ def comprobar_declaracion(decl: Declaracion, crit: Criterio, raiz: Path) -> None
                 f"{m.mes}: su Cuando vale es «{crit.comprobado}» o «{crit.no_valida}»"
             )
         if bool(m.que_falto) != (m.cuando_vale == crit.no_valida):
-            raise MedidaError(f"{m.mes}: {QUE_FALTO} va solo, y siempre, con «{crit.no_valida}»")
+            raise MedidaError(
+                f"la declaracion: {m.mes}: {QUE_FALTO} va solo, y siempre, con «{crit.no_valida}»"
+            )
     if len(decl.meses) == 1:
         raise SinCalculoError(
             "un solo mes declarado: ninguna cifra de §3 sin los dos meses (ADR-0100 §2)"
@@ -386,13 +388,19 @@ def dias_naturales(mes: str) -> list[str]:
 def dias_de_mercado(m: MesDeclarado, crit: Criterio) -> list[str]:
     """De lunes a viernes, del primero al ultimo, ambos incluidos (MEDIDA-COSTES-2024.yaml)."""
     if m.mes == crit.con_la_excepcion and (m.primero, m.ultimo) != crit.dias_con_la_excepcion:
-        raise MedidaError(f"{m.mes}: sus dias de mercado son los de MEDIDA-COSTES-2024.yaml")
+        raise MedidaError(
+            f"la declaracion: {m.mes}: sus dias de mercado son los de MEDIDA-COSTES-2024.yaml"
+        )
     naturales = dias_naturales(m.mes)
     if m.primero not in naturales or m.ultimo not in naturales or m.primero > m.ultimo:
-        raise MedidaError(f"{m.mes}: el primer y el ultimo dia son del mes, en orden")
+        raise MedidaError(
+            f"la declaracion: {m.mes}: el primer y el ultimo dia son del mes, en orden"
+        )
     primero, ultimo = date.fromisoformat(m.primero), date.fromisoformat(m.ultimo)
     if primero.weekday() >= calendar.SATURDAY or ultimo.weekday() >= calendar.SATURDAY:
-        raise MedidaError(f"{m.mes}: el primer y el ultimo dia que cuentan son de mercado")
+        raise MedidaError(
+            f"la declaracion: {m.mes}: el primer y el ultimo dia que cuentan son de mercado"
+        )
     salida: list[str] = []
     dia = primero
     while dia <= ultimo:
@@ -439,9 +447,13 @@ def leer_mes(m: MesDeclarado, ruta: Path, crit: Criterio, raiz: Path) -> tuple[M
     esperadas: tuple[str, ...] = (crit.fecha, crit.lado, crit.entrada, crit.stop_inicial)
     esperadas += (crit.salida, m.columna_control)
     if m.cabeceras != esperadas:
-        raise MedidaError(f"{m.mes}: las cabeceras declaradas no son {list(esperadas)}")
+        raise MedidaError(
+            f"la declaracion: {m.mes}: las cabeceras declaradas no son {list(esperadas)}"
+        )
     if not ruta.is_absolute() or Path(m.ruta).as_posix() != ruta.as_posix():
-        raise MedidaError(f"{m.mes}: la ruta del libro es absoluta y la misma que declara")
+        raise MedidaError(
+            f"la declaracion: {m.mes}: la ruta del libro es absoluta y la misma que declara"
+        )
     mercado = dias_de_mercado(m, crit)
     try:
         if sha256_de(ruta) != m.sha256:
@@ -458,7 +470,9 @@ def leer_mes(m: MesDeclarado, ruta: Path, crit: Criterio, raiz: Path) -> tuple[M
         raise MedidaError(f"{m.mes}: una fila cae en un dia que no es de mercado (no se dice cual)")
     no_operadas = set(m.no_operadas)
     if len(no_operadas) != len(m.no_operadas) or not no_operadas <= set(range(1, m.filas + 1)):
-        raise MedidaError(f"{m.mes}: un numero de no_operadas repetido o fuera de las filas")
+        raise MedidaError(
+            f"la declaracion: {m.mes}: un numero de no_operadas repetido o fuera de las filas"
+        )
     salida = Mes(m.mes, filas=len(filas))
     for f in filas:
         if int(str(f["_orden"])) in no_operadas:
@@ -588,6 +602,13 @@ def informe(meses: Sequence[Mes], dias: Sequence[str], crit: Criterio) -> list[s
             )
         else:
             lineas.append(f"{INSUFICIENTE} (ADR-0100 §2, con maximo_de_meses meses){rot}")
+        return lineas
+    if len([m for m in meses if m.medidas]) == 1:
+        lineas.append(
+            "solo un mes aporta operaciones medidas: el total seria el de un mes solo, que "
+            "no_imprime prohibe (lectura.un_mes_solo); ni esperanza, ni percentiles, ni "
+            f"lectura{rot}"
+        )
         return lineas
     pip = Decimal(crit.puntos_por_pip)
     c = crit.c_pips * pip

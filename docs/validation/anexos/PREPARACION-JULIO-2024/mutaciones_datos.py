@@ -1,21 +1,16 @@
-"""Ve rojo cada test de la rama con su arreglo deshecho: los de test_medir_premisa_costes.py
-mutando el comando y los de test_medida_costes_2024.py mutando el criterio o un yaml al que remite.
+"""Las mutaciones con que se vio rojo cada test de la rama con su arreglo deshecho
+(PREPARACION-JULIO-2024.md, «Cada test y cómo se vio rojo»): las de test_medir_premisa_costes.py
+mutan el comando, y las de test_medida_costes_2024.py, el criterio o un yaml al que remite.
 
-Uso: python mutar_medir.nuevo.py (el clon y el python, literales: los pide la guardia)
-
-Trabaja SOLO en el clon que llega por argumento (fuera del repo y fuera de AppData): por cada
-mutacion, cambia una vez un fichero del clon, corre los tests que la deben cazar, apunta si fallan
-y restaura el fichero. Al final corre los dos ficheros de tests enteros con todo intacto. Los
-ficheros de tests del clon son los del arbol, sin tocar.
+Es SOLO DATOS: no ejecuta nada. Lo lee `generar_runner.py`, que escribe un guion con cada paso
+literal (el fichero, el cambio y la orden de pytest), como pide la guardia de Claude Code; ese
+guion trabaja en un clon desechable de `git worktree add --detach`, fuera del repo y de AppData
+(`C:/Users/USER/mut-preparacion-julio-2024`), cambia una vez un fichero del clon, corre los tests
+que lo deben cazar, apunta si fallan y lo restaura. Los ficheros de tests del clon, los del arbol.
 """
 
 from __future__ import annotations
 
-import subprocess
-
-from pathlib import Path
-
-clon = Path("C:/Users/USER/mut-preparacion-julio-2024")
 GUION = "scripts/medir_premisa_costes.py"
 TESTS = "tests/unit/test_medir_premisa_costes.py"
 TESTS_YAML = "tests/unit/test_medida_costes_2024.py"
@@ -198,6 +193,70 @@ MUTACIONES += [
     ),
 ]
 
+# Las de los tests que pidio el revisor (B1 y B2), tras su informe.
+MUTACIONES += [
+    (
+        "un mes solo con operaciones medidas: se lee igual",
+        "    if len([m for m in meses if m.medidas]) == 1:\n",
+        "    if False:\n",
+        ["test_un_mes_solo_con_operaciones_medidas_no_da_ninguna_lectura"],
+    ),
+    (
+        "con maximo_de_meses: la extension en lugar de insuficiente",
+        "        if len(meses) < crit.maximo_de_meses:\n",
+        "        if True:\n",
+        ["test_con_maximo_de_meses_y_n_por_debajo_es_insuficiente"],
+    ),
+    (
+        "un mes que no es de la extension: entra",
+        " or not extension <= crit.meses_de_la_extension:\n",
+        ":\n",
+        ["test_un_mes_de_la_extension_entra_y_otro_no"],
+    ),
+    (
+        "mas meses que maximo_de_meses: entran",
+        "    if len(declarados) > crit.maximo_de_meses:\n",
+        "    if False:\n",
+        ["test_mas_meses_que_maximo_de_meses_es_error"],
+    ),
+    (
+        "lo ilegible: pasa",
+        "    if valor is None or not x.is_finite():\n",
+        "    if False:\n",
+        ["test_lo_ilegible_es_error"],
+    ),
+    (
+        "la direccion ilegible: pasa",
+        "        if lado not in (crit.compra, crit.venta):\n",
+        "        if False:\n",
+        ["test_lo_ilegible_es_error"],
+    ),
+    (
+        "una D que no da puntos enteros: pasa",
+        "        if d != d.to_integral_value():\n",
+        "        if False:\n",
+        ["test_lo_ilegible_es_error"],
+    ),
+    (
+        "la cita de nunca_operados: no se busca en su fuente",
+        "        if str(entrada[\"cita\"]) not in texto:\n",
+        "        if False:\n",
+        ["test_la_cita_de_nunca_operados_tiene_que_estar_y_cubrir_cada_mes"],
+    ),
+    (
+        "la cita de nunca_operados: no se comprueba que cubra cada mes",
+        "    if sorted(cubiertos) != sorted(declarados):\n",
+        "    if False:\n",
+        ["test_la_cita_de_nunca_operados_tiene_que_estar_y_cubrir_cada_mes"],
+    ),
+    (
+        "la ruta del libro: no se comprueba",
+        "    if not ruta.is_absolute() or Path(m.ruta).as_posix() != ruta.as_posix():\n",
+        "    if False:\n",
+        ["test_la_ruta_del_libro_es_absoluta_y_la_declarada"],
+    ),
+]
+
 # Las del criterio: (fichero, nombre, arreglo, deshecho, tests de test_medida_costes_2024.py).
 MUTACIONES_YAML = [
     (
@@ -227,6 +286,14 @@ MUTACIONES_YAML = [
         "decision: ADR-0101\n",
         "decision: ADR-0101\r\n",
         ["test_el_yaml_va_con_saltos_lf"],
+    ),
+    (
+        "docs/plan/MEDIDA-COSTES-2024.yaml",
+        "un error de menos en la lista cerrada",
+        "  - lo que el lector no acepta; la pestaña o las cabeceras declaradas, el sha256 declarado"
+        " o su declaración en libros.yaml, o una fecha fuera de su formato declarado\n",
+        "",
+        ["test_es_la_decision_y_no_copia_ninguna_cifra_pre_registrada"],
     ),
     (
         "docs/plan/META-TECHO-PAREJAS.yaml",
