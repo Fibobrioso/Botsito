@@ -25557,3 +25557,86 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 98 (2026-12-05).
+
+# Registro de cierre · `trabajo/preparacion-julio-2024` (2026-12-06)
+
+- Orden de cierre de Aleks del 2026-12-06, junto a la revisión del consultor (sobre `247c3425`,
+  leída en `fix/preparacion-julio-2024`), pegada en la conversación de la sesión y copiada al final
+  del encargo; Aleks tecleó después `/cerrar-rama trabajo/preparacion-julio-2024` en su línea. Antes
+  del cierre, el consultor pidió un commit más en la rama (`c8fc3d55`, paso 1 de su mensaje). La rama
+  tenía 7 commits sobre `main` (`0f3a5ef0`), de `ff150deb` a `c8fc3d55`. No hizo falta un commit para
+  la fila de HOLDOUT del cierre: las del 2026-12-06 ya estaban en la rama. Con este, 8 commits.
+- Tag: `stable/F40e-preparacion-julio-2024`. El merge es
+  `git rev-parse "stable/F40e-preparacion-julio-2024^{commit}"` (su sha queda en `Last Stable Commit`).
+- **Lo hecho** (R4.10 y R4.7, sin dejar ninguna HECHA; PREPARACION-JULIO-2024.md): lo que la rama de
+  entrada de julio de 2024 necesita escrito antes de leer una fila, sin abrir ningún material.
+  - La fase 0, con la lista «0.0 · Afirmaciones del consultor»: catorce afirmaciones, ninguna FALSA,
+    tres con matiz (7, 9 y 12); el auditor del encargo, 71 afirmaciones (49 correctas, 5 incorrectas,
+    17 con matiz) y 7 herencias. La PARADA del final de D2: el punto 3 de la «Decision» de ADR-0101 no
+    cuadraba con HOLDOUT-EXPOSICIONES; Aleks contestó el mismo día (el punto 3 corregido, «la precisión
+    de la regla 1» en el recuadro, D en puntos con la mediana en pips, y los huecos de D3/D4).
+  - **ADR-0101**, decisión de Aleks del 2026-12-06 propuesta por el consultor: el spread que no se ve
+    en los precios se mide de las dos formas (P tal cual y P menos `spread_pips`), y «no concluyente»
+    si las dos lecturas difieren; julio de 2024, sin la excepción de enero; lo visto, declarado.
+    **Enmienda ADR-0100 §3 en un solo caso**: cuando no se puede saber si los precios llevan el
+    spread (recuadro junto al pasaje de P; nota en la fila de 0100 del índice).
+  - **El recuadro de Aleks del 2026-12-06** al final de ADR-0100 §2: enero de 2024 se mide entero con
+    sus dos reglas, con el rótulo junto a toda cifra que lo incluya, y julio no hereda la excepción.
+  - **`docs/plan/MEDIDA-COSTES-2024.yaml`**, el criterio de la medida, decisión del consultor cubierta
+    por ADR-0101, punto 4. **Dos sha256**: `f4f0e30675cd75aa…` en `678bde96` (F2) y
+    `a9fe1839002bf795…` en `247c3425`, fijados por `tests/unit/test_medida_costes_2024.py`. Cambió tras
+    su commit por los hallazgos B1 y B5 del revisor (`lectura.un_mes_solo`: con un solo mes que aporte
+    operaciones medidas, solo N; y la lista cerrada de errores, con el stop inicial y lo que el lector
+    no acepta), con el sha256 cambiado a la vista en su test; aprobado por el consultor en su
+    revisión: aplica D3 i) del encargo y no se había leído ningún dato entre los dos commits.
+  - **`scripts/medir_premisa_costes.py`**, el comando de las dos medidas de ADR-0100 §3 y su lectura
+    con ADR-0101, sin ninguna cifra dentro, con su entrada en `scripts/README.md`. **No se ha
+    ejecutado sobre ningún libro real**: solo lo ejercen sus tests, con libros y declaraciones
+    sintéticos en un repo temporal (29 funciones, 36 casos), vistos rojos antes del arreglo y uno por
+    uno con su arreglo deshecho en un clon desechable (44 mutaciones de 44,
+    `anexos/PREPARACION-JULIO-2024/mutaciones.txt`).
+  - Las funciones de test pasan de 2352 a 2389 (8 del criterio y 29 del comando).
+- **CI** (de Linux, por `fix/preparacion-julio-2024`); en todos, el único fallo es el aceptado
+  (`test_state_check_ok_on_real_repo`, por el nombre `fix/`):
+  - run 47701755032 sobre `4c81bc28`: «1 failed, 3914 passed, 103 skipped»;
+  - run 47708111374 sobre `247c3425`: «1 failed, 3926 passed, 103 skipped»;
+  - run 47714728129 sobre `c8fc3d55`: «1 failed, 3926 passed, 103 skipped».
+- **Revisor** (una pasada, sobre `4c81bc28`, tras la CI; pegado en PREPARACION-JULIO-2024.md con lo
+  hecho por hallazgo): 0 bloquea, 3 importa y 4 menor (eje (a) 0, 1 y 1; eje (b) 0, 2 y 3), todo
+  arreglado en `247c3425`: A1 con una fila de HOLDOUT que corrige a las dos que decían «no copia ninguna
+  cifra»; B1 y B5 en el criterio y en el comando; B2 con seis tests nuevos para las ramas sin test y el
+  de B1; B3, B4 y A2 en el informe, en el test de la salida y en los docstrings de los anexos.
+- **La revisión del consultor**: se cierra, con un commit más antes del cierre (`c8fc3d55`): a) el
+  cambio del criterio tras su commit, aprobado; b) los tres cambios que no estaban en la PARADA (los
+  meses de la extensión reconocidos desde `construccion`, las réplicas descartadas impresas y las
+  negativas de la guardia seguidas por la forma que propuso), aceptados; c) el uso del plan.
+- **El uso del plan** (dato de Aleks): al abrir no hay captura (la más cercana, la de las 10:54 del
+  2026-12-06: semana 18 %, sesión 38 %, Fable 24 %, dos horas antes y con el cierre de F40d en medio);
+  al entregar, semana 25 %, sesión 26 %, Fable 30 % (captura de las 17:44 del 2026-12-06).
+- **Next Action:** solo la frase de la F, como la propone el informe en «Para la orden de cierre» y
+  aprobó el consultor: el recuadro de enero, ADR-0101 y el criterio y el comando de la medida,
+  escritos; falta la rama de entrada de julio. **Hoja de ruta**: el añadido al Estado de R4.10 que
+  propone el informe, tal cual; en R4.7, nada.
+- **PROJECT_STATE, Technical Debt**: entra la línea del lector de libros (salta sin contar una fila con
+  la fecha vacía, y el recuento declarado del comando no la ve). 24.677 bytes en este commit, por
+  debajo de los 24.700 que fija la orden.
+- **Commits de la rama** (8):
+  - `ff150deb` la apertura (encargo con ADR-0101 en `ids-inexistentes`, contrato, Archivo 99 y la fila
+    de HOLDOUT del día);
+  - `fc392f54` la fase 0, la PARADA del final de D2 y la respuesta de Aleks;
+  - `8d366f58` F1, ADR-0101 y el recuadro de Aleks en ADR-0100 §2, la enmienda de §3 y el índice;
+  - `678bde96` F2, `MEDIDA-COSTES-2024.yaml` fijado por su sha256;
+  - `4c81bc28` F3, el comando y sus tests, sin ejecutarlo sobre ningún libro;
+  - `247c3425` F4, los hallazgos del revisor, la CI y la entrega;
+  - `c8fc3d55` la revisión del consultor antes del cierre (paso 1);
+  - y este, `chore(cierre)`: sale el contrato; entran este registro, la fila de ERRORES-RECURRENTES,
+    la frase de la Next Action F, la deuda de PROJECT_STATE y el añadido de R4.10 en la hoja de ruta.
+- **Filas de HOLDOUT-EXPOSICIONES de la rama** (cinco, todas del 2026-12-06 y ninguna nombra
+  ADR-0101): la de los `make check` del día y lo que relee la rama (escrita a las 13:16, antes del
+  primero: cada `make check` calienta con el M1 de marzo y de junio, por recuento; informes de enero
+  de 2024 releídos sin abrir material); **la que declara tarde la grabación pausada** (escrita a las
+  13:56 «para el 2026-12-01», por la respuesta de Aleks a la PARADA: lo que el trader contestó ese día
+  sobre su grabación de enero); la de lo que leyeron la fase 0 y el auditor (13:56); **la que corrige,
+  sin editarlas, a las dos que decían «no copia ninguna cifra»** (16:40, revisor A1: el encargo, el
+  informe y el anexo del auditor copian recuentos de enero de 2024 ya declarados); y la de lo que leyó
+  el revisor (16:40; `casos_reservados` con solo recuentos). Ninguna exposición de un día reservado.
