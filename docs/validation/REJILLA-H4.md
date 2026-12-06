@@ -314,6 +314,114 @@ deriva del reloj se nota o no en el journal no está medido» (el dato de `desfa
 «antes de que pasen 72 horas desde su último CSV entero» se precisa como «desde el final de su último
 CSV entero» (auditor, 10).
 
+
+## F4 · La CI de Linux
+
+El push a `fix/rejilla-h4-servidor` y la CI de Linux van tras el commit que trae esta sección (el último de la noche); su resultado, en el commit de la mañana. Fallo aceptado de antemano: `test_state_check_ok_on_real_repo`, por el nombre `fix/`.
+
+## La PARADA DE LA MAÑANA (preparada; pendiente)
+
+Lo que necesita a Aleks, y que esta noche no se hizo, por el encargo («METATRADER, ESTA NOCHE: NO SE
+TOCA»): compilar, las pruebas en MT5 con sus dos roturas, instalar, apartar los journals sueltos,
+poner Botsito en la demo y la primera copia de su journal. Los comandos y el orden, en el último
+mensaje de la noche a Aleks, copiado aquí cuando se lancen, con sus salidas y sus sha256 en
+`docs/validation/anexos/REJILLA-H4/`.
+
+**Lo que tiene que verse** (predicho antes de lanzar nada; si algo sale distinto, se dice y no se
+ajusta la predicción):
+
+| orden | lo que tiene que salir |
+|---|---|
+| compilar (EA y script, `--instalar`) | los dos `PASA (0 errores, …)` e «instalado en …\MQL5\Experts\Botsito\Botsito.ex5» y «…\Scripts\Botsito\BotsitoPruebasCapa.ex5» |
+| pruebas (`--golden tests/golden/journal_v3`) | `script: 30 OK, 0 FALLO`; `validador: continua valida` y `rota valida`; `golden: los journals del script son iguales byte a byte`; `capa_hash: capa/capa_hash.jsonl valida como v3 y lleva el capa_hash del Generado.mqh del repo (6c846ba7…059fda)`; salida 0 |
+| r1: `Reloj.mqh` escribe `abertura` en vez de `apertura` | compila; `script: 29 OK, 1 FALLO` (`vela_h4: los datos de la apertura`); los tres journals «distinto del golden»; `validador: continua NO valida` y `rota NO valida` por los `datos` de `vela_h4`; el `capa_hash.jsonl` sigue validando (su línea es un `arranque`); salida 1 |
+| r2: `JOURNAL_VERSION` vuelve a 2 (la `v` sale de ahí: el script no puede escribir otra `v` por su cuenta, auditor, comando 5) | compila; `script: 29 OK, 1 FALLO` (`rota: una ultima linea v2 no sigue en v3` da `sigue`); los tres journals «distinto del golden»; los dos validadores, «evento 'vela_h4': no existe en v2 (desde la v3)»; `capa_hash: … es v2, no v3`; salida 1 |
+| recompilación limpia final, con su instalación, y pruebas | lo mismo que las dos primeras, con los mismos sha256 de los journals (`resultado.txt` cambia: lleva la hora de la lectura) |
+
+## Desviaciones
+
+1. **D7, decidida por el consultor:** el EA que va a la demo es el compilado del índice del último
+   commit sellado de la rama que toca `mql5/` (hoy `80b6072e`, el de F2), no el del tag vigente que
+   pide `docs/runbooks/DEMO-FTMO.md`. Lo compensa: el informe apunta ese commit y el sha256 del `.ex5`
+   instalado, y la rama de la lectura comprueba que `mql5/` en ese commit es idéntico a `mql5/` en el
+   tag `stable/F40d`. Si un commit posterior toca `mql5/` (un arreglo de la compilación de la mañana),
+   hay que recompilar y reinstalar con Aleks, y se dice.
+2. **El MQL5 de F2 está escrito sin compilar hasta la mañana**, repasado a mano (F2).
+3. **«fichero a fichero» (D4 a) precisado en el yaml** (`fichero_que_valida`, `arranque_que_manda`)
+   porque con el validador de hoy no se podía aplicar tal cual (auditor, 40), sin PARADA de fase 0:
+   va como punto 0 a la PARADA DE LA MAÑANA, antes de que exista ningún journal v3 de la demo.
+4. **`compilar.py`, algo más que «lo mínimo»:** además de aceptar la v3 y de la ayuda, los textos que
+   describen esa misma comprobación (su mensaje y la línea que imprime), que si no seguirían diciendo
+   v2 (auditor, 36). Ninguna otra línea.
+5. **La rotura «el script escribe la línea con `v` 2» va sobre `Journal.mqh`** (`JOURNAL_VERSION`), no
+   sobre el script: la `v` de cada línea sale de ese `#define` (auditor, comando 5).
+6. **El script de pruebas apunta, sin comparar, una lectura real de `iTime`** (`LECTURA|vela_h4=`), la
+   misma petición que el EA; no estaba pedido, y da la primera medida de `iTime` en el terminal.
+7. **Dos frases del runbook**, por lo medido en la fase 0 (F3).
+8. **El test de series y el del orden de D2** no estaban pedidos: fijan el «sin historia» y la lógica
+   de D2 en el texto del EA (auditor, herencia 8; y la deuda de D2, abajo).
+
+## Lo que no se pudo medir o decidir
+
+- **Todo lo de MT5, hasta la mañana:** que el MQL5 compile; que el script escriba el golden v3 byte a
+  byte; qué devuelve `iTime(_Symbol, PERIOD_H4, 0)` en el terminal, y si da 0 en la primera llamada
+  (si da 0, la primera `vela_h4` no va detrás de `sesiones` sino del primer latido, auditor, 56).
+- **Si una deriva del reloj del ordenador mueve `desfase_s`:** el journal de R6a.1 da 10800 en sus
+  131 líneas, lo que sugiere que no; si no la mueve, el filtro de «reloj del ordenador dudoso» de D4 b
+  no salta nunca (y tampoco hace falta para el instante). No medido.
+- **Qué hace el EA tras un reinicio del terminal:** R6a.1 midió quitarlo y ponerlo, no un reinicio.
+- **Copiar el journal con el EA puesto:** se mide con la primera copia de la mañana.
+- **El orden real de las líneas en el terminal** (la lógica de D2 en el EA): solo el journal de la
+  demo lo enseña; esta noche lo fija un test estático sobre el texto del EA.
+- **Cuándo se hace la lectura:** decisión del consultor, en su encargo (D9).
+- **El uso del plan al abrir y al entregar:** pendiente de Aleks.
+
+## Para la orden de cierre
+
+Lo que el cierre tiene que llevar, con sus bytes. `PROJECT_STATE.md` está en `main` en 23.983 bytes y
+en la rama, con la apertura y los recuentos, en 24.280; el tope de `test_project_state.py` es 25.000.
+
+1. **La excepción a `docs/plan/RUMBO-2026-11.md` §6**, por decisión de Aleks del 2026-12-05: otra rama
+   que no es de fidelidad, mientras la fidelidad espera al ADR de la salida C y al backtest de julio de
+   2024. Si ese material llega con la rama abierta, no se toca: la rama se termina primero. Va en el
+   registro del cierre en `docs/state/HISTORIA.md`.
+2. **`docs/plan/HOJA-DE-RUTA.md`, R6a.8** (fuera del contrato de esta rama):
+   - una **línea de Estado**, que hoy no tiene, al final de la entrada (unos 420 bytes):
+     «- **Estado:** EN MARCHA (`trabajo/rejilla-h4-servidor`, `stable/F40d-rejilla-h4-servidor`;
+     REJILLA-H4.md): el EA 1.2 con el journal v3 en la demo desde el <día y hora de Lima> (commit
+     `<sha>`, `.ex5` `<sha256>`); el criterio de la lectura, pre-registrado en
+     `docs/plan/REJILLA-H4.yaml`, y su lector, `scripts/leer_rejilla_h4.py`. La lectura, en su propia
+     rama, cuando el journal tenga la semana.»
+   - en su **«Qué es»**, «Su journal en la demo es v2: la sesión comprueba que su `capa_hash` es el
+     del repo en el tag vigente» pasa a «Su journal en la demo es v3: la sesión comprueba que su
+     `capa_hash` es el del `Generado.mqh` del commit instalado, y la rama de la lectura, que `mql5/`
+     en ese commit es el del tag `stable/F40d` (D7)» (unos +110 bytes); y «Las aperturas H4 del
+     servidor (V02 de la auditoría «cazador») se pueden derivar de la M1 del servidor que exporta F17
+     (el historial, F17-HISTORIAL.md)» necesita su matiz: usar ese historial como fuente de una medida
+     pide un ADR que enmiende ADR-0005 y ADR-0024 §4 (ADR-0099 §5; D6 de esta rama) (unos +130
+     bytes). Auditor, herencias 3 y 4.
+3. **Quién más cita lo que cambia** (buscado en `tests/`, `docs/`, la hoja y los informes): el «v2» de
+   R6a.8 lo citan solo la propia hoja (`HOJA-DE-RUTA.md:656`) y los informes cerrados de
+   `trabajo/capa-generada` (`CAPA-GENERADA.md:380`, `:732`, y su encargo), que no se corrigen; la frase
+   del runbook que cambia, solo su propio título (`DEMO-FTMO.md:297`, «la corrida, en R6a.8», que sigue
+   siendo cierto) y el encargo de esta rama; la línea de Estado de R6a.2 (`HOJA-DE-RUTA.md:591-595`,
+   «la corrida en la demo queda para R6a.8») sigue siendo cierta. Ningún test cita ninguna.
+4. **Technical Debt de `PROJECT_STATE.md`:** «El validador del journal (v1 y v2)» pasa a «(v1, v2 y
+   v3)» (+4 bytes).
+5. **Deudas que entran** (Technical Debt, unos 450 bytes en total si van las tres primeras):
+   - la lógica de D2 en el EA no tiene prueba dinámica propia: el script ejerce las funciones
+     compartidas, un test estático fija el texto del EA y el orden real solo lo enseña el journal de
+     la demo;
+   - qué hace el EA tras un reinicio de MetaTrader, sin medir;
+   - si una deriva del reloj del ordenador mueve `desfase_s`, sin medir: si no lo mueve, el filtro
+     de «reloj del ordenador dudoso» del criterio no salta nunca;
+   - (ya estaba) `scripts/` no pasa por mypy en `make check`, y los guiones de los anexos no pasan por
+     lint: el lector y el generador se pasaron a mano.
+6. **`DEMO-FTMO.md:299`** dice «Desde R6a.2 … el EA es la versión 1.1»: habla de R6a.2 y se dejó (D8,
+   «No reescribas el resto»); la sección nueva dice 1.2.
+7. **La lectura de R6a.8** es de su propia rama, con el journal de la semana; R6a.8 no queda HECHA.
+8. **El uso del plan al abrir y al entregar**, pendiente de Aleks.
+
 ## Estado
 
-EN CURSO.
+EN CURSO: la fase 0, F1, F2 y F3, hechas y commiteadas; F4 (el push a `fix/` y la CI), tras el commit que trae esta línea. Se espera la PARADA DE LA MAÑANA, con Aleks y con el diff revisado por el consultor; nada de MetaTrader se ha tocado esta noche.
