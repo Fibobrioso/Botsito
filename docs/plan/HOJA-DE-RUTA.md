@@ -653,14 +653,21 @@ porta código de Python se prueba contra los mismos casos que sus tests.
 - **Refs:** ID:ADR-0090 · ID:ADR-0027 · F:F33
 - **Qué es:** el EA de R6a.1 escribe en el journal de la demo la hora de apertura de las velas H4
   (`iTime`), para medir `anclaje_h4` contra la rejilla real del servidor (ADR-0027 §4; ADR-0090 §2).
-  Su journal en la demo es v2: la sesión comprueba que su `capa_hash` es el del repo en el tag
-  vigente (procedimiento en `docs/runbooks/DEMO-FTMO.md`). Las aperturas H4 del servidor (V02 de la
-  auditoría «cazador») se pueden derivar de la M1 del servidor que exporta F17 (el historial,
-  F17-HISTORIAL.md).
+  Su journal en la demo es v3: la sesión comprueba que su `capa_hash` es el del `Generado.mqh` del
+  commit instalado, y la rama de la lectura, que `mql5/` en ese commit es el del tag
+  `stable/F40d-rejilla-h4-servidor` (D7 de `trabajo/rejilla-h4-servidor`; procedimiento en
+  `docs/runbooks/DEMO-FTMO.md`). Las aperturas H4 del servidor (V02 de la auditoría «cazador») se
+  pueden derivar de la M1 del servidor que exporta F17 (el historial, F17-HISTORIAL.md), pero usar ese
+  historial como fuente de una medida pide un ADR que enmiende ADR-0005 y ADR-0024 §4 (ADR-0099 §5).
 - **Depende de:** R6a.1 y R6a.2.
 - **Quién:** la sesión, con el encargo del consultor; Aleks pone el EA en la demo.
 - **Hecho cuando:** el journal trae las aperturas H4 de una semana con un cambio de día y caen a las
   17:00 de Nueva York, o se abre una ambigüedad.
+- **Estado:** EN MARCHA (`trabajo/rejilla-h4-servidor`, `stable/F40d-rejilla-h4-servidor`;
+  REJILLA-H4.md): el EA 1.2 con el journal v3 en la demo desde el 2026-12-06 a las 09:37:49 de Lima
+  (commit `80b6072e`, `.ex5` `5ee3c8764a6da03159575946740327e342f7003b1e901c1d9584f3c96ad6c3a5`); el
+  criterio de la lectura, pre-registrado en `docs/plan/REJILLA-H4.yaml`, y su lector,
+  `scripts/leer_rejilla_h4.py`. La lectura, en su propia rama, cuando el journal tenga la semana.
 
 ## R6 · Plataforma
 

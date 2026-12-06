@@ -25282,3 +25282,98 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 97 (2026-12-05).
+
+# Registro de cierre · `trabajo/rejilla-h4-servidor` (2026-12-06)
+
+- Orden de cierre de Aleks del 2026-12-06, junto a la revisión del consultor (sobre `9f8c87ca`, leída
+  en `fix/rejilla-h4-servidor`), pegada en la conversación de la sesión y copiada al final del
+  encargo; Aleks tecleó después `/cerrar-rama trabajo/rejilla-h4-servidor` en su línea. Antes del
+  cierre, el consultor pidió un commit más en la rama (`89e71802`, paso 1 de su mensaje). La rama
+  tenía 9 commits sobre `main` (`4d759ccb`), de `23e0f282` a `89e71802`. No hizo falta un commit para
+  la fila de HOLDOUT del cierre: las del 2026-12-06 ya estaban en la rama. Con este, 10 commits.
+- Tag: `stable/F40d-rejilla-h4-servidor`. El merge es
+  `git rev-parse "stable/F40d-rejilla-h4-servidor^{commit}"` (su sha queda en `Last Stable Commit`).
+- **La excepción al reparto**: otra rama seguida que no es de fidelidad (tras
+  `trabajo/xdist-make-check`, `trabajo/validar-en-lote` y `trabajo/limpieza-tests-ci`, con
+  `trabajo/f17-corrida-historial` entre medias), excepción al reparto de `docs/plan/RUMBO-2026-11.md`
+  §6 por decisión de Aleks del 2026-12-05, mientras la fidelidad espera al ADR de la salida C y al
+  backtest de julio de 2024.
+- **Lo hecho** (R6a.8, sin dejarla HECHA; REJILLA-H4.md):
+  - la fase 0, con la lista «0.0 · Afirmaciones del consultor»: trece afirmaciones, ninguna FALSA,
+    cuatro con MATIZ (3, 9, 10 y 13);
+  - F1, el criterio de la lectura pre-registrado en `docs/plan/REJILLA-H4.yaml` (sha256
+    `6a8d1115…`, fijado por `tests/unit/test_rejilla_h4_criterio.py`), con la precisión de «fichero a
+    fichero» (`fichero_que_valida`, `arranque_que_manda`) aprobada en la respuesta a la PARADA DE LA
+    MAÑANA, punto 0;
+  - F2, el journal v3 (el v2 más `vela_h4` con su `apertura`): el EA 1.2, `Reloj.mqh`,
+    `JOURNAL_VERSION 3`, el script de pruebas 1.20 (30 checks), `journal.py` con la v3 y
+    `sigue_de_fuera`, `compilar.py` (la versión de la comprobación aparte y sus textos, aceptado), el
+    golden v3 con su generador en los anexos, `mql5/JOURNAL.md` con la cita de `iTime`, y los tests
+    (el de series y el del orden de D2, sobre el texto del EA);
+  - F3, el lector `scripts/leer_rejilla_h4.py` con sus tests (journals sintéticos; no se ejecutó
+    sobre la demo), su entrada en `scripts/README.md` y la sección «La corrida de R6a.8» de
+    `docs/runbooks/DEMO-FTMO.md`;
+  - la PARADA DE LA MAÑANA (2026-12-06, de 09:17 a 09:25 de Lima, con «!» de Aleks y MetaTrader
+    cerrado): la compilación, las pruebas, las dos roturas (r1 `abertura`, r2 `JOURNAL_VERSION 2`, las
+    dos con 29 OK y 1 FALLO, el previsto) y la recompilación final, todo como se predijo; las salidas
+    con sus sha256 en `docs/validation/anexos/REJILLA-H4/corridas.txt`.
+- **Lo instalado en la demo (D7)**: el compilado del índice de `80b6072e` (el último commit que toca
+  `mql5/`), `Botsito.ex5` sha256
+  `5ee3c8764a6da03159575946740327e342f7003b1e901c1d9584f3c96ad6c3a5`, puesto el 2026-12-06 a las
+  09:37:49 de Lima en un segundo gráfico de EURUSD (H1), con el grabador de F17 relanzado antes en el
+  suyo. La primera copia de su journal (`data\rejilla_h4\`, 09:46, con el EA puesto) validó como v3:
+  `arranque` con `cadena_anterior` `ninguna` y `version_ea` 1.2, el `capa_hash` de `Generado.mqh`, y
+  la `vela_h4` detrás de `sesiones`. **Los dos builds**: las pruebas corrieron en el 6230 y el EA
+  corre en el 6380, tras un LiveUpdate de las 09:35. Decisión del consultor (revisión, a): las pruebas
+  del script no se repiten ahora (obligaría a cerrar MetaTrader y a meter en la semana un reinicio
+  del terminal sin medir; lo que protegen lo enseña el journal real en el 6380); queda sin ver en el
+  6380 que el script escriba el golden byte a byte, y se repiten en la primera ocasión en que
+  MetaTrader tenga que cerrarse por otro motivo, con el mismo `.ex5` y el golden v3, apuntando el
+  build: va al encargo de la rama de la lectura.
+- **CI** (de Linux, por `fix/rejilla-h4-servidor`); en todos, el único fallo es el aceptado
+  (`test_state_check_ok_on_real_repo`, por el nombre `fix/`):
+  - run 47614323532 sobre `a23bc5af`: «1 failed, 3882 passed, 103 skipped»;
+  - run 47665427955 sobre `f65408da`: «1 failed, 3882 passed, 103 skipped»;
+  - run 47672409517 sobre `9f8c87ca`: «1 failed, 3882 passed, 103 skipped»;
+  - run 47676031750 sobre `89e71802`: «1 failed, 3882 passed, 103 skipped».
+- **Revisor** (una pasada, sobre `f65408da`; pegado en REJILLA-H4.md con lo hecho por hallazgo): 0
+  bloquea, 4 importa y 8 menor (eje (a) 0, 3 y 5; eje (b) 0, 1 y 2), todo arreglado o declarado en
+  `9f8c87ca`. Los de código, a1 (el test de series no miraba las 39 funciones de indicadores) y a2 (el
+  del orden de D2 dejaba pasar la llamada dentro del bloque del cambio de día), en `tests/`, vistos
+  rojos antes del arreglo y sin tocar `mql5/`.
+- **La revisión del consultor**: se cierra. Un commit más antes del cierre (`89e71802`) con sus dos
+  decisiones: la a) del build, arriba; y la b), las deudas como una sola línea de Technical Debt.
+- **El uso del plan** (dato de Aleks): al abrir, semana 3 %, sesión 2 %, Fable 5 % (captura de las
+  20:29 del 2026-12-05); al entregar, semana 18 %, sesión 38 %, Fable 24 % (captura de las 10:54 del
+  2026-12-06).
+- **Next Action:** no cambia. **Hoja de ruta**, R6a.8, como lo propone el informe en «Para la orden de
+  cierre», 2, aprobado por el consultor: su línea de Estado nueva (EN MARCHA, desde el 2026-12-06 a las
+  09:37:49, con el commit y el sha256), su «Qué es» en v3 con la comprobación de D7, y el matiz de la
+  M1 de F17 (ADR-0099 §5).
+- **PROJECT_STATE, Technical Debt**, por la orden del consultor: «El validador del journal (v1 y v2)»
+  pasa a «(v1, v2 y v3)», y entra la línea del EA v3 de R6a.8 (decisión b). 24.542 bytes en este
+  commit (24.280 + 262), por debajo de los 24.700 que fija la orden.
+- **Lo que queda para la rama de la lectura** («Para la orden de cierre», 10 y 13 del informe):
+  `mql5/JOURNAL.md:118-119` («copiarlos con el EA puesto no está medido») y `:130` («nunca
+  delante», con su caso de borde) quedan viejos a propósito: cualquier cambio en `mql5/` rompería la
+  comprobación de D7; los corrige esa rama después de comprobarla.
+- **Commits de la rama** (10):
+  - `23e0f282` la apertura (encargo, contrato, Archivo 98 y la fila de HOLDOUT del 2026-12-05);
+  - `9037655a` la fase 0 (la 0.0, los datos, el auditor y la línea base);
+  - `9f6f3f20` F1, el criterio de la lectura pre-registrado;
+  - `80b6072e` F2, el journal v3 con `vela_h4` (EA 1.2, lector y golden v3): el instalado en la demo;
+  - `8a1ff409` F3, el lector de la rejilla, su entrada y el runbook de la corrida v3;
+  - `a23bc5af` el informe de la noche (la PARADA DE LA MAÑANA preparada) y la fila de HOLDOUT del
+    2026-12-06;
+  - `f65408da` la PARADA DE LA MAÑANA hecha (anexos de MT5, el EA en la demo y la primera copia);
+  - `9f8c87ca` los hallazgos del revisor; lista para revisión;
+  - `89e71802` la revisión del consultor y sus dos decisiones (paso 1);
+  - y este, `chore(cierre)`: sale el contrato; entran este registro, la fila de ERRORES-RECURRENTES,
+    la deuda de PROJECT_STATE y la entrada de la hoja de ruta.
+- **Filas de HOLDOUT-EXPOSICIONES de la rama** (cinco): del 2026-12-05, la de los `make check` del
+  día (escrita a las 21:04, antes del primero; cada `make check` calienta con el M1 de marzo y de
+  junio, por recuento) y la de dos lecturas de la fase 0 (`casos_reservados` contado sin claves y
+  `journal.py` sobre el journal ya congelado de R6a.1; hechas entre las 21:35 y las 21:50 y escritas
+  después, a las 21:55); del 2026-12-06, la de los `make check` del día (00:17), la de la primera copia
+  del journal v3 de la demo (09:48: un journal de la cuenta demo, no material del trader) y la del
+  revisor (escrita a las 10:43; `casos_reservados` con solo recuentos): ninguna exposición.
