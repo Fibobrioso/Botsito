@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/rejilla-h4-servidor
 
 ## Current Feature
-Ninguna abierta: trabajo/limpieza-tests-ci cerrada en main (stable/F40c-limpieza-tests-ci). Lo siguiente, en la Next Action (F).
+trabajo/rejilla-h4-servidor EN CURSO (R6a.8; excepción a RUMBO-2026-11.md §6 por decisión de Aleks del 2026-12-05): el EA de la capa escribe en el journal v3 de la demo la apertura de cada vela H4 del servidor, con el criterio de su lectura escrito antes y su lector probado; la lectura, en su propia rama. Encargo docs/encargos/trabajo-rejilla-h4-servidor.md; informe docs/validation/REJILLA-H4.md.
 
 ## Stable Main State
 7102a7e6 · merge de `trabajo/limpieza-tests-ci` (tag `stable/F40c-limpieza-tests-ci`), sobre `stable/F40b-validar-en-lote` (a39c4396). Informe docs/validation/LIMPIEZA-TESTS-CI.md; el registro del cierre, al final de HISTORIA.
@@ -16,7 +16,7 @@ Ninguna abierta: trabajo/limpieza-tests-ci cerrada en main (stable/F40c-limpieza
 7102a7e6 · merge trabajo/limpieza-tests-ci: el test intermitente sin azar, el paso de ffmpeg de la CI con límite y reintentos, los tests sensibles al reloj y los README y HANDOFF al día · tag stable/F40c-limpieza-tests-ci
 
 ## Tests Currently Passing
-2317 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2352 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 
@@ -75,7 +75,8 @@ Candidatas a ambiguedad sin abrir (de «Open Questions», tal cual):
 Una linea por deuda ABIERTA; texto entero y criterio de salida: `docs/state/README.md`.
 - El texto de julio provisional cita a T, que ya no existe; se reescribe cuando el ADR de la salida C de ADR-0098 decida S-14 (VAD-JULIO.md; entera en HISTORIA, Technical Debt ACORTADA).
 - Hoy un mes no puede salir de `knowledge/cases/meses_reservados.yaml` (holdout.py lo niega sin excepción) … (CUARENTENA-POR-CONDICION-2.md, respuesta del consultor a la PARADA de la fase 0, punto 2; entera en HISTORIA, Technical Debt ACORTADA)
-- El validador del journal (v1 y v2) vive en `botsito.mql5bridge`, que `engine` no puede importar (import-linter): cuando F23 lo necesite, el esquema baja a una capa que `engine` vea, en su rama y tocando pyproject.toml (EA-CONEXION.md, respuesta a la PARADA, punto 4).
+- El validador del journal (v1, v2 y v3) vive en `botsito.mql5bridge`, que `engine` no puede importar (import-linter): cuando F23 lo necesite, el esquema baja a una capa que `engine` vea, en su rama y tocando pyproject.toml (EA-CONEXION.md, respuesta a la PARADA, punto 4).
+- El EA v3 de R6a.8: la lógica de cuándo escribe vela_h4 no tiene prueba dinámica propia, y no está medido qué hace tras un reinicio de MetaTrader ni si una deriva del reloj del ordenador mueve desfase_s (REJILLA-H4.md, «Para la orden de cierre», 5).
 - La guardia niega a un guion nuevo dos falsos positivos, que lanza Aleks con «!» … (CAPA-GENERADA.md, «La guardia»; entera en HISTORIA, Technical Debt ACORTADA)
 - El bróker simulado reserva margen por cada pendiente stop viva y comprueba el margen al colocarla (ADR-0081 §4) … (DEMO-EJECUCIONES-2-3.md §0.f; entera en HISTORIA, Technical Debt ACORTADA)
 - Los docstrings de `scripts/viabilidad_trader.py:11` («5 USD por lote en cada lado») y `scripts/viabilidad_comision.py:45` («10 (perfil)») … (DEMO-EJECUCIONES-2-3.md §3.1; entera en HISTORIA, Technical Debt ACORTADA)
@@ -169,8 +170,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 97 (2026-12-05).
+— ninguna desde el Archivo 98 (2026-12-05).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 97 (2026-12-05).
+— ninguna desde el Archivo 98 (2026-12-05).

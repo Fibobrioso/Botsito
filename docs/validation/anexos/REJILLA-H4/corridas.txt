@@ -1,0 +1,94 @@
+Salidas de compilar.py en la PARADA DE LA MAÑANA de trabajo/rejilla-h4-servidor (2026-12-06, de
+09:17 a 09:25 de Lima), copiadas tal cual del terminal de Aleks, que las lanzo con «!» desde la raiz
+del repositorio, con MetaTrader cerrado y en este orden. Lo compilado es la copia del indice de git,
+igual a HEAD (a23bc5af) en mql5/: el ultimo commit que toca mql5/ es 80b6072e (F2).
+Comun a todas: --metaeditor "C:/Program Files/MetaTrader 5/MetaEditor64.exe",
+--terminal "C:/Program Files/MetaTrader 5/terminal64.exe",
+--datos / --instalar "C:/Users/USER/AppData/Roaming/MetaQuotes/Terminal/D0E8209F77C8CF37AD8BF550E51FF075",
+--simbolo EURUSD, --golden tests/golden/journal_v3, --repo .
+En r1 y r2 las pruebas salieron con codigo 1 y su salida llego por stderr; en las otras, por stdout.
+
+== 1. compilar --salida docs/validation/anexos/REJILLA-H4/compilacion --instalar ... mql5/Experts/Botsito.mq5 mql5/Scripts/BotsitoPruebasCapa.mq5
+
+mql5/Experts/Botsito.mq5: PASA (0 errores, 0 avisos)
+  instalado en C:\Users\USER\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Experts\Botsito\Botsito.ex5
+mql5/Scripts/BotsitoPruebasCapa.mq5: PASA (0 errores, 0 avisos)
+  instalado en C:\Users\USER\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Scripts\Botsito\BotsitoPruebasCapa.ex5
+
+== 2. pruebas --salida docs/validation/anexos/REJILLA-H4/pruebas
+
+script: 30 OK, 0 FALLO (salida del terminal 3)
+validador: continua valida
+validador: rota valida
+golden: los journals del script son iguales byte a byte
+capa_hash: capa/capa_hash.jsonl valida como v3 y lleva el capa_hash del Generado.mqh del repo (6c846ba79456a1457e2b9e3b93cf56c0df140030730617fdee29cbe1ad059fda)
+sha256 821b28252ed8129ea6172ac498a2df91cc24d1d2fb4c4ecffdfe30f2fd138252 capa/capa_hash.jsonl
+sha256 e50576ac79a1cd3401ca77f61dc0b79daf9236ad35a3a917abc475e757b8d62e continua/journal_20261026.jsonl
+sha256 366a3b13ba37554e29e26a17f27948f2c435d43e79226a8d7991d3b07962b423 continua/journal_20261027.jsonl
+sha256 8e32b3451349164303a7c18c846aec9994a057283fa2a94e64eecdd7500800db resultado.txt
+sha256 52ebc0a6979b344b536ee24a4342091c07b610574fad6ca493a4582b639c9d77 rota/journal_20261027.jsonl
+sha256 e186536af36596fcd5f2f06a4b3788fb7e07f2169dbcc61fe89e1c1e02375939 rota/journal_20261028.jsonl
+
+== r1. compilar --salida docs/validation/anexos/REJILLA-H4/roturas/r1 --etiqueta r1 --instalar ... --sustituir "mql5/Include/Botsito/Capa/Reloj.mqh" 'JPar("apertura"' 'JPar("abertura"' "mql5/Scripts/BotsitoPruebasCapa.mq5" ; pruebas --salida docs/validation/anexos/REJILLA-H4/roturas/r1
+
+mql5/Scripts/BotsitoPruebasCapa.mq5: PASA (0 errores, 0 avisos)
+  instalado en C:\Users\USER\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Scripts\Botsito\BotsitoPruebasCapa.ex5
+script: 29 OK, 1 FALLO (salida del terminal 3)
+golden: continua/journal_20261026.jsonl: distinto del golden
+golden: continua/journal_20261027.jsonl: distinto del golden
+golden: rota/journal_20261028.jsonl: distinto del golden
+validador: continua NO valida: journal_20261026.jsonl:6: los datos de vela_h4 no son ['apertura']
+validador: rota NO valida: journal_20261028.jsonl:4: los datos de vela_h4 no son ['apertura']
+capa_hash: capa/capa_hash.jsonl valida como v3 y lleva el capa_hash del Generado.mqh del repo (6c846ba79456a1457e2b9e3b93cf56c0df140030730617fdee29cbe1ad059fda)
+sha256 9fab9eb8df18b465d13bb0acb6d9128adbf44a62e8b7cc433e00f9768a8123b5 BotsitoPruebasCapa-r1.log
+sha256 821b28252ed8129ea6172ac498a2df91cc24d1d2fb4c4ecffdfe30f2fd138252 capa/capa_hash.jsonl
+sha256 e6b94bcc8f2a72d83151e89dec1766e70bab5fca29bb4d362401328fcbb73d99 continua/journal_20261026.jsonl
+sha256 28fd77572552b0973e7c63af8f279c1b63a02488157501ce101c002a45bd3874 continua/journal_20261027.jsonl
+sha256 843d3fb74513b36139696a196f9bb4e07b5febe3cae53542cda574328f6b50fe resultado.txt
+sha256 52ebc0a6979b344b536ee24a4342091c07b610574fad6ca493a4582b639c9d77 rota/journal_20261027.jsonl
+sha256 7c1b34b3817aad9fcf2deec4f4c5ce3640eafde9558693ef26d49ecbaf6315ba rota/journal_20261028.jsonl
+
+== r2. compilar --salida docs/validation/anexos/REJILLA-H4/roturas/r2 --etiqueta r2 --instalar ... --sustituir "mql5/Include/Botsito/Capa/Journal.mqh" '#define JOURNAL_VERSION 3' '#define JOURNAL_VERSION 2' "mql5/Scripts/BotsitoPruebasCapa.mq5" ; pruebas --salida docs/validation/anexos/REJILLA-H4/roturas/r2
+
+mql5/Scripts/BotsitoPruebasCapa.mq5: PASA (0 errores, 0 avisos)
+  instalado en C:\Users\USER\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Scripts\Botsito\BotsitoPruebasCapa.ex5
+script: 29 OK, 1 FALLO (salida del terminal 3)
+golden: continua/journal_20261026.jsonl: distinto del golden
+golden: continua/journal_20261027.jsonl: distinto del golden
+golden: rota/journal_20261028.jsonl: distinto del golden
+validador: continua NO valida: journal_20261026.jsonl:6: evento 'vela_h4': no existe en v2 (desde la v3)
+validador: rota NO valida: journal_20261028.jsonl:4: evento 'vela_h4': no existe en v2 (desde la v3)
+capa_hash: capa/capa_hash.jsonl:1: es v2, no v3
+sha256 98e2cf77233fab307527409121fc98833a85c3fa82abb4567f934f291dfb492f BotsitoPruebasCapa-r2.log
+sha256 a0aa955ded73e8b09b5b8c414a4ae4315e1a19db863672e9446c874677e77c9f capa/capa_hash.jsonl
+sha256 733c8b3dade8723cbe92cda3f810e385751f11b6b956a7deae1556ef64fc8d01 continua/journal_20261026.jsonl
+sha256 de2040c46c214b95bde7873d4b821450595de4c0afea9c099f11e49ae10dcc4e continua/journal_20261027.jsonl
+sha256 906e5a7aa8697314a907089b42de8f7f8c77c971068d1bed7e5f4e995a241c8b resultado.txt
+sha256 088f2abb5b60bb386f3ec5c1f0332c961cf64b735eb0520f9f25d43922075718 rota/journal_20261027.jsonl
+sha256 e16e2c68d2ffd7318c861796b87a4e031e009ae3eedfef28fbc1fad973746e61 rota/journal_20261028.jsonl
+
+== final. compilar --salida docs/validation/anexos/REJILLA-H4/compilacion --etiqueta final --instalar ... mql5/Experts/Botsito.mq5 mql5/Scripts/BotsitoPruebasCapa.mq5
+
+mql5/Experts/Botsito.mq5: PASA (0 errores, 0 avisos)
+  instalado en C:\Users\USER\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Experts\Botsito\Botsito.ex5
+mql5/Scripts/BotsitoPruebasCapa.mq5: PASA (0 errores, 0 avisos)
+  instalado en C:\Users\USER\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Scripts\Botsito\BotsitoPruebasCapa.ex5
+
+== final. pruebas --salida docs/validation/anexos/REJILLA-H4/pruebas-final
+
+script: 30 OK, 0 FALLO (salida del terminal 3)
+validador: continua valida
+validador: rota valida
+golden: los journals del script son iguales byte a byte
+capa_hash: capa/capa_hash.jsonl valida como v3 y lleva el capa_hash del Generado.mqh del repo (6c846ba79456a1457e2b9e3b93cf56c0df140030730617fdee29cbe1ad059fda)
+sha256 821b28252ed8129ea6172ac498a2df91cc24d1d2fb4c4ecffdfe30f2fd138252 capa/capa_hash.jsonl
+sha256 e50576ac79a1cd3401ca77f61dc0b79daf9236ad35a3a917abc475e757b8d62e continua/journal_20261026.jsonl
+sha256 366a3b13ba37554e29e26a17f27948f2c435d43e79226a8d7991d3b07962b423 continua/journal_20261027.jsonl
+sha256 dddfa95419a607c5009cc52debedf66bf3b16fd66f690796a228b0d3bfe6121d resultado.txt
+sha256 52ebc0a6979b344b536ee24a4342091c07b610574fad6ca493a4582b639c9d77 rota/journal_20261027.jsonl
+sha256 e186536af36596fcd5f2f06a4b3788fb7e07f2169dbcc61fe89e1c1e02375939 rota/journal_20261028.jsonl
+
+== El .ex5 instalado tras la compilacion final (sha256sum, calculado por la sesion a las 09:26)
+
+5ee3c8764a6da03159575946740327e342f7003b1e901c1d9584f3c96ad6c3a5  ...\MQL5\Experts\Botsito\Botsito.ex5
+b566226699dfa87c868cb60ced99ba38b94588dbc6cd525e55e7edd3d512da19  ...\MQL5\Scripts\Botsito\BotsitoPruebasCapa.ex5

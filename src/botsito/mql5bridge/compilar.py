@@ -26,11 +26,12 @@ Code no ejecuta `python -m` de un modulo que no sea pytest):
         tools/mql5/<Herramienta>.mq5...
     uv run python src/botsito/mql5bridge/compilar.py pruebas --terminal <exe>
         --datos <carpeta de datos del terminal> --simbolo <simbolo del grafico>
-        --golden <tests/golden/journal_v2> --salida <carpeta de anexos> --repo <raiz>
+        --golden <tests/golden/journal_v3> --salida <carpeta de anexos> --repo <raiz>
 
-`pruebas` compara con el golden, valida cada cadena, y (R6a.2) valida como v2 el journal aparte
-`capa/capa_hash.jsonl`, que tiene que llevar el capa_hash del Generado.mqh del indice; al final
-da el sha256 de cada fichero de la salida.
+`pruebas` compara con el golden, valida cada cadena, y (R6a.2) valida en la version que escribe hoy
+el script (`VERSION_DEL_SCRIPT`: la v3 desde R6a.8) el journal aparte `capa/capa_hash.jsonl`, que
+tiene que llevar el capa_hash del Generado.mqh del indice; al final da el sha256 de cada fichero de
+la salida.
 
 `--sustituir` cambia un texto, que tiene que aparecer exactamente una vez, en la copia exportada
 antes de compilar: es como se rompen a proposito las pruebas dinamicas sin tocar el repo.
@@ -54,9 +55,12 @@ from botsito.mql5bridge.journal import JournalError, leer
 
 CARPETA_PRUEBAS = ("Botsito", "pruebas")
 # R6a.2 (respuesta del consultor a la PARADA, punto 6): el script de pruebas escribe aparte, FUERA
-# de --golden, un journal v2 con el CAPA_HASH real de Generado.mqh; `pruebas` lo valida y compara su
+# de --golden, un journal con el CAPA_HASH real de Generado.mqh; `pruebas` lo valida y compara su
 # capa_hash con el recalculado desde el Generado.mqh del indice (lo que se compilo).
 FICHERO_CAPA = Path("capa") / "capa_hash.jsonl"
+# La version del journal que escribe hoy el script de pruebas, y la unica que acepta esa
+# comprobacion: la v2 en R6a.2; la v3 desde R6a.8 (D3 de trabajo/rejilla-h4-servidor).
+VERSION_DEL_SCRIPT = 3
 SCRIPT_PRUEBAS = "Botsito\\BotsitoPruebasCapa"
 _RESULT = re.compile(r"Result:\s+(\d+)\s+errors?,\s+(\d+)\s+warnings?")
 
@@ -255,8 +259,9 @@ def comparar_con_golden(salida: Path, golden: Path) -> list[str]:
 
 
 def comprobar_capa_hash(salida: Path, generado: bytes) -> list[str]:
-    """El journal de `FICHERO_CAPA` que dejo el script: valida como v2 y cada linea lleva el
-    capa_hash recalculado desde `generado` (los bytes de Generado.mqh). Los problemas, o []."""
+    """El journal de `FICHERO_CAPA` que dejo el script: valida en `VERSION_DEL_SCRIPT` y cada linea
+    lleva el capa_hash recalculado desde `generado` (los bytes de Generado.mqh). Los problemas, o
+    []."""
     f = salida / FICHERO_CAPA
     if not f.is_file():
         return [f"{FICHERO_CAPA.as_posix()}: el script no lo escribio"]
@@ -272,8 +277,11 @@ def comprobar_capa_hash(salida: Path, generado: bytes) -> list[str]:
     if not lineas:
         problemas.append(f"{FICHERO_CAPA.as_posix()}: sin lineas")
     for x in lineas:
-        if x.objeto["v"] != 2:
-            problemas.append(f"{FICHERO_CAPA.as_posix()}:{x.numero}: es v{x.objeto['v']}, no v2")
+        if x.objeto["v"] != VERSION_DEL_SCRIPT:
+            problemas.append(
+                f"{FICHERO_CAPA.as_posix()}:{x.numero}: es v{x.objeto['v']}, "
+                f"no v{VERSION_DEL_SCRIPT}"
+            )
         elif x.objeto["capa_hash"] != esperado:
             problemas.append(
                 f"{FICHERO_CAPA.as_posix()}:{x.numero}: capa_hash {x.objeto['capa_hash']} no es el "
@@ -387,8 +395,8 @@ def _pruebas(a: argparse.Namespace) -> int:
         print(f"capa_hash: {problema}")
     if not capa:
         print(
-            f"capa_hash: {FICHERO_CAPA.as_posix()} valida como v2 y lleva el capa_hash del "
-            f"Generado.mqh del repo ({capa_hash(generado_del_indice(a.repo))})"
+            f"capa_hash: {FICHERO_CAPA.as_posix()} valida como v{VERSION_DEL_SCRIPT} y lleva el "
+            f"capa_hash del Generado.mqh del repo ({capa_hash(generado_del_indice(a.repo))})"
         )
     for f in sorted(p for p in a.salida.rglob("*") if p.is_file()):
         print(

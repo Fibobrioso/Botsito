@@ -100,5 +100,16 @@ Operaciones puntuales sin logica de negocio (llaman al paquete botsito o a git).
   `tests/unit/test_manifiestos_f17_ordenes.py` (la CLI no lo llama). Importa `RelojServidor` de
   `leer_historial_f17.py` sin editarlo; imprime puntos y recuentos, sin precios. Runbook:
   `docs/runbooks/F17-ORDENES.md`.
+- `leer_rejilla_h4.py`: R6a.8 (ADR-0027 §4 con su recuadro de ADR-0090 §2; rama
+  `trabajo/rejilla-h4-servidor`): lee las lineas `vela_h4` de los journals v3 de la demo
+  (`mql5/JOURNAL.md`) y dice si sus aperturas casan con la rejilla H4 del repo, con el criterio
+  pre-registrado de `docs/plan/REJILLA-H4.yaml`: valida cada fichero con
+  `botsito.mql5bridge.journal`, pasa cada apertura a UTC con su `desfase_s`, construye la rejilla
+  desde `anclaje_h4` con los limites de `botsito.data.agregacion` y da CASA, NO CASA o
+  INSUFICIENTE; el reloj del registro, al lado como dato, con el `RelojServidor` de
+  `leer_historial_f17.py`, sin editarlo. `--commit` es el del EA instalado en la demo, de cuyo
+  `Generado.mqh` sale el `capa_hash` que cuenta. Ninguna cifra de negocio dentro, ningun precio. En
+  su rama solo lo ejercen sus tests (`tests/unit/test_leer_rejilla_h4.py`, con journals
+  sinteticos); la lectura de la demo va en su propia rama. Runbook: `docs/runbooks/DEMO-FTMO.md`.
 - Futuro: exportacion de FXReplay (F26). La transcripcion de un video es un comando del
   paquete (`botsito corpus transcribe`, F04), no un script.

@@ -604,3 +604,282 @@ def test_la_capa_es_utf8_sin_bom_y_lf() -> None:
     for nombre in LA_CAPA:
         b = (RAIZ / nombre).read_bytes()
         assert not b.startswith(b"\xef\xbb\xbf") and b"\r" not in b, nombre
+
+
+# --- R6a.8: la vela H4 en curso, y ninguna historia (trabajo/rejilla-h4-servidor) ----------------
+
+# El grupo «Timeseries and Indicators Access» de la documentacion oficial de MQL5
+# (<https://www.mql5.com/en/docs/series>, leida el 2026-12-05: las 32 de su tabla, en su orden).
+FUNCIONES_DE_SERIES = (
+    "SeriesInfoInteger",
+    "Bars",
+    "BarsCalculated",
+    "IndicatorCreate",
+    "IndicatorParameters",
+    "IndicatorRelease",
+    "CopyBuffer",
+    "CopyRates",
+    "CopySeries",
+    "CopyTime",
+    "CopyOpen",
+    "CopyHigh",
+    "CopyLow",
+    "CopyClose",
+    "CopyTickVolume",
+    "CopyRealVolume",
+    "CopySpread",
+    "CopyTicks",
+    "CopyTicksRange",
+    "iBars",
+    "iBarShift",
+    "iClose",
+    "iHigh",
+    "iHighest",
+    "iLow",
+    "iLowest",
+    "iOpen",
+    "iTime",
+    "iTickVolume",
+    "iRealVolume",
+    "iVolume",
+    "iSpread",
+)
+# El grupo «Technical Indicators» (<https://www.mql5.com/en/docs/indicators>, leida el 2026-12-06:
+# las 39 de su tabla, en su orden). Cada una crea un indicador sobre una serie y carga su historia
+# (revisor de R6a.8, a1). IndicatorCreate, el camino universal, ya esta en la lista de arriba.
+FUNCIONES_DE_INDICADORES = (
+    "iAC",
+    "iAD",
+    "iADX",
+    "iADXWilder",
+    "iAlligator",
+    "iAMA",
+    "iAO",
+    "iATR",
+    "iBearsPower",
+    "iBands",
+    "iBullsPower",
+    "iCCI",
+    "iChaikin",
+    "iCustom",
+    "iDEMA",
+    "iDeMarker",
+    "iEnvelopes",
+    "iForce",
+    "iFractals",
+    "iFrAMA",
+    "iGator",
+    "iIchimoku",
+    "iBWMFI",
+    "iMomentum",
+    "iMFI",
+    "iMA",
+    "iOsMA",
+    "iMACD",
+    "iOBV",
+    "iSAR",
+    "iRSI",
+    "iRVI",
+    "iStdDev",
+    "iStochastic",
+    "iTEMA",
+    "iTriX",
+    "iWPR",
+    "iVIDyA",
+    "iVolumes",
+)
+# La unica peticion de series que la capa puede hacer (D2 del encargo de R6a.8): la hora de apertura
+# de la vela H4 EN CURSO del simbolo del grafico. Indice 0: ninguna vela anterior, ninguna historia.
+SERIE_PERMITIDA = "iTime(_Symbol,PERIOD_H4,0)"
+SCRIPT = "mql5/Scripts/BotsitoPruebasCapa.mq5"
+
+
+def peticiones_de_series(src: str) -> list[str]:
+    """Cada llamada de `src` a una funcion de series o de indicadores, con sus argumentos y sin
+    espacios. Una funcion aparte de `llamadas_de_trading`, que importan otros tests (herencia 2 del
+    auditor de R6a.8)."""
+    codigo = re.sub(r"\s+", "", sin_textos(sin_comentarios(src)))
+    salida = []
+    nombres = FUNCIONES_DE_SERIES + FUNCIONES_DE_INDICADORES
+    for m in re.finditer(r"(?<![\w.])(" + "|".join(nombres) + r")\(", codigo):
+        nivel, j = 0, m.end() - 1
+        for j in range(m.end() - 1, len(codigo)):
+            nivel += {"(": 1, ")": -1}.get(codigo[j], 0)
+            if nivel == 0:
+                break
+        salida.append(codigo[m.start() : j + 1])
+    return salida
+
+
+def series_no_permitidas(src: str) -> list[str]:
+    return [p for p in peticiones_de_series(src) if p != SERIE_PERMITIDA]
+
+
+def test_la_lista_de_series_es_la_de_la_documentacion() -> None:
+    assert len(FUNCIONES_DE_SERIES) == len(set(FUNCIONES_DE_SERIES)) == 32
+    assert len(FUNCIONES_DE_INDICADORES) == len(set(FUNCIONES_DE_INDICADORES)) == 39
+    assert not set(FUNCIONES_DE_SERIES) & set(FUNCIONES_DE_INDICADORES)
+
+
+def test_las_series_en_los_dos_sentidos() -> None:
+    assert series_no_permitidas("datetime a = iTime(_Symbol, PERIOD_H4, 0);") == []
+    assert series_no_permitidas("datetime a = iTime( _Symbol ,PERIOD_H4 , 0 );") == []
+    for malo in (
+        "datetime a = iTime(_Symbol, PERIOD_H4, 1);",
+        "datetime a = iTime(_Symbol, PERIOD_D1, 0);",
+        'datetime a = iTime("EURUSD", PERIOD_H4, 0);',
+        "datetime a = iTime(NULL, 0, 0);",
+        "int n = CopyRates(_Symbol, PERIOD_M1, 0, 100, r);",
+        "int n = CopyTime(_Symbol, PERIOD_H4, 0, 1, t);",
+        "int n = Bars(_Symbol, PERIOD_H4);",
+        "double c = iClose(_Symbol, PERIOD_H4, 0);",
+        "int n = CopyTicksRange(_Symbol, t, 0, 1);",
+        "int h = iMA(_Symbol, PERIOD_H4, 20, 0, MODE_SMA, PRICE_CLOSE);",
+        'int h = iCustom(_Symbol, PERIOD_H4, "Examples\\\\ZigZag");',
+        "int h = iVolumes(_Symbol, PERIOD_M1, VOLUME_TICK);",
+    ):
+        assert series_no_permitidas(malo), malo
+    for bueno in (
+        "// CopyRates(_Symbol, PERIOD_M1, 0, 100, r);",
+        'Print("iTime(_Symbol, PERIOD_H4, 1)");',
+        "void MiCopyRatesX(){}",
+        "datetime t = TimeCurrent();",
+    ):
+        assert series_no_permitidas(bueno) == [], bueno
+
+
+def test_la_capa_solo_pide_la_vela_h4_en_curso() -> None:
+    """QUE NO ENTRA de R6a.8: ninguna historia. En el EA, una sola peticion, la de D2; el script de
+    pruebas la lee una vez sin comparar (LECTURA); los includes, ninguna."""
+    capa = _capa()
+    for nombre, texto in capa.items():
+        assert series_no_permitidas(texto) == [], nombre
+    assert peticiones_de_series(capa[EA]) == [SERIE_PERMITIDA]
+    assert peticiones_de_series(capa[SCRIPT]) == [SERIE_PERMITIDA]
+    for nombre, texto in capa.items():
+        if nombre.startswith("mql5/Include/"):
+            assert peticiones_de_series(texto) == [], nombre
+
+
+def _sin_espacios(src: str) -> str:
+    """El codigo sin comentarios y sin espacios, CON los textos (para ver los nombres de evento)."""
+    return re.sub(r"\s+", "", sin_comentarios(src))
+
+
+def orden_de_la_vela_h4(src_ea: str) -> list[str]:
+    """Lo que D2 pide del EA, leido en su texto; los incumplimientos, o []. No prueba que el EA haga
+    eso en el terminal: eso solo lo ensena el journal de la demo."""
+    malos = []
+    c = _sin_espacios(src_ea)
+    m = re.search(r"voidEscribirVelaH4\(constdatetimesrv,constdatetimegmt\)\{", c)
+    if m is None:
+        return ["no hay void EscribirVelaH4(const datetime srv, const datetime gmt)"]
+    cuerpo = bloque(c, m.start())
+    esperado = (
+        "datetimeapertura=iTime(_Symbol,PERIOD_H4,0);"
+        "if(!AperturaNueva(apertura,g_ultima_h4))return;"
+        'JournalEscribir(srv,gmt,"vela_h4",DatosVelaH4(apertura));'
+        "g_ultima_h4=apertura;"
+    )
+    if cuerpo != esperado:
+        malos.append(f"EscribirVelaH4 no es la de D2: {cuerpo}")
+    llamada = "EscribirVelaH4(srv,gmt);"
+    if c.count(llamada) != 2 or c.count("EscribirVelaH4(") != 3:
+        malos.append("EscribirVelaH4 no se llama exactamente en los dos sitios de D2")
+    a = re.search(r"voidAlConectar\(\)\{", c)
+    if a is None or not bloque(c, a.start()).endswith(
+        'JournalEscribir(srv,gmt,"sesiones",LeerSesiones(_Symbol));' + llamada
+    ):
+        malos.append("en AlConectar no va al final, detras de sesiones")
+    t = re.search(r"voidOnTimer\(\)\{", c)
+    timer = "" if t is None else bloque(c, t.start())
+    i_dia = timer.find('"cambio_de_dia"')
+    i_vela = timer.find("if(g_cuenta_leida)" + llamada)
+    i_latido = timer.find('"latido"')
+    # revisor de R6a.8, a2: fuera del bloque del cambio de dia, o solo se escribiria al cambiarlo
+    i_if = timer.find("if(CambioDeDia(")
+    del_dia = "" if i_if < 0 else bloque(timer, i_if)
+    if i_if < 0 or llamada in del_dia or not (0 <= i_dia < i_vela < i_latido):
+        malos.append(
+            "en OnTimer no va fuera del bloque del cambio de dia y detras de el, con la cuenta "
+            "leida, antes del latido"
+        )
+    return malos
+
+
+EA_CON_VELA = """
+void AlConectar()
+  {
+   JournalEscribir(srv, gmt, "reloj", LeerReloj());
+   JournalEscribir(srv, gmt, "sesiones", LeerSesiones(_Symbol));
+   EscribirVelaH4(srv, gmt);
+  }
+void EscribirVelaH4(const datetime srv, const datetime gmt)
+  {
+   datetime apertura = iTime(_Symbol, PERIOD_H4, 0);
+   if(!AperturaNueva(apertura, g_ultima_h4))
+      return;
+   JournalEscribir(srv, gmt, "vela_h4", DatosVelaH4(apertura));
+   g_ultima_h4 = apertura;
+  }
+void OnTimer()
+  {
+   if(CambioDeDia(g_ultimo_srv, srv))
+     {
+      JournalEscribir(srv, gmt, "cambio_de_dia", DatosCambioDeDia(g_ultimo_srv, srv));
+      JournalEscribir(srv, gmt, "sesiones", LeerSesiones(_Symbol));
+     }
+   g_ultimo_srv = srv;
+   if(g_cuenta_leida)
+      EscribirVelaH4(srv, gmt);
+   JournalEscribir(srv, gmt, "latido", DatosLatido(true, TimeCurrent()));
+   AlConectar();
+  }
+"""
+
+
+def test_el_orden_de_d2_en_los_dos_sentidos() -> None:
+    assert orden_de_la_vela_h4(EA_CON_VELA) == []
+    rotos = {
+        "sin la condicion de la cuenta": EA_CON_VELA.replace(
+            "   if(g_cuenta_leida)\n      EscribirVelaH4", "   EscribirVelaH4"
+        ),
+        "detras del latido": EA_CON_VELA.replace(
+            "   if(g_cuenta_leida)\n      EscribirVelaH4(srv, gmt);\n", ""
+        ).replace(
+            "   AlConectar();\n  }\n",
+            "   if(g_cuenta_leida)\n      EscribirVelaH4(srv, gmt);\n   AlConectar();\n  }\n",
+        ),
+        "antes de sesiones en AlConectar": EA_CON_VELA.replace(
+            '   JournalEscribir(srv, gmt, "sesiones", LeerSesiones(_Symbol));\n'
+            "   EscribirVelaH4(srv, gmt);\n",
+            "   EscribirVelaH4(srv, gmt);\n"
+            '   JournalEscribir(srv, gmt, "sesiones", LeerSesiones(_Symbol));\n',
+        ),
+        "sin recordar la apertura": EA_CON_VELA.replace("   g_ultima_h4 = apertura;\n", ""),
+        "otra vela": EA_CON_VELA.replace("PERIOD_H4, 0)", "PERIOD_H4, 1)"),
+        "sin la comprobacion": EA_CON_VELA.replace(
+            "   if(!AperturaNueva(apertura, g_ultima_h4))\n      return;\n", ""
+        ),
+        "un tercer sitio": EA_CON_VELA.replace("void OnTick()", "")
+        + "void OnTick()\n  {\n   EscribirVelaH4(srv, gmt);\n  }\n",
+        # revisor de R6a.8, a2: dentro del bloque, solo escribiria la vela al cambiar de dia
+        "dentro del bloque del cambio de dia": EA_CON_VELA.replace(
+            '      JournalEscribir(srv, gmt, "sesiones", LeerSesiones(_Symbol));\n'
+            "     }\n"
+            "   g_ultimo_srv = srv;\n"
+            "   if(g_cuenta_leida)\n"
+            "      EscribirVelaH4(srv, gmt);\n",
+            '      JournalEscribir(srv, gmt, "sesiones", LeerSesiones(_Symbol));\n'
+            "      if(g_cuenta_leida)\n"
+            "         EscribirVelaH4(srv, gmt);\n"
+            "     }\n"
+            "   g_ultimo_srv = srv;\n",
+        ),
+    }
+    for motivo, src in rotos.items():
+        assert orden_de_la_vela_h4(src) != [], motivo
+
+
+def test_el_ea_escribe_la_vela_h4_donde_dice_d2() -> None:
+    assert orden_de_la_vela_h4(_capa()[EA]) == []
