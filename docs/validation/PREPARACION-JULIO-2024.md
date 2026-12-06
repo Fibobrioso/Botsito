@@ -12,6 +12,13 @@ estado sobre el merge 01d42865 del tag `stable/F40d-rejilla-h4-servidor`). Encar
 Tag previsto al cerrar: F40e (no se crea en esta rama). La rama no abre material: ni el de julio de
 2024, que no ha llegado, ni el de enero de 2024.
 
+Este informe nombra el ADR que la rama escribe en F1 antes de que exista; va declarado aquí, como
+pide `knowledge validate`, y el bloque sale en el commit que lo crea:
+
+```ids-inexistentes
+ADR-0101 — el encargo lo manda escribir en F1 (el spread que no se ve en los precios); aún no existe
+```
+
 ## La base, comprobada con git al abrir (2026-12-06, 13:10 de Lima)
 
 | comprobación | salida | cuadra |
@@ -29,6 +36,126 @@ Nada que no cuadre: no hubo PARADA antes del primer commit.
 El diagnóstico sin rama (`C:\Users\USER\Desktop\diagnosticos\NOCHE-2026-12-06\TERRENO\2-JULIO-2024.md`,
 587 líneas) se leyó entero antes de la fase 0, con Read en dos tramos (1-487 y 488-587).
 
+## La línea base
+
+El `make check` de la apertura (commit `chore(rama): abre …`): **3980 passed, 6 xfailed** en
+1357 s (22:37), `CONTRATO:` en verde con 6 ficheros, `G2:` con la fila del día, `SELLO` sobre el
+árbol `146c5ade…`, y `PICO DE MEMORIA` 581 MiB en `test`. Es la línea base de la rama.
+
+## Fase 0 (2026-12-06)
+
+### 0.0 · Afirmaciones del consultor, medidas
+
+| # | Afirmación (resumida) | Marca | Evidencia |
+|---|---|---|---|
+| 1 | La base: main = origin/main = 0f3a5ef0, sobre el merge 01d42865, tag F40d; CI 47682275145 success; ninguna otra rama; PROJECT_STATE 24.318 bytes; 2352 funciones de test | CIERTA | La tabla de la base, arriba (cada comprobación con su salida) |
+| 2 | ADR-0100 §2 acaba en el recuadro del 2026-11-30, decisión de Aleks; no hay recuadro de diciembre; ADR-0100 es el último ADR | CIERTA | `docs/adr/0100-la-premisa-se-mide-con-costes.md:108-120` («Decisión de Aleks.»), y §3 empieza en :122; `ls docs/adr`: el último es `0100-…` |
+| 3 | El encargo de `trabajo/respuestas-trader-2026-12-01` trae el recuadro de enero dictado, con sus dos reglas, para el D0 de la rama de julio, antes de leer nada de julio y de calcular §3 | CIERTA | `docs/encargos/trabajo-respuestas-trader-2026-12-01.md:64` |
+| 4 | PREMISA-COSTES.yaml, fijado por su sha256; su `p` no dice cómo se sabe si los precios llevan el spread; su lectura pone no_valida e insuficiente antes que gana, no_gana y no_concluyente | CIERTA | `tests/unit/test_premisa_costes.py:27` (`SHA256 = "1294bdb1…"`); `docs/plan/PREMISA-COSTES.yaml:30` («si los precios no llevan el spread, se resta spread_pips»), `:37` (`antes: [no_valida, insuficiente]`) y `:41` (`orden: [gana, no_gana, no_concluyente]`) |
+| 5 | Las cifras del remuestreo, en el bloque rentabilidad; el percentil alto con su umbral, en META-TECHO-PAREJAS.yaml | CIERTA | `knowledge/cases/criterio_fidelidad.yaml:66-76` (`n_minimo`, `esperanza_minima_r`, `percentil_remuestreo`, `replicas_remuestreo`, `semilla_remuestreo`); `docs/plan/META-TECHO-PAREJAS.yaml:20-21` (`propios.percentil_alto`, `propios.techo_no_gana_si_percentil_alto_por_debajo_de_r`) |
+| 6 | Ningún comando de src/ ni de scripts/ calcula §3 y §4; premisa.py mide §5 y §6, trae lectura_de_4 y mediana_de (para enteros) y llama a remuestreo_por_dias con posiciones de riesgo 1 | CIERTA | `grep -rln "PREMISA-COSTES\|r_con_lote_fijo\|lectura_de_4" src/ scripts/`: nada (solo `tests/unit/test_premisa_costes.py`); `docs/validation/anexos/DIAGNOSTICO-PREMISA/premisa.py:1-2` (§5 y §6), `:168` (`mediana_de(distancias: Sequence[int])`), `:190` (`lectura_de_4`), `:687` (`PosicionCerrada(f.dia, x, Decimal(1), …)`) |
+| 7 | filas_de_los_dias recibe pestaña y cabeceras por argumento, exige el sha declarado y descarta sin avisar las filas de los días no pedidos | CIERTA, con matiz | `src/botsito/corpus/libro.py:92-99` (firma), `:128` (sha), `:194-195` (`continue  # NO se cuenta`). Matiz: `huso_de_los_dias` es obligatorio; `cabeceras[0]` es la columna del día; una fila con esa celda vacía también se salta sin avisar (`:181-183`), y `_orden` es la posición entre las filas pedidas, no en el libro (`:196-199`) |
+| 8 | libros.yaml declara el libro de enero de 2024 con `AAAA/MM/DD HH:MM:SS` y Europe/Madrid; su pestaña, Analytics, solo en la prosa de `medida` | CIERTA | `knowledge/corpus/libros.yaml:84-104` («Pestaña: Analytics (unica hoja…)» dentro de `medida`) |
+| 9 | ENTRADA-ENERO-2024.md: enero del 2 al 29, el número de filas, las seis cabeceras; VOZ-ENERO-2024.md: 26, 8 y 59, el spread sin decisión para la rama de julio, y los avisos que no lo separan de un deslizamiento | CIERTA, con matiz | `docs/validation/ENTRADA-ENERO-2024.md:716-717`, `:703`, `:690`; `docs/validation/VOZ-ENERO-2024.md:596` (26, 8 y 59), `:725` y `:889` («Sin decisión: queda para la rama de julio»), `:564`. Matiz: el número de filas es el de las que devuelve el lector (las de `dateStart` vacío no las cuenta, ENTRADA-ENERO:703-704); y 7 de las 8 que fallan quedaron después «HIZO, por respuesta global» (RESPUESTAS-TRADER-2026-12-01.md:520-530) |
+| 10 | RESPUESTAS-TRADER-2026-12-01.md: ninguna fila «no operada»; la configuración coincide en 0,2 y 5, sin el riesgo ni si es la de enero; la línea escrita de «nunca»; la consecuencia del aspa la decide Aleks en el recuadro | CIERTA | `docs/validation/RESPUESTAS-TRADER-2026-12-01.md:530`, `:534-544`, `:567-568`, `:580` |
+| 11 | HOLDOUT-EXPOSICIONES.md tiene filas del 2026-11-28 al 2026-12-01 de las cuatro ramas, y una del 2026-11-30 declara un agregado de enero en un fotograma, con sus cifras | CIERTA | Las líneas 212-237 de `docs/validation/HOLDOUT-EXPOSICIONES.md` (entrada-enero 212-221, video-enero 222-225, voz-enero 226-232, respuestas-trader 233-237); el agregado, línea 229 |
+| 12 | ADR-0070 punto 4 pide un ADR nuevo que declare lo visto; ADR-0100 descarta su alternativa 4 por no decir qué se hace con el resultado; el patrón de enmienda ADR-0081/ADR-0090 | CIERTA, con matiz | `docs/adr/0070-…md:162-163`; `docs/adr/0081-…md:105` («ENMENDADO POR ADR-0090 §4 …; recuadro que no reescribe el cuerpo») y `docs/adr/README.md:87` y `:95`. Matiz: el motivo de la alternativa 4 es más largo, «elegiría la medida después de ver los totales, sin decir qué se hace con el resultado» (`docs/adr/0100-…md:269`) |
+| 13 | test_adr.py: el índice lista exactamente los ADR y cada ADR tiene `status`, Estado y ocho secciones; la guardia de ids citados recorre docs/, CLAUDE.md y PROJECT_STATE.md | CIERTA | `tests/unit/test_adr.py:25-42` y `:69`; `docs/adr/0000-template.md` (las ocho secciones); `src/botsito/validation/ids_citados.py:39-40` y `:66-67`. Además (auditor): un id declarado que ya existe, o que no se cita fuera del bloque, también falla, y va un bloque como mucho por documento |
+| 14 | state check comprueba «Tests Currently Passing» | CIERTA | `src/botsito/cli.py:109` y `:130-137` |
+
+Ninguna FALSA en la 0.0.
+
+### El encargo frente al repo (el auditor y lo medido)
+
+El subagente `auditor-encargo` (lanzado hacia las 13:20, de vuelta antes de las 13:50) contrastó
+71 afirmaciones: 49 correctas, 5 incorrectas y 17 con matiz, y 7 herencias que el encargo no
+recoge. Su informe, entero, en `anexos/PREPARACION-JULIO-2024/auditor-encargo.md`. Lo que cambia
+algo, con lo que se hizo:
+
+| Hallazgo | Qué dice el repo | Qué se hizo |
+|---|---|---|
+| **El final de D2: la captura de la configuración** | El punto 3 decía que la vieron «la sesión y el consultor»; la fila del 2026-12-01 de `HOLDOUT-EXPOSICIONES.md` (línea 236, (2) y (3)) dice que la sesión la copió sin abrirla y que solo la vio el consultor | **PARADA** (abajo); Aleks corrige el texto |
+| **El final de D2: la grabación pausada** | El punto 3 la daba por declarada en las filas del 2026-11-28 al 2026-12-01; no está en ninguna (`grep -i paus`: 0), solo en `RESPUESTAS-TRADER-2026-12-01.md:323`, `:530` y `:572` | **PARADA**; Aleks la manda declarar hoy en una fila «escrita tarde» y el punto 3 la cita |
+| **Lo que el punto 3 no nombraba** | Las sesiones leyeron `entryPrice` e `initialSL` de todas las filas de enero (de ahí sale D) y la entrada de cuatro filas frente a sus avisos (filas 223 (4), 226 (3), 228 (2) y 230 (2)); la voz de v23 cuenta sin cifras cómo acabó cada operación (227 (3)); los fotogramas abiertos, con el importe de la orden (228 y 230) | **PARADA**; Aleks lo añade al punto 3 |
+| **El recuadro, regla 1** | Trae «de enero» y «sale de N, de las dos medidas y del remuestreo», que no estaban en el dictado del 2026-11-30 (`docs/encargos/trabajo-respuestas-trader-2026-12-01.md:64`) | **PARADA**; Aleks añade «la precisión de la regla 1» a lo del 2026-12-06 |
+| **D3 d), «sus valores no se han mirado»** | Cierto para `avgClosePrice`; falso para `entryPrice` e `initialSL` (las filas del punto anterior) | El criterio no lo afirma; lo recoge el punto 3 corregido |
+| **D3 d), la unidad de D** | ADR-0100 §3 y `PREMISA-COSTES.yaml:29` dicen «en pips»; el factor de pip a punto no está en ningún yaml (solo como literal en `scripts/viabilidad_comision.py:49`) | **PARADA**; Aleks: puntos, con el factor en el yaml, y la mediana impresa en pips |
+| **D3 c) frente a D4** | D3 c) pide al lector los días naturales del mes; D4, los de mercado. Con la de D4, una fila en un día que no es de mercado acaba en el error de recuento y los dos tests de D5 no se distinguen | **PARADA**; Aleks: los naturales (que incluyen los de mercado) |
+| **D3 f), el control** | No da salida a un resultado en USD igual a 0 con P − c distinto de 0 | **PARADA**; Aleks: cuenta como «no casa» |
+| **Lo ilegible** | Ni D3 ni D4 dicen qué pasa con una dirección, entrada, salida o resultado ilegibles, o una D que no da puntos enteros | **PARADA**; Aleks: error, que para sin imprimir filas |
+| **D4 y la cuenta de filas** | El lector no da el total de filas del libro y salta sin contar las de fecha vacía (`libro.py:181-183`) | Sin tocar `src/`: el comando cuenta las filas con fecha que el lector devuelve para todos los días naturales del mes; una fila de otro mes sale como error de recuento. La de fecha vacía no la ve nadie, como en ENTRADA-ENERO-2024.md:703-704; queda en «Lo que no se pudo medir» |
+| **D4, el número de fila de la regla 1** | El lector da `_orden`, la posición entre las filas pedidas (`libro.py:196-199`) | Con todos los días naturales pedidos, `_orden` es la posición entre las filas del mes en el orden del libro; la forma de la declaración lo dice |
+| **D4, lo que lee** | Hace falta además `huso_operativa` (`knowledge/spec/parametros.yaml:212`) y `escala_puntos` (`criterio_fidelidad.yaml:22`, fuera del bloque `rentabilidad`) | El comando los lee del repo; ninguna cifra dentro |
+| «PROJECT_STATE.md (Next Action F) y la hoja de ruta (R4.10) lo recogen» | Solo PROJECT_STATE.md:28; la hoja de ruta no nombra el recuadro ni sus reglas | Sin efecto en la rama; va a «Para la orden de cierre» |
+| H1, H2, H3 y H6 del auditor | La lectura definitiva del «Cuándo vale» de enero estaba asignada a la rama de julio (VOZ-ENERO-2024.md:875; HOJA-DE-RUTA.md:472); el juicio de si el backtest cumple ADR-0100 §2 se dejó a la rama de entrada (CONTRASTE-TRADER.md:523); la NOTA de ADR-0039 §1 (Aleks lee la mínima y la máxima de `dateStart` de julio); la fila de ERRORES-RECURRENTES del cierre | A «Para la orden de cierre» y a la lista de lo que hereda la rama de entrada |
+| H7 del auditor | Sus lecturas, como en la fila del 2026-11-30 del auditor de `trabajo/voz-enero-2024` | Declaradas en una fila del día |
+
+## Lo que necesito que decidas (PARADA de la fase 0, 2026-12-06)
+
+El final de D2 manda parar si una fila de `HOLDOUT-EXPOSICIONES.md` dice algo distinto de lo que el
+punto 3 de la «Decision» resume, y la «Decision» y el recuadro no se cambian sin Aleks. Se le
+preguntó en el diálogo de Claude Code, con estas cuatro decisiones y una recomendación en cada una:
+
+0. El punto 3 de ADR-0101. Opciones: (a) el texto corregido (la captura la vio el consultor; la
+   grabación pausada, declarada tarde hoy; y lo que las sesiones leyeron del libro, la voz de v23 y
+   los fotogramas); (b) solo la captura y la grabación pausada; (c) sin cambios. Recomiendo (a):
+   es lo que dicen las filas, y D3 fija reglas sobre D, que sale de lo que las sesiones leyeron.
+1. La regla 1 del recuadro. Opciones: (a) tal cual; (b) añadir «la precisión de la regla 1» a lo
+   del 2026-12-06. Recomiendo (a): solo explicita «sale contada y sin mirar su resultado».
+2. La unidad de D. Opciones: (a) puntos, con `puntos_por_pip` en el yaml y la mediana en puntos;
+   (b) lo mismo con la mediana en pips. Recomiendo (a).
+3. Los huecos de D3 y D4. Opciones: (a) días naturales al lector, USD igual a 0 como «no casa», lo
+   ilegible como error; (b) otra cosa. Recomiendo (a).
+
+## Respuesta de Aleks a la PARADA de la fase 0 (2026-12-06, hacia las 13:50, hora de Lima)
+
+Dada en el diálogo de preguntas de Claude Code, copiada tal cual: cada pregunta de la sesión y la
+opción que eligió Aleks (con su vista previa o su descripción, que es el texto que eligió).
+
+> **Pregunta 1 (Punto 3).** «PARADA (final de D2, rama trabajo/preparacion-julio-2024). El punto 3 de la «Decision» de ADR-0101 no cuadra con HOLDOUT-EXPOSICIONES.md: (1) dice que la captura de configuración «la vieron la sesión y el consultor», y la fila del 2026-12-01 (línea 236) dice que la sesión la copió SIN ABRIRLA y que solo la vio el consultor; (2) dice que «una grabación pausada» está declarada en las filas del 28-11 al 01-12, y no aparece en ninguna (solo en RESPUESTAS-TRADER); (3) no menciona que las sesiones leyeron entryPrice e initialSL de todas las filas de enero (de ahí sale D; HOLDOUT 223, 226, 228 y 230), ni la voz de v23 que cuenta sin cifras cómo acabó cada operación (227), ni los fotogramas con el importe del stop (230). ¿Cómo queda el punto 3?»
+>
+> **Respuesta: «Texto corregido (Recomendado)»**: «Corrijo (1) y (2), añado (3) con el texto de la vista previa, y hoy escribo una fila de HOLDOUT «escrita tarde» para la grabación pausada. El resto de la Decision, literal.» Vista previa elegida:
+>
+> «…; lo que el trader contestó el 2026-12-01 sobre la marca de seis filas, que da a conocer algo de ellas, y sobre una grabación pausada (esto último, declarado tarde en la fila del 2026-12-06 de trabajo/preparacion-julio-2024); la captura de la configuración, que vio el consultor (la sesión la copió sin abrirla), que trae el deslizamiento apagado y que no dice el riesgo ni si es la de enero; y lo que las sesiones leyeron del libro (dateStart, side, entryPrice e initialSL de todas las filas, de los que sale D, en ficheros de trabajo fuera del repo), la voz de v23, que cuenta sin cifras cómo acabó cada operación, y los fotogramas abiertos, con el importe del stop. De julio de 2024, nada: no ha llegado. Nadie ha calculado ninguna cifra de §3.»
+>
+> **Pregunta 2 (Recuadro D1).** «El recuadro de D1 atribuye al 2026-11-30 «la medida de enero y sus dos reglas», pero su regla 1 trae dos precisiones que no estaban en el dictado del 30-11 (docs/encargos/trabajo-respuestas-trader-2026-12-01.md:64): «de enero» y «sale de N, de las dos medidas y del remuestreo». ¿Lo dejo?»
+>
+> **Respuesta: «Añadirlo a lo del 06-12»**: «En la frase «del 2026-12-06, …» se añade «la precisión de la regla 1»; lo demás, literal.»
+>
+> **Pregunta 3 (Unidades).** «D3 d) pide D «en puntos enteros», mientras ADR-0100 §3 y PREMISA-COSTES.yaml la dan en pips, y el factor pip→punto no está en ningún yaml (el comando no puede llevar cifras). ¿Cómo lo aplico?»
+>
+> **Respuesta: «Igual, mediana en pips»**: «Lo mismo, pero la mediana de D se imprime en pips, la unidad de ADR-0100 §3.» (Lo mismo que la opción recomendada: «MEDIDA-COSTES-2024.yaml lleva puntos_por_pip: 10, con su fuente (instrumento_digitos en parametros.yaml: «un pip son 10 puntos»); D, P, c y el spread se calculan en puntos; los R no cambian».)
+>
+> **Pregunta 4 (Huecos D3/D4).** «Tres huecos de D3/D4 que resolvería así: (a) al lector se le piden todos los días NATURALES del mes (D3 c), que incluyen los de mercado de D4; así «fila en día no de mercado» y «filas que no cuadran» son errores distintos, como piden los tests de D5; (b) en el control, un resultado en USD igual a 0 con P−c distinto de 0 cuenta como «no casa»; (c) una dirección, entrada, salida o USD ilegibles, o una D que no dé puntos enteros, son error (para sin imprimir filas). ¿De acuerdo?»
+>
+> **Respuesta: «Así (Recomendado)»**: «Van al yaml (errores y control) y al comando tal cual, declarados en el informe.»
+
+### Cómo se aplica, punto por punto
+
+| Punto | Dónde | Estado |
+|---|---|---|
+| 1 | La fila «escrita tarde para el 2026-12-01» de la grabación pausada, hoy, en este commit; el punto 3 de ADR-0101 con el texto elegido, en F1 | la fila, hecha; el ADR, en F1 |
+| 2 | En el recuadro de D1, «…, la consecuencia de lo ya visto, la precisión de la regla 1 y que julio no hereda la excepción»; lo demás, literal | en F1 |
+| 3 | `puntos_por_pip` en MEDIDA-COSTES-2024.yaml con su fuente; D, P, c y el spread en puntos; la mediana de D impresa en pips | en F2 y F3 |
+| 4 | Al yaml (los errores y el control) y al comando | en F2 y F3 |
+
+## Lo que no se pudo medir (fase 0)
+
+- La ayuda de FX Replay que cita el encargo: ni la sesión ni el auditor la leyeron (no hace falta
+  para escribir lo de Aleks, que la cita como lectura del consultor).
+- Si alguien calculó D o alguna cifra de §3 con las tablas de trabajo de fuera del repo de las ramas
+  de enero: ningún informe lo dice y ninguna fila lo declara; no se puede comprobar desde el repo.
+- Una fila del libro con la fecha vacía: el lector la salta sin contarla (`libro.py:181-183`) y el
+  recuento de la declaración tampoco la ve. Arreglarlo es tocar `src/`, que esta rama no toca.
+
+## Exposiciones del día
+
+Tres filas de `HOLDOUT-EXPOSICIONES.md` del 2026-12-06 que nombran la rama: la de los `make check` y
+lo que relee la rama (escrita a las 13:16, antes del primer `make check`); la de la grabación pausada,
+escrita tarde para el 2026-12-01 por la respuesta de Aleks; y la de lo que leyeron la fase 0 y el
+auditor. Ninguna nombra el ADR nuevo.
+
 ## Estado
 
-EN CURSO.
+EN CURSO: fase 0 hecha y PARADA contestada; siguen F1 (el ADR y los recuadros), F2 (el criterio) y
+F3 (el comando).

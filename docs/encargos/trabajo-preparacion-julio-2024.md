@@ -115,3 +115,26 @@ ADR-0101 — el encargo lo manda escribir en F1 (el spread que no se ve en los p
 > docs/validation/PREPARACION-JULIO-2024.md: la base, la 0.0, el auditor, la línea base, el recuadro y el ADR tal como quedaron, el criterio, el comando y su declaración con el ejemplo, cada test y cómo se vio rojo, en qué te apartaste del diagnóstico y por qué, la CI, el revisor, lo que no se pudo medir o decidir, y «Para la orden de cierre» con sus bytes (PROJECT_STATE.md va justo de margen: propón textos cortos y di cuánto queda): el Estado de R4.10 en la hoja de ruta y la Next Action F (el recuadro de enero ya está escrito y falta la rama de entrada); las líneas de Technical Debt que entren; y lo que la rama de entrada de julio hereda, en una lista: la declaración; los días que grabó el trader; la columna del control; qué es «falta algo» en el "Cuándo vale" de julio (en enero fueron las condiciones de VOZ-ENERO-2024.md) y con qué número se lee el minuto; el riesgo del 0,5 % a la vista en la configuración; el minuto de escucha de Aleks antes de la rama; el drive_id del vídeo; las capturas de Analytics que lleguen, excluidas y sin abrir; una grabación nueva de enero, que entra sin abrir; y si julio va en una rama o en dos. El uso del plan al abrir y al entregar es un dato de Aleks: pídeselo y, si no está, «pendiente de Aleks». Cada día con make check lleva su fila de HOLDOUT que nombre la rama.
 >
 > Termina con: «Rama lista para revisión, NO cerrada.»
+
+## Respuesta de Aleks a la PARADA de la fase 0 (2026-12-06, hacia las 13:50, hora de Lima)
+
+Dada en el diálogo de preguntas de Claude Code, copiada tal cual: cada pregunta de la sesión y la
+opción que eligió Aleks (con su vista previa o su descripción, que es el texto que eligió).
+
+> **Pregunta 1 (Punto 3).** «PARADA (final de D2, rama trabajo/preparacion-julio-2024). El punto 3 de la «Decision» de ADR-0101 no cuadra con HOLDOUT-EXPOSICIONES.md: (1) dice que la captura de configuración «la vieron la sesión y el consultor», y la fila del 2026-12-01 (línea 236) dice que la sesión la copió SIN ABRIRLA y que solo la vio el consultor; (2) dice que «una grabación pausada» está declarada en las filas del 28-11 al 01-12, y no aparece en ninguna (solo en RESPUESTAS-TRADER); (3) no menciona que las sesiones leyeron entryPrice e initialSL de todas las filas de enero (de ahí sale D; HOLDOUT 223, 226, 228 y 230), ni la voz de v23 que cuenta sin cifras cómo acabó cada operación (227), ni los fotogramas con el importe del stop (230). ¿Cómo queda el punto 3?»
+>
+> **Respuesta: «Texto corregido (Recomendado)»**: «Corrijo (1) y (2), añado (3) con el texto de la vista previa, y hoy escribo una fila de HOLDOUT «escrita tarde» para la grabación pausada. El resto de la Decision, literal.» Vista previa elegida:
+>
+> «…; lo que el trader contestó el 2026-12-01 sobre la marca de seis filas, que da a conocer algo de ellas, y sobre una grabación pausada (esto último, declarado tarde en la fila del 2026-12-06 de trabajo/preparacion-julio-2024); la captura de la configuración, que vio el consultor (la sesión la copió sin abrirla), que trae el deslizamiento apagado y que no dice el riesgo ni si es la de enero; y lo que las sesiones leyeron del libro (dateStart, side, entryPrice e initialSL de todas las filas, de los que sale D, en ficheros de trabajo fuera del repo), la voz de v23, que cuenta sin cifras cómo acabó cada operación, y los fotogramas abiertos, con el importe del stop. De julio de 2024, nada: no ha llegado. Nadie ha calculado ninguna cifra de §3.»
+>
+> **Pregunta 2 (Recuadro D1).** «El recuadro de D1 atribuye al 2026-11-30 «la medida de enero y sus dos reglas», pero su regla 1 trae dos precisiones que no estaban en el dictado del 30-11 (docs/encargos/trabajo-respuestas-trader-2026-12-01.md:64): «de enero» y «sale de N, de las dos medidas y del remuestreo». ¿Lo dejo?»
+>
+> **Respuesta: «Añadirlo a lo del 06-12»**: «En la frase «del 2026-12-06, …» se añade «la precisión de la regla 1»; lo demás, literal.»
+>
+> **Pregunta 3 (Unidades).** «D3 d) pide D «en puntos enteros», mientras ADR-0100 §3 y PREMISA-COSTES.yaml la dan en pips, y el factor pip→punto no está en ningún yaml (el comando no puede llevar cifras). ¿Cómo lo aplico?»
+>
+> **Respuesta: «Igual, mediana en pips»**: «Lo mismo, pero la mediana de D se imprime en pips, la unidad de ADR-0100 §3.» (Lo mismo que la opción recomendada: «MEDIDA-COSTES-2024.yaml lleva puntos_por_pip: 10, con su fuente (instrumento_digitos en parametros.yaml: «un pip son 10 puntos»); D, P, c y el spread se calculan en puntos; los R no cambian».)
+>
+> **Pregunta 4 (Huecos D3/D4).** «Tres huecos de D3/D4 que resolvería así: (a) al lector se le piden todos los días NATURALES del mes (D3 c), que incluyen los de mercado de D4; así «fila en día no de mercado» y «filas que no cuadran» son errores distintos, como piden los tests de D5; (b) en el control, un resultado en USD igual a 0 con P−c distinto de 0 cuenta como «no casa»; (c) una dirección, entrada, salida o USD ilegibles, o una D que no dé puntos enteros, son error (para sin imprimir filas). ¿De acuerdo?»
+>
+> **Respuesta: «Así (Recomendado)»**: «Van al yaml (errores y control) y al comando tal cual, declarados en el informe.»
