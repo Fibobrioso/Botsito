@@ -396,9 +396,11 @@ mercado. El informe de la rama apunta ese commit y el sha256 del `.ex5` instalad
 
 **Copiar el journal.** Cuando la sesión lo pida, copia los `journal_*.jsonl` de **MQL5 → Files →
 Botsito**, tal cual, sin abrirlos ni renombrarlos, a **`data/rejilla_h4/`** del repositorio (fuera de
-git), **con el EA puesto**. Copiarlos con el EA puesto no estaba medido (`mql5/JOURNAL.md`, «Los
-ficheros»): la primera copia, unos minutos después de ponerlo, lo mide. Si una copia sale con la
-última línea cortada, se repite una vez y se dice.
+git), **con el EA puesto**. La primera copia con el EA puesto, la del 2026-12-06 a las 09:46 de
+Lima, validó entera con su última línea completa (`docs/validation/REJILLA-H4.md`); el Explorador
+enseñaba el fichero de MetaTrader con 0 KB y la copia pesó 6 KB: mientras el EA lo tiene abierto, el
+tamaño que enseña el Explorador no sirve de guía. Si una copia sale con la última línea cortada, se
+repite una vez y se dice.
 
 **Lo que comprueba la sesión en la primera copia**, sin aplicar el criterio de la lectura:
 

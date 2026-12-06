@@ -101,3 +101,21 @@ Dado por Aleks (consultor) el 2026-12-05. Copiado tal cual:
 > docs/validation/REJILLA-H4.md: la base, la 0.0 y los datos verificados, el auditor, la línea base, cada fase con lo que se hizo y cómo se vio rojo cada test, el criterio tal como quedó en el yaml, la compilación y las pruebas con sus roturas y sus sha256, el commit y el sha256 del .ex5 instalado, las primeras líneas del journal de la demo (sin aplicar el criterio), la copia con el EA puesto como medida, las dos CI, el revisor, las desviaciones (D7; el MQL5 escrito sin compilar hasta la mañana), lo que no se pudo medir o decidir, y «Para la orden de cierre» con sus bytes: la excepción a RUMBO §6; la línea de Estado de R6a.8 en la hoja de ruta, que hoy no tiene y sería nueva (EA v3 en marcha en la demo desde tal hora, criterio en docs/plan/REJILLA-H4.yaml, la lectura en su rama), y el «v2» de su «Qué es», que pasa a «v3»; quién más cita ese «v2» de R6a.8 o la frase del runbook que cambias (búscalo en tests, hoja de ruta, informes y DEMO-FTMO.md, y dilo); la línea de Technical Debt del validador del journal, que dice «v1 y v2»; y las deudas que entren (por ejemplo, que la lógica de D2 en el EA no tiene prueba propia). El uso del plan al abrir y al entregar es un dato de Aleks: pídeselo y, si no está, «pendiente de Aleks». Cada día con make check lleva su fila de HOLDOUT que nombre la rama.
 >
 > Termina con: «Rama lista para revisión, NO cerrada.»
+
+## Respuesta del consultor a la PARADA DE LA MAÑANA (2026-12-06, 01:10 de Lima)
+
+Copiada tal cual:
+
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> Respuesta del consultor a la PARADA DE LA MAÑANA de trabajo/rejilla-h4-servidor (2026-12-06, 01:10 de Lima), sobre a23bc5af leído en fix/rejilla-h4-servidor. Cópiala tal cual al final del encargo y a su sección del informe.
+>
+> 0. Tu lectura del criterio, aprobada tal cual: «fichero_que_valida» y «arranque_que_manda» se quedan como están en docs/plan/REJILLA-H4.yaml, y la rejilla por los límites de la agregación (limites_entre y limites_del_dia), también. Por qué: validado solo, cada fichero de día falla por su primera línea, y al pie de la letra una semana daría siempre INSUFICIENTE; tu lectura es la más estricta que se puede aplicar. No cambia el sha del test. Es un error del consultor, para la fila de ERRORES-RECURRENTES del cierre: escribió «fichero a fichero» sin comprobar cómo valida journal.py una cadena que sigue entre días. Lección: un criterio que se apoya en un validador se escribe con el validador delante.
+>
+> 1. El diff de compilar.py y de journal.py frente a main, revisado y aprobado: en compilar.py solo cambia la versión que acepta la comprobación del journal aparte y sus textos (la desviación de «lo mínimo» queda aceptada); en journal.py, la versión 3, el evento vela_h4 negado en v1 y v2, y sigue_de_fuera, que por defecto es False y no cambia lo que valida la línea de órdenes. Aleks lanza ahora los comandos del punto 2, en su orden y con MetaTrader cerrado.
+>
+> 2. Un comando te llegó cortado en el mensaje (las pruebas de la rotura 2): es el de las pruebas de la rotura 1 con la salida en docs/validation/anexos/REJILLA-H4/roturas/r2. Aleks lo lanza así.
+>
+> 3. El uso del plan al abrir la rama, dato de Aleks por su captura de las 20:29 del 2026-12-05, media hora antes de abrir: semana 3 %, sesión 2 %, Fable 5 %.
+>
+> 4. Lo demás, como lo dejaste escrito: tras las salidas en verde, los anexos con sus sha256 y el commit y el sha256 del .ex5 instalado; cuando el EA lleve unos minutos, la copia del journal con el EA puesto como medida, su validación con journal.py sin aplicar el criterio, el commit, otro push a fix/, la CI y el revisor. Si la guardia no te deja lanzar journal.py, dale a Aleks el comando para «!». Si los diagnósticos de la noche están en marcha, se interrumpen mientras la rama te necesite.

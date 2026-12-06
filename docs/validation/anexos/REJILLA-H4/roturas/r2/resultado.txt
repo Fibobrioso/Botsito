@@ -1,0 +1,38 @@
+PRUEBAS|BotsitoPruebasCapa|build=6230
+OK|negativa: DEMO pasa
+OK|negativa: CONTEST se niega
+OK|negativa: REAL se niega
+OK|dia: 23:59 -> 00:00 cambia
+OK|dia: el mismo dia no cambia
+OK|dia: cambio de anio
+OK|dia: sin dia anterior no cambia
+OK|dia: los datos del cambio
+OK|vela_h4: los datos de la apertura
+OK|vela_h4: iTime da 0 (error): no se escribe
+OK|vela_h4: iTime da 0 tras una apertura: no se escribe
+OK|vela_h4: la primera apertura tras arrancar se escribe
+OK|vela_h4: la misma apertura no se repite
+OK|vela_h4: una apertura nueva se escribe
+OK|sha256: abc
+OK|sha256: vacio falla y devuelve texto vacio
+OK|json: escapes
+OK|continua: sin journal anterior, cadena ninguna|ninguna
+OK|continua: tras el reinicio, cadena sigue|sigue
+OK|continua: el seq sigue en 8|8
+OK|rota: carpeta vacia, cadena ninguna|ninguna
+OK|rota: ultima linea sin LF, cadena rota|rota
+OK|rota: una ultima linea v3 sigue|sigue
+OK|rota: una ultima linea v1 no sigue en v3, cadena rota|rota
+FALLO|rota: una ultima linea v2 no sigue en v3, cadena rota|sigue
+OK|rota: ultima linea fuera del formato, cadena rota|rota
+OK|rota: la cadena nueva empieza en 0|0
+OK|capa: CAPA_HASH de Generado.mqh son 64 hexadecimales|6c846ba79456a1457e2b9e3b93cf56c0df140030730617fdee29cbe1ad059fda
+OK|capa: CAPA_HASH no es el fijo de prueba
+OK|capa: capa_hash.jsonl escrito
+LECTURA|conectado_al_empezar=false
+LECTURA|conectado=true
+LECTURA|cuenta={"trade_mode":"ACCOUNT_TRADE_MODE_DEMO","margin_mode":"ACCOUNT_MARGIN_MODE_RETAIL_HEDGING","servidor":"FTMO-Demo","conectado":true}
+LECTURA|reloj={"time_current":"2026-12-04T23:54:59","time_trade_server":"2026-12-06T16:24:30","time_gmt":"2026-12-06T14:24:30","time_local":"2026-12-06T09:24:30","desfase_servidor_gmt_min":120,"desfase_local_gmt_min":-300,"time_gmt_offset_seg":18000,"horario_verano_local_seg":0}
+LECTURA|sesiones={"trade":{"SUNDAY":[],"MONDAY":[[300,86100]],"TUESDAY":[[300,86100]],"WEDNESDAY":[[300,86100]],"THURSDAY":[[300,86100]],"FRIDAY":[[300,86100]],"SATURDAY":[]},"quote":{"SUNDAY":[],"MONDAY":[[300,86100]],"TUESDAY":[[300,86100]],"WEDNESDAY":[[300,86100]],"THURSDAY":[[300,86100]],"FRIDAY":[[300,86100]],"SATURDAY":[]},"tope_alcanzado":false}
+LECTURA|vela_h4={"apertura":"2026-12-04T20:00:00"}
+RESUMEN|ok=29|fallos=1

@@ -317,7 +317,10 @@ CSV entero» (auditor, 10).
 
 ## F4 · La CI de Linux
 
-El push a `fix/rejilla-h4-servidor` y la CI de Linux van tras el commit que trae esta sección (el último de la noche); su resultado, en el commit de la mañana. Fallo aceptado de antemano: `test_state_check_ok_on_real_repo`, por el nombre `fix/`.
+El push a `fix/rejilla-h4-servidor` y la CI de Linux fueron tras el commit que trajo esta sección
+(`a23bc5af`, el último de la noche). **Run 47614323532, sobre `a23bc5af`: 1 failed, 3882 passed, 103
+skipped**; el único fallo es el aceptado de antemano, `test_state_check_ok_on_real_repo`, por el
+nombre `fix/` (`assert 1 == 0` en `tests/unit/test_cli.py:64`).
 
 ## La PARADA DE LA MAÑANA (preparada; pendiente)
 
@@ -337,6 +340,135 @@ ajusta la predicción):
 | r1: `Reloj.mqh` escribe `abertura` en vez de `apertura` | compila; `script: 29 OK, 1 FALLO` (`vela_h4: los datos de la apertura`); los tres journals «distinto del golden»; `validador: continua NO valida` y `rota NO valida` por los `datos` de `vela_h4`; el `capa_hash.jsonl` sigue validando (su línea es un `arranque`); salida 1 |
 | r2: `JOURNAL_VERSION` vuelve a 2 (la `v` sale de ahí: el script no puede escribir otra `v` por su cuenta, auditor, comando 5) | compila; `script: 29 OK, 1 FALLO` (`rota: una ultima linea v2 no sigue en v3` da `sigue`); los tres journals «distinto del golden»; los dos validadores, «evento 'vela_h4': no existe en v2 (desde la v3)»; `capa_hash: … es v2, no v3`; salida 1 |
 | recompilación limpia final, con su instalación, y pruebas | lo mismo que las dos primeras, con los mismos sha256 de los journals (`resultado.txt` cambia: lleva la hora de la lectura) |
+
+## Respuesta del consultor a la PARADA DE LA MAÑANA (2026-12-06, 01:10 de Lima)
+
+Copiada tal cual:
+
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> Respuesta del consultor a la PARADA DE LA MAÑANA de trabajo/rejilla-h4-servidor (2026-12-06, 01:10 de Lima), sobre a23bc5af leído en fix/rejilla-h4-servidor. Cópiala tal cual al final del encargo y a su sección del informe.
+>
+> 0. Tu lectura del criterio, aprobada tal cual: «fichero_que_valida» y «arranque_que_manda» se quedan como están en docs/plan/REJILLA-H4.yaml, y la rejilla por los límites de la agregación (limites_entre y limites_del_dia), también. Por qué: validado solo, cada fichero de día falla por su primera línea, y al pie de la letra una semana daría siempre INSUFICIENTE; tu lectura es la más estricta que se puede aplicar. No cambia el sha del test. Es un error del consultor, para la fila de ERRORES-RECURRENTES del cierre: escribió «fichero a fichero» sin comprobar cómo valida journal.py una cadena que sigue entre días. Lección: un criterio que se apoya en un validador se escribe con el validador delante.
+>
+> 1. El diff de compilar.py y de journal.py frente a main, revisado y aprobado: en compilar.py solo cambia la versión que acepta la comprobación del journal aparte y sus textos (la desviación de «lo mínimo» queda aceptada); en journal.py, la versión 3, el evento vela_h4 negado en v1 y v2, y sigue_de_fuera, que por defecto es False y no cambia lo que valida la línea de órdenes. Aleks lanza ahora los comandos del punto 2, en su orden y con MetaTrader cerrado.
+>
+> 2. Un comando te llegó cortado en el mensaje (las pruebas de la rotura 2): es el de las pruebas de la rotura 1 con la salida en docs/validation/anexos/REJILLA-H4/roturas/r2. Aleks lo lanza así.
+>
+> 3. El uso del plan al abrir la rama, dato de Aleks por su captura de las 20:29 del 2026-12-05, media hora antes de abrir: semana 3 %, sesión 2 %, Fable 5 %.
+>
+> 4. Lo demás, como lo dejaste escrito: tras las salidas en verde, los anexos con sus sha256 y el commit y el sha256 del .ex5 instalado; cuando el EA lleve unos minutos, la copia del journal con el EA puesto como medida, su validación con journal.py sin aplicar el criterio, el commit, otro push a fix/, la CI y el revisor. Si la guardia no te deja lanzar journal.py, dale a Aleks el comando para «!». Si los diagnósticos de la noche están en marcha, se interrumpen mientras la rama te necesite.
+
+## La PARADA DE LA MAÑANA, hecha (2026-12-06, de 09:17 a 09:25 de Lima)
+
+Aleks lanzó con «!», desde la raíz y con MetaTrader cerrado, los comandos de la PARADA en su orden
+(la r2 de las pruebas, como dice el punto 2 de la respuesta). Sus salidas, tal cual, con todos los
+comandos, en `docs/validation/anexos/REJILLA-H4/corridas.txt`; los ficheros, en
+`anexos/REJILLA-H4/compilacion/`, `pruebas/`, `roturas/r1/`, `roturas/r2/` y `pruebas-final/`.
+**Todo salió como estaba predicho** en la tabla de la PARADA, línea por línea:
+
+| orden | salió |
+|---|---|
+| compilar (EA y script, `--instalar`) | los dos `PASA (0 errores, 0 avisos)` e instalados |
+| pruebas | `script: 30 OK, 0 FALLO`; `continua valida`, `rota valida`; los journals iguales byte a byte al golden v3; `capa_hash … valida como v3 … (6c846ba7…059fda)` |
+| r1 (`abertura`) | compila; `29 OK, 1 FALLO`, el fallo `vela_h4: los datos de la apertura` (`roturas/r1/resultado.txt:10`); los tres journals del golden, «distinto del golden» (`rota/journal_20261027.jsonl`, que no está en el golden ni lleva `vela_h4`, sale con el sha de la corrida limpia); los dos validadores, «los datos de vela_h4 no son ['apertura']»; `capa_hash` valida; salida 1 |
+| r2 (`JOURNAL_VERSION 2`) | compila; `29 OK, 1 FALLO`, el fallo `rota: una ultima linea v2 no sigue en v3, cadena rota\|sigue` (`roturas/r2/resultado.txt:26`); los tres journals, distintos; los dos validadores, «evento 'vela_h4': no existe en v2 (desde la v3)»; `capa_hash.jsonl:1: es v2, no v3`; salida 1 |
+| recompilación limpia final, instalada, y pruebas | dos `PASA`; `30 OK, 0 FALLO` y todo en verde; los sha256 de los cuatro journals y del `capa_hash.jsonl`, los mismos que en `pruebas/`; solo cambia `resultado.txt` |
+
+La salida 0 de las dos corridas limpias no se ve en lo pegado (el «!» no la imprime): sale de
+`compilar.py:406`, que da 0 solo sin fallos, sin diferencias con el golden, con los validadores y
+con `capa_hash` en verde, y las cuatro cosas se imprimieron en verde. «salida del terminal 3» es lo
+que devuelve `terminal64.exe` al cerrarse solo, igual que en las seis corridas de
+`anexos/CAPA-GENERADA/corridas.txt`. Las cabeceras de los logs de r1 y r2 apuntan su sustitución
+(`compilar.py:169` exige que el texto aparezca una sola vez, así que entró).
+
+**D7, lo instalado en la demo:**
+- **el commit:** la compilación final sale de la copia del índice, igual a `HEAD` (`a23bc5af`) en
+  `mql5/`; el último commit que toca `mql5/` es **`80b6072e9f78eb662aa8da899e865257f085f833`** (F2);
+  la fuente del EA, sha256 `04711b12…3165`, y la del script, `4a5d3e66…7ef7` (cabeceras de los logs);
+- **el `.ex5` instalado** tras la compilación final (`sha256sum`, la sesión, 09:26 de Lima):
+  `MQL5\Experts\Botsito\Botsito.ex5` **`5ee3c8764a6da03159575946740327e342f7003b1e901c1d9584f3c96ad6c3a5`**;
+  `MQL5\Scripts\Botsito\BotsitoPruebasCapa.ex5` `b566226699dfa87c868cb60ced99ba38b94588dbc6cd525e55e7edd3d512da19`.
+
+**Los sha256 de los anexos de la compilación** (los de las pruebas y las roturas los imprime
+`compilar.py` y están en `corridas.txt`):
+
+| fichero | sha256 |
+|---|---|
+| `compilacion/Botsito.log` | `13a82b8d33aa48058d37b5609c0e160363c28df5b2c76d960b403cc801976ede` |
+| `compilacion/BotsitoPruebasCapa.log` | `0a76a64259475c119e6817c90c72e83ceada3ebc60ac22fe843c83d4139ec661` |
+| `compilacion/Botsito-final.log` | `790c10eec9ff69624800fa2c79b894605ccaa35c6fd48ade064bcde288380d7e` |
+| `compilacion/BotsitoPruebasCapa-final.log` | `f84d52337696945a2d58305abe2d32912bd27e416db88c70de2cf43827a5852a` |
+
+**La lectura real de `iTime`** (desviación 6), en `pruebas-final/resultado.txt:37`:
+`LECTURA|vela_h4={"apertura":"2026-12-04T20:00:00"}`, distinta de 0 en la primera llamada del
+script. Con el mercado cerrado (domingo), es la última vela H4 del viernes en hora del servidor; el
+desfase servidor-GMT que lee el mismo script es de 120 minutos (`:35`). Es una sola lectura y no
+aplica el criterio.
+
+## El EA en la demo y la primera copia de su journal (2026-12-06)
+
+**Lo que hizo Aleks, con sus horas (de Lima):**
+- apartó los dos journals sueltos de octubre de `MQL5\Files\Botsito` a
+  `data\ea_conexion\apartados-2026-12-06\`;
+- al abrir MetaTrader, este ofreció una actualización (LiveUpdate) y Aleks pulsó Restart: el terminal
+  se reinició a las 09:35, después de las pruebas de la mañana (09:17 a 09:25) y antes de poner nada;
+- relanzó el grabador a las 09:36:26, en su gráfico de EURUSD M1;
+- puso Botsito a las 09:37:49 (hora de la pestaña Journal de MetaTrader), en un segundo gráfico de
+  EURUSD, en H1;
+- copió `journal_20261206.jsonl` a `data\rejilla_h4\` a las 09:46, con el EA puesto. El Explorador
+  enseñaba el de MetaTrader con 0 KB (fecha 09:37); la copia pesa 6 KB.
+
+**El `.ex5` tras la actualización**, sin cambios: `sha256sum` de `MQL5\Experts\Botsito\Botsito.ex5` a
+las 09:39, `5ee3c876…c3a5`, el mismo de la compilación final.
+
+**La validación de la copia**, con `journal.py` y sin aplicar el criterio de la lectura (la guardia
+dejó lanzarlo a la sesión). La copia, sha256
+`7b934a64dc21adc753b5f64a87cc059957b84b3525b822a4a3a6b158284ef471`, se queda fuera de git
+(`data/`). Salida, tal cual:
+
+    13 lineas validas en 1 ficheros, 1 cadena(s), formato v3
+    desde 2026-12-06T16:37:53 hasta 2026-12-06T16:45:53 (hora del servidor)
+    eventos: arranque 1, cuenta 1, latido 8, reloj 1, sesiones 1, vela_h4 1
+    desfase_s (srv - gmt): 7200 x13
+    hash de la ultima linea: 632b35c685400ee12b53dd078cbcd78fe03af6b9d4a18f948a12e9af22d2107b
+    capa_hash: 6c846ba79456a1457e2b9e3b93cf56c0df140030730617fdee29cbe1ad059fda
+    data\rejilla_h4\journal_20261206.jsonl:2 cuenta {"trade_mode": "ACCOUNT_TRADE_MODE_DEMO", "margin_mode": "ACCOUNT_MARGIN_MODE_RETAIL_HEDGING", "servidor": "FTMO-Demo", "conectado": true}
+    data\rejilla_h4\journal_20261206.jsonl:4 sesiones {"trade": {"SUNDAY": [], "MONDAY": [[300, 86100]], "TUESDAY": [[300, 86100]], "WEDNESDAY": [[300, 86100]], "THURSDAY": [[300, 86100]], "FRIDAY": [[300, 86100]], "SATURDAY": []}, "quote": {"SUNDAY": [], "MONDAY": [[300, 86100]], "TUESDAY": [[300, 86100]], "WEDNESDAY": [[300, 86100]], "THURSDAY": [[300, 86100]], "FRIDAY": [[300, 86100]], "SATURDAY": []}, "tope_alcanzado": false}
+    data\rejilla_h4\journal_20261206.jsonl:5 vela_h4 {"apertura": "2026-12-04T20:00:00"}
+
+Lo que pide el runbook (`DEMO-FTMO.md`, «Lo que comprueba la sesión en la primera copia»), punto por
+punto:
+- **`formato v3` y una sola cadena:** sí.
+- **El primer `arranque`** (línea 1, leída con Read): `version_ea` `1.2`, `cadena_anterior`
+  `ninguna`, `simbolo` `EURUSD`, `conectado` `true`, `build` **6380**; `srv` 16:37:53, `gmt`
+  14:37:53 (las 09:37:53 de Lima).
+- **`capa_hash`**, igual al `const string CAPA_HASH` del `Generado.mqh` del commit instalado
+  (`git show 80b6072e:mql5/Include/Botsito/Capa/Generado.mqh`, línea 1604): sí, `6c846ba7…059fda`.
+- **Una `vela_h4` detrás de `sesiones`:** sí, la línea 5 detrás de la 4. En el EA, `iTime` no dio 0
+  en su primera llamada. La apertura, `2026-12-04T20:00:00`, es la misma que leyó el script: la
+  última vela H4 del viernes, con el mercado cerrado.
+- **La copia con el EA puesto** (`mql5/JOURNAL.md`, «Los ficheros», «no está medido»): esta validó
+  entera, con su última línea completa. Es una copia, no una garantía para las siguientes; el
+  runbook lo apunta, y que el tamaño del Explorador no sirve de guía mientras el EA tiene el fichero
+  abierto.
+
+**El build, distinto del de las pruebas** (lo pidió apuntar Aleks). Las pruebas de la mañana
+corrieron en el build **6230** (`pruebas/resultado.txt:1` y `pruebas-final/resultado.txt:1`), antes
+del LiveUpdate de las 09:35; el EA corre en el **6380** (su `arranque`). Lo que eso deja:
+- los 30 checks del script, sobre las funciones que comparte con el EA, se pasaron en el 6230, no en
+  el build en que corre el EA;
+- el `.ex5` es el mismo, compilado con el MetaEditor de antes de la actualización (sus logs no
+  apuntan el build de MetaEditor);
+- lo que el journal del 6380 sí enseña: formato v3, el `capa_hash` del commit, el orden de D2 en el
+  arranque y una apertura H4 bien formada, que valida;
+- repetir las pruebas en el 6380 pide cerrar MetaTrader, es decir, parar el EA y el grabador y
+  meter en la semana un reinicio del terminal, que está sin medir. **No se hizo**: lo decide el
+  consultor en la revisión.
+
+**`mql5/JOURNAL.md:118-119` sigue diciendo «no está medido»** y no se corrige en esta rama: tocar
+`mql5/` movería el último commit que lo toca y rompería la comprobación de D7 (que `mql5/` en el
+commit instalado sea el de `stable/F40d`). Va a «Para la orden de cierre».
 
 ## Desviaciones
 
@@ -366,15 +498,22 @@ ajusta la predicción):
 - **Todo lo de MT5, hasta la mañana:** que el MQL5 compile; que el script escriba el golden v3 byte a
   byte; qué devuelve `iTime(_Symbol, PERIOD_H4, 0)` en el terminal, y si da 0 en la primera llamada
   (si da 0, la primera `vela_h4` no va detrás de `sesiones` sino del primer latido, auditor, 56).
+  Medido la mañana del 2026-12-06 (sección de arriba): compila, el golden sale byte a byte, y en el
+  script `iTime` no dio 0 en su primera llamada; en el EA, lo dirá la primera copia del journal.
 - **Si una deriva del reloj del ordenador mueve `desfase_s`:** el journal de R6a.1 da 10800 en sus
   131 líneas, lo que sugiere que no; si no la mueve, el filtro de «reloj del ordenador dudoso» de D4 b
   no salta nunca (y tampoco hace falta para el instante). No medido.
 - **Qué hace el EA tras un reinicio del terminal:** R6a.1 midió quitarlo y ponerlo, no un reinicio.
-- **Copiar el journal con el EA puesto:** se mide con la primera copia de la mañana.
+- **Copiar el journal con el EA puesto:** se mide con la primera copia de la mañana. Medida el
+  2026-12-06: una copia, entera (sección «El EA en la demo»); las siguientes no están medidas.
 - **El orden real de las líneas en el terminal** (la lógica de D2 en el EA): solo el journal de la
-  demo lo enseña; esta noche lo fija un test estático sobre el texto del EA.
+  demo lo enseña; esta noche lo fija un test estático sobre el texto del EA. La primera copia lo
+  enseña en el arranque (`vela_h4` detrás de `sesiones`); el de una vela nueva con el EA en marcha
+  llega con el journal de la semana.
+- **Los checks del script en el build en que corre el EA:** las pruebas corrieron en el 6230 y el
+  EA corre en el 6380, tras el LiveUpdate de las 09:35 (sección «El EA en la demo»).
 - **Cuándo se hace la lectura:** decisión del consultor, en su encargo (D9).
-- **El uso del plan al abrir y al entregar:** pendiente de Aleks.
+- **El uso del plan:** al abrir, semana 3 %, sesión 2 %, Fable 5 % (captura de Aleks de las 20:29 del 2026-12-05, media hora antes de abrir; respuesta del consultor, punto 3); al entregar, pendiente de Aleks.
 
 ## Para la orden de cierre
 
@@ -420,8 +559,25 @@ en la rama, con la apertura y los recuentos, en 24.280; el tope de `test_project
 6. **`DEMO-FTMO.md:299`** dice «Desde R6a.2 … el EA es la versión 1.1»: habla de R6a.2 y se dejó (D8,
    «No reescribas el resto»); la sección nueva dice 1.2.
 7. **La lectura de R6a.8** es de su propia rama, con el journal de la semana; R6a.8 no queda HECHA.
-8. **El uso del plan al abrir y al entregar**, pendiente de Aleks.
+8. **El uso del plan:** al abrir, semana 3 %, sesión 2 %, Fable 5 % (dato de Aleks); al entregar, pendiente de Aleks.
+9. **La fila de `docs/runbooks/ERRORES-RECURRENTES.md` del cierre** (respuesta del consultor a la
+   PARADA DE LA MAÑANA, punto 0): un error del consultor, que escribió «fichero a fichero» en D4 a sin
+   comprobar cómo valida `journal.py` una cadena que sigue entre días (lo encontró el auditor, 40, y
+   lo resolvió la lectura de la sesión, aprobada). Lección: un criterio que se apoya en un validador
+   se escribe con el validador delante.
+10. **`mql5/JOURNAL.md:118-119`** («copiarlos con el EA puesto **no está medido**») queda viejo tras
+    la primera copia del 2026-12-06, pero no se toca ni en esta rama ni en su cierre: cualquier
+    cambio en `mql5/` rompe la comprobación de D7. Lo corrige la rama de la lectura, después de
+    comprobar D7.
+11. **Las pruebas en el build 6230 y el EA en el 6380** (sección «El EA en la demo»): si hay que
+    repetir las pruebas en el 6380, y cuándo, lo decide el consultor; repetirlas obliga a cerrar
+    MetaTrader y a parar el EA y el grabador.
 
 ## Estado
 
-EN CURSO: la fase 0, F1, F2 y F3, hechas y commiteadas; F4 (el push a `fix/` y la CI), tras el commit que trae esta línea. Se espera la PARADA DE LA MAÑANA, con Aleks y con el diff revisado por el consultor; nada de MetaTrader se ha tocado esta noche.
+EN CURSO: la fase 0, F1, F2, F3 y F4 hechas (la CI de la noche, en verde salvo el fallo aceptado). La
+respuesta del consultor a la PARADA DE LA MAÑANA (2026-12-06, 01:10) aprueba la lectura del criterio y
+el diff. La PARADA DE LA MAÑANA, hecha: la compilación, las pruebas, las dos roturas y la
+recompilación final, todo como se predijo; el EA 1.2 en la demo desde las 09:37:49 de Lima (commit
+`80b6072e`, `.ex5` `5ee3c876…c3a5`, build 6380), y la primera copia de su journal valida como v3.
+Falta: el commit de los anexos, la CI y el revisor.
