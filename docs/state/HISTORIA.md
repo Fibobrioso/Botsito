@@ -25837,3 +25837,82 @@ corte valido mas largo de 160 bytes como mucho, como en `trabajo/dieta-estado`):
 
 - Restos desfasados que trabajo/limpieza-tests-ci no tocó: MASTER_PLAN §F, tres README de mql5/, F17-HISTORIAL.md, tres skip que ya no pueden saltar y dos notas de XDIST-MAKE-CHECK.md (LIMPIEZA-TESTS-CI.md, «Lo que no se pudo medir o decidir»).
   Queda en PROJECT_STATE: - Restos desfasados que trabajo/limpieza-tests-ci no tocó … (LIMPIEZA-TESTS-CI.md, «Lo que no se pudo medir o decidir»; entera en HISTORIA, Technical Debt ACORTADA)
+
+# Registro de cierre · `trabajo/recorte-estado-2026-12` (2026-12-07)
+
+- Orden de cierre del consultor del 2026-12-06 (23:05 de Lima; pasada por su auditor independiente),
+  dada por Aleks en la conversación de la sesión tras revisar `d9a238b5` en
+  `fix/recorte-estado-2026-12`, y copiada tal cual al final del encargo y en el informe (PASO 1,
+  `96c6203c`); Aleks tecleó después `/cerrar-rama trabajo/recorte-estado-2026-12`. La rama tenía 6
+  commits sobre `main` (`dd70e33a`) al terminar el PASO 1, el 2026-12-06. El cierre se hace el
+  2026-12-07, así que antes va un commit propio con la fila de HOLDOUT del día (`34e0e88b`; «EL
+  RELOJ» de la orden y `RITUAL.md`, «Antes del merge: la fila de HOLDOUT del día»). Con este, 8 commits.
+- Tag: `stable/F40f-recorte-estado-2026-12`, comprobado antes inexistente en local y en origin (a las
+  23:12 del 2026-12-06). El merge es `git rev-parse "stable/F40f-recorte-estado-2026-12^{commit}"`
+  (su sha queda en `Last Stable Commit`).
+- **Lo hecho** («Carril: guardias y deuda»; RECORTE-ESTADO-2026-12.md): `PROJECT_STATE.md` recortado
+  con los criterios de `docs/state/README.md`, sin perder una palabra.
+  - La fase 0: la 0.0, seis afirmaciones, ninguna FALSA; el auditor del encargo, 30 afirmaciones (22
+    CIERTAS, 0 FALSAS y 8 con MATIZ) y 11 herencias; el inventario de cada línea de Technical Debt y
+    de Reglas vivas, con sus bytes, lo que le aplica y quién la cita.
+  - F1, la condición (e): tres líneas de Technical Debt ACORTADAS con el corte válido más largo
+    (`:79` de 258 a 117 bytes, `:100` de 290 a 186 y `:158` de 249 a 170; 324 en total), enteras en
+    «# Technical Debt ACORTADA · sale de PROJECT_STATE.md en trabajo/recorte-estado-2026-12
+    (2026-12-06)».
+  - F2: ninguna línea sale por (a)-(d), así que no hubo commit.
+  - **El objetivo de 23.300 bytes no se alcanzó, y el consultor lo acepta** (orden, decisión 1): las
+    reglas (a)-(e) daban 324 bytes y D6 prohibía forzar. `PROJECT_STATE.md`: 24.493 en `main`, 24.321
+    en la rama al entregar.
+  - Las dos dudosas (`:92`, el ADR 0087, y `:135`, A-35) se quedan (decisión 3), y H6 del auditor
+    (`HOJA-DE-RUTA.md:782`) no se toca aquí (decisión 4).
+  - El añadido del consultor del 2026-12-06 (20:45), en su commit propio (`b14598c7`): la exposición
+    del diagnóstico G, declarada desde esta rama. La orden decide que **no quema** ninguna partición
+    más (decisión 2), y el PASO 1 lo completa en HOLDOUT con una fila que no edita la anterior.
+- **CI** (de Linux, por `fix/recorte-estado-2026-12`). En los tres runs el único fallo es el aceptado
+  (`test_state_check_ok_on_real_repo`, por el nombre `fix/`):
+  - run 47736384860 sobre `b14598c7`: «1 failed, 3926 passed, 103 skipped»;
+  - run 47742727468 sobre `d9a238b5`: «1 failed, 3926 passed, 103 skipped»;
+  - run 47751486013 sobre `96c6203c` (el PASO 1): «1 failed, 3926 passed, 103 skipped».
+  Los dos commits del cierre (la fila del 2026-12-07 y este) no van a `fix/`: no tocan la plataforma,
+  y la orden no pide CI para ellos; la CI que cuenta es la de `main`.
+- **Revisor** (una pasada, sobre `b14598c7` más las secciones de la entrega sin commitear, con la CI de
+  `fix/` en marcha; pegado en RECORTE-ESTADO-2026-12.md con lo hecho por hallazgo): 0 bloquea, 1
+  importa y 4 menor (eje (a): 0, 0 y 2; eje (b): 0, 1 y 2). Todo arreglado en `d9a238b5`: la cita
+  `REJILLA-H4.md:614-617`, la frase de la fase 0 sobre lo que cambia la apertura, la frase final del
+  informe, el 57 del auditor que no se reproduce y la línea de cabecera del añadido en el encargo.
+- **La revisión del consultor**: aprobada sobre `d9a238b5`, con el PASO 1 antes del cierre.
+- **El uso del plan** (orden, PASO 1): al abrir, no se midió (la última medida del día, a las 17:44 del
+  2026-12-06: semana 25 %, sesión 26 %, Fable 30 %); al entregar, no medido.
+- **Next Action y hoja de ruta:** no cambian.
+- **PROJECT_STATE, Technical Debt**: entra la línea de la orden, literal: «- HOLDOUT-EXPOSICIONES.md,
+  ADR-0021 y ADR-0037 llevan cifras y fechas de días reservados que cualquier sesión lee, y la
+  guardia no lo cubre (RECORTE-ESTADO-2026-12.md, orden de cierre).» (188 bytes). 24.509 bytes en
+  este commit, por debajo de 25.000. Nada a Completed Features ni a Change Log.
+- **Commits de la rama** (8):
+  - `26ad31de` la apertura (encargo, contrato, Archivo 100, informe con la base y la fila de HOLDOUT
+    del día);
+  - `afb42474` la fase 0: la 0.0, el auditor, la previsión y el inventario;
+  - `69432f53` F1, las tres líneas ACORTADAS por (e);
+  - `b14598c7` el añadido del consultor, en su commit propio, antes de medianoche;
+  - `d9a238b5` la entrega, la CI de `fix/` y el revisor, con sus hallazgos arreglados;
+  - `96c6203c` el PASO 1 de la orden de cierre (las dos filas de HOLDOUT, la orden copiada y el uso
+    del plan);
+  - `34e0e88b` la fila de HOLDOUT del 2026-12-07, antes de los `make check` del cierre, y la que
+    corrige la hora de las dos del PASO 1;
+  - y este, `chore(cierre)`: sale el contrato; entran este registro, la fila de ERRORES-RECURRENTES y
+    la línea de Technical Debt.
+- **Filas de HOLDOUT-EXPOSICIONES de la rama** (nueve: siete del 2026-12-06 y dos del 2026-12-07;
+  ninguna lleva una fecha de día reservado ni una cifra): la de los `make check` del día (19:45, antes
+  del primero: cada `make check` calienta con el M1 de marzo y de junio, por recuento); la de lo que
+  leyeron la fase 0 y el auditor; **la exposición del diagnóstico G** (21:08, por el añadido); la que
+  corrige la hora de la segunda («20:55», fue hacia las 20:10); la del revisor (21:55); **la que
+  completa la del diagnóstico G con su «¿Quema?»: no** (PASO 1 a); **la exposición del auditor
+  independiente del consultor** en ADR-0021 y ADR-0037, que no quema (PASO 1 b); y, del 2026-12-07,
+  la de los `make check` del cierre y la que corrige la hora de las dos del PASO 1.
+- **Lo que no entró en el informe y se declara aquí** (en el cierre el informe ya no se toca):
+  - **la quinta negativa de la guardia**, hacia las 23:14 del 2026-12-06, con el `make check` del
+    PASO 1 en marcha: `grep -c` y `date` en el mismo comando. La misma forma alternativa que las
+    cuatro del informe (una llamada por ejecutable), seguida; no se escribió en el informe porque
+    nada escribe en el repositorio mientras corre `make check`;
+  - **la hora de las dos filas del PASO 1**: dicen «escrita a las 23:15» y se escribieron hacia las
+    23:13; las corrige, sin editarlas, una fila del 2026-12-07 (`34e0e88b`).

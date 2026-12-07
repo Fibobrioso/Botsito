@@ -157,6 +157,7 @@ Una linea por deuda ABIERTA; texto entero y criterio de salida: `docs/state/READ
 - `modificaciones_en_historial` no vigila las rutas que git entrecomilla ni decide bien las que llevan *, ? o [ (VALIDAR-EN-LOTE.md, «Lo que no se pudo medir o decidir», 3 y 12).
 - Restos desfasados que trabajo/limpieza-tests-ci no tocó … (LIMPIEZA-TESTS-CI.md, «Lo que no se pudo medir o decidir»; entera en HISTORIA, Technical Debt ACORTADA)
 - El lector de libros salta sin contar una fila con la fecha vacía, y el recuento declarado de medir_premisa_costes.py no la ve (PREPARACION-JULIO-2024.md).
+- HOLDOUT-EXPOSICIONES.md, ADR-0021 y ADR-0037 llevan cifras y fechas de días reservados que cualquier sesión lee, y la guardia no lo cubre (RECORTE-ESTADO-2026-12.md, orden de cierre).
 
 ## Reglas vivas
 Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de los manifiestos, el LF y UTF-8, Decisions and Rationale y Known Issues: `docs/runbooks/DECISIONES-DE-PROCESO.md`, en sus secciones del mismo nombre.
