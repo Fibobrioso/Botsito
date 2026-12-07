@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/recorte-estado-2026-12
 
 ## Current Feature
-Ninguna abierta: trabajo/preparacion-julio-2024 cerrada en main (stable/F40e-preparacion-julio-2024). Lo siguiente, en la Next Action (F).
+trabajo/recorte-estado-2026-12 EN CURSO (Carril: guardias y deuda): PROJECT_STATE.md por debajo de 23.300 bytes con los criterios de docs/state/README.md. Encargo docs/encargos/trabajo-recorte-estado-2026-12.md; informe docs/validation/RECORTE-ESTADO-2026-12.md.
 
 ## Stable Main State
 8644d110 · merge de `trabajo/preparacion-julio-2024` (tag `stable/F40e-preparacion-julio-2024`), sobre `stable/F40d-rejilla-h4-servidor` (01d42865). Informe docs/validation/PREPARACION-JULIO-2024.md; el registro del cierre, al final de HISTORIA.
@@ -171,8 +171,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 99 (2026-12-06).
+— ninguna desde el Archivo 100 (2026-12-06).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 99 (2026-12-06).
+— ninguna desde el Archivo 100 (2026-12-06).

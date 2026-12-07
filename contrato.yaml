@@ -1,0 +1,27 @@
+rama: trabajo/recorte-estado-2026-12
+riesgo: bajo  # solo mueve texto de PROJECT_STATE.md a HISTORIA.md, literal; no cambia nada que se ejecute
+artefacto: docs/validation/RECORTE-ESTADO-2026-12.md
+tramo: "Carril: guardias y deuda"
+rutas_permitidas:
+  - docs/encargos/trabajo-recorte-estado-2026-12.md
+  - docs/validation/RECORTE-ESTADO-2026-12.md
+  - docs/validation/HOLDOUT-EXPOSICIONES.md  # la fila de cada dia (G2)
+  - docs/state/HISTORIA.md  # el Archivo 100 de la apertura y los bloques de lo que sale o se acorta
+  - PROJECT_STATE.md  # solo Technical Debt y Reglas vivas, mas lo que abrir-rama hace siempre
+rutas_protegidas:
+  - src/
+  - knowledge/
+  - tests/
+  - scripts/
+  - .claude/
+  - config/
+  - mql5/
+  - CLAUDE.md
+  - docs/plan/
+  - docs/runbooks/
+  - docs/adr/
+  - docs/state/README.md
+comprobaciones:
+  - uv run botsito state check
+  - uv run pytest tests/unit/test_project_state.py tests/unit/test_historia.py tests/unit/test_kit.py tests/unit/test_hoja_de_ruta.py -q
+  - make check > make-check.log 2>&1
