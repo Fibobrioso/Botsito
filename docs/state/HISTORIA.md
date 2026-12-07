@@ -25821,3 +25821,19 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 99 (2026-12-06).
+
+# Technical Debt ACORTADA · sale de PROJECT_STATE.md en trabajo/recorte-estado-2026-12 (2026-12-06)
+
+Condicion (e) de `docs/state/README.md` («Que sale de PROJECT_STATE, y con que criterio»; encargo
+del consultor del 2026-12-06, D2; docs/validation/RECORTE-ESTADO-2026-12.md, fase 0 y F1). Cada
+linea, entera y literal como estaba en «Technical Debt», y lo que queda de ella en PROJECT_STATE (el
+corte valido mas largo de 160 bytes como mucho, como en `trabajo/dieta-estado`):
+
+- El EA v3 de R6a.8: la lógica de cuándo escribe vela_h4 no tiene prueba dinámica propia, y no está medido qué hace tras un reinicio de MetaTrader ni si una deriva del reloj del ordenador mueve desfase_s (REJILLA-H4.md, «Para la orden de cierre», 5).
+  Queda en PROJECT_STATE: - El EA v3 de R6a.8 … (REJILLA-H4.md, «Para la orden de cierre», 5; entera en HISTORIA, Technical Debt ACORTADA)
+
+- `test_visor.py` y `test_preparar_a35.py` hacen leer el M1 de marzo (calienta abril) en cada make check (HOLDOUT-EXPOSICIONES, 2026-10-18 y 2026-10-26; VISOR-CONSTRUCCION.md §4.3); cuánto tiempo pesan en el paso test, la palanca de RUMBO-2026-11.md §5, sin medir (XDIST-MAKE-CHECK.md).
+  Queda en PROJECT_STATE: - `test_visor.py` y `test_preparar_a35.py` hacen leer el M1 de marzo (calienta abril) … (VISOR-CONSTRUCCION.md §4.3; XDIST-MAKE-CHECK.md; entera en HISTORIA, Technical Debt ACORTADA)
+
+- Restos desfasados que trabajo/limpieza-tests-ci no tocó: MASTER_PLAN §F, tres README de mql5/, F17-HISTORIAL.md, tres skip que ya no pueden saltar y dos notas de XDIST-MAKE-CHECK.md (LIMPIEZA-TESTS-CI.md, «Lo que no se pudo medir o decidir»).
+  Queda en PROJECT_STATE: - Restos desfasados que trabajo/limpieza-tests-ci no tocó … (LIMPIEZA-TESTS-CI.md, «Lo que no se pudo medir o decidir»; entera en HISTORIA, Technical Debt ACORTADA)

@@ -35,13 +35,19 @@ La línea base: el `make check` de la apertura (commit `26ad31de`), 4024 passed 
    de Bash por ejecutable, con solo filtros detrás en la misma tubería). Se siguió: tres llamadas
    separadas. Es la trampa ya conocida («una llamada Bash por ejecutable», memoria de
    `trabajo/respaldo-m1` y `trabajo/f17-ordenes`).
-2. 2026-12-06, hacia las 20:57, antes del commit de la fase 0: `git add` y `uv run botsito knowledge
-   validate` en el mismo comando. La misma negativa y la misma forma alternativa; se siguió (dos
-   llamadas).
+2. 2026-12-06, hacia las 20:10, antes del `make check` de la fase 0: `git add` y `uv run botsito
+   knowledge validate` en el mismo comando. La misma negativa y la misma forma alternativa; se siguió
+   (dos llamadas). [Hora corregida en F1: el commit de la fase 0 decía «hacia las 20:57», estimada
+   sin mirar el reloj; la apertura se commiteó a las 20:09:17 y la fase 0 a las 20:36:28.]
+3. 2026-12-06, hacia las 20:40, en F1: un guion de comprobación de la carpeta de trabajo que lanzaba
+   `git -C <raíz> show HEAD:docs/state/HISTORIA.md` con la raíz como argumento. La guardia lo negó
+   («`git -C` con una ruta dinámica») y propuso rutas literales; se siguió: `git show
+   HEAD:docs/state/HISTORIA.md` a un fichero de la carpeta de trabajo, en una llamada aparte, y el
+   guion lee ese fichero.
 
 ## Fase 0
 
-Escrita el 2026-12-06 entre las 19:50 y las 20:40 (hora de Lima), durante el `make check` de la
+Escrita el 2026-12-06 entre las 19:50 y las 20:10 (hora de Lima), durante el `make check` de la
 apertura y sin escribir en el repositorio mientras corría: las medidas, con guiones de solo lectura en
 la carpeta de trabajo de la sesión, sobre `git show main:PROJECT_STATE.md`. Los números de línea
 `:N` son los de `PROJECT_STATE.md` en `main`, que en la rama son los mismos (la apertura solo cambia
@@ -270,9 +276,10 @@ Ninguna nueva. La fila del día (`HOLDOUT-EXPOSICIONES.md`, 2026-12-06, la de es
 las 19:45 y estadiada antes del primer `make check`) declara lo que calienta cada `make check`: el
 M1 de marzo de 2026 en `test_visor.py` y `test_preparar_a35.py` y el calentamiento de marzo y junio
 de 2026 de `arnes.dias_de_mercado`, por recuento y sin fechas. Una segunda fila del mismo día,
-escrita a las 20:55 y estadiada en el commit de la fase 0, declara lo que leyeron la fase 0 y el
+escrita hacia las 20:10 y estadiada en el commit de la fase 0, declara lo que leyeron la fase 0 y el
 auditor: solo documentos y código del repo (el auditor contó la primera fila con `grep -c`, sin
-imprimirla).
+imprimirla). [Corregido en F1: esa fila dice «escrita después, a las 20:55», una hora estimada sin
+mirar el reloj; fue hacia las 20:10. La corrige, sin editarla, una fila posterior del mismo día.]
 
 ### Lo que necesito que decidas
 
@@ -281,6 +288,50 @@ la revisión, las tres lecturas que tomé y que cambian bytes: el corte válido 
 corto que ahorre más), las dos citas de `:100`, y las precisiones (1) y (2) de dieta-estado para (b)
 y (d).
 
+## F1 · La condición (e) (D2)
+
+Las tres líneas de la previsión, ni una más. Bytes con el salto de línea; el arranque, desde el «- ».
+Cada una con lo que queda en `PROJECT_STATE.md`, literal, y entera en el bloque nuevo al final de
+`docs/state/HISTORIA.md`, «# Technical Debt ACORTADA · sale de PROJECT_STATE.md en
+trabajo/recorte-estado-2026-12 (2026-12-06)», con la forma de `trabajo/margen-pendiente` y las
+ramas posteriores (la línea entera con su «- » y, debajo, «  Queda en PROJECT_STATE: …»).
+
+| PS | antes | arranque | después | ahorra | corte | cita del paréntesis | quién la cita (D4) |
+|---|---|---|---|---|---|---|---|
+| :79 | 258 | 19 | 117 | 141 | antes de «: » tras «R6a.8» (el único válido de 160 como mucho: la frase siguiente acaba pasados los 160 y la coma no cuenta) | «REJILLA-H4.md, «Para la orden de cierre», 5» | `REJILLA-H4.md:614-616`, la copia entera en el informe cerrado de la rama que la trajo; sigue entera en HISTORIA |
+| :100 | 290 | 85 | 186 | 104 | tras el «)» de «(calienta abril)» (el siguiente «)» de nivel 0 pasa de 160) | «VISOR-CONSTRUCCION.md §4.3; XDIST-MAKE-CHECK.md», las dos citas de informe, literales y en su orden | `XDIST-MAKE-CHECK.md:534` (fuera de las tres últimas ramas) |
+| :158 | 249 | 58 | 170 | 79 | antes de «: » tras «no tocó» | «LIMPIEZA-TESTS-CI.md, «Lo que no se pudo medir o decidir»» | nadie |
+
+Total: **324 bytes**. `PROJECT_STATE.md` en la rama: 24.645 → **24.321**.
+
+Lo que queda, literal:
+
+- `:79`: `- El EA v3 de R6a.8 … (REJILLA-H4.md, «Para la orden de cierre», 5; entera en HISTORIA, Technical Debt ACORTADA)`
+- `:100`: ``- `test_visor.py` y `test_preparar_a35.py` hacen leer el M1 de marzo (calienta abril) … (VISOR-CONSTRUCCION.md §4.3; XDIST-MAKE-CHECK.md; entera en HISTORIA, Technical Debt ACORTADA)``
+- `:158`: `- Restos desfasados que trabajo/limpieza-tests-ci no tocó … (LIMPIEZA-TESTS-CI.md, «Lo que no se pudo medir o decidir»; entera en HISTORIA, Technical Debt ACORTADA)`
+
+Comprobado con un guion de solo lectura de la carpeta de trabajo, contra `git show
+main:PROJECT_STATE.md` y `git show HEAD:docs/state/HISTORIA.md`: (1) cada arranque es prefijo literal
+de su línea de `main` y lo que le sigue en ella es «: » (`:79`, `:158`) o « en» tras el «)» (`:100`);
+(2) ningún corte cae dentro de un literal entre acentos graves, de una ruta (`trabajo/limpieza-tests-ci`
+y `test_preparar_a35.py` quedan enteros) ni de un id (`R6a.8` entero); (3) cada línea de `main`
+entera, y cada «Queda en PROJECT_STATE:» igual a la línea nueva, están en el bloque añadido; (4)
+HISTORIA de la rama empieza, byte a byte, por la de HEAD (solo se amplía, 1.834 bytes); (5) en
+`PROJECT_STATE.md` solo cambian, respecto de `main`, estas tres líneas y las dos de la apertura
+(`Current Branch`, `Current Feature`) y las dos del Archivo 100 (`Completed Features`, `Change Log`).
+Los tests que leen PS (`test_project_state.py`, `test_project_state_rutas.py`, `test_historia.py`,
+`test_kit.py`, `test_hoja_de_ruta.py`, `test_documentos_vivos.py`), sueltos antes del `make check`, en
+verde: 79 passed, exit 0.
+
+## F2 · Las condiciones (a) a (d) (D3)
+
+**No sale ninguna línea: no hay commit de F2** (encargo, F2: «Si no sale ninguna, no hay commit y se
+dice»). Lo comprobado, línea a línea, está en el inventario de la fase 0; ninguna de Technical Debt
+ni de Reglas vivas tiene evidencia que no admita duda de estar pagada, repetida entera en la Next
+Action, en CLAUDE.md o en un runbook, sustituida, o viva literal en otro sitio. Las dos que más se
+acercan, `:92` (el ADR 0087) y `:135` (A-35), en «Dudosas».
+
 ## Estado
 
-EN CURSO: fase 0 hecha y commiteada; sigue F1.
+EN CURSO: fase 0 y F1 hechas; F2 sin commit (ninguna línea sale); sigue el añadido del consultor y
+la entrega (F3).
