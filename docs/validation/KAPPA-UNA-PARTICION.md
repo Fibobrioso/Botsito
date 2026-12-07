@@ -11,7 +11,7 @@ estado sobre el merge 392ad267 del tag `stable/F40f-recorte-estado-2026-12`). En
 `stable/F40g-kappa-una-particion` (no se crea en esta rama). La rama no abre material ni ejecuta
 `kit kappa --incluir-holdout` sobre el repo real.
 
-Uso del plan al abrir: no medido (Aleks duerme).
+Uso del plan al abrir: no medido (Aleks duerme). Uso del plan al entregar: no medido (Aleks duerme).
 
 ## La base, comprobada con git al abrir (2026-12-07, 08:52 de Lima)
 
@@ -46,6 +46,19 @@ Nada que no cuadre: no hubo PARADA antes del primer commit.
 5. 2026-12-07, 10:08: `TMP=D:/kt TEMP=D:/kt make check`, para llevar los temporales de pytest a D:
    (ver «El disco lleno», abajo). La guardia negó `TMP` (no está en `NOMBRES_DE_ENTORNO`) y dijo
    que, si hace falta, la añade el consultor. No se rodeó: se liberó espacio en C:.
+6. 2026-12-07, hacia las 11:30, en la comparación con `main`: un test desechable, solo para el clon
+   de `main` (el montaje de T2 llamado sin `particion`, para enseñar el D5 viejo), que importaba los
+   auxiliares de `tests.unit.test_puerta_holdout`. La guardia negó importar un módulo que no podía
+   resolver desde un fichero que no es de `main`, y dio la forma alternativa: «sin cargarlo». Se
+   siguió: el test llevó dentro sus propios auxiliares.
+7. Acto seguido, el mismo test autocontenido: la guardia negó `git -C` con una ruta dinámica
+   (`tmp_path`) dentro de su `subprocess.run`, y pidió rutas literales. Se siguió: una carpeta
+   desechable fija, `D:/cm/d5`, escrita literal.
+8. Acto seguido: la guardia negó `git init` dentro de ese código (subcomando fuera de su lista
+   cerrada, «puede ejecutar codigo»). Su forma alternativa (el guion con Write y su ejecución en otra
+   llamada) era la que ya se seguía, y no hay otra. No se rodeó y no es PARADA: esa demostración no
+   la pide el encargo (ver «Desviaciones», 1). El fichero desechable se borró del clon sin llegar a
+   ejecutarse, y `D:/cm/d5` no llegó a crearse.
 
 ## Fase 0 (2026-12-07)
 
@@ -300,6 +313,207 @@ T6, T7 y T8 usan solo `motivos_de_cierre` y `abrir`, que existen en `main`, para
 por lo que afirman. La única importación nueva (`particiones_del_preregistro`) va dentro de T10.
 Recuento: 2394 → 2400 funciones de test.
 
+Commit de F2: `7cb7c80d`, con su `make check` (4045 passed, 6 xfailed, SELLO sobre el árbol
+`3f9d39a0…`, 23 min; 16 más que en F1, porque T7 y T8 llevan 6 casos cada uno).
+
+## Comparación con `main` (skill `comparar-con-main`, 2026-12-07, 11:20-11:40)
+
+**Antes**, en el repo real: `git status --short` vacío; `git branch --list` = `main` y la rama;
+`git tag -l | wc -l` = 192; `git worktree list` = solo el repo. **Los clones:** `git worktree add
+--detach D:/cm/main main` (3da70faf) y `git worktree add --detach D:/cm/rama HEAD` (7cb7c80d), en D:
+y no en `C:\cm` porque a C: le quedan 13 GB y cada clon crea su `.venv` (ruta igual de corta). Lo que
+se ejecuta son tests sintéticos sobre `tmp_path`: no leen `data/` ni velas, y no hizo falta
+`settings.local.toml`. **Ningún test del repo real corrió en un clon**: cada test se nombró por su
+id, así que no corrió ninguno de las líneas 36-114 de `main`.
+
+**1. Los tests de la rama con el código de `main`.** En `D:/cm/main`, `test_puerta_holdout.py` y
+`test_kit.py` de la rama (copiados del árbol, idénticos) y `uv run pytest -p no:randomly -q
+--tb=line -rA` con 13 ids (23 casos con los parametrizados). Salida: exit 1, 21 FAILED y 2 PASSED,
+y el código que se importa es el del clon (`D:\cm\main\src\botsito\cases\holdout.py`, en el
+ImportError de T10):
+
+| test | en `main` | lo que dice la salida |
+|---|---|---|
+| T5 `test_kappa_cli_con_holdout_sin_particion_sale_con_1_aunque_todo_este_firmado` | FAILED, por comportamiento | `test_kit.py:881: assert 0 == 1`: `main` sale con 0, porque abre las tres y calcula |
+| T6 `test_la_pregunta_de_otra_particion_no_abre_esta` | FAILED, por comportamiento | `:368: AssertionError: []`: cero motivos, la puerta abre |
+| T7 `test_la_pregunta_sin_particion_no_abre` (6) | 6 FAILED, por comportamiento | `:395: AssertionError: []`, las seis |
+| T8 `test_la_pregunta_con_un_nombre_que_no_es_reservado_no_abre` (6) | 6 FAILED, por comportamiento | `:413: AssertionError: []`, las seis |
+| T4 `test_kappa_con_holdout_exige_nombrar_una_particion_reservada_antes_de_tocar_nada` | FAILED, por comportamiento | `:720: Failed: DID NOT RAISE KitError`: sin partición, `main` llama a `abrir` (espiada) y lee |
+| T2 `test_kappa_sin_etiquetas_de_la_particion_nombrada_se_niega_sin_gastar` | FAILED, por la firma | `:564: TypeError: kappa_entre_sesiones() got an unexpected keyword argument 'particion'` |
+| T1, T3 y el reescrito | FAILED, por la firma | el mismo TypeError, en `_kappa` (`:564`) |
+| T10 `test_gastar_conserva_la_particion_de_la_linea` | FAILED | `ImportError: cannot import name 'particiones_del_preregistro'` (la función es nueva) |
+| `test_kappa_desde_registros_y_cli` (ajustado) | FAILED | `test_kit.py:815`: `'falta --particion'` no está en la salida, que es la negativa de `main` por ADR-0021 §3 nombrando `AUTORIZACION-holdout-1.md` |
+| T9 `test_una_pregunta_de_fidelidad_abre_su_particion` | PASSED | como prevé el encargo |
+| `test_una_linea_de_pregunta_cuenta_en_todo_el_fichero` (D9) | PASSED | el comportamiento no cambia |
+
+**2. Los mismos 13 ids en `D:/cm/rama`:** exit 0, 23 PASSED.
+
+**3. El comportamiento de `main` con el test viejo que fijaba el defecto** (para T1, T3 y T4 y el
+reescrito, que en `main` caen por la firma):
+- `test_una_pregunta_abre_todas_las_particiones_con_etiqueta`, el de `main`, en `D:/cm/main` (con sus
+  ficheros de test restaurados, `git restore --source=HEAD`): **PASSED**, exit 0. El defecto está: con
+  etiqueta en `holdout-1` y `holdout-2` y firmada solo `holdout-2`, `main` exige la firma de
+  `holdout-1` para contestar una pregunta sobre `holdout-2`.
+- El mismo test, el de `main`, en `D:/cm/rama` (`git restore --source=main`): **FAILED** en su línea
+  443, con
+  `assert 'AUTORIZACION-holdout-1.md' in "abrir material reservado exige nombrar la UNICA particion que se abre, una de (...) (ADR-0096 §4); no se ha llamado a la puerta ni se ha gastado nada"`,
+  de `ParticionDeKappaError`. La llamada sin partición ya no llega a la puerta. El mensaje de fallo del
+  test viejo («si esto deja de fallar, HAY FUGA») no describe lo que pasa: no hay fuga, porque la
+  llamada se niega antes de leer nada.
+
+**4. El D5 de `main` (T2)** no se enseñó en vivo: el test desechable que lo hacía lo negó la guardia
+tres veces (negativas 6 a 8) y no llegó a ejecutarse. Lo que hace `main`: el código de
+`paquete.py:1371-1373` de `main` (el bucle de `abrir` sobre `por_particion` y, detrás, `gastar_pregunta`
+sin condición) y la medida de `PUERTA-POR-PREGUNTA.md:194-200` («`P1 GASTADA despues: True`», con
+cero `LABEL_CASE`).
+
+**Después:** `git worktree remove --force` de los dos clones (`--force` porque cada uno tenía su
+`.venv` sin seguir, y el de `main` la copia de `test_puerta_holdout.py`), `git worktree prune`. Repo
+real: `git worktree list` = solo el repo; `git status --short` vacío; `git branch --list` = `main` y la
+rama; 192 tags; `git ls-remote --heads origin` = solo `main`. Los logs de la comparación quedan fuera
+del repo, en `D:/cm/*.log`.
+
+## El encargo, punto por punto
+
+| # | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| 1 | Base: `main` en 3da70faf, tag F40f sobre 392ad267, sin otras ramas, CI de `main` verde, ninguna otra sesión | Hecho | «La base», arriba |
+| 2 | PROJECT_STATE ≤ 24.800 tras la apertura | Hecho | 24.403 bytes; hoy, también 24.403 |
+| 3 | Contrato tal cual | Hecho | `contrato.yaml` (commit 0f556ed1); `CONTRATO:` verde en cada `make check` |
+| 4 | No se abre ningún holdout; ninguna línea de pregunta ni autorización; ni `PREREGISTRO.md` ni `knowledge/` | Hecho | `git diff --stat main...HEAD`: 12 ficheros, todos de `rutas_permitidas` (además, `contrato.yaml`) |
+| 5 | Ni el comando de F26 ni el fallback de `leer_fichero` | Hecho | ningún cambio de `holdout.py` toca `leer_fichero` ni `RESERVADAS[0]` (`holdout.py:395`): 0 líneas cambiadas que los nombren |
+| 6 | Ninguna cifra, umbral ni ADR | Hecho | el diff no toca `knowledge/` ni `docs/adr/` |
+| 7 | Nada del trader; `kit kappa --incluir-holdout` nunca sobre el repo real | Hecho | solo se ejecutaron tests sintéticos y `make check` |
+| 8 | La línea 114: lectura por tramos, ningún grep que la imprima, los subagentes avisados, 36-114 sin editar | Hecho | greps con `!**/test_puerta_holdout.py`; el auditor y el revisor, con la regla en su encargo; tramo 36-114 de `main` idéntico en el árbol (sha256 `8baa4a3a51f7…`, comprobado en F1 y en F2) |
+| 9 | D1: los dos cambios en esta rama | Hecho | F1 (kappa y CLI) y F2 (puerta) |
+| 10 | D2: la forma de la línea y el campo entero | Hecho | `_CAMPO_PARTICION`; T7 y T8 |
+| 11 | D3: tres motivos con su texto; niega por defecto; función aparte; `gastar_pregunta` conserva el campo | Hecho | `motivos_de_cierre`; `particiones_del_preregistro`; T6, T7, T8, T10 |
+| 12 | D4: `particion`, comprobación primero con error propio, abre solo esa, las demás y los retirados en `excluir`, el aviso sin la abierta | Hecho | `ParticionDeKappaError`; T1, T3, T4; el reescrito |
+| 13 | D5: sin etiquetas, se niega antes de gastar | Hecho | T2; T3 (solo retirados) |
+| 14 | D6: el orden comprobar → gastar → leer | Hecho | `paquete.py`: `abrir` → `gastar_pregunta` → `excluir` y `etiquetas_de_registros`; T1 (GASTADA tras leer), T2 y T4 (ABIERTA si no se abre) |
+| 15 | D7: la CLI exige `--pregunta` y `--particion`; error, salida 1, sin tocar nada | Hecho | `cli.py`, antes de cargar el feedback; T5 y `test_kappa_desde_registros_y_cli` |
+| 16 | D8: los bocetos, solo leídos; sin `git apply`; el código, escrito de cero | Hecho | se leyeron los dos `.patch` y nada más de esa carpeta (fase 0); el regex es otro |
+| 17 | D9: el docstring corregido, sin cambiar el comportamiento | Hecho | `holdout.py`; `test_una_linea_de_pregunta_cuenta_en_todo_el_fichero` |
+| 18 | Apertura: fila de HOLDOUT con la exposición del auditor del consultor, sin ids, fechas ni cifras | Hecho | fila 1 del 2026-12-07 (commit 0f556ed1) |
+| 19 | Fase 0: el auditor con la regla de la 114 y los ADR acotados; 0.0 de 15; 0.1 a-d; PARADA solo en sus tres casos | Hecho | «Fase 0»; Anexo A; ninguna PARADA |
+| 20 | F1: T1-T5; reescribir el test del defecto con nombre nuevo; ajustar `test_kappa_desde_registros_y_cli`; test por test en el informe | Hecho | «F1» (commit 243382d1) |
+| 21 | F2: T6-T10; los tests que abren reciben su partición; ninguno borrado ni debilitado; el de la puerta real sin tocar | Hecho | «F2» (commit 7cb7c80d) |
+| 22 | El recuento de tests en cada commit con tests nuevos | Hecho | 2389 → 2394 (F1) → 2400 (F2); `state check` OK |
+| 23 | Comparación: T2, T5, T6, T7 y T8 fallan en `main` y pasan en la rama | Hecho, T2 de otra forma | «Comparación con `main`», 1 y 2; T2 cae en `main` por la firma (Desviaciones, 1) |
+| 24 | Comparación: T1, T3 y T4, el comportamiento de `main` con el test viejo | Hecho | «Comparación con `main`», 3 |
+| 25 | Push como `fix/kappa-una-particion` y CI de Linux, con números de run | Ver «CI de Linux» | — |
+| 26 | El revisor, con la regla de la 114 y el alcance expreso; su informe pegado | Ver Anexo B | — |
+| 27 | El informe con sus secciones | Hecho | este fichero |
+| 28 | Fila de HOLDOUT de cada día con `make check`, antes del primero | Hecho | todo el trabajo, el 2026-12-07; filas 1 y 2 de ese día |
+| 29 | El uso del plan al abrir y al entregar | Hecho | «no medido» en los dos sitios |
+| 30 | La frase final | Hecho | «Estado» |
+
+## Desviaciones
+
+1. **T2 falla en `main` por la firma, no por comportamiento.** El encargo la pone con T5-T8, pero T2
+   tiene que nombrar la partición y en `main` eso da TypeError (ya lo advirtió el auditor, #38). El
+   D5 de `main` se cita del código y de la medida de `PUERTA-POR-PREGUNTA.md:194-200`; la
+   demostración en vivo la negó la guardia (negativas 6 a 8).
+2. **La primera mitad de T4 falla en `main` por comportamiento**, no por la firma como dice el encargo
+   («DID NOT RAISE»: sin partición, `main` abre y lee). La segunda mitad no llega a correr en `main`.
+3. **Un test más de los pedidos:** `test_una_linea_de_pregunta_cuenta_en_todo_el_fichero`, que fija lo
+   que el docstring corregido de D9 dice. Y T7 y T8 llevan seis casos cada uno, más que los ejemplos
+   del encargo. T7 añade el campo vacío y el campo fuera de su sitio; T8, `holdout-22`,
+   `holdout-2 bis`, `HOLDOUT-2`, `holdout-4` y `dev`. T3 lleva una segunda mitad (solo retirados
+   etiquetados → se niega antes de gastar), por la decisión 1 de la fase 0. T5 afirma además el
+   texto «falta --particion».
+4. **H8 corregido** (el docstring del módulo nombra `casos_ocultos`): no lo pedía el encargo; mismo
+   fichero, ruta permitida.
+5. **La comprobación de D7 va antes de cargar el feedback**; en `main` iba después. Así «sin tocar
+   nada» incluye no leer los registros.
+6. **`_autorizar(repo, particiones, abre)`**: el parámetro nuevo es obligatorio, no opcional. Así
+   cada llamada dice qué partición escribe la línea de P1.
+7. **Los clones, en `D:\cm`** y no en `C:\cm`, por el espacio de C:.
+8. **Se borraron las cuatro sesiones de temporales de pytest de C:** (disco lleno en la fase 0; «El
+   disco lleno»).
+
+## Lo que no se pudo medir o decidir
+
+- **El hueco del espaciado de `gastar_pregunta`** (0.0, punto 4), medido en la fase 0 y sin arreglar:
+  `_PREGUNTA` lee ABIERTA `estado:ABIERTA` y `estado:  ABIERTA`, y `gastar_pregunta` no las gasta (su
+  `replace` busca `estado: ABIERTA` con un espacio). Es «leída y no gastada», el modo de fallo que
+  ADR-0033 llama peor; latente, porque no existe ninguna línea de pregunta. El arreglo es una línea:
+  que `gastar_pregunta` lance si el reemplazo no cambia la línea, o que `_PREGUNTA` exija un solo
+  espacio. Decide el consultor; propuesta de deuda, abajo.
+- **El D5 de `main`, en vivo**: negado por la guardia (Desviaciones, 1).
+- **El fallback de `leer_fichero`** (`holdout.py:395`, `RESERVADAS[0]`) pasa por `abrir` y, con él, por
+  la regla nueva: una carpeta desconocida del holdout solo se leería si la pregunta escribe
+  `holdout-1`. **No medido**: deducido del código, y el fallback es de la rama siguiente.
+- **ADR-0036 (`:51`, `:159`) y ADR-0037 (`:277`)** (H2): no se leyeron, porque el encargo limita los ADR.
+  Si sus frases sobre el defecto de kappa llevan recuadro, lo decide el consultor.
+
+## Para la orden de cierre
+
+Nada de esto se toca en la rama: son rutas protegidas, o el cierre (`RITUAL.md`).
+
+**1. La deuda del punto 15** (`PROJECT_STATE.md:124`, «UNA PREGUNTA ABRE N PARTICIONES…»). Kappa deja
+de ser dueño, y la puerta ya ata cada pregunta a su partición. Propongo **sacarla de Technical Debt**
+(entera, a HISTORIA en el cierre) y que la deuda hermana de `:152` diga lo que queda:
+
+> - No existe el comando que mida F26 sobre una partición: la puerta protege solo `kit kappa --incluir-holdout`, y el arnés y la ingesta excluyen lo oculto. Dueño: la rama del comando de medida, que hereda de la puerta una partición por pregunta (F40g) y decide el fallback de `leer_fichero` (`RESERVADAS[0]`) (ADR-0096 §4).
+
+Y, si el consultor lo quiere en Technical Debt, el hueco del espaciado:
+
+> - `gastar_pregunta` no gasta una línea con `estado:ABIERTA` o `estado:  ABIERTA`, que `_PREGUNTA` lee ABIERTA: «leída y no gastada», latente sin preguntas (KAPPA-UNA-PARTICION.md, 0.0 punto 4). Dueño: la rama del comando de F26, antes de la primera pregunta.
+
+**2. La Next Action G** (`PROJECT_STATE.md:32`), entera:
+
+> G. PREREGISTRO.md relleno (ADR-0096, F39g): la rentabilidad de ADR-0092 fijada; F26, diagnóstico con la referencia de ADR-0043 y la regla de las 36 unidades efectivas, sobre febrero de 2026 grabado con vídeo y voz (holdout-1 cerrada mientras tanto); ninguna pregunta ni autorización. La puerta abre una sola partición por pregunta, la que escribe su línea y nombra quien llama (F40g). Falta, con dueño: Aleks pide febrero al trader (mensaje del consultor); la rama del comando de medida de F26, que añade la primera pregunta con su partición; el hash de la spec, en la rama de la medida de rentabilidad (ADR-0096 §5). fidelidad-1: 4 retirados y 6 medibles; holdout-3: 1 y 7.
+
+**3. R5.1** (`docs/plan/HOJA-DE-RUTA.md:476-487`). Su «Hecho cuando» («la puerta abre una sola partición
+por pregunta») **se cumple en lo de la puerta**: `motivos_de_cierre` cierra toda partición que la línea
+de la pregunta no escriba (T6, T7, T8), y kappa abre solo la que nombra quien llama (el reescrito,
+T1, T4). Pero su «Qué es» deja otra cosa pendiente: pedir febrero de 2026 con vídeo y voz. Dos
+opciones:
+- (a) R5.1 sigue abierta solo por febrero. Su «Qué es» pierde la frase de la puerta y su «Hecho
+  cuando» pasa a «febrero de 2026, con vídeo y voz, pedido al trader».
+- (b) R5.1 HECHA, y febrero pasa a otra entrada.
+
+Recomiendo (a), porque febrero es condición previa de F26, que es lo que R5.1 agrupa. Si es (a), el
+«Qué es» queda: «… A-16 ABIERTA con la regla de ADR-0092 §9). La puerta abre una sola partición por
+pregunta (HECHO en `trabajo/kappa-una-particion`: la línea de la pregunta la escribe, y quien llama la
+nombra). Queda: pedir febrero de 2026 con vídeo y voz.» (`tests/unit/test_hoja_de_ruta.py` decide si
+una entrada HECHA puede nombrar letras: comprobarlo en el cierre.)
+
+**4. Enmienda de ADR-0033**, al final de su enmienda del 2026-09-21. «Lo que NO cierra», primera
+viñeta, deja de ser cierta:
+
+> **Enmienda del <fecha del cierre> (`trabajo/kappa-una-particion`): una pregunta abre UNA partición.** La primera viñeta de «Lo que esta enmienda NO cierra» deja de ser cierta. (1) La línea de cada pregunta de `PREREGISTRO.md` escribe, justo después de su estado, la partición que abre: `- pregunta: P1 | estado: ABIERTA | particion: holdout-2 | de qué va`; su valor es el campo entero, hasta `|` o el fin de línea. (2) `motivos_de_cierre` cierra la puerta si la pregunta que cita la autorización no escribe partición, escribe un nombre que no está en `RESERVADAS` u otra partición que la que se abre: lo hereda todo llamante, el comando de F26 incluido (decisión del consultor del 2026-12-07; ADR-0096 §4 y §5). (3) `kit kappa --incluir-holdout` exige además `--particion`; `kappa_entre_sesiones` abre solo esa, y las etiquetas de las demás particiones reservadas y las de los retirados siguen en `excluir`; si la nombrada no tiene etiquetas en las dos rondas, se niega antes de gastar la pregunta. El orden comprobar → gastar → leer no cambia. El test que fijaba el defecto, `test_una_pregunta_abre_todas_las_particiones_con_etiqueta`, se reescribió como `test_una_pregunta_abre_solo_la_particion_que_nombra_quien_llama` y afirma lo contrario.
+
+Las frases viejas de la enmienda del 2026-09-21 que describen la sección `## Preguntas` (`:160`) y
+«`--incluir-holdout` exige `--pregunta <id>`» (`:169-170`) quedan completadas por esta enmienda, sin
+editarlas. ADR-0041 `:82` («`kit kappa` no lee nunca un retirado, ni con `--incluir-holdout`») sigue
+siendo cierto (T3).
+
+**5. `PREREGISTRO.md`, líneas 22-26**, el párrafo entero:
+
+> - **Hoy la puerta está cerrada para las seis particiones** (`holdout-1/2/3`, `fidelidad-1/2/3`): no existe ninguna autorización y este fichero no declara ninguna pregunta. La puerta solo abre una pregunta declarada aquí, en estado ABIERTA, y solo para la partición que su línea escribe justo después del estado (`| particion: <nombre>`; `src/botsito/cases/holdout.py`, `_PREGUNTA` y `_CAMPO_PARTICION`): una pregunta abre UNA partición. La primera la añade, ABIERTA y con su partición escrita, la rama que construya el comando de medida de F26 (ADR-0096 §5). Cualquier cambio de este fichero invalida las autorizaciones que haya.
+
+Al envolverlo en líneas, ninguna puede empezar por `- pregunta:` (H5: ADR-0096 §5, y el test del
+repo real de `test_puerta_holdout.py` exige cero preguntas). Cambia el blob de `PREREGISTRO.md`, y
+hoy no hay ninguna autorización que invalidar.
+
+**6. Los demás textos de rutas protegidas (0.1 c):**
+- `knowledge/cases/fidelidad/README.md:51-54` (H1), el recuadro entero:
+  > **Antes de la PRIMERA autorización** ya no queda agujero en `kappa_entre_sesiones` (ADR-0033, enmiendas del 2026-09-21 y del <fecha del cierre>): todo caso reservado cuya etiqueta se lee pasó antes por la puerta, kappa lee solo la partición que nombra quien llama, y la puerta solo la abre si la línea de la pregunta en `PREREGISTRO.md` la escribe. Hoy, además, `PREREGISTRO.md` no declara ninguna pregunta y no hay ninguna autorización.
+
+  Es un commit que toca `knowledge/cases/`: lleva el trailer `Fuente: ADR-0033` en el cuerpo.
+- ADR-0036 y ADR-0037 (H2): sin leer; decide el consultor.
+- Los informes cerrados que nombran el test viejo (`PUERTA-POR-PREGUNTA.md:191`;
+  `PREREGISTRO-INVENTARIO.md:151` y `:167`), si el consultor quiere recuadro:
+  > **Corrección del <fecha del cierre> (`trabajo/kappa-una-particion`):** `test_una_pregunta_abre_todas_las_particiones_con_etiqueta` ya no existe con ese nombre: se reescribió como `test_una_pregunta_abre_solo_la_particion_que_nombra_quien_llama`, y afirma lo contrario. El cuerpo queda intacto.
+
+**7. El recuento de tests:** 2400 funciones de test (`uv run botsito state check` en verde con
+`PROJECT_STATE.md` en 2400); el último `make check`, 4045 passed y 6 xfailed.
+
+**8. `PROJECT_STATE.md`:** 24.403 bytes. Si sale la deuda de `:124` y entran el texto nuevo de `:152` y
+la G de arriba, se mide en el cierre contra el tope de 25.000 (`tests/unit/test_project_state.py`).
+
 ## Anexo A · El informe del subagente `auditor-encargo` (fase 0, 2026-12-07)
 
 Tal cual, salvo su última sección («Lecturas y comandos»), cuyo contenido va resumido en la fila de la
@@ -503,4 +717,5 @@ de la fase 0 de `HOLDOUT-EXPOSICIONES.md` (2026-12-07); aquí no se repiten.
 
 ## Estado
 
-EN CURSO.
+EN CURSO: F1 y F2 hechas y commiteadas, y la comparación con `main` hecha. Faltan la CI de Linux por
+`fix/kappa-una-particion` y el revisor.
