@@ -176,7 +176,8 @@ def particiones_del_preregistro(texto: str) -> dict[str, str | None]:
     escribe justo despues del estado o la deja vacia (`_CAMPO_PARTICION`).
 
     Las mismas preguntas que `preguntas_del_preregistro`, leidas con el mismo `_PREGUNTA`: la
-    particion es un campo de la misma linea, no una seccion aparte que se pueda desincronizar.
+    particion es un campo de la linea donde acaba el estado (que, por los `\\s*` de `_PREGUNTA`,
+    puede no ser la del `- pregunta:`), no una seccion aparte que se pueda desincronizar.
     """
     salida: dict[str, str | None] = {}
     for m in _PREGUNTA.finditer(texto):
@@ -339,6 +340,13 @@ def gastar_pregunta(repo: Path, pregunta: str) -> Path:
 
     Solo cambia `estado: ABIERTA` por `estado: GASTADA`: la particion que la linea escribe y el
     resto de la linea se conservan (`test_gastar_conserva_la_particion_de_la_linea`).
+
+    HUECO LATENTE, de antes de la rama `trabajo/kappa-una-particion` y sin arreglar en ella: con
+    `estado:ABIERTA` o `estado:  ABIERTA`, con la pregunta partida en dos lineas, o con su id
+    repetido, `preguntas_del_preregistro` la lee ABIERTA y esta funcion deja el fichero byte a byte
+    igual -medido-, asi que el blob no cambia y la autorizacion sigue abriendo: «leida y no
+    gastada». Latente mientras el pre-registro no declare preguntas (KAPPA-UNA-PARTICION.md, «Lo que
+    no se pudo medir o decidir»).
     """
     ruta = repo / FICHERO_PREREGISTRO
     try:
