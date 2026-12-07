@@ -702,11 +702,14 @@ def _registro_label(repo: Path, sesion: str, caso: str, valor: str, **extra: Any
     return escribir_registro(repo / "knowledge" / "feedback", campos).stem
 
 
-def _autorizar(repo: Path, particiones: list[str]) -> None:
+def _autorizar(repo: Path, particiones: list[str], abre: str) -> None:
     """Git, PREREGISTRO relleno, ADR y una autorizacion commiteada por particion, en un repo de
     PRUEBA. Nunca en el real: el PREREGISTRO del proyecto esta relleno desde ADR-0096, pero sin
     ninguna pregunta ni autorizacion commiteada, asi que la puerta de ADR-0033 sigue cerrada por
-    esas dos barreras (ADR-0096, «Por que elegimos esta opcion» e «Impacto»)."""
+    esas dos barreras (ADR-0096, «Por que elegimos esta opcion» e «Impacto»).
+
+    `abre` es la particion que escribe la linea de P1: la puerta solo abre esa, aunque haya
+    autorizaciones de otras citando P1 (rama `trabajo/kappa-una-particion`)."""
     import subprocess
 
     def git(*args: str) -> None:
@@ -720,7 +723,7 @@ def _autorizar(repo: Path, particiones: list[str]) -> None:
     validation.mkdir(parents=True, exist_ok=True)
     preregistro = (
         "# PREREGISTRO\n\numbral: 0.8\n\n## Preguntas\n\n"
-        "- pregunta: P1 | estado: ABIERTA | kappa entre las dos rondas\n"
+        f"- pregunta: P1 | estado: ABIERTA | particion: {abre} | kappa entre las dos rondas\n"
     )
     (validation / "PREREGISTRO.md").write_text(preregistro, encoding="utf-8")
     datos = preregistro.encode("utf-8")
@@ -820,7 +823,7 @@ def test_kappa_desde_registros_y_cli(tmp_path: Path, capsys: pytest.CaptureFixtu
     # SOLO holdout-2: los 2 casos dev y el suyo, 6 unidades; los de holdout-1 y holdout-3
     # siguen sin leerse y se cuentan en el aviso (hasta esta rama, una P1 citada por tres
     # autorizaciones abria las tres: 10 unidades de 5 casos).
-    _autorizar(repo, ["holdout-2"])
+    _autorizar(repo, ["holdout-2"], abre="holdout-2")
     assert cli.main(una) == 0
     out = capsys.readouterr()
     assert "unidades: 6" in out.out and "po: 0.833" in out.out and "kappa: 0.714" in out.out
@@ -872,7 +875,7 @@ def test_kappa_cli_con_holdout_sin_particion_sale_con_1_aunque_todo_este_firmado
     for caso in sorted(doc["asignacion"]):
         _registro_label(repo, s1, caso, "07-11: venta; 11-15: no_trade")
         _registro_label(repo, s2, caso, "07-11: venta; 11-15: no_trade")
-    _autorizar(repo, ["holdout-1", "holdout-2", "holdout-3"])
+    _autorizar(repo, ["holdout-1", "holdout-2", "holdout-3"], abre="holdout-2")
     capsys.readouterr()
     abrir = [*base, "kappa", "--sesion-a", s1, "--sesion-b", s2, "--incluir-holdout"]
     assert cli.main([*abrir, "--pregunta", "P1"]) == 1

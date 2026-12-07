@@ -48,7 +48,10 @@ def _blob(texto: str) -> str:
     return hashlib.sha1(b"blob %d\x00" % len(datos) + datos).hexdigest()  # noqa: S324
 
 
-RELLENO = "# PREREGISTRO\n\n## Preguntas\n\n- pregunta: P1 | estado: ABIERTA | una pregunta\n"
+RELLENO = (
+    "# PREREGISTRO\n\n## Preguntas\n\n"
+    "- pregunta: P1 | estado: ABIERTA | particion: holdout-2 | una pregunta\n"
+)
 AUTORIZACION = (
     "particion: holdout-2\nautorizado_por: el usuario\nfecha: 2026-10-01\nadr: ADR-0099\n"
     f"pregunta: P1\npreregistro_blob: {_blob(RELLENO)}\n"

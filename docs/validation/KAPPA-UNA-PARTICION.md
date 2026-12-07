@@ -240,6 +240,66 @@ ese fichero siguen idénticas en la rama (ahora 39-117, por las dos importacione
 `from typing import Any`): comparado por un guion que no imprime ninguna línea, mismo sha256 del
 tramo (`8baa4a3a51f7…`). Recuento: 2389 → 2394 funciones de test.
 
+Commit de F1: `243382d1`, con su `make check` (4029 passed, 6 xfailed, SELLO sobre el árbol
+`76000790…`, 21 min).
+
+## F2 · La puerta: la pregunta con su partición (D2, D3, D9)
+
+**`src/botsito/cases/holdout.py`.**
+- `_CAMPO_PARTICION`, que se busca JUSTO donde acaba `_PREGUNTA` (tras el estado): `| particion:`
+  y el campo ENTERO hasta el siguiente `|` o el fin de línea, sin los blancos de los lados. Los
+  blancos son `[ \t]`, no `\s`, para no saltar de línea. Así `holdout-2.5`, `holdout-22` o
+  `holdout-2 bis` se leen como lo que son, y no como `holdout-2` (D2). El regex del boceto 02 de D8
+  no cumplía D2 (lo dice el encargo); este se escribió de cero.
+- `particiones_del_preregistro(texto) -> {id: particion o None}`, aparte de
+  `preguntas_del_preregistro`, que sigue dando `id -> estado` (D3). Usa el mismo `_PREGUNTA`.
+- En `motivos_de_cierre`, si la pregunta que cita la autorización existe en el pre-registro, tres
+  motivos nuevos, cada uno con su texto (D3, niega por defecto):
+  1. «no escribe que particion abre (`| particion: <nombre>` justo despues de su estado)»;
+  2. «escribe la particion X, que no es una particion reservada (…)»;
+  3. «abre X, no Y: una pregunta abre UNA particion, la que escribe su linea».
+
+  Si la pregunta no existe o el pre-registro no está commiteado, la puerta ya estaba cerrada por
+  su motivo de siempre, y no se añade otro.
+- D9: el docstring de `preguntas_del_preregistro` ya no dice «dentro de `## Preguntas`». Dice lo
+  que hace (lee todo el fichero) y por qué ADR-0096 §5 prohíbe una pregunta de ejemplo. El
+  comportamiento no cambia, y lo fija un test.
+- H8: el docstring del módulo decía que kappa pasa «via `casos_reservados`», y usa
+  `casos_ocultos`; corregido. El módulo lleva además un párrafo «UNA PREGUNTA, UNA PARTICION», y
+  `abrir` y `gastar_pregunta` lo nombran en sus docstrings.
+- `gastar_pregunta` no cambia: su `replace` toca solo `estado: ABIERTA`, y la partición se
+  conserva (T10).
+
+**Tests de hoy que esperan apertura, con su partición en la línea sintética (ninguno borrado ni
+debilitado):**
+- `RELLENO` de `test_puerta_holdout.py` lleva `| particion: holdout-2 |` (la de `BUENA`). La
+  llevan todos los tests que abren con él: `test_con_todo_en_orden_se_abre`,
+  `test_una_autorizacion_sin_commitear_no_autoriza`,
+  `test_cambiar_el_preregistro_despues_de_autorizar_cierra_la_puerta`,
+  `test_un_bom_no_rompe_una_autorizacion_buena`, `test_una_pregunta_gastada_no_se_vuelve_a_abrir`,
+  `test_abrir_exige_la_pregunta_que_la_autorizacion_cita`, los cinco de kappa de F1 y la tabla
+  parametrizada de motivos, que sigue con sus 15 casos y sus agujas.
+- `RELLENO` de `test_retirados.py`: lo mismo, para `holdout-2`.
+- `_autorizar(repo, particiones, abre)` de `test_kit.py`: el parámetro nuevo `abre` es la
+  partición que escribe la línea de P1, y sus dos llamadas pasan `abre="holdout-2"`.
+- El test de la puerta real (cero preguntas), en las líneas 36-114 de `main`, no se toca:
+  comprobado de nuevo, mismo sha256 del tramo.
+
+**Tests nuevos:**
+
+| test | qué afirma |
+|---|---|
+| T6 `test_la_pregunta_de_otra_particion_no_abre_esta` | P1 escribe `holdout-1` y la autorización de `holdout-2`, válida en todo lo demás, cita P1: un solo motivo, que nombra `'holdout-1'` y `'holdout-2'`, y `abrir` lanza |
+| T7 `test_la_pregunta_sin_particion_no_abre` (6 casos) | P1 sin el campo (dos formas), con el campo vacío (dos) o con `particion:` fuera de su sitio (tras la descripción, con `|` o con coma), y la autorización válida: un solo motivo, «no escribe que particion abre», y `abrir` lanza |
+| T8 `test_la_pregunta_con_un_nombre_que_no_es_reservado_no_abre` (6 casos) | `holdout-2.5`, `holdout-22`, `holdout-2 bis`, `HOLDOUT-2`, `holdout-4` y `dev`: un solo motivo, el del nombre inválido, y `abrir` lanza |
+| T9 `test_una_pregunta_de_fidelidad_abre_su_particion` | P1 escribe `fidelidad-2` (con blancos de más alrededor) y la autorización es de `fidelidad-2`: cero motivos, `abrir` no lanza. Pasa también en `main` |
+| T10 `test_gastar_conserva_la_particion_de_la_linea` | tras `gastar_pregunta`, el fichero es RELLENO con solo `ABIERTA` → `GASTADA`; `particiones_del_preregistro` sigue dando `holdout-2` |
+| `test_una_linea_de_pregunta_cuenta_en_todo_el_fichero` (D9, añadido) | una línea con forma de pregunta bajo `## Notas` es una pregunta: fija lo que el docstring corregido dice. No estaba en la lista del encargo; se añade porque D9 pide no cambiar el comportamiento, y esto lo deja medido |
+
+T6, T7 y T8 usan solo `motivos_de_cierre` y `abrir`, que existen en `main`, para que allí fallen
+por lo que afirman. La única importación nueva (`particiones_del_preregistro`) va dentro de T10.
+Recuento: 2394 → 2400 funciones de test.
+
 ## Anexo A · El informe del subagente `auditor-encargo` (fase 0, 2026-12-07)
 
 Tal cual, salvo su última sección («Lecturas y comandos»), cuyo contenido va resumido en la fila de la

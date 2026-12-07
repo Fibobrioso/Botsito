@@ -163,7 +163,8 @@ particiones: {dev: 0, holdout-1: 1, holdout-2: 1, holdout-3: 0}
 """
 RELLENO = (
     "# PREREGISTRO\n\numbral: 0.8\n\n## Preguntas\n\n"
-    "- pregunta: P1 | estado: ABIERTA | fidelidad de F26 sobre la particion\n"
+    "- pregunta: P1 | estado: ABIERTA | particion: holdout-2 | fidelidad de F26 sobre la "
+    "particion\n"
 )
 BUENA = (
     "particion: holdout-2\nautorizado_por: el usuario\nfecha: 2026-10-01\nadr: ADR-0099\n"
@@ -338,6 +339,122 @@ def test_gastar_una_pregunta_que_no_esta_o_ya_gastada(tmp_path: Path) -> None:
     gastar_pregunta(repo, "P1")
     with pytest.raises(HoldoutCerradoError, match="no se gasta dos veces"):
         gastar_pregunta(repo, "P1")
+
+
+# ---------------------------------------------------------------------------------------------
+# UNA PREGUNTA, UNA PARTICION: la linea de la pregunta escribe la particion que abre, y la puerta
+# cierra cualquier otra (rama `trabajo/kappa-una-particion`, D2 y D3). T6 a T8 usan solo
+# `motivos_de_cierre` y `abrir`, que existen en `main`: alli fallan por lo que afirman, porque la
+# puerta abre.
+# ---------------------------------------------------------------------------------------------
+
+
+def _con_pregunta(linea: str) -> tuple[str, str]:
+    """El pre-registro de RELLENO con otra linea de P1, y la autorizacion BUENA (holdout-2, P1)
+    anclada a ESE pre-registro: todo lo demas en orden, para que el unico motivo sea la linea."""
+    preregistro = RELLENO.replace(RELLENO.splitlines()[-1], linea)
+    return preregistro, BUENA.replace(blob_de(RELLENO), blob_de(preregistro))
+
+
+def test_la_pregunta_de_otra_particion_no_abre_esta(tmp_path: Path) -> None:
+    """T6: P1 escribe `holdout-1` y la autorizacion de `holdout-2`, valida en todo lo demas, cita
+    P1: `holdout-2` sigue cerrada, con un motivo que nombra las dos. Hasta esta rama abria: una
+    pregunta abria tantas particiones como autorizaciones la citaran."""
+    preregistro, autorizacion = _con_pregunta(
+        "- pregunta: P1 | estado: ABIERTA | particion: holdout-1 | de que va"
+    )
+    repo = _repo(tmp_path, preregistro, autorizacion)
+    motivos = motivos_de_cierre(repo, "holdout-2")
+    assert len(motivos) == 1, motivos
+    assert "'holdout-1'" in motivos[0] and "'holdout-2'" in motivos[0]
+    assert "una pregunta abre UNA particion" in motivos[0]
+    with pytest.raises(HoldoutCerradoError, match="abre 'holdout-1', no 'holdout-2'"):
+        abrir(repo, "holdout-2", "P1")
+
+
+@pytest.mark.parametrize(
+    "linea",
+    [
+        # la forma de hasta esta rama: sin el campo
+        "- pregunta: P1 | estado: ABIERTA | de que va",
+        "- pregunta: P1 | estado: ABIERTA",
+        # el campo, vacio
+        "- pregunta: P1 | estado: ABIERTA | particion: | de que va",
+        "- pregunta: P1 | estado: ABIERTA | particion:",
+        # el campo, pero no JUSTO despues del estado: no cuenta
+        "- pregunta: P1 | estado: ABIERTA | de que va | particion: holdout-2",
+        "- pregunta: P1 | estado: ABIERTA | de que va, particion: holdout-2",
+    ],
+)
+def test_la_pregunta_sin_particion_no_abre(tmp_path: Path, linea: str) -> None:
+    """T7: P1 no escribe su particion -sin el campo, vacio o fuera de su sitio- y la autorizacion
+    es valida: cerrada, con su motivo. Niega por defecto (D3)."""
+    preregistro, autorizacion = _con_pregunta(linea)
+    repo = _repo(tmp_path, preregistro, autorizacion)
+    motivos = motivos_de_cierre(repo, "holdout-2")
+    assert len(motivos) == 1, motivos
+    assert "no escribe que particion abre" in motivos[0]
+    with pytest.raises(HoldoutCerradoError, match="no escribe que particion abre"):
+        abrir(repo, "holdout-2", "P1")
+
+
+@pytest.mark.parametrize(
+    "nombre", ["holdout-2.5", "holdout-22", "holdout-2 bis", "HOLDOUT-2", "holdout-4", "dev"]
+)
+def test_la_pregunta_con_un_nombre_que_no_es_reservado_no_abre(tmp_path: Path, nombre: str) -> None:
+    """T8: `particion:` con un nombre fuera de RESERVADAS -los que empiezan por `holdout-2`
+    incluidos: el valor es el campo ENTERO (D2)- y la autorizacion de `holdout-2` valida: cerrada,
+    con el motivo del nombre invalido."""
+    preregistro, autorizacion = _con_pregunta(
+        f"- pregunta: P1 | estado: ABIERTA | particion: {nombre} | de que va"
+    )
+    repo = _repo(tmp_path, preregistro, autorizacion)
+    motivos = motivos_de_cierre(repo, "holdout-2")
+    assert len(motivos) == 1, motivos
+    assert f"escribe la particion {nombre!r}, que no es una particion reservada" in motivos[0]
+    with pytest.raises(HoldoutCerradoError, match="no es una particion reservada"):
+        abrir(repo, "holdout-2", "P1")
+
+
+def test_una_pregunta_de_fidelidad_abre_su_particion(tmp_path: Path) -> None:
+    """T9: P1 escribe `fidelidad-2` y la autorizacion es de `fidelidad-2`: abre. Las particiones
+    de fidelidad valen igual que las del kit (RESERVADAS). Pasa tambien en `main`, que no miraba
+    la linea: comprueba que la regla nueva no las deja fuera. Los blancos alrededor del valor no
+    cuentan."""
+    preregistro = RELLENO.replace("particion: holdout-2 |", "particion:  fidelidad-2  |")
+    repo = _repo(tmp_path, preregistro, None)
+    (repo / "docs" / "validation" / "AUTORIZACION-fidelidad-2.md").write_text(
+        BUENA.replace("holdout-2", "fidelidad-2").replace(blob_de(RELLENO), blob_de(preregistro)),
+        encoding="utf-8",
+    )
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", "autoriza fidelidad-2")
+    assert motivos_de_cierre(repo, "fidelidad-2") == []
+    abrir(repo, "fidelidad-2", "P1")  # no lanza
+
+
+def test_gastar_conserva_la_particion_de_la_linea(tmp_path: Path) -> None:
+    """T10: gastar solo cambia el estado; la particion y el resto de la linea se quedan."""
+    from botsito.cases.holdout import particiones_del_preregistro
+
+    repo = _repo(tmp_path, RELLENO, BUENA)
+    gastar_pregunta(repo, "P1")
+    texto = (repo / FICHERO_PREREGISTRO).read_text(encoding="utf-8")
+    assert texto == RELLENO.replace("estado: ABIERTA", "estado: GASTADA")
+    assert preguntas_del_preregistro(texto) == {"P1": "GASTADA"}
+    assert particiones_del_preregistro(texto) == {"P1": "holdout-2"}
+
+
+def test_una_linea_de_pregunta_cuenta_en_todo_el_fichero() -> None:
+    """D9: `preguntas_del_preregistro` lee TODO el fichero, no solo `## Preguntas` como decia su
+    docstring hasta esta rama. Fija lo que hace -no se cambia-: una linea con la forma de una
+    pregunta es una pregunta viva este donde este, y por eso ADR-0096 §5 prohibe escribir una de
+    ejemplo en el pre-registro."""
+    texto = (
+        "# PREREGISTRO\n\n## Notas\n\n- pregunta: P7 | estado: ABIERTA | particion: holdout-3\n"
+        "\n## Preguntas\n\n- pregunta: P1 | estado: ABIERTA | particion: holdout-2\n"
+    )
+    assert preguntas_del_preregistro(texto) == {"P7": "ABIERTA", "P1": "ABIERTA"}
 
 
 def test_el_lector_decide_sobre_la_ruta_resuelta(tmp_path: Path) -> None:

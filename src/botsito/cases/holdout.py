@@ -9,7 +9,7 @@ comprobaba, y la guarda de `tests/conftest.py` era un stub.
 LO QUE PASA POR ESTA PUERTA, y lo que no (se comprueba con un grep, `test_import_contracts`):
   - Pasa: cualquier lectura de `knowledge/cases/holdout/{1,2,3}/**` que no sea su `README.md`
     (`leer_fichero`), y el VALOR de un `LABEL_CASE` cuyo caso esta asignado a una particion
-    reservada (`kappa_entre_sesiones`, via `casos_reservados`). Ningun modulo de `src/` fuera de
+    reservada (`kappa_entre_sesiones`, via `casos_ocultos`). Ningun modulo de `src/` fuera de
     este nombra la carpeta del holdout.
   - NO pasa: las velas de mercado. Construir o comprobar un paquete exige leer las de todos los dias
     del universo, reservados incluidos -que dias son reservados depende de cuales entran, y eso de
@@ -33,6 +33,13 @@ PREREGISTRO no lo mueve-, sobrevive a un rebase o a un merge, y se compara direc
 que ir a buscar el fichero dentro de el, y un rebase lo deja apuntando a nada. Consecuencia
 declarada: si los umbrales se cambian y despues se devuelven byte a byte a lo aprobado, la puerta
 vuelve a abrir, porque el contenido vuelve a ser el aprobado.
+
+UNA PREGUNTA, UNA PARTICION (rama `trabajo/kappa-una-particion`, decision del consultor del
+2026-12-07 sobre ADR-0096 §4 y §5): la linea de cada pregunta del pre-registro escribe la particion
+que abre, y `motivos_de_cierre` cierra cualquier otra. Quien llama nombra la particion
+(`kit kappa --particion`) y la puerta comprueba que es la de la pregunta, asi que lo hereda todo
+llamante. Hasta esa rama una pregunta abria tantas particiones como autorizaciones la citaran, y en
+kappa cuantas lo decidia el dato (ADR-0033, enmienda del 2026-09-21, «Lo que NO cierra»).
 """
 
 from __future__ import annotations
@@ -89,6 +96,16 @@ _PREGUNTA = re.compile(
     r"^-\s*pregunta:\s*(?P<id>[A-Za-z0-9][\w-]*)\s*\|\s*estado:\s*(?P<estado>\S+)",
     re.MULTILINE,
 )
+# La PARTICION que abre cada pregunta, en su misma linea y JUSTO DESPUES del estado:
+#
+#     - pregunta: P1 | estado: ABIERTA | particion: holdout-2 | de que va, en una frase
+#
+# Su valor es el campo ENTERO, hasta el siguiente `|` o el fin de linea y sin los blancos de los
+# lados: `holdout-2.5` o `holdout-22` se leen como lo que son, nombres que no estan en RESERVADAS,
+# y no como `holdout-2` (decision del consultor del 2026-12-07). Se busca justo donde acaba
+# `_PREGUNTA`, asi que un `particion:` en otro sitio de la linea no cuenta y la puerta niega. Los
+# blancos son `[ \t]` y no `\s` para no saltar a la linea siguiente.
+_CAMPO_PARTICION = re.compile(r"[ \t]*\|[ \t]*particion:(?P<particion>[^|\n]*)")
 ABIERTA, GASTADA = "ABIERTA", "GASTADA"
 _SHA = re.compile(r"^[0-9a-f]{40}$", re.ASCII)
 _FECHA = re.compile(r"^\d{4}-\d{2}-\d{2}$", re.ASCII)
@@ -135,17 +152,38 @@ def _commiteado_y_sin_cambios(repo: Path, ruta: str) -> str | None:
 
 
 def preguntas_del_preregistro(texto: str) -> dict[str, str]:
-    """`id -> estado` de las preguntas declaradas en el pre-registro.
+    """`id -> estado` de las preguntas declaradas en el pre-registro. La particion que abre cada
+    una la da `particiones_del_preregistro`.
 
-    La forma es una linea por pregunta dentro de `## Preguntas`:
+    La forma es una linea por pregunta, con su estado y, justo despues, la particion que abre:
 
-        - pregunta: P1 | estado: ABIERTA | de que va, en una frase
+        - pregunta: P1 | estado: ABIERTA | particion: holdout-2 | de que va, en una frase
+
+    Se lee en TODO el fichero, y no solo bajo una seccion: cualquier linea con esta forma es una
+    pregunta viva, y por eso ADR-0096 §5 prohibe escribir una como ejemplo en el pre-registro.
+    Hasta la rama `trabajo/kappa-una-particion` este docstring decia «dentro de `## Preguntas`», y
+    el regex nunca lo comprobo.
 
     Empieza por `- ` a proposito: el parser de la AUTORIZACION parte por el primer `:` de cada
     linea, asi que una linea que empezara por `pregunta:` en columna cero seria una clave si
     alguien reusara ese parser aqui.
     """
     return {m.group("id"): m.group("estado") for m in _PREGUNTA.finditer(texto)}
+
+
+def particiones_del_preregistro(texto: str) -> dict[str, str | None]:
+    """`id -> particion` que escribe la linea de cada pregunta del pre-registro, o None si no la
+    escribe justo despues del estado o la deja vacia (`_CAMPO_PARTICION`).
+
+    Las mismas preguntas que `preguntas_del_preregistro`, leidas con el mismo `_PREGUNTA`: la
+    particion es un campo de la misma linea, no una seccion aparte que se pueda desincronizar.
+    """
+    salida: dict[str, str | None] = {}
+    for m in _PREGUNTA.finditer(texto):
+        campo = _CAMPO_PARTICION.match(texto, m.end())
+        valor = campo.group("particion").strip() if campo is not None else ""
+        salida[m.group("id")] = valor or None
+    return salida
 
 
 def motivos_de_cierre(repo: Path, particion: str) -> list[str]:
@@ -229,6 +267,28 @@ def motivos_de_cierre(repo: Path, particion: str) -> list[str]:
                 f"{ruta}: la pregunta {campos['pregunta']!r} ya se gasto (estado {estado}): una "
                 f"autorizacion abre UNA pregunta, y esa ya esta contestada"
             )
+        # UNA PREGUNTA, UNA PARTICION (ver el docstring del modulo): la particion la escribe la
+        # LINEA de la pregunta, y la puerta solo abre esa. Niega por defecto: sin el campo, con un
+        # nombre que no es de RESERVADAS o con otra particion, cerrada.
+        if estado is not None:
+            escrita = particiones_del_preregistro(preregistro).get(campos["pregunta"])
+            if escrita is None:
+                motivos.append(
+                    f"{FICHERO_PREREGISTRO}: la pregunta {campos['pregunta']!r} no escribe que "
+                    f"particion abre (`| particion: <nombre>` justo despues de su estado): una "
+                    f"pregunta abre UNA particion, la que escribe su linea"
+                )
+            elif escrita not in RESERVADAS:
+                motivos.append(
+                    f"{FICHERO_PREREGISTRO}: la pregunta {campos['pregunta']!r} escribe la "
+                    f"particion {escrita!r}, que no es una particion reservada {RESERVADAS}"
+                )
+            elif escrita != particion:
+                motivos.append(
+                    f"{FICHERO_PREREGISTRO}: la pregunta {campos['pregunta']!r} abre "
+                    f"{escrita!r}, no {particion!r}: una pregunta abre UNA particion, la que "
+                    f"escribe su linea"
+                )
     return motivos
 
 
@@ -240,7 +300,8 @@ def abrir(repo: Path, particion: str, pregunta: str) -> None:
     2026-09-21 este parametro se llamaba `para_que`, era una frase y solo aparecia en el mensaje
     de error: cuando la puerta ABRIA -que es cuando importa- esa cadena no dejaba rastro en
     ningun sitio, porque `abrir` es pura y no escribe. Con el id, el acto de abrir DECLARA para
-    que se abre, y esa declaracion se compara.
+    que se abre, y esa declaracion se compara. Y la linea de esa pregunta en el pre-registro tiene
+    que escribir esta misma `particion` (`motivos_de_cierre`): una pregunta abre UNA.
 
     Sigue siendo PURA: comprueba y vuelve. Quien gasta la pregunta es el COMANDO, y la gasta
     ANTES de leer (ADR-0033, enmienda del 2026-09-21).
@@ -275,6 +336,9 @@ def gastar_pregunta(repo: Path, pregunta: str) -> Path:
 
     Escribe y no commitea, como `kit anclar`. Y en cuanto escribe, la puerta YA esta cerrada
     aunque nadie haya commiteado: `_commiteado_y_sin_cambios` exige que el arbol coincida con HEAD.
+
+    Solo cambia `estado: ABIERTA` por `estado: GASTADA`: la particion que la linea escribe y el
+    resto de la linea se conservan (`test_gastar_conserva_la_particion_de_la_linea`).
     """
     ruta = repo / FICHERO_PREREGISTRO
     try:
