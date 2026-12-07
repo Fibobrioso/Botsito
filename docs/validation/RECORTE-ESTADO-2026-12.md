@@ -331,7 +331,45 @@ ni de Reglas vivas tiene evidencia que no admita duda de estar pagada, repetida 
 Action, en CLAUDE.md o en un runbook, sustituida, o viva literal en otro sitio. Las dos que más se
 acercan, `:92` (el ADR 0087) y `:135` (A-35), en «Dudosas».
 
+## Añadido del consultor (2026-12-06, 20:45 de Lima)
+
+Llegó hacia las 20:40 del reloj de la máquina (el añadido dice 20:45), con F1 ya aplicada y sus
+tests sueltos en marcha. Copiado tal cual (también al final del encargo):
+
+> Modelo: Opus 5.5 · Esfuerzo: medio
+>
+> Añadido del consultor (2026-12-06, 20:45 de Lima) a trabajo/recorte-estado-2026-12. Cópialo tal cual al final del encargo y a su sección del informe. Va en un commit propio con su make check, hoy, antes de medianoche; si la rama ya está entregada, es un commit más antes del cierre, con su push a fix/ y su CI.
+>
+> Una fila nueva en HOLDOUT-EXPOSICIONES.md, con fecha de hoy, que nombre esta rama y diga, sin ninguna fecha de día reservado ni ninguna cifra:
+> - Qué pasó: hoy, hacia las 20:30 de Lima, un subagente de solo lectura de un diagnóstico sin rama del consultor (sesión paralela de Claude Code; carpeta NOCHE-2026-12-07, diagnóstico G, fuera del repo) vio en la salida de un comando, al leer HOLDOUT-EXPOSICIONES.md por encargo del consultor, una fila ya commiteada en main que lleva la fecha de un día reservado de mayo de 2026 y las cifras por día del calendario de ese mes.
+> - Quién lo vio: ese subagente. No copió nada a ningún fichero; la sesión que lo lanzó no volvió a leerlo; el consultor no lo ha visto.
+> - Qué se usa: nada. Ninguna cifra ni ninguna fecha de lo visto entra en ningún fichero, encargo ni decisión.
+> - Por qué se declara desde esta rama: el diagnóstico no tenía rama, y el encargo del consultor decía que no dejaba fila; es un error del consultor, que mandó leer ese fichero sin nombrar la fila ni la rama que la escribe.
+> No abras ni busques la fila que el subagente vio: para escribir esta no hace falta.
+>
+> Para la orden de cierre, dos líneas más:
+> - Technical Debt: HOLDOUT-EXPOSICIONES.md lleva, en filas que cualquier sesión lee, cifras y fechas de meses reservados ya declaradas, y la guardia no lo cubre; quien lo lee para otra cosa se expone otra vez.
+> - ERRORES-RECURRENTES, error del consultor (importa): mandó a un diagnóstico sin rama leer HOLDOUT-EXPOSICIONES.md y escribió que no dejaba fila. Lección, que ya estaba escrita: un diagnóstico sin rama que lea material o declaraciones nombra en su encargo la fila que deja y la rama que la escribe.
+
+### Cómo se aplicó
+
+En su commit propio, con su `make check`, hoy antes de medianoche (la rama aún no estaba entregada):
+
+1. **Copiado tal cual** al final de `docs/encargos/trabajo-recorte-estado-2026-12.md` y aquí.
+2. **La fila nueva de `HOLDOUT-EXPOSICIONES.md`**, con fecha de hoy y que nombra esta rama, escrita a
+   las 21:08 con los cuatro puntos del añadido (qué pasó, quién lo vio, qué se usa y por qué se
+   declara desde esta rama), sin ninguna fecha de día reservado ni ninguna cifra. **No se abrió ni se
+   buscó la fila que el subagente vio**: para escribir la nueva solo se leyó la cabecera de la tabla
+   (`grep -m1 -A1 '^| Fecha'`) y las filas de esta rama, que la sesión había escrito. Dos columnas
+   que el añadido no fija: «Particiones» dice mayo de 2026 sin nombrar la partición (esta rama no la
+   busca), y «¿Quema?» queda «sin decidir aquí», para el consultor (ADR-0021).
+3. **En el mismo commit, otra fila**, que corrige sin editarla la segunda fila de la rama («escrita
+   después, a las 20:55», cuando fue hacia las 20:10; ver F1).
+4. **Las dos líneas «Para la orden de cierre»** (la de Technical Debt y la de ERRORES-RECURRENTES)
+   no se escriben en esta rama: `docs/runbooks/` está protegido en el contrato y la orden de cierre es
+   la que las pide. Van, literales, en «Para la orden de cierre», con lo que pesa la de Technical Debt.
+
 ## Estado
 
-EN CURSO: fase 0 y F1 hechas; F2 sin commit (ninguna línea sale); sigue el añadido del consultor y
-la entrega (F3).
+EN CURSO: fase 0, F1 y el añadido del consultor hechos; F2 sin commit (ninguna línea sale); sigue la
+entrega (F3).

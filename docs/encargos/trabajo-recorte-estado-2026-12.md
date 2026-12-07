@@ -48,3 +48,23 @@ Dado por Aleks (consultor) el 2026-12-06, en un solo mensaje. Copiado tal cual.
 > docs/validation/RECORTE-ESTADO-2026-12.md: la base, la 0.0, el inventario, cada línea tocada con su antes y su después en bytes, su condición y su evidencia, las que se quedaron con duda, el tamaño final, la CI, el revisor y «Para la orden de cierre». El uso del plan al abrir y al entregar es un dato de Aleks: pídeselo en un solo mensaje al final y, si no está, «pendiente de Aleks». Cada día con make check lleva su fila de HOLDOUT que nombre la rama.
 >
 > Termina con: «Rama lista para revisión, NO cerrada.»
+
+## Añadido del consultor (2026-12-06, 20:45 de Lima)
+
+Dado por Aleks en la conversación de la sesión, con la rama abierta (F1 en su `make check`).
+Copiado tal cual.
+
+> Modelo: Opus 5.5 · Esfuerzo: medio
+>
+> Añadido del consultor (2026-12-06, 20:45 de Lima) a trabajo/recorte-estado-2026-12. Cópialo tal cual al final del encargo y a su sección del informe. Va en un commit propio con su make check, hoy, antes de medianoche; si la rama ya está entregada, es un commit más antes del cierre, con su push a fix/ y su CI.
+>
+> Una fila nueva en HOLDOUT-EXPOSICIONES.md, con fecha de hoy, que nombre esta rama y diga, sin ninguna fecha de día reservado ni ninguna cifra:
+> - Qué pasó: hoy, hacia las 20:30 de Lima, un subagente de solo lectura de un diagnóstico sin rama del consultor (sesión paralela de Claude Code; carpeta NOCHE-2026-12-07, diagnóstico G, fuera del repo) vio en la salida de un comando, al leer HOLDOUT-EXPOSICIONES.md por encargo del consultor, una fila ya commiteada en main que lleva la fecha de un día reservado de mayo de 2026 y las cifras por día del calendario de ese mes.
+> - Quién lo vio: ese subagente. No copió nada a ningún fichero; la sesión que lo lanzó no volvió a leerlo; el consultor no lo ha visto.
+> - Qué se usa: nada. Ninguna cifra ni ninguna fecha de lo visto entra en ningún fichero, encargo ni decisión.
+> - Por qué se declara desde esta rama: el diagnóstico no tenía rama, y el encargo del consultor decía que no dejaba fila; es un error del consultor, que mandó leer ese fichero sin nombrar la fila ni la rama que la escribe.
+> No abras ni busques la fila que el subagente vio: para escribir esta no hace falta.
+>
+> Para la orden de cierre, dos líneas más:
+> - Technical Debt: HOLDOUT-EXPOSICIONES.md lleva, en filas que cualquier sesión lee, cifras y fechas de meses reservados ya declaradas, y la guardia no lo cubre; quien lo lee para otra cosa se expone otra vez.
+> - ERRORES-RECURRENTES, error del consultor (importa): mandó a un diagnóstico sin rama leer HOLDOUT-EXPOSICIONES.md y escribió que no dejaba fila. Lección, que ya estaba escrita: un diagnóstico sin rama que lea material o declaraciones nombra en su encargo la fila que deja y la rama que la escribe.
