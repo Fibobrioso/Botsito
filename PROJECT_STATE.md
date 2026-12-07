@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/recorte-estado-2026-12
+main
 
 ## Current Feature
-trabajo/recorte-estado-2026-12 EN CURSO (Carril: guardias y deuda): PROJECT_STATE.md por debajo de 23.300 bytes con los criterios de docs/state/README.md. Encargo docs/encargos/trabajo-recorte-estado-2026-12.md; informe docs/validation/RECORTE-ESTADO-2026-12.md.
+Ninguna abierta: trabajo/recorte-estado-2026-12 cerrada en main (stable/F40f-recorte-estado-2026-12). Lo siguiente, en la Next Action (F).
 
 ## Stable Main State
-8644d110 · merge de `trabajo/preparacion-julio-2024` (tag `stable/F40e-preparacion-julio-2024`), sobre `stable/F40d-rejilla-h4-servidor` (01d42865). Informe docs/validation/PREPARACION-JULIO-2024.md; el registro del cierre, al final de HISTORIA.
+392ad267 · merge de `trabajo/recorte-estado-2026-12` (tag `stable/F40f-recorte-estado-2026-12`), sobre `stable/F40e-preparacion-julio-2024` (8644d110). Informe docs/validation/RECORTE-ESTADO-2026-12.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-8644d110 · merge trabajo/preparacion-julio-2024: el recuadro de enero en ADR-0100, ADR-0101 sobre el spread que no se ve, y el criterio y el comando de la medida de costes, sin ejecutar sobre ningún libro · tag stable/F40e-preparacion-julio-2024
+392ad267 · merge trabajo/recorte-estado-2026-12: tres líneas de Technical Debt acortadas por (e), 324 bytes menos en PROJECT_STATE, y la exposición del diagnóstico G declarada · tag stable/F40f-recorte-estado-2026-12
 
 ## Tests Currently Passing
 2389 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
