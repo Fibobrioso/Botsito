@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/preparacion-julio-2024
+main
 
 ## Current Feature
-trabajo/preparacion-julio-2024 EN CURSO (R4.10 y R4.7): el recuadro de Aleks con las dos reglas de enero, el ADR del spread que no se ve en los precios, el criterio de la medida y su comando, antes de que llegue julio de 2024 y sin leer ningún libro. Encargo docs/encargos/trabajo-preparacion-julio-2024.md; informe docs/validation/PREPARACION-JULIO-2024.md.
+Ninguna abierta: trabajo/preparacion-julio-2024 cerrada en main (stable/F40e-preparacion-julio-2024). Lo siguiente, en la Next Action (F).
 
 ## Stable Main State
-01d42865 · merge de `trabajo/rejilla-h4-servidor` (tag `stable/F40d-rejilla-h4-servidor`), sobre `stable/F40c-limpieza-tests-ci` (7102a7e6). Informe docs/validation/REJILLA-H4.md; el registro del cierre, al final de HISTORIA.
+8644d110 · merge de `trabajo/preparacion-julio-2024` (tag `stable/F40e-preparacion-julio-2024`), sobre `stable/F40d-rejilla-h4-servidor` (01d42865). Informe docs/validation/PREPARACION-JULIO-2024.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-01d42865 · merge trabajo/rejilla-h4-servidor: el journal v3 con la apertura de la vela H4 del servidor, su criterio pre-registrado y su lector; el EA 1.2, en la demo · tag stable/F40d-rejilla-h4-servidor
+8644d110 · merge trabajo/preparacion-julio-2024: el recuadro de enero en ADR-0100, ADR-0101 sobre el spread que no se ve, y el criterio y el comando de la medida de costes, sin ejecutar sobre ningún libro · tag stable/F40e-preparacion-julio-2024
 
 ## Tests Currently Passing
 2389 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
