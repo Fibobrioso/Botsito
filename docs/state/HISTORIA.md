@@ -26098,3 +26098,104 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 100 (2026-12-06).
+
+# Technical Debt PAGADA · sale de PROJECT_STATE.md en trabajo/kappa-una-particion (2026-12-07)
+
+Condición (a), PAGADA (orden de cierre del consultor del 2026-12-07, PASO 2). La paga
+trabajo/kappa-una-particion (KAPPA-UNA-PARTICION.md): `243382d1` (F1: `kappa_entre_sesiones` abre
+solo la partición que nombra quien llama, y la CLI exige `--particion`) y `7cb7c80d` (F2: la línea
+de la pregunta en `PREREGISTRO.md` escribe la partición que abre, y `motivos_de_cierre` cierra las
+demás), con T1 a T8 en `tests/unit/test_puerta_holdout.py` y `tests/unit/test_kit.py`, y
+`test_una_pregunta_abre_solo_la_particion_que_nombra_quien_llama`, que sustituye al test que fijaba
+el defecto. Su texto literal en «Technical Debt» (`PROJECT_STATE.md:124`; la línea entera vive más
+arriba en este fichero, en la Technical Debt ACORTADA de trabajo/margen-pendiente, 2026-10-31):
+
+- UNA PREGUNTA ABRE N PARTICIONES Y N LO DECIDE EL DATO, NO EL HUMANO … (entera en HISTORIA, Technical Debt ACORTADA) Dueños (ADR-0096 §4): el comando de medida de F26 nace abriendo una; kappa, rama corta.
+
+Y, como EXCEPCIÓN declarada a «lo que se queda no se resume ni se reescribe»
+(`docs/state/README.md`), por decisión del consultor (orden de cierre del 2026-12-07; precedente:
+la del exportador de F17, en `trabajo/limpieza-tests-ci`), la línea hermana de `:152` se queda en
+«Technical Debt» reescrita: kappa deja de ser dueño, y el comando de F26 hereda de la puerta una
+partición por pregunta. Su texto viejo, literal:
+
+- No existe el comando que mida F26 sobre una partición: la puerta protege solo `kit kappa --incluir-holdout`, y el arnés y la ingesta excluyen lo oculto. Dueño: la rama del comando de medida, que nace abriendo una sola partición (ADR-0096 §4).
+
+# Registro de cierre · `trabajo/kappa-una-particion` (2026-12-07)
+
+- Orden de cierre del consultor del 2026-12-07 (15:45 de Lima; pasada por su auditor independiente),
+  dada por Aleks en la conversación de la sesión tras revisar `0162cafe` en
+  `fix/kappa-una-particion`, y copiada tal cual al final del encargo y en el informe (PASO 1,
+  `34dc03e7`); Aleks tecleó después `/cerrar-rama trabajo/kappa-una-particion`. La rama tenía 7
+  commits sobre `main` (`3da70faf`) al terminar el PASO 1; con este, 8, los que la orden espera. El
+  cierre cae el mismo día que las filas de HOLDOUT de la rama, así que no hace falta otra.
+- Tag: `stable/F40g-kappa-una-particion`, comprobado antes inexistente en local y en origin (en el
+  PASO 1, y otra vez antes del tag). El merge es
+  `git rev-parse "stable/F40g-kappa-una-particion^{commit}"` (su sha queda en `Last Stable Commit`).
+- **Lo hecho** (tramo R5; KAPPA-UNA-PARTICION.md): una pregunta del pre-registro abre UNA partición
+  reservada, por dos caminos.
+  - La fase 0: la 0.0 medida en `main`; el auditor del encargo, 43 afirmaciones (36 CIERTAS, 0
+    FALSAS y 7 con MATIZ) y 8 herencias; sin PARADA, por las condiciones del encargo.
+  - F1 (`243382d1`, D4 a D7): `kappa_entre_sesiones` recibe `particion`, la comprueba antes de nada
+    con su propio error (`ParticionDeKappaError`), abre solo esa y deja en `excluir` las demás y los
+    retirados de la abierta; se niega antes de gastar si la partición no tiene etiqueta en ninguna de
+    las dos rondas (D5); `kit kappa --incluir-holdout` exige `--pregunta` y `--particion`.
+  - F2 (`7cb7c80d`, D2, D3 y D9): la línea de la pregunta escribe `| particion: <nombre>` justo
+    después del estado (`particiones_del_preregistro`, `_CAMPO_PARTICION`), y `motivos_de_cierre`
+    cierra con tres motivos nuevos (sin partición, un nombre que no es reservado, otra partición).
+  - La comparación con `main` (`765f5db4`, skill `comparar-con-main`): T4, T5, T6, T7 y T8 fallan
+    con el código de `main` por lo que afirman; T1, T2 y T3, por la firma, y para ellos el test viejo
+    pasa en `main` y falla en la rama.
+  - El PASO 1 (`34dc03e7`): el contrato ampliado (decisión 2); la enmienda del 2026-12-07 de
+    ADR-0033; `PREREGISTRO.md` 22-28; el recuadro de `knowledge/cases/fidelidad/README.md`; tres
+    recuadros de corrección en `PUERTA-POR-PREGUNTA.md` y `PREREGISTRO-INVENTARIO.md`.
+  - Tests: 2400 funciones (2389 en `main`); el último `make check` de la rama, 4045 passed y 6
+    xfailed.
+- **CI** (de Linux, por `fix/kappa-una-particion`). En los tres runs el único fallo es el aceptado
+  (`test_state_check_ok_on_real_repo`, por el nombre `fix/`):
+  - run 47875595617 sobre `765f5db4`: «1 failed, 3947 passed, 103 skipped»;
+  - run 47884851355 sobre `0162cafe`: «1 failed, 3947 passed, 103 skipped»;
+  - run 47919173615 sobre `34dc03e7` (el PASO 1): «1 failed, 3947 passed, 103 skipped».
+  Este `chore(cierre)` no va a `fix/`: no toca la plataforma; la CI que cuenta es la de `main`.
+- **Revisor** (una pasada, lanzada a las 12:12 sobre `765f5db4`, con la regla de la línea del caso
+  real y el alcance del encargo; pegado en el Anexo B de KAPPA-UNA-PARTICION.md, con lo hecho por
+  hallazgo): eje (a) 0 bloquea, 1 importa y 4 menor; eje (b) 1 bloquea, 1 importa y 0 menor. B1 (lo
+  pendiente de la entrega), cerrado en `0162cafe`; A2-A5, arreglados; A1 y B2 (la pregunta partida y
+  el id repetido), medidos y no arreglados: con el espaciado de la fase 0 son las cuatro formas de
+  «leída y no gastada», latente, que la orden deja como deuda con dueño (decisión 1).
+- **La revisión del consultor**: aprobada sobre `0162cafe`, con el PASO 1 antes del cierre.
+- **El uso del plan**: no medido al abrir ni al entregar (Aleks dormía).
+- **Next Action**: G cambia (el texto del punto 2 de «Para la orden de cierre» del informe) y no
+  sale; sin bloque «Next Action HECHA».
+- **Hoja de ruta**: R5.1, opción (a) (decisión 3): sigue abierta solo por febrero. Su «Qué es» dice
+  que la puerta abre una sola partición por pregunta (HECHO en esta rama), y su «Hecho cuando» pasa a
+  «febrero de 2026, con vídeo y voz, pedido al trader». Sin «Estado: HECHA».
+- **PROJECT_STATE, Technical Debt**: sale la línea de `:124` (arriba, PAGADA); la de `:152` se
+  reescribe (arriba, la excepción); entra «- `gastar_pregunta` no gasta una pregunta con el estado
+  mal espaciado, partida en dos líneas o repetida: latente (KAPPA-UNA-PARTICION.md). Dueño: la rama
+  de F26, antes de su primera pregunta.». 24.408 bytes en este commit, por debajo de 25.000. Nada a
+  Completed Features ni a Change Log.
+- **Decisión 4 de la orden**: ADR-0036 (`:51`, `:59`, `:159-160`) y ADR-0037 (`:277`) siguen
+  hablando del freno de kappa y NO se tocan aquí: los revisa la rama de F26.
+- **Decisión 5 de la orden**: en la rama, y en `main` tras este merge, el tramo de
+  `tests/unit/test_puerta_holdout.py` que trabaja sobre el repo real es el 39-119, y el id de un
+  caso real reservado está en la línea 117 (en `main` antes del merge, 36-116 y 114: F1 y F2
+  añadieron tres líneas de import). Medido en el PASO 1 sin imprimir ninguna línea: el 36-116 de
+  `main` y el 39-119 de la rama dan el mismo sha256 (prefijo `02192409b2ebee11`), y la 114 de `main`
+  es la 117 de la rama. Nadie lo lee ni lo imprime.
+- **Commits de la rama** (8):
+  - `0f556ed1` la apertura (encargo, contrato, Archivo 101, informe con la base y la fila de HOLDOUT
+    del día);
+  - `7e835485` la fase 0: la 0.0, el inventario y el auditor;
+  - `243382d1` F1, kappa y la CLI;
+  - `7cb7c80d` F2, la puerta;
+  - `765f5db4` la comparación con `main`, el encargo punto por punto y «Para la orden de cierre»;
+  - `0162cafe` la entrega: la CI, el revisor y sus hallazgos;
+  - `34dc03e7` el PASO 1 de la orden de cierre;
+  - y este, `chore(cierre)`: sale el contrato; entran este registro, la Technical Debt PAGADA, la
+    fila de ERRORES-RECURRENTES, la Next Action G, la deuda nueva y R5.1.
+- **Filas de HOLDOUT-EXPOSICIONES de la rama** (cuatro, todas del 2026-12-07; ninguna lleva una
+  fecha de día reservado, una etiqueta ni un id real): la de los `make check` del día y la exposición
+  del auditor independiente del consultor (el id de un caso real en `test_puerta_holdout.py`),
+  escrita antes del primer `make check`; la de lo que leyeron la fase 0 y el auditor del encargo; la
+  de la comparación con `main` y el revisor; y la del PASO 1. La primera cubre los `make check` del
+  cierre: leen lo mismo, el M1 de marzo y de junio para calentar, por recuento.
