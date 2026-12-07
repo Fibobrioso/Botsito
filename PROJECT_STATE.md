@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/kappa-una-particion
+main
 
 ## Current Feature
-trabajo/kappa-una-particion EN CURSO (R5): una pregunta abre una sola partición. Encargo docs/encargos/trabajo-kappa-una-particion.md; informe docs/validation/KAPPA-UNA-PARTICION.md.
+Ninguna abierta: trabajo/kappa-una-particion cerrada en main (stable/F40g-kappa-una-particion). Lo siguiente, en la Next Action.
 
 ## Stable Main State
-392ad267 · merge de `trabajo/recorte-estado-2026-12` (tag `stable/F40f-recorte-estado-2026-12`), sobre `stable/F40e-preparacion-julio-2024` (8644d110). Informe docs/validation/RECORTE-ESTADO-2026-12.md; el registro del cierre, al final de HISTORIA.
+9180f393 · merge de `trabajo/kappa-una-particion` (tag `stable/F40g-kappa-una-particion`), sobre `stable/F40f-recorte-estado-2026-12` (392ad267). Informe docs/validation/KAPPA-UNA-PARTICION.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-392ad267 · merge trabajo/recorte-estado-2026-12: tres líneas de Technical Debt acortadas por (e), 324 bytes menos en PROJECT_STATE, y la exposición del diagnóstico G declarada · tag stable/F40f-recorte-estado-2026-12
+9180f393 · merge trabajo/kappa-una-particion: una pregunta del pre-registro abre UNA partición, la que escribe su línea y nombra quien llama; ADR-0033 enmendado · tag stable/F40g-kappa-una-particion
 
 ## Tests Currently Passing
 2400 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
