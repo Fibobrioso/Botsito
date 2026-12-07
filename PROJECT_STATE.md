@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/kappa-una-particion
 
 ## Current Feature
-Ninguna abierta: trabajo/recorte-estado-2026-12 cerrada en main (stable/F40f-recorte-estado-2026-12). Lo siguiente, en la Next Action (F).
+trabajo/kappa-una-particion EN CURSO (R5): una pregunta abre una sola partición. Encargo docs/encargos/trabajo-kappa-una-particion.md; informe docs/validation/KAPPA-UNA-PARTICION.md.
 
 ## Stable Main State
 392ad267 · merge de `trabajo/recorte-estado-2026-12` (tag `stable/F40f-recorte-estado-2026-12`), sobre `stable/F40e-preparacion-julio-2024` (8644d110). Informe docs/validation/RECORTE-ESTADO-2026-12.md; el registro del cierre, al final de HISTORIA.
@@ -172,8 +172,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 100 (2026-12-06).
+— ninguna desde el Archivo 101 (2026-12-07).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 100 (2026-12-06).
+— ninguna desde el Archivo 101 (2026-12-07).
