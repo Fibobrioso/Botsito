@@ -37,6 +37,15 @@ Nada que no cuadre: no hubo PARADA antes del primer commit.
 2. 2026-12-07, 08:53: `git show --stat $(git log ... -1)` para ver el commit de apertura de la rama
    anterior. La guardia negó el argumento construido al ejecutarse y propuso rutas literales. Se
    siguió: primero `git log --oneline --grep`, después `git show` con el sha literal.
+3. 2026-12-07, 09:33: `git add` y `uv run botsito state check` en una sola llamada. La guardia negó
+   el segundo ejecutable (y con él el comando entero: el `git add` no corrió). Se siguió su forma:
+   una llamada por ejecutable.
+4. 2026-12-07, 09:40: `git clone` del repo a la carpeta de trabajo de la sesión, para preparar F1
+   mientras corría el `make check` de la fase 0. La guardia negó `git clone` (subcomando fuera de su
+   lista cerrada). No se rodeó con un guion: F1 se escribió en el repo después del `make check`.
+5. 2026-12-07, 10:08: `TMP=D:/kt TEMP=D:/kt make check`, para llevar los temporales de pytest a D:
+   (ver «El disco lleno», abajo). La guardia negó `TMP` (no está en `NOMBRES_DE_ENTORNO`) y dijo
+   que, si hace falta, la añade el consultor. No se rodeó: se liberó espacio en C:.
 
 ## Fase 0 (2026-12-07)
 
@@ -98,7 +107,7 @@ Las herencias:
 | H5 | El texto nuevo de `PREREGISTRO.md` no puede empezar una línea con `- pregunta:`: ADR-0096 §5 lo prohíbe y `test_puerta_holdout.py:56` exige `preguntas_del_preregistro(texto) == {}` sobre el real | el texto propuesto para el cierre lleva la forma entre acentos graves y dentro de la frase |
 | H6 | Tras F2, el fallback de `leer_fichero` (`holdout.py:331`, `RESERVADAS[0]`) solo lee una carpeta desconocida si la pregunta nombra `holdout-1` | no se toca (encargo); se dice en el texto propuesto para la deuda |
 | H7 | El pytest de las comprobaciones corre `test_el_repo_real_retira_cinco_y_ninguna_salida_los_nombra` (`test_retirados.py:151-184`), que ejecuta `kit check` y `fidelidad check` sobre el repo real: lee velas de días reservados, que no es abrir | ya lo cubre la fila del día («lo mismo que el paso test»); la fila de la fase 0 lo dice expreso |
-| H8 | El docstring del módulo (`holdout.py:12`) dice que kappa pasa «via `casos_reservados`», y usa `casos_ocultos` (`paquete.py:1352`) | se corrige en F1, junto a D9 (ruta permitida) |
+| H8 | El docstring del módulo (`holdout.py:12`) dice que kappa pasa «via `casos_reservados`», y usa `casos_ocultos` (`paquete.py:1352`) | se corrige en F2, junto a D9 (ruta permitida, el mismo fichero) |
 
 El informe del auditor entero, tal cual, en el Anexo A, al final. Sus lecturas, declaradas en la fila
 de la fase 0 de `HOLDOUT-EXPOSICIONES.md`.
@@ -177,6 +186,59 @@ Ninguna nueva. Lo que leyeron el auditor y la sesión, declarado en la fila de l
 `HOLDOUT-EXPOSICIONES.md` (2026-12-07). El auditor no vio ningún id de caso real ni ninguna etiqueta
 o cifra de holdout; vio recuentos de casos por partición ya públicos en `main` y fechas dentro de ids
 sintéticos (`caso-xxxyyy-…`) de los tests.
+
+## El disco lleno (2026-12-07, fase 0)
+
+El segundo `make check` de la rama (el de la fase 0, que solo cambiaba dos documentos) salió con
+`44 failed, 3980 passed` y exit 2: los 44, seguidos por orden alfabético (de
+`test_leer_rejilla_h4.py` a `test_meta_techo_parejas.py`), con `OSError: [Errno 28] No space left on
+device`. C: estaba al 100 % (`df -h`: 2,3 GB libres de 476 GB); cada sesión de pytest deja unos
+590 MB en `AppData/Local/Temp/pytest-of-USER` (medido con `du -sh` sobre la última). No es un fallo
+del código: no se commiteó nada con ese log.
+
+Lo que se hizo: se borraron las cuatro sesiones de temporales de pytest que había (5264, del 6 de
+diciembre, que pytest ya tenía que haber rotado; 5416, de la madrugada; 5417 y 5418, de los dos
+`make check` de la rama), que son salida de tests y nada más, y C: quedó con 3,9 GB libres. El
+tercer `make check`, con el entorno de siempre, salió verde (4024 passed, 6 xfailed, SELLO) y es el
+del commit de la fase 0. Lo que queda, para Aleks: C: sigue casi lleno (allí está `corpus_viejo`,
+que no se borra sin su aprobación), y cada `make check` puede volver a quedarse sin disco.
+
+## F1 · Kappa y la CLI (D4 a D7)
+
+**`src/botsito/cases/paquete.py`.**
+- `ParticionDeKappaError`, subclase de `KitError` (la CLI ya la convierte en salida 1, H4).
+- `kappa_entre_sesiones` recibe `particion`. Con `incluir_holdout`, en este orden:
+  1. lo primero, antes de cargar nada: si `particion` no está en `RESERVADAS` (vacía incluida),
+     `ParticionDeKappaError`, con un texto para «no la nombra» y otro para «no es reservada» (D4);
+  2. si la partición no tiene ninguna etiqueta en las dos rondas, o solo de retirados,
+     `KitError` «ningun caso suyo tiene etiqueta…», antes de gastar (D5 y la decisión 1 de la fase 0);
+  3. `abrir` UNA vez, para esa partición → `gastar_pregunta` → leer: el orden de D6, intacto;
+  4. `excluir` = las etiquetas de las demás particiones reservadas y las de los retirados de la
+     abierta (ADR-0041).
+- El aviso de las excluidas conserva su texto; su desglose ya no cuenta la partición abierta.
+
+**`src/botsito/cli.py`.** `--particion`, sin `required` ni `choices` (H4). `kit_kappa` exige con
+`--incluir-holdout` `--pregunta` y `--particion`, ANTES de cargar el feedback: el error dice cuál
+falta («falta --particion») y sale con 1 (D7). La ayuda de `--incluir-holdout` dice que abre solo la
+de `--particion`.
+
+**Tests, uno por uno:**
+
+| test | qué afirmaba | qué afirma |
+|---|---|---|
+| `test_una_pregunta_abre_todas_las_particiones_con_etiqueta`, reescrito como `test_una_pregunta_abre_solo_la_particion_que_nombra_quien_llama` (`test_puerta_holdout.py`) | el defecto: con etiquetas en `holdout-1` y `holdout-2` y firmada solo `holdout-2`, kappa fallaba nombrando `AUTORIZACION-holdout-1.md`, y la pregunta seguía ABIERTA | lo contrario: nombrando `holdout-2` la puerta se llama una vez y solo para ella (espiada), se leen 2 unidades de 1 caso, la etiqueta de `holdout-1` es ilegible a propósito y no rompe nada (ni se parsea) y P1 queda GASTADA. Y conserva el lado seguro: nombrando `holdout-1`, sin firmar, falla nombrando `AUTORIZACION-holdout-1.md` y P1 sigue ABIERTA |
+| `test_kappa_desde_registros_y_cli` (`test_kit.py`) | sin `--pregunta`, 1; con `--pregunta` y sin git, 1 por ADR-0021 §3; con tres autorizaciones citando P1, 0 con 10 unidades de 5 casos (po 0.900, kappa 0.818); la segunda vez, 1 | sin `--pregunta`, 1; con `--pregunta` y sin `--particion`, 1 («falta --particion»); con las dos y sin git, 1 por ADR-0021 §3; con la autorización de `holdout-2` sola, 0 con 6 unidades de 3 casos (po 0.833, kappa 0.714, medidos al ejecutarlo: 5 de 6 unidades coinciden) y el aviso «2 casos reservados excluidos sin leer su etiqueta (holdout-1: 1, holdout-3: 1)»; la segunda vez, 1 |
+| T1 `test_kappa_lee_solo_la_particion_abierta_y_cuenta_las_demas_en_el_aviso` (nuevo) | — | etiquetas en `holdout-1`, `holdout-2` y un día `dev`; pregunta y autorización de `holdout-2`, nombrada: 4 unidades de 2 casos (dev y el de `holdout-2`), po 0.75; la de `holdout-1`, ilegible, no se parsea y sale en el aviso «1 casos reservados excluidos sin leer su etiqueta (holdout-1: 1)…»; P1 GASTADA |
+| T2 `test_kappa_sin_etiquetas_de_la_particion_nombrada_se_niega_sin_gastar` (nuevo) | — | `holdout-2` sin ninguna etiqueta, con su autorización válida: `KitError` «ningun caso suyo tiene etiqueta» (no `HoldoutCerradoError`: su motivo, no la puerta), y P1 ABIERTA |
+| T3 `test_kappa_no_lee_los_retirados_de_la_particion_abierta` (nuevo) | — | un retirado de `holdout-2`, con etiqueta ilegible, no se lee al abrir `holdout-2` (2 unidades de 1 caso, el aviso de retirados, ningún aviso de reservados) y P1 GASTADA; y con solo el retirado etiquetado, `KitError` antes de gastar, P1 ABIERTA |
+| T4 `test_kappa_con_holdout_exige_nombrar_una_particion_reservada_antes_de_tocar_nada` (nuevo) | — | con `holdout-1` y `holdout-2` etiquetadas y firmadas: sin partición, y con `dev`, `holdout-4`, `holdout-2.5`, `HOLDOUT-2` y ` holdout-2`, `ParticionDeKappaError` (un `KitError`); `abrir` y `gastar_pregunta`, espiadas, no se llaman; P1 ABIERTA |
+| T5 `test_kappa_cli_con_holdout_sin_particion_sale_con_1_aunque_todo_este_firmado` (nuevo, `test_kit.py`) | — | el kit sintético con sus 5 casos etiquetados y las tres particiones firmadas citando P1 (donde el código de antes abría las tres): `--incluir-holdout --pregunta P1` sin `--particion` sale con 1, «falta --particion», nada calculado, P1 ABIERTA |
+
+Las importaciones nuevas de `paquete.py` van DENTRO de cada test, para que `test_puerta_holdout.py`
+se pueda ejecutar entero con el código de `main` en la comparación. Las líneas 36-114 de `main` de
+ese fichero siguen idénticas en la rama (ahora 39-117, por las dos importaciones nuevas y el
+`from typing import Any`): comparado por un guion que no imprime ninguna línea, mismo sha256 del
+tramo (`8baa4a3a51f7…`). Recuento: 2389 → 2394 funciones de test.
 
 ## Anexo A · El informe del subagente `auditor-encargo` (fase 0, 2026-12-07)
 

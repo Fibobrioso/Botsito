@@ -89,6 +89,17 @@ class KitError(ValueError):
     """Config, mapa, vistos o paquete invalidos."""
 
 
+class ParticionDeKappaError(KitError):
+    """`kappa_entre_sesiones` con `incluir_holdout` y sin la particion reservada que abre, o con un
+    nombre que no es de ninguna.
+
+    Una pregunta abre UNA particion, y la nombra quien llama (ADR-0096 §4; ADR-0033, enmienda del
+    2026-09-21, «Lo que NO cierra»): sin el nombre no se sabe que se abre. Salta antes de llamar a
+    la puerta y antes de gastar nada. Es un `KitError` para que la CLI la convierta en salida 1,
+    como el resto de errores del kit.
+    """
+
+
 @dataclass(frozen=True)
 class Sesion:
     nombre: str
@@ -1338,16 +1349,37 @@ def kappa_entre_sesiones(
     b: str,
     incluir_holdout: bool = False,
     pregunta: str = "",
+    particion: str = "",
 ) -> Any:
     """Kappa entre dos rondas, SIN leer las etiquetas de los dias reservados (ADR-0033).
 
-    Leer la etiqueta de un caso asignado a `holdout-1/2/3` es abrir ese holdout (ADR-0021 §1), y el
-    kappa las leia todas. Ahora se excluyen y se dice cuantas; con `incluir_holdout` se pide
-    abrirlas, y la puerta se niega salvo autorizacion del usuario y PREREGISTRO relleno (§3).
+    Leer la etiqueta de un caso asignado a una particion reservada es abrir esa particion
+    (ADR-0021 §1), y el kappa las leia todas. Ahora se excluyen y se dice cuantas. Con
+    `incluir_holdout` se pide abrir UNA, la que nombra quien llama en `particion`: la puerta se
+    niega salvo autorizacion del usuario y PREREGISTRO relleno (§3), y las etiquetas de las DEMAS
+    particiones reservadas siguen en `excluir`, contadas en su aviso. Hasta la rama
+    `trabajo/kappa-una-particion` una pregunta abria todas las particiones con etiqueta en las dos
+    rondas, y cuantas lo decidia el dato (ADR-0033, enmienda del 2026-09-21, «Lo que NO cierra»;
+    ADR-0096 §4).
     """
-    from botsito.cases.holdout import abrir, casos_ocultos, casos_retirados, gastar_pregunta
+    from botsito.cases.holdout import (
+        RESERVADAS,
+        abrir,
+        casos_ocultos,
+        casos_retirados,
+        gastar_pregunta,
+    )
     from botsito.cases.kappa import calcular, etiquetas_de_registros
 
+    if incluir_holdout and particion not in RESERVADAS:
+        # Lo PRIMERO, antes de leer nada y de llamar a la puerta: abrir exige decir QUE se abre.
+        raise ParticionDeKappaError(
+            f"abrir material reservado exige nombrar la UNICA particion que se abre, una de "
+            f"{RESERVADAS} (ADR-0096 §4); no se ha llamado a la puerta ni se ha gastado nada"
+            if not particion
+            else f"{particion!r} no es una particion reservada {RESERVADAS}; no se ha llamado a "
+            f"la puerta ni se ha gastado nada"
+        )
     config = cargar_config(repo / DIRECTORIO_KIT / FICHERO_CONFIG)
     reservados = casos_ocultos(repo)
     # Los RETIRADOS (ADR-0041) no se leen NUNCA, ni con `incluir_holdout`: se miden fuera.
@@ -1365,13 +1397,26 @@ def kappa_entre_sesiones(
     for caso in etiquetados - retirados:
         por_particion[reservados[caso]] = por_particion.get(reservados[caso], 0) + 1
     if incluir_holdout:
+        # Sin ninguna etiqueta de esa particion en las dos rondas -o solo de dias retirados, que no
+        # se leen nunca- no hay nada que leer: se niega ANTES de gastar la pregunta. Hasta la rama
+        # `trabajo/kappa-una-particion` la gastaba sin leer nada y sin pasar por la puerta, porque
+        # el bucle de `abrir` no iteraba (PUERTA-POR-PREGUNTA.md, medido con cero LABEL_CASE).
+        if not por_particion.get(particion):
+            raise KitError(
+                f"{particion}: ningun caso suyo tiene etiqueta en {a} y {b} (los retirados no "
+                f"cuentan: no se leen nunca, ADR-0041); no hay nada que leer, y la pregunta "
+                f"{pregunta!r} ni se abre ni se gasta"
+            )
         # El orden manda (ADR-0033, enmienda del 2026-09-21): comprobar la puerta -> GASTAR la
         # pregunta -> leer. Los dos modos de fallo no son simetricos: "gastada y no leida" cuesta
         # volver a pre-registrar; "leida y no gastada" es el defecto que la enmienda cierra.
-        for particion in sorted(por_particion):
-            abrir(repo, particion, pregunta)
+        abrir(repo, particion, pregunta)
         gastar_pregunta(repo, pregunta)
-        excluir: frozenset[str] = frozenset(etiquetados & retirados)
+        # Se lee SOLO la abierta: las etiquetas de las demas particiones reservadas siguen en
+        # `excluir`, y las de los retirados de la abierta tambien (ADR-0041).
+        excluir: frozenset[str] = frozenset(
+            c for c in etiquetados if reservados[c] != particion or c in retirados
+        )
     else:
         excluir = frozenset(etiquetados)
     try:
@@ -1408,7 +1453,12 @@ def kappa_entre_sesiones(
             f"no se abren nunca (ADR-0041)"
         )
     if excluir - retirados:
-        detalle = ", ".join(f"{p}: {n}" for p, n in sorted(por_particion.items()))
+        # El desglose, por particion que sigue CERRADA: la abierta, si la hay, no se excluye.
+        detalle = ", ".join(
+            f"{p}: {n}"
+            for p, n in sorted(por_particion.items())
+            if not (incluir_holdout and p == particion)
+        )
         resultado.avisos.append(
             f"{len(excluir - retirados)} casos reservados excluidos sin leer su etiqueta "
             f"({detalle}); "

@@ -13,11 +13,13 @@ from __future__ import annotations
 import hashlib
 import subprocess
 from pathlib import Path
+from typing import Any
 
 import pytest
 
 from botsito.cases.holdout import (
     FICHERO_PREREGISTRO,
+    FICHERO_RETIRADOS,
     MARCA_SIN_RELLENAR,
     PARTICIONES_RESERVADAS,
     RESERVADAS,
@@ -26,6 +28,7 @@ from botsito.cases.holdout import (
     abrir,
     casos_reservados,
     gastar_pregunta,
+    huella_de_caso,
     leer_fichero,
     motivos_de_cierre,
     preguntas_del_preregistro,
@@ -386,41 +389,41 @@ def test_un_reparto_ilegible_no_se_salta_en_silencio(tmp_path: Path) -> None:
         casos_reservados(repo)
 
 
-def test_una_pregunta_abre_todas_las_particiones_con_etiqueta(tmp_path: Path) -> None:
-    """El defecto ESPEJO: no hay fuga, hay obligacion de firmar de mas.
+# ---------------------------------------------------------------------------------------------
+# KAPPA ABRE UNA SOLA PARTICION, la que nombra quien llama (rama `trabajo/kappa-una-particion`;
+# ADR-0033, enmienda del 2026-09-21, «Lo que NO cierra»; ADR-0096 §4). Rondas sinteticas: un kit
+# con su reparto y los LABEL_CASE de dos sesiones, en un repositorio temporal. Las clases nuevas de
+# `paquete.py` se importan DENTRO de cada test, para que este fichero se pueda ejecutar entero con
+# el codigo de `main` y se vea fallar cada test por lo que afirma.
+# ---------------------------------------------------------------------------------------------
 
-    Lo escrito hasta el 2026-09-21 decia que tras pasar la puerta `excluir` quedaba vacio y que
-    UNA autorizacion leia las etiquetas de TODOS los cubos. **Es falso**, y este test lo fija: el
-    conjunto que se lee (`kappa.py`, por `excluir`) y el que pasa por la puerta
-    (`paquete.py`, por `etiquetados` -> `por_particion`) se derivan de lo MISMO -mismo `activos`,
-    misma accion, mismas sesiones, mismo `objetivo.id`-, asi que todo caso reservado cuya etiqueta
-    se lee paso antes por `abrir`.
+S1, S2 = "2026-09-15-sesion-01", "2026-09-16-sesion-02"
+UNO, DOS, TRES = "caso-xxxyyy-2026-05-04", "caso-xxxyyy-2026-05-05", "caso-xxxyyy-2026-05-06"
+DEV = "caso-xxxyyy-2026-05-07"
+VENTA = "07-11: venta; 11-15: no_trade"
+COMPRA = "07-11: compra; 11-15: no_trade"
+# Una etiqueta que no sigue la gramatica del kit: si el kappa la leyera, fallaria al parsearla.
+# Es la prueba de que un caso excluido NI SE PARSEA (`kappa.etiquetas_de_registros`, `excluir`).
+ILEGIBLE = "si esto se parsea, se ha leido una etiqueta que nadie abrio"
 
-    Lo que si hay es el espejo: UNA pregunta se gasta UNA vez y abre N particiones, y **N lo
-    decide el DATO, no el humano**. Para contestar una pregunta sobre `holdout-2` hay que firmar
-    toda particion reservada que tenga etiqueta en esas dos rondas, o el comando falla entero.
 
-    Y falla del lado seguro, que es lo unico bueno de la historia: `abrir` lanza ANTES de
-    `gastar_pregunta`, asi que la pregunta NO se gasta cuando falta una firma.
-    """
-    from botsito.cases.paquete import KitError, kappa_entre_sesiones
-    from botsito.feedback.modelo import cargar_feedback, escribir_registro
+def _rondas(raiz: Path, asignacion: dict[str, str], etiquetas: dict[str, tuple[str, str]]) -> None:
+    """El kit, su reparto y los `LABEL_CASE` de las rondas S1 y S2 (`caso -> (valor en S1, valor
+    en S2)`), sin git: `_repo` lo commitea despues con el pre-registro y la autorizacion."""
+    from botsito.feedback.modelo import escribir_registro
 
-    s1, s2 = "2026-09-15-sesion-01", "2026-09-16-sesion-02"
-    uno, dos = "caso-xxxyyy-2026-05-04", "caso-xxxyyy-2026-05-05"
-    kit = tmp_path / "knowledge" / "cases" / "kit"
-    (kit / s1).mkdir(parents=True)
+    kit = raiz / "knowledge" / "cases" / "kit"
+    (kit / S1).mkdir(parents=True)
     (kit / "config.yaml").write_text(CONFIG_KAPPA, encoding="utf-8")
     (kit / "vistos.yaml").write_text("meses: []\ndias: []\n", encoding="utf-8")
-    (kit / s1 / "particiones.yaml").write_text(
-        f"sesion: {s1}\nseed: 1\nasignacion:\n  {uno}: holdout-1\n  {dos}: holdout-2\n",
-        encoding="utf-8",
+    reparto = "".join(f"  {caso}: {particion}\n" for caso, particion in asignacion.items())
+    (kit / S1 / "particiones.yaml").write_text(
+        f"sesion: {S1}\nseed: 1\nasignacion:\n{reparto}", encoding="utf-8"
     )
-    valores = ((uno, "07-11: venta; 11-15: no_trade"), (dos, "07-11: compra; 11-15: no_trade"))
-    for sesion in (s1, s2):
-        for caso, valor in valores:
+    for caso, valores in etiquetas.items():
+        for sesion, valor in zip((S1, S2), valores, strict=True):
             escribir_registro(
-                tmp_path / "knowledge" / "feedback",
+                raiz / "knowledge" / "feedback",
                 {
                     "sesion": sesion,
                     "fecha": sesion[:10],
@@ -434,15 +437,175 @@ def test_una_pregunta_abre_todas_las_particiones_con_etiqueta(tmp_path: Path) ->
                     "registrado_por": "aleks",
                 },
             )
-    # Se firma SOLO holdout-2, citando P1. holdout-1 tambien tiene etiqueta en las dos rondas.
-    repo = _repo(tmp_path, RELLENO, BUENA)
+
+
+def _kappa(repo: Path, **kwargs: Any) -> Any:
+    from botsito.cases.paquete import kappa_entre_sesiones
+    from botsito.feedback.modelo import cargar_feedback
 
     registros = cargar_feedback(repo / "knowledge" / "feedback")
-    with pytest.raises((HoldoutCerradoError, KitError)) as exc:
-        kappa_entre_sesiones(repo, registros, s1, s2, incluir_holdout=True, pregunta="P1")
-    assert "AUTORIZACION-holdout-1.md" in str(exc.value), (
-        "si esto deja de fallar, HAY FUGA: se estarian leyendo etiquetas de una particion que "
-        "nadie autorizo"
+    return kappa_entre_sesiones(repo, registros, S1, S2, **kwargs)
+
+
+def _estado_p1(repo: Path) -> str:
+    texto = (repo / FICHERO_PREREGISTRO).read_text(encoding="utf-8")
+    return preguntas_del_preregistro(texto)["P1"]
+
+
+def test_una_pregunta_abre_solo_la_particion_que_nombra_quien_llama(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """El defecto ESPEJO, cerrado.
+
+    Hasta la rama `trabajo/kappa-una-particion` este test se llamaba
+    `test_una_pregunta_abre_todas_las_particiones_con_etiqueta` y FIJABA el defecto: UNA pregunta
+    se gastaba UNA vez y abria N particiones, y N lo decidia el DATO, no el humano. Con etiqueta en
+    `holdout-1` y en `holdout-2` y firmada solo `holdout-2`, el comando fallaba entero nombrando
+    `AUTORIZACION-holdout-1.md`: para contestar una pregunta sobre `holdout-2` habia que firmar
+    toda particion reservada con etiqueta en esas dos rondas.
+
+    Ahora afirma lo contrario: quien llama nombra la particion, la puerta se llama UNA vez y solo
+    para esa, y la otra se queda en `excluir` -ni se firma ni se parsea: su etiqueta es ilegible a
+    proposito-. Y conserva lo que el test viejo tenia de bueno: no hay fuga, y nombrar una
+    particion que nadie firmo falla del lado seguro, ANTES de gastar la pregunta.
+    """
+    from botsito.cases import holdout
+
+    _rondas(
+        tmp_path,
+        {UNO: "holdout-1", DOS: "holdout-2"},
+        {UNO: (ILEGIBLE, ILEGIBLE), DOS: (COMPRA, COMPRA)},
     )
-    # Y la pregunta NO se gasto: `abrir` lanza antes que `gastar_pregunta`.
-    assert "estado: ABIERTA" in (repo / FICHERO_PREREGISTRO).read_text(encoding="utf-8")
+    repo = _repo(tmp_path, RELLENO, BUENA)  # se firma SOLO holdout-2, citando P1
+    abiertas: list[str] = []
+    abrir_de_verdad = holdout.abrir
+
+    def abrir_y_apuntar(repo_: Path, particion: str, pregunta: str) -> None:
+        abiertas.append(particion)
+        abrir_de_verdad(repo_, particion, pregunta)
+
+    monkeypatch.setattr(holdout, "abrir", abrir_y_apuntar)
+
+    # Nombrar la que nadie firmo falla nombrando su autorizacion, y la pregunta NO se gasta.
+    with pytest.raises(HoldoutCerradoError, match="AUTORIZACION-holdout-1.md"):
+        _kappa(repo, incluir_holdout=True, pregunta="P1", particion="holdout-1")
+    assert _estado_p1(repo) == "ABIERTA"
+
+    # Nombrar la firmada abre SOLO esa: holdout-1 no necesita firma, porque no se lee.
+    abiertas.clear()
+    r = _kappa(repo, incluir_holdout=True, pregunta="P1", particion="holdout-2")
+    assert abiertas == ["holdout-2"]
+    assert (r.unidades, r.casos) == (2, 1)
+    assert _estado_p1(repo) == "GASTADA"
+
+
+def test_kappa_lee_solo_la_particion_abierta_y_cuenta_las_demas_en_el_aviso(
+    tmp_path: Path,
+) -> None:
+    """T1 (D4): etiquetas en dos particiones reservadas y en un dia de desarrollo; la pregunta y la
+    autorizacion son de una sola, nombrada. Se leen las etiquetas de esa y las de desarrollo, y
+    solo esas; la otra sigue excluida -su etiqueta es ilegible y no rompe nada- y contada en el
+    aviso de siempre, con su particion; y la pregunta queda GASTADA."""
+    _rondas(
+        tmp_path,
+        {DEV: "dev", UNO: "holdout-1", DOS: "holdout-2"},
+        {DEV: (VENTA, VENTA), UNO: (ILEGIBLE, ILEGIBLE), DOS: (COMPRA, VENTA)},
+    )
+    repo = _repo(tmp_path, RELLENO, BUENA)  # se firma SOLO holdout-2, citando P1
+    r = _kappa(repo, incluir_holdout=True, pregunta="P1", particion="holdout-2")
+    # DEV y DOS, con dos sesiones H4 cada uno: 4 unidades, y las rondas coinciden en 3
+    assert (r.unidades, r.casos, float(r.po)) == (4, 2, 0.75)
+    assert (
+        "1 casos reservados excluidos sin leer su etiqueta (holdout-1: 1); abrirlos exige "
+        "autorizacion y PREREGISTRO (ADR-0021 §3)"
+    ) in r.avisos
+    assert _estado_p1(repo) == "GASTADA"
+
+
+def test_kappa_sin_etiquetas_de_la_particion_nombrada_se_niega_sin_gastar(
+    tmp_path: Path,
+) -> None:
+    """T2 (D5): la particion nombrada no tiene ninguna etiqueta en las dos rondas -su caso no se
+    etiqueto- y su autorizacion es valida. Hasta esta rama la pregunta se gastaba sin leer nada:
+    con cero etiquetas reservadas el bucle de `abrir` no iteraba y `gastar_pregunta` corria igual
+    (PUERTA-POR-PREGUNTA.md). Ahora se niega ANTES de gastar, y por SU motivo -no por la puerta
+    cerrada-: lo afirma el mensaje, y el tipo (`KitError`, no `HoldoutCerradoError`)."""
+    from botsito.cases.paquete import KitError
+
+    _rondas(tmp_path, {DEV: "dev", DOS: "holdout-2"}, {DEV: (VENTA, VENTA)})
+    repo = _repo(tmp_path, RELLENO, BUENA)
+    with pytest.raises(KitError, match="ningun caso suyo tiene etiqueta"):
+        _kappa(repo, incluir_holdout=True, pregunta="P1", particion="holdout-2")
+    assert _estado_p1(repo) == "ABIERTA"
+
+
+def test_kappa_no_lee_los_retirados_de_la_particion_abierta(tmp_path: Path) -> None:
+    """T3 (ADR-0041): un dia RETIRADO de la particion que se abre sigue sin leerse con
+    `incluir_holdout` -su etiqueta es ilegible y no rompe nada- y se cuenta en su aviso. Y si los
+    unicos casos etiquetados de la particion son retirados, no hay nada que leer: se niega antes
+    de gastar, como sin etiquetas (D5, decidido en la fase 0)."""
+    from botsito.cases.paquete import KitError
+
+    retirada = (
+        f'retirados:\n  "{huella_de_caso(TRES)}":\n    motivo: expuesto\n'
+        "    exposicion: HOLDOUT-EXPOSICIONES, la entrada del dia\n    adr: ADR-0099\n"
+        "    retirado_el: '2026-10-01'\n"
+    )
+    reparto = {DOS: "holdout-2", TRES: "holdout-2"}
+
+    con_medido = tmp_path / "con-medido"
+    _rondas(con_medido, reparto, {DOS: (VENTA, VENTA), TRES: (ILEGIBLE, ILEGIBLE)})
+    (con_medido / FICHERO_RETIRADOS).write_text(retirada, encoding="utf-8")
+    repo = _repo(con_medido, RELLENO, BUENA)
+    r = _kappa(repo, incluir_holdout=True, pregunta="P1", particion="holdout-2")
+    assert (r.unidades, r.casos) == (2, 1)
+    assert (
+        "1 casos retirados del holdout excluidos sin leer su etiqueta: no se abren nunca (ADR-0041)"
+    ) in r.avisos
+    assert not any("casos reservados excluidos" in a for a in r.avisos)
+    assert _estado_p1(repo) == "GASTADA"
+
+    solo_retirados = tmp_path / "solo-retirados"
+    _rondas(solo_retirados, reparto, {TRES: (ILEGIBLE, ILEGIBLE)})
+    (solo_retirados / FICHERO_RETIRADOS).write_text(retirada, encoding="utf-8")
+    repo = _repo(solo_retirados, RELLENO, BUENA)
+    with pytest.raises(KitError, match="ningun caso suyo tiene etiqueta"):
+        _kappa(repo, incluir_holdout=True, pregunta="P1", particion="holdout-2")
+    assert _estado_p1(repo) == "ABIERTA"
+
+
+def test_kappa_con_holdout_exige_nombrar_una_particion_reservada_antes_de_tocar_nada(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """T4 (D4): `incluir_holdout` sin particion, o con un nombre que no es de `RESERVADAS`, es un
+    error propio -`ParticionDeKappaError`, un `KitError` para que la CLI salga con 1- que salta
+    ANTES de la puerta y de gastar: ni `abrir` ni `gastar_pregunta` se llaman. Las dos particiones
+    con etiqueta estan firmadas a proposito: con el codigo de antes, la llamada sin particion las
+    abria las dos y leia."""
+    from botsito.cases import holdout
+    from botsito.cases.paquete import KitError
+
+    _rondas(
+        tmp_path,
+        {UNO: "holdout-1", DOS: "holdout-2"},
+        {UNO: (VENTA, VENTA), DOS: (COMPRA, COMPRA)},
+    )
+    repo = _repo(tmp_path, RELLENO, BUENA)
+    (repo / "docs" / "validation" / "AUTORIZACION-holdout-1.md").write_text(
+        BUENA.replace("holdout-2", "holdout-1"), encoding="utf-8"
+    )
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", "autoriza tambien holdout-1")
+    tocadas: list[str] = []
+    monkeypatch.setattr(holdout, "abrir", lambda *_: tocadas.append("abrir"))
+    monkeypatch.setattr(holdout, "gastar_pregunta", lambda *_: tocadas.append("gastar"))
+
+    with pytest.raises(KitError, match="exige nombrar la UNICA particion") as exc:
+        _kappa(repo, incluir_holdout=True, pregunta="P1")
+    assert exc.type.__name__ == "ParticionDeKappaError"
+    for nombre in ("dev", "holdout-4", "holdout-2.5", "HOLDOUT-2", " holdout-2"):
+        with pytest.raises(KitError, match="no es una particion reservada") as exc:
+            _kappa(repo, incluir_holdout=True, pregunta="P1", particion=nombre)
+        assert exc.type.__name__ == "ParticionDeKappaError"
+    assert tocadas == []
+    assert _estado_p1(repo) == "ABIERTA"

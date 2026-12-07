@@ -807,22 +807,32 @@ def test_kappa_desde_registros_y_cli(tmp_path: Path, capsys: pytest.CaptureFixtu
     abrir_holdout = [*base, "kappa", "--sesion-a", s1, "--sesion-b", s2, "--incluir-holdout"]
     assert cli.main(abrir_holdout) == 1
     assert "exige --pregunta" in capsys.readouterr().err
-    # Y diciendola, se niega igual: no hay git, ni PREREGISTRO relleno, ni autorizacion
+    # Ni sin decir QUE particion, una sola, se abre (ADR-0096 §4; trabajo/kappa-una-particion)
     assert cli.main([*abrir_holdout, "--pregunta", "P1"]) == 1
+    assert "falta --particion" in capsys.readouterr().err
+    una = [*abrir_holdout, "--pregunta", "P1", "--particion", "holdout-2"]
+    # Y diciendo las dos, se niega igual: no hay git, ni PREREGISTRO relleno, ni autorizacion
+    assert cli.main(una) == 1
     err = capsys.readouterr().err
     assert "ADR-0021 §3" in err and "PREREGISTRO.md" in err
     assert "unidades" not in err
-    # Con la autorizacion commiteada, el preregistro relleno y el ADR, se abren: las 10 unidades
-    _autorizar(repo, ["holdout-1", "holdout-2", "holdout-3"])
-    assert cli.main([*abrir_holdout, "--pregunta", "P1"]) == 0
+    # Con la autorizacion de holdout-2 commiteada, el preregistro relleno y el ADR, se abre
+    # SOLO holdout-2: los 2 casos dev y el suyo, 6 unidades; los de holdout-1 y holdout-3
+    # siguen sin leerse y se cuentan en el aviso (hasta esta rama, una P1 citada por tres
+    # autorizaciones abria las tres: 10 unidades de 5 casos).
+    _autorizar(repo, ["holdout-2"])
+    assert cli.main(una) == 0
     out = capsys.readouterr()
-    assert "unidades: 10" in out.out and "po: 0.900" in out.out and "kappa: 0.818" in out.out
-    assert "kappa 0.818 calculado sobre 10 unidades de 5 casos" in out.out
+    assert "unidades: 6" in out.out and "po: 0.833" in out.out and "kappa: 0.714" in out.out
+    assert "kappa 0.714 calculado sobre 6 unidades de 3 casos" in out.out
+    assert (
+        "2 casos reservados excluidos sin leer su etiqueta (holdout-1: 1, holdout-3: 1)" in out.err
+    )
     # Y LA SEGUNDA VEZ NO. El comando gasto P1 ANTES de leer (ADR-0033, enmienda del
     # 2026-09-21), asi que el pre-registro ya no es el que la autorizacion aprobo. Antes de
     # esta enmienda, este mismo comando abria las veces que hiciera falta: medido, cincuenta
     # aperturas seguidas con el repositorio sin tocar.
-    assert cli.main([*abrir_holdout, "--pregunta", "P1"]) == 1
+    assert cli.main(una) == 1
     assert "ADR-0021 §3" in capsys.readouterr().err
     assert kp.calcular(
         {"u": "a", "v": "a", "w": "b"}, {"u": "a", "v": "a", "w": "a"}, ["a", "b"]
@@ -841,6 +851,35 @@ def test_kappa_desde_registros_y_cli(tmp_path: Path, capsys: pytest.CaptureFixtu
             registros, s2, ["07-11", "11-15"], ["compra", "venta", "no_trade"], excluir=frozenset()
         )
     assert cli.main([*base, "kappa", "--sesion-a", s1, "--sesion-b", "2026-01-01-sesion-09"]) == 1
+
+
+def test_kappa_cli_con_holdout_sin_particion_sale_con_1_aunque_todo_este_firmado(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """T5 (D7, rama `trabajo/kappa-una-particion`): `kit kappa --incluir-holdout` exige
+    `--pregunta` y `--particion`. En un kit donde el codigo de antes SI abria -las tres
+    particiones reservadas con etiqueta y las tres firmadas con la misma P1-, sin `--particion`
+    sale con 1, no calcula nada y P1 sigue ABIERTA."""
+    repo, _ = repo_kit(tmp_path)
+    base = ["--repo", str(repo), "kit"]
+    assert cli.main([*base, "build", "--sesion", "2026-09-15-sesion-01", "--seed", "3"]) == 0
+    doc = yaml.safe_load(
+        (repo / DIRECTORIO_KIT / "2026-09-15-sesion-01" / "particiones.yaml").read_text(
+            encoding="utf-8"
+        )
+    )
+    s1, s2 = "2026-09-15-sesion-01", "2026-09-22-sesion-02"
+    for caso in sorted(doc["asignacion"]):
+        _registro_label(repo, s1, caso, "07-11: venta; 11-15: no_trade")
+        _registro_label(repo, s2, caso, "07-11: venta; 11-15: no_trade")
+    _autorizar(repo, ["holdout-1", "holdout-2", "holdout-3"])
+    capsys.readouterr()
+    abrir = [*base, "kappa", "--sesion-a", s1, "--sesion-b", s2, "--incluir-holdout"]
+    assert cli.main([*abrir, "--pregunta", "P1"]) == 1
+    out = capsys.readouterr()
+    assert "falta --particion" in out.err and "unidades" not in out.out
+    preregistro = (repo / "docs" / "validation" / "PREREGISTRO.md").read_text(encoding="utf-8")
+    assert "estado: ABIERTA" in preregistro and "GASTADA" not in preregistro
 
 
 def test_validar_paquetes_sin_git(tmp_path: Path) -> None:

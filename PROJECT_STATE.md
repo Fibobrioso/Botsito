@@ -16,7 +16,7 @@ trabajo/kappa-una-particion EN CURSO (R5): una pregunta abre una sola partición
 392ad267 · merge trabajo/recorte-estado-2026-12: tres líneas de Technical Debt acortadas por (e), 324 bytes menos en PROJECT_STATE, y la exposición del diagnóstico G declarada · tag stable/F40f-recorte-estado-2026-12
 
 ## Tests Currently Passing
-2389 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2394 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 
