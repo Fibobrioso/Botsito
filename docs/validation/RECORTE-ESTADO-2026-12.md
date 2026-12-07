@@ -44,6 +44,8 @@ La línea base: el `make check` de la apertura (commit `26ad31de`), 4024 passed 
    («`git -C` con una ruta dinámica») y propuso rutas literales; se siguió: `git show
    HEAD:docs/state/HISTORIA.md` a un fichero de la carpeta de trabajo, en una llamada aparte, y el
    guion lee ese fichero.
+4. 2026-12-06, hacia las 21:53, en la entrega: `tail`, `grep` y `python -c` en el mismo comando. La
+   misma negativa que la 1 y la 2, con la misma forma alternativa; se siguió (dos llamadas).
 
 ## Fase 0
 
@@ -51,7 +53,8 @@ Escrita el 2026-12-06 entre las 19:50 y las 20:10 (hora de Lima), durante el `ma
 apertura y sin escribir en el repositorio mientras corría: las medidas, con guiones de solo lectura en
 la carpeta de trabajo de la sesión, sobre `git show main:PROJECT_STATE.md`. Los números de línea
 `:N` son los de `PROJECT_STATE.md` en `main`, que en la rama son los mismos (la apertura solo cambia
-la línea de `Current Branch` y la de `Current Feature`, una cada una). El encargo no pide PARADA de
+la línea de `Current Branch` y la de `Current Feature`, una cada una, y las dos «— ninguna desde el
+Archivo 100» de `Completed Features` y `Change Log`, al final; corregido tras el revisor, a2). El encargo no pide PARADA de
 fase 0 ni la hubo: ninguna FALSA en la 0.0.
 
 ### Cómo se mide
@@ -102,10 +105,12 @@ ello:
   en la rama (con la cabecera de la apertura, 152 bytes más que en `main`) y la estimada en `main`
   tras el cierre.
 - **`:100` y «la cita»** (H3): el auditor da 57 de ahorro con las dos citas. **Mi medida es 104, y la
-  suya sale de otro corte**: el más largo que admite un «; » dentro del paréntesis de
-  HOLDOUT-EXPOSICIONES, que deja el inciso abierto y no es final de frase ni de inciso (arriba,
-  «Cómo se mide»). Con el corte tras «(calienta abril)», que es el válido más largo, y las dos citas
-  literales, 290 → 186. Gana la medida; el detalle, en F1.
+  suya no se reproduce** (corregido tras el revisor, b2: la primera versión decía que salía del corte
+  con el «; » de dentro del paréntesis de HOLDOUT-EXPOSICIONES, y el revisor midió ese corte, de 151
+  bytes: ahorra 38 con las dos citas, 59 con la de VISOR-CONSTRUCCION sola y 67 con la de XDIST sola;
+  ninguna da 57). Ese corte, además, no vale: deja el inciso abierto y no es final de frase ni de
+  inciso (arriba, «Cómo se mide»). Con el corte tras «(calienta abril)», que es el válido más largo,
+  y las dos citas literales, 290 → 186; el revisor confirma el 104. El detalle, en F1.
 - **Las precisiones de `trabajo/dieta-estado`** (afirmación 17: para (b) y (d) solo cuentan la Next
   Action, CLAUDE.md o un runbook, no un informe, la hoja ni HISTORIA): las aplico porque son las de la
   última rama que hizo este mismo trabajo y la más estricta, que es lo que pide «niega por defecto».
@@ -149,7 +154,7 @@ ello:
 | :76 | El texto de julio provisional cita a T, que ya no … | 187 | sí | se queda: ACORTADA ya (D2: no se vuelve a acortar) | nadie |
 | :77 | Hoy un mes no puede salir de knowledge/cases/mese… | 248 | sí | se queda: ACORTADA ya (D2: no se vuelve a acortar) | nadie |
 | :78 | El validador del journal (v1, v2 y v3) vive en bo… | 274 | no | se queda: (e) no: el corte más largo (117) ahorra 58 (< 60) | nadie |
-| :79 | El EA v3 de R6a.8: la lógica de cuándo escribe vel… | 258 | no | **(e)**: 258 → 117, ahorra 141 (corte antes de «: », 19 bytes de arranque) | `docs/validation/REJILLA-H4.md:614-616` (la copia entera, de la rama que la trajo) |
+| :79 | El EA v3 de R6a.8: la lógica de cuándo escribe vel… | 258 | no | **(e)**: 258 → 117, ahorra 141 (corte antes de «: », 19 bytes de arranque) | `docs/validation/REJILLA-H4.md:614-617` (la copia entera, de la rama que la trajo) |
 | :80 | La guardia niega a un guion nuevo dos falsos posit… | 168 | sí | se queda: ACORTADA ya (D2: no se vuelve a acortar) | nadie |
 | :81 | El bróker simulado reserva margen por cada pendien… | 197 | sí | se queda: ACORTADA ya (D2: no se vuelve a acortar) | nadie |
 | :82 | Los docstrings de scripts/viabilidad_trader.py:11… | 225 | sí | se queda: ACORTADA ya (D2: no se vuelve a acortar) | nadie |
@@ -298,7 +303,7 @@ ramas posteriores (la línea entera con su «- » y, debajo, «  Queda en PROJEC
 
 | PS | antes | arranque | después | ahorra | corte | cita del paréntesis | quién la cita (D4) |
 |---|---|---|---|---|---|---|---|
-| :79 | 258 | 19 | 117 | 141 | antes de «: » tras «R6a.8» (el único válido de 160 como mucho: la frase siguiente acaba pasados los 160 y la coma no cuenta) | «REJILLA-H4.md, «Para la orden de cierre», 5» | `REJILLA-H4.md:614-616`, la copia entera en el informe cerrado de la rama que la trajo; sigue entera en HISTORIA |
+| :79 | 258 | 19 | 117 | 141 | antes de «: » tras «R6a.8» (el único válido de 160 como mucho: la frase siguiente acaba pasados los 160 y la coma no cuenta) | «REJILLA-H4.md, «Para la orden de cierre», 5» | `REJILLA-H4.md:614-617`, la copia entera en el informe cerrado de la rama que la trajo; sigue entera en HISTORIA |
 | :100 | 290 | 85 | 186 | 104 | tras el «)» de «(calienta abril)» (el siguiente «)» de nivel 0 pasa de 160) | «VISOR-CONSTRUCCION.md §4.3; XDIST-MAKE-CHECK.md», las dos citas de informe, literales y en su orden | `XDIST-MAKE-CHECK.md:534` (fuera de las tres últimas ramas) |
 | :158 | 249 | 58 | 170 | 79 | antes de «: » tras «no tocó» | «LIMPIEZA-TESTS-CI.md, «Lo que no se pudo medir o decidir»» | nadie |
 
@@ -369,7 +374,340 @@ En su commit propio, con su `make check`, hoy antes de medianoche (la rama aún 
    no se escriben en esta rama: `docs/runbooks/` está protegido en el contrato y la orden de cierre es
    la que las pide. Van, literales, en «Para la orden de cierre», con lo que pesa la de Technical Debt.
 
+## El encargo, punto por punto
+
+| # | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| 1 | Abrir con `abrir-rama` y copiar el encargo tal cual | Hecho | `26ad31de`; `docs/encargos/trabajo-recorte-estado-2026-12.md` |
+| 2 | Tramo «Carril: guardias y deuda» | Hecho | `contrato.yaml:4`; `make check`: `CONTRATO: … tramo 'Carril: guardias y deuda'` |
+| 3 | Tag F40f previsto, no se crea | Hecho | ningún tag en la rama |
+| 4 | Si llega el material de julio de 2024, no se toca | No aplica | no llegó durante la rama |
+| 5 | Solo parar en las PARADAS; nunca cerrar | Hecho | ninguna PARADA; la rama queda sin cerrar |
+| 6 | La BASE, comprobada con git antes del primer commit | Hecho | «La base, comprobada con git al abrir» |
+| 7 | Contrato de riesgo bajo, con esas `rutas_permitidas` y todo lo demás protegido | Hecho | `contrato.yaml`; lo que no está permitido ya falla en `contrato_rama.py`, y las carpetas principales van además en `rutas_protegidas` |
+| 8 | Objetivo: `PROJECT_STATE.md` en 23.300 bytes o menos | **No alcanzado (D6)** | 24.321 en la rama (≈ 24.169 en `main` tras el cierre, antes de lo que añada la orden); «Tamaño final» |
+| 9 | D1: solo Technical Debt y Reglas vivas | Hecho | en PS, respecto de `main`, solo cambian `:79`, `:100` y `:158` y lo de la apertura (F1, comprobación 5); Reglas vivas, sin cambios |
+| 10 | D2: (e) a toda línea de más de 200 bytes, sin acortar, que ahorre 60 o más, como margen-pendiente y las posteriores | Hecho | F1: las tres que cumplen con el corte válido más largo; las otras trece, en el inventario con su ahorro |
+| 11 | D3: (a)-(d) solo sin duda; niega por defecto; nada se paga | Hecho | F2: ninguna sale; ni código, ni spec, ni documentos fuera del contrato |
+| 12 | D4: quién cita cada línea, antes de tocarla | Hecho | columna «quién la cita» del inventario y de F1; ninguna de las tocadas la cita un test ni la hoja de ruta |
+| 13 | D5: la línea en blanco de en medio se queda | Hecho | `:108`, intacta |
+| 14 | D6: sin llegar, no se fuerza; tamaño y dudosas | Hecho | «Tamaño final» y «Dudosas» |
+| 15 | PARADAS (FALSA en la 0.0, un test roto, una negativa sin alternativa) | Ninguna | 0.0 sin FALSA; `make check` en verde en cada commit; las cuatro negativas de la guardia trajeron su forma alternativa, seguida y declarada en el momento |
+| 16 | Fase 0: la 0.0, con la skill `fase-cero` y el auditor | Hecho | «0.0 · Afirmaciones del consultor» y «El encargo frente al repo» |
+| 17 | El inventario de las dos secciones | Hecho | «Inventario» |
+| 18 | La fila de HOLDOUT del día antes del primer `make check` | Hecho | fila del 2026-12-06 de la rama, estadiada en la apertura (`G2:` en el log) |
+| 19 | La fase 0 en su commit | Hecho | `afb42474` |
+| 20 | F1 en su commit con su `make check` | Hecho | `69432f53` |
+| 21 | F2: sin commit si no sale ninguna, y decirlo | Hecho | «F2» |
+| 22 | F3: push como `fix/` y la CI de Linux sobre el último commit, con un solo fallo aceptado | Ver «La CI» | «La CI» |
+| 23 | El revisor, con el alcance del encargo además del suyo | Ver «Informe del revisor» | «Informe del revisor» |
+| 24 | El informe con todo lo que pide | Hecho | este fichero |
+| 25 | El uso del plan al abrir y al entregar, pedido a Aleks en un mensaje al final | Pendiente de Aleks | se pide en el mensaje final |
+| 26 | Cada día con `make check`, su fila de HOLDOUT que nombre la rama | Hecho | todos los `make check` de la rama, el 2026-12-06 |
+| 27 | Terminar con «Rama lista para revisión, NO cerrada.» | Hecho | al final |
+| A1 | Añadido: copiado tal cual al final del encargo y en su sección del informe | Hecho | «Añadido del consultor» |
+| A2 | Añadido: commit propio con su `make check`, hoy antes de medianoche | Hecho | `b14598c7`, a las 21:32:26 |
+| A3 | Añadido: la fila nueva, con los cuatro puntos y sin fecha de día reservado ni cifra | Hecho | fila del 2026-12-06 escrita a las 21:08 |
+| A4 | Añadido: no abrir ni buscar la fila que vio el subagente | Hecho | «Cómo se aplicó», punto 2 |
+| A5 | Añadido: las dos líneas para la orden de cierre | Hecho | «Para la orden de cierre», 2 y 3 |
+
+### Desviaciones y errores, declarados
+
+- **Dos horas de la fase 0 mal escritas** (20:55 y 20:57, cuando fue hacia las 20:10), estimadas sin
+  mirar el reloj: corregidas en el informe en F1 y en `HOLDOUT-EXPOSICIONES.md` por una fila que
+  corrige sin editar (en el commit del añadido).
+- **`:100`**: el ahorro (104) no es el del auditor (57); la diferencia es la lectura del corte, y se
+  dice en «El encargo frente al repo».
+- Nada más hecho de otra forma ni de más.
+
+## Tamaño final
+
+| | bytes |
+|---|---|
+| `PROJECT_STATE.md` en `main` (dd70e33a) | 24.493 |
+| en la rama, tras la apertura | 24.645 |
+| en la rama, tras F1 (= al entregar) | **24.321** |
+| en `main` tras el cierre, estimado: las cuatro líneas de cabecera como hoy en `main`, sin lo que añada la orden | ≈ 24.169 |
+| y con la línea de Technical Debt del añadido (abajo, 2) | ≈ 24.363 (literal, 194) o ≈ 24.415 (con el puntero a su informe, 246) |
+| tope (`tests/unit/test_project_state.py`, estrictamente menor) | 25.000 |
+| objetivo del encargo | 23.300, **no alcanzado** |
+
+Quedaron con duda, y por eso enteras: `:92` y `:135` («Dudosas»). Las trece de más de 200 bytes que
+no cumplen (e) se quedan porque la regla no las alcanza, no por duda (inventario, con su ahorro).
+
+## Para la orden de cierre
+
+1. **La Next Action no cambia** por esta rama (D1), y la hoja de ruta tampoco: la rama no tiene
+   entrada `###` propia en «Carril: guardias y deuda».
+2. **Technical Debt, la línea del añadido**, literal: «- HOLDOUT-EXPOSICIONES.md lleva, en filas que
+   cualquier sesión lee, cifras y fechas de meses reservados ya declaradas, y la guardia no lo cubre;
+   quien lo lee para otra cosa se expone otra vez.» Pesa 194 bytes. `docs/state/README.md` pide que
+   una deuda nueva entre «con una línea que apunte a su informe»; con «(RECORTE-ESTADO-2026-12.md,
+   añadido del consultor)» delante del punto final pesa 246 (y entonces pasaría de 200). Cuál de las
+   dos, lo decide la orden.
+3. **ERRORES-RECURRENTES, error del consultor (importa)**, literal del añadido: «mandó a un
+   diagnóstico sin rama leer HOLDOUT-EXPOSICIONES.md y escribió que no dejaba fila. Lección, que ya
+   estaba escrita: un diagnóstico sin rama que lea material o declaraciones nombra en su encargo la
+   fila que deja y la rama que la escribe.» Va en la fila de la rama, que escribe `cerrar-rama`.
+4. **La fila de HOLDOUT del añadido deja «¿Quema?» sin decidir**: el añadido no lo dice; lo decide el
+   consultor (ADR-0021).
+5. **H6 del auditor**: `docs/plan/HOJA-DE-RUTA.md:782` cita de Technical Debt «Copia de seguridad de
+   las crudas y los WAV: hecha hasta v17», y la línea de PS (`:132`, acortada) ya no lo dice. Venía de
+   antes; la arregla la rama que toque la hoja.
+6. **Las dos dudosas** (`:92`, el ADR 0087; `:135`, A-35): se quedan; si el consultor decide que el
+   número 0087 no se va a usar, `:92` saldría por (c) en otra rama.
+7. **El uso del plan** al abrir y al entregar: pendiente de Aleks.
+8. Tag previsto: `stable/F40f-recorte-estado-2026-12` (no creado).
+
+## Lo que no se pudo medir o decidir
+
+- Que ninguna línea de menos de 200 bytes esté pagada en parte por una rama que no la sacó (fase 0,
+  «Lo que no pude medir»).
+- Si la exposición del diagnóstico G quema: no es de esta rama.
+- La llegada del material de julio de 2024: no llegó con la rama abierta.
+
+## La CI
+
+| run | commit | resultado |
+|---|---|---|
+| 47736384860 | `b14598c7` (el añadido; el último commit con cambios en `PROJECT_STATE.md`, `HISTORIA.md`, el encargo y `HOLDOUT-EXPOSICIONES.md`), empujado a las 21:33 como `fix/recorte-estado-2026-12` | `failure` **solo por el fallo aceptado**: `FAILED tests/unit/test_cli.py::test_state_check_ok_on_real_repo` (el nombre `fix/`); «1 failed, 3926 passed, 103 skipped in 435.62s» (`gh run view 47736384860 --log-failed`) |
+
+El commit de esta entrega (el informe con esta sección y el revisor, y la línea de cabecera del
+encargo corregida tras el revisor, b3) va también a `fix/recorte-estado-2026-12`; su run, que es el
+del último commit, no puede ir dentro de él: va en el mensaje final a Aleks y en el registro del
+cierre.
+
+## Informe del revisor
+
+El subagente `revisor`, lanzado a las 21:34 sobre `b14598c7` más las secciones de la entrega aún sin
+commitear, y de vuelta hacia las 21:53, con el alcance de F3 del encargo además del suyo. Pegado tal
+cual, citado con «> »; ninguna retirada (no cita ningún tramo no citable).
+
+> ## Informe del revisor · trabajo/recorte-estado-2026-12 · 2026-12-06
+>
+> Revisado sobre HEAD = b14598c7, más el árbol de trabajo: las secciones de la entrega, todavía sin commitear, en `docs/validation/RECORTE-ESTADO-2026-12.md`. Base: `git merge-base main HEAD` = dd70e33a. La rama cambia seis ficheros y todos están dentro del contrato.
+>
+> ### Eje (a) · Reglas de la casa
+> Resumen: 0 bloquea, 0 importa, 2 menor.
+>
+> | # | Gravedad | Hallazgo | Evidencia |
+> |---|---|---|---|
+> | a1 | menor | La copia entera de `:79` que hace REJILLA-H4.md se cita como `:614-616`, pero ocupa `:614-617`: la línea 617 es «de cierre», 5).»». | `sed -n '614,617p' docs/validation/REJILLA-H4.md`. La cita está en el informe, en `:152` y en `:301`. |
+> | a2 | menor | La fase 0 dice que la apertura «solo cambia la línea de `Current Branch` y la de `Current Feature`, una cada una». También cambia las dos líneas «— ninguna desde el Archivo 100» (`Completed Features` y `Change Log`), como dice el propio informe en la comprobación (5) de F1. Las dos líneas son de la cabecera y no mueven ninguna numeración, así que la conclusión (los `:N` de main valen en la rama) se mantiene. | Informe `:53-54` frente a `:320-321`. `git diff main...HEAD -- PROJECT_STATE.md` da cinco hunks: `:7`, `:10`, `:79`, `:100` y `:158`, más `:174` y `:178`. |
+>
+> Comprobado sin hallazgos:
+> 1. **El contrato.**
+>    - `uv run python scripts/contrato_rama.py` (exit 0) dice, tal cual: «CONTRATO: 6 ficheros dentro del contrato de trabajo/recorte-estado-2026-12 (riesgo bajo, artefacto docs/validation/RECORTE-ESTADO-2026-12.md, tramo 'Carril: guardias y deuda', 3 comprobaciones para el revisor)» y «G2: fila de HOLDOUT-EXPOSICIONES del 2026-12-06 para trabajo/recorte-estado-2026-12, estadiada».
+>    - `uv run botsito state check`: «OK: rama 'trabajo/recorte-estado-2026-12' …», exit 0.
+>    - Los seis ficheros de test, con `-p no:cacheprovider`: 79 passed, exit 0. Son un superconjunto de la comprobación 2 del contrato.
+>    - `make check` no lo ejecuté. Su evidencia es `make-check.log` de las 21:32: «4024 passed, 6 xfailed in 1337.42s», «SELLO: make check en verde sobre el arbol 1a77204ac23a…», que es `b14598c7^{tree}`, y «PICO DE MEMORIA … 580 MiB en `test`».
+> 2. **Trailers `Fuente:`.** Ningún commit de la rama toca `knowledge/spec/` ni `knowledge/cases/`: `git log … -- knowledge/spec knowledge/cases` sale vacío.
+> 3. **Holdout.** Nada bajo `knowledge/` cambia. El informe no declara haber leído ningún libro, imagen, fotograma ni transcripción. Las filas de HOLDOUT del día existen.
+> 4. **Regímenes de cambio.** No hay cambios en `knowledge/evidence/`, `knowledge/feedback/`, `data/manifests/`, `knowledge/corpus/` ni `libros.yaml`. HOLDOUT-EXPOSICIONES.md solo añade: numstat 4/0.
+> 5. **Ambigüedades y ADR.** Ninguna ambigüedad cambia y no hay ADR nuevo ni cambiado.
+> 6. **Informes cerrados.** Ningún informe de main se edita.
+> 7. **HISTORIA solo se amplía.** HEAD empieza byte a byte por la de main. La apertura añade 181 líneas y quita 0, F1 añade 16 y quita 0. El disco es igual a HEAD. El Archivo 100 contiene `main:PROJECT_STATE.md` entero.
+> 8. **Citas del informe, contrastadas con su fuente.** Las once casan:
+>    - `tests/unit/test_project_state.py:21`, `:52` y `:50-55`;
+>    - `tests/unit/test_historia.py:24-46`;
+>    - `knowledge/spec/strategy_spec.yaml:2093` («lo pregunta A-31»);
+>    - `knowledge/corpus/libros.yaml:15`;
+>    - `pyproject.toml:28` (pytest-xdist en dev; el `Makefile` no nombra xdist);
+>    - `CLAUDE.md:81-82` y `:92-93`;
+>    - `docs/plan/HOJA-DE-RUTA.md:782`;
+>    - `XDIST-MAKE-CHECK.md:534` y `:538`;
+>    - `ADR-0092:171`;
+>    - `PREPARACION-JULIO-2024.md:419`;
+>    - `MARGEN-PENDIENTE.md:303`, el precedente de `:130`.
+>
+> ### Eje (b) · Encargo
+> Resumen: 0 bloquea, 1 importa, 2 menor. Requisitos: 31 hechos, 3 parciales, 2 no hechos (uno, el objetivo de 23.300, cubierto por D6 y declarado).
+>
+> | # | Requisito | Estado | Evidencia |
+> |---|---|---|---|
+> | 1 | Abrir con `abrir-rama` y copiar el encargo tal cual | Hecho | Commit `26ad31de` con el fichero del encargo. «Tal cual» no lo puedo comparar: no tengo el mensaje original. |
+> | 2 | Tramo «Carril: guardias y deuda» | Hecho | `contrato.yaml:4` y la salida de `contrato_rama.py`. |
+> | 3 | Tag F40f previsto, sin crearlo | Hecho | `git tag -l 'stable/F40f*' \| wc -l` da 0. |
+> | 4 | El material de julio de 2024 no se toca | Hecho | `git diff --name-status main...HEAD` da 6 ficheros, todos del contrato. |
+> | 5 | Nunca cerrar | Hecho | `main` y `origin/main` siguen en dd70e33a. |
+> | 6 | Base comprobada antes del primer commit | Hecho | Informe `:13-25`. Reconfirmado: `main` = `origin/main` = dd70e33a; `stable/F40e…^{commit}` = `main^1` = 8644d110; `gh run view 47721736680` da `success` sobre dd70e33a en `main`. |
+> | 7 | Contrato de riesgo bajo con esas `rutas_permitidas` | Hecho | `contrato.yaml:2` y `:5-10`. |
+> | 8 | Objetivo: ≤ 23.300 bytes | No hecho (D6, declarado) | `git cat-file -s HEAD:PROJECT_STATE.md` = 24321. |
+> | 9 | D1: solo Technical Debt y Reglas vivas, más lo de `abrir-rama` | Hecho | El diff solo toca `:7`, `:10` (Branch, Feature), `:79`, `:100`, `:158` y `:174`, `:178` (Archivo 99 → 100). `abrir-rama/SKILL.md:84-85` manda esas cuatro de cabecera. Reglas vivas no cambia. |
+> | 10 | D2: (e) a toda línea de más de 200 bytes sin acortar que ahorre 60 o más | Hecho | Ver «Alcance F3», punto 2 y cifras. |
+> | 11 | D2: hacerlo como `margen-pendiente` y las ramas posteriores | Hecho | El bloque nuevo tiene la misma forma que el de `dieta-estado` (`HISTORIA.md:18130-18145`): línea entera y debajo «  Queda en PROJECT_STATE: …». |
+> | 12 | D3: (a)-(d) solo sin duda; niega por defecto | Hecho (no sale ninguna) | Ver «Alcance F3», punto 3. |
+> | 13 | D3: no se paga deuda ni se toca código, spec o documentos fuera del contrato | Hecho | Solo cambian los 6 ficheros del contrato. |
+> | 14 | D4: quién cita cada línea, y que la cita en un test o en la hoja siga casando | Hecho | Mi búsqueda de los 40 primeros caracteres (con y sin acentos graves) en `tests/**/*.py`, `HOJA-DE-RUTA.md`, `docs/runbooks/*.md` y `CLAUDE.md` (234 ficheros) da un solo acierto: `:132` en la hoja. En los tres últimos informes salen `:79` (REJILLA-H4), `:156` (LIMPIEZA-TESTS-CI, 4 veces) y `:159` (PREPARACION-JULIO-2024). Coincide con la columna del inventario. Ninguna línea tocada la cita un test ni la hoja. |
+> | 15 | D5: la línea en blanco se queda | Hecho | `:108` no aparece en el diff. |
+> | 16 | D6: tamaño y dudosas | Hecho | Informe, «Tamaño final» y «Dudosas». |
+> | 17 | PARADAS solo en sus casos; negativa con alternativa seguida y declarada | Hecho | Tres negativas, en el informe `:31-46`. Ningún test roto: 79 passed y el log de b14598c7. |
+> | 18 | Fase 0 con `fase-cero` y `auditor-encargo` | Hecho | Informe `:80-124`. El informe del auditor no está en el repo. |
+> | 19 | La 0.0: seis afirmaciones con veredicto y evidencia | Hecho | Remedido: Technical Debt 14.489, Next Action 5.050 (828 + 4.222), Known Ambiguities 1.947, Reglas vivas 1.615; 16 líneas de más de 200 bytes sin la marca; 11 acortadas de más de 200. |
+> | 20 | Inventario de las dos secciones | Hecho | Informe `:142-248`. |
+> | 21 | Fila de HOLDOUT del día antes del primer `make check`, por recuento y sin fechas | Hecho | Fila añadida en `26ad31de` (`git diff --numstat main 26ad31de` da 1/0). Su texto solo da meses. |
+> | 22 | La fase 0 en su commit | Hecho | `afb42474`. |
+> | 23 | F1 en su commit con su `make check` | Hecho | `69432f53` (los hooks exigen el sello). |
+> | 24 | F2 sin commit si no sale ninguna, y decirlo | Hecho | Informe `:326-332`. |
+> | 25 | F3: push como `fix/recorte-estado-2026-12` | Hecho | `git ls-remote --heads origin` da `b14598c7… refs/heads/fix/recorte-estado-2026-12`. |
+> | 26 | F3: CI de Linux sobre el último commit, con un solo fallo aceptado | Parcial | Run 47736384860 sobre b14598c7: «1 failed, 3926 passed, 103 skipped», y el único FAILED es `tests/unit/test_cli.py::test_state_check_ok_on_real_repo`. «La CI» (informe `:464-466`) sigue sin escribir, y el commit de entrega será posterior a b14598c7. |
+> | 27 | El revisor con el alcance del encargo | Hecho | Este informe. |
+> | 28 | El informe con todo lo que pide el encargo | Parcial | Faltan «La CI» y «Informe del revisor»: siguen como marcadores (`:464-470`). |
+> | 29 | Uso del plan, pedido a Aleks al final | Parcial | Declarado «Pendiente de Aleks» (`:400`, `:454`). |
+> | 30 | Cada día con `make check`, su fila de HOLDOUT con la rama | Hecho | Cuatro filas del 2026-12-06 que nombran la rama. |
+> | 31 | Terminar con «Rama lista para revisión, NO cerrada.» | No hecho (todavía) | `grep -n "Rama lista para revisi"` solo encuentra la fila 27 de la tabla (`:402`). El informe acaba en «## Estado» EN CURSO (`:472-475`). |
+> | A1 | Añadido copiado tal cual al final del encargo y en su sección del informe | Hecho | Encargo `:57-70` e informe `:339-352` son iguales byte a byte (14 líneas, sin CR). |
+> | A2 | Añadido en commit propio con `make check`, hoy antes de medianoche | Hecho | `b14598c7` a las 21:32:26 toca solo el encargo, HOLDOUT y el informe. SELLO sobre su árbol. |
+> | A3 | Fila nueva: fecha de hoy, nombra la rama, cuatro puntos, sin fecha de día reservado ni cifra | Hecho | `git diff -U0 main...HEAD -- docs/validation/HOLDOUT-EXPOSICIONES.md \| grep '^+'`, fila 3. Solo trae horas, «2026-12-06», la carpeta «NOCHE-2026-12-07» del propio añadido y «mayo de 2026» como mes. Ningún día reservado ni ninguna cifra. |
+> | A4 | No abrir ni buscar la fila que vio el subagente | Hecho, según el informe | El `grep -m1 -A1 '^| Fecha'` declarado imprime la cabecera y la línea `\|---\|---\|…`, ninguna fila (lo comprobé con los 12 primeros caracteres de la segunda línea). |
+> | A5 | Las dos líneas para la orden de cierre | Hecho | Informe `:437-446`, literales del añadido. Los 194 y 246 bytes, remedidos. |
+>
+> **Alcance F3 del encargo**
+> 1. **Todo lo que se acortó está entero y literal en HISTORIA.**
+>    - Las tres líneas de `main` (`:79`, `:100`, `:158`), con su `\n`, están en el bloque «# Technical Debt ACORTADA · sale de PROJECT_STATE.md en trabajo/recorte-estado-2026-12 (2026-12-06)».
+>    - Cada «  Queda en PROJECT_STATE: » coincide con la línea de HEAD.
+>    - El bloque es lo último del fichero: 1.833 bytes, más el salto que lo separa, 1.834, como dice el informe.
+> 2. **Los cortes.**
+>    - Cada arranque es prefijo literal de su línea de main: 19, 85 y 58 bytes, todos ≤ 160. Lo que sigue en main es «: la l…», « en cada mak…» y «: MASTER_PLA…».
+>    - `R6a.8`, `test_preparar_a35.py` y `trabajo/limpieza-tests-ci` quedan enteros.
+>    - Enumeré todos los cortes válidos de ≤ 160 bytes («. », «; », «: » o «)» de nivel 0; fuera de acentos graves; sin paréntesis abierto). En `:79` y `:158` hay uno solo y en `:100` el único es el 85. El «; » de 151 en `:100` está dentro de un paréntesis. Ninguna de las 27 acortadas de main deja un paréntesis abierto, así que la afirmación del informe `:66` se sostiene.
+>    - Las otras 13 líneas de más de 200 bytes dan exactamente los ahorros del inventario: `:78` 58, `:103` 29, `:106` 6, `:109` 37 (55 sin la cita, que no lleva sección), `:110` 27, `:111` 46, `:140` 47, `:141` 12, `:142` 11, `:152` 44, `:154` 49. `:122` y `:139` no tienen ningún corte válido de ≤ 160. Ninguna llega a 60 con ninguna lectura.
+> 3. **Ninguna línea sale por (a)-(d) y las negativas son ciertas:**
+>    - `:92`: no existe `docs/adr/0087*`; el listado salta de 0086 a 0088.
+>    - `:94`: la nota sigue en `strategy_spec.yaml:2093`.
+>    - `:98`: `grep -ci "diagn|mes anterior"` en VISOR-DIAS.md da 0.
+>    - `:101`: xdist sigue en dev.
+>    - `:104`: el docstring sigue en `freno.py:7-8`.
+>    - `:130`: precedente en `MARGEN-PENDIENTE.md:303`.
+>    - `:133` y `:134`: `grep -c "v2[23]"` en `cuarentena.py` da 0.
+>    - `:135`: la entrada F (`PROJECT_STATE.md:28`) no trae el 2026-12-01 ni R4.6.
+>    - `:149`: el lint de `Makefile:36-37` es `src tests scripts .claude/hooks`, sin los anexos.
+>    - `:153`: `libros.yaml` solo nombra septiembre en el comentario de `:15`.
+>    - `:156`: `tools/mql5/ExportarTicksFTMO.mq5` no cambia desde `958ffec3`.
+>    - `:168`: la tercera regla no vive en CLAUDE.md.
+>
+>    No encontré ninguna línea que cumpla sin duda. Las negativas genéricas («≤ 200 bytes; sin evidencia…») solo las comprobé por muestreo (ver abajo).
+> 4. **Fuera de las dos secciones**, solo cambian las cuatro líneas de cabecera de `abrir-rama` (fila 9).
+>
+> Cifras: main 24.493; apertura 24.645 (`26ad31de`); F1 24.321 (`69432f53` y HEAD, igual en disco). Los ahorros 141 + 104 + 79 = 324 y la diferencia de 152 con main cuadran. Las derivadas también: ≈ 24.169, ≈ 1.021 y ≈ 869, margen 830, y los 506 y 354 con el «estrictamente menor».
+>
+> | # | Gravedad | Hallazgo | Evidencia |
+> |---|---|---|---|
+> | b1 | importa | La fila 27 de «El encargo, punto por punto» dice «Hecho \| al final» para «Terminar con «Rama lista para revisión, NO cerrada.»», y el informe no termina así. La frase solo aparece en esa fila. La fila no puede decir «Hecho» antes de que lo esté. Si el commit final no acaba con la frase, esto pasa a bloquear. | `grep -n "Rama lista para revisi" docs/validation/RECORTE-ESTADO-2026-12.md` da solo `402:` (la tabla). `:472-475` es «## Estado / EN CURSO: …». |
+> | b2 | menor | Remedí el corte que el informe atribuye al auditor y no sale su 57. El informe explica el 57 de `:100` así: «la suya sale de otro corte: el más largo que admite un «; » dentro del paréntesis». Ese corte, el de 151 bytes, con las dos citas ahorra 38; con solo VISOR-CONSTRUCCION, 59; con solo XDIST, 67. El 104 del informe sí lo confirmo. Lo que no se sostiene es la explicación del 57; mejor decir que la cifra del auditor no se reproduce. | Informe `:104-108`. Lo medí con `uv run python -c` sobre `git show main:PROJECT_STATE.md`: «100 151 'VISOR-CONSTRUCCION.md §4.3; XDIST-MAKE-CHECK.md' 290 -> 252 ahorra 38». |
+> | b3 | menor | Hay dos versiones de cuándo llegó el añadido. El encargo dice «con la rama abierta (F1 en su `make check`)» y el informe, «con F1 ya aplicada y sus tests sueltos en marcha». | Encargo `:54` frente a informe `:336-337`. |
+>
+> ### Lo que no pude comprobar
+> - **El encargo frente a los mensajes de Aleks.** Que la parte original del encargo y el añadido sean literalmente lo que Aleks escribió: no tengo esos mensajes. Solo comparé entre sí las dos copias del añadido, que son idénticas.
+> - **El informe del auditor.** Sus 30 afirmaciones (22, 0, 8), sus 11 herencias y cómo calculó su 57: no está en el repo.
+> - **El `make check` de la apertura.** 27 min 14 s, 572 MiB y SELLO f8d0dfe7: `make-check.log` ya es el de b14598c7. Solo comprobé que f8d0dfe7 es el árbol de `26ad31de`.
+> - **Qué ejecutó la sesión al escribir la fila del añadido.** Que no abriera la fila que vio el subagente lo sostiene solo su declaración. Lo único que comprobé es lo que imprime el grep declarado.
+> - **Las negativas genéricas del inventario.** Unas 40 líneas con «≤ 200 bytes; sin evidencia de pagada…»: comprobar el pago de cada una exige leer código línea a línea. Muestreé `:115` (el guion existe), `:118` y `:123` (el código que nombran existe) y `:149`. «Niega por defecto» cubre el resto.
+> - **El commit de entrega.** Todavía no existe, así que no hay su `make check` ni su CI. El encargo pide la CI «sobre el último commit». Ese commit tendrá que decir de qué commit es la CI que recoge (hoy, 47736384860 sobre b14598c7) y, si se empuja, verificar la suya.
+> - **Las demás filas de HOLDOUT-EXPOSICIONES.md.** No las leí, por orden expresa. Solo vi las 4 de la rama y la cabecera.
+> - **Lo que la rama no escribe.** La línea de Technical Debt y la fila de ERRORES-RECURRENTES del añadido son de la orden de cierre.
+>
+> ### Comandos ejecutados
+> 1. `git branch --show-current && git merge-base main HEAD && git log --format='%h %s' main..HEAD && git diff --stat main...HEAD && git status --short`
+> 2. Read del encargo, de `contrato.yaml` y del informe.
+> 3. `git diff main...HEAD -- PROJECT_STATE.md`; `git diff --name-status main...HEAD`
+> 4. Grep y Read de `docs/state/README.md` (`:55-104`).
+> 5. `git diff --numstat main...HEAD`; `git diff main...HEAD -- docs/state/HISTORIA.md | grep -n …` y `| sed -n '180,215p'`
+> 6. `git diff -U0 main...HEAD -- docs/validation/HOLDOUT-EXPOSICIONES.md | grep '^+' | grep -v '^+++'`
+> 7. `wc -l` y `sed -n '1,80p' .claude/hooks/solo_lectura.py`
+> 8. `uv run python -c` (tamaños y cabeceras de sección de PS en main, HEAD y disco)
+> 9. `git cat-file -s` de PS en 26ad31de, afb42474, 69432f53 y b14598c7
+> 10. `uv run python -c` (bytes, prefijo y cola de `:79`, `:100`, `:158`)
+> 11. `uv run python -c` (cortes válidos de las 16 líneas de más de 200 bytes)
+> 12. `uv run python -c` (texto de las 13 no acortadas)
+> 13. `uv run python -c` (ahorros con cada cita, y variantes del corte 151 de `:100`)
+> 14. `uv run python -c` sobre HISTORIA con argumentos compuestos. **Negado por la guardia** («`git show` con un argumento que se construye al ejecutarse»). Seguí su alternativa: rutas literales.
+> 15. `uv run python -c` (HISTORIA solo se amplía, Archivo 100, líneas literales del bloque)
+> 16. `git cat-file -s` de HISTORIA en main y en los cuatro commits
+> 17. `uv run python scripts/contrato_rama.py`
+> 18. `uv run botsito state check`
+> 19. `uv run pytest <los seis ficheros> -q -p no:cacheprovider | tail -5`
+> 20. El mismo pytest con `-rA | grep -cE "^PASSED"` (79, exit 0). Lo pasó a segundo plano el propio Claude Code.
+> 21. `grep -nE "SELLO|PICO DE MEMORIA|…" make-check.log | tail -15; ls -l make-check.log`
+> 22. `git rev-parse` de los cuatro árboles; `git log --format='%h %ad %s' main..HEAD`
+> 23. `git log … -- knowledge/spec knowledge/cases | wc -l`; `git diff --name-status … -- knowledge/ data/manifests/ docs/adr/ src/ tests/ | wc -l`; `git status --short --untracked-files=all`
+> 24. `git diff --stat HEAD -- <informe>`, y las líneas quitadas
+> 25. `uv run python -c` (las dos copias del añadido comparadas, y los CR)
+> 26. `git log` y `git diff --numstat` del encargo y de HOLDOUT por commit
+> 27. Read de la salida de la tarea de fondo
+> 28. `grep -m1 '^| Fecha' …HOLDOUT…` y `grep -m1 -A1 '^| Fecha' … | tail -1 | cut -c1-12`
+> 29. `sed` de `test_project_state.py:21,50-55` y de `test_historia.py:24-46`
+> 30. `sed`/`grep` de `strategy_spec.yaml:2093`, `libros.yaml:15`, `pyproject.toml:26-30`, `Makefile` (xdist), `CLAUDE.md:81-82,92-93` y `freno.py:7-8`
+> 31. `git show main:PROJECT_STATE.md | sed -n` (líneas del inventario)
+> 32. Comando compuesto con `git ls-files`. **Negado por la guardia** (ADR-0088: `git ls-files` sin ruta lista el holdout). Seguí su alternativa: ruta literal.
+> 33. Los `grep -c` de VISOR-DIAS.md, `cuarentena.py` y `Makefile` (anexos); `ls docs/adr | grep 008[6-8]`
+> 34. `git ls-files mql5 | grep -i exportarticks` (vacío); Glob `**/ExportarTicksFTMO*`
+> 35. `git log … -- tools/mql5/ExportarTicksFTMO.mq5`
+> 36. `grep -ni sept knowledge/corpus/libros.yaml`
+> 37. `git show main:PROJECT_STATE.md | grep -n "A-35"` y la cola de `:28`
+> 38. `sed` de `XDIST-MAKE-CHECK.md:532-538`, `PREPARACION-JULIO-2024.md:419`, `HOJA-DE-RUTA.md:782`, `ADR-0092:171`, `ADR-0082:31` y `REJILLA-H4.md:614-617`; `grep -c` en LIMPIEZA-TESTS-CI.md
+> 39. `grep -c` y `grep -o … | wc -l` de `:156` en LIMPIEZA-TESTS-CI.md
+> 40. `grep -rnF` de las tres líneas acortadas en tests, docs/plan, docs/runbooks, CLAUDE.md y docs/validation
+> 41. `grep -n "^# Technical Debt ACORTADA" docs/state/HISTORIA.md`; Read de `HISTORIA.md:18130-18145`
+> 42. `uv run python -c` (búsqueda D4 en tests, la hoja, runbooks y CLAUDE.md)
+> 43. `uv run python -c` (búsqueda D4 en los tres últimos informes)
+> 44. `git tag -l 'stable/F40f*' | wc -l`; `git rev-parse main origin/main <tag>^{commit} main^1`; `git ls-remote --heads origin`
+> 45. `grep -c "Rama lista para revisi"`; `git show --stat` de b14598c7 y 69432f53
+> 46. `grep -n "Rama lista para revisi" <informe>`
+> 47. `grep -c recorte-estado` y `grep -n "Carril: guardias y deuda"` en HOJA-DE-RUTA.md
+> 48. `grep -n "apunte a su informe"` en README y RITUAL; `uv run python -c` (secciones de PS, acortadas de más de 200, 194/246 bytes)
+> 49. `uv run python -c` (Pendientes heredados, 828/4.222)
+> 50. `git log --format='=== %h%n%B' main..HEAD`
+> 51. `gh run list --branch fix/recorte-estado-2026-12 --limit 3 --json …`
+> 52. `gh run view 47736384860 --log-failed | grep -E …`
+> 53. `gh run view 47736384860 --json jobs --jq …`. **Negado por la guardia** (consulta de CI con `select`). Seguí su alternativa: consulta suelta.
+> 54. `gh run view 47736384860`
+> 55. `git show main:PROJECT_STATE.md | sed -n '130p;149p;168p;…'`; `grep` de lint en `Makefile` y de ruff en `pyproject.toml`
+> 56. `grep -n "0.h.1|PROPUESTA NO ADMITE" MARGEN-PENDIENTE.md`
+> 57. `ls scripts/v5_criterio.py`; `sed` de PS `:118,123,126,146,157`
+> 58. `grep -rln "def lectura_de_velas|cobertura_material" src | head -5`
+> 59. `uv run python -c` (ninguna acortada de main deja un paréntesis abierto)
+> 60. `git diff --numstat` de HISTORIA en la apertura y en F1
+> 61. `git diff 69432f53 b14598c7 -- <informe>`, las líneas cambiadas sin la cita
+> 62. `grep -lE "dias_de_mercado|…"` en los seis tests; `gh run view 47721736680 --json headSha,conclusion,headBranch`
+> 63. `grep -nE … tests/unit/test_hoja_de_ruta.py` (el acierto era «revisor», no velas)
+>
+> ### Lo que leyó el revisor (para su fila de HOLDOUT-EXPOSICIONES)
+> Solo documentos, código y metadatos del repo y de la CI:
+> - `PROJECT_STATE.md` (main, HEAD y disco) y `docs/state/HISTORIA.md` (lo que añade la rama, por `git show`, y Read de `:18130-18145`);
+> - `docs/state/README.md`, el informe, el encargo, `contrato.yaml` y `make-check.log` (grep);
+> - la cabecera de `.claude/hooks/solo_lectura.py` y `.claude/skills/abrir-rama/SKILL.md` (grep);
+> - tramos citados de tests, `strategy_spec.yaml`, `libros.yaml` (un comentario), `pyproject.toml`, `Makefile`, `CLAUDE.md`, `freno.py`, `cuarentena.py` (grep -c), ADR-0082 y ADR-0092, la hoja de ruta, y los informes XDIST-MAKE-CHECK, REJILLA-H4, PREPARACION-JULIO-2024, LIMPIEZA-TESTS-CI y MARGEN-PENDIENTE;
+> - `git log` de `tools/mql5/ExportarTicksFTMO.mq5`;
+> - una búsqueda de prefijos en `tests/**/*.py`, `docs/runbooks/*.md`, `CLAUDE.md` y la hoja;
+> - `gh run view` de los runs 47736384860 y 47721736680.
+>
+> De `HOLDOUT-EXPOSICIONES.md` leí solo las 4 filas de esta rama (`git diff -U0 … | grep '^+'`), la cabecera de la tabla y los 12 primeros caracteres de la línea separadora. Ninguna otra fila.
+>
+> Ejecuté `state check`, `contrato_rama.py` y seis ficheros de test, que no leen velas (lo comprobé con grep).
+>
+> Ningún libro, transcripción, fotograma ni imagen; nada de `corpus/`, `data/` ni `knowledge/cases/**`; ninguna llamada a `casos_reservados`. Exposición: ninguna.
+
+### Lo que se hizo con los hallazgos del revisor
+
+| # | Gravedad | Qué se hizo |
+|---|---|---|
+| a1 | menor | **Arreglado.** La cita de la copia de `:79` es ahora `REJILLA-H4.md:614-617`, en el inventario y en la tabla de F1. |
+| a2 | menor | **Arreglado.** La frase de la fase 0 nombra también las dos líneas «— ninguna desde el Archivo 100» de `Completed Features` y `Change Log`. |
+| b1 | importa | **Arreglado.** El informe termina con «Rama lista para revisión, NO cerrada.», y la fila 27 ya es cierta. |
+| b2 | menor | **Arreglado.** «El encargo frente al repo» dice ahora que el 57 del auditor no se reproduce, con las cifras del revisor para el corte de 151 bytes (38, 59 y 67), y que el revisor confirma el 104. |
+| b3 | menor | **Arreglado.** La línea de cabecera del añadido en el encargo, que es de la sesión y no del texto copiado, dice ahora «F1 aplicada, con sus tests sueltos en marcha y antes de su `make check`», como el informe. El texto citado del consultor no cambia. |
+
+Las filas que el revisor deja en «Parcial» (26, 28 y 29): la 26 y la 28 quedan cumplidas con este
+commit («La CI» y este informe; el run del último commit, en el mensaje final); la 29, el uso del
+plan, es un dato de Aleks y se pide en el mensaje final. Lo que el revisor leyó lo declara su fila
+de `HOLDOUT-EXPOSICIONES.md` del día, en este mismo commit.
+
 ## Estado
 
-EN CURSO: fase 0, F1 y el añadido del consultor hechos; F2 sin commit (ninguna línea sale); sigue la
-entrega (F3).
+Lista para revisión, NO cerrada. Cinco commits sobre `main` (`26ad31de` apertura, `afb42474` fase
+0, `69432f53` F1, `b14598c7` el añadido del consultor y el de esta entrega); F2 sin commit (ninguna
+línea sale por (a)-(d)). `PROJECT_STATE.md`: 24.321 bytes en la rama, objetivo de 23.300 no
+alcanzado (D6). El uso del plan al abrir y al entregar: pendiente de Aleks.
+
+Rama lista para revisión, NO cerrada.

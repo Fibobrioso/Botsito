@@ -51,7 +51,8 @@ Dado por Aleks (consultor) el 2026-12-06, en un solo mensaje. Copiado tal cual.
 
 ## Añadido del consultor (2026-12-06, 20:45 de Lima)
 
-Dado por Aleks en la conversación de la sesión, con la rama abierta (F1 en su `make check`).
+Dado por Aleks en la conversación de la sesión, con la rama abierta (F1 aplicada, con sus tests sueltos en marcha y antes de su `make check`;
+corregido tras el revisor, b3).
 Copiado tal cual.
 
 > Modelo: Opus 5.5 · Esfuerzo: medio
