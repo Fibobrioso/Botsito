@@ -48,10 +48,12 @@ Pasan por la **misma puerta** (`cases/holdout.py`, ADR-0033). ADR-0034 separó d
 trader**, que septiembre ya no tiene, y **la nuestra**, que sigue intacta. Es la nuestra la que la
 puerta protege.
 
-> **Antes de la PRIMERA autorización hay que cerrar el agujero de `kappa_entre_sesiones`**: tras
-> pasar la puerta, `excluir` queda vacío y una autorización lee las etiquetas de todos los cubos.
-> Extender una puerta con fuga multiplica la fuga. Hoy es seguro porque `PREREGISTRO.md` sigue
-> vacío y no hay ninguna autorización. Es bloqueante para ABRIR, no para crear los nombres.
+> **Antes de la PRIMERA autorización**, el agujero de las particiones en `kappa_entre_sesiones`
+> queda cerrado (ADR-0033, enmiendas del 2026-09-21 y del 2026-12-07): todo caso reservado cuya
+> etiqueta se lee pasó antes por la puerta, kappa lee solo la partición que nombra quien llama, y
+> la puerta solo la abre si la línea de la pregunta en `PREREGISTRO.md` la escribe. Queda una
+> deuda con dueño (`gastar_pregunta`, ADR-0033, enmienda del 2026-12-07). Hoy, además,
+> `PREREGISTRO.md` no declara ninguna pregunta y no hay ninguna autorización.
 
 ## Estructura
 

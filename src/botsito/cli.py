@@ -1829,15 +1829,23 @@ def kit_kappa(repo: Path, args: argparse.Namespace) -> int:
     from botsito.feedback.modelo import cargar_feedback
 
     errores: tuple[type[Exception], ...] = (*_kit_errores(), HoldoutCerradoError)
+    # Abrir exige decir que pregunta se gasta (ADR-0033, enmienda del 2026-09-21) y que UNICA
+    # particion se abre (ADR-0096 §4): sin cualquiera de los dos, salida 1 antes de cargar nada.
+    if args.incluir_holdout and not (args.pregunta and args.particion):
+        faltan = " y ".join(
+            opcion
+            for opcion, valor in (("--pregunta", args.pregunta), ("--particion", args.particion))
+            if not valor
+        )
+        print(
+            "ERROR: --incluir-holdout abre material reservado: exige --pregunta con el id de "
+            "la pregunta pre-registrada que se esta gastando (ADR-0033, enmienda) y --particion "
+            f"con la UNICA particion reservada que se abre (ADR-0096 §4); falta {faltan}",
+            file=sys.stderr,
+        )
+        return 1
     try:
         registros = cargar_feedback(repo / "knowledge" / "feedback")
-        if args.incluir_holdout and not args.pregunta:
-            print(
-                "ERROR: --incluir-holdout abre material reservado: exige --pregunta con el id de "
-                "la pregunta pre-registrada que se esta gastando (ADR-0033, enmienda)",
-                file=sys.stderr,
-            )
-            return 1
         r = kappa_entre_sesiones(
             repo,
             registros,
@@ -1845,6 +1853,7 @@ def kit_kappa(repo: Path, args: argparse.Namespace) -> int:
             args.sesion_b,
             incluir_holdout=args.incluir_holdout,
             pregunta=args.pregunta or "",
+            particion=args.particion or "",
         )
     except errores as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
@@ -3303,13 +3312,23 @@ def build_parser() -> argparse.ArgumentParser:
         "--pregunta",
         help="id de la pregunta pre-registrada que se abre y se gasta (con --incluir-holdout)",
     )
+    # Sin `required` ni `choices` a proposito: argparse saldria con 2, y la falta se dice en
+    # `kit_kappa` con salida 1; el nombre lo comprueba `kappa_entre_sesiones` contra RESERVADAS.
+    kb_kappa.add_argument(
+        "--particion",
+        help=(
+            "la UNICA particion reservada que se abre (con --incluir-holdout): las etiquetas de "
+            "las demas siguen sin leerse (ADR-0096 §4)"
+        ),
+    )
     kb_kappa.add_argument(
         "--incluir-holdout",
         dest="incluir_holdout",
         action="store_true",
         help=(
-            "lee tambien las etiquetas de los dias reservados: ABRE su holdout y exige "
-            "autorizacion commiteada y PREREGISTRO relleno (ADR-0021 §3, ADR-0033)"
+            "lee tambien las etiquetas de los dias reservados de --particion, y solo de esa: ABRE "
+            "esa particion y exige --pregunta, autorizacion commiteada y PREREGISTRO relleno "
+            "(ADR-0021 §3, ADR-0033)"
         ),
     )
     kb_hoja = kit_sub.add_parser("hoja", help="compone la hoja de respuestas en Word (.docx)")

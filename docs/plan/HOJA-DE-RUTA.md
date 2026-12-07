@@ -478,13 +478,13 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
 - **Qué es:** PREREGISTRO.md relleno (HECHO en `trabajo/preregistro`, ADR-0096: la rentabilidad
   fijada, el procedimiento del hash, F26 diagnóstico sobre el mes limpio con la regla de las 36
   unidades; el conjunto medido por tramo; los dos días de la sesión 1 fuera; A-56 no puntúa; A-16
-  ABIERTA con la regla de ADR-0092 §9). Queda: que la puerta abra una sola partición por pregunta
-  (el comando de medida de F26 nace así; el arreglo de `kappa_entre_sesiones`, rama corta antes de
-  cualquier autorización de kappa); y pedir febrero de 2026 con vídeo y voz.
+  ABIERTA con la regla de ADR-0092 §9). La puerta abre una sola partición por pregunta (HECHO en
+  `trabajo/kappa-una-particion`: la línea de la pregunta la escribe, y quien llama la nombra).
+  Queda: pedir febrero de 2026 con vídeo y voz.
 - **Depende de:** nada para lo que queda; F26 depende además de febrero y de R5.2.
 - **Quién:** el consultor decide; Aleks pide febrero y autoriza la apertura (ADR-0021 §3); la
   sesión ejecuta.
-- **Hecho cuando:** la puerta abre una sola partición por pregunta.
+- **Hecho cuando:** febrero de 2026, con vídeo y voz, pedido al trader.
 
 ### R5.2 · Mayo
 - **Refs:** ID:ADR-0070 · ID:ADR-0043

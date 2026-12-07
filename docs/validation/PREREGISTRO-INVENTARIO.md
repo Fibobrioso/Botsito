@@ -156,6 +156,11 @@ autorización la pregunta y la partición son campos independientes. Dos datos m
 --incluir-holdout --pregunta P1` **gasta P1 sin abrir nada**; y `leer_fichero` no tiene llamante de
 producción: la puerta protege hoy un solo comando, `kit kappa --incluir-holdout`.
 
+> **Corrección del 2026-12-07 (`trabajo/kappa-una-particion`):**
+> `test_una_pregunta_abre_todas_las_particiones_con_etiqueta` ya no existe con ese nombre: se
+> reescribió como `test_una_pregunta_abre_solo_la_particion_que_nombra_quien_llama`, y afirma lo
+> contrario. El cuerpo queda intacto.
+
 El cambio mínimo, **descrito y no hecho**:
 1. `kappa_entre_sesiones` recibe la partición que se abre (y la CLI una opción `--particion`,
    obligatoria con `--incluir-holdout`); llama a `abrir` solo para ella, y los casos de las demás
@@ -172,6 +177,11 @@ leerse; y `test_kappa_desde_registros_y_cli` (`tests/unit/test_kit.py`, con `_au
 punto 2, además, `RELLENO`/`BUENA` de `test_puerta_holdout.py:145-152` y `RELLENO` de
 `test_retirados.py:51`. Las cadenas de comando de `test_revisor.py:187` y `:224` no rompen (solo
 clasifican la orden).
+
+> **Corrección del 2026-12-07 (`trabajo/kappa-una-particion`):**
+> `test_una_pregunta_abre_todas_las_particiones_con_etiqueta` ya no existe con ese nombre: se
+> reescribió como `test_una_pregunta_abre_solo_la_particion_que_nombra_quien_llama`, y afirma lo
+> contrario. El cuerpo queda intacto.
 
 **(d) El test que cambia en el commit que quite la marca, y su sustituto.**
 `test_con_el_preregistro_de_hoy_la_puerta_se_niega_y_nombra_adr_0021`

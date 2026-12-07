@@ -21,9 +21,11 @@ ADR-0043, «Cambios»).
   ejecuta (ADR-0072).
 - **Hoy la puerta está cerrada para las seis particiones** (`holdout-1/2/3`, `fidelidad-1/2/3`): no
   existe ninguna autorización y este fichero no declara ninguna pregunta. La puerta solo abre una
-  pregunta declarada aquí y en estado ABIERTA (`src/botsito/cases/holdout.py`, `_PREGUNTA`); la
-  primera la añade, ABIERTA y con su partición escrita, la rama que construya el comando de medida
-  de F26 (ADR-0096 §5). Cualquier cambio de este fichero invalida las autorizaciones que haya.
+  pregunta declarada aquí, en estado ABIERTA, y solo para la partición que su línea escribe justo
+  después del estado (`| particion: <nombre>`; `src/botsito/cases/holdout.py`, `_PREGUNTA` y
+  `_CAMPO_PARTICION`): una pregunta abre UNA partición. La primera la añade, ABIERTA y con su
+  partición escrita, la rama que construya el comando de medida de F26 (ADR-0096 §5). Cualquier
+  cambio de este fichero invalida las autorizaciones que haya.
 
 ## 1. La rentabilidad (ADR-0092 §3 a §6; bloque `rentabilidad` de `criterio_fidelidad.yaml`)
 
