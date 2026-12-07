@@ -191,6 +191,11 @@ que la sostiene.
   > `test_una_pregunta_abre_todas_las_particiones_con_etiqueta`, que es el test que avisa si algún
   > día sí hubiera fuga.
 
+  > **Corrección del 2026-12-07 (`trabajo/kappa-una-particion`):**
+  > `test_una_pregunta_abre_todas_las_particiones_con_etiqueta` ya no existe con ese nombre: se
+  > reescribió como `test_una_pregunta_abre_solo_la_particion_que_nombra_quien_llama`, y afirma lo
+  > contrario. El cuerpo queda intacto.
+
 - **Hoy no existe ni un `LABEL_CASE` en todo el repositorio**, y tiene consecuencia medible. Las 118
   entradas de `knowledge/feedback/2026-09-09-sesion-01` son CONFIRM (11), CORRECT (20), REJECT (15),
   RESOLVE_UNKNOWN (71) y RESOLVE_CONTRADICTION (1); hay **34 casos reservados repartidos y cero

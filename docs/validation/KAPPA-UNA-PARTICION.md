@@ -470,7 +470,9 @@ del repo, en `D:/cm/*.log`.
 
   Aparte, se puede pensar en rechazar en `motivos_de_cierre` un id repetido, como ya se rechaza una
   clave repetida de la autorización (`holdout.py`, «claves repetidas»). Lo decide el consultor; la
-  propuesta de deuda va abajo. El docstring de `gastar_pregunta` ya lo dice.
+  propuesta de deuda va abajo. El docstring de `gastar_pregunta` ya lo dice. **Decidido en la orden
+  de cierre (decisión 1):** no se arregla aquí; queda como deuda con dueño, la rama del comando de
+  F26, antes de su primera pregunta.
 - **Con un id repetido** (B2), la partición que abre la pregunta la decide el orden de sus líneas:
   la puerta lee la última. Cada llamada sigue abriendo una sola partición, la que escribe una línea
   de esa pregunta. Latente y anterior a la rama, por lo mismo; el arreglo es el rechazo del id
@@ -480,11 +482,33 @@ del repo, en `D:/cm/*.log`.
   la regla nueva: una carpeta desconocida del holdout solo se leería si la pregunta escribe
   `holdout-1`. **No medido**: deducido del código, y el fallback es de la rama siguiente.
 - **ADR-0036 (`:51`, `:159`) y ADR-0037 (`:277`)** (H2): no se leyeron, porque el encargo limita los ADR.
-  Si sus frases sobre el defecto de kappa llevan recuadro, lo decide el consultor.
+  Si sus frases sobre el defecto de kappa llevan recuadro, lo decide el consultor. **Decidido en la
+  orden de cierre (decisión 4):** ADR-0036 (`:51`, `:59`, `:159-160`) y ADR-0037 (`:277`) no se tocan
+  aquí; los revisa la rama de F26, y va al registro del cierre.
+- **Con etiqueta de la partición nombrada en una sola de las dos rondas, kappa abre y gasta igual**
+  (anterior a la rama; lo vio el auditor del consultor; punto f) de la orden de cierre). D5 solo
+  niega si no hay ninguna, porque `etiquetados` toma los `LABEL_CASE` de la ronda `a` o de la `b`
+  (`paquete.py:1391-1398`). Medido el 2026-12-07 a las 15:30, en sintético: `test_una_sola_ronda.py`
+  de la carpeta de trabajo, en `tmp_path`, sin git y con la puerta sustituida por un registrador de
+  llamadas.
+
+  | etiqueta del caso de `holdout-2` | llamadas | resultado |
+  |---|---|---|
+  | en ninguna ronda (control de D5) | ninguna | `KitError` «ningun caso suyo tiene etiqueta…» |
+  | solo en S1 | `abrir(holdout-2, P1)`, `gastar(P1)` | `KitError` «las rondas no tienen las mismas unidades» |
+  | solo en S2 | `abrir(holdout-2, P1)`, `gastar(P1)` | `KitError` «las rondas no tienen las mismas unidades» |
+  | en las dos | `abrir(holdout-2, P1)`, `gastar(P1)` | sin error |
+
+  La pregunta se gasta antes de leer, como manda el orden, y no sale ningún kappa: se pierde. Ya
+  era así en `main`, que toma las etiquetas con el mismo `r.sesion in (a, b)` (`main:paquete.py:1362`)
+  y llama a `abrir` por cada partición de `por_particion` (`:1372-1373`). No se arregla en la rama.
 
 ## Para la orden de cierre
 
-Nada de esto se toca en la rama: son rutas protegidas, o el cierre (`RITUAL.md`).
+Nada de esto se toca en la rama: son rutas protegidas, o el cierre (`RITUAL.md`). **Así se
+entregó.** Después, la orden de cierre amplió el contrato (decisión 2), y los puntos 4, 5 y 6 se
+aplicaron en la rama en su PASO 1. Lo hecho y cómo se hizo está en «Orden de cierre del consultor»,
+abajo. Los puntos 1, 2 y 3 son del `chore(cierre)`.
 
 **1. La deuda del punto 15** (`PROJECT_STATE.md:124`, «UNA PREGUNTA ABRE N PARTICIONES…»). Kappa deja
 de ser dueño, y la puerta ya ata cada pregunta a su partición. Propongo **sacarla de Technical Debt**
@@ -562,9 +586,11 @@ el tope de 25.000 (`tests/unit/test_project_state.py`).
 | run | commit | resultado |
 |---|---|---|
 | 47875595617 | 765f5db4 (el informe de la comparación) | `make check` sale con 2 por un único fallo, el aceptado: `1 failed, 3947 passed, 103 skipped`; el que falla es `tests/unit/test_cli.py::test_state_check_ok_on_real_repo`, con «ERROR: PROJECT_STATE declara la rama 'trabajo/kappa-una-particion'; la rama actual es 'fix/kappa-una-particion'» (`gh run view 47875595617 --log-failed`) |
+| 47884851355 | 0162cafe (la entrega) | el mismo y único fallo aceptado: `1 failed, 3947 passed, 103 skipped in 445.74s`, `test_state_check_ok_on_real_repo` por el nombre `fix/` |
 
 El commit de la entrega (este informe, con el del revisor) se empuja después de sellarse; su run es
-el que cuenta, y va en el mensaje final a Aleks, porque no puede ir en el commit que prueba.
+el que cuenta, y va en el mensaje final a Aleks, porque no puede ir en el commit que prueba. Lo
+mismo con el del PASO 1 de la orden de cierre: su run va al registro del cierre.
 
 ## Lo que se hizo con los hallazgos del revisor
 
@@ -583,6 +609,103 @@ El informe del revisor, tal cual, en el Anexo B. Ninguno se retira: no cita ning
 El revisor declara un `grep` suyo sobre `tests/unit/test_puerta_holdout.py`, filtrado a las líneas
 posteriores a la 117, que no pudo imprimir esa línea. Va en la tercera fila del día de
 `HOLDOUT-EXPOSICIONES.md`.
+
+## Orden de cierre del consultor (2026-12-07, 15:45 de Lima)
+
+Dada por Aleks en la conversación de la sesión, tras la revisión del consultor de `0162cafe`.
+Copiada tal cual (y al final del encargo).
+
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> ORDEN DE CIERRE de trabajo/kappa-una-particion (consultor, 2026-12-07, 15:45 de Lima; pasada por auditor independiente). Revisada en fix/kappa-una-particion (0162cafe): aprobada. Tag: stable/F40g-kappa-una-particion; comprueba antes que no existe en local ni en origin. Cópiala tal cual al final del encargo y a su sección del informe.
+>
+> DECISIONES DEL CONSULTOR
+> 1. El hueco latente de gastar_pregunta no se arregla aquí: queda como deuda con dueño, la rama del comando de F26, antes de su primera pregunta.
+> 2. Los tres documentos que la rama deja diciendo algo que ya no es cierto se corrigen en esta rama, en el PASO 1, ampliando el contrato por orden del consultor (precedentes en HISTORIA: el contrato ampliado tras una PARADA).
+> 3. R5.1 de la hoja de ruta: opción (a) del informe, sigue abierta solo por febrero.
+> 4. ADR-0036 (:51, :59, :159-160) y ADR-0037 (:277) siguen hablando del freno de kappa y NO se tocan aquí: los revisa la rama de F26. Va al registro del cierre.
+> 5. Ojo con las líneas: en la rama, el tramo protegido de tests/unit/test_puerta_holdout.py es 39-119 y el id real está en la línea 117, no en la 114 (F1 y F2 añadieron tres líneas de import). Así queda en main tras el merge. Nadie lo lee ni lo imprime; va al registro del cierre.
+>
+> PASO 1 · un commit en la rama, con su make check, su push a fix/ y su CI (único fallo aceptado: test_state_check_ok_on_real_repo). Mensaje con el trailer «Fuente: ADR-0033» en el CUERPO.
+> a) contrato.yaml: de rutas_protegidas salen las entradas `docs/adr/` y `knowledge/`; a rutas_permitidas entran exactamente docs/adr/0033-*.md (el nombre entero del fichero), docs/validation/PREREGISTRO.md (que además sale de protegidas), knowledge/cases/fidelidad/README.md, docs/validation/PUERTA-POR-PREGUNTA.md y docs/validation/PREREGISTRO-INVENTARIO.md. El motivo, en un comentario YAML (una clave nueva rompería el contrato). El resto de docs/adr/ y de knowledge/ sigue negado por no estar permitido.
+> b) ADR-0033: una sección nueva `## Enmienda del 2026-12-07 (trabajo/kappa-una-particion): una pregunta abre UNA partición`, después de la enmienda del 2026-09-21 y antes de «Fecha / fase» (forma de ADR-0007 y ADR-0009). Su texto es el del punto 4 de «Para la orden de cierre» del informe, con dos cambios: donde dice «no tiene etiquetas en las dos rondas», di «no tiene etiqueta en ninguna de las dos rondas»; y añade al final: «Lo que esta enmienda NO cierra: `gastar_pregunta` no gasta una pregunta cuya línea lleve el estado mal espaciado, esté partida en dos líneas o repita su id, así que "leída y no gastada", que la enmienda del 2026-09-21 daba por cerrado, sigue abierto en esos casos. Hoy es latente, porque el pre-registro no declara ninguna pregunta; lo arregla la rama del comando de F26 antes de añadir la primera.» El cuerpo anterior del ADR no se edita. `## Estado` sigue empezando por ACTIVE.
+> c) PREREGISTRO.md, líneas 22-26: el párrafo del punto 5 del informe. Ninguna línea puede empezar por `- pregunta:`; comprueba después que `preguntas_del_preregistro` sigue dando cero. Lee además las líneas 203-210 (mencionan kappa): si algo ha dejado de ser cierto, corrígelo en el mismo sentido y dilo; si dudas, PARADA.
+> d) knowledge/cases/fidelidad/README.md:51-54, el recuadro: «**Antes de la PRIMERA autorización**, el agujero de las particiones en `kappa_entre_sesiones` queda cerrado (ADR-0033, enmiendas del 2026-09-21 y del 2026-12-07): todo caso reservado cuya etiqueta se lee pasó antes por la puerta, kappa lee solo la partición que nombra quien llama, y la puerta solo la abre si la línea de la pregunta en `PREREGISTRO.md` la escribe. Queda una deuda con dueño (`gastar_pregunta`, ADR-0033, enmienda del 2026-12-07). Hoy, además, `PREREGISTRO.md` no declara ninguna pregunta y no hay ninguna autorización.»
+> e) PUERTA-POR-PREGUNTA.md (:191) y PREREGISTRO-INVENTARIO.md (:151 y :167): un RECUADRO DE CORRECCIÓN junto a cada pasaje, con fecha y rama, con el texto del punto 6 del informe; el cuerpo queda intacto.
+> f) Informe: esta orden copiada; y en «Lo que no se pudo medir o decidir», una línea más: con etiquetas de la partición en una sola de las dos rondas, kappa abre y gasta igual (anterior a la rama; lo vio el auditor del consultor).
+> g) Uso del plan al abrir y al entregar: «no medido».
+> Si el PASO 1 o el cierre caen en otro día, primero la fila de HOLDOUT de ese día, como manda RITUAL.
+>
+> PASO 2 · chore(cierre), cuando Aleks escriba /cerrar-rama. Commits esperados en la rama: 8 (6 + PASO 1 + este).
+> - Sale contrato.yaml. Registro del cierre en HISTORIA: commits, runs de fix/ (47875595617, 47884851355 y el del PASO 1), las filas de HOLDOUT de la rama, y las decisiones 4 y 5 de arriba.
+> - HISTORIA, bajo `# Technical Debt PAGADA · sale de PROJECT_STATE.md en trabajo/kappa-una-particion (2026-12-07)`: la línea «UNA PREGUNTA ABRE N PARTICIONES…» (PROJECT_STATE.md:124), literal, con su condición (a) y su evidencia (243382d1, 7cb7c80d, T1 a T8). Y el texto viejo, literal, de la línea 152, que se reescribe como EXCEPCIÓN declarada a «lo que se queda no se reescribe» de docs/state/README.md, por decisión del consultor (precedente en HISTORIA).
+> - PROJECT_STATE.md, Technical Debt:
+>   · sale la línea 124;
+>   · la 152 pasa a: «- No existe el comando que mida F26 sobre una partición: la puerta protege solo `kit kappa --incluir-holdout`, y el arnés y la ingesta excluyen lo oculto. Dueño: la rama del comando de medida, que hereda de la puerta una partición por pregunta (F40g) (ADR-0096 §4).»
+>   · entra: «- `gastar_pregunta` no gasta una pregunta con el estado mal espaciado, partida en dos líneas o repetida: latente (KAPPA-UNA-PARTICION.md). Dueño: la rama de F26, antes de su primera pregunta.»
+> - PROJECT_STATE.md, Next Action G: el texto del punto 2 del informe. G cambia y no sale: sin bloque «Next Action HECHA».
+> - HOJA-DE-RUTA.md, R5.1, opción (a): el «Qué es» del punto 3 del informe y «Hecho cuando: febrero de 2026, con vídeo y voz, pedido al trader». Sin «Estado: HECHA».
+> - wc -c PROJECT_STATE.md por debajo de 25.000 antes del commit (previsto: unos 24.445). Nada a Completed Features ni a Change Log.
+> - ERRORES-RECURRENTES, fila de la rama. El revisor: nada que el consultor encontrara después que bloquee o importe. Errores del consultor:
+>   a) (importa) mandó a su auditor leer entero tests/unit/test_puerta_holdout.py afirmando, sin medirlo, que era sintético; llevaba el id de un caso real. Tercera exposición en doce horas por el mismo patrón. Lección: antes de mandar leer un fichero a un subagente, el consultor mide qué lleva o nombra los tramos.
+>   b) (importa) el contrato del encargo protegía los tres documentos que describen el mecanismo que la rama cambia, y hubo que ampliarlo en el cierre. Lección: si una rama cambia un mecanismo, su contrato permite desde el principio los documentos que lo describen.
+>   c) (menor) en la auditoría del cierre dio el rango 36-116 y la línea 114 para la rama sin medir que F1 y F2 lo habían desplazado tres líneas; lo cazó el auditor sin imprimir nada.
+>   d) (menor, no llegó a Claude Code) el borrador ordenaba F1 la puerta y F2 kappa, que dejaba un commit en rojo; lo corrigió el auditor antes de la entrega.
+>   e) (importa, de los diagnósticos sin rama de la noche del 6 al 7) no entregó las reglas junto con la segunda y la tercera tanda, y la sesión buscó en transcripciones de otras sesiones antes de tenerlas; y un subagente de esos diagnósticos rodeó una negativa de la guardia para contar bytes. Sin exposición. Lección: las reglas de un diagnóstico van en cada mensaje que encargue trabajo.
+>   Afirmaciones FALSAS de la 0.0: ninguna.
+> - Al final se borran la rama local y fix/kappa-una-particion.
+>
+> Informe final: sha de main, tag, run de la CI de main, ramas que quedan y tamaño de PROJECT_STATE.
+
+### PASO 1, aplicado (2026-12-07, desde las 15:27 de Lima)
+
+Un solo commit en la rama, el séptimo, con el trailer `Fuente: ADR-0033` en el cuerpo. Mismo día:
+la fila de HOLDOUT del PASO 1 es la cuarta del 2026-12-07, escrita antes de su `make check`.
+
+**Antes de nada, lo que la orden pide comprobar o dice sin medir:**
+- El tag no existe: `git tag -l "stable/F40g*"` y `git ls-remote --tags origin "stable/F40g*"`
+  salen vacíos.
+- **La decisión 5, medida.** Un guion de la carpeta de trabajo (`comparar_36_116.py`) carga en
+  memoria el tramo 36-116 de `main:tests/unit/test_puerta_holdout.py` y el 39-119 del árbol, y
+  solo imprime recuentos, un prefijo del sha256 y la igualdad:
+  `tramo 81 81`; `sha256 main 36-116 : 02192409b2ebee11`; `sha256 arbol 39-119: 02192409b2ebee11`;
+  `identicos: True`; `main 114 = arbol 117: True`. Ninguna línea impresa. Hasta aquí el informe
+  decía 36-114 y 39-117 (fase 0 y comparación): eran las líneas que el encargo nombraba; el tramo
+  del consultor, 39-119, las contiene, y también es idéntico.
+- **El punto f), medido** antes de escribirlo: ver «Lo que no se pudo medir o decidir».
+
+**Punto por punto:**
+
+| Punto | Hecho | Evidencia |
+|---|---|---|
+| a) contrato | Hecho | `contrato.yaml`: salen de `rutas_protegidas` `knowledge/`, `docs/adr/` y `docs/validation/PREREGISTRO.md`; entran en `rutas_permitidas` `docs/adr/0033-la-guarda-y-la-puerta-del-holdout.md`, `docs/validation/PREREGISTRO.md`, `knowledge/cases/fidelidad/README.md`, `docs/validation/PUERTA-POR-PREGUNTA.md` y `docs/validation/PREREGISTRO-INVENTARIO.md`, con el motivo en un comentario YAML justo encima |
+| b) ADR-0033 | Hecho, con tres matices (abajo) | La sección nueva va entre la enmienda del 2026-09-21 y «Fecha / fase». Lleva los dos cambios pedidos, el cuerpo anterior intacto y `## Estado` en `ACTIVE` |
+| c) `PREREGISTRO.md` | Hecho | Las líneas 22-26 pasan a 22-28, con el párrafo del punto 5. Medido después: `preguntas_del_preregistro` da `{}`, `particiones_del_preregistro` también, y 0 líneas empiezan por `- pregunta:`. Las 203-210, ahora 205-212, siguen siendo ciertas y no se tocan (abajo) |
+| d) README de fidelidad | Hecho | El recuadro de `:51-54` pasa a `:51-56`, con el texto literal. `grep -c README` en los dos `anclas.yaml` da 0: ningún sha ancla ese fichero |
+| e) recuadros | Hecho | Tres, con el texto del punto 6 y la fecha 2026-12-07: `PUERTA-POR-PREGUNTA.md`, tras la cita que acaba en `:192` (sangrado, dentro de la misma viñeta); `PREREGISTRO-INVENTARIO.md`, tras el párrafo (c) que acaba en `:157` y tras el párrafo que acaba en `:174`. El cuerpo, intacto |
+| f) informe | Hecho | La orden, aquí y al final del encargo. La línea nueva de «Lo que no se pudo medir o decidir», con su medida |
+| g) uso del plan | Hecho | «no medido» al abrir y al entregar (cabecera de este informe), sin cambios |
+
+**Los tres matices de b)**, declarados:
+1. **La frase en negrita del principio del punto 4 no se repite.** Era «Enmienda del <fecha del
+   cierre> (`trabajo/kappa-una-particion`): una pregunta abre UNA partición.», y ahora es el título
+   de la sección.
+2. **«La primera viñeta de «Lo que esta enmienda NO cierra»» añade «de la enmienda del
+   2026-09-21».** La sección nueva acaba con su propio «Lo que esta enmienda NO cierra», y sin el
+   añadido la referencia sería ambigua.
+3. **El párrafo que seguía a la cita en el punto 4 no entra en el ADR.** Hablaba de `:160`, de
+   `:169-170` y de ADR-0041 `:82`: era una nota para el consultor, no parte del texto citado.
+
+**c), las líneas 203-210 de `PREREGISTRO.md`** (ahora 205-212). No se cambian, porque las dos
+viñetas siguen siendo ciertas:
+- «Kappa, paridad y DSR … cada uno se pre-registra en la rama de su funcionalidad»: la rama no
+  pre-registra ningún kappa ni cambia quién lo hace.
+- «El comando que mide F26 no existe: lo construye su propia rama, con su ADR, abriendo UNA sola
+  partición (ADR-0096 §4)»: sigue sin existir. Que abra una sola partición, ahora, además lo exige
+  la puerta.
+
+El párrafo nuevo cambia el blob de `PREREGISTRO.md`. No hay ninguna autorización que invalidar
+(`docs/validation/AUTORIZACION-*` sigue sin ningún fichero).
 
 ## Anexo A · El informe del subagente `auditor-encargo` (fase 0, 2026-12-07)
 
@@ -964,15 +1087,15 @@ LISTA PARA REVISIÓN, NO CERRADA (2026-12-07). Commits sobre `main` (3da70faf):
 - 243382d1, F1 (kappa y la CLI);
 - 7cb7c80d, F2 (la puerta);
 - 765f5db4, la comparación y el informe;
-- y el de la entrega, con este Estado.
+- 0162cafe, la entrega;
+- y el del PASO 1 de la orden de cierre, con este Estado.
 
-Tests: 2400 funciones (2389 en `main`). CI de Linux: run 47875595617, solo el fallo aceptado; el run
-del último commit va en el mensaje final.
+Tests: 2400 funciones (2389 en `main`). CI de Linux: runs 47875595617 (765f5db4) y 47884851355
+(0162cafe), los dos solo con el fallo aceptado. El run del PASO 1 va al registro del cierre.
 
-Lo que se lleva el consultor:
-- el hueco latente de «leída y no gastada» (cuatro formas, medidas) y el del id repetido, con su
-  arreglo propuesto para la rama de F26;
-- los textos de «Para la orden de cierre».
+Revisada y aprobada por el consultor (orden de cierre del 2026-12-07, 15:45 de Lima). El PASO 1 va
+en su commit propio. El PASO 2, el cierre, cuando Aleks escriba `/cerrar-rama`. Nunca se cerró sin
+la orden.
 
 Ningún holdout se abrió.
 

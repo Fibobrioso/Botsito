@@ -14,11 +14,17 @@ rutas_permitidas:
   - tests/unit/test_puerta_holdout.py
   - tests/unit/test_kit.py
   - tests/unit/test_retirados.py
-rutas_protegidas:
-  - knowledge/
+  # Ampliado por la orden de cierre del consultor (2026-12-07, decisión 2 y PASO 1 a): los cinco
+  # documentos que describen el mecanismo que la rama cambia, y que dejaba diciendo algo que ya no
+  # es cierto. docs/adr/ y knowledge/ salen de rutas_protegidas, y PREREGISTRO.md también; el resto
+  # de docs/adr/ y de knowledge/ sigue negado porque no está permitido.
+  - docs/adr/0033-la-guarda-y-la-puerta-del-holdout.md
   - docs/validation/PREREGISTRO.md
+  - knowledge/cases/fidelidad/README.md
+  - docs/validation/PUERTA-POR-PREGUNTA.md
+  - docs/validation/PREREGISTRO-INVENTARIO.md
+rutas_protegidas:
   - docs/validation/AUTORIZACION-*
-  - docs/adr/
   - docs/plan/
   - docs/runbooks/
   - .claude/

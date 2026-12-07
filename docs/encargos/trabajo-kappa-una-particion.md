@@ -131,3 +131,50 @@ Dado por Aleks (consultor) el 2026-12-07, en un solo mensaje. Copiado tal cual.
 > Estadiar → make check a fichero → leer el log → commit. Nunca --no-verify. Una guardia no se rodea: si niega algo legítimo, sigue su forma alternativa si la da y decláralo; si no la da, PARADA. Nada escribe mientras corre make check.
 >
 > Termina con: «Rama lista para revisión, NO cerrada.»
+
+## Orden de cierre del consultor (2026-12-07, 15:45 de Lima)
+
+Dada por Aleks en la conversación de la sesión, tras la revisión del consultor de `0162cafe`.
+Copiada tal cual.
+
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> ORDEN DE CIERRE de trabajo/kappa-una-particion (consultor, 2026-12-07, 15:45 de Lima; pasada por auditor independiente). Revisada en fix/kappa-una-particion (0162cafe): aprobada. Tag: stable/F40g-kappa-una-particion; comprueba antes que no existe en local ni en origin. Cópiala tal cual al final del encargo y a su sección del informe.
+>
+> DECISIONES DEL CONSULTOR
+> 1. El hueco latente de gastar_pregunta no se arregla aquí: queda como deuda con dueño, la rama del comando de F26, antes de su primera pregunta.
+> 2. Los tres documentos que la rama deja diciendo algo que ya no es cierto se corrigen en esta rama, en el PASO 1, ampliando el contrato por orden del consultor (precedentes en HISTORIA: el contrato ampliado tras una PARADA).
+> 3. R5.1 de la hoja de ruta: opción (a) del informe, sigue abierta solo por febrero.
+> 4. ADR-0036 (:51, :59, :159-160) y ADR-0037 (:277) siguen hablando del freno de kappa y NO se tocan aquí: los revisa la rama de F26. Va al registro del cierre.
+> 5. Ojo con las líneas: en la rama, el tramo protegido de tests/unit/test_puerta_holdout.py es 39-119 y el id real está en la línea 117, no en la 114 (F1 y F2 añadieron tres líneas de import). Así queda en main tras el merge. Nadie lo lee ni lo imprime; va al registro del cierre.
+>
+> PASO 1 · un commit en la rama, con su make check, su push a fix/ y su CI (único fallo aceptado: test_state_check_ok_on_real_repo). Mensaje con el trailer «Fuente: ADR-0033» en el CUERPO.
+> a) contrato.yaml: de rutas_protegidas salen las entradas `docs/adr/` y `knowledge/`; a rutas_permitidas entran exactamente docs/adr/0033-*.md (el nombre entero del fichero), docs/validation/PREREGISTRO.md (que además sale de protegidas), knowledge/cases/fidelidad/README.md, docs/validation/PUERTA-POR-PREGUNTA.md y docs/validation/PREREGISTRO-INVENTARIO.md. El motivo, en un comentario YAML (una clave nueva rompería el contrato). El resto de docs/adr/ y de knowledge/ sigue negado por no estar permitido.
+> b) ADR-0033: una sección nueva `## Enmienda del 2026-12-07 (trabajo/kappa-una-particion): una pregunta abre UNA partición`, después de la enmienda del 2026-09-21 y antes de «Fecha / fase» (forma de ADR-0007 y ADR-0009). Su texto es el del punto 4 de «Para la orden de cierre» del informe, con dos cambios: donde dice «no tiene etiquetas en las dos rondas», di «no tiene etiqueta en ninguna de las dos rondas»; y añade al final: «Lo que esta enmienda NO cierra: `gastar_pregunta` no gasta una pregunta cuya línea lleve el estado mal espaciado, esté partida en dos líneas o repita su id, así que "leída y no gastada", que la enmienda del 2026-09-21 daba por cerrado, sigue abierto en esos casos. Hoy es latente, porque el pre-registro no declara ninguna pregunta; lo arregla la rama del comando de F26 antes de añadir la primera.» El cuerpo anterior del ADR no se edita. `## Estado` sigue empezando por ACTIVE.
+> c) PREREGISTRO.md, líneas 22-26: el párrafo del punto 5 del informe. Ninguna línea puede empezar por `- pregunta:`; comprueba después que `preguntas_del_preregistro` sigue dando cero. Lee además las líneas 203-210 (mencionan kappa): si algo ha dejado de ser cierto, corrígelo en el mismo sentido y dilo; si dudas, PARADA.
+> d) knowledge/cases/fidelidad/README.md:51-54, el recuadro: «**Antes de la PRIMERA autorización**, el agujero de las particiones en `kappa_entre_sesiones` queda cerrado (ADR-0033, enmiendas del 2026-09-21 y del 2026-12-07): todo caso reservado cuya etiqueta se lee pasó antes por la puerta, kappa lee solo la partición que nombra quien llama, y la puerta solo la abre si la línea de la pregunta en `PREREGISTRO.md` la escribe. Queda una deuda con dueño (`gastar_pregunta`, ADR-0033, enmienda del 2026-12-07). Hoy, además, `PREREGISTRO.md` no declara ninguna pregunta y no hay ninguna autorización.»
+> e) PUERTA-POR-PREGUNTA.md (:191) y PREREGISTRO-INVENTARIO.md (:151 y :167): un RECUADRO DE CORRECCIÓN junto a cada pasaje, con fecha y rama, con el texto del punto 6 del informe; el cuerpo queda intacto.
+> f) Informe: esta orden copiada; y en «Lo que no se pudo medir o decidir», una línea más: con etiquetas de la partición en una sola de las dos rondas, kappa abre y gasta igual (anterior a la rama; lo vio el auditor del consultor).
+> g) Uso del plan al abrir y al entregar: «no medido».
+> Si el PASO 1 o el cierre caen en otro día, primero la fila de HOLDOUT de ese día, como manda RITUAL.
+>
+> PASO 2 · chore(cierre), cuando Aleks escriba /cerrar-rama. Commits esperados en la rama: 8 (6 + PASO 1 + este).
+> - Sale contrato.yaml. Registro del cierre en HISTORIA: commits, runs de fix/ (47875595617, 47884851355 y el del PASO 1), las filas de HOLDOUT de la rama, y las decisiones 4 y 5 de arriba.
+> - HISTORIA, bajo `# Technical Debt PAGADA · sale de PROJECT_STATE.md en trabajo/kappa-una-particion (2026-12-07)`: la línea «UNA PREGUNTA ABRE N PARTICIONES…» (PROJECT_STATE.md:124), literal, con su condición (a) y su evidencia (243382d1, 7cb7c80d, T1 a T8). Y el texto viejo, literal, de la línea 152, que se reescribe como EXCEPCIÓN declarada a «lo que se queda no se reescribe» de docs/state/README.md, por decisión del consultor (precedente en HISTORIA).
+> - PROJECT_STATE.md, Technical Debt:
+>   · sale la línea 124;
+>   · la 152 pasa a: «- No existe el comando que mida F26 sobre una partición: la puerta protege solo `kit kappa --incluir-holdout`, y el arnés y la ingesta excluyen lo oculto. Dueño: la rama del comando de medida, que hereda de la puerta una partición por pregunta (F40g) (ADR-0096 §4).»
+>   · entra: «- `gastar_pregunta` no gasta una pregunta con el estado mal espaciado, partida en dos líneas o repetida: latente (KAPPA-UNA-PARTICION.md). Dueño: la rama de F26, antes de su primera pregunta.»
+> - PROJECT_STATE.md, Next Action G: el texto del punto 2 del informe. G cambia y no sale: sin bloque «Next Action HECHA».
+> - HOJA-DE-RUTA.md, R5.1, opción (a): el «Qué es» del punto 3 del informe y «Hecho cuando: febrero de 2026, con vídeo y voz, pedido al trader». Sin «Estado: HECHA».
+> - wc -c PROJECT_STATE.md por debajo de 25.000 antes del commit (previsto: unos 24.445). Nada a Completed Features ni a Change Log.
+> - ERRORES-RECURRENTES, fila de la rama. El revisor: nada que el consultor encontrara después que bloquee o importe. Errores del consultor:
+>   a) (importa) mandó a su auditor leer entero tests/unit/test_puerta_holdout.py afirmando, sin medirlo, que era sintético; llevaba el id de un caso real. Tercera exposición en doce horas por el mismo patrón. Lección: antes de mandar leer un fichero a un subagente, el consultor mide qué lleva o nombra los tramos.
+>   b) (importa) el contrato del encargo protegía los tres documentos que describen el mecanismo que la rama cambia, y hubo que ampliarlo en el cierre. Lección: si una rama cambia un mecanismo, su contrato permite desde el principio los documentos que lo describen.
+>   c) (menor) en la auditoría del cierre dio el rango 36-116 y la línea 114 para la rama sin medir que F1 y F2 lo habían desplazado tres líneas; lo cazó el auditor sin imprimir nada.
+>   d) (menor, no llegó a Claude Code) el borrador ordenaba F1 la puerta y F2 kappa, que dejaba un commit en rojo; lo corrigió el auditor antes de la entrega.
+>   e) (importa, de los diagnósticos sin rama de la noche del 6 al 7) no entregó las reglas junto con la segunda y la tercera tanda, y la sesión buscó en transcripciones de otras sesiones antes de tenerlas; y un subagente de esos diagnósticos rodeó una negativa de la guardia para contar bytes. Sin exposición. Lección: las reglas de un diagnóstico van en cada mensaje que encargue trabajo.
+>   Afirmaciones FALSAS de la 0.0: ninguna.
+> - Al final se borran la rama local y fix/kappa-una-particion.
+>
+> Informe final: sha de main, tag, run de la CI de main, ramas que quedan y tamaño de PROJECT_STATE.

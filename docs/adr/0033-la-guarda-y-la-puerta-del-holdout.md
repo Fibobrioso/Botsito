@@ -235,6 +235,28 @@ partición conocida pasa por `abrir`, incluida una `4/` que aparezca mañana.
 - **`EXPOSICIONES` sigue sin mecanismo**: ADR-0021 §4 obliga a declarar cada exposición el mismo
   día, y ningún código lo comprueba ni sabe que hubo una apertura que declarar.
 
+## Enmienda del 2026-12-07 (trabajo/kappa-una-particion): una pregunta abre UNA partición
+
+La primera viñeta de «Lo que esta enmienda NO cierra» de la enmienda del 2026-09-21 deja de ser
+cierta. (1) La línea de cada pregunta de `PREREGISTRO.md` escribe, justo después de su estado, la
+partición que abre: `- pregunta: P1 | estado: ABIERTA | particion: holdout-2 | de qué va`; su
+valor es el campo entero, hasta `|` o el fin de línea. (2) `motivos_de_cierre` cierra la puerta si
+la pregunta que cita la autorización no escribe partición, escribe un nombre que no está en
+`RESERVADAS` u otra partición que la que se abre: lo hereda todo llamante, el comando de F26
+incluido (decisión del consultor del 2026-12-07; ADR-0096 §4 y §5).
+(3) `kit kappa --incluir-holdout` exige además `--particion`; `kappa_entre_sesiones` abre solo esa,
+y las etiquetas de las demás particiones reservadas y las de los retirados siguen en `excluir`; si
+la nombrada no tiene etiqueta en ninguna de las dos rondas, se niega antes de gastar la pregunta.
+El orden comprobar → gastar → leer no cambia. El test que fijaba el defecto,
+`test_una_pregunta_abre_todas_las_particiones_con_etiqueta`, se reescribió como
+`test_una_pregunta_abre_solo_la_particion_que_nombra_quien_llama` y afirma lo contrario.
+
+Lo que esta enmienda NO cierra: `gastar_pregunta` no gasta una pregunta cuya línea lleve el estado
+mal espaciado, esté partida en dos líneas o repita su id, así que "leída y no gastada", que la
+enmienda del 2026-09-21 daba por cerrado, sigue abierto en esos casos. Hoy es latente, porque el
+pre-registro no declara ninguna pregunta; lo arregla la rama del comando de F26 antes de añadir la
+primera.
+
 ## Fecha / fase
 
 2026-09-17, rama `trabajo/guarda-de-holdout` (revisión de diseño con dos agentes antes de programar).
