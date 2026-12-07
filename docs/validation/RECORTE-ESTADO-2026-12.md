@@ -703,11 +703,68 @@ commit («La CI» y este informe; el run del último commit, en el mensaje final
 plan, es un dato de Aleks y se pide en el mensaje final. Lo que el revisor leyó lo declara su fila
 de `HOLDOUT-EXPOSICIONES.md` del día, en este mismo commit.
 
+## Orden de cierre del consultor (2026-12-06, 23:05 de Lima)
+
+Llegó a las 23:12 del reloj de la máquina. Copiada tal cual (también al final del encargo):
+
+> Modelo: Opus 5.5 · Esfuerzo: medio
+>
+> ORDEN DE CIERRE de trabajo/recorte-estado-2026-12 (consultor, 2026-12-06, 23:05 de Lima; pasada por auditor independiente). Revisada en fix/recorte-estado-2026-12 (d9a238b5): aprobada. Tag: stable/F40f-recorte-estado-2026-12; comprueba antes que no existe ni en local ni en origin. Cópiala tal cual al final del encargo y a su sección del informe.
+>
+> Decisiones del consultor
+> 1. El objetivo de 23.300 bytes no se alcanzó y se acepta: las reglas (a)-(e) daban 324 bytes y D6 prohibía forzar. No se recorta nada más en esta rama.
+> 2. La exposición del diagnóstico G NO quema ninguna partición más. Lo visto es un agregado por día ya declarado, de la clase que ADR-0021 puntos 2 y 5 ya juzgó; no es ninguna decisión del trader, no se copió y nada se usa. No cambia nada de lo que ADR posteriores ya decidieron sobre aquella exposición. Lo decide el consultor (ADR-0072 §1: decide lo técnico) y lo ratifica Aleks al dar esta orden.
+> 3. Las dos dudosas (:92, el ADR 0087; :135, A-35) se quedan como están.
+> 4. H6 del auditor de la fase 0 (HOJA-DE-RUTA.md:782) no se toca aquí: lo arregla la rama que toque la hoja.
+>
+> PASO 1 · un commit previo en la rama, con su make check, su push a fix/ y su CI (único fallo aceptado: test_state_check_ok_on_real_repo)
+> HOLDOUT-EXPOSICIONES.md, dos filas nuevas con la fecha del reloj de la máquina al escribirlas, que nombren la rama, sin ninguna fecha de día reservado ni cifra:
+> a) Completa, sin editarla, la fila del añadido del 2026-12-06: «¿Quema?» queda decidido con el texto del punto 2.
+> b) Una exposición nueva del 2026-12-06, hacia las 23:00 de Lima: el auditor independiente del consultor (subagente de solo lectura, sobre un clon fuera de la carpeta de Aleks), al comprobar esta orden por encargo del consultor, vio en la sección «Problema que resuelve» de ADR-0021 cifras por día de mayo de 2026 con sus fechas, y en ADR-0037 §6 la fecha de un día reservado. Quién lo vio: ese auditor; no copió nada, el consultor no lo ha visto. Qué se usa: nada. ¿Quema?: no, por lo mismo que el punto 2. Es error del consultor: mandó leer esos ADR sin saber qué llevan. Si esta fila se escribe ya el día 7, dice que declara lo del 6.
+> No abras esas secciones de ADR-0021 ni de ADR-0037, ni la fila que vio el subagente del diagnóstico G: para escribir las filas no hace falta.
+> Informe y encargo: esta orden, copiada; y el uso del plan: al abrir no se midió (última medida del día, 17:44: semana 25 %, sesión 26 %, Fable 30 %); al entregar, lo que Aleks escriba debajo de esta orden, y si no escribe nada, «no medido».
+>
+> EL RELOJ. La fila del día la mira make check con la fecha local. Si el PASO 1 se sella pasada la medianoche, lleva además la fila del 2026-12-07 (los make check del día) en ese mismo commit. Y si el PASO 1 quedó commiteado el día 6 y el cierre se hace el 7, antes del chore(cierre) va un commit propio con la fila del 7 (RITUAL.md, «Antes del merge: la fila de HOLDOUT del día»), porque el chore(cierre) no admite ese fichero.
+>
+> PASO 2 · chore(cierre), con /cerrar-rama cuando Aleks lo escriba
+> - Sale contrato.yaml y entra el registro del cierre en HISTORIA: los commits de la rama, los runs de la CI de fix/ (47736384860, 47742727468 y el del PASO 1) y las filas de HOLDOUT de la rama.
+> - PROJECT_STATE.md entra en este commit (git add expreso; precedente: el chore(cierre) de F40e), con una línea nueva en Technical Debt, literal:
+>   - HOLDOUT-EXPOSICIONES.md, ADR-0021 y ADR-0037 llevan cifras y fechas de días reservados que cualquier sesión lee, y la guardia no lo cubre (RECORTE-ESTADO-2026-12.md, orden de cierre).
+>   Antes del commit, wc -c PROJECT_STATE.md por debajo de 25.000. Nada a Completed Features ni a Change Log.
+> - Next Action y hoja de ruta: no cambian.
+> - ERRORES-RECURRENTES, fila de la rama. El revisor: nada que el consultor encontrara después. Errores del consultor:
+>   a) (importa) mandó a un diagnóstico sin rama leer HOLDOUT-EXPOSICIONES.md y escribió que no dejaba fila. Lección, que ya estaba escrita: un diagnóstico sin rama que lea material o declaraciones nombra en su encargo la fila que deja y la rama que la escribe.
+>   b) (importa) dos horas y media después repitió el patrón: mandó a su auditor leer ADR-0021 y los ADR que lo citan sin saber que llevan cifras y fechas de días reservados. Lección: antes de mandar a un subagente a un documento que trata del holdout, el encargo nombra las secciones que puede leer; ADR-0021 se lee solo en «Decision».
+>   c) (importa) fijó el objetivo de 23.300 bytes sin medir cuánto daban los criterios que el propio encargo permitía; daban 324. Lección: un objetivo numérico de un encargo se mide contra sus propias reglas antes de escribirlo.
+>   d) (menor) el añadido no decía si la exposición quema, y ADR-0021 punto 4 lo pide en la misma fila; y la fila citó ADR-0021 para «lo decide el consultor», que ese ADR no dice.
+>   Afirmaciones FALSAS de la 0.0: ninguna.
+> - Al final se borran la rama local y fix/recorte-estado-2026-12.
+>
+> Informe final: sha de main, tag, run de la CI de main, ramas que quedan y tamaño de PROJECT_STATE.
+
+### El PASO 1, aplicado
+
+- **El tag** `stable/F40f-recorte-estado-2026-12` no existe: `git tag -l 'stable/F40f*'` y `git
+  ls-remote --tags origin 'stable/F40f*'` salen vacíos (23:12).
+- **Las dos filas de `HOLDOUT-EXPOSICIONES.md`**, con la fecha del reloj de la máquina al escribirlas
+  (2026-12-06), que nombran la rama, sin ninguna fecha de día reservado ni cifra: (a) completa, sin
+  editarla, la fila del añadido, con «¿Quema?» decidido con el texto del punto 2; (b) la exposición
+  del auditor independiente del consultor, hacia las 23:00. **No se abrieron** «Problema que
+  resuelve» de ADR-0021, ni ADR-0037 §6, ni la fila que vio el subagente del diagnóstico G.
+- **Una corrección mía, por el punto d) de los errores del consultor**: la cita «(ADR-0021)» para
+  «lo decide el consultor», en la columna «¿Quema?» de la fila del añadido y en este informe
+  («Cómo se aplicó», punto 2, y «Para la orden de cierre», punto 4), la puse yo, no el añadido; ese
+  ADR no lo dice. La fila (a) no la repite: cita la orden (ADR-0072 §1). El texto de arriba no se
+  reescribe.
+- **El uso del plan**: al abrir, no se midió (última medida del día, a las 17:44: semana 25 %,
+  sesión 26 %, Fable 30 %); al entregar, **no medido** (Aleks no escribió nada debajo de la orden).
+- **El reloj**: el PASO 1 se commitea el 2026-12-06 si su `make check` sella antes de medianoche; si
+  sella pasada, lleva también la fila del 2026-12-07. Si el cierre se hace el 7, antes del
+  `chore(cierre)` va un commit propio con la fila del 7.
+
 ## Estado
 
-Lista para revisión, NO cerrada. Cinco commits sobre `main` (`26ad31de` apertura, `afb42474` fase
-0, `69432f53` F1, `b14598c7` el añadido del consultor y el de esta entrega); F2 sin commit (ninguna
-línea sale por (a)-(d)). `PROJECT_STATE.md`: 24.321 bytes en la rama, objetivo de 23.300 no
-alcanzado (D6). El uso del plan al abrir y al entregar: pendiente de Aleks.
+Revisada y aprobada por el consultor (orden de cierre del 2026-12-06, 23:05). PASO 1 en su
+commit propio; el PASO 2, el cierre, cuando Aleks escriba `/cerrar-rama`. Nunca se cerró sin la orden.
 
 Rama lista para revisión, NO cerrada.
