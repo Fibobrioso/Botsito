@@ -877,3 +877,186 @@ def test_el_id_repetido_cierra_solo_su_pregunta(tmp_path: Path) -> None:
     con_p2 = RELLENO + otra + otra
     repo = _repo(tmp_path / "p2", con_p2, BUENA.replace(blob_de(RELLENO), blob_de(con_p2)))
     assert motivos_de_cierre(repo, "holdout-2") == []
+
+
+# ---------------------------------------------------------------------------------------------
+# KAPPA COMPRUEBA ANTES DE ABRIR Y DE GASTAR todo lo que se sabe sin leer ningun valor reservado
+# (rama `trabajo/puerta-antes-de-f26`, D4 y D5). Con el codigo de `main` cada escenario de abajo
+# abria, gastaba P1 y fallaba DESPUES: la pregunta se perdia sin resultado (PUERTA-ANTES-DE-F26.md,
+# 0.0.3 y 0.0.4). Las etiquetas reservadas son ILEGIBLES: si se leyeran, el error seria otro.
+# ---------------------------------------------------------------------------------------------
+
+
+def _etiqueta(raiz: Path, sesion: str, caso: str, valor: str) -> None:
+    """Un `LABEL_CASE` suelto, en una sola ronda (`_rondas` las escribe en las dos)."""
+    from botsito.feedback.modelo import escribir_registro
+
+    escribir_registro(
+        raiz / "knowledge" / "feedback",
+        {
+            "sesion": sesion,
+            "fecha": sesion[:10],
+            "recibido_el": sesion[:10],
+            "procedencia": "trader_hoja",
+            "medio": "escrito",
+            "objetivo": {"tipo": "caso", "id": caso},
+            "accion": "LABEL_CASE",
+            "respuesta_literal": "lo que dijo",
+            "valor_resultante": valor,
+            "registrado_por": "aleks",
+        },
+    )
+
+
+def _registrar_la_puerta(monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    """`abrir` y `gastar_pregunta` de verdad, apuntando cada llamada (kappa las importa dentro de
+    la funcion, asi que ve el parche)."""
+    from botsito.cases import holdout
+
+    llamadas: list[str] = []
+    abrir_de_verdad, gastar_de_verdad = holdout.abrir, holdout.gastar_pregunta
+
+    def abrir_y_apuntar(repo_: Path, particion: str, pregunta: str) -> None:
+        llamadas.append(f"abrir {particion}")
+        abrir_de_verdad(repo_, particion, pregunta)
+
+    def gastar_y_apuntar(repo_: Path, pregunta: str) -> Path:
+        llamadas.append(f"gastar {pregunta}")
+        return gastar_de_verdad(repo_, pregunta)
+
+    monkeypatch.setattr(holdout, "abrir", abrir_y_apuntar)
+    monkeypatch.setattr(holdout, "gastar_pregunta", gastar_y_apuntar)
+    return llamadas
+
+
+_AMBAS = {DEV: (VENTA, VENTA), UNO: (ILEGIBLE, ILEGIBLE), DOS: (ILEGIBLE, ILEGIBLE)}
+# nombre -> (etiquetas en las dos rondas, etiquetas sueltas (sesion, caso, valor), vistos.yaml o
+# None, nombre de la ronda b, lo que dice el mensaje)
+_Escenario = tuple[dict[str, tuple[str, str]], list[tuple[str, str, str]], str | None, str, str]
+ANTES_DE_ABRIR: dict[str, _Escenario] = {
+    "la abierta, solo en la ronda a": (
+        {DEV: (VENTA, VENTA), UNO: (ILEGIBLE, ILEGIBLE)},
+        [(S1, DOS, ILEGIBLE)],
+        None,
+        S2,
+        f"1 casos suyos tienen etiqueta solo en {S1} y 0 solo en {S2}",
+    ),
+    "la abierta, solo en la ronda b": (
+        {DEV: (VENTA, VENTA), UNO: (ILEGIBLE, ILEGIBLE)},
+        [(S2, DOS, ILEGIBLE)],
+        None,
+        S2,
+        f"0 casos suyos tienen etiqueta solo en {S1} y 1 solo en {S2}",
+    ),
+    "la abierta, dos veces en una ronda": (
+        _AMBAS,
+        [(S1, DOS, ILEGIBLE + " bis")],
+        None,
+        S2,
+        "1 casos suyos tienen mas de un LABEL_CASE activo",
+    ),
+    "vistos.yaml ilegible": (_AMBAS, [], "meses: []\n", S2, "vistos.yaml: claves meses y dias"),
+    "nombre de ronda invalido": (_AMBAS, [], None, "ronda-b", "sesion invalida 'ronda-b'"),
+    "desarrollo en una sola ronda": (
+        {UNO: (ILEGIBLE, ILEGIBLE), DOS: (ILEGIBLE, ILEGIBLE)},
+        [(S1, DEV, VENTA)],
+        None,
+        S2,
+        "casos de desarrollo: las rondas no tienen las mismas unidades",
+    ),
+    "desarrollo mal formado": (
+        {DEV: (ILEGIBLE, ILEGIBLE), UNO: (ILEGIBLE, ILEGIBLE), DOS: (ILEGIBLE, ILEGIBLE)},
+        [],
+        None,
+        S2,
+        "casos de desarrollo:",
+    ),
+}
+
+
+@pytest.mark.parametrize("escenario", list(ANTES_DE_ABRIR))
+def test_kappa_niega_antes_de_abrir_y_de_gastar_sin_nombrar_ningun_caso_reservado(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, escenario: str
+) -> None:
+    """D4: lo que haria fallar el kappa DESPUES de gastar y se sabe sin leer ningun valor reservado
+    -la abierta en una sola ronda o dos veces en una, `vistos.yaml`, el nombre de una ronda, la
+    parte de desarrollo- se niega ANTES: ni `abrir` ni `gastar_pregunta` se llaman y P1 sigue
+    ABIERTA. Y el mensaje no nombra ningun caso reservado, ni su dia: los CUENTA (nombrarlos antes
+    de abrir escribiria un dia reservado). En `main`: abria, gastaba y fallaba despues."""
+    from botsito.cases.paquete import KitError, kappa_entre_sesiones
+    from botsito.feedback.modelo import cargar_feedback
+
+    ambas, sueltas, vistos, ronda_b, aguja = ANTES_DE_ABRIR[escenario]
+    _rondas(tmp_path, {DEV: "dev", UNO: "holdout-1", DOS: "holdout-2"}, ambas)
+    for sesion, caso, valor in sueltas:
+        _etiqueta(tmp_path, sesion, caso, valor)
+    if vistos is not None:
+        (tmp_path / "knowledge" / "cases" / "kit" / "vistos.yaml").write_text(
+            vistos, encoding="utf-8"
+        )
+    repo = _repo(tmp_path, RELLENO, BUENA)  # firmada holdout-2, citando P1
+    llamadas = _registrar_la_puerta(monkeypatch)
+    registros = cargar_feedback(repo / "knowledge" / "feedback")
+    with pytest.raises(KitError) as exc:
+        kappa_entre_sesiones(
+            repo, registros, S1, ronda_b, incluir_holdout=True, pregunta="P1", particion="holdout-2"
+        )
+    assert llamadas == []
+    assert _estado_p1(repo) == "ABIERTA"
+    mensaje = str(exc.value)
+    assert aguja in mensaje and "ni se abre ni se gasta" in mensaje, mensaje
+    for caso in (UNO, DOS):
+        assert caso not in mensaje and caso[-10:] not in mensaje, mensaje
+    assert "YA SE GASTO" not in mensaje
+
+
+def test_kappa_sin_etiquetas_de_la_abierta_lo_dice_de_las_dos_rondas(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """D5: el mensaje de F40g dice lo que comprueba -ninguna etiqueta en NINGUNA de las dos rondas,
+    como la enmienda de ADR-0033 del 2026-12-07- y conserva «ningun caso suyo tiene etiqueta», que
+    buscan T2 y T3. En `main` decia «en <a> y <b>», que se lee como «no la tiene en las dos»."""
+    from botsito.cases.paquete import KitError
+
+    _rondas(tmp_path, {DEV: "dev", DOS: "holdout-2"}, {DEV: (VENTA, VENTA)})
+    repo = _repo(tmp_path, RELLENO, BUENA)
+    llamadas = _registrar_la_puerta(monkeypatch)
+    with pytest.raises(
+        KitError, match="ningun caso suyo tiene etiqueta en ninguna de las dos rondas"
+    ) as exc:
+        _kappa(repo, incluir_holdout=True, pregunta="P1", particion="holdout-2")
+    assert llamadas == [] and _estado_p1(repo) == "ABIERTA"
+    assert DOS not in str(exc.value) and "YA SE GASTO" not in str(exc.value)
+
+
+@pytest.mark.parametrize("fallo", ["etiqueta de la abierta mal formada", "otro error cualquiera"])
+def test_kappa_un_fallo_despues_de_gastar_dice_que_la_pregunta_ya_se_gasto(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, fallo: str
+) -> None:
+    """D5: tras gastar solo puede fallar ya lo que se sabe leyendo -una etiqueta de la abierta mal
+    formada- o algo imprevisto, y TODO error de ahi en adelante dice que P1 YA se gasto y que el
+    pre-registro se commitea tal cual: restaurarlo reabriria la pregunta. En `main` el primero
+    salia sin decirlo (con una pista que invita a pensar que no paso nada) y el segundo, crudo."""
+    import botsito.cases.kappa as kp
+    from botsito.cases.paquete import KitError
+
+    mal_formada = fallo == "etiqueta de la abierta mal formada"
+    _rondas(
+        tmp_path,
+        {DEV: "dev", DOS: "holdout-2"},
+        {DEV: (VENTA, VENTA), DOS: (ILEGIBLE, ILEGIBLE) if mal_formada else (COMPRA, COMPRA)},
+    )
+    repo = _repo(tmp_path, RELLENO, BUENA)
+    llamadas = _registrar_la_puerta(monkeypatch)
+    if not mal_formada:
+
+        def revienta(*_a: Any, **_k: Any) -> Any:
+            raise RuntimeError("fallo simulado despues de gastar")
+
+        monkeypatch.setattr(kp, "calcular", revienta)
+    with pytest.raises(KitError) as exc:
+        _kappa(repo, incluir_holdout=True, pregunta="P1", particion="holdout-2")
+    assert llamadas == ["abrir holdout-2", "gastar P1"]
+    assert _estado_p1(repo) == "GASTADA"
+    mensaje = str(exc.value)
+    assert "YA SE GASTO" in mensaje and "se commitea tal cual" in mensaje, mensaje

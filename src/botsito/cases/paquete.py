@@ -4,6 +4,7 @@ escritura sin sobreescribir, `check` puro y validacion para `knowledge validate`
 from __future__ import annotations
 
 import re
+from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date
@@ -1361,8 +1362,19 @@ def kappa_entre_sesiones(
     `trabajo/kappa-una-particion` una pregunta abria todas las particiones con etiqueta en las dos
     rondas, y cuantas lo decidia el dato (ADR-0033, enmienda del 2026-09-21, «Lo que NO cierra»;
     ADR-0096 §4).
+
+    Y ANTES de abrir y de gastar comprueba todo lo que puede saberse sin leer ningun valor
+    reservado (rama `trabajo/puerta-antes-de-f26`, D4): el nombre de las dos rondas, `vistos.yaml`,
+    que la particion abierta tenga etiqueta, que sus casos con etiqueta sean los mismos en las dos
+    rondas y sin duplicados -CONTADOS, nunca nombrados: nombrar uno antes de abrir escribiria un dia
+    reservado-, y que la parte de desarrollo se lea y case, con los reservados excluidos. Hasta esa
+    rama todo eso fallaba DESPUES de gastar, y la pregunta se perdia sin resultado. Tras gastar solo
+    puede fallar ya lo que se sabe leyendo -una etiqueta de la abierta que no siga la gramatica- o
+    lo imprevisto, y todo error de ahi en adelante dice que la pregunta YA se gasto (D5).
+    Consecuencia aceptada: un error de datos se anuncia antes que una puerta cerrada.
     """
     from botsito.cases.holdout import (
+        FICHERO_PREREGISTRO,
         RESERVADAS,
         abrir,
         casos_ocultos,
@@ -1396,72 +1408,153 @@ def kappa_entre_sesiones(
     por_particion: dict[str, int] = {}
     for caso in etiquetados - retirados:
         por_particion[reservados[caso]] = por_particion.get(reservados[caso], 0) + 1
-    if incluir_holdout:
-        # Sin ninguna etiqueta de esa particion en las dos rondas -o solo de dias retirados, que no
-        # se leen nunca- no hay nada que leer: se niega ANTES de gastar la pregunta. Hasta la rama
-        # `trabajo/kappa-una-particion` la gastaba sin leer nada y sin pasar por la puerta, porque
-        # el bucle de `abrir` no iteraba (PUERTA-POR-PREGUNTA.md, medido con cero LABEL_CASE).
-        if not por_particion.get(particion):
-            raise KitError(
-                f"{particion}: ningun caso suyo tiene etiqueta en {a} y {b} (los retirados no "
-                f"cuentan: no se leen nunca, ADR-0041); no hay nada que leer, y la pregunta "
-                f"{pregunta!r} ni se abre ni se gasta"
+
+    def leer_y_calcular(excluir: frozenset[str]) -> Any:
+        """Lee las dos rondas sin los casos de `excluir`, calcula y pone los avisos."""
+        try:
+            ra = etiquetas_de_registros(
+                registros, a, config.nombres_sesiones, config.etiquetas, excluir=excluir
             )
-        # El orden manda (ADR-0033, enmienda del 2026-09-21): comprobar la puerta -> GASTAR la
-        # pregunta -> leer. Los dos modos de fallo no son simetricos: "gastada y no leida" cuesta
-        # volver a pre-registrar; "leida y no gastada" es el defecto que la enmienda cierra.
-        abrir(repo, particion, pregunta)
-        gastar_pregunta(repo, pregunta)
-        # Se lee SOLO la abierta: las etiquetas de las demas particiones reservadas siguen en
-        # `excluir`, y las de los retirados de la abierta tambien (ADR-0041).
-        excluir: frozenset[str] = frozenset(
-            c for c in etiquetados if reservados[c] != particion or c in retirados
-        )
-    else:
-        excluir = frozenset(etiquetados)
-    try:
-        ra = etiquetas_de_registros(
-            registros, a, config.nombres_sesiones, config.etiquetas, excluir=excluir
-        )
-        rb = etiquetas_de_registros(
-            registros, b, config.nombres_sesiones, config.etiquetas, excluir=excluir
-        )
-        resultado = calcular(ra, rb, config.etiquetas)
-    except EtiquetaError as exc:
-        pista = (
-            " (las etiquetas de los dias reservados no se leen sin abrir su holdout, ADR-0033)"
-            if excluir
-            else ""
-        )
-        raise KitError(f"{exc}{pista}") from exc
-    # Etiquetado que NO fue ciego (2026-09-17): una unidad de un dia cuyo mes -o el propio dia- el
-    # trader ya habia visto el dia de la sesion que la etiqueto. No se excluye -el kappa mide
-    # consistencia y sigue sirviendo-, pero F26 tiene que saberlo al leer cualquier kappa que la
-    # incluya: lo dice aqui, y no en una nota que nadie mira.
-    for sesion_r, ronda in ((a, ra), (b, rb)):
-        casos_ronda = sorted({u.split("|", 1)[0] for u in ronda})
-        vistos = vistos_en_el_paquete(repo, sesion_r, [c[-10:] for c in casos_ronda])
-        if vistos:
+            rb = etiquetas_de_registros(
+                registros, b, config.nombres_sesiones, config.etiquetas, excluir=excluir
+            )
+            resultado = calcular(ra, rb, config.etiquetas)
+        except EtiquetaError as exc:
+            # Con `incluir_holdout` la pista no va: la abierta SI se leyo, y el aviso de que la
+            # pregunta ya se gasto lo pone quien llama (D5).
+            pista = (
+                " (las etiquetas de los dias reservados no se leen sin abrir su holdout, ADR-0033)"
+                if excluir and not incluir_holdout
+                else ""
+            )
+            raise KitError(f"{exc}{pista}") from exc
+        # Etiquetado que NO fue ciego (2026-09-17): una unidad de un dia cuyo mes -o el propio
+        # dia- el trader ya habia visto el dia de la sesion que la etiqueto. No se excluye -el
+        # kappa mide consistencia y sigue sirviendo-, pero F26 tiene que saberlo al leer cualquier
+        # kappa que la incluya: lo dice aqui, y no en una nota que nadie mira.
+        for sesion_r, ronda in ((a, ra), (b, rb)):
+            casos_ronda = sorted({u.split("|", 1)[0] for u in ronda})
+            vistos = vistos_en_el_paquete(repo, sesion_r, [c[-10:] for c in casos_ronda])
+            if vistos:
+                resultado.avisos.append(
+                    f"{sesion_r}: {len(vistos)} casos etiquetados sobre dias que el trader ya "
+                    f"habia visto el {fecha_de_sesion(sesion_r)} (vistos.yaml): no fue etiquetado "
+                    f"ciego"
+                )
+        n_retirados = len(etiquetados & retirados)
+        if n_retirados:
             resultado.avisos.append(
-                f"{sesion_r}: {len(vistos)} casos etiquetados sobre dias que el trader ya habia "
-                f"visto el {fecha_de_sesion(sesion_r)} (vistos.yaml): no fue etiquetado ciego"
+                f"{n_retirados} casos retirados del holdout excluidos sin leer su etiqueta: "
+                f"no se abren nunca (ADR-0041)"
             )
-    n_retirados = len(etiquetados & retirados)
-    if n_retirados:
-        resultado.avisos.append(
-            f"{n_retirados} casos retirados del holdout excluidos sin leer su etiqueta: "
-            f"no se abren nunca (ADR-0041)"
+        if excluir - retirados:
+            # El desglose, por particion que sigue CERRADA: la abierta, si la hay, no se excluye.
+            detalle = ", ".join(
+                f"{p}: {n}"
+                for p, n in sorted(por_particion.items())
+                if not (incluir_holdout and p == particion)
+            )
+            resultado.avisos.append(
+                f"{len(excluir - retirados)} casos reservados excluidos sin leer su etiqueta "
+                f"({detalle}); "
+                f"abrirlos exige autorizacion y PREREGISTRO (ADR-0021 §3)"
+            )
+        return resultado
+
+    if not incluir_holdout:
+        return leer_y_calcular(frozenset(etiquetados))
+
+    # ANTES DE ABRIR Y DE GASTAR (D4), en este orden, todo lo que se sabe sin leer ningun valor
+    # reservado. Ningun mensaje de aqui nombra un caso de una particion reservada: se CUENTAN.
+    no_se_gasta = f"la pregunta {pregunta!r} ni se abre ni se gasta"
+    # (1) El nombre de las dos rondas y (2) `vistos.yaml`, que el aviso de etiquetado no ciego lee
+    # despues de calcular: sin ningun dia, solo que se pueden leer.
+    try:
+        for sesion_r in (a, b):
+            fecha_de_sesion(sesion_r)
+        for sesion_r in (a, b):
+            vistos_en_el_paquete(repo, sesion_r, [])
+    except KitError as exc:
+        raise KitError(f"{exc}; {no_se_gasta}") from exc
+    # Sin etiqueta de esa particion en NINGUNA de las dos rondas -o solo de dias retirados, que no
+    # se leen nunca- no hay nada que leer. Hasta la rama `trabajo/kappa-una-particion` la gastaba
+    # sin leer nada y sin pasar por la puerta, porque el bucle de `abrir` no iteraba
+    # (PUERTA-POR-PREGUNTA.md, medido con cero LABEL_CASE).
+    if not por_particion.get(particion):
+        raise KitError(
+            f"{particion}: ningun caso suyo tiene etiqueta en ninguna de las dos rondas ({a} ni "
+            f"{b}; los retirados no cuentan: no se leen nunca, ADR-0041); no hay nada que leer, y "
+            f"{no_se_gasta}"
         )
-    if excluir - retirados:
-        # El desglose, por particion que sigue CERRADA: la abierta, si la hay, no se excluye.
-        detalle = ", ".join(
-            f"{p}: {n}"
-            for p, n in sorted(por_particion.items())
-            if not (incluir_holdout and p == particion)
+    # (3) Los casos de la abierta con etiqueta -su `objetivo.id`, nunca su valor- son los mismos en
+    # las dos rondas, y cada uno con un solo LABEL_CASE activo por ronda: `calcular` exige las
+    # mismas unidades y `etiquetas_de_registros` uno activo por caso.
+    vivos = [r for r in activos(list(registros)) if r.accion == "LABEL_CASE"]
+    de_la_abierta = {
+        sesion_r: [
+            r.objetivo.id
+            for r in vivos
+            if r.sesion == sesion_r
+            and reservados.get(r.objetivo.id) == particion
+            and r.objetivo.id not in retirados
+        ]
+        for sesion_r in (a, b)
+    }
+    solo_a = len(set(de_la_abierta[a]) - set(de_la_abierta[b]))
+    solo_b = len(set(de_la_abierta[b]) - set(de_la_abierta[a]))
+    sin_nombres = (
+        "se cuentan y no se nombran: nombrarlos antes de abrir escribiria un dia reservado"
+    )
+    if solo_a or solo_b:
+        raise KitError(
+            f"{particion}: {solo_a} casos suyos tienen etiqueta solo en {a} y {solo_b} solo en "
+            f"{b}; el kappa compara las mismas unidades en las dos rondas y no daria resultado "
+            f"({sin_nombres}); {no_se_gasta}"
         )
-        resultado.avisos.append(
-            f"{len(excluir - retirados)} casos reservados excluidos sin leer su etiqueta "
-            f"({detalle}); "
-            f"abrirlos exige autorizacion y PREREGISTRO (ADR-0021 §3)"
+    dobles = {
+        sesion_r: sum(1 for veces in Counter(ids).values() if veces > 1)
+        for sesion_r, ids in de_la_abierta.items()
+    }
+    if any(dobles.values()):
+        raise KitError(
+            f"{particion}: {sum(dobles.values())} casos suyos tienen mas de un LABEL_CASE activo "
+            f"en una misma ronda ({dobles[a]} en {a}, {dobles[b]} en {b}); uno tiene que "
+            f"superseder al otro ({sin_nombres}); {no_se_gasta}"
         )
-    return resultado
+    # (4) La parte de desarrollo se lee ya -su valor es libre-, con TODOS los reservados
+    # excluidos, y tiene que casar.
+    try:
+        dev_a = etiquetas_de_registros(
+            registros, a, config.nombres_sesiones, config.etiquetas, excluir=etiquetados
+        )
+        dev_b = etiquetas_de_registros(
+            registros, b, config.nombres_sesiones, config.etiquetas, excluir=etiquetados
+        )
+    except EtiquetaError as exc:
+        raise KitError(f"casos de desarrollo: {exc}; {no_se_gasta}") from exc
+    if set(dev_a) != set(dev_b):
+        raise KitError(
+            f"casos de desarrollo: las rondas no tienen las mismas unidades: solo en {a} "
+            f"{sorted(set(dev_a) - set(dev_b))}, solo en {b} {sorted(set(dev_b) - set(dev_a))}; "
+            f"{no_se_gasta}"
+        )
+    # El orden manda (ADR-0033, enmienda del 2026-09-21): comprobar la puerta -> GASTAR la
+    # pregunta -> leer. Los dos modos de fallo no son simetricos: "gastada y no leida" cuesta
+    # volver a pre-registrar; "leida y no gastada" es el defecto que la enmienda cierra.
+    abrir(repo, particion, pregunta)
+    gastar_pregunta(repo, pregunta)
+    # Se lee SOLO la abierta: las etiquetas de las demas particiones reservadas siguen en
+    # `excluir`, y las de los retirados de la abierta tambien (ADR-0041). Y TODO error de aqui en
+    # adelante dice que la pregunta YA se gasto (D5): que nadie la de por viva ni restaure el
+    # fichero, que la reabriria.
+    try:
+        return leer_y_calcular(
+            frozenset(c for c in etiquetados if reservados[c] != particion or c in retirados)
+        )
+    except Exception as exc:
+        raise KitError(
+            f"{exc}. La pregunta {pregunta!r} YA SE GASTO al abrir {particion}: "
+            f"{FICHERO_PREREGISTRO} queda escrito y sin commitear, y se commitea tal cual (no se "
+            f"restaura: restaurarlo reabriria la pregunta); repetir exige otra pregunta y otra "
+            f"autorizacion"
+        ) from exc

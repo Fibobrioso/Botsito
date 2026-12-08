@@ -384,6 +384,58 @@ Tests nuevos, al final de `tests/unit/test_puerta_holdout.py` (5 funciones y 115
 - **Comprobaciones.** Los cuatro ficheros del contrato dan 231 casos en verde (12 + 42 + 171 + 6).
   `PROJECT_STATE.md` pasa de 2405 a 2410 funciones de test.
 
+## F2 · Kappa antes de gastar (D4, D5)
+
+Cambia `src/botsito/cases/paquete.py`, solo dentro de `kappa_entre_sesiones`; `cli.py` no cambia.
+
+**D4.** Con `incluir_holdout`, antes de `abrir` y de `gastar_pregunta` se comprueba, en este orden:
+
+1. **El nombre de las dos rondas** (`fecha_de_sesion`).
+2. **`vistos.yaml`**, leído por `vistos_en_el_paquete` sin ningún día: que se pueda leer.
+3. **Que la partición abierta tenga etiqueta** (la negativa de F40g, con su mensaje de D5).
+4. **Que los casos con etiqueta de la abierta** (su `objetivo.id`, nunca su valor) **sean los mismos
+   en las dos rondas, y uno solo activo por ronda.** Se cuentan y no se nombran: «holdout-2: 1 casos
+   suyos tienen etiqueta solo en <a> y 0 solo en <b>…» y «… tienen mas de un LABEL_CASE activo en
+   una misma ronda (1 en <a>, 0 en <b>)…».
+5. **La parte de desarrollo.** Se lee con `etiquetas_de_registros` y todos los reservados en
+   `excluir`, y sus unidades tienen que casar. Su valor es libre. No se usa `calcular`, que con una
+   parte de desarrollo vacía daría «no hay unidades que comparar» (el riesgo que vio el auditor). El
+   mensaje nombra las unidades de desarrollo que difieren, que no son reservadas.
+
+Cada negativa termina en «la pregunta 'P1' ni se abre ni se gasta».
+
+**D5.**
+- El mensaje de F40g dice «ningun caso suyo tiene etiqueta en ninguna de las dos rondas (<a> ni
+  <b>; …)», y conserva la subcadena que buscan T2 y T3.
+- Tras gastar, la lectura, el cálculo y los avisos van en una función local, `leer_y_calcular`, y
+  TODO error que salga de ahí se convierte en `KitError` con «La pregunta 'P1' YA SE GASTO al abrir
+  holdout-2: docs/validation/PREREGISTRO.md queda escrito y sin commitear, y se commitea tal cual
+  (no se restaura: restaurarlo reabriria la pregunta)…». Los errores de antes de escribir no lo
+  llevan: ni los de D4, ni el de `abrir`, ni el «no queda GASTADA» de `gastar_pregunta`.
+- La pista «(las etiquetas de los dias reservados no se leen sin abrir su holdout…)» ya no se pone
+  cuando `incluir_holdout` está activo, porque ahí la abierta sí se leyó y la pista invitaría a
+  pensar que no pasó nada. Sin `incluir_holdout` sale igual que en `main`.
+
+Las cuatro llamadas a `etiquetas_de_registros(` están en `paquete.py`, dentro de
+`kappa_entre_sesiones` (dos en `leer_y_calcular` y dos en la comprobación de desarrollo). Ningún
+otro fichero de `src/` salvo `kappa.py` nombra esa función con paréntesis, así que el docstring de
+`test_import_contracts.py:221-223` sigue siendo cierto.
+
+Tests nuevos (3 funciones y 10 casos). Todos firman `holdout-2` para P1, y `abrir` y
+`gastar_pregunta` de verdad quedan envueltos en un registrador de llamadas. Las etiquetas reservadas
+son ILEGIBLES: si se leyeran, el error sería otro.
+
+| Test | Qué afirma | Con el código de `main` |
+|---|---|---|
+| `test_kappa_niega_antes_de_abrir_y_de_gastar_sin_nombrar_ningun_caso_reservado` (7: la abierta solo en la ronda a; solo en la b; dos veces en una ronda; `vistos.yaml` ilegible; nombre de ronda inválido, pasado a la función; desarrollo en una sola ronda; desarrollo mal formado) | `KitError` con su aguja y «ni se abre ni se gasta»; ninguna llamada a `abrir` ni a `gastar_pregunta`; P1 sigue ABIERTA; el mensaje no nombra ningún caso reservado ni su día, y no dice «YA SE GASTO» | abre y gasta, y falla después |
+| `test_kappa_sin_etiquetas_de_la_abierta_lo_dice_de_las_dos_rondas` | «ningun caso suyo tiene etiqueta en ninguna de las dos rondas», sin llamadas y con P1 ABIERTA | el mensaje dice «en <a> y <b>» |
+| `test_kappa_un_fallo_despues_de_gastar_dice_que_la_pregunta_ya_se_gasto` (2: una etiqueta de la abierta mal formada; `calcular` sustituido por uno que lanza `RuntimeError`) | llamadas `abrir holdout-2` y `gastar P1`, P1 GASTADA, y el mensaje con «YA SE GASTO» y «se commitea tal cual» | el primero sale sin el aviso, y el segundo como `RuntimeError` crudo |
+
+- **Lo que no cambia.** El duplicado se escribió con `escribir_registro` (lo admite si el contenido
+  difiere, como dijo el auditor), no a mano. Los tests de hoy no se tocan.
+- **Comprobaciones.** Los cuatro ficheros del contrato dan 241 casos en verde. `PROJECT_STATE.md`
+  pasa de 2410 a 2413 funciones de test.
+
 ## Estado
 
 EN CURSO.
