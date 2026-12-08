@@ -726,3 +726,154 @@ def test_kappa_con_holdout_exige_nombrar_una_particion_reservada_antes_de_tocar_
         assert exc.type.__name__ == "ParticionDeKappaError"
     assert tocadas == []
     assert _estado_p1(repo) == "ABIERTA"
+
+
+# ---------------------------------------------------------------------------------------------
+# `gastar_pregunta` DECIDE CON EL LECTOR DE LA PUERTA, y un id repetido cierra la puerta (rama
+# `trabajo/puerta-antes-de-f26`, D2 y D3). Cada forma de abajo la lee ABIERTA la puerta -la lectura
+# de `_commiteado_y_sin_cambios`-, y con el codigo de `main` `gastar_pregunta` no la gastaba: dejaba
+# el fichero igual, lo cambiaba sin gastarla o la gastaba a medias (PUERTA-ANTES-DE-F26.md, 0.0.2):
+# «leida y no gastada». Ahora lanza sin escribir ni un byte. Los imports nuevos van dentro de cada
+# test, para no mover las lineas de arriba.
+# ---------------------------------------------------------------------------------------------
+
+_COLA = " | particion: holdout-2 | de que va\n"
+
+
+def _linea_p1(separador: str) -> str:
+    """La linea de P1 con `separador` entre `estado:` y `ABIERTA` (bien formada: un espacio)."""
+    return f"- pregunta: P1 | estado:{separador}ABIERTA{_COLA}"
+
+
+# Los blancos que `\s` salta sin `re.ASCII` y `str.splitlines` NO corta, y los separadores que
+# corta (una linea partida que muchos editores no ensenan).
+_BLANCOS = tuple(map(chr, (0x202F, 0x3000, *range(0x2000, 0x200B), 0x205F, 0x1680, 0x1F)))
+_SEPARADORES = tuple(map(chr, (0x2028, 0x2029, 0x85, 0x0B, 0x0C, 0x1C, 0x1D, 0x1E)))
+FORMAS_QUE_NO_SE_GASTAN: dict[str, str] = {
+    "1 sin espacio": _linea_p1(""),
+    "2 dos espacios": _linea_p1("  "),
+    "3 tabulador": _linea_p1("\t"),
+    "4 espacio duro U+00A0": _linea_p1(chr(0xA0)),
+    **{f"5 blanco U+{ord(c):04X}": _linea_p1(c) for c in _BLANCOS},
+    "6 partida tras el id": f"- pregunta: P1\n| estado: ABIERTA{_COLA}",
+    "7 partida tras el guion": f"-\npregunta: P1 | estado: ABIERTA{_COLA}",
+    "7 partida tras pregunta:": f"- pregunta:\nP1 | estado: ABIERTA{_COLA}",
+    "7 partida tras estado:": _linea_p1("\n"),
+    **{f"8 separador U+{ord(c):04X}": _linea_p1(c) for c in _SEPARADORES},
+    "9 retorno suelto": _linea_p1("\r"),
+    "10 repetida, GASTADA y despues ABIERTA": f"- pregunta: P1 | estado: GASTADA{_COLA}"
+    + _linea_p1(" "),
+    "11 repetida, ABIERTA dos veces": _linea_p1(" ") * 2,
+    "12 el literal mas adelante en la linea": (
+        "- pregunta: P1 | estado:ABIERTA | particion: holdout-2 | nota: estado: ABIERTA\n"
+    ),
+}
+
+
+def _codificar(texto: str, codificacion: str) -> bytes:
+    """Los bytes del fichero: LF tal cual, CRLF, o LF con BOM (la familia 13 de la 0.0.2)."""
+    if codificacion == "CRLF":
+        texto = texto.replace("\n", "\r\n")
+    datos = texto.encode("utf-8")
+    return b"\xef\xbb\xbf" + datos if codificacion == "BOM" else datos
+
+
+def _como_la_lee_la_puerta(ruta: Path) -> dict[str, str]:
+    """La lectura de `_commiteado_y_sin_cambios` despues de su comprobacion de git."""
+    return preguntas_del_preregistro(ruta.read_text(encoding="utf-8-sig").replace("\r\n", "\n"))
+
+
+def _preregistro_en_bytes(raiz: Path, datos: bytes) -> Path:
+    ruta = raiz / FICHERO_PREREGISTRO
+    ruta.parent.mkdir(parents=True)
+    ruta.write_bytes(datos)
+    return ruta
+
+
+@pytest.mark.parametrize("codificacion", ["LF", "CRLF", "BOM"])
+@pytest.mark.parametrize("forma", sorted(FORMAS_QUE_NO_SE_GASTAN))
+def test_gastar_niega_sin_escribir_una_pregunta_que_no_quedaria_gastada(
+    tmp_path: Path, forma: str, codificacion: str
+) -> None:
+    """D2: la puerta la lee ABIERTA y, cambiada, no se leeria GASTADA: lanza y no escribe nada. En
+    `main` no lanzaba (y en CRLF o con BOM reescribia el fichero en LF sin BOM, sin gastarla)."""
+    datos = _codificar(
+        "# PREREGISTRO\n\n## Preguntas\n\n" + FORMAS_QUE_NO_SE_GASTAN[forma], codificacion
+    )
+    ruta = _preregistro_en_bytes(tmp_path, datos)
+    assert _como_la_lee_la_puerta(ruta)["P1"] == "ABIERTA"
+    with pytest.raises(HoldoutCerradoError, match="no queda GASTADA"):
+        gastar_pregunta(tmp_path, "P1")
+    assert ruta.read_bytes() == datos
+
+
+def test_gastar_relee_lo_escrito_y_lanza_si_no_se_lee_gastada(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """D2: una escritura que no prende (simulada: `write_text` no hace nada). Tras escribir se
+    relee con el mismo lector, y si la pregunta no se lee GASTADA se lanza, sin deshacer nada. En
+    `main` volvia sin releer, y quien llama leia."""
+    import pathlib
+
+    _preregistro_en_bytes(tmp_path, RELLENO.encode("utf-8"))
+    monkeypatch.setattr(pathlib.Path, "write_text", lambda *_a, **_k: 0)
+    with pytest.raises(HoldoutCerradoError, match="no se lee GASTADA") as exc:
+        gastar_pregunta(tmp_path, "P1")
+    assert "no se restaura" in str(exc.value) and "no se ha leido nada" in str(exc.value)
+
+
+def test_gastar_envuelve_un_fallo_al_escribir_en_el_error_de_la_puerta(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """D2: un fallo de E/S al escribir sale como `HoldoutCerradoError`, que la CLI trata, y dice que
+    no se restaure y que no se ha leido nada. En `main` salia el `OSError` crudo."""
+    import pathlib
+
+    def falla(*_a: Any, **_k: Any) -> int:
+        raise OSError("disco lleno, simulado")
+
+    _preregistro_en_bytes(tmp_path, RELLENO.encode("utf-8"))
+    monkeypatch.setattr(pathlib.Path, "write_text", falla)
+    with pytest.raises(HoldoutCerradoError, match="disco lleno, simulado") as exc:
+        gastar_pregunta(tmp_path, "P1")
+    assert "no se restaura" in str(exc.value) and "no se ha leido nada" in str(exc.value)
+
+
+@pytest.mark.parametrize(
+    "antes",
+    [
+        "- pregunta: P1 | estado: ABIERTA | particion: holdout-2 | la misma, otra vez\n",
+        "- pregunta: P1 | estado: GASTADA | particion: holdout-2 | gastada antes\n",
+        "- pregunta: P1 | estado: ABIERTA | particion: holdout-1 | otra particion\n",
+        "- pregunta: P1\n| estado: ABIERTA | particion: holdout-2 | partida en dos lineas\n",
+    ],
+)
+def test_un_id_repetido_cierra_la_puerta_aunque_la_autorizacion_sea_buena(
+    tmp_path: Path, antes: str
+) -> None:
+    """D3: P1 declarada dos veces -la ultima, bien formada y de `holdout-2`- y la autorizacion de
+    `holdout-2` anclada a ese pre-registro: cerrada, con su motivo. Cuentan tambien las formas
+    partidas: se cuenta con el mismo `_PREGUNTA` sobre el fichero entero. En `main` abria: de un id
+    repetido decidia la ultima linea."""
+    preregistro = RELLENO.replace("## Preguntas\n\n", "## Preguntas\n\n" + antes)
+    autorizacion = BUENA.replace(blob_de(RELLENO), blob_de(preregistro))
+    repo = _repo(tmp_path, preregistro, autorizacion)
+    motivos = motivos_de_cierre(repo, "holdout-2")
+    assert any("declarada 2 veces" in m for m in motivos), motivos
+    with pytest.raises(HoldoutCerradoError, match="declarada 2 veces"):
+        abrir(repo, "holdout-2", "P1")
+
+
+def test_el_id_repetido_cierra_solo_su_pregunta(tmp_path: Path) -> None:
+    """D3, y su limite: el motivo es del id que cita la autorizacion. Con P1 repetida, la
+    autorizacion de P1 no abre (en `main`, si); con P2 repetida y P1 una vez, la de P1 sigue
+    abriendo: eso no lo cierra esta rama, y lo dice su enmienda de ADR-0033 («Lo que esta enmienda
+    NO cierra»)."""
+    dos_veces = RELLENO + RELLENO.splitlines(keepends=True)[-1]
+    repo = _repo(tmp_path / "p1", dos_veces, BUENA.replace(blob_de(RELLENO), blob_de(dos_veces)))
+    assert any("declarada 2 veces" in m for m in motivos_de_cierre(repo, "holdout-2"))
+
+    otra = "- pregunta: P2 | estado: ABIERTA | particion: holdout-3 | otra\n"
+    con_p2 = RELLENO + otra + otra
+    repo = _repo(tmp_path / "p2", con_p2, BUENA.replace(blob_de(RELLENO), blob_de(con_p2)))
+    assert motivos_de_cierre(repo, "holdout-2") == []

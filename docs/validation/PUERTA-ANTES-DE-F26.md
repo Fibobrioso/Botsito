@@ -340,6 +340,50 @@ No. Ninguno de los cuatro casos del encargo se da:
 - **El test del repo real (62-69) roto por D6.** Medido: en verde.
 - **D6 rompe un llamador de producción.** No hay ninguno (0.1).
 
+## F1 · `gastar_pregunta` y el id repetido (D2, D3)
+
+Cambia `src/botsito/cases/holdout.py`. El cambio es el del borrador de la fase 0, sin D6.
+
+- **Un lector, el de la puerta.** `_texto_como_lo_lee_la_puerta` es la lectura que
+  `_commiteado_y_sin_cambios` ya hacía (`read_text(encoding="utf-8-sig")` y
+  `replace("\r\n", "\n")`). La usan esa función y `gastar_pregunta`, para leer y para releer.
+- **D2.** `gastar_pregunta` prepara el texto nuevo como hasta ahora: la primera línea que casa, con
+  el literal `estado: ABIERTA` cambiado. Después:
+  - lo lee con `preguntas_del_preregistro`, y si la pregunta no queda GASTADA lanza
+    `HoldoutCerradoError` («no queda GASTADA») antes de escribir: el fichero queda byte a byte igual;
+  - escribe y relee; si al releer no se lee GASTADA, lanza «quedo escrito … no se lee GASTADA: no se
+    restaura (restaurarlo reabriria la pregunta) y no se ha leido nada»;
+  - un `OSError` al escribir o releer sale como `HoldoutCerradoError`, con el texto del error y las
+    mismas dos frases.
+
+  Las líneas mal escritas no se arreglan: el mensaje pide corregir la línea a mano, lo que cambia el
+  blob y pide una autorización nueva. El docstring del «HUECO LATENTE» se sustituye por lo que la
+  función hace ahora.
+- **D3.** En `motivos_de_cierre`, si el id que cita la autorización aparece más de una vez en el
+  `PREREGISTRO.md` commiteado, la puerta queda cerrada con el motivo «la pregunta 'P1' esta
+  declarada N veces». Se cuenta con `_PREGUNTA.finditer` sobre el fichero entero, así que cuentan
+  también las formas partidas. Solo cuenta el id citado.
+
+Tests nuevos, al final de `tests/unit/test_puerta_holdout.py` (5 funciones y 115 casos):
+
+| Test | Qué afirma | Con el código de `main` |
+|---|---|---|
+| `test_gastar_niega_sin_escribir_una_pregunta_que_no_quedaria_gastada` (36 formas × LF, CRLF y BOM = 108) | la puerta la lee ABIERTA; `gastar_pregunta` lanza «no queda GASTADA» y los bytes no cambian | no lanza (DID NOT RAISE) |
+| `test_gastar_relee_lo_escrito_y_lanza_si_no_se_lee_gastada` | con `write_text` sustituido por una escritura que no prende, lanza «no se lee GASTADA», con «no se restaura» y «no se ha leido nada» | no lanza |
+| `test_gastar_envuelve_un_fallo_al_escribir_en_el_error_de_la_puerta` | un `OSError` al escribir sale como `HoldoutCerradoError` con su texto y las dos frases | sale el `OSError` crudo |
+| `test_un_id_repetido_cierra_la_puerta_aunque_la_autorizacion_sea_buena` (4: la misma línea otra vez, GASTADA antes, otra partición antes, partida antes) | motivo «declarada 2 veces» y `abrir` lanza con él | sin motivo, y `abrir` abre |
+| `test_el_id_repetido_cierra_solo_su_pregunta` | P1 dos veces cierra; P2 dos veces y P1 una no cierra la partición de P1 | la primera aserción falla (sin motivo) |
+
+- **El tramo protegido.** Los tests van al final del fichero, sin tocar el tramo 39-119. La huella
+  sha256 de 1-119 (`765ecb7d…`) y la de 39-119 (`02192409…`) son las de `main`, y la línea con la
+  huella de la 117 sigue en la 117. Se midió sin imprimir nada.
+- **Los blancos Unicode.** Van escritos con `chr()` y sin ningún carácter invisible literal en el
+  fichero (comprobado por punto de código).
+- **Lo que no se reescribe.** Que tras un gasto correcto la pregunta se lea GASTADA ya lo afirmaba
+  `test_gastar_conserva_la_particion_de_la_linea` de hoy (:436-445), y no se duplica.
+- **Comprobaciones.** Los cuatro ficheros del contrato dan 231 casos en verde (12 + 42 + 171 + 6).
+  `PROJECT_STATE.md` pasa de 2405 a 2410 funciones de test.
+
 ## Estado
 
 EN CURSO.
