@@ -26381,3 +26381,148 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 101 (2026-12-07).
+
+# Technical Debt REESCRITA · excepción declarada en trabajo/grabador-sin-bucle (2026-12-08)
+
+La línea de `PROJECT_STATE.md:159` se queda en «Technical Debt», reescrita, como EXCEPCIÓN declarada a
+«lo que se queda no se resume ni se reescribe» (`docs/state/README.md`). Es decisión del consultor
+(orden de cierre del 2026-12-08, PASO 2), con el precedente del cierre de trabajo/kappa-una-particion.
+El motivo: además de esos tres documentos, también llevan fechas de días reservados
+`src/botsito/corpus/libro.py` y varios tests (añadido del consultor del 2026-12-07, 20:00). Su texto
+viejo, literal:
+
+- HOLDOUT-EXPOSICIONES.md, ADR-0021 y ADR-0037 llevan cifras y fechas de días reservados que cualquier sesión lee, y la guardia no lo cubre (RECORTE-ESTADO-2026-12.md, orden de cierre).
+
+# Registro de cierre · `trabajo/grabador-sin-bucle` (2026-12-08)
+
+- **La orden de cierre** es del consultor, del 2026-12-08 (11:00 de Lima; pasada por su auditor
+  independiente):
+  - la dio Aleks en la conversación de la sesión, tras revisar `fc15008c` en `fix/grabador-sin-bucle`;
+  - se copió tal cual al final del encargo y en el informe (PASO 1b, `a4cf7d1d`);
+  - Aleks tecleó después `/cerrar-rama trabajo/grabador-sin-bucle`.
+
+  La rama tenía 7 commits sobre `main` (`83ac57f5`) al terminar el PASO 1b; con este, 8, los que la orden
+  espera. El cierre cae el mismo día que la fila de HOLDOUT del 2026-12-08, así que no hace falta otra.
+- **Tag**: `stable/F40h-grabador-sin-bucle`. Se comprobó que no existía, en local y en origin, al llegar
+  la orden (10:47) y otra vez antes del tag. El merge es
+  `git rev-parse "stable/F40h-grabador-sin-bucle^{commit}"`, y su sha queda en `Last Stable Commit`.
+- **Lo hecho** (carril «guardias y deuda»; GRABADOR-SIN-BUCLE.md): GrabarTicksFTMO 1.1 corrige el bucle
+  que el 2026-12-07 llenó el disco de la máquina, y el lector suma los ticks tarde de la 1.0 y la 1.1.
+  - **La fase 0** (`139ef803`):
+    - la 0.0: 11 afirmaciones, de ellas 5 CIERTAS, 6 con MATIZ y ninguna FALSA, y el mecanismo (M1
+      cierto, M2 y M3 con matiz);
+    - la 0.1, con la excepción de lectura de `D:`: el camino 2 en el control del 2026-12-04;
+    - el inventario;
+    - el auditor del encargo: 30 afirmaciones (19 CIERTAS, 0 FALSAS y 11 con MATIZ) y 14 herencias.
+
+    Sin parada, por las condiciones del encargo.
+  - **F1** (`a67828eb`, D1-D7 y D9): el fuente 1.1 y su contrato.
+    - El cursor avanza siempre, y las horas tienen estados explícitos.
+    - Una línea `ticks_tarde_` por hora, y la reverificación autónoma, que solo pisa con más ticks.
+    - Toda escritura comprobada, con tope de control y de disco, y una vuelta sin avance que duerme.
+    - El nombre del control sale de `TimeTradeServer`.
+    - Reglas del contrato con su mutación. Sobre el fuente de `main`, las reglas nuevas dan 31 líneas.
+  - **F2** (`234601cd`, D8): el lector suma `ticks_tarde_` de las dos versiones; el runbook y el README;
+    y el añadido del 2026-12-07 (20:00).
+  - **La entrega** (`2069be61`): los hallazgos del revisor (abajo), la tabla punto por punto, y la
+    comparación con `main` repetida, que da 34 líneas.
+  - **El PASO 1** (`fc15008c`), adelantado por el consultor: el registro de la instalación, la segunda
+    pasada del revisor y el log de compilación.
+  - **El PASO 1b** (`a4cf7d1d`): dos frases del runbook (m1 y m3) y la orden copiada.
+  - **Tests**: 2405 funciones (2400 en `main`). El último `make check` de la rama dio 4094 passed y 6
+    xfailed.
+- **CI de Linux**, por `fix/grabador-sin-bucle`. En los cuatro runs el único fallo es el aceptado,
+  `test_state_check_ok_on_real_repo`, por el nombre `fix/`:
+  - run 47965508903 sobre `234601cd`: «1 failed, 3988 passed, 103 skipped»;
+  - run 47972692005 sobre `2069be61`: «1 failed, 3996 passed, 103 skipped»;
+  - run 48031104462 sobre `fc15008c`, el PASO 1: «1 failed, 3996 passed, 103 skipped»;
+  - run 48103916686 sobre `a4cf7d1d`, el PASO 1b: «1 failed, 3996 passed, 103 skipped».
+
+  Este `chore(cierre)` no va a `fix/`: no toca la plataforma, y la CI que cuenta es la de `main`.
+- **El revisor**, en dos pasadas:
+  - **La primera**, sobre `234601cd`, se lanzó en paralelo con la CI, antes de la tabla punto por punto
+    (desviación aceptada).
+    - Eje (a): 0 bloquea, 1 importa (a1) y 0 menor.
+    - Eje (b): 0 bloquea, 4 importa (b1-b4) y 3 menor (b5-b7).
+    - En `2069be61`: a1, b1, b3, b5 y b6, arreglados; b2, documentado; b4, hecho; b7, en parte.
+  - **La segunda**, el 2026-12-08, sobre el fuente de `2069be61` y con el alcance del consultor:
+    0 bloquea, 0 importa y 3 menor.
+    - m2, la cifra del lunes del informe, se corrigió en `fc15008c`.
+    - m1 y m3, frases del runbook, entraron en el PASO 1b.
+- **La revisión del consultor**:
+  - antes de instalar, leyó entero el fuente 1.1 de `2069be61` y lo aprobó;
+  - adelantó el PASO 1;
+  - aprobó la rama sobre `fc15008c`.
+
+  Su auditor independiente repasó el fuente para la orden, sin hallazgos que bloqueen o importen.
+- **La instalación**, el 2026-12-08:
+  - Aleks compiló e instaló `2069be61` con el comando de «Para Aleks»: `Result: 0 errors, 0 warnings`,
+    con el log a las 03:47:59. El sha256 del fuente en la cabecera del log,
+    `bcd5c65cfcee685ff34db9c6dd008002b5a4deea2ca493ee848a22cc4387c3bb`, es el del fichero commiteado.
+  - El sha256 del `.ex5` instalado es
+    `7347f2138a0ad226e4fbd3202ac3da70a07a67be62b4cfbb02ad7fa33459d08b`.
+  - La 1.0 se quitó del gráfico EURUSD,M1, y su control quedó cerrado a las 03:47:44 de Lima.
+  - La 1.1 se relanzó a las 03:49:59 de Lima, sin ningún Alert.
+  - El EA de EURUSD,H1 no se tocó, y MetaTrader no se cerró.
+  - La primera noche, de las 03:49 a las 10:00 de Lima, cerró siete horas seguidas a su hora, y el
+    control pesaba 1 KB (relatado por el consultor, decisión 1).
+
+  El registro entero, con lo relatado y lo medido, está en GRABADOR-SIN-BUCLE.md, «La instalación de la 1.1».
+- **Decisión 2 de la orden**: la reverificación del lunes no se arregla aquí. Son 48 o 49 horas de fin de
+  semana con hasta tres intentos cada una; mientras dura, el bucle no pierde ticks ni cierra mal ninguna
+  hora. Lo que tarda está sin medir: 2 min 24 s de pausas del fuente, más la espera de 144 llamadas a
+  `CopyTicksRange`. Se verá en la primera apertura, el domingo 13 hacia las 17:00 de Lima. Va en la
+  línea de Technical Debt del grabador, con dueño.
+- **Decisión 3 de la orden**, desviaciones aceptadas:
+  - el borrador se probó en el árbol, porque la guardia negó hacerlo fuera;
+  - el revisor se lanzó antes de la tabla;
+  - los tres `time_msc` de la carpeta del incidente, que quedaron en el historial de `234601cd`, entran
+    con este merge en el de `main`. Son instantes de ticks de la demo de FTMO, sin precios ni login: no
+    es material del trader, y el historial no se reescribe.
+- **Decisión 4 de la orden**: la expresión del hook de arranque (`.claude/hooks/estado_sesion.py:29`)
+  distingue mayúsculas y casa con cualquier título, y leyó el título «(sin PARADA)» de la fase 0 como
+  una espera del consultor. No se toca aquí, porque `.claude/` está protegida: es para la próxima rama de
+  guardias.
+- **Decisión 5 de la orden**: que el control nuevo (`F17G_control_20261208_104959.csv`) diga
+  `version_script` 1.1 sigue SIN CONFIRMAR por lectura, porque el terminal lo tenía abierto en
+  exclusiva. Se confirma la próxima vez que el script se detenga, o en la rama de la lectura.
+- **Decisión 6 de la orden**, menores que se quedan como están:
+  - tras el tope del control tampoco se escriben `terminado` ni `sin_reverificar_`;
+  - un `.part` huérfano de una reverificación cortada se borra al relanzar, con una nota que para esa
+    hora no es cierta.
+- **El uso del plan**: no medido.
+- **Next Action**: no cambia.
+- **Hoja de ruta**: las tres líneas del punto 3 de «Para la orden de cierre» del informe, con el texto
+  propuesto y la fecha 2026-12-08:
+  - `:448`, el Estado de R4.7;
+  - `:796`, A.5;
+  - `:953`, la fila F:F17, que suma GRABADOR-SIN-BUCLE.md a sus informes.
+- **PROJECT_STATE, Technical Debt**:
+  - la línea de `:159` se reescribe (arriba, la excepción);
+  - entra la del grabador F17 1.1, con dueño: la rama de la lectura del grabador, antes de que venza la
+    prueba (hacia el 2026-12-17).
+
+  `PROJECT_STATE.md` queda en 24.592 bytes en este commit, por debajo de 25.000 (la orden preveía unos
+  24.580). Nada a Completed Features ni a Change Log.
+- **Commits de la rama** (8):
+  - `5e2083a2` la apertura (encargo, contrato, Archivo 102, informe y la fila de HOLDOUT del día);
+  - `139ef803` la fase 0;
+  - `a67828eb` F1, el grabador 1.1 y su contrato;
+  - `234601cd` F2, el lector, el runbook, el README y el añadido;
+  - `2069be61` la entrega, con los hallazgos del revisor;
+  - `fc15008c` el PASO 1, adelantado;
+  - `a4cf7d1d` el PASO 1b;
+  - y este, `chore(cierre)`: sale el contrato. Entran este registro, la Technical Debt REESCRITA, la
+    fila de ERRORES-RECURRENTES, la deuda del grabador y las tres líneas de la hoja de ruta.
+- **Filas de HOLDOUT-EXPOSICIONES de la rama**: seis. Ninguna lleva una fecha de día reservado, una
+  etiqueta ni un id de caso.
+  - Cinco son del 2026-12-07:
+    - 18:15, antes del primer `make check`: los `make check` del día, la exposición del auditor del
+      consultor (el punto 8 de «Decision» de ADR-0099) y la excepción de lectura de `D:`;
+    - 18:55, lo que leyeron la fase 0 y el auditor del encargo;
+    - 19:56, la comparación con `main` y lo que leen F1 y F2;
+    - 20:22, la exposición del diagnóstico sin rama del consultor (el añadido);
+    - 21:15, el revisor y la entrega, con los valores de b1.
+  - Una es del 2026-12-08, a las 03:56: el PASO 1, con el registro relatado, el log y la segunda pasada
+    del revisor. Cubre los `make check` del PASO 1b y del cierre, que leen lo mismo: el M1 de marzo y de
+    junio para calentar, por recuento.

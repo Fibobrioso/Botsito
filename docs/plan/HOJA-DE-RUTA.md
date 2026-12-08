@@ -445,7 +445,7 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
 - **Depende de:** una prueba gratuita de FTMO viva para F17 (A.5).
 - **Quién:** Aleks (la prueba, el contraste con el trader y el ADR); el consultor (la auditoría y la propuesta del ADR); la sesión (F17, con el encargo del consultor).
 - **Hecho cuando:** el ADR de Aleks que acota ADR-0099 §7 decide, con lo que salga, si se sigue y cómo (ADR-0098 §3 C).
-- **Estado:** ABIERTA; F17: el historial, corrido (F17-CORRIDA-HISTORIAL.md: los cuatro meses CUBREN; la regla del puente, por mes, en su PARADA final); el grabador, en marcha.
+- **Estado:** ABIERTA; F17: el historial, corrido (F17-CORRIDA-HISTORIAL.md: los cuatro meses CUBREN; la regla del puente, por mes, en su PARADA final); el grabador, en marcha (la 1.1, sin el bucle del 2026-12-07, desde el 2026-12-08: GRABADOR-SIN-BUCLE.md).
 
 ### R4.8 · El puente del techo pieza a pieza (ADR-0099)
 - **Refs:** ID:ADR-0099 · ID:ADR-0098
@@ -793,7 +793,7 @@ porta código de Python se prueba contra los mismos casos que sus tests.
 - **Qué es:** el panel del límite diario, HECHO el 2026-11-07 (medianoche de España; NA:A queda con
   lo opcional de las noticias); el BE de una venta que salta por el ASK (NA:M,
   ADR-0065 §6); y F17 rediseñado (heredado 10; ADR-0099 §5): el historial de ticks del servidor
-  de la demo, el grabador de ticks y spread y la medida de las órdenes stop. Las tres partes, en código: el historial (trabajo/f17-historial, F17-HISTORIAL.md), y el grabador y la medida de las órdenes stop (trabajo/f17-ordenes, F17-ORDENES.md). El historial, corrido y leído el 2026-12-04 (trabajo/f17-corrida-historial, F17-CORRIDA-HISTORIAL.md): los cuatro meses de construcción CUBREN; el grabador, en marcha desde ese día en la prueba gratuita. Las corridas, en pruebas gratuitas y en su rama; la medida pide varias (cuántas, en F17-ORDENES.md) y no se corre: FTMO contestó (A.2) y la medida se dejó el 2026-11-27; el historial y el grabador, de solo lectura, siguen. La salida C de ADR-0098 lo pide antes de seguir (R4.7).
+  de la demo, el grabador de ticks y spread y la medida de las órdenes stop. Las tres partes, en código: el historial (trabajo/f17-historial, F17-HISTORIAL.md), y el grabador y la medida de las órdenes stop (trabajo/f17-ordenes, F17-ORDENES.md). El historial, corrido y leído el 2026-12-04 (trabajo/f17-corrida-historial, F17-CORRIDA-HISTORIAL.md): los cuatro meses de construcción CUBREN; el grabador, en marcha desde ese día en la prueba gratuita, y con la 1.1 desde el 2026-12-08 (trabajo/grabador-sin-bucle, GRABADOR-SIN-BUCLE.md: el 2026-12-07 llenó el disco con un bucle). Las corridas, en pruebas gratuitas y en su rama; la medida pide varias (cuántas, en F17-ORDENES.md) y no se corre: FTMO contestó (A.2) y la medida se dejó el 2026-11-27; el historial y el grabador, de solo lectura, siguen. La salida C de ADR-0098 lo pide antes de seguir (R4.7).
 - **Depende de:** una prueba gratuita de FTMO viva. Se puede repetir cuantas veces haga falta, con una sola activa a la vez (ftmo.com/es/ftmo-free-trial, leído por el consultor el 2026-11-09).
 - **Quién:** Aleks mira el panel; la sesión, con el encargo del consultor, lo demás.
 - **Hecho cuando:** el panel declarado (HECHO el 2026-11-07) y las tres partes de F17 de ADR-0099 §5 hechas (el historial, corrido y leído; el grabador, para lo que no cubra; y la medida de las órdenes stop); M, sin objeto mientras break_even_condicion sea cierre (NA:M).
@@ -950,7 +950,7 @@ sus ambigüedades, sin revisar cada informe a fondo.
 | F:F18, F:F19, F:F20, F:F21 | HECHA, con ambigüedades abiertas | `MOTOR-SESGO-H4.md`, `LIQUIDEZ-M15.md`, `BREAKER-M1.md`, `BE-AL-TICK.md` |
 | F:F14 | PARCIAL: casos y particiones, sin cierre formal | `CASOS-AGOSTO-ABRIL.md`, `GUARDA-DE-HOLDOUT.md` |
 | F:F16 | PARCIAL: ticks congelados en CSV, no Parquet | `TICKS-LLENADO.md` |
-| F:F17 | PARCIAL: el script de medición (tres ejecuciones, ADR-0071 y ADR-0090) y las tres partes de ADR-0099 §5 en código; el historial, corrido (los cuatro meses CUBREN); el grabador, en marcha; la medida de las órdenes stop, sin correr | `DEMO-EJECUCION-1.md`, `DEMO-EJECUCIONES-2-3.md`, `F17-HISTORIAL.md`, `F17-ORDENES.md`, `F17-CORRIDA-HISTORIAL.md` |
+| F:F17 | PARCIAL: el script de medición (tres ejecuciones, ADR-0071 y ADR-0090) y las tres partes de ADR-0099 §5 en código; el historial, corrido (los cuatro meses CUBREN); el grabador, en marcha (1.1); la medida de las órdenes stop, sin correr | `DEMO-EJECUCION-1.md`, `DEMO-EJECUCIONES-2-3.md`, `F17-HISTORIAL.md`, `F17-ORDENES.md`, `F17-CORRIDA-HISTORIAL.md`, `GRABADOR-SIN-BUCLE.md` |
 | F:F22 | PARCIAL: el motor es un intérprete de la spec | `ARNES-MOTOR.md` |
 | F:F23 | PARCIAL: bucle y reloj, sin journal | `ARNES-MOTOR.md` |
 | F:F24 | PARCIAL: broker, llenado y cuenta, sin contador de N | `CABLEADO-SIMULADOR.md` |
