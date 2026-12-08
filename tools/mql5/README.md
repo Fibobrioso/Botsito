@@ -1,6 +1,8 @@
 # tools/mql5/
-Scripts de MetaTrader 5 para medir en una cuenta DEMO; se copian a `MQL5/Scripts` del terminal y se
-compilan alli (el `.ex5` no se versiona).
+Scripts de MetaTrader 5 para medir en una cuenta DEMO. Se compilan con `compilar.py herramienta`
+(`src/botsito/mql5bridge/compilar.py`), que compila una copia del indice de git e instala el `.ex5`
+en `MQL5/Scripts/Botsito` del terminal; el `.ex5` no se versiona. (`docs/runbooks/DEMO-FTMO.md`
+describe para `MedirDemoFTMO` el camino a mano: copiarlo y compilarlo en MetaEditor.)
 
 - `MedirDemoFTMO.mq5` · mide en la prueba gratuita de FTMO lo que ADR-0057, A-27 y A-28 dejaron
   pendiente y, desde la 1.2 (paso 8), cuándo comprueba MT5 el margen de una pendiente stop
@@ -23,6 +25,11 @@ compilan alli (el `.ex5` no se versiona).
   (`tests/contract/test_medir_ordenes_ftmo.py`). No calcula el deslizamiento.
 - `GrabarTicksFTMO.mq5` · F17, el grabador (ADR-0099 §5; rama `trabajo/f17-ordenes`): graba los
   ticks de EURUSD de la DEMO, un CSV por hora del servidor con el prefijo `F17G_`, de forma
-  atomica (`.part` y renombrado). SOLO LEE (`tests/contract/test_grabar_ticks_ftmo.py`).
+  atomica (`.part` y renombrado). SOLO LEE (`tests/contract/test_grabar_ticks_ftmo.py`). Desde la
+  1.1 (rama `trabajo/grabador-sin-bucle`, `docs/validation/GRABADOR-SIN-BUCLE.md`): cuenta los
+  ticks tarde en una linea por hora (`ticks_tarde_<hora>`), reverifica contra el servidor cada hora
+  cerrada por reloj o saltada (`reverificada_<hora>`) y, si una escritura o una apertura falla, se
+  para con Alert; el control tiene un tope de 20.000 lineas y no abre una hora con menos de 2.000 MB
+  libres.
   Los dos se compilan con `compilar.py herramienta`. Como se ejecutan:
   `docs/runbooks/F17-ORDENES.md`; como se leen: `scripts/leer_ordenes_f17.py`.

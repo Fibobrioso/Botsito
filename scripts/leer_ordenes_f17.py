@@ -486,7 +486,11 @@ def lineas_grabador(
 def controles_del_grabador(carpeta: Path | Sequence[Path]) -> dict[str, int]:
     """Lo que dicen los controles del grabador, por recuento (revision del consultor, arreglo 5):
     las horas rehechas, cuantas sin ticks un dia laborable (`HUECO`) y cuantas en fin de semana
-    (`mercado_cerrado`), los arranques con `hueco_largo` y los `tick_tarde`."""
+    (`mercado_cerrado`), los arranques con `hueco_largo` y los ticks tarde. Los ticks tarde de las
+    dos versiones del grabador se suman en `tick_tarde` (D8 de `trabajo/grabador-sin-bucle`): la 1.0
+    escribe una linea `tick_tarde` por tick (cuenta uno por linea) y la 1.1 una `ticks_tarde_<hora>`
+    por hora, con cuantos en `valor` (cuenta su `valor`, que tiene que ser un entero). Las
+    `reverificada_<hora>` de la 1.1 no se cuentan todavia: lo decide la rama de la lectura."""
     cuenta = {"rehechas": 0, "HUECO": 0, "mercado_cerrado": 0, "hueco_largo": 0, "tick_tarde": 0}
     for p in ficheros_de(carpeta, PATRON_CONTROL_GRABADOR):
         for f in _filas(p, H.COLUMNAS_CONTROL):
@@ -499,6 +503,13 @@ def controles_del_grabador(carpeta: Path | Sequence[Path]) -> dict[str, int]:
                     cuenta["mercado_cerrado"] += 1
             elif clave in ("hueco_largo", "tick_tarde"):
                 cuenta[clave] += 1
+            elif clave.startswith("ticks_tarde_"):
+                try:
+                    cuenta["tick_tarde"] += int(f["valor"])
+                except ValueError:
+                    raise OrdenesError(
+                        f"{p.name}: {clave} con valor {f['valor']!r}, que no es un entero"
+                    ) from None
     return cuenta
 
 

@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/grabador-sin-bucle
 
 ## Current Feature
-Ninguna abierta: trabajo/kappa-una-particion cerrada en main (stable/F40g-kappa-una-particion). Lo siguiente, en la Next Action.
+trabajo/grabador-sin-bucle, EN CURSO: encargo en docs/encargos/, informe docs/validation/GRABADOR-SIN-BUCLE.md.
 
 ## Stable Main State
 9180f393 · merge de `trabajo/kappa-una-particion` (tag `stable/F40g-kappa-una-particion`), sobre `stable/F40f-recorte-estado-2026-12` (392ad267). Informe docs/validation/KAPPA-UNA-PARTICION.md; el registro del cierre, al final de HISTORIA.
@@ -16,7 +16,7 @@ Ninguna abierta: trabajo/kappa-una-particion cerrada en main (stable/F40g-kappa-
 9180f393 · merge trabajo/kappa-una-particion: una pregunta del pre-registro abre UNA partición, la que escribe su línea y nombra quien llama; ADR-0033 enmendado · tag stable/F40g-kappa-una-particion
 
 ## Tests Currently Passing
-2400 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2405 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 
@@ -156,8 +156,9 @@ Una linea por deuda ABIERTA; texto entero y criterio de salida: `docs/state/READ
 - `modificaciones_en_historial` no vigila las rutas que git entrecomilla ni decide bien las que llevan *, ? o [ (VALIDAR-EN-LOTE.md, «Lo que no se pudo medir o decidir», 3 y 12).
 - Restos desfasados que trabajo/limpieza-tests-ci no tocó … (LIMPIEZA-TESTS-CI.md, «Lo que no se pudo medir o decidir»; entera en HISTORIA, Technical Debt ACORTADA)
 - El lector de libros salta sin contar una fila con la fecha vacía, y el recuento declarado de medir_premisa_costes.py no la ve (PREPARACION-JULIO-2024.md).
-- HOLDOUT-EXPOSICIONES.md, ADR-0021 y ADR-0037 llevan cifras y fechas de días reservados que cualquier sesión lee, y la guardia no lo cubre (RECORTE-ESTADO-2026-12.md, orden de cierre).
+- HOLDOUT-EXPOSICIONES.md, ADR-0021, ADR-0037, src/botsito/corpus/libro.py y varios tests llevan fechas o cifras de días reservados que cualquier sesión lee, y la guardia no lo cubre (GRABADOR-SIN-BUCLE.md).
 - `gastar_pregunta` no gasta una pregunta con el estado mal espaciado, partida en dos líneas o repetida: latente (KAPPA-UNA-PARTICION.md). Dueño: la rama de F26, antes de su primera pregunta.
+- Grabador F17 1.1: sin prueba dinámica (D9), la reverificación del lunes sin medir y lo que quedó fuera (D10): GRABADOR-SIN-BUCLE.md, «Para la orden de cierre». Dueño: la rama de la lectura del grabador, antes de que la prueba venza (hacia el 2026-12-17).
 
 ## Reglas vivas
 Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de los manifiestos, el LF y UTF-8, Decisions and Rationale y Known Issues: `docs/runbooks/DECISIONES-DE-PROCESO.md`, en sus secciones del mismo nombre.
@@ -172,8 +173,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 101 (2026-12-07).
+— ninguna desde el Archivo 102 (2026-12-07).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 101 (2026-12-07).
+— ninguna desde el Archivo 102 (2026-12-07).

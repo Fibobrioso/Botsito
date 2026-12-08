@@ -26199,3 +26199,330 @@ partición por pregunta. Su texto viejo, literal:
   escrita antes del primer `make check`; la de lo que leyeron la fase 0 y el auditor del encargo; la
   de la comparación con `main` y el revisor; y la del PASO 1. La primera cubre los `make check` del
   cierre: leen lo mismo, el M1 de marzo y de junio para calentar, por recuento.
+
+# Archivo 102 · PROJECT_STATE.md de main en 83ac57f5 (2026-12-07), al abrir trabajo/grabador-sin-bucle
+
+# PROJECT STATE
+
+> Lo que es verdad HOY. Que va aqui, que va a `docs/state/HISTORIA.md` y como se archiva:
+> `docs/state/README.md`.
+
+## Current Branch
+main
+
+## Current Feature
+Ninguna abierta: trabajo/kappa-una-particion cerrada en main (stable/F40g-kappa-una-particion). Lo siguiente, en la Next Action.
+
+## Stable Main State
+9180f393 · merge de `trabajo/kappa-una-particion` (tag `stable/F40g-kappa-una-particion`), sobre `stable/F40f-recorte-estado-2026-12` (392ad267). Informe docs/validation/KAPPA-UNA-PARTICION.md; el registro del cierre, al final de HISTORIA.
+
+## Last Stable Commit
+9180f393 · merge trabajo/kappa-una-particion: una pregunta del pre-registro abre UNA partición, la que escribe su línea y nombra quien llama; ADR-0033 enmendado · tag stable/F40g-kappa-una-particion
+
+## Tests Currently Passing
+2400 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+
+## Next Action
+
+**AHORA** (2026-11-22). El orden lo decide el consultor en cada encargo; cada entrada dice de qué depende.
+
+D. Endurecer la guardia por formas raras de bash, git, awk, sed y PowerShell que ninguna sesión usa (lista en GUION-MISMO-COMANDO.md §1.26). Rama propia, sin prisa: la barrera real sigue siendo el código.
+
+
+F. La sesión 7 (7a y 7b, R4.3), ingerida y ACTIVADA; A-35, A-43, A-48 y A-58, respondidas en parte el 2026-12-02 (ACTIVAR-RESPUESTAS-2026-12-02.md): toma_antes_de_la_ventana pasó a no_cuenta; A-43, abierta solo por la retoma. La sesión 9, preparada (PREPARACION-SESION-9.md y docs/sesion-9/PREGUNTAS.md: S-1 A-35 con A-43, S-2 A-59 y S-3 A-58, el bloque de días y sus láminas, fuera del repo), sin grabar hasta R4.7; las láminas ya dibujan las esperas de ADR-0097. La corrida (3) de ADR-0070 §3 dio «no» (RECORRIDA-CONSTRUCCION-3.md); la línea base vigente es anexos/RECORRIDA-CONSTRUCCION-3/cuenta-por-mes.txt; el pivote de ADR-0093 §6, «una sesión más». La meta de ADR-0098 (salida C), ADR-0099 (historial F17: CUBRE) y el backtest del trader con costes (ADR-0100: enero y julio de 2024); el recuadro de enero, ADR-0101 y el criterio y el comando de la medida, escritos (PREPARACION-JULIO-2024.md); falta la rama de entrada de julio, en R4.7 y R4.10 de la hoja de ruta. El vídeo de mapeo (recibido el 2026-11-18): SIN ABRIR y fuera del repo, no se ingiere; octubre y noviembre de 2026, reservados. R6a, en los huecos.
+
+
+
+G. PREREGISTRO.md relleno (ADR-0096, F39g): la rentabilidad de ADR-0092 fijada; F26, diagnóstico con la referencia de ADR-0043 y la regla de las 36 unidades efectivas, sobre febrero de 2026 grabado con vídeo y voz (holdout-1 cerrada mientras tanto); ninguna pregunta ni autorización. La puerta abre una sola partición por pregunta, la que escribe su línea y nombra quien llama (F40g). Falta, con dueño: Aleks pide febrero al trader (mensaje del consultor); la rama del comando de medida de F26, que añade la primera pregunta con su partición; el hash de la spec, en la rama de la medida de rentabilidad (ADR-0096 §5). fidelidad-1: 4 retirados y 6 medibles; holdout-3: 1 y 7.
+
+I. Backtest de DICIEMBRE de 2025, recibido el 2026-10-09 (xlsx y capturas de Analytics, que no se abren nunca; SIN vídeo), SIN ABRIR y fuera del repo. El calendario de cierres ya lo cubre (RENOVAR-CIERRES-2025.md): entra por su propia rama cuando el consultor decida si es construcción o reservado, teniendo en cuenta que no trae vídeo. En v10 el trader ya comentó operaciones de diciembre (HOLDOUT-EXPOSICIONES, 2026-10-04); en la sesión 6 dijo que aún no lo ha grabado con su voz (SESION-06-EXTRACCION.md §3.5). Pesa más desde la 7a: el sesgo de enero depende de diciembre (Technical Debt).
+
+A. Opcional, para Aleks: el calendario de las noticias restringidas de FTMO (FAQ «Can I trade news?») de los meses de construcción, en corpus/noticias/ como CSV fecha_utc,hora_utc,divisa,evento; stops_cortos.py --noticias <csv> --ventana-min 2 da la medida (MARGEN-LOTE.md §2.b). El panel del límite diario quedó declarado el 2026-11-07 (HISTORIA, Next Action HECHA · A).
+
+Q. El trader da por bueno el backtest de agosto grabado en vídeo (S-16, sesión 4; ADR-0073 §5); Aleks le pide su exportación; hasta que llegue, los casos dev de agosto siguen saliendo del xlsx; al llegar, entra por su propia rama (libros.yaml solo se amplía) y ADR-0040/A-56 se revisan. Julio ya entró por su xlsx (ADR-0078); su exportación cubre solo del 1 al 17. En la sesión 6 no afirmó que la exportación esté en el Drive (§3.5); Aleks se la vuelve a pedir.
+
+M. **El break even de una venta que salta por el ASK** (ADR-0065 §6): sin objeto mientras break_even_condicion sea cierre (ACTIVAR-SESION-07.md).
+
+N. El calendario de cierres (knowledge/cuentas/cierres/) cubre del 9-1-2025 al 7-10-2026, ya pasado, y se renueva por condición, no cada semana (decisión del consultor del 2026-10-03, stable/F36s-renovar-cierres; docs/runbooks/RENOVAR-CIERRES.md). La condición 2 la cumple la lectura de SymbolInfoSessionTrade de R6a.1 (EA-CONEXION.md §11, el journal de la demo del 2026-10-21 en anexos/EA-CONEXION/demo-20261021-cierre/), y R6a.5 la usa (ADR-0082 D6).
+
+### Pendientes heredados (sin verificar)
+
+Del Next Action viejo, sin evidencia de estar hechos; texto entero: `docs/state/HISTORIA.md`;
+criterio de salida: `docs/state/README.md`.
+
+- 6. FEBRERO NO SE TOCA Y NO SE DESCARGA. Unico mes ciego limpio confirmado por el trader. Bajar sus velas es…
+- 7. JUNIO, LA GUARDIA Y LOS ONCE DIAS. La guardia de `stable/F14-cobertura` saca junio del universo de un…
+- 8. EL BRIEF PARA ABRIR LOS 4 `dev` DE SEPTIEMBRE, que es lo unico que se puede abrir de ese material y no se…
+- 9. LA CITA QUE YA TENEMOS CON UN PROBLEMA, y no es una deuda abstracta: RE-DESCARGAR UN MES ROMPE `kit build`…
+- 27. Para Aleks con FTMO: la «maximum capital allocation rule» y el asterisco de «USD/LOT*» (hoja de ruta, A.2); la medida de ADR-0090 §3 casa con leer «commission: 5» como ida y vuelta.
+## Known Ambiguities
+Las ABIERTAS, exactamente (`tests/unit/test_kit.py`); de donde salen: `docs/state/README.md`.
+
+| Id | Ambiguedad | Clase | Bloqueante | Resuelve en |
+|---|---|---|---|---|
+| A-13 | break even al toque o con cuerpo | pregunta | no | F11, F23, F26 |
+| A-16 | cuanto se separan las velas de Oanda de las de Dukascopy | medicion | no | F26 |
+| A-35 | cuándo un pivote de M15 está formado | pregunta | si | F19, F20 |
+| A-43 | si una liquidez de M15 tomada antes de las 7 cuenta para operar después | pregunta | no | F19, F20 |
+| A-48 | qué velas forman el bloque de la caja | pregunta | no | F20, F21 |
+| A-53 | la orden sin llenar cuando el precio toma otra liquidez de M15 | pregunta | no | F20, F22 |
+| A-54 | qué cuenta FTMO como petición al servidor y con qué margen frena el bot | medicion | no | F33 |
+| A-55 | qué hace FTMO con las órdenes pendientes antes de un cierre largo, y qué mercado cuenta | medicion | no | F33 |
+| A-56 | la regla del objetivo dicha por el trader frente a lo que mide su material | medicion | no | F26 |
+| A-58 | qué alto y qué bajo forman el rango de H4 cuando una H4 lo rompe | pregunta | no | F18 |
+| A-59 | qué haces con la orden cuando se forma la caja y el precio ya está más allá del 0 | pregunta | no | F20, F22 |
+
+Candidatas a ambiguedad sin abrir (de «Open Questions», tal cual):
+- Candidatas a ambiguedad de docs/validation/DISENO-ENTRADA-RUPTURA.md §2.8 (2026-09-28, ADR-0056), SIN ABRIR: C1 que hace con la orden pendiente cuando aparece una caja nueva (v7 n.o 2 redibujo la caja con la orden puesta); C2 y C3 abiertas como A-48 y A-49 (A-49 RESUELTA por la sesión 6); C4 el stop en dos tiempos y la orden sin stop de v8 n.o 1 (toca A-18 y A-11); C5 la caja frente a la toma de M15 (hay una caja anterior a la toma del productor; toca RN-004, RN-008 y A-29); C6 la orden 2 puntos mas alla del 0 en v7 n.o 3 (toca A-36); C7 cuanto vive una orden stop sin llenar.
+
+## Technical Debt
+Una linea por deuda ABIERTA; texto entero y criterio de salida: `docs/state/README.md`.
+- El texto de julio provisional cita a T, que ya no existe; se reescribe cuando el ADR de la salida C de ADR-0098 decida S-14 (VAD-JULIO.md; entera en HISTORIA, Technical Debt ACORTADA).
+- Hoy un mes no puede salir de `knowledge/cases/meses_reservados.yaml` (holdout.py lo niega sin excepción) … (CUARENTENA-POR-CONDICION-2.md, respuesta del consultor a la PARADA de la fase 0, punto 2; entera en HISTORIA, Technical Debt ACORTADA)
+- El validador del journal (v1, v2 y v3) vive en `botsito.mql5bridge`, que `engine` no puede importar (import-linter): cuando F23 lo necesite, el esquema baja a una capa que `engine` vea, en su rama y tocando pyproject.toml (EA-CONEXION.md, respuesta a la PARADA, punto 4).
+- El EA v3 de R6a.8 … (REJILLA-H4.md, «Para la orden de cierre», 5; entera en HISTORIA, Technical Debt ACORTADA)
+- La guardia niega a un guion nuevo dos falsos positivos, que lanza Aleks con «!» … (CAPA-GENERADA.md, «La guardia»; entera en HISTORIA, Technical Debt ACORTADA)
+- El bróker simulado reserva margen por cada pendiente stop viva y comprueba el margen al colocarla (ADR-0081 §4) … (DEMO-EJECUCIONES-2-3.md §0.f; entera en HISTORIA, Technical Debt ACORTADA)
+- Los docstrings de `scripts/viabilidad_trader.py:11` («5 USD por lote en cada lado») y `scripts/viabilidad_comision.py:45` («10 (perfil)») … (DEMO-EJECUCIONES-2-3.md §3.1; entera en HISTORIA, Technical Debt ACORTADA)
+- La comprobación del LF final en `UltimaLinea` (`mql5/Include/Botsito/Capa/Journal.mqh`) es redundante con la del formato: ninguna prueba la caza sola (EA-CONEXION.md §6, rotura r3).
+- Que el EA reinicie sus globales tras un cambio de símbolo (el defecto de la demo del 2026-10-20) … (EA-CONEXION.md §10; entera en HISTORIA, Technical Debt ACORTADA)
+- La guardia no mira las herramientas que leen un fichero local fuera de Read/Grep/Glob/Bash/PowerShell/Monitor … (GUARDIA-G1.md §1.j; entera en HISTORIA, Technical Debt ACORTADA)
+- Riesgo residual de `trabajo/guardia-g1` (§4.3) … (entera en HISTORIA, Technical Debt ACORTADA)
+- Riesgo residual de C (§5): una ruta compuesta a través de una función propia, de un dato leído o de un nombre asignado más de una vez no se calcula … (entera en HISTORIA, Technical Debt ACORTADA)
+- Riesgo residual de B (§5): solo Python; `node`, `perl` y demás siguen sin resolver lo que cargan … (entera en HISTORIA, Technical Debt ACORTADA)
+- Los guiones de la plataforma (`contrato_rama.py`, `sello_make_check.py`, `instalar_hooks.py`, `pico_memoria.py`, `huso_por_velas.py`) … (GUARDIA-G1.md §6.4; entera en HISTORIA, Technical Debt ACORTADA)
+- Riesgo residual de la excepción de la carga por ruta (revisor, A2; GUARDIA-G1.md §6.2) … (entera en HISTORIA, Technical Debt ACORTADA)
+- Riesgo residual de ADR-0088 (revisor, B7) … (entera en HISTORIA, Technical Debt ACORTADA)
+- ADR 0087 (S-15, no existe) sigue en los `ids-inexistentes` del encargo y del informe de trabajo/activar-sesion-05-motor; lo saca la rama que lo cree.
+- RN-019 no dispara nunca en el motor: su forma pide `por: activacion_sin_ruptura` y la orden stop lleva `por = primer_esquema` (zonas.py) … (PUNTO-USADO.md §1.h; entera en HISTORIA, Technical Debt ACORTADA)
+- La nota de RN-019 (strategy_spec.yaml, hacia :1840) dice que A-31 lo pregunta, y A-31 está RESUELTA desde el 2026-09-29 (PUNTO-USADO.md §1.h).
+- Una zona del productor reutilizada en un escenario nuevo (misma caja del mismo punto tras una toma nueva) … (PUNTO-USADO.md §1.c y §4.f; entera en HISTORIA, Technical Debt ACORTADA)
+- El visor no conecta `--diagnostico-cuenta-diaria` (cli.py: la valida `_diagnostico_de`, :2250-2261; el arnés la aplica, :2438; `motor_visor`, :2479, no) … (VISOR-CONSTRUCCION.md §4.3; entera en HISTORIA, Technical Debt ACORTADA)
+- Sin guardia contra fechas de días ocultos en lo que añade una rama. … (GUARDIAS-HOLDOUT.md §4.3 y §9; entera en HISTORIA, Technical Debt ACORTADA)
+- VISOR-DIAS.md no recoge las opciones de diagnóstico del visor ni que calienta con el M1 del mes anterior (VISOR-CONSTRUCCION.md §4.3).
+- El visor no enseña las H4 que el sesgo salta por el color (ADR-0080 §10; VISOR-CONSTRUCCION.md §4.3).
+- `test_visor.py` y `test_preparar_a35.py` hacen leer el M1 de marzo (calienta abril) … (VISOR-CONSTRUCCION.md §4.3; XDIST-MAKE-CHECK.md; entera en HISTORIA, Technical Debt ACORTADA)
+- pytest-xdist está en dev y no en make check (XDIST-MAKE-CHECK.md).
+- `motor visor --hasta` no recorta las H4 de contexto, las listas ni el resumen del bróker (VISOR-CONSTRUCCION.md §4.3).
+- `arnes.dias_de_mercado` lee para calentar el M1 entero de marzo y de junio (días reservados) en cada corrida del arnés y cada make check, sin declararlo; declarado en HOLDOUT-EXPOSICIONES (2026-10-14); la línea LECTURA: va a G.2 (CORRIDA-CONSTRUCCION.md §1.c).
+- El docstring de `engine/freno.py:7-8` dice que el adaptador real de MetaTrader usará la misma clase; ADR-0082 lo enmienda (el EA la porta). Lo paga R6a.4 (PLATAFORMA-ADELANTADA.md).
+- La guardia no niega leer con Read las crudas de data/transcripciones/ de un vídeo sin cuarentena ni tramos (VIDEO-JULIO.md §10.8).
+- La forma de medida de ffmpeg de la guardia no admite -ss/-t sobre un tramo de un vídeo del corpus: falso positivo de la lista cerrada de GUARDIA-FFMPEG (VIDEO-JULIO.md, respuesta a las PARADAS 2 y 3).
+- Un fotograma dentro de un tramo no citable se puede abrir: la guardia niega corpus frames show en el tramo, pero no el Read del PNG por su ruta, y la CLI imprime la ruta (VIDEO-JULIO.md §11.1).
+
+- La ingesta asigna la sesión con el reloj del registro y no con el congelado del artefacto; hoy son el mismo. Antes de cambiar reloj_sesiones en el registro, la ingesta pasa a leer el congelado (CASES-REJILLA.md).
+- Sin git callan, sin aviso, las comprobaciones que leen git fuera de validation/ y no pasan por Historial: las anclas de paquetes, fidelidad y dev-visto y la subida de spec_version (docs/validation/HISTORIAL-SIN-GIT.md §3 y §6.1).
+- RN-029 a RN-032 citan de relleno ev-v4-012524-0ef85a89 (FundedNext): las sostienen el reglamento de FTMO y ADR-0026/0031, y una regla no admite fuente documental (docs/validation/REABRIR-Y-FUENTE-DOCUMENTAL.md §4.4).
+- La condición 2 de ADR-0042 §2 (la lectura COMPLETA del libro, declarada) … (falso positivo medido con enero, ENTRADA-ENERO.md §0.b; entera en HISTORIA, Technical Debt ACORTADA)
+- `engine/simulador_config.py` busca el spread supuesto de `llenado.yaml` por la hora de PARED de Europe/Madrid, no por la rejilla … (ENTRADA-ENERO.md §0.c; entera en HISTORIA, Technical Debt ACORTADA)
+- LA GRAMATICA DEL KIT PASA A LA UNIDAD OPERACION (2026-09-25, ADR-0047).
+- `scripts/v5_criterio.py` SOLO RECONOCE CAJAS DE VENTA (2026-09-23):
+- NADA COMPRUEBA MECANICAMENTE QUE EL CUERPO DE UN INFORME CERRADO NO CAMBIE (2026-09-22, `trabajo/guardia-ids-docs`).
+- LA SERIE DEL TRADER ES OANDA Y LA NUESTRA DUKASCOPY (2026-09-21, rama de abril; el reloj quedó corregido el 2026-10-06, ADR-0069).
+- LA GUARDIA DE `cobertura_material` EN `universo()` ES MAS ESTRICTA DE LO QUE ADR-0025 SOSTIENE (2026-09-21, y el defecto es de la rama del dia anterior).
+- EL `no_trade` POR AUSENCIA NO ESTA DECIDIDO, Y NO ENTRA EN LA RAMA DE MAYO (2026-09-21); y (S-14, sesión 5) … (ACTIVAR-SESION-05.md §0.b.7; entera en HISTORIA, Technical Debt ACORTADA)
+- `fecha_grabacion` TIENE QUE SER UN EJE DE PRIMERA CLASE, Y EL DETECTOR DE CONTRADICCIONES TIENE QUE ORDENAR POR ELLA (2026-09-21, deuda con nombre puesta por el consultor).
+- BUSCAR EN EL CORPUS ANTES DE REDACTAR CUALQUIER AMBIGUEDAD, Y ESCRIBIR QUE SE BUSCO (2026-09-21, rama F14a).
+- EL DIA QUE UN CAMINO GUARDE MATERIAL EN `knowledge/cases/<camino>/`, NECESITA LECTOR GUARDADO ANTES DE QUE ESE FICHERO SE COMMITEE (2026-09-21, rama de la puerta por pregunta; enmienda de ADR-0033, informe §5).
+- `lectura_de_velas` SIGUE LEYENDO EL `config.yaml` DE HOY para el prefijo del kit (2026-09-21, rama de los cupos congelados, informe §7).
+- EL FALLBACK DE `leer_fichero` JUZGA UNA CARPETA DESCONOCIDA BAJO LA AUTORIZACION DE `holdout-1` (2026-09-21, rama de la puerta por pregunta). Dueño: la rama del comando de medida de F26.
+- UN TOKEN NO PUEDE DECLARAR QUIEN LO PRODUCE, Y LOS PREDICADOS DE `fuente: mercado` NO PASAN POR COMPROBACION DE ALCANZABILIDAD (2026-09-20, rama de la liquidez de M15, informe §4).
+- UNA `pregunta` DE AMBIGUEDAD PUEDE NOMBRAR UN INSTANTE DEL CORPUS SIN ENLAZAR SU ITEM, Y NINGUNA GUARDIA SE QUEJA (2026-09-20, rama de la liquidez de M15, informe §8).
+- EL PUNTO CIEGO DEL DETECTOR DE CONTRADICCIONES, TERCERA APARICION (2026-09-20).
+- EL DETECTOR DE CONTRADICCIONES NO VE LOS TEMAS HERMANOS (2026-09-17, rama del breaker de M1, informe §5).
+- LA VIA DE PROPUESTA NO ADMITE `supersede` (2026-09-17, rama del breaker de M1, informe §3).
+- UN CONFIRM SOBRE UN ITEM SUPERSEDIDO QUEDA INVISIBLE Y SIN AVISO (2026-09-17, rama del breaker de M1, informe §2).
+- Copia de seguridad de las crudas y los WAV … falta v18 a v23 (entera en HISTORIA, Technical Debt ACORTADA)
+- kb find devuelve la transcripción de v23, que no es evidencia (fuentes.yaml, v23).
+- La transcripción de v22 es texto del ASR sobre música; kb find y transcript show la devuelven; no se cita ni localiza (fuentes.yaml, v22).
+- A-35, ABIERTA y bloqueante: respondida en parte el 2026-12-01 y el 2026-12-02; a la sesión 9 (R4.6).
+- test_cuarentena.py no ve leer la cruda por subíndice (RESPUESTAS-TRADER-2026-12-01.md, 0.0.6).
+- Riesgos residuales del alias de la raíz (GUARDIA-ALIAS.md §5): si `os.path.realpath` lanza OSError la guardia compara la forma sin prefijos … (entera en HISTORIA, Technical Debt ACORTADA)
+- Las cotizaciones sin tick del bróker no usan la misma vela. En el cierre de la M1 k, Mercado.cotizacion (precio_invalido y stops_level, ADR-0057 §4) … (RESPALDO-M1.md §0.a y §0.b; entera en HISTORIA, Technical Debt ACORTADA)
+- La zona que RN-005 liga al escenario vigente en el mismo cierre de M1 en que RN-004 abre uno nuevo se queda en el escenario anterior, y su stop cuenta en los cartuchos de ese (2026-07-03 09:23 y 09:35, zona:46 y zona:51; TRAZAS-ABLACION.md F5): la deuda de la zona reutilizada de PUNTO-USADO.md §1.c y §4.f en su forma directa; no se toca sin la regla del trader.
+- La comparación de `motor decisiones` mira cada operación por (día, sesión, lado, instante, entrada) y no su lote, su stop ni su objetivo: un cambio de lote solo se ve si mueve las no enviadas, los rechazos o las cuentas suspendidas (TRAZAS-ABLACION.md F4.3).
+- El `toca_colocar_orden_limite` sintético de tests/unit/test_cableado.py guarda en una clausura que ya dio SÍ y solo coloca en la primera corrida del proceso; los tests que corren el día dos veces usan uno sin estado (TRAZAS-ABLACION.md F2).
+- `motor laminas` no dice el esquema: con la orden en el punto, `zona_del_punto` crea toda zona con `por = primer_esquema` (zonas.py:414-416); la frase vuelve cuando el motor distinga los dos esquemas (LAMINAS.md, respuesta a la PARADA final, 1).
+- Un texto que ADR-0093 deja viejo y que trabajo/preparacion-sesion-7 no podía tocar … (PREPARACION-SESION-7.md §0.2, H8; el de engine/decisiones.py lo corrigió trabajo/activar-sesion-08; entera en HISTORIA, Technical Debt ACORTADA)
+- `motor laminas`: la CLI solo se prueba entera con las velas reales (LAMINAS.md, F4.3) … (entera en HISTORIA, Technical Debt ACORTADA)
+- La guardia toma por ruta una barra dentro de una cadena que no es una ruta (una etiqueta de cierre HTML, « / » entre espacios) … (LAMINAS.md, «Aplicación de la respuesta a la PARADA final», al final; LAMINAS.md, respuesta tras revisar la v4, 6; entera en HISTORIA, Technical Debt ACORTADA)
+- `feedback pending` lista como pendientes los CORRECT antiguos de una regla que ya cita otro (RN-003; ACTIVAR-SESION-07.md F1.1).
+- El sesgo de 20 sesiones de enero con menos de 60 H4 cargadas depende del arranque (ACTIVAR-SESION-07.md F1.3).
+- El texto del sesgo del visor no tiene test (revisor de trabajo/activar-sesion-07, b7).
+- Los guiones de los anexos no pasan por lint en make check.
+- b1: la lámina calla la segunda causa de tope si también se cumple (0 casos en la 7b; LAMINAS-7B.md F2).
+- motor laminas da LaminaError si RN-004 abre escenario en el cierre en que RN-016 o RN-001 dispararon por los intentos (0 casos en la 7a y la 7b; LAMINAS-7B.md F2).
+- No existe el comando que mida F26 sobre una partición: la puerta protege solo `kit kappa --incluir-holdout`, y el arnés y la ingesta excluyen lo oculto. Dueño: la rama del comando de medida, que hereda de la puerta una partición por pregunta (F40g) (ADR-0096 §4).
+- El libro de septiembre no está en libros.yaml: no se lee, ni por la puerta, sin su declaración (ADR-0039). Dueño: la rama que vaya a leer septiembre.
+- El día quemado de holdout-2 no está en retirados.yaml (lo excluyen HOLDOUT-EXPOSICIONES, «Lo que esto obliga», 4, y PREREGISTRO.md) y casos_medidos lo cuenta. Dueño: la rama que dé uso a holdout-2 lo retira antes (ADR-0096 §2).
+- Tests que no miran el estado en los días sin ticks (`test_sello_respaldo`; ACTIVAR-SESION-08.md, F2). Dueño: la rama que vuelva a tocar el respaldo M1 o test_sello_respaldo.
+- ExportarTicksFTMO.mq5 pide la M1 con CopyRates una vez, sin reintento ni error en el control (F17-CORRIDA-HISTORIAL.md, PARADA 1).
+- `modificaciones_en_historial` no vigila las rutas que git entrecomilla ni decide bien las que llevan *, ? o [ (VALIDAR-EN-LOTE.md, «Lo que no se pudo medir o decidir», 3 y 12).
+- Restos desfasados que trabajo/limpieza-tests-ci no tocó … (LIMPIEZA-TESTS-CI.md, «Lo que no se pudo medir o decidir»; entera en HISTORIA, Technical Debt ACORTADA)
+- El lector de libros salta sin contar una fila con la fecha vacía, y el recuento declarado de medir_premisa_costes.py no la ve (PREPARACION-JULIO-2024.md).
+- HOLDOUT-EXPOSICIONES.md, ADR-0021 y ADR-0037 llevan cifras y fechas de días reservados que cualquier sesión lee, y la guardia no lo cubre (RECORTE-ESTADO-2026-12.md, orden de cierre).
+- `gastar_pregunta` no gasta una pregunta con el estado mal espaciado, partida en dos líneas o repetida: latente (KAPPA-UNA-PARTICION.md). Dueño: la rama de F26, antes de su primera pregunta.
+
+## Reglas vivas
+Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de los manifiestos, el LF y UTF-8, Decisions and Rationale y Known Issues: `docs/runbooks/DECISIONES-DE-PROCESO.md`, en sus secciones del mismo nombre.
+
+### Change Regimes (must be respected), lo que CLAUDE.md no dice
+- knowledge/cases/holdout/{1,2,3}/ → tres particiones reservadas; cada una se abre una sola vez. QUE CUENTA COMO ABRIRLA, quien lo autoriza y que se hace ante una exposicion: `knowledge/cases/holdout/README.md` (ADR-0021). No se lee desde ningun sitio salvo la puerta `botsito.cases.holdout`, que se niega sin `PREREGISTRO.md` relleno y sin autorizacion commiteada por particion; la guarda de `tests/conftest.py` vigila a cualquier llamante durante los tests, y `kit build` / `kit check` declaran las velas de dias reservados que leen, que no es abrir (ADR-0021, ADR-0033).
+
+### Things That Must Not Be Changed
+- Regimenes de cambio de knowledge/. · Pureza de domain/. · Parametros no se optimizan contra resultados.
+- La rentabilidad pre-registrada de ADR-0092, medida una vez sobre meses que el bot no ha visto, precede a todo lo que decida operaciones en vivo (F29, F30 y lo de F31-F32 que dependa de ellos), y la fidelidad sigue siendo la herramienta de construcción; la capa de plataforma de ADR-0082, que nunca decide una operación, puede ir antes.
+- La firma y el tipo de cuenta (FTMO 2-Step Swing, ADR-0026) no se cambian sin ADR: el tipo se elige EN LA COMPRA, Standard -> Swing no existe, y con Standard vuelve la restriccion de noticias entera (calendario, RN-028, `filtro_noticias`).
+
+## Completed Features
+Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
+— ninguna desde el Archivo 101 (2026-12-07).
+
+## Change Log
+Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
+— ninguna desde el Archivo 101 (2026-12-07).
+
+# Technical Debt REESCRITA · excepción declarada en trabajo/grabador-sin-bucle (2026-12-08)
+
+La línea de `PROJECT_STATE.md:159` se queda en «Technical Debt», reescrita, como EXCEPCIÓN declarada a
+«lo que se queda no se resume ni se reescribe» (`docs/state/README.md`). Es decisión del consultor
+(orden de cierre del 2026-12-08, PASO 2), con el precedente del cierre de trabajo/kappa-una-particion.
+El motivo: además de esos tres documentos, también llevan fechas de días reservados
+`src/botsito/corpus/libro.py` y varios tests (añadido del consultor del 2026-12-07, 20:00). Su texto
+viejo, literal:
+
+- HOLDOUT-EXPOSICIONES.md, ADR-0021 y ADR-0037 llevan cifras y fechas de días reservados que cualquier sesión lee, y la guardia no lo cubre (RECORTE-ESTADO-2026-12.md, orden de cierre).
+
+# Registro de cierre · `trabajo/grabador-sin-bucle` (2026-12-08)
+
+- **La orden de cierre** es del consultor, del 2026-12-08 (11:00 de Lima; pasada por su auditor
+  independiente):
+  - la dio Aleks en la conversación de la sesión, tras revisar `fc15008c` en `fix/grabador-sin-bucle`;
+  - se copió tal cual al final del encargo y en el informe (PASO 1b, `a4cf7d1d`);
+  - Aleks tecleó después `/cerrar-rama trabajo/grabador-sin-bucle`.
+
+  La rama tenía 7 commits sobre `main` (`83ac57f5`) al terminar el PASO 1b; con este, 8, los que la orden
+  espera. El cierre cae el mismo día que la fila de HOLDOUT del 2026-12-08, así que no hace falta otra.
+- **Tag**: `stable/F40h-grabador-sin-bucle`. Se comprobó que no existía, en local y en origin, al llegar
+  la orden (10:47) y otra vez antes del tag. El merge es
+  `git rev-parse "stable/F40h-grabador-sin-bucle^{commit}"`, y su sha queda en `Last Stable Commit`.
+- **Lo hecho** (carril «guardias y deuda»; GRABADOR-SIN-BUCLE.md): GrabarTicksFTMO 1.1 corrige el bucle
+  que el 2026-12-07 llenó el disco de la máquina, y el lector suma los ticks tarde de la 1.0 y la 1.1.
+  - **La fase 0** (`139ef803`):
+    - la 0.0: 11 afirmaciones, de ellas 5 CIERTAS, 6 con MATIZ y ninguna FALSA, y el mecanismo (M1
+      cierto, M2 y M3 con matiz);
+    - la 0.1, con la excepción de lectura de `D:`: el camino 2 en el control del 2026-12-04;
+    - el inventario;
+    - el auditor del encargo: 30 afirmaciones (19 CIERTAS, 0 FALSAS y 11 con MATIZ) y 14 herencias.
+
+    Sin parada, por las condiciones del encargo.
+  - **F1** (`a67828eb`, D1-D7 y D9): el fuente 1.1 y su contrato.
+    - El cursor avanza siempre, y las horas tienen estados explícitos.
+    - Una línea `ticks_tarde_` por hora, y la reverificación autónoma, que solo pisa con más ticks.
+    - Toda escritura comprobada, con tope de control y de disco, y una vuelta sin avance que duerme.
+    - El nombre del control sale de `TimeTradeServer`.
+    - Reglas del contrato con su mutación. Sobre el fuente de `main`, las reglas nuevas dan 31 líneas.
+  - **F2** (`234601cd`, D8): el lector suma `ticks_tarde_` de las dos versiones; el runbook y el README;
+    y el añadido del 2026-12-07 (20:00).
+  - **La entrega** (`2069be61`): los hallazgos del revisor (abajo), la tabla punto por punto, y la
+    comparación con `main` repetida, que da 34 líneas.
+  - **El PASO 1** (`fc15008c`), adelantado por el consultor: el registro de la instalación, la segunda
+    pasada del revisor y el log de compilación.
+  - **El PASO 1b** (`a4cf7d1d`): dos frases del runbook (m1 y m3) y la orden copiada.
+  - **Tests**: 2405 funciones (2400 en `main`). El último `make check` de la rama dio 4094 passed y 6
+    xfailed.
+- **CI de Linux**, por `fix/grabador-sin-bucle`. En los cuatro runs el único fallo es el aceptado,
+  `test_state_check_ok_on_real_repo`, por el nombre `fix/`:
+  - run 47965508903 sobre `234601cd`: «1 failed, 3988 passed, 103 skipped»;
+  - run 47972692005 sobre `2069be61`: «1 failed, 3996 passed, 103 skipped»;
+  - run 48031104462 sobre `fc15008c`, el PASO 1: «1 failed, 3996 passed, 103 skipped»;
+  - run 48103916686 sobre `a4cf7d1d`, el PASO 1b: «1 failed, 3996 passed, 103 skipped».
+
+  Este `chore(cierre)` no va a `fix/`: no toca la plataforma, y la CI que cuenta es la de `main`.
+- **El revisor**, en dos pasadas:
+  - **La primera**, sobre `234601cd`, se lanzó en paralelo con la CI, antes de la tabla punto por punto
+    (desviación aceptada).
+    - Eje (a): 0 bloquea, 1 importa (a1) y 0 menor.
+    - Eje (b): 0 bloquea, 4 importa (b1-b4) y 3 menor (b5-b7).
+    - En `2069be61`: a1, b1, b3, b5 y b6, arreglados; b2, documentado; b4, hecho; b7, en parte.
+  - **La segunda**, el 2026-12-08, sobre el fuente de `2069be61` y con el alcance del consultor:
+    0 bloquea, 0 importa y 3 menor.
+    - m2, la cifra del lunes del informe, se corrigió en `fc15008c`.
+    - m1 y m3, frases del runbook, entraron en el PASO 1b.
+- **La revisión del consultor**:
+  - antes de instalar, leyó entero el fuente 1.1 de `2069be61` y lo aprobó;
+  - adelantó el PASO 1;
+  - aprobó la rama sobre `fc15008c`.
+
+  Su auditor independiente repasó el fuente para la orden, sin hallazgos que bloqueen o importen.
+- **La instalación**, el 2026-12-08:
+  - Aleks compiló e instaló `2069be61` con el comando de «Para Aleks»: `Result: 0 errors, 0 warnings`,
+    con el log a las 03:47:59. El sha256 del fuente en la cabecera del log,
+    `bcd5c65cfcee685ff34db9c6dd008002b5a4deea2ca493ee848a22cc4387c3bb`, es el del fichero commiteado.
+  - El sha256 del `.ex5` instalado es
+    `7347f2138a0ad226e4fbd3202ac3da70a07a67be62b4cfbb02ad7fa33459d08b`.
+  - La 1.0 se quitó del gráfico EURUSD,M1, y su control quedó cerrado a las 03:47:44 de Lima.
+  - La 1.1 se relanzó a las 03:49:59 de Lima, sin ningún Alert.
+  - El EA de EURUSD,H1 no se tocó, y MetaTrader no se cerró.
+  - La primera noche, de las 03:49 a las 10:00 de Lima, cerró siete horas seguidas a su hora, y el
+    control pesaba 1 KB (relatado por el consultor, decisión 1).
+
+  El registro entero, con lo relatado y lo medido, está en GRABADOR-SIN-BUCLE.md, «La instalación de la 1.1».
+- **Decisión 2 de la orden**: la reverificación del lunes no se arregla aquí. Son 48 o 49 horas de fin de
+  semana con hasta tres intentos cada una; mientras dura, el bucle no pierde ticks ni cierra mal ninguna
+  hora. Lo que tarda está sin medir: 2 min 24 s de pausas del fuente, más la espera de 144 llamadas a
+  `CopyTicksRange`. Se verá en la primera apertura, el domingo 13 hacia las 17:00 de Lima. Va en la
+  línea de Technical Debt del grabador, con dueño.
+- **Decisión 3 de la orden**, desviaciones aceptadas:
+  - el borrador se probó en el árbol, porque la guardia negó hacerlo fuera;
+  - el revisor se lanzó antes de la tabla;
+  - los tres `time_msc` de la carpeta del incidente, que quedaron en el historial de `234601cd`, entran
+    con este merge en el de `main`. Son instantes de ticks de la demo de FTMO, sin precios ni login: no
+    es material del trader, y el historial no se reescribe.
+- **Decisión 4 de la orden**: la expresión del hook de arranque (`.claude/hooks/estado_sesion.py:29`)
+  distingue mayúsculas y casa con cualquier título, y leyó el título «(sin PARADA)» de la fase 0 como
+  una espera del consultor. No se toca aquí, porque `.claude/` está protegida: es para la próxima rama de
+  guardias.
+- **Decisión 5 de la orden**: que el control nuevo (`F17G_control_20261208_104959.csv`) diga
+  `version_script` 1.1 sigue SIN CONFIRMAR por lectura, porque el terminal lo tenía abierto en
+  exclusiva. Se confirma la próxima vez que el script se detenga, o en la rama de la lectura.
+- **Decisión 6 de la orden**, menores que se quedan como están:
+  - tras el tope del control tampoco se escriben `terminado` ni `sin_reverificar_`;
+  - un `.part` huérfano de una reverificación cortada se borra al relanzar, con una nota que para esa
+    hora no es cierta.
+- **El uso del plan**: no medido.
+- **Next Action**: no cambia.
+- **Hoja de ruta**: las tres líneas del punto 3 de «Para la orden de cierre» del informe, con el texto
+  propuesto y la fecha 2026-12-08:
+  - `:448`, el Estado de R4.7;
+  - `:796`, A.5;
+  - `:953`, la fila F:F17, que suma GRABADOR-SIN-BUCLE.md a sus informes.
+- **PROJECT_STATE, Technical Debt**:
+  - la línea de `:159` se reescribe (arriba, la excepción);
+  - entra la del grabador F17 1.1, con dueño: la rama de la lectura del grabador, antes de que venza la
+    prueba (hacia el 2026-12-17).
+
+  `PROJECT_STATE.md` queda en 24.592 bytes en este commit, por debajo de 25.000 (la orden preveía unos
+  24.580). Nada a Completed Features ni a Change Log.
+- **Commits de la rama** (8):
+  - `5e2083a2` la apertura (encargo, contrato, Archivo 102, informe y la fila de HOLDOUT del día);
+  - `139ef803` la fase 0;
+  - `a67828eb` F1, el grabador 1.1 y su contrato;
+  - `234601cd` F2, el lector, el runbook, el README y el añadido;
+  - `2069be61` la entrega, con los hallazgos del revisor;
+  - `fc15008c` el PASO 1, adelantado;
+  - `a4cf7d1d` el PASO 1b;
+  - y este, `chore(cierre)`: sale el contrato. Entran este registro, la Technical Debt REESCRITA, la
+    fila de ERRORES-RECURRENTES, la deuda del grabador y las tres líneas de la hoja de ruta.
+- **Filas de HOLDOUT-EXPOSICIONES de la rama**: seis. Ninguna lleva una fecha de día reservado, una
+  etiqueta ni un id de caso.
+  - Cinco son del 2026-12-07:
+    - 18:15, antes del primer `make check`: los `make check` del día, la exposición del auditor del
+      consultor (el punto 8 de «Decision» de ADR-0099) y la excepción de lectura de `D:`;
+    - 18:55, lo que leyeron la fase 0 y el auditor del encargo;
+    - 19:56, la comparación con `main` y lo que leen F1 y F2;
+    - 20:22, la exposición del diagnóstico sin rama del consultor (el añadido);
+    - 21:15, el revisor y la entrega, con los valores de b1.
+  - Una es del 2026-12-08, a las 03:56: el PASO 1, con el registro relatado, el log y la segunda pasada
+    del revisor. Cubre los `make check` del PASO 1b y del cierre, que leen lo mismo: el M1 de marzo y de
+    junio para calentar, por recuento.

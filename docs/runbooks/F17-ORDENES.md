@@ -3,7 +3,8 @@
 Para Aleks, en las pruebas gratuitas de FTMO que se activen después (otras ramas). Dos scripts de
 MetaTrader 5: **`tools/mql5/MedirOrdenesFTMO.mq5`** (versión 1.0) coloca órdenes stop en la DEMO y
 registra cada entrada stop, cada cierre por stop y cada cierre a mercado con los ticks del servidor;
-**`tools/mql5/GrabarTicksFTMO.mq5`** (versión 1.0) graba los ticks de EURUSD, una hora por fichero.
+**`tools/mql5/GrabarTicksFTMO.mq5`** (versión 1.1, desde `trabajo/grabador-sin-bucle`) graba los
+ticks de EURUSD, una hora por fichero.
 El repositorio los lee con el criterio escrito antes de cualquier llenado
 (`docs/plan/F17-ORDENES.yaml`): el deslizamiento por clase (ADR-0092 §4, ADR-0099 §5) y el spread
 de FTMO por hora. **No cambia nada de la estrategia ni de los parámetros**: `deslizamiento` sigue en
@@ -85,7 +86,21 @@ un día con un cierre anunciado por FTMO, ni el día hábil anterior**.
 - **no opera**: no llama a ninguna función de órdenes ni de posiciones; no necesita *Algo Trading*;
 - se niega fuera de DEMO; solo EURUSD;
 - graba en bucle, una hora del servidor por fichero, escrito primero en `.part` y renombrado al
-  cerrar la hora, así que un `.csv` está siempre entero.
+  cerrar la hora, así que un `.csv` está siempre entero;
+- desde la 1.1 (`docs/validation/GRABADOR-SIN-BUCLE.md`): si la hora del servidor pasa sin que llegue
+  un tick de la siguiente, y el grabador está al día (no se está poniendo al día tras una desconexión,
+  con lotes llenos), la **cierra por reloj** (nota `grabada, cerrada por reloj`). Los ticks de
+  una hora ya cerrada que lleguen después (por ejemplo, de golpe al reconectar) **se cuentan, en una
+  línea por hora**, y el grabador sigue. Cada hora cerrada por reloj, y cada hora que se salte sin
+  dejar `.csv`, se **reverifica una vez** contra el servidor: su `.csv` solo se rehace si el servidor
+  da más ticks de los que se escribieron en vivo;
+- **si algo falla, se para a la vista**: una escritura que no sale entera, una hora que no se puede
+  abrir, cerrar o renombrar, menos de 2.000 MB libres en el disco de `MQL5\Files`, el control con
+  20.000 líneas, o un lote de ticks en el que no puede avanzar. Sale una ventana **«GrabarTicksFTMO se
+  detiene: …»** con el motivo, el control lo apunta en `fallo` si aún puede escribir en él (con el tope
+  de 20.000 líneas ya no: el motivo queda solo en la ventana y en la pestaña Expertos) y el script sale
+  del gráfico. La hora en curso queda en `.part` y se rehace al relanzarlo; **díselo a la sesión antes de
+  relanzarlo**.
 
 Lo que no se sabe de MetaTrader se mide con lo que sale (ADR-0082 D7): en qué huso van las sesiones
 (la capa las da por servidor), si una petición rechazada entra en el historial, si a los 5 s el
@@ -106,6 +121,25 @@ repositorio (una línea `!`), sobre los ficheros commiteados (tienen que estar e
 
 El log tiene que decir **0 errors, 0 warnings** para los dos. El `.ex5` no entra en git.
 
+## Una versión nueva del grabador, con el grabador en marcha
+
+Por ejemplo, la 1.1. Con la rama que la trae sacada y sus ficheros commiteados, en este orden:
+
+1. **Quita el script del gráfico** (la cruz junto a su nombre, arriba a la derecha del gráfico). El EA,
+   si está en otro gráfico, no se toca. La hora en curso queda en `.part` y se rehace al relanzarlo.
+2. **Compila e instala solo el grabador**, desde la raíz del repositorio, con una línea `!`:
+
+       uv run python src/botsito/mql5bridge/compilar.py herramienta --repo . --metaeditor "<ruta de MetaEditor64.exe>" --salida docs/validation/anexos/GRABADOR-SIN-BUCLE --instalar "<carpeta de datos del terminal>" tools/mql5/GrabarTicksFTMO.mq5
+
+   `compilar.py herramienta` no cierra el terminal. El log
+   (`docs/validation/anexos/GRABADOR-SIN-BUCLE/GrabarTicksFTMO.log`) tiene que decir **0 errors, 0
+   warnings**, y su cabecera `# fuente: … sha256 <sha>` ser el `sha256sum` del fuente commiteado.
+   `compilar.py` instala aunque haya avisos (y entonces sale con 1): se lee el log, no solo cómo sale.
+3. **Relánzalo**: arrastra **GrabarTicksFTMO** al gráfico de EURUSD, como siempre. Rehace del servidor
+   desde la hora siguiente al último `.csv` entero.
+4. **Comprueba el control nuevo** (el `F17G_control_<AAAAMMDD_HHMMSS>.csv` más reciente de
+   **MQL5 → Files**): su segunda línea dice la versión nueva, `"version_script","1.1",""`.
+
 ## Cada vez: el grabador
 
 1. Un gráfico de EURUSD. **Ver → Navegador → Scripts → Botsito**, arrastra **GrabarTicksFTMO**.
@@ -124,6 +158,34 @@ El log tiene que decir **0 errors, 0 warnings** para los dos. El `.ex5` no entra
 4. La primera vez empieza al inicio de la hora en que lo lanzas, nunca antes.
 5. El control apunta el número de la cuenta (`login`) para saber de qué prueba es cada grabación;
    **ese número no se copia al repositorio** (ni al manifiesto ni a ningún informe): es público.
+6. **Las líneas del control de la 1.1**, además de las de la 1.0: `ticks_tarde_<AAAA-MM-DD_HH>` (los
+   ticks que llegaron con su hora ya cerrada: cuántos, y el primero y el último),
+   `reverificada_<AAAA-MM-DD_HH>` (cuántos ticks dio el servidor al reverificar la hora, cuántos se
+   escribieron en vivo y si el `.csv` se pisó), `sin_reverificar_<AAAA-MM-DD_HH>` (las que quedaban
+   al pararlo), `disco_libre_mb` (al arrancar) y `fallo` (por qué se paró). La 1.0 escribía en su
+   lugar una línea `tick_tarde` por tick. Un lunes salen unas 48 `reverificada_` del fin de semana,
+   con 0 ticks: es lo normal. Tras una reconexión, alguna hora puede traer `ticks_tarde_` y su
+   `reverificada_` con `pisada`: también es lo esperado (el terminal tardó en tener esos ticks).
+7. **Una hora con `sin_reverificar_`, o con `NO SE PUDO PISAR` en su `reverificada_`, se queda con su
+   `.csv` de en vivo, que puede estar incompleto**, y el relanzado no la rehace (empieza en la hora
+   siguiente al último `.csv`). No la borres ni la muevas: **díselo a la sesión**, que la anota para la
+   rama de la lectura (se lee como posiblemente incompleta, o se reverifica contra el servidor).
+
+## Cada vez: comprobar el grabador, una vez al día
+
+- **El control del arranque en curso no pasa de 1 MB.** Un relanzado de 72 h escribe unas 375 líneas y
+  una semana normal del orden de 300 (unos 25 KB): **un control de más de 1 MB es una alarma**. Si
+  pasa, quita el script del gráfico y díselo a la sesión, sin borrar nada.
+- **La última hora cerrada tiene su `.csv`** (`F17G_<AAAA-MM-DD>_<HH>.csv` de la hora anterior del
+  servidor) y no ha salido ninguna ventana de Alert.
+- **Ninguna línea `sin_reverificar_` ni `NO SE PUDO PISAR`** en los controles del día (punto 7 de «Cada
+  vez: el grabador»); si sale alguna, díselo a la sesión con la hora que nombra.
+- **Cada control de una ejecución ya terminada acaba en `terminado`**. Si no acaba así, o el terminal
+  cortó el script antes de cerrarlo, o el control llegó a su tope de líneas, o ya no se pudo escribir en
+  él; las horas que tuviera pendientes de reverificar pueden no estar anotadas: díselo a la sesión.
+- **El equipo no se suspende nunca** mientras graba (la suspensión, en «Nunca», como quedó el
+  2026-12-07): al despertar, el terminal recibe de golpe los ticks atrasados, y con la 1.0 eso llenó el
+  disco el 2026-12-07 (`docs/validation/GRABADOR-SIN-BUCLE.md`).
 
 ## Cada vez: la medida
 
@@ -158,5 +220,7 @@ todas las pruebas: los tamaños (100 por clase en «uno», 30 en «bot») solo s
 una carpeta sola saldrá «insuficiente». El lector las junta y busca los ticks de cada llenado junto a
 su CSV. La medida da por clase y estrato n, mediana, percentil 90, máximo, `sin_tick`, `al_colocar`, fuera
 de ventana y `bot_reducido`, y el veredicto de D3; el grabador, el spread de FTMO por hora de la
-ventana. Imprimen puntos y recuentos; ningún precio. Lo que el número no dice: que la prueba
+ventana. Imprimen puntos y recuentos; ningún precio. El lector suma los ticks tarde de las dos
+versiones del grabador: uno por línea `tick_tarde` (1.0) y el valor de cada `ticks_tarde_<hora>`
+(1.1); las `reverificada_` todavía no las cuenta. Lo que el número no dice: que la prueba
 gratuita ejecute como el Challenge y la cuenta real (P4-08).
