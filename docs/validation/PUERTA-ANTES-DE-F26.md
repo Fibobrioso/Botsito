@@ -125,7 +125,7 @@ esto, y no se listan:
 |---|---|
 | `gastar_pregunta` | `PROJECT_STATE.md` 1, ADR-0033 3, `knowledge/cases/fidelidad/README.md` 1, `KAPPA-UNA-PARTICION.md` 34, `PUERTA-POR-PREGUNTA.md` 3, `PREREGISTRO-INVENTARIO.md` 1, `HOLDOUT-EXPOSICIONES.md` 1, `docs/state/HISTORIA.md` 5, `docs/HANDOFF.md` 1, el encargo de `trabajo/kappa-una-particion` 8, `docs/runbooks/ERRORES-RECURRENTES.md` 1 (protegida) |
 | `leer_fichero` (incluye su fallback) | `PROJECT_STATE.md` 1, ADR-0033 1, ADR-0041 2, ADR-0096 1, `KAPPA-UNA-PARTICION.md` 16, `PUERTA-POR-PREGUNTA.md` 4, `PREREGISTRO-INVENTARIO.md` 5, `docs/state/HISTORIA.md` 106, `docs/HANDOFF.md` 3, `docs/runbooks/ERRORES-RECURRENTES.md` 1 (protegida), y 1 o 2 en otros doce informes, encargos y anexos cerrados |
-| el kappa de una ronda («una sola ronda», «solo en una ronda») | `docs/runbooks/ERRORES-RECURRENTES.md` 1 (protegida); ningún otro documento fuera de esta rama. `KAPPA-UNA-PARTICION.md` lo describe con otras palabras (:488-505, :519-520) |
+| el kappa de una ronda («una sola ronda», «solo en una ronda») | `docs/runbooks/ERRORES-RECURRENTES.md` 1 (protegida); ningún otro documento fuera de esta rama. `KAPPA-UNA-PARTICION.md` lo describe con otras palabras (en `main`, :488-505 y :519-520; F3 le inserta recuadros y desplaza esas líneas) |
 
 Lo que estos documentos dicen y esta rama deja desfasado:
 
@@ -435,6 +435,66 @@ son ILEGIBLES: si se leyeran, el error sería otro.
   difiere, como dijo el auditor), no a mano. Los tests de hoy no se tocan.
 - **Comprobaciones.** Los cuatro ficheros del contrato dan 241 casos en verde. `PROJECT_STATE.md`
   pasa de 2410 a 2413 funciones de test.
+
+## F3 · `leer_fichero`, la enmienda de ADR-0033 y los recuadros (D6, D7, D8)
+
+**D6** (`src/botsito/cases/holdout.py`, `leer_fichero`). Si la ruta resuelta no está dentro de una
+partición de `CARPETAS_RESERVADAS`, se niega con `HoldoutCerradoError` sin llamar a `abrir`. Son la
+carpeta misma, una carpeta desconocida y un fichero suelto en la raíz, el `README.md` de la raíz
+incluido. El mensaje no repite la ruta: «lo que no esta dentro de ninguna particion conocida de
+knowledge/cases/holdout (1/, 2/, 3/) no lo abre ninguna autorizacion…».
+
+De una partición conocida, el `README.md` es libre. Lo demás pasa por la comprobación de retirados
+y después por `abrir`, con `CARPETAS_RESERVADAS[resto[0]]`: `RESERVADAS[0]` ya no se usa. No se
+mira si el fichero existe. El docstring dice lo que hace ahora y lo que hacía hasta esta rama.
+
+**D7** (`docs/adr/0033-la-guarda-y-la-puerta-del-holdout.md`). La enmienda nueva, «Enmienda del
+2026-12-08 (trabajo/puerta-antes-de-f26): la puerta, sin sus tres huecos, antes de la primera
+pregunta», va después de la del 2026-12-07 y antes de «## Fecha / fase». Recoge:
+- (1) lo que cierran D2 y D3, y que sustituye a la frase final de la enmienda del 2026-12-07;
+- (2) lo que cambian D4 y D5;
+- (3) que D6 sustituye a la letra del punto 7 de la del 2026-09-21, el `README.md` de la raíz
+  incluido;
+- los dueños, donde dice que la viñeta de ADR-0096 «Impacto» no da dueño y no se edita;
+- «Lo que esta enmienda NO cierra», uno por uno:
+  - un id repetido que no es el citado;
+  - una etiqueta mal formada de la partición abierta;
+  - que una línea mal escrita se pueda commitear;
+  - lo que el README de la raíz dice de sí mismo, que no se leyó.
+
+El cuerpo anterior no se edita (`git diff --numstat` de ADR-0033: 73 líneas añadidas y 0 quitadas),
+y `## Estado` sigue siendo `ACTIVE`.
+
+**D8** (`knowledge/cases/fidelidad/README.md`). El recuadro de las líneas 51-56 pasa a citar las
+tres enmiendas, el id no repetido, `gastar_pregunta` y el kappa que comprueba antes de gastar. Ya no
+dice «Queda una deuda con dueño». El commit lleva `Fuente: ADR-0033`.
+
+**`KAPPA-UNA-PARTICION.md`.** Cinco recuadros de corrección, solo insertados: `git diff --numstat`
+da 48 líneas añadidas y 0 quitadas. Los metió un guion que comprueba antes cada línea de anclaje,
+ensayado sobre una copia en la carpeta de trabajo y con la raíz por argumento.
+- Uno al principio, con lo que se cierra y las tres frases de dueños que dejan de ser ciertas.
+- Uno junto a las viñetas «Leída y no gastada» y «Con un id repetido».
+- Uno junto a la del fallback de `leer_fichero`.
+- Uno junto a la de la ronda única.
+- Uno tras la deuda propuesta en «Para la orden de cierre».
+
+Los recuadros citan secciones y frases, no números de línea, porque insertarlos desplaza las
+líneas. Sobre las citas viejas de `holdout.py:331` y `:395`, medido con `git show`: la `:331` era
+la del `main` de antes de F40g (3da70faf), y en el tag F40g la línea es la `:403`.
+
+Tests nuevos (3 funciones y 9 casos):
+
+| Test | Qué afirma | Con el código de `main` |
+|---|---|---|
+| `test_lo_que_no_es_de_una_particion_conocida_no_lo_abre_la_autorizacion_de_holdout_1` (5: `4/caso.yaml`, `fidelidad-1/caso.yaml`, `01/caso.yaml`, `suelto.yaml`, `README.md`) | con P1 de `holdout-1` y su autorización válidas, se niega con «ninguna particion conocida» y `abrir` no se llama | los lee (DID NOT RAISE) |
+| `test_la_carpeta_del_holdout_misma_se_niega_con_el_error_de_la_puerta` (3: la carpeta, `…/.` y `…/2/..`) | `HoldoutCerradoError` «ninguna particion conocida» | `IndexError` en `holdout.py:403` |
+| `test_solo_son_libres_los_readme_de_cada_particion_y_un_retirado_sigue_negado` | sin autorización: el README de la raíz se niega sin `abrir`; los de `1/`, `2/` y `3/` se leen; un retirado de `2/` se niega con «no se abre nunca» antes de `abrir`; `3/otro.yaml` va a `abrir` con `holdout-3` | el README de la raíz se juzga con `holdout-1` («no se abre holdout-1 (P1)») |
+
+- **El test del repo real (62-69) sigue en verde.** `2/<caso>.yaml` se niega con «holdout-2»,
+  `1/README.md` es libre y `kit/config.yaml` da `ValueError`. Va dentro del tramo 39-119, que no se
+  edita: las huellas sha256 son las de `main`.
+- **Comprobaciones.** Los cuatro ficheros del contrato dan 250 casos en verde (12 + 42 + 190 + 6).
+  `PROJECT_STATE.md` pasa de 2413 a 2416 funciones de test.
 
 ## Estado
 

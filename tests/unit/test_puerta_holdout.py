@@ -1060,3 +1060,113 @@ def test_kappa_un_fallo_despues_de_gastar_dice_que_la_pregunta_ya_se_gasto(
     assert _estado_p1(repo) == "GASTADA"
     mensaje = str(exc.value)
     assert "YA SE GASTO" in mensaje and "se commitea tal cual" in mensaje, mensaje
+
+
+# ---------------------------------------------------------------------------------------------
+# `leer_fichero` NIEGA SIN `abrir` LO QUE NO ES DE UNA PARTICION CONOCIDA (rama
+# `trabajo/puerta-antes-de-f26`, D6). Con el codigo de `main`, una carpeta desconocida, un fichero
+# suelto en la raiz del holdout y su README.md se juzgaban con la autorizacion de `RESERVADAS[0]`
+# -holdout-1, por el orden de una tupla-, y la carpeta misma salia por un IndexError
+# (PUERTA-ANTES-DE-F26.md, 0.0.6).
+# ---------------------------------------------------------------------------------------------
+
+
+def _firmado_holdout_1(raiz: Path) -> Path:
+    """Pregunta P1 de `holdout-1` y su autorizacion, validas y commiteadas."""
+    preregistro = RELLENO.replace("particion: holdout-2", "particion: holdout-1")
+    repo = _repo(raiz, preregistro, None)
+    (repo / "docs" / "validation" / "AUTORIZACION-holdout-1.md").write_text(
+        BUENA.replace("holdout-2", "holdout-1").replace(blob_de(RELLENO), blob_de(preregistro)),
+        encoding="utf-8",
+    )
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", "autoriza holdout-1")
+    assert motivos_de_cierre(repo, "holdout-1") == []
+    return repo
+
+
+def _apuntar_abrir(monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    """`abrir` de verdad, apuntando con que particion se llama (`leer_fichero` la busca en el
+    modulo en cada llamada)."""
+    from botsito.cases import holdout
+
+    llamadas: list[str] = []
+    abrir_de_verdad = holdout.abrir
+
+    def abrir_y_apuntar(repo_: Path, particion: str, pregunta: str) -> None:
+        llamadas.append(particion)
+        abrir_de_verdad(repo_, particion, pregunta)
+
+    monkeypatch.setattr(holdout, "abrir", abrir_y_apuntar)
+    return llamadas
+
+
+@pytest.mark.parametrize(
+    "dentro", ["4/caso.yaml", "fidelidad-1/caso.yaml", "01/caso.yaml", "suelto.yaml", "README.md"]
+)
+def test_lo_que_no_es_de_una_particion_conocida_no_lo_abre_la_autorizacion_de_holdout_1(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, dentro: str
+) -> None:
+    """D6: con la pregunta y la autorizacion de `holdout-1` validas, una carpeta desconocida, un
+    fichero suelto en la raiz y el README.md de la raiz se niegan SIN pasar por `abrir`: no los
+    abre ninguna autorizacion. En `main` los leia."""
+    repo = _firmado_holdout_1(tmp_path)
+    fichero = repo / "knowledge" / "cases" / "holdout" / dentro
+    fichero.parent.mkdir(parents=True, exist_ok=True)
+    fichero.write_text("valor: SECRETO\n", encoding="utf-8")
+    llamadas = _apuntar_abrir(monkeypatch)
+    with pytest.raises(HoldoutCerradoError, match="ninguna particion conocida"):
+        leer_fichero(repo, f"knowledge/cases/holdout/{dentro}", "P1")
+    assert llamadas == []
+
+
+@pytest.mark.parametrize(
+    "ruta", ["knowledge/cases/holdout", "knowledge/cases/holdout/.", "knowledge/cases/holdout/2/.."]
+)
+def test_la_carpeta_del_holdout_misma_se_niega_con_el_error_de_la_puerta(
+    tmp_path: Path, ruta: str
+) -> None:
+    """D6: la ruta de la propia carpeta del holdout se niega con `HoldoutCerradoError`, que los
+    llamadores tratan. En `main`, con `resto` vacio, salia por un IndexError."""
+    repo = _repo(tmp_path, RELLENO, BUENA)
+    (repo / "knowledge" / "cases" / "holdout" / "2").mkdir(parents=True)
+    with pytest.raises(HoldoutCerradoError, match="ninguna particion conocida"):
+        leer_fichero(repo, ruta, "P1")
+
+
+def test_solo_son_libres_los_readme_de_cada_particion_y_un_retirado_sigue_negado(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """D6: sin ninguna autorizacion, el README.md de cada particion se lee sin `abrir`, y el de la
+    raiz del holdout se niega sin `abrir` (en `main` se juzgaba con la autorizacion de holdout-1).
+    Y lo de una particion conocida sigue yendo a `abrir` con SU particion, despues de los
+    retirados: un retirado se niega antes de `abrir`. Lo de los README de cada particion y lo del
+    retirado ya era asi en `main`; lo que falla alli es el README de la raiz."""
+    repo = _repo(tmp_path, RELLENO, None)
+    guardado = repo / "knowledge" / "cases" / "holdout"
+    for particion in ("1", "2", "3"):
+        (guardado / particion).mkdir(parents=True)
+        (guardado / particion / "README.md").write_text(f"# {particion}\n", encoding="utf-8")
+    (guardado / "README.md").write_text("# raiz\n", encoding="utf-8")
+    (guardado / "2" / "caso-retirado.yaml").write_text("valor: SECRETO\n", encoding="utf-8")
+    (repo / FICHERO_RETIRADOS).parent.mkdir(parents=True, exist_ok=True)
+    (repo / FICHERO_RETIRADOS).write_text(
+        f'retirados:\n  "{huella_de_caso("caso-retirado")}":\n    motivo: expuesto\n'
+        "    exposicion: HOLDOUT-EXPOSICIONES, la entrada del dia\n    adr: ADR-0099\n"
+        "    retirado_el: '2026-10-01'\n",
+        encoding="utf-8",
+    )
+    llamadas = _apuntar_abrir(monkeypatch)
+    with pytest.raises(HoldoutCerradoError, match="ninguna particion conocida"):
+        leer_fichero(repo, "knowledge/cases/holdout/README.md", "P1")
+    for particion in ("1", "2", "3"):
+        assert leer_fichero(repo, f"knowledge/cases/holdout/{particion}/README.md") == (
+            f"# {particion}\n"
+        )
+    with pytest.raises(HoldoutCerradoError, match="no se abre nunca"):
+        leer_fichero(repo, "knowledge/cases/holdout/2/caso-retirado.yaml", "P1")
+    assert llamadas == []
+    # y lo demas de una particion conocida va a `abrir` con SU particion, no con holdout-1
+    with pytest.raises(HoldoutCerradoError, match="no se abre holdout-3"):
+        leer_fichero(repo, "knowledge/cases/holdout/3/otro.yaml", "P1")
+    assert llamadas == ["holdout-3"]

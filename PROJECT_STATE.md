@@ -16,7 +16,7 @@ trabajo/puerta-antes-de-f26, EN CURSO: la puerta del holdout sin sus tres huecos
 9ebdc0fa · merge trabajo/grabador-sin-bucle: GrabarTicksFTMO 1.1, sin el bucle que llenó el disco el 2026-12-07, y el lector que suma los ticks tarde de la 1.0 y la 1.1 · tag stable/F40h-grabador-sin-bucle
 
 ## Tests Currently Passing
-2413 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2416 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 

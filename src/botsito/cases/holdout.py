@@ -437,9 +437,14 @@ def leer_fichero(repo: Path, ruta: str, pregunta: str = "") -> str:
     buscando `".."` por subcadena -eso es jugar al gato y al raton con la sintaxis-: se resuelve
     la ruta y se decide sobre lo resuelto.
 
-    Y NIEGA POR DEFECTO dentro del directorio guardado: todo lo que no sea exactamente el
-    `README.md` de una particion conocida pasa por `abrir`, incluidas las subcarpetas que no
-    existen -una `4/` que aparezca manana cae del lado seguro- y los ficheros sueltos en la raiz.
+    Y NIEGA POR DEFECTO dentro del directorio guardado. Lo que no es de una particion conocida
+    (`CARPETAS_RESERVADAS`) -una carpeta desconocida, una `4/` que aparezca manana, un fichero
+    suelto en la raiz, el `README.md` de la raiz o la carpeta misma- se niega SIN pasar por
+    `abrir`: no lo abre ninguna autorizacion (rama `trabajo/puerta-antes-de-f26`, D6). Hasta esa
+    rama lo juzgaba la autorizacion de `RESERVADAS[0]` -holdout-1, por el orden de una tupla-, y la
+    carpeta misma salia por un IndexError. De una particion conocida, el `README.md` es libre y
+    todo lo demas pasa por `abrir` con SU particion, despues de comprobar que no es un retirado. No
+    se mira antes si el fichero existe: con la puerta cerrada, eso diria que nombres hay dentro.
     """
     raiz = repo.resolve()
     destino = (repo / ruta).resolve()
@@ -448,10 +453,18 @@ def leer_fichero(repo: Path, ruta: str, pregunta: str = "") -> str:
         resto = destino.relative_to(base).parts
     except ValueError:
         raise ValueError(f"{ruta} no esta en {DIRECTORIO_HOLDOUT}") from None
-    if resto[1:] != ("README.md",) or resto[0] not in CARPETAS_RESERVADAS:
+    if not resto or resto[0] not in CARPETAS_RESERVADAS:
+        raise HoldoutCerradoError(
+            f"lo que no esta dentro de ninguna particion conocida de {DIRECTORIO_HOLDOUT} "
+            f"({', '.join(f'{c}/' for c in CARPETAS_RESERVADAS)}) no lo abre ninguna "
+            f"autorizacion: una carpeta desconocida, un fichero suelto en su raiz (README.md "
+            f"incluido) o la carpeta misma. Una particion nueva entra en CARPETAS_RESERVADAS en "
+            f"su rama, con su ADR"
+        )
+    if resto[1:] != ("README.md",):
         if huella_de_caso(destino.stem) in cargar_retirados(repo):
             raise HoldoutCerradoError(_NUNCA_SE_ABRE)
-        abrir(repo, CARPETAS_RESERVADAS.get(resto[0], RESERVADAS[0]), pregunta)
+        abrir(repo, CARPETAS_RESERVADAS[resto[0]], pregunta)
     return destino.read_text(encoding="utf-8")
 
 

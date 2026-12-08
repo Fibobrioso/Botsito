@@ -257,6 +257,79 @@ enmienda del 2026-09-21 daba por cerrado, sigue abierto en esos casos. Hoy es la
 pre-registro no declara ninguna pregunta; lo arregla la rama del comando de F26 antes de añadir la
 primera.
 
+## Enmienda del 2026-12-08 (trabajo/puerta-antes-de-f26): la puerta, sin sus tres huecos, antes de la primera pregunta
+
+Tres huecos de la puerta se cierran antes de que `PREREGISTRO.md` declare su primera pregunta
+(decisiones D1 a D8 del consultor del 2026-12-08; lo medido, en `PUERTA-ANTES-DE-F26.md`).
+
+**(1) «Leída y no gastada», cerrado (D2 y D3).** Lo cierran dos cambios:
+- `gastar_pregunta` decide con el MISMO lector que la puerta. Prepara el texto nuevo y lo lee con
+  `preguntas_del_preregistro`. Si la pregunta no queda GASTADA, lanza `HoldoutCerradoError` SIN
+  escribir, y el fichero queda byte a byte igual. Después de escribir relee con el mismo lector, y
+  si no se lee GASTADA lanza sin deshacer nada, porque restaurar el fichero reabriría la pregunta.
+  Un fallo de E/S al escribir sale como el mismo error. Las líneas mal escritas no se arreglan: se
+  niega, y se corrigen a mano, lo que cambia el blob y pide una autorización nueva.
+- `motivos_de_cierre` cierra la puerta si el id que cita la autorización aparece más de una vez en
+  el pre-registro commiteado. Se cuenta con `_PREGUNTA.finditer` sobre el fichero entero, así que
+  cuentan también las formas partidas.
+
+Medido sobre el código anterior: doce familias de línea que la puerta leía ABIERTAS y
+`gastar_pregunta` no gastaba. Son el estado sin blanco, con dos, con un tabulador, con un espacio
+duro o con otro blanco Unicode; la línea partida tras el id o en otros puntos, también por un
+separador invisible o un `\r` suelto; el id repetido, GASTADA y después ABIERTA, o ABIERTA dos
+veces; y el literal más adelante en la línea. Todas en LF, CRLF y BOM.
+
+Esto sustituye a la frase final de la enmienda del 2026-12-07, que daba el arreglo a «la rama del
+comando de F26 antes de añadir la primera»: queda hecho antes de que exista la primera pregunta.
+
+**(2) Kappa comprueba antes de gastar (D4 y D5).** Con `--incluir-holdout`, `kappa_entre_sesiones`
+comprueba ANTES de abrir y de gastar todo lo que se sabe sin leer ningún valor reservado, en este
+orden:
+- el nombre de las dos rondas;
+- `vistos.yaml`;
+- que la partición abierta tenga etiqueta;
+- que sus casos con etiqueta sean los mismos en las dos rondas y sin duplicados, contados y nunca
+  nombrados, porque nombrarlos antes de abrir escribiría un día reservado;
+- que la parte de desarrollo se lea y case, con todos los reservados excluidos.
+
+Si algo falla, el error dice que la pregunta ni se abre ni se gasta. Consecuencia aceptada: un error
+de datos se anuncia antes que una puerta cerrada. El mensaje de la partición sin etiqueta dice «en
+ninguna de las dos rondas». Tras gastar, todo error dice que la pregunta YA se gastó y que el
+pre-registro se commitea tal cual, y ningún error anterior a escribir lo dice. El orden comprobar →
+gastar → leer no cambia.
+
+**(3) Lo que no es de una partición conocida no se abre (D6).** El punto 7 de la enmienda del
+2026-09-21 decía que todo lo que no sea el `README.md` de una partición conocida «pasa por `abrir`,
+incluida una `4/` que aparezca mañana». En la práctica, `abrir` recibía `RESERVADAS[0]`: lo
+desconocido lo juzgaba la autorización de `holdout-1`, y la carpeta misma daba `IndexError`.
+
+Ahora `leer_fichero` niega con `HoldoutCerradoError`, SIN llamar a `abrir`, todo lo que no esté
+dentro de una partición de `CARPETAS_RESERVADAS`: una carpeta desconocida, un fichero suelto en la
+raíz (el `README.md` de la raíz incluido) y la carpeta misma. Lo que no es de una partición
+conocida no lo abre ninguna autorización; una partición nueva entra en `CARPETAS_RESERVADAS` en su
+rama, con su ADR. Los `README.md` de cada partición siguen libres. Lo demás de una partición
+conocida pasa por `abrir` con SU partición, después de comprobar que no es un retirado (ADR-0041).
+
+Esto sustituye a la letra del punto 7, cuyo cuerpo no se edita.
+
+**Dueños.** Los arreglos (1) y (3) eran deudas de `PROJECT_STATE.md` con dueño «la rama de F26», y
+los hace esta rama (D1). La viñeta «Pendiente con dueño» de ADR-0096 («Impacto») es la lista de lo
+pendiente al cerrar esa rama, y no da dueño a ninguno: no se edita.
+
+**Lo que esta enmienda NO cierra, y queda dicho:**
+
+- **Un id repetido que no es el citado.** Un duplicado de OTRA pregunta no cierra la partición de
+  la citada: el motivo de (1) es solo del id que cita la autorización
+  (`test_el_id_repetido_cierra_solo_su_pregunta`).
+- **Una etiqueta mal formada de la partición abierta.** Solo se sabe leyéndola, así que falla
+  después de gastar, y el error lo dice
+  (`test_kappa_un_fallo_despues_de_gastar_dice_que_la_pregunta_ya_se_gasto`).
+- **Una línea de pregunta mal escrita se puede commitear.** Nada la rechaza al escribirla: la puerta
+  la lee ABIERTA, y lo que cambia es que `gastar_pregunta` niega antes de leer nada. La primera
+  línea la escribe la rama del comando de F26 (ADR-0096 §5).
+- **Lo que el `README.md` de la raíz del holdout dice de sí mismo** no se leyó: está protegido. Con
+  (3) queda negado sin `abrir`.
+
 ## Fecha / fase
 
 2026-09-17, rama `trabajo/guarda-de-holdout` (revisión de diseño con dos agentes antes de programar).
