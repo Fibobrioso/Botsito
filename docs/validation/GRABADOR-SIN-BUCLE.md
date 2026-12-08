@@ -249,6 +249,127 @@ desde la fase 0 y con su porqué en «Desviaciones» al terminar:
   fallar, si FILE_WRITE trunca, y si FileOpen falla con el fichero abierto por otra instancia: la
   documentación no lo dice, y la rama no ejecuta MetaTrader.
 
+## F1 · El script y su contrato
+
+`tools/mql5/GrabarTicksFTMO.mq5` pasa a la 1.1 (de 337 a 662 líneas) y
+`tests/contract/test_grabar_ticks_ftmo.py` gana `problemas_11` (las reglas de D1 a D7, y una de D9) y
+33 mutaciones nuevas. Las reglas y las 18 entradas de `main` (17 mutaciones y un control) **no cambian**: el diff
+del test contra `main` solo añade líneas (más el import de `compacto`, de `test_capa_mt5.py`). Los 16
+literales que el test exige una vez siguen una vez cada uno.
+
+### Lo que cambia en el fuente, por decisión
+
+| Decisión | En el fuente |
+|---|---|
+| D1 | `ProcesarTick(const MqlTick &t)`: lo PRIMERO es el avance del cursor (`g_ultimo`/`g_repetidos`), sin condición; después decide si el tick va a su hora o es tarde. `Escribir` ya no toca el cursor: solo escribe y cuenta. El bucle pasa a `ProcesarTick` cada tick que supera sus dos filtros (los del mismo milisegundo ya procesados y los anteriores al cursor) y cuenta `procesados`. El literal `g_ultimo = (long)ahora * 1000;` sigue en `OnStart` |
+| D2 | `enum EstadoDeLaHora` con `HORA_NINGUNA`, `HORA_ABIERTA`, `HORA_CERRADA`, `HORA_CERRADA_POR_RELOJ` y `HORA_SIN_ABRIR`, en `g_estado`. Un tick es tarde si su hora es anterior a `g_hora` o es `g_hora` con `HORA_CERRADA_POR_RELOJ`; ya no se deduce de `g_part == INVALID_HANDLE`. `AbrirHora` deja `HORA_SIN_ABRIR` antes de abrir y `HORA_ABIERTA` solo si abrió y escribió la cabecera; `CerrarHora(por_reloj)` deja `HORA_CERRADA_POR_RELOJ` o `HORA_CERRADA` |
+| D3 | `ProcesarTick` solo CUENTA los tarde (`g_tarde_hora`, `g_tarde_n`, primero y último); `AnotarTarde` escribe UNA línea `ticks_tarde_<AAAA-MM-DD_HH>` con cuántos en `valor` y `primero <msc>, ultimo <msc>` en `nota`, cuando el cursor sale de esa hora y al terminar. `Control(` no aparece en `ProcesarTick`, `Escribir` ni `Linea` |
+| D4 | `Reverificar(hora, vivos)`, autónoma: su `MqlTick ticks[]`, su handle `h`, su `.part` y su `FileMove(nombre + ".part", 0, nombre + ".csv", FILE_REWRITE)`; no toca `g_part`, `g_hora` ni `g_en_hora`, ni llama a `AbrirHora`, `Escribir` o `CerrarHora`. Pide la hora entera (`PedirHora`, la misma `CopyTicksRange` con `INTENTOS` de `RehacerHora`) y solo pisa si el servidor da MÁS ticks que los escritos en vivo; siempre deja `reverificada_<AAAA-MM-DD_HH>` con `n` en `valor` y `en vivo K, error E, intentos I` y `pisada`, `no se pisa` o `NO SE PUDO PISAR: …` en `nota`. Sin claves `rehecha_` ni las palabras HUECO o mercado_cerrado. Quedan pendientes (`g_pend_hora[]`, `g_pend_vivos[]`): cada hora cerrada por reloj (con sus ticks en vivo) y cada hora que el cursor salta sin `.csv` (`Saltadas`, con 0). `ReverificarPendientes`, al final de cada vuelta, reverifica las que el cursor ya dejó atrás (`g_pend_hora[0] < cursor`), sacando cada una de la lista ANTES de reverificarla: una vez cada hora, salga bien o no. Al terminar, las que queden salen como `sin_reverificar_<hora>`. FILE_REWRITE: la documentación de `FileMove` (0.0, la tabla de MQL5), sin `FileDelete` delante (decisión menor 1) |
+| D5a | `EscribirTexto(handle, texto, vaciar)`: el ÚNICO `FileWriteString` del fuente; `true` solo si los bytes escritos son `StringLen(texto)` (con `FILE_ANSI`, uno por carácter) y `GetLastError()` es 0 tras el `FileFlush` opcional |
+| D5b | `Fallar(motivo)` guarda el primer fallo en `g_fallo` y devuelve `false`. `AbrirHora`, `Escribir`, `CerrarHora`, `ProcesarTick`, `RehacerHora`, `Reverificar`, `ReverificarPendientes`, `Saltadas`, `Pendiente`, `QuitarPendiente` y `EscribirTexto` devuelven `bool`, y todos sus llamadores lo miran. El bucle sigue siendo `while(!IsStopped())` (literal) y hace `break` en cada fallo y al empezar cada vuelta si `g_fallo` no está vacío; al salir, `Alert("GrabarTicksFTMO se detiene: ", g_fallo)`, `Print` y la línea `fallo` del control. `FileClose` y `FileFlush` son `void`: se miran con `ResetLastError` y `GetLastError` (decisión menor 4) |
+| D5c | `#define MAX_LINEAS_CONTROL 20000`; `Control` no escribe la línea 20.001: falla, y el bucle termina |
+| D5d | `#define MIN_DISCO_MB   2000`; `DiscoSuficiente()` compara `TerminalInfoInteger(TERMINAL_DISK_SPACE)` (MB libres del disco de `MQL5\Files`) antes de cada `FileOpen` de una hora, en `AbrirHora` y en `Reverificar`. El arranque apunta `disco_libre_mb` |
+| D5e | `if(n < LOTE_TICKS \|\| procesados == 0) Sleep(PAUSA_MS);`: una vuelta que no procesó ningún tick duerme siempre. Y un lote entero sin ningún tick nuevo para con `Fallar` (decisión menor 3) |
+| D6 | `TimeToStruct(TimeTradeServer(), s);` para el nombre del control. `ahora` sigue saliendo de `TimeCurrent()` (no lo pide el encargo, y es el reloj de los ticks) |
+| D7 | `#property version   "1.10"` y `#define VERSION_SCRIPT "1.1"` |
+
+Lo que hace con el incidente del 2026-12-07: la hora 11 se cierra por reloj al despertar (nota
+`grabada, cerrada por reloj`, con los ticks que hubiera) y queda pendiente; los ticks atrasados de la
+hora 11 se cuentan sin escribir nada, y el cursor avanza con cada uno; el primer tick de la hora 12
+deja UNA línea `ticks_tarde_2026-12-07_11` y abre la 12; al final de esa vuelta, con el cursor ya en
+la 12, `Reverificar` pide la 11 entera al servidor y la pisa si da más. Con el camino 2 (un `FileOpen`
+que falla), `AbrirHora` devuelve `false`, el bucle termina y sale el Alert con el error del `FileOpen`.
+
+**Lo que cuesta**: un lunes, el primer tick deja como saltadas las 48 horas del fin de semana, y
+`Reverificar` escribe 48 líneas `reverificada_…` con 0 ticks y `no se pisa`. Una semana normal escribe
+del orden de 300 líneas en el control (dos por hora cerrada y las del fin de semana), lejos del tope de
+20.000.
+
+### Las reglas nuevas, cada una con su mutación
+
+Cada fila es una comprobación de `problemas_11`; la mutación cambia el fuente de la rama y el test
+exige que su texto salga en la lista (`test_cada_regla_rompe_a_proposito`).
+
+| # | Decisión | Lo que exige la regla | La mutación que la rompe |
+|---|---|---|---|
+| 0 | D9 | existen las doce funciones cuyo cuerpo miran las reglas (`MIRADAS`), para que ninguna regla de ausencia se cumpla en vacío | `bool Reverificar(` renombrada a `bool Reverificar2(` |
+| 1 | D1 | `ProcesarTick` empieza moviendo el cursor, sin condición | el avance dentro de `if(g_part != INVALID_HANDLE)` |
+| 2 | D1 | `Escribir` no toca el cursor | `g_ultimo = t.time_msc;` en `Escribir` tras escribir, como la 1.0 |
+| 3 | D1 | el cursor solo se mueve en `OnStart` y `ProcesarTick` | la misma (sale por las dos reglas) |
+| 4 | D1 | el bucle pasa a `ProcesarTick` cada tick que supera los dos filtros, y cuenta `procesados` | `if(g_part != INVALID_HANDLE && !ProcesarTick(...))` |
+| 5 | D2 | los tarde se deciden por `HORA_CERRADA_POR_RELOJ` y `ProcesarTick` no mira `g_part` | `g_part == INVALID_HANDLE` en lugar del estado |
+| 6 | D2 | `AbrirHora` deja `HORA_SIN_ABRIR` antes del `FileOpen` | sin esa línea |
+| 7 | D3 | `ProcesarTick`, `Escribir` y `Linea` no escriben en el control | la línea `Control("tick_tarde", …)` de la 1.0, repuesta en `ProcesarTick` |
+| 8 | D3 | `g_control` solo se usa en `Control` y `OnStart` | un `FileFlush(g_control)` en `Fallar` |
+| 9 | D3 | `AnotarTarde` escribe `ticks_tarde_` y el bucle la llama al cambiar de hora y al terminar | sin la llamada del final |
+| 10 | D4 | la hora sale de la lista antes de `Reverificar`, y `ReverificarPendientes` se llama en el bucle | sin la llamada a `Reverificar`; y `QuitarPendiente` después de `Reverificar` |
+| 11 | D4 | solo se reverifica una hora que el cursor ya dejó atrás | `g_pend_hora[0] <= cursor` |
+| 12 | D4 | `Reverificar` no toca la hora en curso del bucle | un `CerrarHora(false)` dentro de `Reverificar` |
+| 13 | D4 | `Reverificar` no pisa sin tener más ticks que los escritos, y pisa con `FILE_REWRITE` | `if(n < vivos)` en lugar de `<=` |
+| 14 | D4 | una hora cerrada por reloj o saltada queda pendiente | sin el `Pendiente` de `CerrarHora(true)`; y sin la llamada a `Saltadas` |
+| 15 | D5a | un solo `FileWriteString`, en `EscribirTexto`, que compara los bytes y mira `GetLastError` | un `FileWriteString` suelto en `Escribir`; y sin la comparación de bytes |
+| 16 | D5b | lo que devuelven las funciones que pueden fallar se mira en todos sus llamadores | `EscribirTexto(…);` sin mirar; y `AbrirHora(hora);` suelta, como la 1.0 |
+| 17 | D5b | un fallo termina el bucle (`break`) y sale con `Alert` | sin el `Alert` |
+| 18 | D5c | `MAX_LINEAS_CONTROL` es 20000 | 200000 |
+| 19 | D5c | `Control` mira el tope antes de escribir | `if(false)` en su lugar |
+| 20 | D5d | `MIN_DISCO_MB` es 2000 | 20 |
+| 21 | D5d | `DiscoSuficiente` compara `TERMINAL_DISK_SPACE` con `MIN_DISCO_MB` | `long libre = MIN_DISCO_MB;` |
+| 22 | D5d | `AbrirHora` y `Reverificar` miran el disco antes de su `FileOpen` | sin el `DiscoSuficiente()` de `AbrirHora`; y `if(false)` en el de `Reverificar` |
+| 23 | D5e | una vuelta sin ticks procesados duerme | `if(n < LOTE_TICKS)` solo, como la 1.0 |
+| 24 | D5e | un lote entero sin ningún tick nuevo para el bucle | `if(false)` en su lugar |
+| 25 | D6 | el nombre del control sale de `TimeTradeServer` | `TimeToStruct(TimeCurrent(), s);` |
+| 26 | D7 | `"1.10"` y `"1.1"` | `"1.00"`; y `"1.0"` |
+
+Son 33 mutaciones para 27 reglas (seis reglas tienen dos). Ensayo en el árbol, antes del commit:
+`uv run pytest tests/contract/test_grabar_ticks_ftmo.py` da **53 passed** (los dos tests y las 51
+entradas de mutación, 18 de `main` y 33 nuevas), y `tests/unit/test_leer_ordenes_f17.py`, todavía sin
+tocar, 22 passed. El fuente y el test, sin CR ni BOM (contado con Python: 0 bytes `\r`); el test, con
+`ruff check` y `ruff format --check` en verde.
+
+La regla 0 nació con la comparación con `main` (abajo): sin ella, la regla 12 pasaba sobre el fuente de
+`main` solo porque allí no hay ninguna `Reverificar`, y D9 pide reglas que no puedan cumplirse en vacío.
+
+### Comparación con `main`: las reglas nuevas, sobre el fuente de `main`
+
+Con la skill `comparar-con-main`, en su variante «probar un test con el código de `main`»: un
+`git worktree add --detach C:/cm/gsb-main main` (83ac57f5), el test de la rama copiado dentro y, allí,
+
+    uv run pytest tests/contract/test_grabar_ticks_ftmo.py -k test_el_grabador_cumple_el_contrato -vvv -p no:cacheprovider
+
+Sale con 1 (`1 failed, 52 deselected`), y la lista de `problemas` sobre el fuente 1.0 de `main` tiene
+**31 líneas, todas de `problemas_11`**, ninguna de las reglas de hoy (que el fuente de `main` sigue
+cumpliendo):
+
+- `no existe la funcion` ProcesarTick, AnotarTarde, Reverificar, ReverificarPendientes, EscribirTexto y
+  DiscoSuficiente;
+- `Escribir toca el cursor (g_ultimo o g_repetidos)`; `ProcesarTick no empieza moviendo el cursor sin
+  condicion`; `el cursor se mueve fuera de OnStart y ProcesarTick`; `el bucle no pasa cada tick nuevo a
+  ProcesarTick tras los dos filtros`;
+- `ProcesarTick no decide los ticks tarde por el estado HORA_CERRADA_POR_RELOJ`; `AbrirHora no deja el
+  estado HORA_SIN_ABRIR antes de abrir`;
+- `Escribir escribe en el control` (la línea `tick_tarde` de la 1.0); `los ticks tarde no salen en una
+  linea ticks_tarde_ por hora y al terminar`;
+- `Reverificar puede pisar un .csv sin tener mas ticks que los escritos`; `la hora pendiente no sale de
+  la lista antes de reverificarla`; `se reverifica una hora que el cursor no ha dejado atras`; `una hora
+  cerrada por reloj o saltada no queda pendiente de reverificar`;
+- `FileWriteString no esta en una sola funcion que diga si escribio entero`; `no se mira lo que devuelve:
+  ['AbrirHora', 'CerrarHora', 'Escribir', 'RehacerHora']`; `un fallo no termina el bucle con Alert`;
+- `MAX_LINEAS_CONTROL no es 20000`; `Control no mira el tope de lineas`; `MIN_DISCO_MB no es 2000`;
+  `DiscoSuficiente no mira TERMINAL_DISK_SPACE contra MIN_DISCO_MB`; `AbrirHora abre una hora sin mirar
+  el disco`; `Reverificar abre una hora sin mirar el disco`;
+- `una vuelta sin ticks nuevos no duerme`; `un lote entero sin ningun tick nuevo no para el bucle`;
+- `el nombre del control no sale de TimeTradeServer`; `la version no es "1.10" y "1.1"`.
+
+De las 27 reglas, la única que no señala el fuente de `main` es la 8 («`g_control` solo en `Control` y
+`OnStart`»), que la 1.0 ya cumplía; la 12 la cubre allí la 0. El repositorio antes y después: el mismo
+`git status --short` (los dos ficheros de F1 sin estadiar), las mismas ramas (`main` y la de trabajo),
+193 tags, y en origin solo `refs/heads/main`. El worktree se quitó con `git worktree remove --force` (el
+test copiado y el log de la comparación lo dejaban con cambios) y `git worktree prune`; `git worktree
+list` ya no lo muestra. Nada de lo hecho allí se commitea.
+
+**No hay prueba dinámica (D9)**: todo lo anterior se comprueba en el texto. Que el script compila con 0
+errores y 0 avisos lo dirá el log de `compilar.py` que lance Aleks («Para Aleks»).
+
 ## Estado
 
-EN CURSO: la fase 0, hecha y sin PARADA; sigue F1.
+EN CURSO: la fase 0 y F1, hechas; sigue F2.
