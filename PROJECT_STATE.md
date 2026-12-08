@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/puerta-antes-de-f26
 
 ## Current Feature
-Ninguna abierta: trabajo/grabador-sin-bucle cerrada en main (stable/F40h-grabador-sin-bucle). Lo siguiente, en la Next Action.
+trabajo/puerta-antes-de-f26, EN CURSO: la puerta del holdout sin sus tres huecos. Encargo docs/encargos/trabajo-puerta-antes-de-f26.md; informe docs/validation/PUERTA-ANTES-DE-F26.md.
 
 ## Stable Main State
 9ebdc0fa · merge de `trabajo/grabador-sin-bucle` (tag `stable/F40h-grabador-sin-bucle`), sobre `stable/F40g-kappa-una-particion` (9180f393). Informe docs/validation/GRABADOR-SIN-BUCLE.md; el registro del cierre, al final de HISTORIA.
@@ -173,8 +173,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 102 (2026-12-07).
+— ninguna desde el Archivo 103 (2026-12-08).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 102 (2026-12-07).
+— ninguna desde el Archivo 103 (2026-12-08).
