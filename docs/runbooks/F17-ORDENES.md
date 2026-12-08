@@ -97,8 +97,10 @@ un día con un cierre anunciado por FTMO, ni el día hábil anterior**.
 - **si algo falla, se para a la vista**: una escritura que no sale entera, una hora que no se puede
   abrir, cerrar o renombrar, menos de 2.000 MB libres en el disco de `MQL5\Files`, el control con
   20.000 líneas, o un lote de ticks en el que no puede avanzar. Sale una ventana **«GrabarTicksFTMO se
-  detiene: …»** con el motivo, el control lo apunta en `fallo` y el script sale del gráfico. La hora en
-  curso queda en `.part` y se rehace al relanzarlo; **díselo a la sesión antes de relanzarlo**.
+  detiene: …»** con el motivo, el control lo apunta en `fallo` si aún puede escribir en él (con el tope
+  de 20.000 líneas ya no: el motivo queda solo en la ventana y en la pestaña Expertos) y el script sale
+  del gráfico. La hora en curso queda en `.part` y se rehace al relanzarlo; **díselo a la sesión antes de
+  relanzarlo**.
 
 Lo que no se sabe de MetaTrader se mide con lo que sale (ADR-0082 D7): en qué huso van las sesiones
 (la capa las da por servidor), si una petición rechazada entra en el historial, si a los 5 s el
@@ -178,6 +180,9 @@ Por ejemplo, la 1.1. Con la rama que la trae sacada y sus ficheros commiteados, 
   servidor) y no ha salido ninguna ventana de Alert.
 - **Ninguna línea `sin_reverificar_` ni `NO SE PUDO PISAR`** en los controles del día (punto 7 de «Cada
   vez: el grabador»); si sale alguna, díselo a la sesión con la hora que nombra.
+- **Cada control de una ejecución ya terminada acaba en `terminado`**. Si no acaba así, o el terminal
+  cortó el script antes de cerrarlo, o el control llegó a su tope de líneas, o ya no se pudo escribir en
+  él; las horas que tuviera pendientes de reverificar pueden no estar anotadas: díselo a la sesión.
 - **El equipo no se suspende nunca** mientras graba (la suspensión, en «Nunca», como quedó el
   2026-12-07): al despertar, el terminal recibe de golpe los ticks atrasados, y con la 1.0 eso llenó el
   disco el 2026-12-07 (`docs/validation/GRABADOR-SIN-BUCLE.md`).

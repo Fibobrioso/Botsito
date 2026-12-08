@@ -488,6 +488,63 @@ Llegó hacia las 03:55 de la máquina, después de que Aleks compilara e instala
 6. **La rama no se cierra**: sin merge ni tag. El cierre espera la orden del consultor y el
    `/cerrar-rama` de Aleks.
 
+## Orden de cierre del consultor (2026-12-08, 11:00 de Lima)
+
+Llegó hacia las 10:47 de la máquina; copiada tal cual también al final del encargo. El tag `stable/F40h-grabador-sin-bucle` no existía ni en local (`git tag -l "stable/F40h*"`, vacío) ni en origin (`git ls-remote --tags origin "stable/F40h*"`, vacío) a las 10:47.
+
+> Modelo: Opus 5.5 · Esfuerzo: medio
+>
+> ORDEN DE CIERRE de trabajo/grabador-sin-bucle (consultor, 2026-12-08, 11:00 de Lima; pasada por auditor independiente). Revisada en fix/grabador-sin-bucle (fc15008c): aprobada. Tag: stable/F40h-grabador-sin-bucle; comprueba antes que no existe en local ni en origin. Cópiala tal cual al final del encargo y a su sección del informe.
+>
+> DECISIONES DEL CONSULTOR
+> 1. El fuente 1.1 de 2069be61 queda como está: el consultor lo leyó entero antes de instalarlo, el revisor lo pasó en su segunda pasada (0 bloquea, 0 importa) y el auditor independiente del consultor lo repasó para esta orden sin hallazgos que bloqueen o importen. La primera noche en la demo, de las 03:49 a las 10:00 de Lima del 2026-12-08, cerró siete horas seguidas a su hora y el control pesaba 1 KB (relatado por el consultor a partir de la salida de Aleks).
+> 2. La reverificación del lunes (48 o 49 horas de fin de semana, hasta tres intentos cada una) no se arregla aquí: mientras dura, el bucle no pierde ticks ni cierra mal ninguna hora; lo que tarda está sin medir y se verá en la primera apertura (domingo 13 hacia las 17:00 de Lima). Queda en la línea de Technical Debt de abajo, con dueño.
+> 3. Desviaciones aceptadas: el borrador probado en el árbol porque la guardia negó hacerlo fuera; los tres time_msc de la carpeta del incidente que quedaron en el historial de 234601cd y entrarán en el de main con el merge (según el informe son instantes de ticks de la demo de FTMO, sin precios ni login; no es material del trader y el historial no se reescribe); y el revisor lanzado antes de la tabla.
+> 4. La expresión del hook de arranque que leyó «(sin PARADA)» como una PARADA no se toca aquí (.claude/ está protegida): va al registro del cierre, para la próxima rama de guardias.
+> 5. Que el control nuevo diga `version_script` 1.1 sigue SIN CONFIRMAR por lectura; se confirma la próxima vez que el script se detenga o en la rama de la lectura. Va al registro.
+> 6. Menores que se quedan como están y van al registro: tras el tope del control tampoco se escriben `terminado` ni `sin_reverificar_`; un .part huérfano de una reverificación cortada se borra al relanzar con una nota que para esa hora no es cierta.
+>
+> PASO 1b · un commit más en la rama, con su make check, su push a fix/ y su CI (único fallo aceptado: test_state_check_ok_on_real_repo)
+> - docs/runbooks/F17-ORDENES.md: las dos frases del punto 8 de «Para la orden de cierre» del informe. m1, con el texto que allí se propone. m3, con este: «- **Cada control de una ejecución ya terminada acaba en `terminado`**. Si no acaba así, o el terminal cortó el script antes de cerrarlo, o el control llegó a su tope de líneas, o ya no se pudo escribir en él; las horas que tuviera pendientes de reverificar pueden no estar anotadas: díselo a la sesión.»
+> - Informe y encargo: esta orden, copiada. El uso del plan: «no medido».
+> - La fila de HOLDOUT del día, si el commit cae en un día sin fila de la rama.
+>
+> PASO 2 · chore(cierre), cuando Aleks escriba /cerrar-rama
+> - Commits esperados en la rama: 8 (los 6 que tiene, el PASO 1b y este). Si el chore(cierre) cae en un día distinto del PASO 1b, antes va el commit propio de la fila de HOLDOUT de ese día (RITUAL.md) y son 9.
+> - Mensaje del merge: «merge trabajo/grabador-sin-bucle: GrabarTicksFTMO 1.1, sin el bucle que llenó el disco el 2026-12-07, y el lector que suma los ticks tarde de la 1.0 y la 1.1». Mensaje del tag: «F40h · el grabador de F17 no escribe sin límite ni se queda sin avanzar». No pares a confirmarlos.
+> - Sale contrato.yaml. Registro del cierre en HISTORIA: los commits; los runs de fix/ con su commit (47965508903 sobre 234601cd; 47972692005 sobre 2069be61; 48031104462 sobre fc15008c; y el del PASO 1b), todos solo con el fallo aceptado; las filas de HOLDOUT de la rama; la instalación (commit 2069be61, sha256 del .ex5, las horas, y que el EA no se tocó); y las decisiones 2, 4, 5 y 6.
+> - HISTORIA, bajo `# Technical Debt REESCRITA · excepción declarada en trabajo/grabador-sin-bucle (<fecha del cierre>)`: el texto viejo, literal, de la línea «- HOLDOUT-EXPOSICIONES.md, ADR-0021 y ADR-0037 llevan cifras y fechas de días reservados…» (PROJECT_STATE.md:159), con una frase que diga que se reescribe por decisión del consultor, como excepción a «lo que se queda no se reescribe» de docs/state/README.md (precedente: el cierre de trabajo/kappa-una-particion).
+> - PROJECT_STATE.md, Technical Debt:
+>   · esa línea pasa a: «- HOLDOUT-EXPOSICIONES.md, ADR-0021, ADR-0037, src/botsito/corpus/libro.py y varios tests llevan fechas o cifras de días reservados que cualquier sesión lee, y la guardia no lo cubre (GRABADOR-SIN-BUCLE.md).»
+>   · entra, literal: «- Grabador F17 1.1: sin prueba dinámica (D9), la reverificación del lunes sin medir y lo que quedó fuera (D10): GRABADOR-SIN-BUCLE.md, «Para la orden de cierre». Dueño: la rama de la lectura del grabador, antes de que la prueba venza (hacia el 2026-12-17).»
+> - PROJECT_STATE.md, Next Action: no cambia.
+> - docs/plan/HOJA-DE-RUTA.md: las tres líneas del punto 3 de «Para la orden de cierre» del informe (:448, :796 y :953), con el texto propuesto allí y <fecha> = 2026-12-08.
+> - wc -c PROJECT_STATE.md por debajo de 25.000 antes del commit (previsto: unos 24.580). Nada a Completed Features ni a Change Log.
+> - ERRORES-RECURRENTES, fila de la rama. El revisor: nada que el consultor encontrara después que bloquee o importe. Errores del consultor:
+>   a) (importa) el grabador 1.0 nació en trabajo/f17-ordenes con dos arreglos pedidos por el consultor en su revisión, y esa revisión no vio que el camino de tick tarde no avanzaba el cursor ni que nadie miraba lo que devuelve AbrirHora. Costó un disco lleno, un make check en rojo y un hueco en el journal del EA. Lección: en la revisión de un bucle que escribe, el consultor comprueba, camino por camino, que cada vuelta avanza o duerme y que nada escribe sin tope.
+>   b) (importa, no llegó a Claude Code) el primer borrador del encargo curaba un camino al bucle y dejaba el otro (AbrirHora que falla) convertido en una hora perdida en silencio, y rehacía la hora con una función que compartía estado con la hora en curso. Lo corrigió el auditor independiente antes de la entrega.
+>   c) (importa) dos exposiciones más por subagentes del consultor: el auditor leyó el punto 8 de «Decision» de ADR-0099 porque el consultor le dio la sección entera; y un subagente del diagnóstico de la noche del 7 vio fechas de días reservados en el texto de un módulo de src/ y en un test. Lección: las fechas reservadas no están solo en documentos; un encargo de lectura nombra ficheros y tramos, no carpetas.
+>   d) (menor) el consultor calculó dos horas y media de rama; de la apertura a la entrega fueron más de tres y media, y hasta el paso 1, más de diez.
+>   Afirmaciones FALSAS de la 0.0: ninguna.
+> - Al final se borran la rama local y fix/grabador-sin-bucle.
+>
+> Informe final: sha de main, tag, run de la CI de main, ramas que quedan y tamaño de PROJECT_STATE.
+
+**Lo que se hizo en el PASO 1b**, punto por punto:
+
+1. **El tag**: no existe, ni en local ni en origin (arriba).
+2. **`docs/runbooks/F17-ORDENES.md`**:
+   - m1, con el texto propuesto en «Para la orden de cierre», 8, en «si algo falla, se para a la vista»;
+   - m3, con el texto de la orden, en la comprobación diaria, detrás de la línea de `sin_reverificar_` y
+     `NO SE PUDO PISAR`.
+3. **La orden**, copiada tal cual al final del encargo y aquí. El uso del plan sigue en «No medido».
+4. **La fila de HOLDOUT**: no hace falta otra. El commit del PASO 1b cae el 2026-12-08, que ya tiene la
+   fila de la rama de las 03:56, y su punto (1) cubre los `make check` del día. El PASO 1b no lee nada
+   más: el runbook y este informe.
+5. **El commit, su `make check`, el push a `fix/grabador-sin-bucle` y la CI**: el sha y el run, en el
+   mensaje del PASO 1b.
+6. **El PASO 2** (el `chore(cierre)`, el merge, el tag y lo demás) espera el `/cerrar-rama` de Aleks.
+
 ## Desviaciones
 
 1. **El título de la sección de decisiones.** La skill `fase-cero` pide «Lo que necesito que decidas»;
@@ -725,7 +782,9 @@ que Aleks lanzó con `!` en la conversación de la rama). La sesión no leyó la
    de esa línea lo fija la orden.
 8. **Dos frases del runbook, de la segunda pasada del revisor (2026-12-08)**. El paso 1 no las toca,
    porque el añadido fija qué entra en su commit; las dos están dentro del contrato
-   (`docs/runbooks/F17-ORDENES.md`):
+   (`docs/runbooks/F17-ORDENES.md`). **HECHO en el PASO 1b de la orden de cierre**: m1 con este texto, y
+   m3 con el de la orden, que amplía el propuesto aquí con el tope del control y la escritura que falla.
+   Lo propuesto, tal como estaba:
    - **m1**, `:99-100`. Hoy dice: «… Sale una ventana **«GrabarTicksFTMO se detiene: …»** con el motivo,
      el control lo apunta en `fallo` y el script sale del gráfico.» Propuesto: «… Sale una ventana
      **«GrabarTicksFTMO se detiene: …»** con el motivo, el control lo apunta en `fallo` si aún puede
@@ -799,6 +858,11 @@ No medido.
 | 53 | Añadido: el sha256 del `.ex5`, comprobado contra lo guardado | Hecho | igual carácter a carácter («La instalación de la 1.1») |
 | 54 | Añadido: el log de compilación entra en este commit | Hecho | `docs/validation/anexos/GRABADOR-SIN-BUCLE/GrabarTicksFTMO.log`, estadiado con el resto |
 | 55 | Añadido: un commit con su `make check`, push a `fix/grabador-sin-bucle` y CI de Linux con el único fallo aceptado; no leer la carpeta de MetaTrader ni `D:` | Hecho | el sha del commit y el run de la CI, en el mensaje del paso 1 (no pueden ir en el propio commit); ninguna lectura de MetaTrader ni de `D:` |
+| 56 | Orden de cierre: comprobar antes que el tag no existe en local ni en origin | Hecho | los dos comandos, vacíos («Orden de cierre del consultor») |
+| 57 | PASO 1b: las dos frases del runbook (m1 con el texto propuesto; m3 con el de la orden) | Hecho | `docs/runbooks/F17-ORDENES.md`, «si algo falla» y la comprobación diaria |
+| 58 | PASO 1b: la orden, copiada en el informe y en el encargo; el uso del plan, «no medido» | Hecho | «Orden de cierre del consultor (2026-12-08, 11:00 de Lima)» en los dos; «Uso del plan» |
+| 59 | PASO 1b: la fila de HOLDOUT del día, si el día no tiene fila de la rama | No hace falta | el 2026-12-08 tiene la de las 03:56 |
+| 60 | PASO 1b: un commit con su `make check`, push a `fix/` y CI con el único fallo aceptado | Hecho | el sha y el run, en el mensaje del PASO 1b |
 
 ## Lo que cambia contra `main`
 
@@ -1303,6 +1367,6 @@ El subagente `revisor`, con el alcance del añadido del 2026-12-08 (punto 2), so
 
 ## Estado
 
-LISTA PARA REVISIÓN, NO CERRADA. Están hechos la fase 0, F1, F2, el añadido del consultor y los hallazgos del revisor. El 2026-12-08 se hizo también el paso 1 del cierre, adelantado por el consultor: la 1.1 compilada, instalada y relanzada por Aleks («La instalación de la 1.1»), la segunda pasada del revisor (0 bloquea, 0 importa, 3 menor) y el log commiteado. La CI de Linux de cada commit va en su mensaje. Queda sin confirmar `version_script` 1.1 en el control nuevo. La rama espera la orden de cierre del consultor («Para la orden de cierre», 2-8) y el `/cerrar-rama` de Aleks.
+LISTA PARA REVISIÓN, NO CERRADA. Están hechos la fase 0, F1, F2, el añadido del consultor y los hallazgos del revisor. El 2026-12-08 se hizo también el paso 1 del cierre, adelantado por el consultor: la 1.1 compilada, instalada y relanzada por Aleks («La instalación de la 1.1»), la segunda pasada del revisor (0 bloquea, 0 importa, 3 menor) y el log commiteado. La CI de Linux de cada commit va en su mensaje. Queda sin confirmar `version_script` 1.1 en el control nuevo. La orden de cierre del consultor llegó el 2026-12-08 (aprobada sobre fc15008c), y su PASO 1b está hecho: las dos frases del runbook y la orden copiada. La rama espera el `/cerrar-rama` de Aleks para el PASO 2.
 
 Rama lista para revisión, NO cerrada.
