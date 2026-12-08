@@ -405,6 +405,93 @@ def test_el_control_distingue_hueco_de_mercado_cerrado(tmp_path: Path) -> None:
     assert "(HUECO) 1; en fin de semana (mercado_cerrado) 1" in linea
 
 
+# ---- D8 (rama trabajo/grabador-sin-bucle): los ticks tarde de la 1.0 y de la 1.1 ----
+
+
+def _control_tarde(ruta: Path, filas: list[str]) -> None:
+    _escribir(ruta, "clave,valor,nota", ['"digits","5",""', *filas])
+
+
+CERO = {"rehechas": 0, "HUECO": 0, "mercado_cerrado": 0, "hueco_largo": 0, "tick_tarde": 0}
+
+
+def test_un_control_10_cuenta_una_por_linea_tick_tarde(tmp_path: Path) -> None:
+    """La 1.0 escribe una linea `tick_tarde` por tick, con su time_msc en `valor`: cuenta una por
+    linea, sin mirar `valor`."""
+    filas = [f'"tick_tarde","{1796413863006 + i}","de una hora ya cerrada"' for i in range(3)]
+    _control_tarde(tmp_path / "F17G_control_20261204_161358.csv", filas)
+    assert L.controles_del_grabador(tmp_path) == {**CERO, "tick_tarde": 3}
+
+
+def test_un_control_11_suma_el_valor_de_ticks_tarde(tmp_path: Path) -> None:
+    """La 1.1 escribe UNA linea `ticks_tarde_<hora>` por hora, con cuantos en `valor` (D3): suma el
+    valor."""
+    _control_tarde(
+        tmp_path / "F17G_control_20261207_190434.csv",
+        ['"ticks_tarde_2026-12-07_11","3","primero 1796642975261, ultimo 1796644248305"'],
+    )
+    assert L.controles_del_grabador(tmp_path) == {**CERO, "tick_tarde": 3}
+
+
+def test_controles_10_y_11_mezclados_suman(tmp_path: Path) -> None:
+    """En la misma carpeta habra controles de las dos versiones: los recuentos se suman."""
+    _control_tarde(
+        tmp_path / "F17G_control_20261204_161358.csv",
+        ['"tick_tarde","1796413863006","de una hora ya cerrada"'] * 3,
+    )
+    _control_tarde(
+        tmp_path / "F17G_control_20261207_190434.csv",
+        [
+            '"ticks_tarde_2026-12-07_11","3","primero 1, ultimo 2"',
+            '"ticks_tarde_2026-12-07_12","4","primero 3, ultimo 4"',
+            '"tick_tarde","1796642975261","una linea 1.0 en un control 1.1 tambien cuenta"',
+        ],
+    )
+    assert L.controles_del_grabador(tmp_path)["tick_tarde"] == 3 + 3 + 4 + 1
+
+
+@pytest.mark.parametrize("valor", ["3.5", "tres", "", "1e3"])
+def test_un_valor_de_ticks_tarde_que_no_es_entero_no_se_adivina(tmp_path: Path, valor: str) -> None:
+    _control_tarde(
+        tmp_path / "F17G_control_20261207_190434.csv",
+        [f'"ticks_tarde_2026-12-07_11","{valor}","primero 1, ultimo 2"'],
+    )
+    with pytest.raises(L.OrdenesError, match="ticks_tarde_2026-12-07_11"):
+        L.controles_del_grabador(tmp_path)
+
+
+def test_las_lineas_nuevas_que_no_son_tarde_no_cuentan(tmp_path: Path) -> None:
+    """`reverificada_<hora>` no se cuenta todavia (lo decide la rama de la lectura), y tampoco
+    `sin_reverificar_<hora>`, `fallo` ni `disco_libre_mb`: ningun recuento cambia."""
+    base = [
+        '"hueco_largo","300","mas de MAX_HORAS_REHACER"',
+        '"rehecha_2026-12-05_10_ticks","0","mercado_cerrado"',
+        '"rehecha_2026-12-04_15_ticks","0","HUECO: el servidor no devuelve ticks de esa hora"',
+        '"ticks_tarde_2026-12-07_11","3","primero 1, ultimo 2"',
+    ]
+    _control_tarde(tmp_path / "F17G_control_20261207_190434.csv", base)
+    sin_nuevas = L.controles_del_grabador(tmp_path)
+    _control_tarde(
+        tmp_path / "F17G_control_20261207_190434.csv",
+        [
+            *base,
+            '"reverificada_2026-12-07_11","6210","en vivo 3132, error 0, intentos 1, pisada"',
+            '"reverificada_2026-12-05_10","0","en vivo 0, error 0, intentos 1, no se pisa"',
+            '"sin_reverificar_2026-12-07_12","812","en vivo; el script termino antes"',
+            '"fallo","quedan 1500 MB libres","el grabador se detuvo"',
+            '"disco_libre_mb","40000","MQL5/Files"',
+        ],
+    )
+    assert L.controles_del_grabador(tmp_path) == sin_nuevas
+    assert sin_nuevas == {
+        "rehechas": 2,
+        "HUECO": 1,
+        "mercado_cerrado": 1,
+        "hueco_largo": 1,
+        "tick_tarde": 3,
+    }
+
+
 def test_una_clase_desconocida_no_se_adivina() -> None:
     with pytest.raises(L.OrdenesError):
         L.muestra_de(

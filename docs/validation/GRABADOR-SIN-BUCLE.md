@@ -370,6 +370,231 @@ list` ya no lo muestra. Nada de lo hecho allí se commitea.
 **No hay prueba dinámica (D9)**: todo lo anterior se comprueba en el texto. Que el script compila con 0
 errores y 0 avisos lo dirá el log de `compilar.py` que lance Aleks («Para Aleks»).
 
+## F2 · El lector y los documentos
+
+**D8**, en `scripts/leer_ordenes_f17.py` (`controles_del_grabador`): además de una unidad por línea
+`tick_tarde` (la 1.0), suma `int(valor)` de cada `ticks_tarde_<hora>` (la 1.1) en el mismo recuento
+`tick_tarde`; un valor que `int()` no acepta lanza `OrdenesError` con el fichero, la clave y el valor.
+`reverificada_`, `sin_reverificar_`, `fallo` y `disco_libre_mb` siguen sin contarse (caen en el «ignora
+las claves que no conoce»). Nada más del lector cambia: ni `linea_controles`, ni la medida, ni el spread.
+
+Los tests sintéticos de `tests/unit/test_leer_ordenes_f17.py`, sobre controles escritos en `tmp_path`:
+
+| Test | Lo que pide el encargo |
+|---|---|
+| `test_un_control_10_cuenta_una_por_linea_tick_tarde` | un control 1.0 con tres `tick_tarde` cuenta 3 |
+| `test_un_control_11_suma_el_valor_de_ticks_tarde` | uno 1.1 con `ticks_tarde_<hora>` de valor 3 cuenta 3 |
+| `test_controles_10_y_11_mezclados_suman` | mezclados (dos ficheros, y una línea 1.0 dentro de un control 1.1), suman |
+| `test_un_valor_de_ticks_tarde_que_no_es_entero_no_se_adivina` | `3.5`, `tres`, vacío y `1e3` lanzan `OrdenesError` |
+| `test_las_lineas_nuevas_que_no_son_tarde_no_cuentan` | una `reverificada_` (y `sin_reverificar_`, `fallo`, `disco_libre_mb`) no altera ningún recuento |
+
+Ensayo: `uv run pytest tests/unit/test_leer_ordenes_f17.py` da **30 passed** (los 22 de antes y 8
+nuevos: el parametrizado cuenta cuatro), con `ruff check` y `ruff format` en verde. **Con el lector de
+`main`** (otro `git worktree add --detach C:/cm/gsb-main main`, con el test de la rama copiado dentro,
+ya quitado): de esos 8, **fallan 7** (`{'tick_tarde': 0} != {'tick_tarde': 3}`, `4 == 3 + 3 + 4 + 1` y
+cuatro `DID NOT RAISE OrdenesError`) y **pasa 1**, el del control 1.0, que `main` ya contaba bien.
+
+**Los documentos**:
+
+- `docs/runbooks/F17-ORDENES.md`: la versión 1.1; lo que hace con las horas cerradas por reloj, los
+  ticks tarde y la reverificación; que se para a la vista con Alert y cuándo; las claves nuevas del
+  control; una sección «Una versión nueva del grabador, con el grabador en marcha» (quitar el script,
+  compilar e instalar con `--salida docs/validation/anexos/GRABADOR-SIN-BUCLE`, relanzar, comprobar
+  `version_script` 1.1); la comprobación diaria (un control de más de 1 MB es alarma) y que el equipo
+  no se suspenda; y que el lector suma los ticks tarde de las dos versiones.
+- `tools/mql5/README.md`: la frase de cabecera, que decía que los guiones «se copian a `MQL5/Scripts`
+  y se compilan alli» (decisión menor 8), y una línea de la 1.1 en la entrada del grabador.
+- `data/manifests/README.md`: **no cambia**. No nombra la versión del grabador ni las claves de su
+  control: solo pide `script.version`, «la de su CSV» (`:138`), y el patrón del nombre del control
+  (`:119`), que no cambia.
+
+## Añadido del consultor (2026-12-07, 20:00 de Lima)
+
+Llegó hacia las 20:00 de la máquina, mientras corría el `make check` de F2; copiado tal cual también al
+final del encargo.
+
+> Modelo: Opus 5.5 · Esfuerzo: medio
+>
+> Añadido del consultor (2026-12-07, 20:00 de Lima) a trabajo/grabador-sin-bucle. Cópialo tal cual al final del encargo y a su sección del informe. No interrumpe lo que estés haciendo: entra en tu siguiente commit de hoy, con su make check; si ya no hubiera más commits hoy, en uno propio antes de medianoche.
+>
+> Una fila nueva en HOLDOUT-EXPOSICIONES.md, con fecha de hoy, que nombre esta rama y diga, sin ninguna fecha de día reservado, ningún id de caso y ninguna cifra:
+> - Qué pasó: hoy, antes de las 19:15 de Lima, un subagente de solo lectura de un diagnóstico sin rama del consultor (sesión paralela de Claude Code; carpeta NOCHE-2026-12-08, terreno A, fuera del repo) vio dos fechas de días de meses reservados en ficheros de main: una en el texto de presentación de src/botsito/corpus/libro.py (líneas 13-14), que el propio texto da por día ya quemado, de mayo de 2026; y otra dentro de un id de caso en tests/unit/test_guardia_claude.py (contexto del diff de f30c8e08), de septiembre de 2026, que puede ser inventado para el test (sin comprobar).
+> - Quién lo vio: ese subagente. No copió nada a ningún fichero; el consultor no lo ha visto.
+> - Qué se usa: nada.
+> - ¿Quema?: no. Son identificadores de día en código y tests ya públicos en main, sin etiqueta ni resultado, y el primero es de un día que ya salió del holdout. Lo decide el consultor (ADR-0072 §1) y lo ratifica Aleks al dar la orden de cierre.
+> - Por qué se declara desde esta rama: el diagnóstico no tiene rama y su encargo nombraba esta para la fila.
+> No abras esas líneas de libro.py ni ese test para escribir la fila: no hace falta.
+>
+> Para la orden de cierre, una línea más: la deuda «HOLDOUT-EXPOSICIONES.md, ADR-0021 y ADR-0037 llevan cifras y fechas de días reservados que cualquier sesión lee…» se queda corta: también las llevan src/botsito/corpus/libro.py:13-14 y tests (test_guardia_claude.py, test_puerta_holdout.py:117). El texto nuevo de esa línea lo fija la orden.
+
+**Lo que se hizo**, punto por punto:
+
+1. **La fila**: la cuarta del 2026-12-07 de esta rama en `docs/validation/HOLDOUT-EXPOSICIONES.md`,
+   escrita a las 20:22, con lo que pide el añadido y sin ninguna fecha de día reservado, ningún id de
+   caso ni ninguna cifra de resultados. Entra en el commit siguiente de hoy, el de F2, con su `make
+   check`: el primero de F2 cayó por el recuento de tests de `PROJECT_STATE.md` (Desviaciones, 6) y se
+   repitió con el añadido dentro.
+2. **No se abrieron** las líneas 13-14 de `src/botsito/corpus/libro.py` ni `tests/unit/test_guardia_claude.py`:
+   la fila se escribió solo con el texto del añadido.
+3. **La línea para la orden de cierre**: «Para la orden de cierre», 7.
+
+## Desviaciones
+
+1. **El título de la sección de decisiones.** La skill `fase-cero` pide «Lo que necesito que decidas»;
+   aquí no había PARADA y el hook de arranque (`.claude/hooks/estado_sesion.py:29`) lee ese título como
+   una PARADA sin respuesta («ESPERANDO al consultor»). Se tituló «Decisiones menores de la sesión (sin
+   PARADA)». Las ocho decisiones, con su porqué, están en la fase 0.
+2. **Las ocho decisiones menores de la fase 0**, que el encargo manda declarar como desviación: FILE_REWRITE
+   sin `FileDelete`; un fallo al rehacer las horas del arranque no deja empezar el bucle; un lote entero
+   sin ningún tick nuevo para el bucle; `FileClose` mirado con `GetLastError`; `FileFlush` solo en el
+   control; las claves `sin_reverificar_`, `fallo` y `disco_libre_mb` y la nota `grabada, cerrada por
+   reloj`; la regla general de «lo que devuelve se mira», más allá de `AbrirHora`; y la frase de
+   `tools/mql5/README.md`.
+3. **El ensayo del borrador del fuente y del test, en el árbol y no en un clon.** La guardia negó
+   ejecutarlo desde la carpeta de trabajo (no resuelve `tests.contract.test_capa_mt5` desde allí) y negó
+   `git clone`. Se copiaron los dos ficheros al árbol entre el commit de apertura y la fase 0, sin ningún
+   `make check` en marcha, se corrió `uv run pytest tests/contract/test_grabar_ticks_ftmo.py -p
+   no:cacheprovider` (48 passed entonces) y se devolvieron con `git checkout --` antes de estadiar la fase
+   0. El test no escribe ficheros; las dos negativas no se rodearon. La comparación con `main` sí fue en
+   un worktree desechable (abajo).
+4. **Una regla más de las que enumera el encargo: la 0 (D9)**, que exige que existan las funciones cuyo
+   cuerpo miran las reglas, con su mutación. Nació de la comparación con `main` (F1): sin ella, «Reverificar
+   no toca la hora en curso» se cumplía sobre un fuente sin `Reverificar`.
+5. **Un `Control` sin mirar dentro de `Reverificar`**, en los tres caminos de «NO SE PUDO PISAR»: el
+   fallo ya está apuntado (`Fallar`) y la función devuelve `false`; la línea es «si se puede» (D5b).
+   `Control` no está en la lista de funciones cuyo resultado se exige mirar: su fallo ya queda en
+   `g_fallo`.
+6. **El primer `make check` de F2 salió en rojo** (`1 failed, 4085 passed`): `test_state_check_ok_on_real_repo`,
+   porque «Tests Currently Passing» de `PROJECT_STATE.md` decía 2400 y F2 trae cinco funciones de test
+   nuevas (2405). Es la trampa conocida de `state check` (el recuento se mira al final de `make check`):
+   tras añadir tests no se repitió `uv run botsito state check` antes de sellar. Se corrigió la línea a
+   2405 y el `make check` se repitió, ya con el añadido del consultor dentro.
+
+## Lo que no se pudo medir o decidir
+
+Lo que depende de MQL5 sin medirlo en vivo (D9: esta rama no ejecuta MetaTrader), uno por uno, con lo
+que hace la 1.1 si el supuesto falla:
+
+1. **Que `FileMove` con `FILE_REWRITE` pisa un `.csv` que ya existe.** La documentación lo dice por
+   contraposición (0.0). Si no pisara, `FileMove` devuelve `false` (eso sí está documentado): la hora
+   sale «NO SE PUDO RENOMBRAR» o «NO SE PUDO PISAR» y el grabador para con Alert. En `CerrarHora` el
+   destino casi nunca existe; importa en `Reverificar`.
+2. **Qué devuelve `FileWriteString` cuando falla.** Se da por fallo todo lo que no sea `StringLen(texto)`;
+   si devolviera la longitud entera fallando, lo cogería solo `GetLastError`.
+3. **Que `FileFlush` y `FileClose` dejan un error en `GetLastError` cuando fallan.** Son `void` y la
+   documentación no lo dice. Si no lo dejan, un cierre fallido pasa como bueno y el `FileMove` que sigue
+   es la red.
+4. **Que `TERMINAL_DISK_SPACE` da los MB libres del disco de `MQL5\Files`** del terminal, como dice la
+   documentación; con 2.000 MB de margen.
+5. **Que `TimeTradeServer` sigue andando con el mercado cerrado.** La documentación dice que se calcula
+   con el reloj del ordenador; del fin de semana no dice nada. Si se parara, dos relanzados en el mismo
+   fin de semana volverían a compartir nombre (el mecanismo 3).
+6. **Si `FileOpen` falla con el `.part` abierto por otra instancia, y si `FILE_WRITE` trunca.** La
+   documentación no lo dice; la 1.1 no se protege de dos instancias (D10): si `FileOpen` falla, para con
+   Alert; si no falla, las dos escribirían el mismo fichero.
+7. **Cuánto tarda `CopyTicksRange` en una hora sin ticks.** Un lunes se reverifican las 48 horas del fin
+   de semana; si cada una devolviera -1 tras sus tres intentos con una pausa de 1 s, el bucle estaría
+   unos 2,4 minutos sin pedir ticks nuevos (no se pierde ninguno: el cursor sigue donde estaba).
+8. **Que compila con 0 errores y 0 avisos.** Lo dirá el log de `compilar.py` («Para Aleks»).
+9. **Por qué falló `AbrirHora(20)` el 2026-12-04 y si había otra instancia** (0.1): la 1.0 no apuntaba el
+   error de `FileOpen`; la 1.1 sí lo apunta, en el Alert y en la línea `fallo`.
+
+## Para Aleks
+
+Lo lanzas tú: el encargo no deja a la sesión ejecutar `compilar.py` ni tocar MetaTrader, y la guardia
+no deja a la sesión lanzar MetaEditor con un guion cambiado en la rama. Con la rama
+`trabajo/grabador-sin-bucle` sacada y nada estadiado (`compilar.py` compila el índice de git, que
+entonces es el último commit de la rama):
+
+1. **Quita GrabarTicksFTMO del gráfico de EURUSD M1** (la cruz junto a su nombre, arriba a la derecha
+   del gráfico). El EA Botsito de EURUSD H1 no se toca. La hora en curso queda en `.part` y se rehace al
+   relanzarlo; el grabador puede estar parado sin perder nada mientras el servidor guarde esas horas
+   (el 2026-12-07 rehízo ocho horas atrás, según el relato del encargo).
+2. **Compila e instala** desde la raíz del repositorio:
+
+       ! uv run python src/botsito/mql5bridge/compilar.py herramienta --repo . --metaeditor "C:/Program Files/MetaTrader 5/MetaEditor64.exe" --salida docs/validation/anexos/GRABADOR-SIN-BUCLE --instalar "C:/Users/USER/AppData/Roaming/MetaQuotes/Terminal/D0E8209F77C8CF37AD8BF550E51FF075" tools/mql5/GrabarTicksFTMO.mq5
+
+   La carpeta de datos es la de `docs/validation/EA-CONEXION.md:40`; si la tuya (Archivo → Abrir carpeta
+   de datos) tiene otro nombre, cámbiala en el comando.
+3. **Lee el log** `docs/validation/anexos/GRABADOR-SIN-BUCLE/GrabarTicksFTMO.log`: tiene que decir
+   **0 errors, 0 warnings**, y su cabecera `# fuente: … sha256 <sha>` tiene que ser
+   **`28b1f2b9e71b64360dd024c87dafe51bb8b45d488458fd01de7d5f4bc454b079`** (el `sha256sum` de `tools/mql5/GrabarTicksFTMO.mq5` en el último commit de la rama).
+   `compilar.py` instala aunque haya avisos (y sale con 1): si el log no dice eso, no lo relances y
+   díselo a la sesión.
+4. **El sha256 del `.ex5`** (`compilar.py` no lo da):
+
+       ! sha256sum "C:/Users/USER/AppData/Roaming/MetaQuotes/Terminal/D0E8209F77C8CF37AD8BF550E51FF075/MQL5/Scripts/Botsito/GrabarTicksFTMO.ex5"
+
+   Si la guardia lo niega, `Get-FileHash` en PowerShell da lo mismo. Va al informe con el log (orden de
+   cierre, 1).
+5. **Relánzalo**: Ver → Navegador → Scripts → Botsito, arrastra **GrabarTicksFTMO** al gráfico de
+   EURUSD M1, como siempre. Sin entradas.
+6. **Lo que tienes que ver**: ningún Alert; en **MQL5 → Files**, un control nuevo
+   `F17G_control_<AAAAMMDD_HHMMSS>.csv` con la hora del servidor de ese momento (ya no la del último tick)
+   cuya segunda línea es **`"version_script","1.1",""`** y con una línea `disco_libre_mb` de más de 2000;
+   y a la hora siguiente del servidor, el `.csv` de la hora en curso. Desde entonces, la comprobación de
+   cada día del runbook (`F17-ORDENES.md`, «Cada vez: comprobar el grabador»).
+
+## Para la orden de cierre
+
+1. **El log y el `.ex5`, en un commit previo, tras la instalación**:
+   `docs/validation/anexos/GRABADOR-SIN-BUCLE/GrabarTicksFTMO.log` (dentro del contrato) y, en este
+   informe, el `Result:` del log, el sha256 de la fuente de su cabecera contra el `sha256sum` del fichero
+   commiteado, y el sha256 del `.ex5` que dé Aleks.
+2. **UNA línea de Technical Debt en `PROJECT_STATE.md`**, propuesta:
+   `- Grabador F17 1.1: sin prueba dinámica (D9) y lo que quedó fuera (D10, más dos guiones): docs/validation/GRABADOR-SIN-BUCLE.md, «Para la orden de cierre».`
+   Lo que remite:
+   - **D9**: el contrato del grabador se comprueba solo en el texto; ninguna prueba ejecuta el bucle.
+   - **D10**: (a) ninguna guardia expresa contra dos instancias del grabador; (b) el cambio de hora del
+     servidor no se trata aparte; (c) `ExportarTicksFTMO.mq5` no mira lo que devuelve `FileWriteString`
+     (`:60`, `:159`, `:161`, `:180`, `:182`, `:219`), y tampoco `MedirOrdenesFTMO.mq5` (`:168`, `:182`,
+     `:782`, `:784`) ni `MedirDemoFTMO.mq5` (`:126`, `:138`), que el encargo no nombraba (auditor); (d) un
+     `n < 0` de `CopyTicks` no se apunta.
+3. **Las tres líneas de `docs/plan/HOJA-DE-RUTA.md`** (ruta protegida), con su texto de hoy y el
+   propuesto (`<fecha>` es la de la instalación de la 1.1):
+   - `:448` (R4.7, Estado). Hoy: «…; el grabador, en marcha.». Propuesto: «…; el grabador, en marcha (la
+     1.1, sin el bucle del 2026-12-07, desde el `<fecha>`: GRABADOR-SIN-BUCLE.md).».
+   - `:796` (A.5). Hoy: «…; el grabador, en marcha desde ese día en la prueba gratuita. …». Propuesto:
+     «…; el grabador, en marcha desde ese día en la prueba gratuita, y con la 1.1 desde el `<fecha>`
+     (trabajo/grabador-sin-bucle, GRABADOR-SIN-BUCLE.md: el 2026-12-07 llenó el disco con un bucle). …».
+   - `:953` (fila F:F17). Hoy: «…; el grabador, en marcha; …», con los informes `DEMO-EJECUCION-1.md`,
+     `DEMO-EJECUCIONES-2-3.md`, `F17-HISTORIAL.md`, `F17-ORDENES.md`, `F17-CORRIDA-HISTORIAL.md`.
+     Propuesto: «…; el grabador, en marcha (1.1); …», y `GRABADOR-SIN-BUCLE.md` al final de los informes.
+4. **La prueba gratuita de FTMO vence hacia el 2026-12-17**: abierta el 2026-12-03 según Aleks
+   (`docs/encargos/trabajo-rejilla-h4-servidor.md:28`; `docs/state/HISTORIA.md`, el registro de
+   `trabajo/f17-corrida-historial`). El repositorio no da el 18: lo que haya que grabar con la 1.1 cabe en
+   unos diez días.
+5. **Herencia para la rama de la lectura del grabador**:
+   - en la misma carpeta habrá controles 1.0 y 1.1, y el manifiesto pide una sola `script.version`, «la
+     de su CSV» (`data/manifests/README.md:138`; el código solo mira que exista `script`): o un
+     manifiesto por versión, o el esquema admite las dos;
+   - los dos controles grandes ya no existen enteros: de cada uno quedan sus primeras y últimas 2.000
+     líneas y un resumen en `D:\f17-incidente-2026-12-07\`, fuera del repo; sus `tick_tarde` no se
+     pueden contar y el lector no debe verlos (con `_filas`, que carga el fichero entero en memoria, un
+     control de GB tampoco se podría leer);
+   - las horas del 2026-12-04 grabadas con la 1.0 pueden estar incompletas: el control del viernes
+     enseña el camino 2 en la hora 20, y hay un indicio, sin demostrar, de que las horas 22 y 23 de ese
+     día las escribió otra ejecución (0.1); conviene reverificarlas contra el servidor antes de usarlas,
+     o descartarlas;
+   - la hora 11 del 2026-12-07 se rehízo del servidor el mismo día, según el relato del encargo (Aleks
+     movió su `.csv` de 110 KB y el relanzado la rehízo con 210 KB);
+   - las líneas `reverificada_` no las cuenta el lector (D8): la rama de la lectura decide si una hora
+     pisada o «no se pisa» con menos ticks del servidor dice algo;
+   - un lunes, el control trae 48 `reverificada_` del fin de semana con 0 ticks.
+6. **Herencia para la lectura del journal de la rejilla H4**: el 2026-12-07 el journal del EA tiene un
+   hueco desde hacia las 11:34 hasta las 12:04:21 (Lima) y un reinicio de MetaTrader; el EA se volvió a
+   cargar a mano a las 12:04:21 (no volvió solo). Esa ventana no se lee como comportamiento del EA.
+7. **La línea de Technical Debt de los días reservados se queda corta** (añadido del consultor del
+   2026-12-07, 20:00): hoy dice «- HOLDOUT-EXPOSICIONES.md, ADR-0021 y ADR-0037 llevan cifras y fechas
+   de días reservados que cualquier sesión lee, y la guardia no lo cubre (RECORTE-ESTADO-2026-12.md,
+   orden de cierre).» (`PROJECT_STATE.md:159`); también las llevan `src/botsito/corpus/libro.py:13-14` y
+   tests (`tests/unit/test_guardia_claude.py`, `tests/unit/test_puerta_holdout.py:117`). El texto nuevo
+   de esa línea lo fija la orden.
+
+## Uso del plan
+
+No medido.
+
 ## Estado
 
-EN CURSO: la fase 0 y F1, hechas; sigue F2.
+EN CURSO: la fase 0, F1 y F2, hechas; falta la entrega (push a `fix/grabador-sin-bucle`, CI de Linux y revisor).
