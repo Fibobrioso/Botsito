@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/grabador-sin-bucle
+main
 
 ## Current Feature
-trabajo/grabador-sin-bucle, EN CURSO: encargo en docs/encargos/, informe docs/validation/GRABADOR-SIN-BUCLE.md.
+Ninguna abierta: trabajo/grabador-sin-bucle cerrada en main (stable/F40h-grabador-sin-bucle). Lo siguiente, en la Next Action.
 
 ## Stable Main State
-9180f393 · merge de `trabajo/kappa-una-particion` (tag `stable/F40g-kappa-una-particion`), sobre `stable/F40f-recorte-estado-2026-12` (392ad267). Informe docs/validation/KAPPA-UNA-PARTICION.md; el registro del cierre, al final de HISTORIA.
+9ebdc0fa · merge de `trabajo/grabador-sin-bucle` (tag `stable/F40h-grabador-sin-bucle`), sobre `stable/F40g-kappa-una-particion` (9180f393). Informe docs/validation/GRABADOR-SIN-BUCLE.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-9180f393 · merge trabajo/kappa-una-particion: una pregunta del pre-registro abre UNA partición, la que escribe su línea y nombra quien llama; ADR-0033 enmendado · tag stable/F40g-kappa-una-particion
+9ebdc0fa · merge trabajo/grabador-sin-bucle: GrabarTicksFTMO 1.1, sin el bucle que llenó el disco el 2026-12-07, y el lector que suma los ticks tarde de la 1.0 y la 1.1 · tag stable/F40h-grabador-sin-bucle
 
 ## Tests Currently Passing
 2405 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
