@@ -180,7 +180,9 @@ que el encargo no recoge. Así queda cada cosa:
 - **Matiz 21, el test del repo real.** Ocupa 62-69; D6 no lo rompe (0.0.10, medido).
 - **Matiz 25** es el matiz de la 0.0.4 (arriba).
 - **Matiz 31** es la 0.0.10: medida y sin `calcular` en D4.
-- **Matiz 32 y herencia 2, `PREREGISTRO.md:203-210`.** Se leyeron sin fechas y no quedan desfasadas.
+- **Matiz 32 y herencia 2, `PREREGISTRO.md:203-210`.** Se leyeron sin fechas y no quedan
+  desfasadas. Se leyó hasta la 211, porque la frase de la 210 termina en la 211, que es la última
+  del fichero (fila 11 de la 0.0).
 - **Matiz 37, el recuento de tests.** `state check` cuenta funciones: cada commit de fase sube
   `PROJECT_STATE.md` en las funciones nuevas (F1, 5; F2, 3; F3, 3; de 2405 a 2416).
 - **Herencia 3, los docstrings que D2 y D6 dejan falsos.** Se reescriben en F1 y F3.
@@ -309,8 +311,10 @@ Ninguna negativa se rodeó. Cada una se resolvió por la vía que la propia regl
   - un `git -C` con ruta calculada en un guion;
   - `uv run --project`.
 - El clasificador negó imprimir dos filas de `HOLDOUT-EXPOSICIONES.md`. No se leyeron: la fila del
-  día se escribió con un guion que solo mira la cabecera de la tabla y su última fila por recuento
-  de columnas. Al auditor le negó imprimir las líneas de `PREREGISTRO-INVENTARIO.md` que nombran
+  día se escribió con un guion que lee el fichero sin imprimirlo, busca la cabecera de la tabla y
+  recorre sus filas para insertar la nueva tras la última; solo imprime el número de línea
+  (corregido en la entrega: antes decía que solo miraba la cabecera y la última fila, y el guion
+  se ejecutó sin ensayo en un clon, desviación 11). Al auditor le negó imprimir las líneas de `PREREGISTRO-INVENTARIO.md` que nombran
   `leer_fichero`, y aquí solo constan recuentos.
 
 ### Lo que no se pudo medir o decidir (fase 0)
@@ -376,7 +380,9 @@ Tests nuevos, al final de `tests/unit/test_puerta_holdout.py` (5 funciones y 115
 
 - **El tramo protegido.** Los tests van al final del fichero, sin tocar el tramo 39-119. La huella
   sha256 de 1-119 (`765ecb7d…`) y la de 39-119 (`02192409…`) son las de `main`, y la línea con la
-  huella de la 117 sigue en la 117. Se midió sin imprimir nada.
+  huella de la 117 sigue en la 117. Se midió sin imprimir nada, con `b"\n".join` de las líneas y
+  sin el salto final. Con `sed -n 'A,Bp' | sha256sum` salen `6ba8db16…` y `747fa6bd…`, también
+  iguales en la rama y en `main` (hallazgo A5 del revisor).
 - **Los blancos Unicode.** Van escritos con `chr()` y sin ningún carácter invisible literal en el
   fichero (comprobado por punto de código).
 - **Lo que no se reescribe.** Que tras un gasto correcto la pregunta se lea GASTADA ya lo afirmaba
@@ -477,8 +483,10 @@ tres enmiendas, el id no repetido, `gastar_pregunta` y el kappa que comprueba an
 dice «Queda una deuda con dueño». El commit lleva `Fuente: ADR-0033`.
 
 **`KAPPA-UNA-PARTICION.md`.** Cinco recuadros de corrección, solo insertados: `git diff --numstat`
-da 48 líneas añadidas y 0 quitadas. Los metió un guion que comprueba antes cada línea de anclaje,
-ensayado sobre una copia en la carpeta de trabajo y con la raíz por argumento.
+da 48 líneas añadidas y 0 quitadas (49 desde la corrección de A2 del revisor, desviación 12). Los
+metió un guion que comprueba antes cada línea de anclaje, ensayado sobre una copia en la carpeta
+de trabajo y con la raíz por argumento. Le faltó el clon de `git worktree add` que pide
+`CLAUDE.md`; el ensayo en el clon se hizo después (desviación 11).
 - Uno al principio, con lo que se cierra y las tres frases de dueños que dejan de ser ciertas.
 - Uno junto a las viñetas «Leída y no gastada» y «Con un id repetido».
 - Uno junto a la del fallback de `leer_fichero`.
@@ -606,7 +614,7 @@ de este informe. Cada uno con su `make check` en verde y sellado; los de las fas
 | 8 | Ninguna cifra ni ningún umbral | Hecho | ni `knowledge/spec/` ni el registro de parámetros cambian |
 | 9 | Nada de material del trader: kits y pre-registros sintéticos; nunca `kit kappa --incluir-holdout` sobre el repo real | Hecho | los tests nuevos construyen todo en `tmp_path`; el único contacto con el repo real es el de los tests de `main` que ya lo tenían |
 | 10 | ADR-0036 y ADR-0037 no se abren | Hecho | solo recuentos en la fase 0 |
-| 11 | La línea 117: lecturas por tramos que no la tocan, sin grep que la imprima; el tramo 39-119 no se edita; el desplazamiento, medido por sha256 | Hecho | los tests van al final; las huellas de 1-119 (`765ecb7d…`) y 39-119 (`02192409…`) son las de `main` y la 117 sigue en la 117. Los recuentos sobre el fichero fueron con `grep -c` |
+| 11 | La línea 117: lecturas por tramos que no la tocan, sin grep que la imprima; el tramo 39-119 no se edita; el desplazamiento, medido por sha256 | Hecho | los tests van al final. Las huellas de 1-119 y 39-119 son las de `main` con los dos métodos: `765ecb7d…` y `02192409…` con `b"\n".join` de las líneas, sin el salto final (el guion de la sesión), y `6ba8db16…` y `747fa6bd…` con `sed -n 'A,Bp' \| sha256sum` (hallazgo A5 del revisor). La 117 sigue en la 117. Los recuentos sobre el fichero fueron con `grep -c` |
 | 12 | El inventario de documentos por `grep -l` o `-c` | Hecho | 0.1, «Los documentos» |
 | 13 | D1: los tres arreglos en esta rama | Hecho | F1, F2 y F3. Las dos deudas salen en el cierre («Para la orden de cierre», 1) |
 | 14 | D2 | Hecho | F1; 110 casos |
@@ -638,7 +646,7 @@ de este informe. Cada uno con su `make check` en verde y sellado; los de las fas
 | 40 | F3: la enmienda, el recuadro del README de fidelidad y los recuadros de `KAPPA-UNA-PARTICION.md` | Hecho | F3 |
 | 41 | Comprobación contra `main` con clones en D:, cada test nuevo fallando por lo que afirma | Hecho | «Regresión contra `main`»: 134 de 134, por motivo |
 | 42 | Push como `fix/` y la CI de Linux; único fallo aceptado `test_state_check_ok_on_real_repo` | Hecho para e43cdbd3 (run 48173661872, solo el fallo aceptado); el del último commit, en el mensaje final | «CI de Linux» |
-| 43 | El revisor, con la regla de la 117 y el alcance del encargo | Pendiente en este commit | va al commit de la entrega |
+| 43 | El revisor, con la regla de la 117 y el alcance del encargo | Hecho | una pasada sobre 13dcadad; su informe tal cual en el Anexo, y las respuestas en «Lo que se hizo con los hallazgos del revisor» |
 | 44 | El informe con todo lo que pide el encargo | Hecho | este fichero |
 | 45 | Cada commit con tests nuevos sube el recuento | Hecho | 2405 → 2410 → 2413 → 2416 |
 | 46 | La fila de HOLDOUT de cada día, antes del primer `make check` | Hecho | un solo día, el 2026-12-08; `contrato_rama.py`: «G2: fila … del 2026-12-08 … estadiada» |
@@ -677,6 +685,27 @@ de este informe. Cada uno con su `make check` en verde y sellado; los de las fas
    commit.
 10. **La 0.0.6 se midió con los tests de F3** y no con un pytest suelto, que negó la guardia (fase
     0, «Guardias y clasificador»).
+11. **Los dos guiones que escribieron en el repo no se ensayaron en un clon de `git worktree add`**
+    (hallazgo A1 del revisor; `CLAUDE.md`, «Ensayos aislados», regla 1). Los dos llevaban la raíz
+    por argumento (regla 2), pero no cumplieron la regla 1:
+    - `f3_recuadros.py`, el de los recuadros de `KAPPA-UNA-PARTICION.md` en F3, se ensayó sobre una
+      copia suelta del fichero en la carpeta de trabajo y después se ejecutó sobre el repo;
+    - `fila_holdout.py`, el de la fila del día de `HOLDOUT-EXPOSICIONES.md` en la apertura, se
+      ejecutó directamente sobre el repo (raíz `.`), sin ensayo. El revisor no lo pudo saber; lo
+      encontró la sesión en su transcripción al contestar A1.
+
+    **Medido después, en un clon como manda la regla.** Los dos guiones se ejecutaron en
+    `git worktree add --detach D:/pe main`, con la raíz `D:/pe`: `f3_recuadros.py` (sha256
+    `f942b24c…`) y `fila_holdout.py` (`c5a7d323…`).
+    - `KAPPA-UNA-PARTICION.md` sale byte a byte igual al de e43cdbd3 (`8c38fdf1…`).
+    - `HOLDOUT-EXPOSICIONES.md` sale igual al de 4ec88c09 y al de HEAD (`be79dad2…`).
+    - Se comparó por sha256, sin imprimir nada.
+
+    Después, los dos ficheros del clon volvieron a su estado con `git checkout --`. El clon se quitó
+    sin `--force`, y `git worktree prune`.
+12. **El primer recuadro de `KAPPA-UNA-PARTICION.md` se corrigió tras el revisor** (hallazgo A2). La
+    corrección toca solo líneas que esta rama había insertado. `git diff --numstat main` da ahora 49
+    añadidas y 0 quitadas (eran 48).
 
 ## Lo que no se pudo medir o decidir
 
@@ -704,7 +733,12 @@ de este informe. Cada uno con su `make check` en verde y sellado; los de las fas
 
 Ninguna en toda la rama. La única fila es la del 2026-12-08 en `HOLDOUT-EXPOSICIONES.md`: declara
 lo que leen los `make check` y que la rama no abre material. La comparación leyó en los clones lo
-mismo que un `make check` («Regresión contra `main`», «Lectura de `data/`»).
+mismo que un `make check` («Regresión contra `main`», «Lectura de `data/`»). El ensayo de la
+desviación 11 hizo que `fila_holdout.py` leyera y reescribiera, en el clon, el
+`HOLDOUT-EXPOSICIONES.md` de `main`, igual que en la apertura. El guion lee el fichero entero sin
+imprimirlo, busca la cabecera de la tabla, recorre sus filas hasta la última e inserta la nueva
+detrás (comprueba que la nueva tenga seis `|`). Solo imprime el número de línea. Se comparó por
+sha256, sin imprimir nada.
 
 ## CI de Linux
 
@@ -714,9 +748,10 @@ mismo que un `make check` («Regresión contra `main`», «Lectura de `data/`»)
 | run | commit | resultado |
 |---|---|---|
 | 48173661872 | e43cdbd3 (F3, el último del código) | `make check` sale con 2 por un único fallo, el aceptado: `1 failed, 4130 passed, 103 skipped in 466.96s`. Falla `tests/unit/test_cli.py::test_state_check_ok_on_real_repo`, con «ERROR: PROJECT_STATE declara la rama 'trabajo/puerta-antes-de-f26'; la rama actual es 'fix/puerta-antes-de-f26'» (`gh run view 48173661872 --log-failed`, filtrado a las líneas `FAILED`, el resumen y ese `ERROR`, con las fechas enmascaradas) |
+| 48181756841 | 13dcadad (la comparación y el informe) | el mismo y único fallo aceptado: `1 failed, 4130 passed, 103 skipped in 357.43s`, `test_state_check_ok_on_real_repo` por el nombre `fix/` (lo mismo, filtrado y enmascarado) |
 
-El run de este commit va en el de la entrega. El de la entrega va en el mensaje final, porque no
-puede ir en el commit que prueba.
+El commit de la entrega (este, con el informe del revisor) se empuja después de sellarse. Su run es
+el que cuenta, y va en el mensaje final a Aleks, porque no puede ir en el commit que prueba.
 
 ## Para la orden de cierre
 
@@ -764,21 +799,292 @@ letras de la Next Action.
   siendo de la rama de F26, como dice el encargo. No se abrieron, y no se sabe si D4 y D5 las
   desfasan.
 - **`knowledge/cases/holdout/README.md`.** Sin leer (arriba).
-- **Sin desfase:** `PREREGISTRO.md` (22-28 y 203-210, fase 0), ADR-0096 «Impacto» (189-191) y
+- **Sin desfase:** `PREREGISTRO.md` (22-28 y 203-211, fase 0), ADR-0096 «Impacto» (189-191) y
   ADR-0041.
 
 **5. El recuento de tests.** `PROJECT_STATE.md` dice 2416 funciones de test (2405 en `main`; +11:
 5, 3 y 3). `make check` de F3: 4228 en verde y 6 xfailed (4094 en la fase 0; +134).
+
+**6. Para la fila de esta rama en `ERRORES-RECURRENTES.md`** (la escribe `cerrar-rama`):
+- **Lo que encontró el revisor.** A1 (bloquea): dos guiones que escribían en el repo, sin ensayo
+  en un clon de `git worktree add`: uno ensayado sobre una copia suelta, el otro sin ensayo.
+- **La lección.** Un guion que escribe se ensaya en el clon AUNQUE sea corto, solo inserte y
+  compruebe sus anclajes. La regla 2 (la raíz por argumento) no sustituye a la 1. Y el ensayo hecho
+  después en el clon, comparando por sha256 con lo commiteado, es la forma de comprobar lo que ya
+  se ejecutó.
+- **A2 (importa).** Un recuadro que dice «esa rama» y cita una línea de código tiene que nombrar el
+  `main` por su sha: en un recuadro, «esa rama» es la que lo escribe.
+- **Lo que deja.** El patrón 3 de `:46` gana su arreglo: el fallback a `holdout-1` ya no existe.
 
 ## Uso del plan
 
 No medido. El encargo pide preguntarlo a Aleks al entregar, y se le pregunta en el mensaje de
 entrega. Si contesta, el dato va al registro del cierre.
 
+## Lo que se hizo con los hallazgos del revisor
+
+El informe del revisor, tal cual, va en el Anexo. No se retira nada: no cita ningún tramo no
+citable ni ninguna fecha reservada.
+
+| # | Gravedad | Qué se hizo |
+|---|---|---|
+| A1 | bloquea | **Aceptado, declarado y medido.** Desviación 11. La sesión encontró además un segundo caso: `fila_holdout.py`, sin ensayo. Los dos guiones, ejecutados después en un clon `git worktree add --detach D:/pe main`, dan byte a byte lo commiteado (sha256). No hay nada que repetir en el repo: el resultado está probado igual al que da el ensayo correcto. La lección va a «Para la orden de cierre», punto 6 |
+| A2 | importa | **Corregido** en `KAPPA-UNA-PARTICION.md`, dentro del recuadro que esta rama insertó. Ahora dice «la línea en el `main` de antes de `trabajo/kappa-una-particion` (3da70faf)… En el tag F40g, y en el `main` de antes de `trabajo/puerta-antes-de-f26` (f373c298), es la `:403`». Medido con `git show <sha>:src/botsito/cases/holdout.py \| grep -n 'RESERVADAS\[0\]'`: 331 en 3da70faf y 403 en f373c298. `git diff --numstat main` de ese fichero: 49 y 0 (desviación 12) |
+| A3 | menor | **Unificado.** La frase de la 210 termina en la 211, que es la última línea del fichero, así que el texto propio dice 203-211, con la nota en «El encargo frente al repo». Las citas del auditor, dentro de su informe, quedan tal cual |
+| A4 | menor | **Se mantiene.** La línea de PLANTILLA es la convención de `abrir-rama` (paso 4). Los informes cerrados la conservan: `KAPPA-UNA-PARTICION.md`, `GRABADOR-SIN-BUCLE.md` y `RECORTE-ESTADO-2026-12.md` la llevan en sus primeros 600 caracteres. Su texto ya dice el estado final |
+| A5 | menor | **Corregido.** F1 y la fila 11 de «El encargo, punto por punto» dicen ahora los dos métodos y sus huellas: `b"\n".join` sin el salto final (`765ecb7d…` y `02192409…`) y `sed -n 'A,Bp' \| sha256sum` (`6ba8db16…` y `747fa6bd…`). Los dos dan lo mismo en la rama que en `main`, medido otra vez por la sesión |
+
+**«Lo que no pude comprobar» del revisor.**
+- **`vistos.yaml` antes de `abrir`.** No es un hallazgo, como dice el revisor. Un error de
+  `vistos.yaml` puede repetir un día de ese fichero, y ese mensaje es el mismo que da `main` en
+  kappa sin holdout y en cualquier comando que lo lea, sin ninguna puerta. D4 solo lo adelanta
+  a antes de gastar.
+- **El guion de la fila de HOLDOUT.** Contestado en A1: se ejecutó sin ensayo, y el ensayo hecho
+  después en el clon da el mismo fichero.
+- **Lo demás** (lo ejecutado fuera del repo, el sello de los commits anteriores y el detalle del
+  run 48173661872) queda en el informe y en los logs de la CI.
+
+## Anexo · El informe del subagente `revisor` (entrega, 2026-12-08)
+
+Una pasada, sobre 13dcadad, con la regla de la línea 117 y el alcance del encargo en su mensaje.
+Tal cual:
+
+## Informe del revisor · trabajo/puerta-antes-de-f26 · 2026-12-08
+
+Revisado: HEAD 13dcadad, con el árbol limpio, contra la base `main` f373c298 (`git merge-base main HEAD` = `git rev-parse main`). Commits: 4ec88c09, 7220d8b3, 461a3e4b, c7a0b10f, e43cdbd3 y 13dcadad.
+
+Este informe no está todavía en 13dcadad, y es lo esperado: va en el commit siguiente con las respuestas (fila 43 de «El encargo, punto por punto», `PUERTA-ANTES-DE-F26.md:641`). No es un hallazgo.
+
+### Eje (a) · Reglas de la casa
+
+Resumen: 1 bloquea, 1 importa, 3 menor.
+
+| # | Gravedad | Hallazgo | Evidencia |
+|---|---|---|---|
+| A1 | bloquea | **Un guion que escribe se ensayó sobre una copia suelta, y no se declara como desviación.** Los cinco recuadros de `KAPPA-UNA-PARTICION.md` los insertó un guion «ensayado sobre una copia en la carpeta de trabajo». `CLAUDE.md` exige ensayarlo en un clon desechable de `git worktree add`, «no con copias sueltas de ficheros». La raíz sí iba por argumento (regla 2), pero la regla 1 es otra. «Desviaciones» (1-10) no lo recoge. El resultado en el árbol está bien: `git diff --numstat` da 48 líneas añadidas y 0 quitadas, y no hay ningún CR. Así que el arreglo es declararlo, no repetirlo: una desviación con lo que se hizo y por qué el resultado está intacto, y su línea en «Para la orden de cierre», para `ERRORES-RECURRENTES.md`. | `PUERTA-ANTES-DE-F26.md:479-481`: «Los metió un guion que comprueba antes cada línea de anclaje, ensayado sobre una copia en la carpeta de trabajo y con la raíz por argumento.» `CLAUDE.md:68`: «Un script que escribe archivos se ensaya en un clon desechable creado con `git worktree add` en un directorio temporal, no con copias sueltas de ficheros.» |
+| A2 | importa | **El primer recuadro de `KAPPA-UNA-PARTICION.md` atribuye una línea de código al `main` equivocado.** Dice que `holdout.py:331` es «la línea en el `main` de antes de esa rama», y en ese recuadro «esa rama» es `trabajo/puerta-antes-de-f26`. En ese `main` (f373c298), la `:331` es `def gastar_pregunta` y el fallback está en la `:403`. La `:331` es la de 3da70faf, el `main` de antes de F40g, que es lo que dice bien el propio informe de la rama. Hay que corregirlo antes del merge: cuando ese recuadro esté en `main`, solo se podrá corregir con otro recuadro. | `KAPPA-UNA-PARTICION.md:31`. `git show 3da70faf:src/botsito/cases/holdout.py \| grep -n "RESERVADAS\[0\]"` da `331:`; lo mismo sobre `f373c298` y sobre `stable/F40g-kappa-una-particion` da `403:`. `git show main:src/botsito/cases/holdout.py \| grep -n "^def gastar_pregunta"` da `331:`. El informe acierta en `PUERTA-ANTES-DE-F26.md:489-490`. |
+| A3 | menor | **Dos rangos distintos para el mismo tramo de `PREREGISTRO.md`.** La fila 11 de la 0.0 dice «Las 203-211». El resto del informe dice 203-210. | `PUERTA-ANTES-DE-F26.md:77` frente a `:183` y `:767`. |
+| A4 | menor | **Queda la palabra «PLANTILLA:» en la cabecera de un informe ya terminado.** | `PUERTA-ANTES-DE-F26.md:3`. |
+| A5 | menor | **Las huellas del tramo protegido no dicen con qué método se calcularon.** Con la orden que nombra el encargo (`sed -n 'A,Bp' \| sha256sum`) salen 6ba8db16… (1-119) y 747fa6bd… (39-119), iguales en la rama y en `main`. Los `765ecb7d…` y `02192409…` del informe salen con `'\n'.join` de las líneas, sin el salto final. Lo que afirma el informe (que son las de `main`) es cierto; solo falta decir el método. | `PUERTA-ANTES-DE-F26.md:378` y `:609`. Mis medidas: `sed -n '39,119p' tests/unit/test_puerta_holdout.py \| sha256sum` y lo mismo sobre `git show main:…` dan `747fa6bd…` las dos veces; con `uv run python -c` (join con `\n`) salen `02192409` y `765ecb7d`. |
+
+Comprobado sin hallazgos:
+1. **El contrato.**
+   - `uv run python scripts/contrato_rama.py`, tal cual: «CONTRATO: 23 ficheros dentro del contrato de trabajo/puerta-antes-de-f26 (riesgo medio, artefacto docs/validation/PUERTA-ANTES-DE-F26.md, tramo 'R5', 3 comprobaciones para el revisor)» y «G2: fila de HOLDOUT-EXPOSICIONES del 2026-12-08 para trabajo/puerta-antes-de-f26, estadiada». Exit 0.
+   - `uv run botsito state check`: «OK: rama 'trabajo/puerta-antes-de-f26' …», exit 0.
+   - El pytest de las comprobaciones, con `-q -p no:cacheprovider`: exit 0 y sin fallos. Con el `-q` doble no sale la línea de resumen. Contados con `--co -q … \| grep -v "::"`: 12 + 42 + 190 + 6 = 250 casos.
+   - `make check` no lo ejecuté. Su `make-check.log` dice `SELLO: make check en verde sobre el arbol 7564d55b…`, y ese es el árbol de 13dcadad (`git rev-parse 13dcadad^{tree}`). También dice `4228 passed, 6 xfailed` y `PICO DE MEMORIA … 583 MiB`. El único «failed» del log es el de «xfailed».
+2. **El trailer `Fuente:`.** El único commit que toca `knowledge/cases/` es e43cdbd3, y lleva `Fuente: ADR-0033` en el cuerpo. ADR-0033 existe. Ningún commit toca `knowledge/spec/`.
+3. **El holdout y el material.**
+   - Nada bajo `knowledge/cases/holdout/`.
+   - El informe no cuenta la lectura de ningún libro, imagen, fotograma ni transcripción.
+   - La fila del día está en 4ec88c09, antes del primer `make check`. Añade 1 línea y no quita ninguna. Por recuento, nombra la rama y el 2026-12-08, no lleva otra fecha y menciona el diagnóstico, lo sintético, los ADR y `make check`.
+4. **Los regímenes de cambio.** El diff no toca `knowledge/evidence`, `knowledge/feedback`, `data/manifests`, las transcripciones, los fotogramas ni `libros.yaml`.
+5. **Las ambigüedades.** No cambian.
+6. **Los ADR.** El `## Estado` de ADR-0033 sigue en `ACTIVE` (`:339`). La enmienda nueva (`:260`) va entre la de F40g (`:238`) y «Fecha / fase» (`:333`). `git diff --numstat` da 73 líneas añadidas y 0 quitadas.
+7. **Los informes cerrados.** `KAPPA-UNA-PARTICION.md` da 48 líneas añadidas y 0 quitadas: solo recuadros `>`, cada uno con fecha y rama.
+8. **Las tres guardias de una `cita`.** No aplica: ningún sitio nuevo con `cita`.
+9. **Lo demás de `CLAUDE.md`.**
+   - Ninguna cifra en la forma ejecutable, y `knowledge/spec` no cambia.
+   - El informe existe y termina en «Rama lista para revisión, NO cerrada.» (`:784`).
+   - `PROJECT_STATE.md` tiene 24.665 bytes.
+   - El Archivo 103 es el `PROJECT_STATE.md` de `main` entero: el sha256 de las 180 últimas líneas de HISTORIA es igual al de `git show main:PROJECT_STATE.md` (e630f6b3…).
+   - Ningún fichero de la rama lleva CR.
+   - Citas comprobadas contra su fuente, todas bien:
+     - `PROJECT_STATE.md:124` y `:160`: el texto y sus bytes, 190 y 194;
+     - `paquete.py:1544` (`abrir`);
+     - `test_import_contracts.py:218-234`, con 4 llamadas en `paquete.py` y 1 en `kappa.py`, que es su `def`;
+     - `cli.py:1858-1860`, que escribe en stderr;
+     - las líneas de `main` de la 0.0.1 (`holdout.py:95`, `:154-171`, `:331`, `:372`);
+     - la viñeta «Pendiente con dueño» de ADR-0096 «Impacto», que no nombra dueño;
+     - `PREREGISTRO.md` 22-28 y 203-210, que no quedan desfasadas;
+     - `ERRORES-RECURRENTES.md:46` y `:153`, por recuento;
+     - la tabla de la 0.0.2 contra su anexo: 144 filas de las familias 1-12, las 144 con «gastar no lanza» y ABIERTA después, 111 con «bytes cambian»; con el borrador, 172 filas con «bytes iguales» y ninguna «no lanza». El `holdout.py` commiteado tiene el sha256 del borrador medido (`2dded5cc…`).
+   - La negativa de la guardia al pytest suelto y la 0.0.6 medida con los tests de F3 están declaradas (Desviación 10). No lo cuento como rodear la guardia: esos tests los pide F3 y viven en `tests/`, como cualquier test de la rama.
+10. **La afirmación de los items de evidencia nuevos.** La rama no añade ninguno.
+
+### Eje (b) · Encargo
+
+Resumen: 0 bloquea, 0 importa, 0 menor. Requisitos: 49 hechos y 2 hechos de otra forma, los dos declarados; 0 parciales y 0 no hechos. Queda 1 pendiente esperado (el revisor) y 1 que está declarado pero no se puede comprobar.
+
+| # | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| 1 | Base: `main` en el estado del cierre de F40h, el tag sobre su merge y ninguna otra rama; el sha de `main` en el informe | Hecho | `PUERTA-ANTES-DE-F26.md:8-24`. `git rev-parse "stable/F40h-grabador-sin-bucle^{commit}" main^1` da 9ebdc0fa las dos veces. |
+| 2 | El tag F40i, previsto y sin crear | Hecho | `git tag -l "stable/F40i*" \| wc -l` da 0. |
+| 3 | `PROJECT_STATE.md` por debajo de 24.900 tras la apertura, y `Current Feature` corto | Hecho | `wc -c` da 24.665; `Current Feature` ocupa una línea. |
+| 4 | El contrato; lo que haga falta de más, en la fase 0 y dicho | Hecho | `contrato.yaml:10` (los anexos) entra en 7220d8b3; Desviación 1. |
+| 5 | No se abre ningún holdout; ninguna línea de pregunta ni autorización; `PREREGISTRO.md` y el material, intactos | Hecho | 0 rutas protegidas en `git diff --name-only main...HEAD`; `git diff --quiet main...HEAD -- docs/validation/PREREGISTRO.md` sale con 0. |
+| 6 | No se construye el comando de F26, y `abrir_caso` no se toca | Hecho | `cli.py` sin diff; `git diff main...HEAD -- src/ \| grep -c abrir_caso` da 0. |
+| 7 | El orden comprobar → gastar → leer, y una pregunta abre UNA partición | Hecho | `paquete.py:1544-1545`, y después `leer_y_calcular`. `holdout.py:310-315`, sin cambios. |
+| 8 | Ninguna cifra ni ningún umbral | Hecho | `knowledge/spec` sin diff; `make check` en verde. |
+| 9 | Los tests nuevos, con kits y pre-registros sintéticos | Hecho | En `test_puerta_holdout.py:729-1172`: 0 `REPO` y 31 `tmp_path`. Los anexos trabajan en directorios temporales. |
+| 10 | Nunca `kit kappa --incluir-holdout` sobre el repo real; ADR-0036 y ADR-0037 sin abrir; de la carpeta del diagnóstico, solo los cuatro ficheros y sin `git apply` (D9) | Declarado; no comprobable | `PUERTA-ANTES-DE-F26.md:11-12`, `:37-39`, `:608` y `:619`. No deja rastro en el repo. |
+| 11 | El tramo 39-119 no se edita, y el desplazamiento se mide por sha256 | Hecho | El sha256 del tramo es igual en la rama y en `main` (747fa6bd…); el fichero de tests da 444 líneas añadidas y 0 quitadas. |
+| 12 | El inventario, por `grep -l` o `-c` | Hecho | `PUERTA-ANTES-DE-F26.md:106-145`. |
+| 13 | D1 | Hecho | F1 a F3. Las dos líneas de Technical Debt, en «Para la orden de cierre» (`:723-738`). |
+| 14 | D2 | Hecho | `holdout.py:401-423`. |
+| 15 | D3, solo para el id citado, y su límite en «NO cierra» | Hecho | `holdout.py:285-293`; ADR-0033 `:319-322`. |
+| 16 | D4, en su orden y contando sin nombrar | Hecho de otra forma (declarado) | `paquete.py:1466-1543`. La negativa de F40g va entre `vistos.yaml` y la comparación, y la parte de desarrollo se comprueba sin `calcular` (Desviación 4). |
+| 17 | D4: `etiquetas_de_registros(` solo en `paquete.py` | Hecho | `grep -rc` da 4 en `paquete.py` y 1 en `kappa.py`, que es su `def`. |
+| 18 | D4: la consecuencia, escrita en el informe | Hecho | `PUERTA-ANTES-DE-F26.md:407-412`; docstring en `paquete.py:1374`. |
+| 19 | D5: «en ninguna de las dos rondas», conservando la subcadena | Hecho | `paquete.py:1485`. Los tests de hoy que la buscan (`:654` y `:689`), en verde. |
+| 20 | D5: el aviso de «YA se gastó» en todo error posterior a gastar, y en ninguno anterior | Hecho | `paquete.py:1554-1556`; `test_puerta_holdout.py:1010` y `:1029`. |
+| 21 | D6 | Hecho | `holdout.py:456-467`. |
+| 22 | D7 | Hecho | ADR-0033 `:260-332`: 73 líneas añadidas y 0 quitadas; el Estado sigue en ACTIVE. |
+| 23 | D8, en el commit de F3 y con `Fuente: ADR-0033` | Hecho | El diff del README cambia solo el recuadro; el trailer está en el cuerpo de e43cdbd3. |
+| 24 | PARADA solo en sus cuatro casos | Hecho (no se dio ninguno) | `PUERTA-ANTES-DE-F26.md:332-341`. |
+| 25 | El auditor, con la regla de la 117, la del recuento y los tramos de ADR | Hecho | `PUERTA-ANTES-DE-F26.md:198-204`. |
+| 26 | 0.0: las 11 afirmaciones, y la 0.0.2 con guion sintético en LF, CRLF y BOM | Hecho | `PUERTA-ANTES-DE-F26.md:65-104`; contrastada con su anexo (eje (a), 9). |
+| 27 | 0.0.10: los tests con el borrador y las líneas 60-75 | Hecho | `PUERTA-ANTES-DE-F26.md:76`. Leí `test_puerta_holdout.py:62-69`: pide lo que dice el informe. |
+| 28 | 0.1, y lo de rutas protegidas a «Para la orden de cierre» | Hecho | `PUERTA-ANTES-DE-F26.md:106-145` y `:754-768`. |
+| 29 | La fase 0, un commit con su `make check` | Hecho | 7220d8b3. |
+| 30 | F1: el parametrizado de las 13 familias, con `write_bytes` | Hecho de otra forma (declarado) | `test_puerta_holdout.py:750-807`: 36 formas en LF, CRLF y BOM, 108 casos (Desviación 2). |
+| 31 | F1: la escritura que no prende lanza tras releer | Hecho | `test_puerta_holdout.py:810-822`. |
+| 32 | F1: un id repetido cierra la puerta con una autorización válida | Hecho | `test_puerta_holdout.py:842-864`. |
+| 33 | Los tests de hoy no se debilitan | Hecho | Punto 5 del alcance, abajo. |
+| 34 | F1, F2 y F3, un commit cada una con su `make check` | Hecho | 461a3e4b, c7a0b10f y e43cdbd3. |
+| 35 | F2: la abierta en una sola ronda, en los dos sentidos | Hecho | `test_puerta_holdout.py:937-950`. |
+| 36 | F2: el duplicado de un caso de la abierta | Hecho | `test_puerta_holdout.py:951-957`; `escribir_registro` lo admite (`PUERTA-ANTES-DE-F26.md:441-442`). |
+| 37 | F2: `vistos.yaml` ilegible | Hecho | `test_puerta_holdout.py:958`. |
+| 38 | F2: un nombre de ronda inválido, pasado a la función | Hecho | `test_puerta_holdout.py:959` y `:1001-1003`. |
+| 39 | F2: el mensaje «en ninguna de las dos rondas» | Hecho | `test_puerta_holdout.py:1013-1029`. |
+| 40 | F2: un fallo posterior a gastar dice que la pregunta se gastó | Hecho | `test_puerta_holdout.py:1032-1062`. |
+| 41 | F2: un test afirma que ningún mensaje anterior a `abrir` nombra un caso | Hecho | `test_puerta_holdout.py:1008-1009` y `:1029`. |
+| 42 | F2: cada test afirma que P1 sigue ABIERTA, que no se llama a `abrir` y el mensaje | Hecho | `test_puerta_holdout.py:1004-1007`. |
+| 43 | F3: las cuatro viñetas de tests | Hecho | `test_puerta_holdout.py:1104-1172`. |
+| 44 | F3: la enmienda, el README de fidelidad y los recuadros de `KAPPA-UNA-PARTICION.md` | Hecho | Están los tres. La cita de línea de un recuadro es el hallazgo A2 del eje (a). |
+| 45 | La comparación contra `main`, en clones desechables en D: | Hecho | `PUERTA-ANTES-DE-F26.md:506-589`. `ls D:/pf` dice que ya no existe, y `git worktree list` solo da el principal. |
+| 46 | Push como `fix/` y CI de Linux, con solo el fallo aceptado | Hecho | `git ls-remote`: `fix/puerta-antes-de-f26` está en 13dcadad. Run 48181756841: «1 failed, 4130 passed, 103 skipped», y el único FAILED es `test_state_check_ok_on_real_repo`. |
+| 47 | El revisor, con su informe pegado | Pendiente, esperado | Va en el commit siguiente. |
+| 48 | El informe, con todo lo que pide el encargo, «Para la orden de cierre» incluida | Hecho | `PUERTA-ANTES-DE-F26.md:63-771`. |
+| 49 | Cada commit con tests nuevos sube el recuento | Hecho | `git show <commit>:PROJECT_STATE.md` da 2405, 2405, 2410, 2413 y 2416. |
+| 50 | La fila de HOLDOUT de cada día, antes del primer `make check` | Hecho | Está en 4ec88c09. |
+| 51 | El uso del plan | Hecho («no medido», se pregunta al entregar) | `PUERTA-ANTES-DE-F26.md:773-776`. |
+| 52 | «El encargo, punto por punto» (E5) | Hecho | `PUERTA-ANTES-DE-F26.md:591-646`. |
+| 53 | Terminar con «Rama lista para revisión, NO cerrada.» | Hecho | `PUERTA-ANTES-DE-F26.md:784`. |
+
+**Lo que la rama hace y el encargo no pide.** Está todo declarado en el informe:
+- el test `test_el_id_repetido_cierra_solo_su_pregunta` (Desviación 3);
+- quitar la pista de los reservados cuando se usa `incluir_holdout` (Desviación 5);
+- `_texto_como_lo_lee_la_puerta` (F1);
+- la viñeta de los dueños en la enmienda.
+
+**Lo que el encargo dice que no se toca:** comprobado en las filas 5, 6 y 11.
+
+**FASE 0.** Tiene su «¿PARADA?» (no se dio ninguna). No hay respuestas del consultor que copiar, y el informe tiene «El encargo, punto por punto».
+
+**El alcance de la ENTREGA, punto por punto:**
+1. **Ninguna forma de línea que la puerta lea ABIERTA puede leerse dos veces: Hecho.**
+   - Por construcción, `gastar_pregunta` solo vuelve si, al releer con la misma lectura que la puerta (`_texto_como_lo_lee_la_puerta` y `preguntas_del_preregistro`), la pregunta está GASTADA (`holdout.py:419-423`). Antes de escribir, niega si el texto nuevo no la dejaría GASTADA (`:402-409`).
+   - Un id citado más de una vez cierra la puerta (`:285-293`). Con un solo `_PREGUNTA` del id, el estado GASTADA de lo releído es el que lee la puerta.
+   - Si lanza, en kappa la excepción sale antes de `leer_y_calcular` (`paquete.py:1545`), así que no se lee nada.
+   - Las formas que no casan por líneas (las que tienen U+2028 o `\r` suelto) caen en la negativa previa. Lo prueba `test_gastar_niega_…` con 108 casos, que en `main` dan «DID NOT RAISE» (`PUERTA-ANTES-DE-F26.md:555`).
+   - Dos límites que no son de este punto ni nuevos. Restaurar a mano el fichero gastado lo reabre, y por eso los mensajes dicen «no se restaura». `leer_fichero` llama a `abrir` y no gasta, como manda el docstring de `abrir` (`holdout.py:330-331`), y no tiene ningún llamador de producción.
+2. **Ningún camino de kappa gasta sin poder leer por algo que se podía saber antes: Hecho.**
+   - Antes de `abrir` se comprueban el nombre de las rondas y `vistos.yaml`, que se lee entero aunque la lista de días vaya vacía (`paquete.py:454-457` y `:395-426`). Después, que la abierta tenga etiqueta, que tenga los mismos casos en las dos rondas y que no haya duplicados (`:1508` y `:1518`), y que la parte de desarrollo se lea y case (`:1535`).
+   - Las unidades son `caso|sesion_h4`, y `parsear_etiqueta` exige todas las sesiones (`kappa.py:71-73`). Por eso, con los mismos casos en las dos rondas, `calcular` ya no puede fallar por unidades distintas. La configuración prohíbe que no haya sesiones (`paquete.py:289-290`), así que tampoco puede fallar por «no hay unidades».
+   - Tras gastar solo queda una etiqueta de la abierta mal formada, que solo se sabe leyéndola y está declarada en «NO cierra», o lo imprevisto. Los dos casos llevan el aviso de D5.
+3. **Ningún mensaje anterior a `abrir` nombra un caso reservado: Hecho**, con una reserva en «Lo que no pude comprobar» (`vistos.yaml`).
+   - Los mensajes de D4 cuentan y no nombran (`paquete.py:1508-1524`).
+   - Los de desarrollo leen con todos los reservados en `excluir`. `etiquetados` sale del mismo `activos(...)` que usa `etiquetas_de_registros`, y los retirados están dentro, porque `casos_ocultos` es `casos_reservados` (`holdout.py:592-600`).
+   - La negativa de D6 no repite la ruta (`holdout.py:457-463`), y `_NUNCA_SE_ABRE` tampoco la nombra (`:525-528`).
+   - Un test lo afirma en 8 escenarios (`test_puerta_holdout.py:1008-1009` y `:1029`).
+4. **`leer_fichero` no abre nada que no sea de una partición conocida: Hecho.** Decide sobre la ruta resuelta: un enlace se resuelve antes de decidir. Niega con `not resto or resto[0] not in CARPETAS_RESERVADAS` antes de los retirados y de `abrir` (`holdout.py:456-463`). Lo demás pasa por `abrir` con su partición (`:467`). Lo prueban `test_puerta_holdout.py:1104-1172`. El test del repo real (`:62-69`) sigue en verde.
+5. **Ningún test quedó debilitado: Hecho.**
+   - `git diff --numstat main...HEAD -- tests/` da `444 0 tests/unit/test_puerta_holdout.py` y nada más.
+   - El tramo 39-119 tiene la misma huella en la rama y en `main`.
+   - En las líneas nuevas no hay ningún `skip` ni `xfail` (recuento 0), y no cambia ninguna configuración de pytest (`pyproject.toml`, `conftest.py`, `Makefile`: 0).
+   - Los tests de hoy que miré siguen afirmando lo mismo: T2, T3 y `:572-616`, que sigue llegando a la puerta con `HoldoutCerradoError`, y `test_kit.py:795-850`.
+   - La colección da 250 casos y pasan todos.
+6. **Nada de la rama lee material real: Hecho** en lo que deja escrito: tests y anexos sintéticos. El único contacto con el repo real es el de los tests de `main` (el tramo 39-119), igual que en cada `make check`, y la fila del día lo declara. `contar_preguntas.py` lee `git show main:docs/validation/PREREGISTRO.md`, como pide la 0.0.11. Lo que la sesión ejecutó no deja rastro (fila 10).
+
+Hallazgos del eje (b): sin hallazgos.
+
+### Lo que no pude comprobar
+
+- **Lo que la sesión ejecutó o abrió fuera del repo.** Que no corrió `kit kappa --incluir-holdout` sobre el repo real, que no abrió ADR-0036 ni ADR-0037, y que de `C:\Users\USER\Desktop\diagnosticos\` solo leyó los cuatro ficheros, sin `git apply`. Solo está la palabra del informe. Esa carpeta no la abrí.
+- **Si el encargo está copiado tal cual.** No tengo el mensaje original.
+- **El sello de los `make check` de los commits anteriores.** Solo queda el log del último, cuyo sello es el árbol de 13dcadad. Que los commits existan es indicio de que el hook los aceptó con sello.
+- **La CI de e43cdbd3 (run 48173661872).** `gh run list` la da como `failure`; su detalle lo tomo del informe. Solo leí el log de fallos de 48181756841.
+- **`vistos.yaml` antes de `abrir`.** Sus errores pueden repetir un `dia` válido de `vistos.yaml` (`paquete.py:392`, a través de `_fecha_vista`, y el error de YAML). Si alguno de esos días es reservado no lo puedo saber sin exponerlo. No es nuevo: en `main`, el kappa sin holdout y los demás comandos que leen `vistos.yaml` dan el mismo mensaje sin pasar por ninguna puerta.
+- **El texto de la fila de `HOLDOUT-EXPOSICIONES.md`.** Solo la medí por recuentos. Tampoco sé si el guion que la escribió (`PUERTA-ANTES-DE-F26.md:311-313`) se ensayó en un clon: el informe no lo dice.
+- **`knowledge/cases/holdout/README.md`.** No se abre, por regla.
+- **La línea de resumen de pytest.** Con el `-q` doble no sale. La guardia me negó filtrar la salida con `sed` detrás de pytest, y no lo rodeé: el recuento sale de `--co`.
+
+### Comandos ejecutados
+
+1. `git branch --show-current`; `git merge-base main HEAD`; `git rev-parse main`; `git log --format='%h %s' main..HEAD`; `git status --short`
+2. `git diff --stat main...HEAD`
+3. Read de `docs/encargos/trabajo-puerta-antes-de-f26.md` y de `contrato.yaml`
+4. `uv run python scripts/contrato_rama.py`
+5. `uv run botsito state check`
+6. `uv run pytest <los 4 ficheros> -q -p no:cacheprovider 2>&1 \| sed -E …`: NEGADO por la guardia (sed detrás de pytest)
+7. `uv run pytest <los 4 ficheros> -q -p no:cacheprovider 2>&1 \| tail -n 2`, en segundo plano: exit 0
+8. `ls -la make-check.log`; `grep -n -E "SELLO|PICO DE MEMORIA|passed|failed" make-check.log \| tail -n 8`
+9. `git rev-parse <commit>^{tree}` para 13dcadad, e43cdbd3, c7a0b10f, 461a3e4b y 7220d8b3
+10. Read de `docs/validation/PUERTA-ANTES-DE-F26.md` (1-785)
+11. `git diff main...HEAD -- src/botsito/cases/holdout.py`; Read de `holdout.py` (40-478 y 578-607)
+12. `git diff main...HEAD -- src/botsito/cases/paquete.py`; Read de `paquete.py` (1325-1414 y 386-484)
+13. `grep -n -E "^def \|raise \|class " src/botsito/cases/kappa.py`; Read de `kappa.py` (35-176)
+14. `grep -n -E "^def (vistos_en_el_paquete\|fecha_de_sesion\|cargar_vistos)" src/botsito/cases/*.py`; `grep -n -A 12 "^def _yaml" …/paquete.py`; `grep -n -E "nombres_sesiones" …/paquete.py`; `grep -n -E "sesiones_h4\|…" …/paquete.py`
+15. `grep -n -E "^def (casos_ocultos\|casos_retirados\|casos_reservados\|_fecha_vista)" src/botsito/cases/*.py`; `grep -n -A 4 "^_NUNCA_SE_ABRE" …/holdout.py`
+16. `git diff --numstat main...HEAD -- tests/`; `git diff --name-status main...HEAD -- tests/`
+17. `sed -n '39,119p' tests/unit/test_puerta_holdout.py \| sha256sum` y el mismo sobre `git show main:…`; `sed -n '1,119p' … \| sha256sum` (rama y `main`); `wc -l`
+18. `uv run python -c` con hashlib, que imprime solo los prefijos de las huellas y el recuento de CR del fichero de tests
+19. Read de `tests/unit/test_puerta_holdout.py` (560-1172)
+20. `sed -n '729,1172p' … \| grep -c -E "skip\|xfail\|importorskip"`; `git diff --name-only main...HEAD -- pyproject.toml conftest.py tests/conftest.py setup.cfg pytest.ini Makefile \| wc -l`
+21. `grep -n -A 3 "addopts" pyproject.toml`
+22. `uv run pytest <los 4 ficheros> --co -q -p no:cacheprovider 2>&1 \| grep -v "::"`
+23. `grep -c -i "failed" make-check.log`; `grep -n -i -E "error\|failed\|exit" make-check.log \| head`; `sed -n '1,8p' make-check.log`
+24. `git log --format='%h%n%B' main..HEAD -- knowledge/spec knowledge/cases`
+25. `git diff --numstat main...HEAD -- <los 6 documentos>`
+26. `git diff main...HEAD -- docs/validation/HOLDOUT-EXPOSICIONES.md \| grep …`: solo con `-c` (la fila del día, «diagn», «sint», ADR-0033, ADR-0096, «make check», «ADR», «tramo», fechas, fechas distintas de hoy)
+27. `git log --format='%h %s' main..HEAD -- docs/validation/HOLDOUT-EXPOSICIONES.md`; un `for` sobre los commits: NEGADO por la guardia; `git log --format='== %h' --name-status main..HEAD`
+28. `grep -n -A 2 "^## Estado" docs/adr/0033-… \| sed` (fechas enmascaradas); `grep -n "^## " … \| sed`; `sed -n '260,336p' … \| sed` (fechas enmascaradas)
+29. `ls docs/adr/ \| grep -c "^0096-"`; `sed -n '180,195p' docs/adr/0096-*.md \| grep -c <fecha>`; `grep -n "^## " docs/adr/0096-*.md \| sed`; `sed -n '180,193p' docs/adr/0096-*.md`
+30. `git diff -U1 main...HEAD -- docs/validation/KAPPA-UNA-PARTICION.md \| sed` (fechas enmascaradas)
+31. `git show {3da70faf,f373c298,stable/F40g-kappa-una-particion}:src/botsito/cases/holdout.py \| grep -n "RESERVADAS\[0\]"`; `git tag -l "stable/F40g*"`
+32. `git diff main...HEAD -- knowledge/cases/fidelidad/README.md \| sed` y `-- PROJECT_STATE.md \| sed` (fechas enmascaradas); `wc -c < PROJECT_STATE.md`
+33. `sed -n '124p' PROJECT_STATE.md \| wc -c`; `sed -n '160p' … \| wc -c`; `sed -n '124p;160p' … \| sed` (fechas enmascaradas)
+34. `sed -n '1466,1470p;1540,1547p' src/botsito/cases/paquete.py`
+35. Read de `tests/contract/test_import_contracts.py` (216-237); `grep -rc "etiquetas_de_registros(" src/`; `grep -rc "parsear_etiqueta(" src/`
+36. `git show main:PROJECT_STATE.md \| grep -ci ronda`; `… \| wc -c`; `grep -n "leer_fichero" <ambiguedades.py, velas.py, dataset.py> \| cut -c1-80`
+37. `ls -la "D:/pf"`
+38. `git worktree list`; `git branch --list`; `git ls-remote --heads origin \| cut`; `git ls-remote origin refs/heads/fix/puerta-antes-de-f26 refs/heads/main`
+39. `gh run list --branch fix/puerta-antes-de-f26 --limit 5`; `gh run view 48181756841 --log-failed \| grep -E "FAILED\|passed\|ERROR: PROJECT_STATE" \| cut \| sed` (fechas enmascaradas)
+40. `git show main:src/botsito/cases/holdout.py \| grep -n -E "^_PREGUNTA\|^def …\|write_text\|…"`
+41. `sed -n '22,28p' docs/validation/PREREGISTRO.md \| grep -c <fecha>`; lo mismo para 203-210; `git diff --quiet main...HEAD -- docs/validation/PREREGISTRO.md`; Read de `PREREGISTRO.md` 22-28 y 203-210
+42. `sed -n '795,850p' tests/unit/test_kit.py \| grep -c <fecha>`, y después `… \| sed` (fechas enmascaradas)
+43. `git diff main...HEAD -- src/ \| grep -c "abrir_caso"`; `git diff --name-only main...HEAD \| grep -c -E <rutas protegidas>`; `git tag -l "stable/F40i*" \| wc -l`; `git rev-parse "stable/F40h-grabador-sin-bucle^{commit}" main^1`
+44. `git show <commit>:PROJECT_STATE.md \| grep -o "^[0-9]* funciones de test"` para los cinco commits de la rama que van de 4ec88c09 a e43cdbd3
+45. `head -n 8 …/medir_formas-main.txt \| cut`; `wc -l`; `grep -c <fecha>`; recuentos con `grep -E "^(1\|…\|12) " … \| grep -c …` sobre `medir_formas-main.txt` y `medir_formas-borrador.txt`
+46. `sha256sum src/botsito/cases/holdout.py \| cut`; `git show main:… \| sha256sum \| cut`; `head -n 2 …/medir_formas-borrador.txt \| cut`
+47. `sed -n '1855,1862p' src/botsito/cli.py`; `git diff --quiet main...HEAD -- src/botsito/cli.py`; `grep -n -E "kappa_entre_sesiones\|HoldoutCerradoError\|except KitError" src/botsito/cli.py \| sed -n '1,40p'`
+48. `sed -n '55,75p' tests/unit/test_puerta_holdout.py \| grep -c <fecha>`, y después `… \| sed` (fechas enmascaradas)
+49. `git show main:PROJECT_STATE.md \| wc -l`; `… \| sha256sum \| cut`; `tail -n 179` y `tail -n 180 docs/state/HISTORIA.md \| sha256sum \| cut`; `git diff … -- docs/state/HISTORIA.md \| grep -c "^+# Archivo 103"`; `tail -n 181 … \| head -n 1 \| cut`
+50. `sed -n '46p' docs/runbooks/ERRORES-RECURRENTES.md \| grep -c …`; `sed -n '153p' … \| grep -c …` (dos veces)
+51. `sed -n '729,1172p' tests/unit/test_puerta_holdout.py \| grep -c` (`REPO`, `tmp_path`, fechas)
+52. `grep -n -E "corpus\|data/\|holdout/\|…" docs/validation/anexos/PUERTA-ANTES-DE-F26/*.py`; Read de `medir_kappa.py` y de `contar_preguntas.py`
+53. `uv run python -c` que cuenta CR en los 11 ficheros de texto y código de la rama
+54. `grep -n "se ensaya en un clon desechable" CLAUDE.md`; `grep -n` en el informe («carpeta de trabajo», «203-21[01]», «PLANTILLA»); `grep -n "holdout.py:331" docs/validation/KAPPA-UNA-PARTICION.md \| cut`
+55. `grep -n -E "ninguna de las dos rondas\|except Exception as exc\|…" src/botsito/cases/paquete.py`; `grep -n -E "^\*\*Lo que esta enmienda NO cierra\|…" docs/adr/0033-…`
+
 ## Estado
 
-LISTA PARA REVISIÓN, NO CERRADA (2026-12-08). Falta el informe del revisor, que va en el commit
-de la entrega con «Lo que se hizo con los hallazgos del revisor». CI de Linux de e43cdbd3: run
-48173661872, solo con el fallo aceptado. Ningún holdout se abrió.
+LISTA PARA REVISIÓN, NO CERRADA (2026-12-08). Commits sobre `main` (f373c298):
+- 4ec88c09, la apertura;
+- 7220d8b3, la fase 0;
+- 461a3e4b, F1 (`gastar_pregunta` y el id repetido);
+- c7a0b10f, F2 (kappa antes de gastar);
+- e43cdbd3, F3 (`leer_fichero`, la enmienda y los recuadros);
+- 13dcadad, la comparación y el informe;
+- y el de la entrega, con el informe del revisor y sus respuestas.
+
+Tests: 2416 funciones (2405 en `main`). CI de Linux: runs 48173661872 (e43cdbd3) y 48181756841
+(13dcadad), los dos solo con el fallo aceptado. El run de la entrega va en el mensaje final.
+
+Revisor: una pasada. Eje (a): 1 bloquea (A1, declarado y medido en un clon), 1 importa (A2,
+corregido) y 3 menor (A3 y A5 corregidos; A4 se mantiene por convención). Eje (b): sin hallazgos.
+
+Ningún holdout se abrió. La rama nunca se cerró: el cierre espera la orden de Aleks.
 
 Rama lista para revisión, NO cerrada.

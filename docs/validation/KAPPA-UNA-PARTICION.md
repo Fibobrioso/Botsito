@@ -28,8 +28,9 @@ Uso del plan al abrir: no medido (Aleks duerme). Uso del plan al entregar: no me
 >   se niega sin `abrir`. Lo citan H6 y la tabla a) del inventario de la fase 0, el
 >   requisito 5 de «El encargo, punto por punto», la viñeta «El fallback de
 >   `leer_fichero`» y, en el Anexo B, las citas comprobadas y el punto 2 del eje (b). Las
->   citas son `holdout.py:331`, la línea en el `main` de antes de esa rama, y
->   `holdout.py:395`; en el tag F40g es la `:403`.
+>   citas son `holdout.py:331`, la línea en el `main` de antes de
+>   `trabajo/kappa-una-particion` (3da70faf), y `holdout.py:395`. En el tag F40g, y en el
+>   `main` de antes de `trabajo/puerta-antes-de-f26` (f373c298), es la `:403`.
 >
 > Lo que este informe dice de sus dueños deja de ser cierto: «queda como deuda con
 > dueño, la rama del comando de F26», «el fallback es de la rama siguiente» y «su dueño
