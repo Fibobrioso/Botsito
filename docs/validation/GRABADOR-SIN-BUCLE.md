@@ -10,7 +10,8 @@ Rama `trabajo/grabador-sin-bucle`, abierta el 2026-12-07 desde `main` en 83ac57f
 estado sobre el merge 9180f393 del tag `stable/F40g-kappa-una-particion`). Encargo:
 `docs/encargos/trabajo-grabador-sin-bucle.md`. Tramo: «Carril: guardias y deuda». Riesgo: medio.
 Tag previsto al cerrar: `stable/F40h-grabador-sin-bucle` (no se crea en esta rama). La rama no
-compila, no instala ni toca MetaTrader, y no lee ningún dato grabado.
+compila, no instala ni toca MetaTrader, y no lee ningún dato grabado. La 1.1 la compiló e instaló Aleks
+el 2026-12-08 («La instalación de la 1.1»).
 
 ## Base, comprobada con git al abrir (2026-12-07, 18:13 de la máquina)
 
@@ -439,6 +440,54 @@ final del encargo.
    la fila se escribió solo con el texto del añadido.
 3. **La línea para la orden de cierre**: «Para la orden de cierre», 7.
 
+## Añadido del consultor (2026-12-08, 03:55 de Lima): el paso 1 del cierre, adelantado
+
+Llegó hacia las 03:55 de la máquina, después de que Aleks compilara e instalara la 1.1; copiado tal cual también al final del encargo.
+
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> Añadido del consultor (2026-12-08, 03:55 de Lima) a trabajo/grabador-sin-bucle: el PASO 1 del cierre, adelantado. Cópialo tal cual al final del encargo y a su sección del informe. NO cierres la rama: la orden de cierre completa llega después, y el cierre solo con /cerrar-rama de Aleks.
+>
+> El consultor revisó en fix/grabador-sin-bucle (2069be61) el fuente 1.1 entero y lo aprobó para instalar.
+>
+> 1. La fila de HOLDOUT del 2026-12-08, antes del primer make check del día.
+>
+> 2. Segunda pasada del revisor (subagente `revisor`, solo lectura), sobre tools/mql5/GrabarTicksFTMO.mq5 de 2069be61, con este alcance: los arreglos a1, b3, b5 y b6 que hiciste después de su primer informe y que él no ha visto; que con el lote lleno el bucle no cierra por reloj y aun así ninguna hora se queda abierta para siempre; que `ReverificarPendientes` no puede tocar la hora en curso ni bloquear el bucle más de lo que tarda en pedir las horas pendientes (di cuánto puede tardar un lunes con 48 horas de fin de semana y tres intentos por hora); y que todo camino que apunta un fallo termina el bucle. Su informe, pegado en el informe de la rama. Si encuentra algo que bloquea, NO toques el fuente (ya está instalado y corriendo): escríbelo arriba del todo del informe y para ahí, para el consultor.
+>
+> 3. El registro de la instalación, en el informe, como «relatado por el consultor a partir de las capturas de Aleks» salvo lo que mediste tú:
+> - El script 1.0 se quitó del gráfico EURUSD,M1 el 2026-12-08; su control F17G_control_20261207_190434.csv quedó cerrado a las 03:47:44 de Lima, con 4 KB.
+> - Compilación de 2069be61 hacia las 03:48: Result 0 errors, 0 warnings; sha256 del fuente en la cabecera del log, el que mediste (bcd5c65c…87c3bb), igual al del fichero commiteado. Instalado en MQL5\Scripts\Botsito\GrabarTicksFTMO.ex5.
+> - sha256 del .ex5 instalado: 7347f2138a0ad226e4fbd3202ac3da70a07a67be62b4cfbb02ad7fa33459d08b (compruébalo contra lo que guardaste).
+> - Relanzado a las 03:49:59 de Lima en EURUSD,M1, sin ningún Alert. Control nuevo: F17G_control_20261208_104959.csv; el nombre lleva la hora del servidor de ese momento. Las horas 06 a 09 del servidor del día 8 las había cerrado la 1.0 a su hora; la hora 10 quedó en .part desde las 03:49.
+> - SIN CONFIRMAR: la línea `version_script` 1.1 del control nuevo no se pudo leer, porque el terminal tiene el fichero abierto en exclusiva. Se confirma la próxima vez que el script se detenga, o en la rama de la lectura.
+> - El EA de EURUSD,H1 no se tocó y MetaTrader no se cerró.
+>
+> 4. docs/validation/anexos/GRABADOR-SIN-BUCLE/GrabarTicksFTMO.log entra en este commit.
+>
+> 5. Un commit con todo lo anterior, su make check, push a fix/grabador-sin-bucle y CI de Linux (único fallo aceptado: test_state_check_ok_on_real_repo). No leas nada de la carpeta de MetaTrader ni de D:.
+>
+> Termina con el sha del commit, el run de la CI y «PASO 1 hecho; la rama espera la orden de cierre del consultor y el /cerrar-rama de Aleks».
+
+**Lo que se hizo**, punto por punto:
+
+1. **La fila del 2026-12-08** en `docs/validation/HOLDOUT-EXPOSICIONES.md`: escrita a las 03:56 y
+   estadiada antes del `make check` de este paso, el primero del día. Declara lo que leen los
+   `make check`, el registro relatado, el log y lo que leyó el revisor.
+2. **La segunda pasada del revisor**: «Segunda pasada del revisor (2026-12-08)», pegada tal cual, y «Lo
+   que se hizo con los hallazgos de la segunda pasada». Da 0 bloquea, 0 importa y 3 menor, así que no
+   hubo nada que parar, y el fuente no se tocó.
+3. **El registro de la instalación**: «La instalación de la 1.1». Lo medido es el log, sus dos sha256
+   frente al fuente y la hora del log. El sha256 del `.ex5`, comprobado contra el que la sesión guardó al
+   recibirlo, es igual carácter a carácter. Que el control nuevo dice `version_script` 1.1 queda SIN
+   CONFIRMAR, y va a la herencia de la rama de la lectura («Para la orden de cierre», 5).
+4. **El log** entra en el commit de este paso.
+5. **El commit, su `make check`, el push a `fix/grabador-sin-bucle` y la CI**: el sha y el run, en el
+   mensaje del paso 1, porque un commit no puede llevar su propio sha. El commit toca cuatro ficheros
+   (el encargo, este informe, `HOLDOUT-EXPOSICIONES.md` y el log) y no toca el fuente. La sesión no leyó
+   la carpeta de MetaTrader ni `D:`.
+6. **La rama no se cierra**: sin merge ni tag. El cierre espera la orden del consultor y el
+   `/cerrar-rama` de Aleks.
+
 ## Desviaciones
 
 1. **El título de la sección de decisiones.** La skill `fase-cero` pide «Lo que necesito que decidas»;
@@ -511,7 +560,18 @@ que hace la 1.1 si el supuesto falla:
 7. **Cuánto tarda `CopyTicksRange` en una hora sin ticks.** Un lunes se reverifican las 48 horas del fin
    de semana; si cada una devolviera -1 tras sus tres intentos con una pausa de 1 s, el bucle estaría
    unos 2,4 minutos sin pedir ticks nuevos (no se pierde ninguno: el cursor sigue donde estaba).
-8. **Que compila con 0 errores y 0 avisos.** Lo dirá el log de `compilar.py` («Para Aleks»).
+   **Corregido el 2026-12-08** (hallazgo m2 de la segunda pasada del revisor): esos 2 min 24 s son solo
+   las 144 pausas del fuente, y les falta la espera de cada una de las 144 llamadas a `CopyTicksRange`,
+   que la documentación no da y nadie ha medido. Si se toman como hipótesis los 45 s que la documentación
+   da para `CopyTicks`, serían 1 h 50 min 24 s en el peor caso y 36 min en el mejor (un intento por hora).
+   Con 49 horas, si la del viernes se cerró por reloj, 147 s más esas esperas. Lo que dé una hora sin
+   ticks (0 o -1, y qué error) lo dirán las líneas `reverificada_` del primer lunes, con sus `intentos`
+   y su `error`; el tiempo, no.
+8. **Que compila con 0 errores y 0 avisos.** Lo dirá el log de `compilar.py` («Para Aleks»). Medido el
+   2026-12-08: `Result: 0 errors, 0 warnings` en el log de la compilación que lanzó Aleks («La instalación
+   de la 1.1»).
+   Y queda **sin confirmar** que el control nuevo dice `version_script` 1.1, porque el terminal lo tiene
+   abierto en exclusiva (misma sección).
 9. **Por qué falló `AbrirHora(20)` el 2026-12-04 y si había otra instancia** (0.1): la 1.0 no apuntaba el
    error de `FileOpen`; la 1.1 sí lo apunta, en el Alert y en la línea `fallo`.
 10. **Que el terminal tiene los ticks de las horas perdidas poco después de reconectar** (hallazgo b3).
@@ -521,6 +581,17 @@ que hace la 1.1 si el supuesto falla:
     resto llega como tarde, y la reverificación, que es UNA por hora, decide con lo que el servidor dé en
     ese momento. Si también llega pronto, la hora queda «no se pisa» con menos ticks de los que tiene el
     servidor: lo dice su línea `reverificada_`, y el runbook dice cómo leerla.
+11. **Lo que la segunda pasada del revisor (2026-12-08) no pudo comprobar y no estaba arriba.** Nada de
+    esto cambia que el grabador se pare ante un fallo:
+    - si `Sleep` vuelve antes cuando se pide parar el script. Si no vuelve, quitarlo a mano durante una
+      reverificación lenta puede pasar de los 3 s que da el terminal, y entonces no se escriben
+      `sin_reverificar_`, `fallo` ni `terminado` (hallazgo m3);
+    - que leer `GetLastError()` no lo pone a cero (b6). Si lo pusiera, solo el número del aviso saldría 0;
+    - si `CopyTicks`, tras reconectar, puede dar los ticks nuevos sin los del hueco. En ese caso, la hora
+      abierta al desconectarse la cerraría el primer tick de la siguiente, incompleta y sin reverificar
+      (D4 solo reverifica las horas cerradas por reloj);
+    - qué símbolos tiene Aleks en Observación del mercado. De eso depende si la última hora del viernes la
+      cierra el reloj (49 reverificadas el lunes) o el primer tick del lunes (48).
 
 ## Para Aleks
 
@@ -558,12 +629,32 @@ entonces es el último commit de la rama):
    y a la hora siguiente del servidor, el `.csv` de la hora en curso. Desde entonces, la comprobación de
    cada día del runbook (`F17-ORDENES.md`, «Cada vez: comprobar el grabador»).
 
+## La instalación de la 1.1 (2026-12-08)
+
+RELATADA por el consultor a partir de las capturas de Aleks (añadido del 2026-12-08, punto 3), salvo lo
+que dice **medido** (por la sesión, en el repositorio) o **dado por Aleks** (la salida de un comando
+que Aleks lanzó con `!` en la conversación de la rama). La sesión no leyó la carpeta de MetaTrader,
+`D:` ni ningún dato grabado.
+
+| Paso | Qué | De dónde |
+|---|---|---|
+| Quitar la 1.0 | el script 1.0 se quitó del gráfico EURUSD,M1 el 2026-12-08; su control `F17G_control_20261207_190434.csv` quedó cerrado a las 03:47:44 de Lima, con 4 KB | relatado |
+| Compilar e instalar | el comando de «Para Aleks», paso 2, sobre la rama en 2069be61 sin nada estadiado; `compilar.py` respondió `tools/mql5/GrabarTicksFTMO.mq5: PASA (0 errores, 0 avisos)` e `instalado en C:\Users\USER\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Scripts\Botsito\GrabarTicksFTMO.ex5` | dado por Aleks |
+| El log | `docs/validation/anexos/GRABADOR-SIN-BUCLE/GrabarTicksFTMO.log`, que entra en el commit de este paso: `Result: 0 errors, 0 warnings, 1367 ms elapsed, cpu='X64 Regular'`; la cabecera, `# puerta: PASA (0 errores, 0 avisos, .ex5 si)` y `# codigo de salida de MetaEditor: 1 (1 con exito, 0 con error: no es la puerta)`. El fichero se modificó a las 03:47:59 de la máquina (`stat`), lo que casa con el «hacia las 03:48» del relato y queda 15 s después del cierre del control 1.0: se compiló con la 1.0 ya quitada, en el orden de «Para Aleks» | medido |
+| sha256 del fuente | la cabecera del log da `bcd5c65cfcee685ff34db9c6dd008002b5a4deea2ca493ee848a22cc4387c3bb`. Es el mismo que dan `git show 2069be61:tools/mql5/GrabarTicksFTMO.mq5 \| sha256sum` y `sha256sum` del fichero del árbol | medido |
+| sha256 del `.ex5` | `7347f2138a0ad226e4fbd3202ac3da70a07a67be62b4cfbb02ad7fa33459d08b`, salida del `sha256sum` de «Para Aleks», paso 4. La sesión lo guardó en su memoria al recibirlo, y es igual, carácter a carácter, al que da el añadido | dado por Aleks; la comparación, medida |
+| Relanzar | a las 03:49:59 de Lima, en EURUSD,M1, sin ningún Alert. Control nuevo `F17G_control_20261208_104959.csv`, cuyo nombre lleva la hora del servidor de ese momento (D6) | relatado |
+| Las horas | las horas 06 a 09 del servidor del día 8 las había cerrado la 1.0 a su hora; la hora 10 quedó en `.part` desde las 03:49 | relatado |
+| **SIN CONFIRMAR** | la línea `version_script` 1.1 del control nuevo: no se pudo leer, porque el terminal tiene el fichero abierto en exclusiva. Se confirma la próxima vez que el script se detenga, o en la rama de la lectura («Para la orden de cierre», 5) | relatado |
+| El EA | el EA de EURUSD,H1 no se tocó y MetaTrader no se cerró | relatado |
+
 ## Para la orden de cierre
 
 1. **El log y el `.ex5`, en un commit previo, tras la instalación**:
    `docs/validation/anexos/GRABADOR-SIN-BUCLE/GrabarTicksFTMO.log` (dentro del contrato) y, en este
    informe, el `Result:` del log, el sha256 de la fuente de su cabecera contra el `sha256sum` del fichero
-   commiteado, y el sha256 del `.ex5` que dé Aleks.
+   commiteado, y el sha256 del `.ex5` que dé Aleks. **HECHO el 2026-12-08**, adelantado por el consultor
+   como paso 1 del cierre: «La instalación de la 1.1» y el añadido del 2026-12-08.
 2. **UNA línea de Technical Debt en `PROJECT_STATE.md`**, propuesta:
    `- Grabador F17 1.1: sin prueba dinámica (D9) y lo que quedó fuera (D10, más dos guiones): docs/validation/GRABADOR-SIN-BUCLE.md, «Para la orden de cierre».`
    Lo que remite:
@@ -574,7 +665,8 @@ entonces es el último commit de la rama):
      `:782`, `:784`) ni `MedirDemoFTMO.mq5` (`:126`, `:138`), que el encargo no nombraba (auditor); (d) un
      `n < 0` de `CopyTicks` no se apunta.
 3. **Las tres líneas de `docs/plan/HOJA-DE-RUTA.md`** (ruta protegida), con su texto de hoy y el
-   propuesto (`<fecha>` es la de la instalación de la 1.1):
+   propuesto (`<fecha>` es la de la instalación de la 1.1: el 2026-12-08, relanzada a las 03:49:59 de
+   Lima):
    - `:448` (R4.7, Estado). Hoy: «…; el grabador, en marcha.». Propuesto: «…; el grabador, en marcha (la
      1.1, sin el bucle del 2026-12-07, desde el `<fecha>`: GRABADOR-SIN-BUCLE.md).».
    - `:796` (A.5). Hoy: «…; el grabador, en marcha desde ese día en la prueba gratuita. …». Propuesto:
@@ -610,7 +702,18 @@ entonces es el último commit de la rama):
      incompleta, se reverifica a mano contra el servidor o se descarta;
    - tras una desconexión, las horas recuperadas con el lote lleno ya no se cierran por reloj (hallazgo
      b3); las que sí (un lote a medias tras reconectar) traen `ticks_tarde_` y `reverificada_`, y eso es
-     lo esperado, no un fallo.
+     lo esperado, no un fallo;
+   - una hora que estaba abierta al desconectarse y la cierra el primer tick de la siguiente no se
+     reverifica nunca (D4 solo reverifica las cerradas por reloj): si al reconectar `CopyTicks` diera los
+     ticks nuevos sin los del hueco, quedaría «grabada» e incompleta (observación de la segunda pasada del
+     revisor, sin medir). Antes de usar una hora con una desconexión dentro, se compara con el servidor;
+   - **que el control `F17G_control_20261208_104959.csv` dice `version_script` 1.1 está SIN
+     CONFIRMAR** («La instalación de la 1.1»): el terminal lo tenía abierto en exclusiva. Se confirma la
+     próxima vez que el script se detenga, o al leerlo en esa rama. Hasta entonces, que es la 1.1 lo
+     sostiene solo el `.ex5` que `compilar.py` acababa de instalar desde 2069be61, con su sha256 tomado
+     justo después. El nombre del control
+     no lo distingue: en horas de mercado, la hora del último tick (1.0) y la del servidor (1.1, D6) casi
+     coinciden.
 6. **Herencia para la lectura del journal de la rejilla H4**: el 2026-12-07 el journal del EA tiene un
    hueco desde hacia las 11:34 hasta las 12:04:21 (Lima) y un reinicio de MetaTrader; el EA se volvió a
    cargar a mano a las 12:04:21 (no volvió solo). Esa ventana no se lee como comportamiento del EA.
@@ -620,6 +723,18 @@ entonces es el último commit de la rama):
    orden de cierre).» (`PROJECT_STATE.md:159`); también las llevan `src/botsito/corpus/libro.py:13-14` y
    tests (`tests/unit/test_guardia_claude.py`, `tests/unit/test_puerta_holdout.py:117`). El texto nuevo
    de esa línea lo fija la orden.
+8. **Dos frases del runbook, de la segunda pasada del revisor (2026-12-08)**. El paso 1 no las toca,
+   porque el añadido fija qué entra en su commit; las dos están dentro del contrato
+   (`docs/runbooks/F17-ORDENES.md`):
+   - **m1**, `:99-100`. Hoy dice: «… Sale una ventana **«GrabarTicksFTMO se detiene: …»** con el motivo,
+     el control lo apunta en `fallo` y el script sale del gráfico.» Propuesto: «… Sale una ventana
+     **«GrabarTicksFTMO se detiene: …»** con el motivo, el control lo apunta en `fallo` si aún puede
+     escribir en él (con el tope de 20.000 líneas ya no: el motivo queda solo en la ventana y en la
+     pestaña Expertos) y el script sale del gráfico.»
+   - **m3**, una línea más en la comprobación diaria, tras `:179-180`. Propuesta: «- **Cada control de
+     una ejecución ya terminada acaba en `terminado`**. Si no acaba así, el terminal cortó el script
+     antes de cerrarlo, y las horas que tuviera pendientes de reverificar no están anotadas: díselo a la
+     sesión.»
 
 ## Uso del plan
 
@@ -665,11 +780,11 @@ No medido.
 | 34 | Revisor con el alcance del encargo | Hecho, en otro orden | su informe, abajo, y «Lo que se hizo con los hallazgos del revisor»; se lanzó antes de esta tabla, en paralelo con la CI («Desviaciones», 8) |
 | 35 | El informe con el incidente, la 0.0, el inventario, lo hecho, la tabla de reglas, desviaciones y lo no medido | Hecho | este informe |
 | 36 | «Para Aleks»: comando, sha256 del fuente, pasos en orden y la comprobación de `version_script` 1.1 | Hecho | «Para Aleks» |
-| 37 | «Para la orden de cierre», con todas sus piezas | Hecho | «Para la orden de cierre», 1-7 |
-| 38 | La fila de HOLDOUT de cada día antes de su primer `make check`; la de hoy, con la exposición del auditor del consultor y la excepción de `D:` | Hecho | cinco filas del 2026-12-07 (18:15, 18:55, 19:56, 20:22 y 21:15; la primera, antes del primer `make check`); ningún `make check` cruzó la medianoche |
+| 37 | «Para la orden de cierre», con todas sus piezas | Hecho | «Para la orden de cierre», 1-7; el 8, de la segunda pasada del revisor (2026-12-08) |
+| 38 | La fila de HOLDOUT de cada día antes de su primer `make check`; la de hoy, con la exposición del auditor del consultor y la excepción de `D:` | Hecho | cinco filas del 2026-12-07 (18:15, 18:55, 19:56, 20:22 y 21:15; la primera, antes del primer `make check`); ningún `make check` cruzó la medianoche; y la del 2026-12-08 (03:56), antes del primer `make check` de ese día (fila 50) |
 | 39 | El uso del plan: «no medido» | Hecho | «Uso del plan» |
 | 40 | No se toca el EA, `mql5/`, `src/`, ningún ADR ni `docs/plan/F17-ORDENES.yaml` | Hecho | `git diff --stat main...HEAD`, abajo |
-| 41 | No se ejecuta `compilar.py` ni se toca MetaTrader; no se lee ningún dato grabado ni la carpeta de MetaTrader | Hecho | ninguna llamada; la compilación, en «Para Aleks» |
+| 41 | No se ejecuta `compilar.py` ni se toca MetaTrader; no se lee ningún dato grabado ni la carpeta de MetaTrader | Hecho | ninguna llamada; la compilación, en «Para Aleks», y la lanzó Aleks con `!` el 2026-12-08 («La instalación de la 1.1») |
 | 42 | Estadiar, `make check` a fichero, leer el log, commit; nunca `--no-verify`; una guardia no se rodea; nada escribe durante `make check` | Hecho | cinco commits sellados; las negativas de la guardia, en «Desviaciones», 3 |
 | 43 | La rama no cierra ni crea el tag | Hecho | `git tag -l` sigue en 193; sin merge |
 | 44 | Añadido del 2026-12-07 (20:00): copiado tal cual al final del encargo y en su sección del informe | Hecho | «Añadido del consultor (2026-12-07, 20:00 de Lima)» en los dos |
@@ -677,6 +792,13 @@ No medido.
 | 46 | Añadido: no abrir las líneas de `libro.py` ni el test para escribir la fila | Hecho | escrita solo con el texto del añadido |
 | 47 | Añadido: una línea más para la orden de cierre (la deuda de los días reservados se queda corta) | Hecho | «Para la orden de cierre», 7 |
 | 48 | Los hallazgos del revisor, cada uno arreglado o declarado | Hecho | «Lo que se hizo con los hallazgos del revisor»: a1, b1, b3, b5 y b6 arreglados; b2 documentado; b4 hecho y declarado; b7 en parte, con el porqué |
+| 49 | Añadido del 2026-12-08 (03:55): copiado tal cual al final del encargo y en su sección del informe; la rama no se cierra | Hecho | «Añadido del consultor (2026-12-08, 03:55 de Lima)» en los dos; sin merge ni tag |
+| 50 | Añadido: la fila de HOLDOUT del 2026-12-08, antes del primer `make check` del día | Hecho | escrita a las 03:56, estadiada antes del `make check` del paso 1 |
+| 51 | Añadido: segunda pasada del revisor sobre el fuente de 2069be61, con su alcance; su informe pegado; si algo bloquea, arriba del todo y parar sin tocar el fuente | Hecho | «Segunda pasada del revisor (2026-12-08)», pegada tal cual: 0 bloquea, 0 importa, 3 menor; los cuatro puntos se cumplen. Nada que parar; el fuente no cambia |
+| 52 | Añadido: el registro de la instalación, relatado salvo lo medido; `version_script` 1.1, sin confirmar | Hecho | «La instalación de la 1.1» |
+| 53 | Añadido: el sha256 del `.ex5`, comprobado contra lo guardado | Hecho | igual carácter a carácter («La instalación de la 1.1») |
+| 54 | Añadido: el log de compilación entra en este commit | Hecho | `docs/validation/anexos/GRABADOR-SIN-BUCLE/GrabarTicksFTMO.log`, estadiado con el resto |
+| 55 | Añadido: un commit con su `make check`, push a `fix/grabador-sin-bucle` y CI de Linux con el único fallo aceptado; no leer la carpeta de MetaTrader ni `D:` | Hecho | el sha del commit y el run de la CI, en el mensaje del paso 1 (no pueden ir en el propio commit); ninguna lectura de MetaTrader ni de `D:` |
 
 ## Lo que cambia contra `main`
 
@@ -927,8 +1049,260 @@ de la reverificación sobre `ReverificarPendientes` y `PedirHora` no salen apart
 funciones no existen (lo dice la regla de D9). Ninguna regla de `main` falla allí. Después:
 `git worktree list`, solo el repositorio; `git branch --list`, `main` y la rama; `git tag -l`, 193.
 
+## Segunda pasada del revisor (2026-12-08)
+
+El subagente `revisor`, con el alcance del añadido del 2026-12-08 (punto 2), sobre el fuente de 2069be61; lanzado hacia las 03:54 de la máquina, tardó unos 14 minutos. Pegado tal cual: no hubo que retirar nada (ningún valor de `D:`, ninguna fecha de día reservado, ningún login). Sus `mq5:N` son líneas del fuente de 2069be61, que no cambia; sus `informe:N`, líneas de este informe en 2069be61 (este paso las desplaza); sus `encargo:N`, del encargo.
+
+> ## Informe del revisor · trabajo/grabador-sin-bucle · 2026-12-08 · segunda pasada (alcance acotado del consultor)
+>
+> Revisé `tools/mql5/GrabarTicksFTMO.mq5` de `2069be61`. Su sha256 es `bcd5c65c…c3bb` en el commit y en el árbol: lo comprobé con `sha256sum` de los dos. Las referencias `mq5:N` son líneas de ese fuente. No ejecuté ni compilé nada, y no abrí `D:`, la carpeta de MetaTrader ni datos grabados.
+>
+> **Resumen: 0 bloquea, 0 importa, 3 menor.** Dos de los menores están fuera del fuente (uno en el runbook y otro en el informe). Los cuatro puntos se cumplen.
+>
+> ### 1 · Los arreglos a1, b3, b5 y b6
+>
+> **a1. Veredicto: arregla su hallazgo y no introduce nada nuevo.**
+> - El `Sleep` va ahora antes de la parada por lote lleno. Primero `if(n < LOTE_TICKS || procesados == 0) Sleep(PAUSA_MS);` (mq5:647-648) y después `if(n >= LOTE_TICKS && procesados == 0) { Fallar(...); break; }` (mq5:651-655).
+> - La vuelta con lote lleno y nada procesado duerme por la segunda mitad de la condición, y después termina. El `|| procesados == 0` ya tiene efecto justo en ese caso: sin él, esa vuelta terminaría sin dormir.
+> - Un lote lleno con `procesados > 0` sigue sin dormir, porque se está poniendo al día. Es lo que pide D5e: «una iteración que no procesa ningún tick siempre duerme» (encargo:84).
+> - Antes del `Sleep` corren el cierre por reloj, que con `n == LOTE_TICKS` no actúa (mq5:641), y `ReverificarPendientes` (mq5:644). Lo único que cambia es que la parada llega 1 s más tarde.
+>
+> **b3. Veredicto: arregla su hallazgo y no deja ninguna hora abierta (punto 2).**
+> - El único `CerrarHora(true)` del fuente está en mq5:641, y ahora lleva `n < LOTE_TICKS`.
+> - Con el lote lleno, cada hora recuperada la cierra `ProcesarTick` al llegar el primer tick de la hora siguiente, con `CerrarHora(false)` (mq5:329-331). Ese cierre no la deja pendiente: solo el cierre por reloj llama a `Pendiente` (mq5:268-270). Así que no hay ticks tarde ni reverificación.
+> - Sigue habiendo cierre por reloj cuando el lote viene a medias, también con `n = -1`. Son dos casos:
+>   - la hora callada con el cursor al día;
+>   - el lote a medias tras reconectar. Es el caso 10 de «Lo que no se pudo medir» (informe:517-523), declarado.
+> - Las horas sin ticks que el cursor salta mientras se pone al día (`Saltadas`, mq5:220-229) se reverifican al final de esa misma vuelta (mq5:644), como pide D4.
+>
+> **b5. Veredicto: arregla su hallazgo y no introduce nada nuevo.**
+> - `if(g_fallo == "") BorrarPartes();` (mq5:569-570), y `g_fallo == "" &&` en la condición del `for` de las horas atrasadas (mq5:589).
+> - Un fallo anterior impide rehacer y el bucle no empieza (mq5:603-604). Vale para un fallo en cualquiera de estos sitios:
+>   - la cabecera del control (mq5:549-550);
+>   - las líneas de cabecera (mq5:553-566);
+>   - el `Control` de `BorrarPartes` (mq5:518);
+>   - las líneas `inicio` y `hueco_largo` (mq5:576-588).
+> - Tras un fallo solo siguen dos cosas:
+>   - `SiguienteAlUltimo` (mq5:572), que solo lista;
+>   - los `Control` de mq5:576-588, que intentan escribir. No cambian el motivo, porque `Fallar` guarda el primero (mq5:101-102).
+>
+>   No se borra, abre ni renombra ningún fichero.
+> - No es hallazgo: si falla el propio `Control` de `BorrarPartes` (mq5:518), el bucle de mq5:515-520 sigue borrando los demás `.part` sin anotarlos. Son los mismos que borraría el siguiente relanzado.
+>
+> **b6. Veredicto: arregla su hallazgo y no introduce nada nuevo.**
+> - `int fallo = 0;` (mq5:435) guarda el código de error al fallar, en cuatro sitios:
+>   - la cabecera (mq5:439);
+>   - un tick (mq5:445);
+>   - `FileClose`, solo si todo se había escrito entero (mq5:449-453);
+>   - `FileMove` (mq5:459-460).
+> - El motivo usa ese código (mq5:464-465), y el `ResetLastError` de mq5:447 ya no lo borra. El `entero &&` de mq5:449 conserva el primer error (el de la escritura) frente al de `FileClose`.
+> - El nombre local `fallo` no choca ni con `g_fallo` ni con la clave `"fallo"` del control.
+> - Hay dos supuestos. Los dos solo afectan al número del aviso, no a que el grabador se pare:
+>   - mq5:449 y mq5:452 leen `GetLastError()` dos veces, así que dan por hecho que leerlo no lo pone a cero (va en «Lo que no pude comprobar»).
+>   - Si `FileWriteString` escribe de menos sin dejar error, el aviso dirá «error 0». Pasa igual en `AbrirHora` (mq5:287-288) y en `Escribir` (mq5:297-298).
+>
+> ### 2 · Con el lote lleno no se cierra por reloj, y ninguna hora queda abierta para siempre
+>
+> **Veredicto: se cumple.** Una hora `HORA_ABIERTA` solo sale de ese estado por tres caminos:
+> - **(i)** Llega un tick de una hora posterior, y `CerrarHora(false)` la cierra (mq5:329-331).
+> - **(ii)** Se cierra por reloj: el lote no vino lleno y `TimeCurrent() >= g_hora + HORA_S + 60` (mq5:641).
+> - **(iii)** Termina el bucle, por un `break` o por `IsStopped`. El `.part` se cierra sin renombrar (mq5:658-662). Al relanzar, `BorrarPartes` lo borra (mq5:509-522) y la hora se rehace del servidor desde la siguiente al último `.csv` (mq5:490-506 y 589-591), dentro de `MAX_HORAS_REHACER` (mq5:578-586).
+>
+> Para que una hora quedara abierta para siempre tendrían que fallar los tres caminos a la vez, y no pueden:
+> - **Lote lleno en todas las vueltas.**
+>   - Con `procesados > 0`, cada tick procesado mueve `g_ultimo` o `g_repetidos` (mq5:309-315). Los ticks hasta ahora son finitos, así que acaba llegando un lote a medias.
+>   - Con `procesados == 0`, la vuelta duerme y llama a `Fallar` (mq5:647-655), y se pasa a (iii).
+>   - No hay un tercer caso.
+> - **Lote a medias, sin tick de una hora posterior y con `TimeCurrent` quieto.**
+>   - `TimeCurrent` es «the last known server time, time of the last quote receipt for one of the symbols selected in the "Market Watch" window» (informe:104).
+>   - Solo se queda quieto si no llega ninguna cotización de ningún símbolo de Observación del mercado: con el mercado cerrado o con el terminal desconectado.
+>   - Eso termina con la primera cotización, que lleva a (ii), o a (i) si es un tick de EURUSD de una hora posterior. O termina al parar el script, que es (iii).
+>
+> **Fin de semana.**
+> - La última hora del viernes queda abierta. El lote viene a medias, pero `TimeCurrent` se para en la última cotización, que es anterior a `g_hora + HORA_S + 60`.
+> - Si otro símbolo de Observación del mercado cotiza en el fin de semana, esa hora se cierra por reloj y queda pendiente con sus ticks en vivo (mq5:268-269). No se reverifica hasta el lunes, porque no es anterior al cursor (mq5:477).
+> - Durante el fin de semana, cada vuelta recibe solo los `ya` del cursor y los salta (mq5:615-618). Después duerme 1 s (mq5:647-648) y no escribe nada.
+> - Con el primer tick del lunes pasa esto:
+>   - `CerrarHora(false)` cierra la hora del viernes, o no hace nada si ya se cerró por reloj (mq5:239-240);
+>   - `Saltadas` apunta como pendientes las 48 horas de sábado y domingo, con 0 ticks;
+>   - se abre la hora del lunes;
+>   - al final de la vuelta se reverifican 48 horas, o 49 si la del viernes se cerró por reloj.
+>
+> **Desconexión.**
+> - Es como el fin de semana: `TimeCurrent` se queda quieto. `CopyTicks` da los `ya`, 0 o -1. Con -1 el `for` no gira (mq5:612) y la vuelta duerme (mq5:647-648).
+> - La hora sigue abierta mientras dura la desconexión, que es lo que busca b3.
+> - Al reconectar hay dos posibilidades:
+>   - Llegan lotes llenos. El bucle se pone al día sin cerrar por reloj (mq5:641), y cada hora la cierra el primer tick de la siguiente (mq5:329-331).
+>   - Llega un lote a medias con `TimeCurrent` ya adelantado. La hora se cierra por reloj con lo que haya y los ticks tarde se cuentan (mq5:317-327). Se reverifica una vez cuando el cursor la deja atrás (mq5:477). Es el caso 10, declarado.
+>
+> **Mercado parado con el lote lleno en la última vuelta.**
+> - Esa vuelta (`n == LOTE_TICKS` y `procesados > 0`) ni cierra por reloj ni duerme (mq5:641 y 647).
+> - La siguiente pide desde el cursor y solo recibe los `ya`, que ya estaban procesados (mq5:615-618). Así que `n = ya < LOTE_TICKS` y `procesados = 0`: duerme, y el cierre por reloj vuelve a estar permitido. Desde ahí es el caso del fin de semana o el de la desconexión.
+> - Solo con `ya >= LOTE_TICKS` (2.000 ticks del mismo milisegundo) seguiría el lote lleno sin avance, y eso termina en `Fallar` (mq5:651-655).
+>
+> **Una observación, que no es hallazgo del fuente porque es el perímetro de D4 (encargo:78).**
+> - Una hora cerrada por tick, el camino (i), no se reverifica nunca (mq5:268-270).
+> - La documentación permite que, al reconectar, `CopyTicks` devuelva «available ticks by timeout» y siga sincronizando (informe:106).
+> - Si eso significa que da los ticks nuevos sin los del hueco, la hora que estaba abierta al desconectarse se cerraría como «grabada», incompleta y sin reverificar.
+> - Los arreglos no lo introducen: b3 solo toca el cierre por reloj. Va en «Lo que no pude comprobar».
+>
+> ### 3 · `ReverificarPendientes`
+>
+> **a) No puede tocar la hora en curso. Veredicto: se cumple.**
+> - `Reverificar` (mq5:408-470), `ReverificarPendientes` (mq5:474-487) y `PedirHora` (mq5:356-372) no escriben ninguna de estas variables: `g_part`, `g_hora`, `g_en_hora`, `g_estado`, `g_ultimo`, `g_repetidos` ni `g_tarde_*`.
+>   - Del estado del bucle solo leen `g_ultimo` (mq5:476).
+>   - Lo comprobé con un `grep` sobre mq5:354-487. Los `AbrirHora`, `Escribir` y `CerrarHora` que aparecen en ese tramo son de `RehacerHora` (mq5:396-401), y ninguna de las tres funciones la llama.
+> - Escriben en su handle local `h` y en el `.part` y el `.csv` de la hora que reverifican (mq5:413 y 426-458). `Control` y `Fallar` solo tocan `g_control`, `g_lineas` y `g_fallo`.
+> - **Nunca reverifica la hora abierta.** Solo reverifica `g_pend_hora[0] < cursor` (mq5:477), donde el cursor es la hora de `g_ultimo` (mq5:476). El cursor no pasa nunca de `g_hora`:
+>   - un tick que no es tarde abre `g_hora` o cae en ella (mq5:329-338);
+>   - un tick tarde es de `g_hora` o de una hora anterior (mq5:317).
+> - El cursor solo va por delante de `g_hora` antes del primer tick (mq5:594-597). En ese momento la lista está vacía: solo la llenan `CerrarHora(true)` (mq5:269) y `Saltadas` (mq5:226), y las dos corren dentro del bucle.
+> - Si `ProcesarTick` mueve el cursor a una hora nueva y después falla, la vuelta hace `break` antes de llegar a mq5:644 (mq5:629-636).
+> - Por tanto, la hora reverificada es anterior al cursor, y el cursor no pasa de `g_hora`.
+> - La lista va en orden. mq5:269 añade `g_hora`, y `Saltadas` empieza en `g_hora + HORA_S` (mq5:222-225). Cada hora sale de la lista antes de reverificarla (mq5:479-484), así que se reverifica una sola vez.
+>
+> **b) Solo tarda lo que tarda en pedir las horas. Veredicto: se cumple, con un matiz.**
+> - Por cada hora pendiente hace esto:
+>   - `QuitarPendiente`, que solo mueve memoria (mq5:205-216);
+>   - `PedirHora`: como mucho `INTENTOS` llamadas a `CopyTicksRange` y otras tantas pausas de `PAUSA_MS` (mq5:360-368);
+>   - una línea del control (mq5:417-418). Si pisa, antes escribe los `n` ticks, cierra el fichero y lo renombra (mq5:425-469).
+> - No hay ningún otro `Sleep`, ni reintentos más allá de `INTENTOS`, ni vuelta atrás.
+> - El matiz: cuando pisa, además de pedir la hora la escribe. Es escritura local y proporcional a sus ticks. Una hora de fin de semana nunca pisa, porque `n ≤ 0 = vivos`.
+> - El `while` procesa de una vez todas las pendientes anteriores al cursor. `IsStopped` se mira solo entre una hora y la siguiente (mq5:477); `PedirHora` no lo mira.
+>
+> **c) Cuánto tarda un lunes.**
+> - Las 48 horas tienen `vivos = 0` (mq5:226) y todas acaban en «no se pisa» (mq5:417-418).
+> - Todo el coste es el de `PedirHora`, con `INTENTOS = 3` (mq5:48) y `PAUSA_MS = 1000` (mq5:47).
+> - En el peor caso también hay pausa después del tercer intento (mq5:367).
+>
+> | | Por hora | Las 48 horas |
+> |---|---|---|
+> | Del fuente, mejor caso (el primer intento da `n >= 0` y error 0, mq5:365-366) | 1 llamada, 0 s de pausa | 48 llamadas, 0 s |
+> | Del fuente, peor caso (tres intentos fallidos) | 3 llamadas, 3 s | 144 llamadas, **144 s = 2 min 24 s** |
+> | Con una espera W de la plataforma por llamada | peor caso: 3 × (W + 1 s) | peor caso: 144 × (W + 1 s); mejor caso: 48 × W |
+> | Con W = 45 s (hipótesis) | peor caso: 138 s | peor caso: **6.624 s = 1 h 50 min 24 s**; mejor caso: 2.160 s = 36 min |
+>
+> - **De dónde salen los 45 s.**
+>   - Es lo que la documentación dice de `CopyTicks`: «can wait for the result for 45 seconds in Expert Advisors and scripts» (docs/validation/F17-ORDENES.md:161).
+>   - De `CopyTicksRange`, la documentación leída no dice cuánto espera ni si un script espera (docs/validation/F17-ORDENES.md:160, columna «lo que no dice»), y sigue sin medir (docs/runbooks/F17-ORDENES.md:106-107).
+>   - Los 45 s son, por tanto, una analogía. El repositorio no da ningún techo para W.
+> - **Variante de 49 horas.** Si la última hora del viernes se cerró por reloj, son 147 s según el fuente, y 6.762 s (1 h 52 min 42 s) con W = 45 s.
+> - **Si cada hora cuesta 1 intento o 3** depende de lo que dé `CopyTicksRange` para una hora sin ticks: 0 con error 0, o -1 o un error. Tampoco está medido. Lo dirán las líneas `reverificada_` del primer lunes, cuya nota lleva `intentos` y `error` (mq5:415-416).
+> - **Qué pasa durante la espera:**
+>   - El bucle no pide ticks nuevos. La vuelta siguiente pide desde el mismo cursor (mq5:606-608).
+>   - La hora del lunes sigue abierta, porque el cierre por reloj de esa vuelta ya se comprobó antes (mq5:641, antes de mq5:644).
+>   - Después, los lotes llenos no la cierran por reloj (b3), y los lotes a medias traen el tick de la hora siguiente y la cierran por tick.
+>   - No se pierde nada mientras el terminal tenga esos ticks. Es el mismo supuesto que tras una desconexión.
+> - **Si se para el script durante una `PedirHora` que falla.** Responde después de las pausas que queden: 3 s si `Sleep` no se corta al pedir parar, algo que el repositorio no dice. Hay que sumar hasta tres esperas W. La documentación da 3 s antes de terminarlo desde fuera (docs/validation/F17-ORDENES.md:172). Es el hallazgo m3.
+>
+> ### 4 · Todo fallo termina el bucle
+>
+> **Veredicto: se cumple.** `Fallar` es la única función que escribe `g_fallo` (mq5:99-104): guarda el primer motivo y devuelve `false`. Dos cosas lo garantizan:
+> 1. Todos los llamadores miran lo que devuelve cada función que puede fallar.
+>    - Los sitios de llamada son mq5:129, 226, 269, 280, 286, 296, 331, 333, 335, 338, 396, 399, 401, 419, 436, 442, 481, 483, 549, 590, 624, 629, 641 y 644.
+>    - La única llamada que no se mira, mq5:664, va después del bucle.
+>    - Dentro del bucle, el `false` sube hasta un `break` (mq5:627, 632, 636, 642, 645 o 654).
+> 2. El bucle mira `g_fallo` al empezar cada vuelta (mq5:603-604), y el rehacer del arranque lo mira en su condición (mq5:589). Así, un fallo cuyo resultado no se mira tampoco deja pasar otra vuelta.
+>
+> | Dónde se apunta el fallo | Línea del `Fallar` | Cómo termina |
+> |---|---|---|
+> | Cabecera del control | 549-550 | No borra partes (569), no rehace (589) y el bucle no empieza (603-604) |
+> | Líneas de cabecera, `BorrarPartes`, `inicio` y `hueco_largo` | dentro de `Control`: 125, 127 y 130 | No se miran; lo paran 589 y 603-604 |
+> | `RehacerHora`: sus `Control` (388-393), `AbrirHora` (disco 170, `FileOpen` 285, cabecera 287), `Escribir` (297) y `CerrarHora` (261-267) | las citadas | `break` en 590-591; después, 603-604 |
+> | `AnotarTarde` (349) | dentro de `Control` | 624-627 y 635-636 |
+> | `ProcesarTick`: `CerrarHora(false)` (261-267), `Saltadas` y `Pendiente` (198), `AbrirHora` (170, 285, 287) y `Escribir` (297) | las citadas | 629-632 y 635-636 |
+> | Cierre por reloj: `CerrarHora(true)` (261-267, y `Pendiente` en 198) | las citadas | 641-642 |
+> | `ReverificarPendientes`: `QuitarPendiente` (214); y en `Reverificar`, `Control` (418, 469), poco disco (419-423 → 170), `FileOpen` (427-431) y escritura, cierre o renombrado (462-467) | las citadas | 644-645 |
+> | Lote lleno sin avance | 653 | 654 |
+> | Después del bucle: `AnotarTarde` (664), `sin_reverificar_` (665-667), `fallo` (673) y `terminado` (675) | dentro de `Control` | Ya no hay bucle; el motivo no cambia (101) |
+>
+> - **La línea `fallo`** se escribe una sola vez, después del bucle, junto con `Alert` y `Print` (mq5:668-674). Se escribe solo si se puede, como pide D5b (encargo:81: «línea de control si se puede»).
+>   - Si la causa es el tope del control, `Control` la rechaza (mq5:126-127), y con ella `sin_reverificar_` y `terminado`. Solo quedan `Alert` y `Print`. Es el hallazgo m1, en el runbook.
+> - **Lo que también se apunta pero no es un fallo**, y por diseño no para el bucle:
+>   - `HUECO` y `mercado_cerrado` de `RehacerHora` (mq5:387-395);
+>   - el error y los intentos de `PedirHora` en las líneas `reverificada_` (mq5:415-418);
+>   - un `CopyTicks` que devuelve -1 en el bucle no se apunta ni para: la vuelta duerme (mq5:608 y 647-648).
+>
+> ### Hallazgos
+>
+> | id | Gravedad | Qué pasa | Evidencia |
+> |---|---|---|---|
+> | — | bloquea | Ninguno. | — |
+> | — | importa | Ninguno. | — |
+> | m1 | menor | **En el runbook, no en el fuente.** El runbook incluye «el control con 20.000 líneas» entre los fallos y dice que «el control lo apunta en `fallo`». Pero con el tope alcanzado `Control` no escribe ninguna línea más: ni `fallo`, ni `sin_reverificar_`, ni `terminado`, y el motivo solo sale en `Alert` y `Print`. El fuente cumple D5b («si se puede»); es la frase del runbook la que promete de más. | docs/runbooks/F17-ORDENES.md:97-100; mq5:126-127 y 665-675; encargo:81 |
+> | m2 | menor | **En el informe, no en el fuente.** El caso 7 da para el lunes «unos 2,4 minutos». Esa cifra cuenta solo las 144 pausas de 1 s. Faltan las 144 llamadas a `CopyTicksRange`, cuya espera no está documentada ni medida: con los 45 s de `CopyTicks` como hipótesis serían 1 h 50 min 24 s (punto 3c). El título del caso nombra la incógnita, pero la cifra se lee como el total. | informe:511-513; docs/validation/F17-ORDENES.md:160-161; docs/runbooks/F17-ORDENES.md:106-107 |
+> | m3 | menor | **Parar el script a mano mientras corre una `PedirHora` que falla puede pasar de los 3 s de gracia.** `IsStopped` solo se mira entre una hora y la siguiente, y `PedirHora` hace hasta 3 pausas de 1 s más hasta 3 esperas de la plataforma. Si el terminal lo termina desde fuera, no se escriben las `sin_reverificar_` que quedaban, ni `fallo`, ni `terminado`, y la comprobación diaria del runbook («ninguna línea `sin_reverificar_`») no ve esas horas. Depende de si `Sleep` se corta al pedir parar, algo que el repositorio no dice. Pesa poco: las horas saltadas sin `.csv` se rehacen al relanzar, y solo se pierde la señal de una hora cerrada por reloj que estuviera pendiente en ese momento. Al rehacer las horas del arranque ya pasaba en la 1.0, pero dentro del bucle es nuevo en la 1.1. | mq5:360-368, 477 y 658-676; docs/validation/F17-ORDENES.md:172; docs/runbooks/F17-ORDENES.md:145 y 179 |
+>
+> ### Lo que no pude comprobar
+> - **La espera W de `CopyTicksRange` en un script**, y qué devuelve para una hora sin ticks (0 o -1, y con qué error). Son los dos datos que deciden la cifra del punto 3c. No los mide nada del repositorio. Las líneas `reverificada_` del primer lunes darán los intentos y el error, no el tiempo.
+> - **Si `Sleep` vuelve antes al pedir parar el script** (m3). La documentación de MQL5 recogida en el repositorio no lo cita.
+> - **Que `GetLastError()` no pone el error a cero al leerlo** (b6, mq5:449 y 452). Si lo pusiera a cero, solo el número del aviso saldría 0.
+> - **Si `CopyTicks`, tras reconectar, puede dar los ticks nuevos sin los del hueco** (la observación del punto 2).
+> - **Qué símbolos tiene Aleks en Observación del mercado.** De eso depende que la última hora del viernes se cierre por reloj (49 reverificadas el lunes) o con el primer tick del lunes (48).
+> - **La compilación, la instalación y el comportamiento en la demo.** No ejecuté `compilar.py` ni MetaEditor, y no abrí la carpeta de MetaTrader, `D:` ni datos grabados.
+> - **El test de contrato.** No lo ejecuté: el alcance es el fuente y solo leo.
+>
+> ### Lo que leí
+> - `CLAUDE.md`, que venía en el contexto.
+> - `tools/mql5/GrabarTicksFTMO.mq5` de `2069be61`, entero. La salida del comando 1 era demasiado larga: la herramienta la guardó en su fichero de resultados y la leí con Read.
+> - `git diff 234601cd 2069be61` del mismo fuente.
+> - De `docs/validation/GRABADOR-SIN-BUCLE.md` en `2069be61`:
+>   - los títulos;
+>   - las líneas 86-108, la tabla de MQL5;
+>   - las líneas 217-333, las decisiones menores y F1;
+>   - las líneas 442-525, «Desviaciones» y «Lo que no se pudo medir»;
+>   - las líneas 699-960: el informe anterior, lo hecho con sus hallazgos y el estado.
+> - De `docs/validation/F17-ORDENES.md`: las líneas 140-180, las 1040-1060 y las que salieron en los `grep`.
+> - De `docs/runbooks/F17-ORDENES.md`: las líneas 80-115, las 155-182 y las que salieron en los `grep`.
+> - De `docs/encargos/trabajo-grabador-sin-bucle.md`: las líneas 70-84, y las que salieron en los `grep` (76, 78, 79, 81, 84, 147, 156, 162, 166, 168 y 171). De ellas solo cito D4, D5b y D5e.
+> - Del fuente de `main`: solo las líneas que dio un `grep`.
+> - No abrí `docs/validation/anexos/GRABADOR-SIN-BUCLE/`, que está sin seguir.
+>
+> ### Comandos ejecutados
+> 1. `git show 2069be61:tools/mql5/GrabarTicksFTMO.mq5 | cat -n`
+> 2. `git diff 234601cd 2069be61 -- tools/mql5/GrabarTicksFTMO.mq5`
+> 3. `git show 2069be61:docs/validation/GRABADOR-SIN-BUCLE.md | grep -n "^#"`
+> 4. `git show 2069be61:docs/validation/GRABADOR-SIN-BUCLE.md | sed -n '699,960p'`
+> 5. `git rev-parse HEAD && git status --short && git show 2069be61:tools/mql5/GrabarTicksFTMO.mq5 | sha256sum && sha256sum tools/mql5/GrabarTicksFTMO.mq5`. Dio HEAD `2069be61…`, solo la carpeta de anexos sin seguir, y `bcd5c65c…c3bb` en los dos sha256.
+> 6. `sed -n '150,170p' docs/validation/F17-ORDENES.md && sed -n '95,115p' docs/runbooks/F17-ORDENES.md`
+> 7. `grep -n "CopyTicksRange\|45 seconds\|ERR_HISTORY_TIMEOUT\|bloquea en un script" docs/runbooks/F17-ORDENES.md docs/validation/F17-ORDENES.md && git diff --quiet main 2069be61 -- docs/validation/F17-ORDENES.md`. El fichero es igual en `main`.
+> 8. `git show 2069be61:docs/validation/GRABADOR-SIN-BUCLE.md | sed -n '217,333p'`
+> 9. `git show 2069be61:docs/validation/GRABADOR-SIN-BUCLE.md | sed -n '442,525p'`
+> 10. Grep (herramienta) de `3 s que siguen|tres segundos|3 segundos|no se resetea|not reset|_LastError` en `docs/`
+> 11. `sed -n '1040,1060p' docs/validation/F17-ORDENES.md && grep -n "isstopped\|IsStopped\|3 s\b\|Sleep" docs/validation/F17-ORDENES.md | head -30`
+> 12. `sed -n '140,149p;166,180p' docs/validation/F17-ORDENES.md`
+> 13. `git show 2069be61:docs/validation/GRABADOR-SIN-BUCLE.md | sed -n '86,108p'`
+> 14. `git show 2069be61:docs/validation/GRABADOR-SIN-BUCLE.md | grep -n` de las filas de `TimeCurrent`, `CopyTicks` y `CopyTicksRange`, de «Lo que cuesta» y de los casos 7 y 10
+> 15. `git diff --stat 2069be61 -- docs/runbooks/F17-ORDENES.md tools/mql5/` (salida vacía), `sed -n '80,102p' docs/runbooks/F17-ORDENES.md` y `grep -n "lunes\|sin_reverificar\|reverificada_\|2,4\|NO SE PUDO PISAR" docs/runbooks/F17-ORDENES.md`
+> 16. `grep -n "D4\|D2\|D5e\|desconex\|reconect" docs/encargos/trabajo-grabador-sin-bucle.md | head -40`
+> 17. `sed -n '70,84p' docs/encargos/trabajo-grabador-sin-bucle.md && grep -n "2026-12-08\|a1, b3, b5 y b6" docs/encargos/trabajo-grabador-sin-bucle.md`
+> 18. `git show 2069be61:tools/mql5/GrabarTicksFTMO.mq5 | awk 'NR>=354 && NR<=487' | grep -nE` de las variables globales del bucle y de las llamadas `AbrirHora|CerrarHora|Escribir(|ProcesarTick|Saltadas|Sleep|IsStopped|CopyTicks`
+> 19. `git show 2069be61:tools/mql5/GrabarTicksFTMO.mq5 | grep -nE "Fallar\(|g_fallo|break;|^\s+Control\(|^\s+AnotarTarde\(\)|^\s+BorrarPartes\(\)"`
+> 20. `git show 2069be61:tools/mql5/GrabarTicksFTMO.mq5 | grep -nE` de los sitios de llamada de las catorce funciones `bool`/`int` (sin sus definiciones)
+> 21. `git show main:tools/mql5/GrabarTicksFTMO.mq5 | grep -nE "INTENTOS|Sleep|IsStopped|CopyTicksRange|TimeCurrent\(\) >="`
+> 22. `grep -n "terminado\|quitar el script\|Quitar\|se para a mano\|lo paras\|pararlo" docs/runbooks/F17-ORDENES.md | head -20 && sed -n '155,182p' docs/runbooks/F17-ORDENES.md`
+> 23. `grep -n "si algo falla\|20.000 líneas, o un lote\|el control lo apunta en\|Para pararlo, quítalo" docs/runbooks/F17-ORDENES.md`, `git show 2069be61:docs/validation/GRABADOR-SIN-BUCLE.md | sed -n '517,524p' | cut -c1-60` y `grep -n "^> D5\|^>   b)\|^>   e)" docs/encargos/trabajo-grabador-sin-bucle.md`
+
+## Lo que se hizo con los hallazgos de la segunda pasada
+
+- **Nada bloquea ni importa**: el fuente no se toca, como pide el añadido (está instalado y corriendo).
+- **m1, el runbook promete de más con el tope del control**: comprobado en el fuente (`Control`,
+  mq5:126-127, rechaza toda línea con el tope alcanzado, también la `fallo` de mq5:673). El runbook no se
+  toca en este paso, porque el añadido dice qué entra en su commit. Va a «Para la orden de cierre», 8, con
+  el texto propuesto.
+- **m2, la cifra del lunes en «Lo que no se pudo medir o decidir», 7**: corregida en ese punto con la
+  cuenta del revisor. Los 2 min 24 s son solo las pausas del fuente; falta la espera de cada llamada, que
+  nadie ha medido.
+- **m3, parar el script a mano durante una reverificación lenta**: declarado en «Lo que no se pudo medir
+  o decidir», 11, y a «Para la orden de cierre», 8, con una línea propuesta para la comprobación del
+  runbook. El fuente no se toca.
+- **Lo que el revisor no pudo comprobar**: lo que no estaba ya en «Lo que no se pudo medir o decidir»
+  entra en su punto 11. La espera de `CopyTicksRange` ya era el 7, y la compilación ya está medida (8).
+  Su observación del punto 2 (una hora cerrada por tick tras reconectar no se reverifica) va a la
+  herencia de la rama de la lectura («Para la orden de cierre», 5).
+
 ## Estado
 
-LISTA PARA REVISIÓN, NO CERRADA: la fase 0, F1, F2, el añadido del consultor y los hallazgos del revisor, hechos. La CI de Linux del último commit va en el mensaje de entrega. Lo que queda es de Aleks: compilar e instalar la 1.1 («Para Aleks») y la orden de cierre («Para la orden de cierre»).
+LISTA PARA REVISIÓN, NO CERRADA. Están hechos la fase 0, F1, F2, el añadido del consultor y los hallazgos del revisor. El 2026-12-08 se hizo también el paso 1 del cierre, adelantado por el consultor: la 1.1 compilada, instalada y relanzada por Aleks («La instalación de la 1.1»), la segunda pasada del revisor (0 bloquea, 0 importa, 3 menor) y el log commiteado. La CI de Linux de cada commit va en su mensaje. Queda sin confirmar `version_script` 1.1 en el control nuevo. La rama espera la orden de cierre del consultor («Para la orden de cierre», 2-8) y el `/cerrar-rama` de Aleks.
 
 Rama lista para revisión, NO cerrada.

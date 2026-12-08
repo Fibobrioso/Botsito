@@ -152,3 +152,31 @@ Dado por Aleks en la conversación de la rama, hacia las 20:00 de la máquina, m
 > No abras esas líneas de libro.py ni ese test para escribir la fila: no hace falta.
 >
 > Para la orden de cierre, una línea más: la deuda «HOLDOUT-EXPOSICIONES.md, ADR-0021 y ADR-0037 llevan cifras y fechas de días reservados que cualquier sesión lee…» se queda corta: también las llevan src/botsito/corpus/libro.py:13-14 y tests (test_guardia_claude.py, test_puerta_holdout.py:117). El texto nuevo de esa línea lo fija la orden.
+
+## Añadido del consultor (2026-12-08, 03:55 de Lima)
+
+Dado por Aleks en la conversación de la rama, hacia las 03:55 de la máquina, después de compilar e instalar la 1.1. Copiado tal cual.
+
+> Modelo: Opus 5.5 · Esfuerzo: alto
+>
+> Añadido del consultor (2026-12-08, 03:55 de Lima) a trabajo/grabador-sin-bucle: el PASO 1 del cierre, adelantado. Cópialo tal cual al final del encargo y a su sección del informe. NO cierres la rama: la orden de cierre completa llega después, y el cierre solo con /cerrar-rama de Aleks.
+>
+> El consultor revisó en fix/grabador-sin-bucle (2069be61) el fuente 1.1 entero y lo aprobó para instalar.
+>
+> 1. La fila de HOLDOUT del 2026-12-08, antes del primer make check del día.
+>
+> 2. Segunda pasada del revisor (subagente `revisor`, solo lectura), sobre tools/mql5/GrabarTicksFTMO.mq5 de 2069be61, con este alcance: los arreglos a1, b3, b5 y b6 que hiciste después de su primer informe y que él no ha visto; que con el lote lleno el bucle no cierra por reloj y aun así ninguna hora se queda abierta para siempre; que `ReverificarPendientes` no puede tocar la hora en curso ni bloquear el bucle más de lo que tarda en pedir las horas pendientes (di cuánto puede tardar un lunes con 48 horas de fin de semana y tres intentos por hora); y que todo camino que apunta un fallo termina el bucle. Su informe, pegado en el informe de la rama. Si encuentra algo que bloquea, NO toques el fuente (ya está instalado y corriendo): escríbelo arriba del todo del informe y para ahí, para el consultor.
+>
+> 3. El registro de la instalación, en el informe, como «relatado por el consultor a partir de las capturas de Aleks» salvo lo que mediste tú:
+> - El script 1.0 se quitó del gráfico EURUSD,M1 el 2026-12-08; su control F17G_control_20261207_190434.csv quedó cerrado a las 03:47:44 de Lima, con 4 KB.
+> - Compilación de 2069be61 hacia las 03:48: Result 0 errors, 0 warnings; sha256 del fuente en la cabecera del log, el que mediste (bcd5c65c…87c3bb), igual al del fichero commiteado. Instalado en MQL5\Scripts\Botsito\GrabarTicksFTMO.ex5.
+> - sha256 del .ex5 instalado: 7347f2138a0ad226e4fbd3202ac3da70a07a67be62b4cfbb02ad7fa33459d08b (compruébalo contra lo que guardaste).
+> - Relanzado a las 03:49:59 de Lima en EURUSD,M1, sin ningún Alert. Control nuevo: F17G_control_20261208_104959.csv; el nombre lleva la hora del servidor de ese momento. Las horas 06 a 09 del servidor del día 8 las había cerrado la 1.0 a su hora; la hora 10 quedó en .part desde las 03:49.
+> - SIN CONFIRMAR: la línea `version_script` 1.1 del control nuevo no se pudo leer, porque el terminal tiene el fichero abierto en exclusiva. Se confirma la próxima vez que el script se detenga, o en la rama de la lectura.
+> - El EA de EURUSD,H1 no se tocó y MetaTrader no se cerró.
+>
+> 4. docs/validation/anexos/GRABADOR-SIN-BUCLE/GrabarTicksFTMO.log entra en este commit.
+>
+> 5. Un commit con todo lo anterior, su make check, push a fix/grabador-sin-bucle y CI de Linux (único fallo aceptado: test_state_check_ok_on_real_repo). No leas nada de la carpeta de MetaTrader ni de D:.
+>
+> Termina con el sha del commit, el run de la CI y «PASO 1 hecho; la rama espera la orden de cierre del consultor y el /cerrar-rama de Aleks».
