@@ -7,6 +7,7 @@ rutas_permitidas:
   - docs/validation/PUERTA-ANTES-DE-F26.md
   - docs/validation/HOLDOUT-EXPOSICIONES.md  # la fila de cada dia
   - docs/validation/KAPPA-UNA-PARTICION.md
+  - docs/validation/anexos/PUERTA-ANTES-DE-F26/  # guiones y salidas de la 0.0; entra en el commit de la fase 0
   - docs/state/HISTORIA.md  # el Archivo de la apertura
   - PROJECT_STATE.md
   - src/botsito/cases/holdout.py

@@ -1,0 +1,3 @@
+gastar: no lanza
+la puerta lee despues: {'P1': 'GASTADA'}
+estados de cada coincidencia: ['ABIERTA', 'GASTADA']
