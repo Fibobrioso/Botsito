@@ -431,25 +431,38 @@ bool Reverificar(const datetime hora, const int vivos)
       return Fallar(abrir);
      }
    bool entero = true;
+   // el error de lo que fallo, guardado al fallar: el ResetLastError de antes de FileClose lo borraria
+   int fallo = 0;
    if(!EscribirTexto(h, "time_msc,bid,ask,flags\r\n", false))
+     {
       entero = false;
+      fallo = GetLastError();
+     }
    for(int i = 0; entero && i < n; i++)
       if(!EscribirTexto(h, Linea(ticks[i]), false))
+        {
          entero = false;
+         fallo = GetLastError();
+        }
    ResetLastError();
    FileClose(h);
-   if(GetLastError() != 0)
+   if(entero && GetLastError() != 0)
+     {
       entero = false;
+      fallo = GetLastError();
+     }
    bool pisada = false;
    if(entero)
      {
       ResetLastError();
       pisada = FileMove(nombre + ".part", 0, nombre + ".csv", FILE_REWRITE);
+      if(!pisada)
+         fallo = GetLastError();
      }
    if(!pisada)
      {
       string motivo = (entero ? "no se pudo renombrar " : "no se pudo escribir ") + nombre + ".part (error " +
-                      IntegerToString(GetLastError()) + ")";
+                      IntegerToString(fallo) + ")";
       Control(clave, IntegerToString(n), nota + ", NO SE PUDO PISAR: " + motivo);
       return Fallar(motivo);
      }
@@ -552,7 +565,9 @@ void OnStart()
    Control("desfase_servidor_gmt_min", IntegerToString((int)((TimeTradeServer() - TimeGMT()) / 60)));
    Control("disco_libre_mb", IntegerToString(TerminalInfoInteger(TERMINAL_DISK_SPACE)), "MQL5/Files");
 
-   BorrarPartes();
+   // un fallo en la cabecera del control: ni se borran partes ni se rehace ninguna hora (D5b)
+   if(g_fallo == "")
+      BorrarPartes();
    datetime ahora = InicioDeLaHora(TimeCurrent());
    datetime desde = SiguienteAlUltimo();
    if(desde == 0)
@@ -571,7 +586,7 @@ void OnStart()
      }
    else
       Control("inicio", "relanzado", "rehace del servidor desde la hora siguiente al ultimo CSV entero");
-   for(datetime h = desde; h < ahora; h += HORA_S)
+   for(datetime h = desde; g_fallo == "" && h < ahora; h += HORA_S)
       if(!RehacerHora(h))
          break;
 
@@ -620,22 +635,24 @@ void OnStart()
       if(!bien)
          break;
       // la hora del servidor ya paso (con un minuto de margen, porque TimeCurrent puede ser de otro
-      // simbolo): se cierra la que estaba abierta aunque no lleguen mas ticks (D2: cerrada por reloj)
-      if(g_estado == HORA_ABIERTA && TimeCurrent() >= g_hora + HORA_S + 60 && !CerrarHora(true))
+      // simbolo) y el lote no vino lleno: se cierra la que estaba abierta aunque no lleguen mas ticks
+      // (D2: cerrada por reloj). Con el lote lleno el bucle se esta poniendo al dia (tras una
+      // desconexion): no se cierra por reloj, y la cierra el primer tick de la hora siguiente
+      if(g_estado == HORA_ABIERTA && n < LOTE_TICKS && TimeCurrent() >= g_hora + HORA_S + 60 && !CerrarHora(true))
          break;
       // D4: las horas pendientes que el cursor ya dejo atras, una vez cada una
       if(!ReverificarPendientes())
          break;
+      // D5e: una vuelta que no proceso ningun tick siempre duerme, tambien la de un lote lleno
+      if(n < LOTE_TICKS || procesados == 0)
+         Sleep(PAUSA_MS);
       // un lote entero sin ningun tick nuevo: el cursor no puede avanzar (todos del mismo
-      // milisegundo que el): se dice y se para, en vez de pedir lo mismo para siempre
+      // milisegundo que el): tras dormir, se dice y se para, en vez de pedir lo mismo para siempre
       if(n >= LOTE_TICKS && procesados == 0)
         {
          Fallar("un lote entero de LOTE_TICKS ticks del mismo milisegundo que el cursor: no puede avanzar");
          break;
         }
-      // D5e: una vuelta que no proceso ningun tick siempre duerme
-      if(n < LOTE_TICKS || procesados == 0)
-         Sleep(PAUSA_MS);
      }
    // parado: la hora en curso queda en .part y se rehace al relanzarlo
    if(g_part != INVALID_HANDLE)

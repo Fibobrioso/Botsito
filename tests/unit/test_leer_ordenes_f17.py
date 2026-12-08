@@ -418,7 +418,7 @@ CERO = {"rehechas": 0, "HUECO": 0, "mercado_cerrado": 0, "hueco_largo": 0, "tick
 def test_un_control_10_cuenta_una_por_linea_tick_tarde(tmp_path: Path) -> None:
     """La 1.0 escribe una linea `tick_tarde` por tick, con su time_msc en `valor`: cuenta una por
     linea, sin mirar `valor`."""
-    filas = [f'"tick_tarde","{1796413863006 + i}","de una hora ya cerrada"' for i in range(3)]
+    filas = [f'"tick_tarde","{1000 + i}","de una hora ya cerrada"' for i in range(3)]
     _control_tarde(tmp_path / "F17G_control_20261204_161358.csv", filas)
     assert L.controles_del_grabador(tmp_path) == {**CERO, "tick_tarde": 3}
 
@@ -428,7 +428,7 @@ def test_un_control_11_suma_el_valor_de_ticks_tarde(tmp_path: Path) -> None:
     valor."""
     _control_tarde(
         tmp_path / "F17G_control_20261207_190434.csv",
-        ['"ticks_tarde_2026-12-07_11","3","primero 1796642975261, ultimo 1796644248305"'],
+        ['"ticks_tarde_2026-12-07_11","3","primero 1001, ultimo 1003"'],
     )
     assert L.controles_del_grabador(tmp_path) == {**CERO, "tick_tarde": 3}
 
@@ -437,14 +437,14 @@ def test_controles_10_y_11_mezclados_suman(tmp_path: Path) -> None:
     """En la misma carpeta habra controles de las dos versiones: los recuentos se suman."""
     _control_tarde(
         tmp_path / "F17G_control_20261204_161358.csv",
-        ['"tick_tarde","1796413863006","de una hora ya cerrada"'] * 3,
+        ['"tick_tarde","1000","de una hora ya cerrada"'] * 3,
     )
     _control_tarde(
         tmp_path / "F17G_control_20261207_190434.csv",
         [
             '"ticks_tarde_2026-12-07_11","3","primero 1, ultimo 2"',
             '"ticks_tarde_2026-12-07_12","4","primero 3, ultimo 4"',
-            '"tick_tarde","1796642975261","una linea 1.0 en un control 1.1 tambien cuenta"',
+            '"tick_tarde","1005","una linea 1.0 en un control 1.1 tambien cuenta"',
         ],
     )
     assert L.controles_del_grabador(tmp_path)["tick_tarde"] == 3 + 3 + 4 + 1
@@ -475,7 +475,7 @@ def test_las_lineas_nuevas_que_no_son_tarde_no_cuentan(tmp_path: Path) -> None:
         tmp_path / "F17G_control_20261207_190434.csv",
         [
             *base,
-            '"reverificada_2026-12-07_11","6210","en vivo 3132, error 0, intentos 1, pisada"',
+            '"reverificada_2026-12-07_11","7","en vivo 3, error 0, intentos 1, pisada"',
             '"reverificada_2026-12-05_10","0","en vivo 0, error 0, intentos 1, no se pisa"',
             '"sin_reverificar_2026-12-07_12","812","en vivo; el script termino antes"',
             '"fallo","quedan 1500 MB libres","el grabador se detuvo"',

@@ -47,7 +47,11 @@ QUE_FALLAN = (
     "Pendiente",
     "QuitarPendiente",
     "EscribirTexto",
+    "DiscoSuficiente",
 )
+# Fuera de QUE_FALLAN, a proposito: Control (las lineas de la cabecera y las de «NO SE PUDO PISAR»
+# no miran lo que devuelve) y AnotarTarde (la llamada de al terminar): su fallo queda en g_fallo y
+# el aviso sale igual (informe, Desviaciones 5)
 # D9: las funciones cuyo cuerpo miran las reglas de la 1.1 (sin ellas, una regla de ausencia pasaria
 # en vacio)
 MIRADAS = (
@@ -61,9 +65,13 @@ MIRADAS = (
     "AnotarTarde",
     "Reverificar",
     "ReverificarPendientes",
+    "PedirHora",
     "EscribirTexto",
     "DiscoSuficiente",
 )
+# D4: la reverificacion y lo que llama solo para ella o tambien para RehacerHora: ninguna toca la
+# hora en curso del bucle
+REVERIFICACION = ("Reverificar", "ReverificarPendientes", "PedirHora")
 CURSOR = re.compile(
     r"\bg_(?:ultimo|repetidos)\s*(?:[-+*/]?=(?!=)|\+\+|--)|(?:\+\+|--)\s*g_(?:ultimo|repetidos)\b"
 )
@@ -209,12 +217,13 @@ def problemas_11(src: str) -> list[str]:
     if '"ticks_tarde_"' not in cuerpo_de(src, "AnotarTarde") or bucle.count("AnotarTarde()") < 2:
         salida.append("los ticks tarde no salen en una linea ticks_tarde_ por hora y al terminar")
     # D4: la reverificacion, autonoma, una vez por hora, con el cursor ya en una hora posterior
-    rever_texto = sin_textos(cuerpo_de(src, "Reverificar"))
+    for f in REVERIFICACION:
+        texto_f = sin_textos(cuerpo_de(src, f))
+        if re.search(r"\bg_(?:part|hora|en_hora)\b", texto_f) or re.search(
+            r"(?<!\w)(?:AbrirHora|Escribir|CerrarHora)\s*\(", texto_f
+        ):
+            salida.append(f"{f} toca la hora en curso del bucle")
     rever = compacto(cuerpo_de(src, "Reverificar"))
-    if re.search(r"\bg_(?:part|hora|en_hora)\b", rever_texto) or re.search(
-        r"(?<!\w)(?:AbrirHora|Escribir|CerrarHora)\s*\(", rever_texto
-    ):
-        salida.append("Reverificar toca la hora en curso del bucle")
     if (
         not 0 <= rever.find("if(n<=vivos)return") < rever.find("FileOpen(")
         or "FILE_REWRITE" not in rever
@@ -260,11 +269,20 @@ def problemas_11(src: str) -> list[str]:
     for f, cuerpo in (("AbrirHora", abrir), ("Reverificar", rever)):
         if not 0 <= cuerpo.find("DiscoSuficiente()") < cuerpo.find("FileOpen("):
             salida.append(f"{f} abre una hora sin mirar el disco")
-    # D5e: una vuelta sin ningun tick nuevo duerme; un lote entero sin ninguno es un fallo
-    if "if(n<LOTE_TICKS||procesados==0)Sleep(PAUSA_MS);" not in bucle:
+    # D5e: una vuelta sin ningun tick nuevo duerme, tambien la del lote lleno, que despues para
+    duerme = bucle.find("if(n<LOTE_TICKS||procesados==0)Sleep(PAUSA_MS);")
+    para = bucle.find("if(n>=LOTE_TICKS&&procesados==0){Fallar(")
+    if duerme < 0 or duerme > para >= 0:
         salida.append("una vuelta sin ticks nuevos no duerme")
-    if "if(n>=LOTE_TICKS&&procesados==0){Fallar(" not in bucle:
+    if para < 0:
         salida.append("un lote entero sin ningun tick nuevo no para el bucle")
+    # revisor, b3: con el lote lleno el bucle se pone al dia y no cierra por reloj (cada hora
+    # recuperada la cierra el primer tick de la siguiente, sin ticks tarde ni reverificacion)
+    if "if(g_estado==HORA_ABIERTA&&n<LOTE_TICKS&&TimeCurrent()>=g_hora+HORA_S+60&&" not in bucle:
+        salida.append("una hora se cierra por reloj con el lote lleno")
+    # revisor, b5: un fallo en la cabecera del control no deja borrar partes ni rehacer horas
+    if 'if(g_fallo=="")BorrarPartes();' not in bucle or 'g_fallo==""&&h<ahora;' not in bucle:
+        salida.append("un fallo en la cabecera no impide borrar partes o rehacer horas")
     # D6: el nombre del control, del reloj del servidor que calcula el terminal
     if "TimeToStruct(TimeTradeServer(),s);stringnombre=StringFormat(" not in bucle or (
         "TimeToStruct(TimeCurrent()" in bucle
@@ -523,6 +541,50 @@ def test_el_fuente_es_utf8_sin_bom_y_lf() -> None:
             "      if(n >= LOTE_TICKS && procesados == 0)\n",
             "      if(false)\n",
             "no para el bucle",
+        ),
+        # revisor, a1: el lote lleno sin ticks nuevos para ANTES de dormir (el orden del F1)
+        (
+            "      if(n < LOTE_TICKS || procesados == 0)\n         Sleep(PAUSA_MS);\n"
+            "      // un lote entero sin ningun tick nuevo: el cursor no puede avanzar"
+            " (todos del mismo\n"
+            "      // milisegundo que el): tras dormir, se dice y se para,"
+            " en vez de pedir lo mismo para siempre\n"
+            "      if(n >= LOTE_TICKS && procesados == 0)\n        {\n",
+            "      if(n >= LOTE_TICKS && procesados == 0)\n        {\n"
+            '         Fallar("x");\n         break;\n        }\n'
+            "      if(n < LOTE_TICKS || procesados == 0)\n         Sleep(PAUSA_MS);\n"
+            "      if(false)\n        {\n",
+            "no duerme",
+        ),
+        # revisor, b3: el cierre por reloj tambien con el lote lleno (poniendose al dia)
+        (
+            "HORA_ABIERTA && n < LOTE_TICKS && TimeCurrent()",
+            "HORA_ABIERTA && TimeCurrent()",
+            "se cierra por reloj con el lote lleno",
+        ),
+        # revisor, b5: un fallo en la cabecera que no impide borrar partes ni rehacer
+        (
+            '   if(g_fallo == "")\n      BorrarPartes();\n',
+            "   BorrarPartes();\n",
+            "no impide borrar partes",
+        ),
+        ('g_fallo == "" && h < ahora;', "h < ahora;", "no impide borrar partes"),
+        # revisor, b7: la reverificacion entera sin tocar la hora en curso, y el disco mirado
+        (
+            "   datetime cursor = InicioDeLaHora((datetime)(g_ultimo / 1000));\n",
+            "   datetime cursor = InicioDeLaHora(g_hora + HORA_S);\n",
+            "ReverificarPendientes toca la hora en curso",
+        ),
+        (
+            "   int n = -1;\n   error = 0;\n",
+            "   int n = -1;\n   error = 0;\n   g_hora = hora;\n",
+            "PedirHora toca la hora en curso",
+        ),
+        ("int PedirHora(", "int PedirHora2(", "no existe la funcion PedirHora"),
+        (
+            "   if(!DiscoSuficiente())\n      return false;\n   ResetLastError();\n   g_part",
+            "   DiscoSuficiente();\n   ResetLastError();\n   g_part",
+            "no se mira lo que devuelve",
         ),
         # D6: el nombre del control, otra vez de TimeCurrent
         (

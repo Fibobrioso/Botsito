@@ -88,7 +88,8 @@ un día con un cierre anunciado por FTMO, ni el día hábil anterior**.
 - graba en bucle, una hora del servidor por fichero, escrito primero en `.part` y renombrado al
   cerrar la hora, así que un `.csv` está siempre entero;
 - desde la 1.1 (`docs/validation/GRABADOR-SIN-BUCLE.md`): si la hora del servidor pasa sin que llegue
-  un tick de la siguiente, la **cierra por reloj** (nota `grabada, cerrada por reloj`). Los ticks de
+  un tick de la siguiente, y el grabador está al día (no se está poniendo al día tras una desconexión,
+  con lotes llenos), la **cierra por reloj** (nota `grabada, cerrada por reloj`). Los ticks de
   una hora ya cerrada que lleguen después (por ejemplo, de golpe al reconectar) **se cuentan, en una
   línea por hora**, y el grabador sigue. Cada hora cerrada por reloj, y cada hora que se salte sin
   dejar `.csv`, se **reverifica una vez** contra el servidor: su `.csv` solo se rehace si el servidor
@@ -161,7 +162,12 @@ Por ejemplo, la 1.1. Con la rama que la trae sacada y sus ficheros commiteados, 
    escribieron en vivo y si el `.csv` se pisó), `sin_reverificar_<AAAA-MM-DD_HH>` (las que quedaban
    al pararlo), `disco_libre_mb` (al arrancar) y `fallo` (por qué se paró). La 1.0 escribía en su
    lugar una línea `tick_tarde` por tick. Un lunes salen unas 48 `reverificada_` del fin de semana,
-   con 0 ticks: es lo normal.
+   con 0 ticks: es lo normal. Tras una reconexión, alguna hora puede traer `ticks_tarde_` y su
+   `reverificada_` con `pisada`: también es lo esperado (el terminal tardó en tener esos ticks).
+7. **Una hora con `sin_reverificar_`, o con `NO SE PUDO PISAR` en su `reverificada_`, se queda con su
+   `.csv` de en vivo, que puede estar incompleto**, y el relanzado no la rehace (empieza en la hora
+   siguiente al último `.csv`). No la borres ni la muevas: **díselo a la sesión**, que la anota para la
+   rama de la lectura (se lee como posiblemente incompleta, o se reverifica contra el servidor).
 
 ## Cada vez: comprobar el grabador, una vez al día
 
@@ -170,6 +176,8 @@ Por ejemplo, la 1.1. Con la rama que la trae sacada y sus ficheros commiteados, 
   pasa, quita el script del gráfico y díselo a la sesión, sin borrar nada.
 - **La última hora cerrada tiene su `.csv`** (`F17G_<AAAA-MM-DD>_<HH>.csv` de la hora anterior del
   servidor) y no ha salido ninguna ventana de Alert.
+- **Ninguna línea `sin_reverificar_` ni `NO SE PUDO PISAR`** en los controles del día (punto 7 de «Cada
+  vez: el grabador»); si sale alguna, díselo a la sesión con la hora que nombra.
 - **El equipo no se suspende nunca** mientras graba (la suspensión, en «Nunca», como quedó el
   2026-12-07): al despertar, el terminal recibe de golpe los ticks atrasados, y con la 1.0 eso llenó el
   disco el 2026-12-07 (`docs/validation/GRABADOR-SIN-BUCLE.md`).
