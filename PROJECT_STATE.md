@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/deuda-a-su-fichero
 
 ## Current Feature
-Ninguna abierta: trabajo/puerta-antes-de-f26 cerrada en main (stable/F40i-puerta-antes-de-f26). Lo siguiente, en la Next Action.
+trabajo/deuda-a-su-fichero, EN CURSO: la deuda técnica sale de PROJECT_STATE.md a un fichero propio. Encargo docs/encargos/trabajo-deuda-a-su-fichero.md; informe docs/validation/DEUDA-A-SU-FICHERO.md.
 
 ## Stable Main State
 1f5bf75f · merge de `trabajo/puerta-antes-de-f26` (tag `stable/F40i-puerta-antes-de-f26`), sobre `stable/F40h-grabador-sin-bucle` (9ebdc0fa). Informe docs/validation/PUERTA-ANTES-DE-F26.md; el registro del cierre, al final de HISTORIA.
@@ -171,8 +171,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 103 (2026-12-08).
+— ninguna desde el Archivo 104 (2026-12-08).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 103 (2026-12-08).
+— ninguna desde el Archivo 104 (2026-12-08).
