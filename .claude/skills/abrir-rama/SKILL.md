@@ -68,7 +68,7 @@ para `PROJECT_STATE.md`.
    `tramo` (desde que `docs/plan/HOJA-DE-RUTA.md` esta en `main`: el titulo, o el id, de su `## `;
    entre comillas si lleva `: `; `make check` falla si falta o no existe en la hoja), `rutas_permitidas` (siempre `docs/encargos/`, `PROJECT_STATE.md`, `docs/state/HISTORIA.md`, el
    artefacto y `docs/validation/HOLDOUT-EXPOSICIONES.md`, por la fila del dia del paso 6; y
-   `docs/state/DEUDA.md` si la rama va a pagar o anotar una deuda, `docs/state/README.md`), `rutas_protegidas` y `comprobaciones`. **El artefacto tiene que existir y estar
+   `docs/state/DEUDA.md` si la rama va a pagar o anotar una deuda, como dice `docs/state/README.md`), `rutas_protegidas` y `comprobaciones`. **El artefacto tiene que existir y estar
    estadiado ya en el primer commit**: `make check` lo exige en cuanto hay contrato (medido el
    2026-10-01 al abrir `trabajo/cuarentena-por-defecto`). Nace con su cabecera y EN CURSO; la
    fase 0 la escribe fase-cero en su commit.

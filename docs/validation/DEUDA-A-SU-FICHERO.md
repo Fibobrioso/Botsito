@@ -27,13 +27,13 @@ material del trader.
 El encargo dice que la fase 0 no para salvo en cuatro casos: una afirmación FALSA de la 0.0 que
 cambie una decisión; tocar una ruta protegida; un test o herramienta que lea las viñetas de
 Technical Debt de `PROJECT_STATE.md` de un modo que la mudanza rompa sin poder arreglarlo sin
-debilitarlo; o una mudanza que no pueda hacerse byte a byte. No se da ninguno (abajo, «¿PARADA?»),
+debilitarlo; o una mudanza que no pueda hacerse byte a byte. No se da ninguno (abajo, «¿Hay que parar?»),
 así que la rama sigue con F1.
 
 Lo medido aquí es `main` en 7b407bb7 más la apertura (que solo cambia la cabecera de
 `PROJECT_STATE.md`, el Archivo 104 de HISTORIA, el encargo, el contrato, este informe y la fila
-del día). El subagente `auditor-encargo` contrastó el encargo en paralelo; su informe, al final de
-esta sección, y lo que añade, en cada punto.
+del día). El subagente `auditor-encargo` contrastó el encargo en paralelo; al final de esta sección van
+su resumen y lo que añade, punto por punto (su informe entero no se pegó: revisor, b3).
 
 ### 0.0 · Las afirmaciones, medidas
 
@@ -103,7 +103,8 @@ recuento):
 | `docs/plan/HOJA-DE-RUTA.md` | 5 | Remisiones en prosa: R5.6 (:538), R6a.4 (:615), R6a.6 (:637), ABIERTAS (ninguna lleva `**Estado:** HECHA`); el Refs de A.4 (:784), ABIERTA (:789); y G.5 (:891), HECHA (:898), que no se toca. D7. |
 | `docs/plan/MASTER_PLAN.html` | 1 | No: un `## Technical Debt` de otra época (:774). D8. |
 
-Fuera del ámbito (contadas, no se tocan): `docs/adr/` 14 menciones en 11 ADR (protegidos),
+Fuera del ámbito (contadas, no se tocan): `docs/adr/` 14 menciones en 11 ADR (protegidos; 13 por
+línea con `git grep -c`, y una partida entre dos líneas de ADR-0038, :44-45: revisor, a4),
 `mql5/JOURNAL.md` 1 (protegido), `docs/HANDOFF.md` 5 (congelado).
 
 Ningún runbook lleva una instrucción viva de anotar en «Technical Debt» de PROJECT_STATE: el
@@ -192,7 +193,7 @@ Ninguna de material del trader. La fila del día está en `HOLDOUT-EXPOSICIONES.
 que un `grep` de la sesión para hallar el final de la primera tabla imprimió tres filas ajenas (las
 líneas 269, 291 y 292 de `main`), que no se citan ni se usan.
 
-### ¿PARADA?
+### ¿Hay que parar?
 
 No. Ninguna afirmación es FALSA; no hace falta tocar ninguna ruta protegida (los comentarios de
 `src/` y `scripts/` se listan, D8); ningún test ni herramienta lee las viñetas; y la mudanza se
@@ -313,7 +314,8 @@ anota, o en el `chore(cierre)` si la manda la orden de cierre; NUNCA en el commi
   `chore(cierre)` en el apartado de la fila de HOLDOUT (entra `docs/state/DEUDA.md`); un punto 5
   nuevo en «Antes del merge: el contrato sale de la rama» (la deuda junto a la Next Action, con los
   encabezados de salida); su bloque de comandos (`git add docs/state/DEUDA.md   # solo si el punto 5
-  la cambió`, que la guardia deja pasar: la sesión estadió así DEUDA.md en F1); su puerta de
+  la cambió`; la sesión estadió DEUDA.md con `git add` en F1, pero la línea con su comentario no se
+  probó contra la guardia: revisor, «Lo que no pude comprobar»); su puerta de
   `git status`; lo que se edita en el commit de estado (DEUDA.md no, nunca); y la puerta de una
   sola línea del commit de estado. El `git push --atomic` único y las frases de PYTHONUTF8 que fijan
   `test_push_atomico.py` y `test_hooks_utf8.py`, intactos.
@@ -358,14 +360,327 @@ Por fichero y recuento, tras F2 (`git grep -c 'Technical Debt'`): `tests/contrac
 1, `src/botsito/cases/holdout.py` 1, `src/botsito/cases/ingesta.py` 1, `scripts/contrato_rama.py` 1,
 `.claude/skills/ingerir-sesion/SKILL.md` 1, `docs/runbooks/ERRORES-RECURRENTES.md` 11,
 `docs/runbooks/DECISIONES-DE-PROCESO.md` 3, `docs/runbooks/MIRAR-EL-MATERIAL.md` 1 y
-`docs/plan/MASTER_PLAN.html` 1. Fuera del ámbito: `docs/adr/` 14 en 11 ADR, `mql5/JOURNAL.md` 1 y
+`docs/plan/MASTER_PLAN.html` 1. Fuera del ámbito: `docs/adr/` 13 por `git grep -c` en 11 ADR (14 con la que ADR-0038 parte en dos líneas), `mql5/JOURNAL.md` 1 y
 `docs/HANDOFF.md` 5. Ninguna es una instrucción viva (0.2), así que el contrato no se amplió por D8.
 Las que quedan en los ficheros que esta rama edita son el nombre de la sección o de los encabezados
 de HISTORIA (`# Technical Debt PAGADA`, …), que siguen siendo esos.
 
 No hay tests nuevos en F2: el recuento sigue en 2424.
 
+## El encargo, punto por punto
+
+| # | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| 1 | BASE comprobada con git; sha de `main` y tamaño de PROJECT_STATE en el informe | Hecho | «Base, comprobada con git al abrir»: 7b407bb7, F40i sobre 1f5bf75f, CI verde, ninguna rama; 24.260 bytes |
+| 2 | Tag previsto `stable/F40j-deuda-a-su-fichero`, sin crearlo | Hecho | no se creó ningún tag (`git tag -l "stable/F40j*"` vacío) |
+| 3 | La decisión de Aleks, copiada tal cual a `docs/state/README.md` | Hecho | README, tras la condición (e): las dos frases entre comillas y la frase «Sustituye a su decisión del 2026-10-30 …», con la del 2026-10-30 debajo como historia |
+| 4 | El contrato | Hecho | `contrato.yaml`, igual al del encargo (dos comentarios de más); no se amplió |
+| 5 | OBJETIVO: la deuda en DEUDA.md con sus guardias; PROJECT_STATE lejos del tope; ninguna deuda perdida de vista | Hecho | F1 (10.184 bytes) y F2 (CLAUDE.md, fase-cero, auditor, abrir-rama) |
+| 6 | QUÉ NO CAMBIA: ninguna deuda pagada, reescrita, resumida ni reordenada | Hecho | sha256 de las 83 viñetas igual antes y después (F1) |
+| 7 | QUÉ NO CAMBIA: tope, secciones y su orden, Next Action (con la «(Technical Debt)» de la I), heredados y Reglas vivas | Hecho | `git diff main -- PROJECT_STATE.md`: solo la cabecera de la rama (Current Branch y Current Feature), Completed Features y Change Log (Archivo 104, como en toda apertura), el recuento de tests y la sección de deuda |
+| 8 | QUÉ NO CAMBIA: HISTORIA solo se amplía; nada de src/, scripts/, knowledge/ ni ADR | Hecho | `git diff main --stat`; `test_historia.py` en cada `make check` |
+| 9 | QUÉ NO CAMBIA: la rama no lee material del trader | Hecho | filas de HOLDOUT del 2026-12-08 y del 2026-12-09 |
+| 10 | D1: la mudanza byte a byte, el puntero, la introducción a la cabecera, el blanco fuera, sha256 y recuento | Hecho | F1, «La mudanza» |
+| 11 | D2: la forma y el régimen de DEUDA.md; (e) no para deudas nuevas; las acortadas contadas | Hecho | la cabecera de DEUDA.md; README; 29 acortadas |
+| 12 | D3: RITUAL, cerrar-rama y entregar-rama dicen igual dónde y cuándo se edita | Hecho, y más | F2; con los pasajes que añadió el auditor (desviación 3) |
+| 13 | D4a: CLAUDE.md, «Por donde se empieza» | Hecho | punto 2 nuevo (F1) |
+| 14 | D4b: fase-cero, el paso de las deudas | Hecho | paso 4 nuevo (F2) |
+| 15 | D4c: el auditor contrasta con DEUDA.md | Hecho | punto 3 (F2) |
+| 16 | D4d: abrir-rama (Archivo y rutas) y CONTRATO-DE-RAMA | Hecho | F2 |
+| 17 | D4: si `.claude/` pidiera confirmación, al último commit | No hizo falta | ninguna edición pidió confirmación (F2) |
+| 18 | D5: las cuatro guardias; DEUDA.md fuera de VIVOS, dicho; motivo de la exención al día; la hoja sin recuentos | Hecho | F1, «Las guardias»; los ids, con el matiz de la 0.0, 4 |
+| 19 | D6: README y CLAUDE.md en F1; RITUAL, CONTRATO-DE-RAMA, skills y agente en F2 | Hecho | F1 y F2 |
+| 20 | D7: R5.6, R6a.4 y R6a.6; el Refs de A.4; HECHAS y Estado de A.4 intactos | Hecho | F2, «La hoja de ruta» |
+| 21 | D8: las menciones listadas por fichero y recuento; instrucciones vivas corregidas | Hecho | F2, «Las menciones que no se persiguen»; ninguna instrucción viva |
+| 22 | D9: el diagnóstico leído como mapa, solo ese fichero | Hecho | se leyó solo `T1-TECHNICAL-DEBT.md`; sus cifras no se usaron: todas se midieron de nuevo |
+| 23 | PARADA solo en sus cuatro casos | Hecho | fase 0, «¿Hay que parar?»: ninguno se dio |
+| 24 | FASE 0 en un commit con su make check: 0.0, 0.1, 0.2 | Hecho | 8a05e674 |
+| 25 | F1 en un commit con su make check; los cinco casos que rompen; comparación con main en D:; sha256, recuento, acortadas, tamaños | Hecho | a682456a; F1 |
+| 26 | F2 en un commit con su make check | Hecho | 2ecfd473 |
+| 27 | ENTREGA: push como `fix/deuda-a-su-fichero` y CI de Linux, con un único fallo aceptado | Hecho | «La CI de Linux»: run 48233760433 sobre 2ecfd473, solo `test_state_check_ok_on_real_repo` |
+| 28 | ENTREGA: el revisor con el alcance del encargo | Hecho | «Informe del revisor», pegado al final: 0 bloquea, 2 importa, 8 menor; lo hecho con cada uno, en «Lo hecho con los hallazgos del revisor» |
+| 29 | ENTREGA: las secciones del informe | Hecho | este informe |
+| 30 | ENTREGA: cada commit con tests nuevos sube el recuento | Hecho | F1: 2416 → 2424; F2 y la entrega no traen tests |
+| 31 | ENTREGA: la fila de HOLDOUT de cada día antes de su primer make check, al final de la primera tabla, sin abrir otras | Hecho, con dos desviaciones | filas del 2026-12-08 y del 2026-12-09; desviaciones 1 y 7 |
+| 32 | ENTREGA: el uso del plan, «no medido» | Hecho | «Lo que no se pudo medir o decidir» |
+| 33 | REGLAS DE SIEMPRE | Hecho | cada commit con su `make check` sellado; ningún `--no-verify`; el guion de la mudanza, ensayado antes en un clon |
+
+## Desviaciones
+
+1. **Tres filas ajenas de HOLDOUT-EXPOSICIONES impresas.** Al buscar con `grep` el final de la
+   primera tabla, la sesión imprimió las líneas 269, 291 y 292 de `main`. No se citan ni se usan; lo
+   dice la propia fila del día, escrita antes del primer `make check`. Después, las líneas de ese
+   fichero se localizaron solo por número.
+2. **CLAUDE.md se adelantó un commit a fase-cero.** D6 pone CLAUDE.md en F1 y las skills en F2: entre
+   a682456a y el commit de F2, el punto 2 de «Por donde se empieza» nombraba un paso de `fase-cero`
+   que todavía no existía.
+3. **D3, más pasajes que los que enumera el encargo.** El auditor encontró otra lista de lo que admite
+   el `chore(cierre)` (`RITUAL.md`, apartado de la fila de HOLDOUT) y, en `cerrar-rama`, la
+   `description`, las Herramientas («Nada mas»), el paso 5 y la Verificación. Sin cambiarlos, las
+   reglas se contradecían justo en el cierre de esta rama; entran en F2, dentro del contrato.
+4. **El motivo de la exención de «## Technical Debt» cambió**, como pide D5, aunque D1 diga que la
+   exención «no cambia»: la exención sigue; solo su texto dice ahora que la sección apunta a DEUDA.md.
+5. **La comparación con `main` se hizo antes del commit de F1.** El lado de la rama fue el clon donde
+   se ensayó la mudanza (`D:/wtdeuda`, HEAD de la apertura más la mudanza y los dos tests), no un
+   clon del commit de F1; el `make check` de F1, sobre el repo, corrió después los mismos tests en
+   verde.
+6. **Dos renumeraciones.** Los puntos 2 a 4 de «Por donde se empieza» pasan a 3 a 5, y los pasos 4
+   a 7 de `fase-cero` a 5 a 8 (con su remisión interna). Nada vivo los citaba por número.
+7. **Tres filas ajenas de HOLDOUT-EXPOSICIONES, impresas también al revisor.** El comando que la
+   sesión le dio para ver las filas de la rama, `git diff main -- docs/validation/HOLDOUT-EXPOSICIONES.md`
+   sin `-U0`, le sacó como contexto las líneas 290 a 292 de `main`. No las cita ni las usa; se
+   declara en la fila del 2026-12-09, antes de commitearla (revisor, a1).
+
+## Lo que no se pudo medir o decidir
+
+- **El uso del plan: no medido.**
+- **La clase `# Technical Debt REESCRITA` de HISTORIA** (excepción declarada por el consultor en
+  `trabajo/grabador-sin-bucle`): el README no la recoge, ni antes ni ahora; la rama no la convierte
+  en regla. A decidir por el consultor si se escribe, y con qué encabezado.
+- **Los ids `A-nn` y `RN-nnn` de la deuda no los vigila nadie**, ni antes en PROJECT_STATE ni ahora en
+  DEUDA.md (`ids_citados` mira `ev-*`, `fb-*` y `ADR-NNNN`). No se pierde nada; es un hueco previo.
+- **Remisiones que ya apuntaban mal o apuntarán a donde ya no está, en ficheros que la rama no
+  puede o no debe tocar:** `docs/adr/0089-el-tope-del-trader-se-reinicia-de-sesion-en-sesion.md:13`
+  y otros diez ADR («PROJECT_STATE.md, Technical Debt»; protegidos); `docs/runbooks/DECISIONES-DE-PROCESO.md:28`
+  (una línea de deuda «que sigue abierta» que ya no existe); `.claude/agents/auditor-encargo.md:55`
+  («la entrada F de la Next Action» da el orden, y la F de hoy trata de otra cosa).
+
+## Para Aleks
+
+- No queda ningún parche de `.claude/` pendiente: las cuatro skills y el agente se editaron sin
+  pedir confirmación y van en el commit de F2.
+- La sesión que cierre esta rama tiene que arrancar con la rama puesta (abajo, «Para la orden de
+  cierre», 1).
+- El hook de arranque (`.claude/hooks/estado_sesion.py`, `PARADA = re.compile(r"PARADA|…")`, que
+  distingue mayúsculas) leía el título de la fase 0, entonces «¿PARADA?», como una PARADA sin
+  respuesta y decía «ESPERANDO al consultor»; la fase 0 no paró, como manda el encargo. El título
+  pasa a «¿Hay que parar?» en la entrega. Es la misma trampa que ya se conocía con los títulos que
+  llevan la palabra en mayúsculas.
+
+## Para la orden de cierre
+
+1. **Cómo se escribe ESTE cierre con la regla nueva.** La sesión que cierre arranca con
+   `trabajo/deuda-a-su-fichero` puesta, no con `main`: así lee el `RITUAL.md` y la skill
+   `cerrar-rama` de la rama, que ya nombran `docs/state/DEUDA.md`; los de `main` todavía no. El
+   `chore(cierre)` admite: `git rm contrato.yaml`; `docs/state/HISTORIA.md` (el registro del cierre);
+   `docs/runbooks/ERRORES-RECURRENTES.md` (la fila de la rama); `PROJECT_STATE.md` si la orden cambia
+   la Next Action; `docs/plan/HOJA-DE-RUTA.md` (la entrada de esta rama, abajo); y
+   `docs/state/DEUDA.md` solo si la orden saca o mete alguna deuda (esta rama no paga ninguna). El
+   commit de estado de `main` toca solo la cabecera de `PROJECT_STATE.md`; DEUDA.md, nunca.
+2. **Propuesta de entrada para el «Carril: guardias y deuda» de la hoja:**
+
+   ```
+   ### G.10 · La deuda técnica en su fichero
+   - **Refs:** —
+   - **Qué es:** la deuda técnica abierta sale de PROJECT_STATE.md a docs/state/DEUDA.md, byte a byte, con sus guardias (tests/unit/test_deuda.py y las rutas de test_project_state_rutas.py), y el cierre, las skills y el auditor dicen dónde vive y cuándo se edita (decisión de Aleks del 2026-12-08, docs/state/README.md).
+   - **Depende de:** nada.
+   - **Quién:** la sesión, con el encargo del consultor.
+   - **Hecho cuando:** PROJECT_STATE.md lleva solo el puntero; DEUDA.md tiene su forma y sus rutas vigiladas; RITUAL, cerrar-rama, entregar-rama, README y CLAUDE.md dicen lo mismo, y fase-cero y el auditor buscan en DEUDA.md.
+   - **Estado:** HECHA (`trabajo/deuda-a-su-fichero`, `stable/F40j-deuda-a-su-fichero`; DEUDA-A-SU-FICHERO.md).
+   ```
+3. **Las deudas con fecha o con dueño**, para que el consultor decida si alguna sube a la Next Action
+   (en DEUDA.md, por su arranque). «Con fecha» se lee aquí como fecha de vencimiento: 23 líneas de
+   DEUDA.md llevan una fecha, casi todas la del día en que se anotaron, y esas no se listan (revisor,
+   b2):
+   - «Grabador F17 1.1: sin prueba dinámica (D9), la reverificación del lunes sin medir …»: dueño, la
+     rama de la lectura del grabador, **antes de que la prueba venza, hacia el 2026-12-17**;
+   - «No existe el comando que mida F26 sobre una partición …»: dueño, la rama del comando de medida;
+   - «El libro de septiembre no está en libros.yaml …»: dueño, la rama que vaya a leer septiembre;
+   - «El día quemado de holdout-2 no está en retirados.yaml …»: dueño, la rama que dé uso a holdout-2;
+   - «Tests que no miran el estado en los días sin ticks …»: dueño, la rama que vuelva a tocar el
+     respaldo M1 o `test_sello_respaldo`;
+   - «El docstring de `engine/freno.py:7-8` …»: lo paga R6a.4;
+   - «ADR 0087 (S-15, no existe) …»: lo saca la rama que lo cree.
+4. **El rango de vídeos de A.4**, sin tocar: la línea de deuda (y ahora el Refs) dice «falta v18 a
+   v23»; el «Estado», «falta la copia de v18 a v21»; el «Hecho cuando», «v6 a v21».
+5. **Las menciones de D8**: F2, «Las menciones que no se persiguen», y las tres remisiones de «Lo que
+   no se pudo medir o decidir».
+6. **Fuera del alcance, visto por el revisor:** en `cerrar-rama`, las Herramientas siguen sin
+   nombrar Edit para `docs/plan/HOJA-DE-RUTA.md`, aunque el paso 3 la edita (`.claude/skills/cerrar-rama/SKILL.md`,
+   Herramientas frente al paso 3). Es el mismo «Nada mas» que esta rama corrigió para DEUDA.md, y
+   viene de antes; se deja para la próxima rama que toque la skill.
+7. **El tamaño de PROJECT_STATE.md**: 10.184 bytes en la rama (la sección de deuda, de 14.259 a 88
+   bytes, contados igual: encabezado, contenido y la línea en blanco de antes de «Reglas vivas»); en `main`, tras el cierre, cambiará solo lo que cambie su cabecera.
+
+## La CI de Linux
+
+Push de 2ecfd473 (F2) como `fix/deuda-a-su-fichero` el 2026-12-09 a las 00:08 (hora de Lima): run
+48233760433 (`gh run view 48233760433 --log-failed`). `make check` en Linux: ruff y el resto en
+verde, y en pytest `1 failed, 4148 passed, 103 skipped in 451.22s`. El único fallo es el aceptado,
+`tests/unit/test_cli.py::test_state_check_ok_on_real_repo` («PROJECT_STATE declara la rama
+'trabajo/deuda-a-su-fichero'; la rama actual es 'fix/deuda-a-su-fichero'»). En total son 4.252
+tests, los mismos que en Windows (4246 passed y 6 xfailed); en Linux 103 se saltan.
+
+## Lo hecho con los hallazgos del revisor
+
+El revisor pasó sobre 2ecfd473, con el informe del árbol de trabajo; sus hallazgos se arreglaron después,
+en el último commit, sin una segunda pasada.
+
+| Hallazgo | Gravedad | Qué se hizo |
+|---|---|---|
+| a1 · su propia exposición a tres filas ajenas | importa | declarada en la fila del 2026-12-09, antes de commitearla, y como desviación 7; la causa es el comando sin `-U0` que le dio la sesión |
+| a2 · `docs/state/README.md` pegado a las rutas de abrir-rama | menor | «como dice `docs/state/README.md`» |
+| a3 · CLAUDE.md atribuía a Aleks todo el régimen | menor | «el fichero propio, decision de Aleks del 2026-12-08; este regimen, del encargo de `trabajo/deuda-a-su-fichero`» |
+| a4 · 14 menciones en 11 ADR | menor | «13 por `git grep -c`, y una partida entre dos líneas de ADR-0038», en la fase 0 y en F2 |
+| a5 · la fila 7 no nombraba Completed Features ni Change Log | menor | nombrados |
+| b1 · las tres filas ajenas que imprimió la sesión | importa | ya estaba declarado (desviación 1 y fila del 2026-12-08); al consultor queda juzgarlo |
+| b2 · «con fecha» sin declarar su lectura | menor | declarada en «Para la orden de cierre», 3 |
+| b3 · el informe del auditor no está entero | menor | la frase dice ahora que van su resumen y lo que añade, no su informe entero |
+| b4 · «en la rama no se tocan» frente a «se edita en la rama o en el `chore(cierre)`» | menor | entregar-rama: «antes de la orden no se tocan, y despues van al `chore(cierre)`, que tambien es un commit de la rama» |
+| b5 · la fila 26 sin sha | menor | 2ecfd473 |
+| Fuera del alcance: cerrar-rama, Herramientas sin la hoja de ruta | — | a «Para la orden de cierre», 6 |
+| No comprobado: la línea nueva del RITUAL contra la guardia | — | F2 lo dice ya sin afirmar que pasa |
+
+## Informe del revisor (subagente `revisor`, 2026-12-09), tal cual
+
+## Informe del revisor · trabajo/deuda-a-su-fichero · 2026-12-09
+
+Revisado sobre HEAD 2ecfd473, con base `main` 7b407bb7 (`git merge-base main HEAD` = 7b407bb7). El informe se ha leído en la versión del árbol de trabajo, como se pidió. En el árbol quedan dos ficheros cambiados sin estadiar: `docs/validation/DEUDA-A-SU-FICHERO.md` y `docs/validation/HOLDOUT-EXPOSICIONES.md`.
+
+### Eje (a) · Reglas de la casa
+Resumen: 0 bloquea, 1 importa, 4 menor.
+
+| # | Gravedad | Hallazgo | Evidencia |
+|---|---|---|---|
+| a1 | importa | **Hay que declarar la exposición del revisor en la fila del 2026-12-09.** La fila, sin commitear, dice: «El subagente `revisor` lee lo mismo, con el encargo de no abrir material ni filas de este fichero». Pero el comando que me indicasteis, `git diff main -- docs/validation/HOLDOUT-EXPOSICIONES.md`, sacó por pantalla tres filas ajenas como contexto del diff: las líneas 290 a 292 de `main`. No las cito ni las uso. CLAUDE.md exige declarar toda exposición el mismo día, así que la fila tiene que contarlo antes de commitearse. La próxima vez conviene usar `-U0`. | Salida de `git diff main -- docs/validation/HOLDOUT-EXPOSICIONES.md`: el bloque empieza en `@@ -290,6 +290,8 @@`, con tres líneas de contexto antes de las dos `+`. |
+| a2 | menor | En abrir-rama, «`docs/state/README.md`» queda pegado a la lista de rutas de siempre del contrato. Se puede leer como una ruta más que añadir a `rutas_permitidas`, cuando es la referencia de la regla. | `.claude/skills/abrir-rama/SKILL.md:71`: «y `docs/state/DEUDA.md` si la rama va a pagar o anotar una deuda, `docs/state/README.md`)» |
+| a3 | menor | CLAUDE.md atribuye a Aleks todo el régimen de DEUDA.md. Su decisión (README:126-128) solo dice que la lista sale a un fichero propio, con sus tests, y que el tope se mantiene. «Se edita en la rama» y «no se archiva» son decisiones del consultor (D3 y D4d del encargo). | `CLAUDE.md:103-109`: «… y no se archiva con el Archivo N (regla del 2026-12-08, decision de Aleks, `trabajo/deuda-a-su-fichero`)»; encargo:69 y :74 |
+| a4 | menor | El informe dice «`docs/adr/` 14 menciones en 11 ADR» y lo atribuye a `git grep -c 'Technical Debt'`. Ese comando da 13 líneas en 11 ADR. La número 14 está partida entre dos líneas de ADR-0038 (:44 «…en Technical» y :45 «> Debt: …»), y ese comando no la cuenta. | `git grep -c "Technical Debt" HEAD -- docs/adr` suma 13; Grep multilínea `Technical\s+Debt` da «13 total occurrences across 11 files»; `git grep -n -E "Technical *$\|^[> ]*Debt" HEAD -- docs/adr` muestra 0038:44-45. Informe:106 y :361 |
+| a5 | menor | La fila 7 de «El encargo, punto por punto» dice que en PROJECT_STATE solo cambian «la cabecera de la rama, el recuento de tests y la sección de deuda». También cambian las líneas de Completed Features y Change Log (Archivo 103 → 104). Es lo normal al abrir la rama, pero la frase no lo recoge. | `git diff main...HEAD -- PROJECT_STATE.md`: bloque `@@ -171,8 +87,8 @@`, «— ninguna desde el Archivo 104». Informe:378 |
+
+Comprobado sin hallazgos:
+- **Contrato.** `uv run python scripts/contrato_rama.py` da `CONTRATO: 21 ficheros dentro del contrato … 3 comprobaciones para el revisor`. Hoy sale con exit=1 por `G2: falta la fila de HOLDOUT-EXPOSICIONES del 2026-12-09 … estadíala`: la fila está escrita en el árbol pero sin estadiar. Hay que estadiarla antes del próximo `make check`. No es un defecto de lo commiteado. Los 21 ficheros de `git diff --name-status main...HEAD` están dentro de `rutas_permitidas`, más `contrato.yaml`.
+- **Comprobaciones del contrato.**
+  - `uv run botsito state check` da OK (exit=0).
+  - `uv run pytest` de los cinco ficheros del contrato con `-p no:cacheprovider` da 53 en verde (exit=0).
+  - `make check` no lo ejecuto. Su evidencia: `make-check.log` (00:08) trae `4246 passed, 6 xfailed`, `SELLO: make check en verde sobre el arbol cfba5ccc…` y `PICO DE MEMORIA … 579 MiB`. Ese árbol es `git rev-parse "HEAD^{tree}"` = cfba5ccc…, es decir, el sello es el de HEAD.
+  - Además: test_skills, test_revisor, test_push_atomico, test_hooks_utf8, test_historia y test_tree dan 89 en verde.
+- **Trailers `Fuente:`.** Ningún commit toca `knowledge/spec` ni `knowledge/cases` (`git log … -- knowledge/spec knowledge/cases` da 0 líneas).
+- **Holdout y regímenes.** `git diff --name-status main...HEAD` sobre knowledge/, data/manifests/, docs/adr/, src/, scripts/, mql5/, tools/, .claude/hooks/ y .claude/settings.json da 0 ficheros. HOLDOUT-EXPOSICIONES solo gana líneas (1+0 commiteada y 1 más en el árbol). Ninguna evidencia, feedback, ambigüedad ni ADR.
+- **HISTORIA solo se amplía.** La de HEAD empieza byte a byte por la de `main`, y lo añadido contiene `git show main:PROJECT_STATE.md` entero (Archivo 104). numstat: 181 añadidas, 0 quitadas.
+- **Informes cerrados.** Ningún `docs/validation/*.md` de `main` cambia salvo HOLDOUT-EXPOSICIONES (solo filas añadidas).
+- **Tres guardias de `cita`.** No aplica: no se toca la spec.
+- **Ensayos.** El guion de la mudanza se ensayó en `git worktree add --detach D:/wtdeuda` (informe:207-209). `git worktree list` da solo el repo.
+- **Citas del informe contrastadas con su fuente, todas sostienen lo que dicen:**
+  - `test_project_state.py` (main) :14, :21, :24, :39-40, :52;
+  - `test_documentos_vivos.py` (main) :46-54, :67, :88;
+  - `cli.py` (main) :149-157, la regla 5;
+  - `.claude/hooks/estado_sesion.py:124-127`;
+  - `test_revisor.py:157-164` y `test_push_atomico.py:126-141`;
+  - `ids_citados.py:39-40` y :66-71;
+  - `.claude/settings.json:76`: el matcher no incluye Edit ni Write;
+  - HISTORIA:26385, el encabezado REESCRITA, que el README no recoge;
+  - DECISIONES-DE-PROCESO:28: no hay en DEUDA.md ninguna línea sobre la CI en bucle.
+- **Evidencia nueva.** Ninguna.
+
+Fuera del alcance (no es un hallazgo de esta rama): en cerrar-rama, el apartado «Herramientas» sigue sin listar Edit para `docs/plan/HOJA-DE-RUTA.md`, aunque el paso 3 la edita (`.claude/skills/cerrar-rama/SKILL.md:55-58` frente a :82-84). Es el mismo «Nada mas» que la rama corrigió para DEUDA.md, y viene de antes.
+
+### Eje (b) · Encargo
+Resumen: 0 bloquea, 1 importa, 4 menor. Requisitos: 27 hechos, 3 parciales o en curso, 1 no hecho todavía. Además, 1 no aplica y 1 no se puede verificar.
+
+| # | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| 1 | BASE: sha de main y tamaño de PS en el informe | Hecho | informe:14-24. `git merge-base` = 7b407bb7; `git cat-file -s main:PROJECT_STATE.md` = 24260. La CI de main no la he comprobado. |
+| 2 | Tag F40j sin crear | Hecho | `git tag -l "stable/F40j*"` sale vacío |
+| 3 | Decisión de Aleks copiada tal cual al README | Hecho | README:126-131. Comparada con encargo:14 normalizando espacios: idéntica (`in README: True`). La del 2026-10-30 sigue intacta en :135-138. |
+| 4 | Contrato | Hecho | contrato.yaml:1-38 es igual que encargo:17-54, más dos comentarios |
+| 5 | QUÉ NO CAMBIA: mudanza byte a byte, sin reordenar | Hecho | Viñetas de `main:PROJECT_STATE.md` (líneas 74-160) frente a las de `HEAD:docs/state/DEUDA.md`: 83 y 83, `equal lists True`, sha256 `5836e695ed7eecdcaa09c749c4cf8086f0370afab08fadac14691d7b249f7efa` en los dos lados. El árbol de trabajo es igual a HEAD. |
+| 6 | Tope, secciones y orden, Next Action (con la «(Technical Debt)» de la I), heredados, Reglas vivas | Hecho | `PROJECT_STATE.md:34` conserva «(Technical Debt)». `grep "^## "`: las 11 secciones, en su orden. El diff no toca la Next Action, los heredados ni las Reglas vivas. |
+| 7 | HISTORIA solo se amplía; nada de src/, scripts/, knowledge/ ni ADR | Hecho | Ver eje (a) |
+| 8 | No se lee material del trader | Hecho (según lo declarado) | Filas de HOLDOUT del 12-08 y del 12-09 |
+| 9 | D1: puntero exacto, la introducción a la cabecera, el blanco fuera, sha256 y recuento | Hecho | PROJECT_STATE.md:74-76; DEUDA.md:3; sección de 14.259 → 88 bytes; PS 24.355 → 10.184 (`git cat-file -s` en f924b585 y a682456a) |
+| 10 | D2: forma y régimen; (e) no para deudas nuevas; acortadas contadas; encabezados | Hecho | DEUDA.md:1-23, cabecera de 1.555 bytes y ninguna línea «- »; 15.706 bytes, sin CR; 29 líneas con «Technical Debt ACORTADA»; README:100-102 y :121-124 |
+| 11 | D3: RITUAL (lo que admite, bloque, puerta de status, commit de estado), cerrar-rama y entregar-rama | Hecho | RITUAL:119, :182-190, :200, :206-210, :276-278, :313; cerrar-rama:3, :45, :57-58, :85-88, :96, :128; entregar-rama:65-71 |
+| 12 | D4a | Hecho | CLAUDE.md:14-17 |
+| 13 | D4b | Hecho | fase-cero:67-73, con la renumeración interna correcta (:101 «paso 6») |
+| 14 | D4c | Hecho | auditor-encargo:42-43 |
+| 15 | D4d: abrir-rama y CONTRATO-DE-RAMA | Hecho | abrir-rama:70-71 y :84-86; CONTRATO-DE-RAMA:92-95 |
+| 16 | D4, contingencia de `.claude/` | No aplica | informe:303-304 |
+| 17 | D5: cuatro guardias; DEUDA.md fuera de VIVOS y dicho; motivo de la exención; hoja sin recuentos | Hecho | Ver el detalle debajo de esta tabla |
+| 18 | D6: F1 = README + CLAUDE; F2 = RITUAL, CONTRATO, skills y agente | Hecho | `git show --stat a682456a` y `2ecfd473` |
+| 19 | D7 | Hecho | HOJA:538, :615, :637 (R5.6, R6a.4 y R6a.6, ninguna HECHA) y :784 (el Refs, igual a la línea de DEUDA.md:79). G.5 (:891) y el Estado de A.4 sin tocar. |
+| 20 | D8 | Hecho | Mismos recuentos con `git grep -c` en HEAD y en main (salvo lo de a4). Ninguna instrucción viva: DECISIONES:28/:40-42, MIRAR:108, ingerir-sesion:74, código y tests son historia o comentarios. |
+| 21 | D9: solo ese fichero del diagnóstico | Sin verificar | Fuera del repo |
+| 22 | PARADA solo en sus casos | Hecho | informe:195-201 |
+| 23 | FASE 0 en un commit con make check | Hecho | 8a05e674 (solo el informe) |
+| 24 | F1: un commit, los cinco casos que rompen, comparación con main, cifras | Hecho | Casos: test_deuda.py:120-175 (vineta-en-project-state, sin-puntero, puntero-cambiado, sin DEUDA.md, linea-que-no-es-vineta…) y test_project_state_rutas.py:46-58. Con la lógica de test_deuda en memoria sobre `main:PROJECT_STATE.md`: 84 problemas, como dice el informe:264. |
+| 25 | F2 en un commit con make check | Hecho | 2ecfd473; su SELLO es el árbol de HEAD |
+| 26 | Push como fix/ y CI de Linux | En curso | `git ls-remote --heads origin fix/deuda-a-su-fichero` = 2ecfd473; el resultado de la CI está pendiente (informe:488-491) |
+| 27 | Revisor | En curso | Este informe |
+| 28 | Las secciones del informe y los seis puntos de «Para la orden de cierre» | Hecho | informe:368-486 |
+| 29 | Cada commit con tests nuevos sube el recuento | Hecho | 2416 → 2424 (6 + 2 funciones); `state check` OK |
+| 30 | Fila de HOLDOUT de cada día, antes del primer make check, al final de la primera tabla, sin abrir otras filas | Parcial | La del 12-08 entra en f924b585 (21:46, antes del primer make check). La del 12-09 está en el árbol, sin estadiar. Tres filas ajenas impresas (b1). |
+| 31 | Uso del plan «no medido» | Hecho | informe:430 |
+| 32 | Reglas de siempre | Hecho | Sellos; ensayo en worktree; sin worktrees sueltos |
+| 33 | Terminar con «Rama lista para revisión, NO cerrada.» | No hecho todavía | informe:495 dice EN CURSO; es lo que toca en este momento de la entrega |
+
+Detalle del requisito 17 (D5):
+- **test_deuda.py:88-93** vigila la sección de PS (solo el puntero, ninguna viñeta) y la forma de DEUDA.md.
+- **test_project_state_rutas.py:31-43** comprueba las rutas de DEUDA.md con el mismo `_RUTA`. La función de PS (:23-28) no cambia ni una línea, y ahora exige además DEUDA.md por el puntero.
+- **Los ids**: `ids_citados` recorre todo `docs/` (ids_citados.py:66-71).
+- **test_documentos_vivos.py**: el comentario de :56-58 deja DEUDA.md fuera de VIVOS, y el motivo de la exención está al día en :70-71.
+- Ninguna guardia queda debilitada: test_project_state.py solo gana un comentario.
+
+| # | Gravedad | Hallazgo | Evidencia |
+|---|---|---|---|
+| b1 | importa | **Se incumplió la prohibición de abrir otras filas de HOLDOUT-EXPOSICIONES.** Un `grep` de la sesión imprimió las líneas 269, 291 y 292 de `main`. Está declarado, con el motivo, en la desviación 1 y en la fila del 12-08, y no tiene vuelta atrás. Lo pongo como importa y no como bloquea porque está declarado y no se puede deshacer. El informe no dice si esas filas traen fechas de días reservados: que lo juzgue el consultor. | informe:408-411; la fila del 2026-12-08 de la rama en `git diff main -- docs/validation/HOLDOUT-EXPOSICIONES.md`; encargo:116 |
+| b2 | menor | En «Para la orden de cierre», punto 3, «las deudas que llevan fecha» se lee como «con fecha de vencimiento», y esa lectura no se declara. 23 líneas de DEUDA.md llevan una fecha, casi todas la del día en que se anotaron. La lista da 7 deudas: 6 con dueño y la del grabador con su vencimiento. | `grep -c -E "^- .*20[0-9]{2}-[0-9]{2}-[0-9]{2}" docs/state/DEUDA.md` = 23; informe:470-480; encargo:114 |
+| b3 | menor | La sección del auditor anuncia «su informe, al final de esta sección», pero lo que hay es un resumen y diez puntos. De los «5 con matiz» del auditor no se puede saber cuáles son, ni comprobar que todos estén recogidos. | informe:35-36 frente a :161-182 |
+| b4 | menor | Hay una tensión literal en D3. entregar-rama dice, de las líneas que la orden de cierre tendría que cambiar, «en la rama no se tocan». README, CLAUDE y DEUDA.md dicen «Se edita EN LA RAMA … o en el `chore(cierre)`», y el `chore(cierre)` es un commit de la rama. La fórmula ya se usaba así para la Next Action y en el fondo no se contradicen, pero la letra sí. | `.claude/skills/entregar-rama/SKILL.md:68`; `docs/state/README.md:37`; `docs/state/DEUDA.md:14-15` |
+| b5 | menor | La fila 26 de «El encargo, punto por punto» cita «el commit de F2» sin el sha (2ecfd473). | informe:397 |
+
+Alcance pedido. Una sesión nueva que siga CLAUDE.md (punto 2), abrir-rama (rutas) y fase-cero (paso 4, con el auditor en su punto 3) acaba viendo las deudas que tocan su rama. Una rama SIN fase 0 depende solo del punto 2 de CLAUDE.md, porque fase-cero y el auditor no se lanzan. Es lo que pide D4; no lo cuento como hallazgo.
+
+### Lo que no pude comprobar
+- **La comparación con `main` en clones de `D:`**: crear un worktree escribe. Lo sustituyo con la lógica de `test_deuda.py` cargada en memoria sobre `git show main:PROJECT_STATE.md`: 84 problemas, como dice el informe. Y sobre HEAD: 0 problemas en PS y 0 en DEUDA.md. Que en main falte DEUDA.md es inmediato.
+- **Si la guardia deja pasar la línea nueva del RITUAL**, `git add docs/state/DEUDA.md   # solo si el punto 5 la cambió`. Probarlo pasando un JSON por stdin a `guardia.py` lo negó la propia guardia, y no reescribí el comando para esquivarla. La lista RITUAL de `test_guardia_claude.py` está fija dentro del test (informe:76-78) y no la cubre.
+- **La CI de `main` sobre 7b407bb7 y la de `fix/deuda-a-su-fichero`**: no consulté la API. Para la segunda, el informe dice que está pendiente.
+- **Lo que no deja rastro en el repo**: que solo se leyera `T1-TECHNICAL-DEBT.md` del diagnóstico (D9), que ninguna edición de `.claude/` pidiera confirmación y que el guion de la mudanza se ensayara antes en `D:/wtdeuda`.
+- **El informe completo del auditor**: no está en el repo (ver b3).
+- **Material**: no abrí nada. De HOLDOUT-EXPOSICIONES solo vi lo que imprimió el diff: las dos filas de la rama y, como contexto, tres filas ajenas (main:290-292; ver a1).
+
+### Comandos ejecutados
+1. `git branch --show-current && git merge-base main HEAD && git rev-parse HEAD main && git log --format='%h %s' main..HEAD && git diff --stat main...HEAD && git status --short`
+2. Read: el encargo, `contrato.yaml`, `docs/validation/DEUDA-A-SU-FICHERO.md` (árbol), `docs/state/DEUDA.md` (:1-26), `tests/unit/test_deuda.py`, `tests/unit/test_project_state_rutas.py` (:1-30), `.claude/skills/fase-cero/SKILL.md`, `.claude/skills/cerrar-rama/SKILL.md`, `.claude/skills/abrir-rama/SKILL.md` (:64-88), `docs/runbooks/RITUAL.md` (:140-209), `docs/state/README.md` (:78-152), `docs/plan/HOJA-DE-RUTA.md` (:791-802)
+3. `git diff main...HEAD -- PROJECT_STATE.md` (dos tramos con `head` y `sed`)
+4. `uv run python -c '…'` con refs dinámicas: **negado por la guardia**. Lo repetí con refs literales: viñetas, sha256, tamaños y acortadas.
+5. `git diff main...HEAD -- tests/`
+6. `uv run python scripts/contrato_rama.py`
+7. `git diff main -- docs/validation/HOLDOUT-EXPOSICIONES.md`; `git diff main...HEAD --stat -- …`; `git diff --cached --stat`
+8. `uv run botsito state check`
+9. pytest con `PYTHONDONTWRITEBYTECODE=1`: **negado por la guardia**. Después, `uv run pytest tests/unit/test_project_state.py tests/unit/test_project_state_rutas.py tests/unit/test_deuda.py tests/contract/test_documentos_vivos.py tests/unit/test_hoja_de_ruta.py -q -p no:cacheprovider`
+10. `ls -la make-check.log && grep -n -E "SELLO|PICO DE MEMORIA|passed|failed|CONTRATO|G2" make-check.log | tail -20`
+11. `git rev-parse "HEAD^{tree}"`; `git log -1 --format='%ci %h' HEAD`; `git log --format='%h %ci' main..HEAD`
+12. `git diff --numstat main...HEAD`; `git diff --name-status main...HEAD`
+13. Comprobación de HISTORIA con `git diff` y `python` en la misma llamada: **negada por la guardia**. Después, `uv run python -c '…'`: HISTORIA empieza por la de main y contiene el PS de main.
+14. `git diff main...HEAD -- docs/state/README.md`, `-- CLAUDE.md`, `-- docs/runbooks/RITUAL.md docs/runbooks/CONTRATO-DE-RAMA.md`, `-- .claude/`, `-- docs/plan/HOJA-DE-RUTA.md`
+15. Grep en RITUAL.md: `chore\(cierre\)|solo admite|HOJA-DE-RUTA.md|DEUDA`
+16. `grep -n "Technical Debt" docs/plan/HOJA-DE-RUTA.md`; `grep -n -E "^### (R5\.6|…)"`; `sed -n '…' docs/plan/HOJA-DE-RUTA.md | grep -n -E "^###|Estado"`
+17. `git grep -c "Technical Debt" HEAD -- tests src scripts .claude docs/runbooks docs/plan CLAUDE.md docs/state/README.md`, lo mismo en `main`, y las variantes sobre `docs/adr`, `mql5/JOURNAL.md` y `docs/HANDOFF.md`; Grep multilínea `Technical\s+Debt` en docs/adr; `git grep -n -E "Technical *$|^[> ]*Debt" HEAD -- docs/adr`
+18. `grep -n -E "DOCUMENTOS_RAIZ|…" src/botsito/validation/ids_citados.py`
+19. `git show main:tests/unit/test_project_state.py | grep …`; `git show main:tests/contract/test_documentos_vivos.py | grep …`; `git show main:src/botsito/cli.py | sed -n '149,157p'`
+20. `sed -n` sobre `.claude/hooks/estado_sesion.py`, `tests/unit/test_revisor.py` y `tests/unit/test_push_atomico.py`
+21. `grep -n "Technical Debt" docs/runbooks/ERRORES-RECURRENTES.md | cut -c1-260`
+22. `uv run python -c '…'`: la decisión de Aleks, del encargo al README
+23. `grep -n -i -E "due[ñn]o|…" docs/state/DEUDA.md`; `grep -c -E "^- .*20[0-9]{2}-…" docs/state/DEUDA.md` y su lista
+24. `grep -n -E "^## |^### G\." docs/plan/HOJA-DE-RUTA.md`
+25. `git grep -n -E "Por donde se empieza" HEAD -- …`
+26. `grep -n -A3 "^## Technical Debt" PROJECT_STATE.md; grep -n "^## " PROJECT_STATE.md; …`
+27. `git cat-file -s` del PS en f924b585, 8a05e674, a682456a y main, y de `HEAD:docs/state/DEUDA.md`
+28. Bucle `for` con `git show --stat`: **negado por la guardia**. Después, `git show --stat --format='%h %s'` de a682456a, 2ecfd473, 8a05e674 y f924b585
+29. `git tag -l "stable/F40j*"; git ls-remote --heads origin fix/deuda-a-su-fichero; git grep -n "Technical Debt" HEAD -- PROJECT_STATE.md`
+30. `grep -n "Technical Debt"` en DECISIONES-DE-PROCESO, MIRAR-EL-MATERIAL, ingerir-sesion, test_regla_mes_sin_filas, contrato_rama.py, holdout.py e ingesta.py; `grep -n -o ".\{200\}Technical Debt.\{120\}" docs/runbooks/DECISIONES-DE-PROCESO.md`
+31. `git worktree list; git branch --list; git stash list`
+32. `uv run python -c '…'`: bytes de las viñetas de DEUDA.md (14151 y 1555)
+33. `uv run pytest tests/unit/test_skills.py tests/unit/test_revisor.py tests/unit/test_push_atomico.py tests/unit/test_hooks_utf8.py tests/unit/test_historia.py tests/unit/test_tree.py -q -p no:cacheprovider`
+34. `uv run python -c '…'`: carga `tests/unit/test_deuda.py` y aplica `problemas_del_puntero` y `problemas_de_la_forma` a main y a HEAD
+35. `printf … | uv run python .claude/hooks/guardia.py`: **negado por la guardia**; no se reintentó por otra vía
+36. `grep -n -E '"matcher"|…' .claude/settings.json`; `grep -n "^# Technical Debt REESCRITA" docs/state/HISTORIA.md`; `grep -c "REESCRITA" docs/state/README.md`; `grep -n -i -E "bucle|espera a la CI" docs/state/DEUDA.md`; `sed -n '783,790p' docs/plan/HOJA-DE-RUTA.md | grep -n -o -E "v[0-9]+ a v[0-9]+"`
+37. `git log --format='%h%n%B' main..HEAD -- knowledge/spec knowledge/cases | wc -l`; `git diff --name-status main...HEAD -- knowledge/ data/manifests/ docs/adr/ src/ scripts/ mql5/ tools/ .claude/hooks/ .claude/settings.json | wc -l`
+38. Grep de números de línea para la evidencia: README, CLAUDE.md, entregar-rama, test_documentos_vivos, test_project_state_rutas, auditor-encargo, abrir-rama y CONTRATO-DE-RAMA
+
 ## Estado
 
-EN CURSO: fase 0, F1 y F2 hechas; sigue la entrega (CI de Linux por `fix/deuda-a-su-fichero`, el
-revisor y el informe final).
+Rama lista para revisión, NO cerrada. Fase 0 (8a05e674), F1 (a682456a) y F2 (2ecfd473) hechas;
+la CI de Linux de F2, con solo el fallo aceptado; el revisor, sin nada que bloquee, y sus hallazgos
+arreglados o declarados en el último commit. El cierre espera la orden de Aleks.

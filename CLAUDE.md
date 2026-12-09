@@ -104,8 +104,8 @@ commit.** Si quedan cambios sin estadiar o ficheros sin seguir, `make check` lo 
   nueva entra con su linea; una pagada, repetida, sustituida o que no es deuda SALE a
   `docs/state/HISTORIA.md` con las condiciones (a) a (d) de `docs/state/README.md`. Se edita en la
   rama -en el commit que paga o anota la deuda, o en el `chore(cierre)`-, NUNCA en el commit de
-  estado de `main` (`state check`, regla 5), y no se archiva con el Archivo N (regla del 2026-12-08,
-  decision de Aleks, `trabajo/deuda-a-su-fichero`). Guardias: `tests/unit/test_deuda.py` (su forma y
+  estado de `main` (`state check`, regla 5), y no se archiva con el Archivo N (el fichero propio, decision
+  de Aleks del 2026-12-08; este regimen, del encargo de `trabajo/deuda-a-su-fichero`). Guardias: `tests/unit/test_deuda.py` (su forma y
   el puntero de `PROJECT_STATE.md`) y `tests/unit/test_project_state_rutas.py` (las rutas que cita).
 - `docs/state/HISTORIA.md` → SOLO SE AMPLIA: al abrir cada rama se anade al final, como `# Archivo N`,
   el `PROJECT_STATE.md` de `main` entero (`docs/state/README.md`). Guardia:
