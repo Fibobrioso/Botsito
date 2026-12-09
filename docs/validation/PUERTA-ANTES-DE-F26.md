@@ -650,7 +650,7 @@ de este informe. Cada uno con su `make check` en verde y sellado; los de las fas
 | 44 | El informe con todo lo que pide el encargo | Hecho | este fichero |
 | 45 | Cada commit con tests nuevos sube el recuento | Hecho | 2405 → 2410 → 2413 → 2416 |
 | 46 | La fila de HOLDOUT de cada día, antes del primer `make check` | Hecho | un solo día, el 2026-12-08; `contrato_rama.py`: «G2: fila … del 2026-12-08 … estadiada» |
-| 47 | El uso del plan al abrir y al entregar, preguntado a Aleks | No medido | se pregunta en el mensaje de entrega («Uso del plan») |
+| 47 | El uso del plan al abrir y al entregar, preguntado a Aleks | Hecho, según la orden de cierre | al abrir, no medido (la medida del día, 10:52 de Lima: semana 59 %, sesión 22 %, Fable 63 %); al entregar, no medido («Uso del plan») |
 | 48 | Terminar con «Rama lista para revisión, NO cerrada.» | Hecho | `## Estado` |
 
 ## Desviaciones
@@ -750,8 +750,10 @@ sha256, sin imprimir nada.
 | 48173661872 | e43cdbd3 (F3, el último del código) | `make check` sale con 2 por un único fallo, el aceptado: `1 failed, 4130 passed, 103 skipped in 466.96s`. Falla `tests/unit/test_cli.py::test_state_check_ok_on_real_repo`, con «ERROR: PROJECT_STATE declara la rama 'trabajo/puerta-antes-de-f26'; la rama actual es 'fix/puerta-antes-de-f26'» (`gh run view 48173661872 --log-failed`, filtrado a las líneas `FAILED`, el resumen y ese `ERROR`, con las fechas enmascaradas) |
 | 48181756841 | 13dcadad (la comparación y el informe) | el mismo y único fallo aceptado: `1 failed, 4130 passed, 103 skipped in 357.43s`, `test_state_check_ok_on_real_repo` por el nombre `fix/` (lo mismo, filtrado y enmascarado) |
 
-El commit de la entrega (este, con el informe del revisor) se empuja después de sellarse. Su run es
-el que cuenta, y va en el mensaje final a Aleks, porque no puede ir en el commit que prueba.
+| 48190390712 | a362a74b (la entrega) | el mismo y único fallo aceptado: `1 failed, 4130 passed, 103 skipped in 452.12s`, `test_state_check_ok_on_real_repo` por el nombre `fix/` (lo mismo, filtrado y enmascarado) |
+
+El commit del PASO 1 de la orden de cierre se empuja después de sellarse. Su run va al registro del
+cierre, porque no puede ir en el commit que prueba.
 
 ## Para la orden de cierre
 
@@ -818,8 +820,10 @@ letras de la Next Action.
 
 ## Uso del plan
 
-No medido. El encargo pide preguntarlo a Aleks al entregar, y se le pregunta en el mensaje de
-entrega. Si contesta, el dato va al registro del cierre.
+Lo fija la orden de cierre (PASO 1):
+- **Al abrir:** no se midió. La medida del día, a las 10:52 de Lima, dio semana 59 %, sesión 22 % y
+  Fable 63 % de su cuota.
+- **Al entregar:** no medido. Aleks no escribió nada debajo de la orden.
 
 ## Lo que se hizo con los hallazgos del revisor
 
@@ -1068,6 +1072,60 @@ Hallazgos del eje (b): sin hallazgos.
 54. `grep -n "se ensaya en un clon desechable" CLAUDE.md`; `grep -n` en el informe («carpeta de trabajo», «203-21[01]», «PLANTILLA»); `grep -n "holdout.py:331" docs/validation/KAPPA-UNA-PARTICION.md \| cut`
 55. `grep -n -E "ninguna de las dos rondas\|except Exception as exc\|…" src/botsito/cases/paquete.py`; `grep -n -E "^\*\*Lo que esta enmienda NO cierra\|…" docs/adr/0033-…`
 
+## Orden de cierre del consultor (2026-12-08)
+
+Pegada por Aleks en un solo mensaje, recibida a las 19:35 (reloj local). Copiada tal cual:
+
+> Modelo: Opus 5.5 · Esfuerzo: medio
+>
+> ORDEN DE CIERRE de trabajo/puerta-antes-de-f26 (consultor, 2026-12-08, 19:50 de Lima; pasada por auditor independiente). Revisada en fix/puerta-antes-de-f26 (a362a74b): aprobada. Tag: stable/F40i-puerta-antes-de-f26; comprueba antes que no existe en local ni en origin. Cópiala tal cual al final del encargo y, en el informe, en su sección antes de «## Estado», para que el informe siga terminando en su estado.
+>
+> DECISIONES DEL CONSULTOR
+> 1. El código de F1, F2 y F3 queda como está: el consultor leyó entero el diff de holdout.py y de paquete.py, y su auditor independiente lo repasó sin hallazgos (con 60.000 pre-registros aleatorios, ninguno quedó leído ABIERTO sin gastar; con el código de main, más de 3.600).
+> 2. Las desviaciones, aceptadas. La de los dos guiones que escribieron en el repo sin ensayo previo en un clon de git worktree (hallazgo A1 del revisor) queda como está: se midió después en un clon de main y da byte a byte lo commiteado; va a ERRORES-RECURRENTES con su lección.
+> 3. Que con `incluir_holdout` desaparezca la pista «las etiquetas de los dias reservados no se leen sin abrir su holdout» es correcto: en ese modo la partición sí se abrió, y el aviso que vale es el de D5. Y se acepta que, con la puerta cerrada, kappa dé recuentos de etiquetas de la partición nombrada antes de negar: son existencias, no valores.
+> 4. Siguen siendo de la rama del comando de F26, y van al registro del cierre para que su encargo los nombre: las frases de ADR-0036 y ADR-0037 sobre el freno de kappa (no se abrieron); la primera línea de pregunta; y lo que la enmienda nueva de ADR-0033 declara que NO cierra (un id repetido que la autorización no cita; una línea de pregunta mal escrita que se puede commitear; una etiqueta mal formada de la partición abierta; el README de la raíz del holdout).
+> 5. knowledge/cases/holdout/README.md no se leyó y no se toca.
+>
+> PASO 1 · un commit en la rama, con su make check, su push a fix/ y su CI (único fallo aceptado: test_state_check_ok_on_real_repo)
+> - Informe y encargo: esta orden, copiada.
+> - El uso del plan: al abrir no se midió (medida del día, 10:52 de Lima: semana 59 %, sesión 22 %, Fable 63 % de su cuota); al entregar, lo que Aleks escriba debajo de esta orden, y si no escribe nada, «no medido».
+> - La fila de HOLDOUT del día, si el commit cae en un día sin fila de la rama.
+>
+> PASO 2 · chore(cierre), cuando Aleks escriba /cerrar-rama
+> - Commits esperados en la rama: 9 (los 7 que tiene, el PASO 1 y este). Si el chore(cierre) cae en un día distinto del PASO 1, antes va el commit propio de la fila de HOLDOUT de ese día (RITUAL.md) y son 10.
+> - Mensaje del merge: «merge trabajo/puerta-antes-de-f26: gastar_pregunta decide con el lector de la puerta, kappa comprueba antes de gastar y leer_fichero niega lo desconocido». Mensaje del tag: «F40i · la puerta del holdout, sin sus tres huecos antes de F26». No pares a confirmarlos.
+> - Sale contrato.yaml. Registro del cierre en HISTORIA: los commits; los runs de fix/ con su commit (48173661872 sobre e43cdbd3; 48181756841 sobre 13dcadad; 48190390712 sobre a362a74b; y el del PASO 1), todos solo con el fallo aceptado; la fila de HOLDOUT de la rama; y las decisiones 4 y 5.
+> - HISTORIA, bajo `# Technical Debt PAGADA · sale de PROJECT_STATE.md en trabajo/puerta-antes-de-f26 (<fecha del cierre>)`: las dos líneas del punto 1 de «Para la orden de cierre» del informe, literales, cada una con su condición (a) y su evidencia (461a3e4b y sus tests para `gastar_pregunta`; e43cdbd3 y sus tests para el fallback de `leer_fichero`).
+> - PROJECT_STATE.md, Technical Debt: salen esas dos líneas («EL FALLBACK DE `leer_fichero`…» y «`gastar_pregunta` no gasta una pregunta…»). No entra ninguna.
+> - PROJECT_STATE.md, Next Action G: tras «y nombra quien llama (F40g)», se añade «; desde F40i, sin los tres huecos de PUERTA-ANTES-DE-F26.md». Nada más de G cambia. La línea «No existe el comando que mida F26…» no se toca.
+> - docs/plan/HOJA-DE-RUTA.md, R5.1: la frase del punto 3 de «Para la orden de cierre» del informe, añadida donde allí se dice. Ojo: el texto tras el que se inserta está partido entre dos líneas (hacia 479 y 480), así que una sustitución literal de una sola línea no casa; respeta el ajuste de línea. Sin «Estado: HECHA».
+> - wc -c PROJECT_STATE.md por debajo de 25.000 antes del commit (previsto: 24.340, y unos 24.260 tras el commit de estado). Nada a Completed Features ni a Change Log.
+> - ERRORES-RECURRENTES, fila de la rama:
+>   · el revisor: 1 bloquea, 1 importa, 3 menor (dos corregidos, uno mantenido), con lo del punto 6 de «Para la orden de cierre» del informe (los hallazgos A1 y A2 y sus lecciones);
+>   · que esta rama cierra lo que la fila de trabajo/kappa-una-particion dejó como deuda (A1, B2 y el kappa de una sola ronda), y que el patrón 3 de la línea 46 ya tiene su arreglo: el fallback a holdout-1 no existe;
+>   · lo que el consultor encontró después del revisor: nada;
+>   · errores del consultor:
+>     a) (importa, no llegó a Claude Code) el borrador del encargo pedía tres tests «que rompen en main» que en main pasaban, y daba por cierto que «ningún test de hoy rompe» a partir de un diagnóstico que no había leído el tramo del repo real de test_puerta_holdout.py. Lo corrigió el auditor independiente antes de la entrega. Lección: «rompe en main» y «no rompe nada» se miden o se escriben como «compruébalo», también cuando vienen de un diagnóstico propio.
+>     b) (menor, no llegó a Claude Code) dijo a Aleks que la lectura del grabador tenía que salir antes de que venciera la prueba de FTMO, cuando lo que vence es la grabación; y le dio mal el día de la semana del vencimiento del reinicio del plan. Corregido en el chat.
+>   · afirmaciones FALSAS de la 0.0: ninguna (4 con matiz).
+> - Al final se borran la rama local y fix/puerta-antes-de-f26.
+>
+> Informe final: sha de main, tag, run de la CI de main, ramas que quedan y tamaño de PROJECT_STATE.
+
+### PASO 1, aplicado (2026-12-08)
+
+- **La orden, copiada.** Va al final de `docs/encargos/trabajo-puerta-antes-de-f26.md` y en esta
+  sección.
+- **El tag.** `git tag -l "stable/F40i*"` y `git ls-remote --tags origin "stable/F40i*"` dan 0
+  líneas: no existe ni en local ni en origin.
+- **El uso del plan.** Al abrir, no se midió (la medida del día, a las 10:52 de Lima: semana 59 %,
+  sesión 22 %, Fable 63 % de su cuota). Al entregar, no medido: Aleks no escribió nada debajo de
+  la orden. Va en «Uso del plan».
+- **La fila de HOLDOUT.** El commit cae el 2026-12-08, que ya tiene la fila de la rama, así que no
+  hace falta otra.
+- **El commit, su `make check`, su push a `fix/` y su CI.** El run va al registro del cierre.
+
 ## Estado
 
 LISTA PARA REVISIÓN, NO CERRADA (2026-12-08). Commits sobre `main` (f373c298):
@@ -1077,14 +1135,19 @@ LISTA PARA REVISIÓN, NO CERRADA (2026-12-08). Commits sobre `main` (f373c298):
 - c7a0b10f, F2 (kappa antes de gastar);
 - e43cdbd3, F3 (`leer_fichero`, la enmienda y los recuadros);
 - 13dcadad, la comparación y el informe;
-- y el de la entrega, con el informe del revisor y sus respuestas.
+- a362a74b, la entrega, con el informe del revisor y sus respuestas;
+- y el del PASO 1 de la orden de cierre, con este Estado.
 
-Tests: 2416 funciones (2405 en `main`). CI de Linux: runs 48173661872 (e43cdbd3) y 48181756841
-(13dcadad), los dos solo con el fallo aceptado. El run de la entrega va en el mensaje final.
+Tests: 2416 funciones (2405 en `main`). CI de Linux: runs 48173661872 (e43cdbd3), 48181756841
+(13dcadad) y 48190390712 (a362a74b), los tres solo con el fallo aceptado. El run del PASO 1 va al
+registro del cierre.
 
 Revisor: una pasada. Eje (a): 1 bloquea (A1, declarado y medido en un clon), 1 importa (A2,
 corregido) y 3 menor (A3 y A5 corregidos; A4 se mantiene por convención). Eje (b): sin hallazgos.
 
-Ningún holdout se abrió. La rama nunca se cerró: el cierre espera la orden de Aleks.
+Revisada y aprobada por el consultor (orden de cierre del 2026-12-08). El PASO 1 va en su commit
+propio. El PASO 2, el cierre, cuando Aleks escriba `/cerrar-rama`. Nunca se cerró sin la orden.
+
+Ningún holdout se abrió.
 
 Rama lista para revisión, NO cerrada.
