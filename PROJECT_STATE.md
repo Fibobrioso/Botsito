@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/cierre-escrito
+main
 
 ## Current Feature
-trabajo/cierre-escrito, EN CURSO: la fase 0 que no para y la 0.0 escritas en fase-cero, la orden de cierre como llega en RITUAL y cerrar-rama, y HOLDOUT sin filas ajenas en entregar-rama y el revisor. Encargo docs/encargos/trabajo-cierre-escrito.md; informe docs/validation/CIERRE-ESCRITO.md.
+Ninguna abierta: trabajo/cierre-escrito cerrada en main (stable/F40k-cierre-escrito). Lo siguiente, en la Next Action.
 
 ## Stable Main State
-9327f6fa · merge de `trabajo/deuda-a-su-fichero` (tag `stable/F40j-deuda-a-su-fichero`), sobre `stable/F40i-puerta-antes-de-f26` (1f5bf75f). Informe docs/validation/DEUDA-A-SU-FICHERO.md; el registro del cierre, al final de HISTORIA.
+fdd9e6d6 · merge de `trabajo/cierre-escrito` (tag `stable/F40k-cierre-escrito`), sobre `stable/F40j-deuda-a-su-fichero` (9327f6fa). Informe docs/validation/CIERRE-ESCRITO.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-9327f6fa · merge trabajo/deuda-a-su-fichero: la deuda técnica sale de PROJECT_STATE.md a docs/state/DEUDA.md, con sus guardias, y el cierre y las skills dicen dónde vive · tag stable/F40j-deuda-a-su-fichero
+fdd9e6d6 · merge trabajo/cierre-escrito: la fase 0 que no para y la 0.0, escritas; RITUAL y cerrar-rama con el PASO 1 de la orden; HOLDOUT sin filas ajenas · tag stable/F40k-cierre-escrito
 
 ## Tests Currently Passing
 2426 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
