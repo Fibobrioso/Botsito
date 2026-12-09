@@ -138,6 +138,13 @@ def fichero_autorizacion(particion: str) -> str:
     return f"docs/validation/AUTORIZACION-{particion}.md"
 
 
+def _texto_como_lo_lee_la_puerta(fichero: Path) -> str:
+    """El texto de un fichero del arbol tal como lo lee la puerta: sin BOM y con los saltos de
+    linea universales de `read_text` (un `\\r` suelto llega como `\\n`). `gastar_pregunta` lee y
+    relee con esto mismo, para decidir con el MISMO lector que `motivos_de_cierre`."""
+    return fichero.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+
+
 def _commiteado_y_sin_cambios(repo: Path, ruta: str) -> str | None:
     """El texto del fichero si esta en HEAD y el arbol no lo ha cambiado; si no, None."""
     try:
@@ -147,7 +154,7 @@ def _commiteado_y_sin_cambios(repo: Path, ruta: str) -> str | None:
     fichero = repo / ruta
     if en_head is None or not fichero.is_file():
         return None
-    actual = fichero.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+    actual = _texto_como_lo_lee_la_puerta(fichero)
     return actual if actual == en_head.lstrip("\ufeff").replace("\r\n", "\n") else None
 
 
@@ -268,6 +275,22 @@ def motivos_de_cierre(repo: Path, particion: str) -> list[str]:
                 f"{ruta}: la pregunta {campos['pregunta']!r} ya se gasto (estado {estado}): una "
                 f"autorizacion abre UNA pregunta, y esa ya esta contestada"
             )
+        # UN ID REPETIDO CIERRA (rama `trabajo/puerta-antes-de-f26`, D3): de un id repetido el
+        # estado y la particion los decide la ULTIMA linea (`preguntas_del_preregistro` es un
+        # dict), y `gastar_pregunta` no puede dejarla gastada sin dejar otra viva. Se cuenta con
+        # el mismo `_PREGUNTA.finditer` sobre el fichero entero, asi que cuentan tambien las formas
+        # partidas. Solo el id que cita esta autorizacion: un duplicado de otra pregunta no cierra
+        # esta particion, y queda dicho (PUERTA-ANTES-DE-F26.md, «Lo que no se pudo medir o
+        # decidir»).
+        veces = sum(
+            1 for m in _PREGUNTA.finditer(preregistro) if m.group("id") == campos["pregunta"]
+        )
+        if veces > 1:
+            motivos.append(
+                f"{FICHERO_PREREGISTRO}: la pregunta {campos['pregunta']!r} esta declarada {veces} "
+                f"veces; una pregunta se declara en UNA linea, y con su id repetido su estado y su "
+                f"particion los decidiria la ultima"
+            )
         # UNA PREGUNTA, UNA PARTICION (ver el docstring del modulo): la particion la escribe la
         # LINEA de la pregunta, y la puerta solo abre esa. Niega por defecto: sin el campo, con un
         # nombre que no es de RESERVADAS o con otra particion, cerrada.
@@ -341,16 +364,22 @@ def gastar_pregunta(repo: Path, pregunta: str) -> Path:
     Solo cambia `estado: ABIERTA` por `estado: GASTADA`: la particion que la linea escribe y el
     resto de la linea se conservan (`test_gastar_conserva_la_particion_de_la_linea`).
 
-    HUECO LATENTE, de antes de la rama `trabajo/kappa-una-particion` y sin arreglar en ella: con
-    `estado:ABIERTA` o `estado:  ABIERTA`, con la pregunta partida en dos lineas, o con su id
-    repetido, `preguntas_del_preregistro` la lee ABIERTA y esta funcion deja el fichero byte a byte
-    igual -medido-, asi que el blob no cambia y la autorizacion sigue abriendo: «leida y no
-    gastada». Latente mientras el pre-registro no declare preguntas (KAPPA-UNA-PARTICION.md, «Lo que
-    no se pudo medir o decidir»).
+    DECIDE EL LECTOR DE LA PUERTA (rama `trabajo/puerta-antes-de-f26`, D2). El texto nuevo se lee
+    con el mismo `preguntas_del_preregistro` que usa `motivos_de_cierre`, y si la pregunta no queda
+    GASTADA se lanza `HoldoutCerradoError` SIN escribir: el fichero queda byte a byte igual. Hasta
+    esa rama, con el estado mal espaciado (sin blanco, dos, un tabulador, un espacio duro u otro
+    blanco Unicode), la linea partida (tambien por un separador de linea invisible o un retorno
+    suelto), el id repetido o el literal `estado: ABIERTA` mas adelante en la linea, la puerta la
+    leia ABIERTA y esta funcion no la gastaba -dejaba el fichero igual, lo cambiaba sin gastarla o
+    la gastaba a medias-: «leida y no gastada» (PUERTA-ANTES-DE-F26.md, 0.0.2). Las lineas mal
+    escritas no se arreglan: se niega, y se corrigen a mano (lo que cambia el blob y pide una
+    autorizacion nueva). Despues de escribir se relee el fichero con el mismo lector y se lanza
+    igual si no se lee GASTADA; entonces NO se deshace nada, porque restaurar el fichero reabriria
+    la pregunta. Un fallo de E/S al escribir sale como el mismo error.
     """
     ruta = repo / FICHERO_PREREGISTRO
     try:
-        texto = ruta.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+        texto = _texto_como_lo_lee_la_puerta(ruta)
     except OSError as exc:
         raise HoldoutCerradoError(f"{FICHERO_PREREGISTRO}: {exc}") from exc
     estados = preguntas_del_preregistro(texto)
@@ -369,7 +398,29 @@ def gastar_pregunta(repo: Path, pregunta: str) -> Path:
         if m is not None and m.group("id") == pregunta:
             lineas[i] = linea.replace(f"estado: {ABIERTA}", f"estado: {GASTADA}", 1)
             break
-    ruta.write_text("".join(lineas), encoding="utf-8", newline="\n")
+    nuevo = "".join(lineas)
+    if preguntas_del_preregistro(nuevo).get(pregunta) != GASTADA:
+        raise HoldoutCerradoError(
+            f"{FICHERO_PREREGISTRO}: la pregunta {pregunta!r} no queda GASTADA al cambiar su "
+            f"`estado: {ABIERTA}`, leida con el mismo lector que la puerta (estado mal espaciado, "
+            f"linea partida, id repetido o el literal en otro sitio de la linea): no se ha escrito "
+            f"nada y no se lee nada. Se corrige su linea a mano, y eso cambia el blob y pide una "
+            f"autorizacion nueva"
+        )
+    try:
+        ruta.write_text(nuevo, encoding="utf-8", newline="\n")
+        releido = _texto_como_lo_lee_la_puerta(ruta)
+    except OSError as exc:
+        raise HoldoutCerradoError(
+            f"{FICHERO_PREREGISTRO}: fallo de E/S al escribir la pregunta {pregunta!r} como "
+            f"GASTADA ({exc}); el fichero puede haber quedado escrito, entero o a medias: no se "
+            f"restaura (restaurarlo reabriria la pregunta) y no se ha leido nada"
+        ) from exc
+    if preguntas_del_preregistro(releido).get(pregunta) != GASTADA:
+        raise HoldoutCerradoError(
+            f"{FICHERO_PREREGISTRO} quedo escrito, y al releerlo la pregunta {pregunta!r} no se "
+            f"lee GASTADA: no se restaura (restaurarlo reabriria la pregunta) y no se ha leido nada"
+        )
     return ruta
 
 
@@ -386,9 +437,14 @@ def leer_fichero(repo: Path, ruta: str, pregunta: str = "") -> str:
     buscando `".."` por subcadena -eso es jugar al gato y al raton con la sintaxis-: se resuelve
     la ruta y se decide sobre lo resuelto.
 
-    Y NIEGA POR DEFECTO dentro del directorio guardado: todo lo que no sea exactamente el
-    `README.md` de una particion conocida pasa por `abrir`, incluidas las subcarpetas que no
-    existen -una `4/` que aparezca manana cae del lado seguro- y los ficheros sueltos en la raiz.
+    Y NIEGA POR DEFECTO dentro del directorio guardado. Lo que no es de una particion conocida
+    (`CARPETAS_RESERVADAS`) -una carpeta desconocida, una `4/` que aparezca manana, un fichero
+    suelto en la raiz, el `README.md` de la raiz o la carpeta misma- se niega SIN pasar por
+    `abrir`: no lo abre ninguna autorizacion (rama `trabajo/puerta-antes-de-f26`, D6). Hasta esa
+    rama lo juzgaba la autorizacion de `RESERVADAS[0]` -holdout-1, por el orden de una tupla-, y la
+    carpeta misma salia por un IndexError. De una particion conocida, el `README.md` es libre y
+    todo lo demas pasa por `abrir` con SU particion, despues de comprobar que no es un retirado. No
+    se mira antes si el fichero existe: con la puerta cerrada, eso diria que nombres hay dentro.
     """
     raiz = repo.resolve()
     destino = (repo / ruta).resolve()
@@ -397,10 +453,18 @@ def leer_fichero(repo: Path, ruta: str, pregunta: str = "") -> str:
         resto = destino.relative_to(base).parts
     except ValueError:
         raise ValueError(f"{ruta} no esta en {DIRECTORIO_HOLDOUT}") from None
-    if resto[1:] != ("README.md",) or resto[0] not in CARPETAS_RESERVADAS:
+    if not resto or resto[0] not in CARPETAS_RESERVADAS:
+        raise HoldoutCerradoError(
+            f"lo que no esta dentro de ninguna particion conocida de {DIRECTORIO_HOLDOUT} "
+            f"({', '.join(f'{c}/' for c in CARPETAS_RESERVADAS)}) no lo abre ninguna "
+            f"autorizacion: una carpeta desconocida, un fichero suelto en su raiz (README.md "
+            f"incluido) o la carpeta misma. Una particion nueva entra en CARPETAS_RESERVADAS en "
+            f"su rama, con su ADR"
+        )
+    if resto[1:] != ("README.md",):
         if huella_de_caso(destino.stem) in cargar_retirados(repo):
             raise HoldoutCerradoError(_NUNCA_SE_ABRE)
-        abrir(repo, CARPETAS_RESERVADAS.get(resto[0], RESERVADAS[0]), pregunta)
+        abrir(repo, CARPETAS_RESERVADAS[resto[0]], pregunta)
     return destino.read_text(encoding="utf-8")
 
 

@@ -49,11 +49,12 @@ trader**, que septiembre ya no tiene, y **la nuestra**, que sigue intacta. Es la
 puerta protege.
 
 > **Antes de la PRIMERA autorización**, el agujero de las particiones en `kappa_entre_sesiones`
-> queda cerrado (ADR-0033, enmiendas del 2026-09-21 y del 2026-12-07): todo caso reservado cuya
-> etiqueta se lee pasó antes por la puerta, kappa lee solo la partición que nombra quien llama, y
-> la puerta solo la abre si la línea de la pregunta en `PREREGISTRO.md` la escribe. Queda una
-> deuda con dueño (`gastar_pregunta`, ADR-0033, enmienda del 2026-12-07). Hoy, además,
-> `PREREGISTRO.md` no declara ninguna pregunta y no hay ninguna autorización.
+> queda cerrado (ADR-0033, enmiendas del 2026-09-21, del 2026-12-07 y del 2026-12-08): todo caso
+> reservado cuya etiqueta se lee pasó antes por la puerta, kappa lee solo la partición que nombra
+> quien llama, y la puerta solo la abre si la línea de la pregunta en `PREREGISTRO.md` la escribe
+> y su id no está repetido. Desde la enmienda del 2026-12-08, `gastar_pregunta` niega sin escribir
+> si la pregunta no quedaría GASTADA, y kappa comprueba antes de gastar lo que se sabe sin leer.
+> Hoy, además, `PREREGISTRO.md` no declara ninguna pregunta y no hay ninguna autorización.
 
 ## Estructura
 

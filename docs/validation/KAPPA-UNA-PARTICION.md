@@ -13,6 +13,29 @@ estado sobre el merge 392ad267 del tag `stable/F40f-recorte-estado-2026-12`). En
 
 Uso del plan al abrir: no medido (Aleks duerme). Uso del plan al entregar: no medido (Aleks duerme).
 
+> **RECUADRO DE CORRECCIÓN (2026-12-08, rama `trabajo/puerta-antes-de-f26`, ADR-0033).**
+> Tres cosas que este informe deja pendientes las cierra esa rama, antes de la primera
+> pregunta (ADR-0033, enmienda del 2026-12-08; `PUERTA-ANTES-DE-F26.md`):
+>
+> - «Leída y no gastada»: las viñetas «Leída y no gastada» y «Con un id repetido» de «Lo
+>   que no se pudo medir o decidir», y la deuda propuesta en «Para la orden de cierre».
+>   `gastar_pregunta` niega sin escribir si la pregunta no quedaría GASTADA, y un id
+>   repetido cierra la puerta.
+> - El kappa con la partición nombrada en una sola ronda (la viñeta «Con etiqueta de la
+>   partición nombrada en una sola de las dos rondas»): se niega antes de abrir y de
+>   gastar.
+> - El fallback de `leer_fichero`: ya no existe, y lo que no es de una partición conocida
+>   se niega sin `abrir`. Lo citan H6 y la tabla a) del inventario de la fase 0, el
+>   requisito 5 de «El encargo, punto por punto», la viñeta «El fallback de
+>   `leer_fichero`» y, en el Anexo B, las citas comprobadas y el punto 2 del eje (b). Las
+>   citas son `holdout.py:331`, la línea en el `main` de antes de
+>   `trabajo/kappa-una-particion` (3da70faf), y `holdout.py:395`. En el tag F40g, y en el
+>   `main` de antes de `trabajo/puerta-antes-de-f26` (f373c298), es la `:403`.
+>
+> Lo que este informe dice de sus dueños deja de ser cierto: «queda como deuda con
+> dueño, la rama del comando de F26», «el fallback es de la rama siguiente» y «su dueño
+> no cambia». Junto a cada pasaje va su recuadro, y el cuerpo no se edita.
+
 ## La base, comprobada con git al abrir (2026-12-07, 08:52 de Lima)
 
 | comprobación | salida | cuadra |
@@ -477,10 +500,25 @@ del repo, en `D:/cm/*.log`.
   la puerta lee la última. Cada llamada sigue abriendo una sola partición, la que escribe una línea
   de esa pregunta. Latente y anterior a la rama, por lo mismo; el arreglo es el rechazo del id
   repetido de arriba.
+
+  > **RECUADRO DE CORRECCIÓN (2026-12-08, rama `trabajo/puerta-antes-de-f26`, ADR-0033).**
+  > Las dos viñetas de arriba se arreglan en esa rama, antes de la primera pregunta, y no
+  > en la del comando de F26. `gastar_pregunta` lee el texto nuevo con el lector de la
+  > puerta y niega sin escribir si la pregunta no queda GASTADA: lo hace con estas cuatro
+  > formas y con las demás familias medidas en `PUERTA-ANTES-DE-F26.md` (0.0.2). Y
+  > `motivos_de_cierre` cierra la puerta si el id citado está repetido.
+
 - **El D5 de `main`, en vivo**: negado por la guardia (Desviaciones, 1).
 - **El fallback de `leer_fichero`** (`holdout.py:395`, `RESERVADAS[0]`) pasa por `abrir` y, con él, por
   la regla nueva: una carpeta desconocida del holdout solo se leería si la pregunta escribe
   `holdout-1`. **No medido**: deducido del código, y el fallback es de la rama siguiente.
+
+  > **RECUADRO DE CORRECCIÓN (2026-12-08, rama `trabajo/puerta-antes-de-f26`, ADR-0033).**
+  > El fallback ya no existe: `leer_fichero` niega sin `abrir` lo que no está dentro de
+  > una partición conocida, una carpeta desconocida incluida. Medido con el código de
+  > antes, esa carpeta se leía con la autorización de `holdout-1` (`PUERTA-ANTES-DE-F26.md`,
+  > 0.0.6). La línea citada, `holdout.py:395`, es la `:403` en el tag F40g.
+
 - **ADR-0036 (`:51`, `:159`) y ADR-0037 (`:277`)** (H2): no se leyeron, porque el encargo limita los ADR.
   Si sus frases sobre el defecto de kappa llevan recuadro, lo decide el consultor. **Decidido en la
   orden de cierre (decisión 4):** ADR-0036 (`:51`, `:59`, `:159-160`) y ADR-0037 (`:277`) no se tocan
@@ -503,6 +541,12 @@ del repo, en `D:/cm/*.log`.
   era así en `main`, que toma las etiquetas con el mismo `r.sesion in (a, b)` (`main:paquete.py:1362`)
   y llama a `abrir` por cada partición de `por_particion` (`:1372-1373`). No se arregla en la rama.
 
+  > **RECUADRO DE CORRECCIÓN (2026-12-08, rama `trabajo/puerta-antes-de-f26`, ADR-0033).**
+  > Arreglado en esa rama. Con `--incluir-holdout`, kappa comprueba ANTES de abrir y de
+  > gastar que los casos con etiqueta de la partición abierta sean los mismos en las dos
+  > rondas, y sin duplicados. Si no, niega sin llamar a `abrir` ni a `gastar_pregunta`,
+  > con los casos contados y nunca nombrados.
+
 ## Para la orden de cierre
 
 Nada de esto se toca en la rama: son rutas protegidas, o el cierre (`RITUAL.md`). **Así se
@@ -523,6 +567,11 @@ Y una deuda nueva, que recomiendo como requisito de la rama de F26 antes de su p
 para el hueco latente de «Lo que no se pudo medir o decidir»:
 
 > - «LEÍDA Y NO GASTADA», LATENTE: con `estado:ABIERTA`, `estado:  ABIERTA`, la pregunta partida en dos líneas o su id repetido, la puerta lee la pregunta ABIERTA y `gastar_pregunta` deja el fichero igual, así que el blob no cambia y la autorización sigue abriendo (medido, KAPPA-UNA-PARTICION.md). Arreglo: que `gastar_pregunta` compruebe que queda GASTADA y, si no, lance. Dueño: la rama del comando de F26, antes de añadir la primera pregunta.
+
+> **RECUADRO DE CORRECCIÓN (2026-12-08, rama `trabajo/puerta-antes-de-f26`, ADR-0033).**
+> El dueño cambió (decisión D1 del consultor del 2026-12-08). El fallback de
+> `leer_fichero` y «leída y no gastada» los cierra `trabajo/puerta-antes-de-f26`, no
+> la rama del comando de F26. Ninguna de las dos deudas sigue abierta.
 
 **2. La Next Action G** (`PROJECT_STATE.md:32`), entera:
 

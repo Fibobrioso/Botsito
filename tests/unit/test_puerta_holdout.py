@@ -726,3 +726,447 @@ def test_kappa_con_holdout_exige_nombrar_una_particion_reservada_antes_de_tocar_
         assert exc.type.__name__ == "ParticionDeKappaError"
     assert tocadas == []
     assert _estado_p1(repo) == "ABIERTA"
+
+
+# ---------------------------------------------------------------------------------------------
+# `gastar_pregunta` DECIDE CON EL LECTOR DE LA PUERTA, y un id repetido cierra la puerta (rama
+# `trabajo/puerta-antes-de-f26`, D2 y D3). Cada forma de abajo la lee ABIERTA la puerta -la lectura
+# de `_commiteado_y_sin_cambios`-, y con el codigo de `main` `gastar_pregunta` no la gastaba: dejaba
+# el fichero igual, lo cambiaba sin gastarla o la gastaba a medias (PUERTA-ANTES-DE-F26.md, 0.0.2):
+# «leida y no gastada». Ahora lanza sin escribir ni un byte. Los imports nuevos van dentro de cada
+# test, para no mover las lineas de arriba.
+# ---------------------------------------------------------------------------------------------
+
+_COLA = " | particion: holdout-2 | de que va\n"
+
+
+def _linea_p1(separador: str) -> str:
+    """La linea de P1 con `separador` entre `estado:` y `ABIERTA` (bien formada: un espacio)."""
+    return f"- pregunta: P1 | estado:{separador}ABIERTA{_COLA}"
+
+
+# Los blancos que `\s` salta sin `re.ASCII` y `str.splitlines` NO corta, y los separadores que
+# corta (una linea partida que muchos editores no ensenan).
+_BLANCOS = tuple(map(chr, (0x202F, 0x3000, *range(0x2000, 0x200B), 0x205F, 0x1680, 0x1F)))
+_SEPARADORES = tuple(map(chr, (0x2028, 0x2029, 0x85, 0x0B, 0x0C, 0x1C, 0x1D, 0x1E)))
+FORMAS_QUE_NO_SE_GASTAN: dict[str, str] = {
+    "1 sin espacio": _linea_p1(""),
+    "2 dos espacios": _linea_p1("  "),
+    "3 tabulador": _linea_p1("\t"),
+    "4 espacio duro U+00A0": _linea_p1(chr(0xA0)),
+    **{f"5 blanco U+{ord(c):04X}": _linea_p1(c) for c in _BLANCOS},
+    "6 partida tras el id": f"- pregunta: P1\n| estado: ABIERTA{_COLA}",
+    "7 partida tras el guion": f"-\npregunta: P1 | estado: ABIERTA{_COLA}",
+    "7 partida tras pregunta:": f"- pregunta:\nP1 | estado: ABIERTA{_COLA}",
+    "7 partida tras estado:": _linea_p1("\n"),
+    **{f"8 separador U+{ord(c):04X}": _linea_p1(c) for c in _SEPARADORES},
+    "9 retorno suelto": _linea_p1("\r"),
+    "10 repetida, GASTADA y despues ABIERTA": f"- pregunta: P1 | estado: GASTADA{_COLA}"
+    + _linea_p1(" "),
+    "11 repetida, ABIERTA dos veces": _linea_p1(" ") * 2,
+    "12 el literal mas adelante en la linea": (
+        "- pregunta: P1 | estado:ABIERTA | particion: holdout-2 | nota: estado: ABIERTA\n"
+    ),
+}
+
+
+def _codificar(texto: str, codificacion: str) -> bytes:
+    """Los bytes del fichero: LF tal cual, CRLF, o LF con BOM (la familia 13 de la 0.0.2)."""
+    if codificacion == "CRLF":
+        texto = texto.replace("\n", "\r\n")
+    datos = texto.encode("utf-8")
+    return b"\xef\xbb\xbf" + datos if codificacion == "BOM" else datos
+
+
+def _como_la_lee_la_puerta(ruta: Path) -> dict[str, str]:
+    """La lectura de `_commiteado_y_sin_cambios` despues de su comprobacion de git."""
+    return preguntas_del_preregistro(ruta.read_text(encoding="utf-8-sig").replace("\r\n", "\n"))
+
+
+def _preregistro_en_bytes(raiz: Path, datos: bytes) -> Path:
+    ruta = raiz / FICHERO_PREREGISTRO
+    ruta.parent.mkdir(parents=True)
+    ruta.write_bytes(datos)
+    return ruta
+
+
+@pytest.mark.parametrize("codificacion", ["LF", "CRLF", "BOM"])
+@pytest.mark.parametrize("forma", sorted(FORMAS_QUE_NO_SE_GASTAN))
+def test_gastar_niega_sin_escribir_una_pregunta_que_no_quedaria_gastada(
+    tmp_path: Path, forma: str, codificacion: str
+) -> None:
+    """D2: la puerta la lee ABIERTA y, cambiada, no se leeria GASTADA: lanza y no escribe nada. En
+    `main` no lanzaba (y en CRLF o con BOM reescribia el fichero en LF sin BOM, sin gastarla)."""
+    datos = _codificar(
+        "# PREREGISTRO\n\n## Preguntas\n\n" + FORMAS_QUE_NO_SE_GASTAN[forma], codificacion
+    )
+    ruta = _preregistro_en_bytes(tmp_path, datos)
+    assert _como_la_lee_la_puerta(ruta)["P1"] == "ABIERTA"
+    with pytest.raises(HoldoutCerradoError, match="no queda GASTADA"):
+        gastar_pregunta(tmp_path, "P1")
+    assert ruta.read_bytes() == datos
+
+
+def test_gastar_relee_lo_escrito_y_lanza_si_no_se_lee_gastada(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """D2: una escritura que no prende (simulada: `write_text` no hace nada). Tras escribir se
+    relee con el mismo lector, y si la pregunta no se lee GASTADA se lanza, sin deshacer nada. En
+    `main` volvia sin releer, y quien llama leia."""
+    import pathlib
+
+    _preregistro_en_bytes(tmp_path, RELLENO.encode("utf-8"))
+    monkeypatch.setattr(pathlib.Path, "write_text", lambda *_a, **_k: 0)
+    with pytest.raises(HoldoutCerradoError, match="no se lee GASTADA") as exc:
+        gastar_pregunta(tmp_path, "P1")
+    assert "no se restaura" in str(exc.value) and "no se ha leido nada" in str(exc.value)
+
+
+def test_gastar_envuelve_un_fallo_al_escribir_en_el_error_de_la_puerta(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """D2: un fallo de E/S al escribir sale como `HoldoutCerradoError`, que la CLI trata, y dice que
+    no se restaure y que no se ha leido nada. En `main` salia el `OSError` crudo."""
+    import pathlib
+
+    def falla(*_a: Any, **_k: Any) -> int:
+        raise OSError("disco lleno, simulado")
+
+    _preregistro_en_bytes(tmp_path, RELLENO.encode("utf-8"))
+    monkeypatch.setattr(pathlib.Path, "write_text", falla)
+    with pytest.raises(HoldoutCerradoError, match="disco lleno, simulado") as exc:
+        gastar_pregunta(tmp_path, "P1")
+    assert "no se restaura" in str(exc.value) and "no se ha leido nada" in str(exc.value)
+
+
+@pytest.mark.parametrize(
+    "antes",
+    [
+        "- pregunta: P1 | estado: ABIERTA | particion: holdout-2 | la misma, otra vez\n",
+        "- pregunta: P1 | estado: GASTADA | particion: holdout-2 | gastada antes\n",
+        "- pregunta: P1 | estado: ABIERTA | particion: holdout-1 | otra particion\n",
+        "- pregunta: P1\n| estado: ABIERTA | particion: holdout-2 | partida en dos lineas\n",
+    ],
+)
+def test_un_id_repetido_cierra_la_puerta_aunque_la_autorizacion_sea_buena(
+    tmp_path: Path, antes: str
+) -> None:
+    """D3: P1 declarada dos veces -la ultima, bien formada y de `holdout-2`- y la autorizacion de
+    `holdout-2` anclada a ese pre-registro: cerrada, con su motivo. Cuentan tambien las formas
+    partidas: se cuenta con el mismo `_PREGUNTA` sobre el fichero entero. En `main` abria: de un id
+    repetido decidia la ultima linea."""
+    preregistro = RELLENO.replace("## Preguntas\n\n", "## Preguntas\n\n" + antes)
+    autorizacion = BUENA.replace(blob_de(RELLENO), blob_de(preregistro))
+    repo = _repo(tmp_path, preregistro, autorizacion)
+    motivos = motivos_de_cierre(repo, "holdout-2")
+    assert any("declarada 2 veces" in m for m in motivos), motivos
+    with pytest.raises(HoldoutCerradoError, match="declarada 2 veces"):
+        abrir(repo, "holdout-2", "P1")
+
+
+def test_el_id_repetido_cierra_solo_su_pregunta(tmp_path: Path) -> None:
+    """D3, y su limite: el motivo es del id que cita la autorizacion. Con P1 repetida, la
+    autorizacion de P1 no abre (en `main`, si); con P2 repetida y P1 una vez, la de P1 sigue
+    abriendo: eso no lo cierra esta rama, y lo dice su enmienda de ADR-0033 («Lo que esta enmienda
+    NO cierra»)."""
+    dos_veces = RELLENO + RELLENO.splitlines(keepends=True)[-1]
+    repo = _repo(tmp_path / "p1", dos_veces, BUENA.replace(blob_de(RELLENO), blob_de(dos_veces)))
+    assert any("declarada 2 veces" in m for m in motivos_de_cierre(repo, "holdout-2"))
+
+    otra = "- pregunta: P2 | estado: ABIERTA | particion: holdout-3 | otra\n"
+    con_p2 = RELLENO + otra + otra
+    repo = _repo(tmp_path / "p2", con_p2, BUENA.replace(blob_de(RELLENO), blob_de(con_p2)))
+    assert motivos_de_cierre(repo, "holdout-2") == []
+
+
+# ---------------------------------------------------------------------------------------------
+# KAPPA COMPRUEBA ANTES DE ABRIR Y DE GASTAR todo lo que se sabe sin leer ningun valor reservado
+# (rama `trabajo/puerta-antes-de-f26`, D4 y D5). Con el codigo de `main` cada escenario de abajo
+# abria, gastaba P1 y fallaba DESPUES: la pregunta se perdia sin resultado (PUERTA-ANTES-DE-F26.md,
+# 0.0.3 y 0.0.4). Las etiquetas reservadas son ILEGIBLES: si se leyeran, el error seria otro.
+# ---------------------------------------------------------------------------------------------
+
+
+def _etiqueta(raiz: Path, sesion: str, caso: str, valor: str) -> None:
+    """Un `LABEL_CASE` suelto, en una sola ronda (`_rondas` las escribe en las dos)."""
+    from botsito.feedback.modelo import escribir_registro
+
+    escribir_registro(
+        raiz / "knowledge" / "feedback",
+        {
+            "sesion": sesion,
+            "fecha": sesion[:10],
+            "recibido_el": sesion[:10],
+            "procedencia": "trader_hoja",
+            "medio": "escrito",
+            "objetivo": {"tipo": "caso", "id": caso},
+            "accion": "LABEL_CASE",
+            "respuesta_literal": "lo que dijo",
+            "valor_resultante": valor,
+            "registrado_por": "aleks",
+        },
+    )
+
+
+def _registrar_la_puerta(monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    """`abrir` y `gastar_pregunta` de verdad, apuntando cada llamada (kappa las importa dentro de
+    la funcion, asi que ve el parche)."""
+    from botsito.cases import holdout
+
+    llamadas: list[str] = []
+    abrir_de_verdad, gastar_de_verdad = holdout.abrir, holdout.gastar_pregunta
+
+    def abrir_y_apuntar(repo_: Path, particion: str, pregunta: str) -> None:
+        llamadas.append(f"abrir {particion}")
+        abrir_de_verdad(repo_, particion, pregunta)
+
+    def gastar_y_apuntar(repo_: Path, pregunta: str) -> Path:
+        llamadas.append(f"gastar {pregunta}")
+        return gastar_de_verdad(repo_, pregunta)
+
+    monkeypatch.setattr(holdout, "abrir", abrir_y_apuntar)
+    monkeypatch.setattr(holdout, "gastar_pregunta", gastar_y_apuntar)
+    return llamadas
+
+
+_AMBAS = {DEV: (VENTA, VENTA), UNO: (ILEGIBLE, ILEGIBLE), DOS: (ILEGIBLE, ILEGIBLE)}
+# nombre -> (etiquetas en las dos rondas, etiquetas sueltas (sesion, caso, valor), vistos.yaml o
+# None, nombre de la ronda b, lo que dice el mensaje)
+_Escenario = tuple[dict[str, tuple[str, str]], list[tuple[str, str, str]], str | None, str, str]
+ANTES_DE_ABRIR: dict[str, _Escenario] = {
+    "la abierta, solo en la ronda a": (
+        {DEV: (VENTA, VENTA), UNO: (ILEGIBLE, ILEGIBLE)},
+        [(S1, DOS, ILEGIBLE)],
+        None,
+        S2,
+        f"1 casos suyos tienen etiqueta solo en {S1} y 0 solo en {S2}",
+    ),
+    "la abierta, solo en la ronda b": (
+        {DEV: (VENTA, VENTA), UNO: (ILEGIBLE, ILEGIBLE)},
+        [(S2, DOS, ILEGIBLE)],
+        None,
+        S2,
+        f"0 casos suyos tienen etiqueta solo en {S1} y 1 solo en {S2}",
+    ),
+    "la abierta, dos veces en una ronda": (
+        _AMBAS,
+        [(S1, DOS, ILEGIBLE + " bis")],
+        None,
+        S2,
+        "1 casos suyos tienen mas de un LABEL_CASE activo",
+    ),
+    "vistos.yaml ilegible": (_AMBAS, [], "meses: []\n", S2, "vistos.yaml: claves meses y dias"),
+    "nombre de ronda invalido": (_AMBAS, [], None, "ronda-b", "sesion invalida 'ronda-b'"),
+    "desarrollo en una sola ronda": (
+        {UNO: (ILEGIBLE, ILEGIBLE), DOS: (ILEGIBLE, ILEGIBLE)},
+        [(S1, DEV, VENTA)],
+        None,
+        S2,
+        "casos de desarrollo: las rondas no tienen las mismas unidades",
+    ),
+    "desarrollo mal formado": (
+        {DEV: (ILEGIBLE, ILEGIBLE), UNO: (ILEGIBLE, ILEGIBLE), DOS: (ILEGIBLE, ILEGIBLE)},
+        [],
+        None,
+        S2,
+        "casos de desarrollo:",
+    ),
+}
+
+
+@pytest.mark.parametrize("escenario", list(ANTES_DE_ABRIR))
+def test_kappa_niega_antes_de_abrir_y_de_gastar_sin_nombrar_ningun_caso_reservado(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, escenario: str
+) -> None:
+    """D4: lo que haria fallar el kappa DESPUES de gastar y se sabe sin leer ningun valor reservado
+    -la abierta en una sola ronda o dos veces en una, `vistos.yaml`, el nombre de una ronda, la
+    parte de desarrollo- se niega ANTES: ni `abrir` ni `gastar_pregunta` se llaman y P1 sigue
+    ABIERTA. Y el mensaje no nombra ningun caso reservado, ni su dia: los CUENTA (nombrarlos antes
+    de abrir escribiria un dia reservado). En `main`: abria, gastaba y fallaba despues."""
+    from botsito.cases.paquete import KitError, kappa_entre_sesiones
+    from botsito.feedback.modelo import cargar_feedback
+
+    ambas, sueltas, vistos, ronda_b, aguja = ANTES_DE_ABRIR[escenario]
+    _rondas(tmp_path, {DEV: "dev", UNO: "holdout-1", DOS: "holdout-2"}, ambas)
+    for sesion, caso, valor in sueltas:
+        _etiqueta(tmp_path, sesion, caso, valor)
+    if vistos is not None:
+        (tmp_path / "knowledge" / "cases" / "kit" / "vistos.yaml").write_text(
+            vistos, encoding="utf-8"
+        )
+    repo = _repo(tmp_path, RELLENO, BUENA)  # firmada holdout-2, citando P1
+    llamadas = _registrar_la_puerta(monkeypatch)
+    registros = cargar_feedback(repo / "knowledge" / "feedback")
+    with pytest.raises(KitError) as exc:
+        kappa_entre_sesiones(
+            repo, registros, S1, ronda_b, incluir_holdout=True, pregunta="P1", particion="holdout-2"
+        )
+    assert llamadas == []
+    assert _estado_p1(repo) == "ABIERTA"
+    mensaje = str(exc.value)
+    assert aguja in mensaje and "ni se abre ni se gasta" in mensaje, mensaje
+    for caso in (UNO, DOS):
+        assert caso not in mensaje and caso[-10:] not in mensaje, mensaje
+    assert "YA SE GASTO" not in mensaje
+
+
+def test_kappa_sin_etiquetas_de_la_abierta_lo_dice_de_las_dos_rondas(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """D5: el mensaje de F40g dice lo que comprueba -ninguna etiqueta en NINGUNA de las dos rondas,
+    como la enmienda de ADR-0033 del 2026-12-07- y conserva «ningun caso suyo tiene etiqueta», que
+    buscan T2 y T3. En `main` decia «en <a> y <b>», que se lee como «no la tiene en las dos»."""
+    from botsito.cases.paquete import KitError
+
+    _rondas(tmp_path, {DEV: "dev", DOS: "holdout-2"}, {DEV: (VENTA, VENTA)})
+    repo = _repo(tmp_path, RELLENO, BUENA)
+    llamadas = _registrar_la_puerta(monkeypatch)
+    with pytest.raises(
+        KitError, match="ningun caso suyo tiene etiqueta en ninguna de las dos rondas"
+    ) as exc:
+        _kappa(repo, incluir_holdout=True, pregunta="P1", particion="holdout-2")
+    assert llamadas == [] and _estado_p1(repo) == "ABIERTA"
+    assert DOS not in str(exc.value) and "YA SE GASTO" not in str(exc.value)
+
+
+@pytest.mark.parametrize("fallo", ["etiqueta de la abierta mal formada", "otro error cualquiera"])
+def test_kappa_un_fallo_despues_de_gastar_dice_que_la_pregunta_ya_se_gasto(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, fallo: str
+) -> None:
+    """D5: tras gastar solo puede fallar ya lo que se sabe leyendo -una etiqueta de la abierta mal
+    formada- o algo imprevisto, y TODO error de ahi en adelante dice que P1 YA se gasto y que el
+    pre-registro se commitea tal cual: restaurarlo reabriria la pregunta. En `main` el primero
+    salia sin decirlo (con una pista que invita a pensar que no paso nada) y el segundo, crudo."""
+    import botsito.cases.kappa as kp
+    from botsito.cases.paquete import KitError
+
+    mal_formada = fallo == "etiqueta de la abierta mal formada"
+    _rondas(
+        tmp_path,
+        {DEV: "dev", DOS: "holdout-2"},
+        {DEV: (VENTA, VENTA), DOS: (ILEGIBLE, ILEGIBLE) if mal_formada else (COMPRA, COMPRA)},
+    )
+    repo = _repo(tmp_path, RELLENO, BUENA)
+    llamadas = _registrar_la_puerta(monkeypatch)
+    if not mal_formada:
+
+        def revienta(*_a: Any, **_k: Any) -> Any:
+            raise RuntimeError("fallo simulado despues de gastar")
+
+        monkeypatch.setattr(kp, "calcular", revienta)
+    with pytest.raises(KitError) as exc:
+        _kappa(repo, incluir_holdout=True, pregunta="P1", particion="holdout-2")
+    assert llamadas == ["abrir holdout-2", "gastar P1"]
+    assert _estado_p1(repo) == "GASTADA"
+    mensaje = str(exc.value)
+    assert "YA SE GASTO" in mensaje and "se commitea tal cual" in mensaje, mensaje
+
+
+# ---------------------------------------------------------------------------------------------
+# `leer_fichero` NIEGA SIN `abrir` LO QUE NO ES DE UNA PARTICION CONOCIDA (rama
+# `trabajo/puerta-antes-de-f26`, D6). Con el codigo de `main`, una carpeta desconocida, un fichero
+# suelto en la raiz del holdout y su README.md se juzgaban con la autorizacion de `RESERVADAS[0]`
+# -holdout-1, por el orden de una tupla-, y la carpeta misma salia por un IndexError
+# (PUERTA-ANTES-DE-F26.md, 0.0.6).
+# ---------------------------------------------------------------------------------------------
+
+
+def _firmado_holdout_1(raiz: Path) -> Path:
+    """Pregunta P1 de `holdout-1` y su autorizacion, validas y commiteadas."""
+    preregistro = RELLENO.replace("particion: holdout-2", "particion: holdout-1")
+    repo = _repo(raiz, preregistro, None)
+    (repo / "docs" / "validation" / "AUTORIZACION-holdout-1.md").write_text(
+        BUENA.replace("holdout-2", "holdout-1").replace(blob_de(RELLENO), blob_de(preregistro)),
+        encoding="utf-8",
+    )
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", "autoriza holdout-1")
+    assert motivos_de_cierre(repo, "holdout-1") == []
+    return repo
+
+
+def _apuntar_abrir(monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    """`abrir` de verdad, apuntando con que particion se llama (`leer_fichero` la busca en el
+    modulo en cada llamada)."""
+    from botsito.cases import holdout
+
+    llamadas: list[str] = []
+    abrir_de_verdad = holdout.abrir
+
+    def abrir_y_apuntar(repo_: Path, particion: str, pregunta: str) -> None:
+        llamadas.append(particion)
+        abrir_de_verdad(repo_, particion, pregunta)
+
+    monkeypatch.setattr(holdout, "abrir", abrir_y_apuntar)
+    return llamadas
+
+
+@pytest.mark.parametrize(
+    "dentro", ["4/caso.yaml", "fidelidad-1/caso.yaml", "01/caso.yaml", "suelto.yaml", "README.md"]
+)
+def test_lo_que_no_es_de_una_particion_conocida_no_lo_abre_la_autorizacion_de_holdout_1(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, dentro: str
+) -> None:
+    """D6: con la pregunta y la autorizacion de `holdout-1` validas, una carpeta desconocida, un
+    fichero suelto en la raiz y el README.md de la raiz se niegan SIN pasar por `abrir`: no los
+    abre ninguna autorizacion. En `main` los leia."""
+    repo = _firmado_holdout_1(tmp_path)
+    fichero = repo / "knowledge" / "cases" / "holdout" / dentro
+    fichero.parent.mkdir(parents=True, exist_ok=True)
+    fichero.write_text("valor: SECRETO\n", encoding="utf-8")
+    llamadas = _apuntar_abrir(monkeypatch)
+    with pytest.raises(HoldoutCerradoError, match="ninguna particion conocida"):
+        leer_fichero(repo, f"knowledge/cases/holdout/{dentro}", "P1")
+    assert llamadas == []
+
+
+@pytest.mark.parametrize(
+    "ruta", ["knowledge/cases/holdout", "knowledge/cases/holdout/.", "knowledge/cases/holdout/2/.."]
+)
+def test_la_carpeta_del_holdout_misma_se_niega_con_el_error_de_la_puerta(
+    tmp_path: Path, ruta: str
+) -> None:
+    """D6: la ruta de la propia carpeta del holdout se niega con `HoldoutCerradoError`, que los
+    llamadores tratan. En `main`, con `resto` vacio, salia por un IndexError."""
+    repo = _repo(tmp_path, RELLENO, BUENA)
+    (repo / "knowledge" / "cases" / "holdout" / "2").mkdir(parents=True)
+    with pytest.raises(HoldoutCerradoError, match="ninguna particion conocida"):
+        leer_fichero(repo, ruta, "P1")
+
+
+def test_solo_son_libres_los_readme_de_cada_particion_y_un_retirado_sigue_negado(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """D6: sin ninguna autorizacion, el README.md de cada particion se lee sin `abrir`, y el de la
+    raiz del holdout se niega sin `abrir` (en `main` se juzgaba con la autorizacion de holdout-1).
+    Y lo de una particion conocida sigue yendo a `abrir` con SU particion, despues de los
+    retirados: un retirado se niega antes de `abrir`. Lo de los README de cada particion y lo del
+    retirado ya era asi en `main`; lo que falla alli es el README de la raiz."""
+    repo = _repo(tmp_path, RELLENO, None)
+    guardado = repo / "knowledge" / "cases" / "holdout"
+    for particion in ("1", "2", "3"):
+        (guardado / particion).mkdir(parents=True)
+        (guardado / particion / "README.md").write_text(f"# {particion}\n", encoding="utf-8")
+    (guardado / "README.md").write_text("# raiz\n", encoding="utf-8")
+    (guardado / "2" / "caso-retirado.yaml").write_text("valor: SECRETO\n", encoding="utf-8")
+    (repo / FICHERO_RETIRADOS).parent.mkdir(parents=True, exist_ok=True)
+    (repo / FICHERO_RETIRADOS).write_text(
+        f'retirados:\n  "{huella_de_caso("caso-retirado")}":\n    motivo: expuesto\n'
+        "    exposicion: HOLDOUT-EXPOSICIONES, la entrada del dia\n    adr: ADR-0099\n"
+        "    retirado_el: '2026-10-01'\n",
+        encoding="utf-8",
+    )
+    llamadas = _apuntar_abrir(monkeypatch)
+    with pytest.raises(HoldoutCerradoError, match="ninguna particion conocida"):
+        leer_fichero(repo, "knowledge/cases/holdout/README.md", "P1")
+    for particion in ("1", "2", "3"):
+        assert leer_fichero(repo, f"knowledge/cases/holdout/{particion}/README.md") == (
+            f"# {particion}\n"
+        )
+    with pytest.raises(HoldoutCerradoError, match="no se abre nunca"):
+        leer_fichero(repo, "knowledge/cases/holdout/2/caso-retirado.yaml", "P1")
+    assert llamadas == []
+    # y lo demas de una particion conocida va a `abrir` con SU particion, no con holdout-1
+    with pytest.raises(HoldoutCerradoError, match="no se abre holdout-3"):
+        leer_fichero(repo, "knowledge/cases/holdout/3/otro.yaml", "P1")
+    assert llamadas == ["holdout-3"]

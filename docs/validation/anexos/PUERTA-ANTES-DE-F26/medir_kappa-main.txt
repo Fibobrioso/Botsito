@@ -1,0 +1,27 @@
+
+[0.0.3 reservado solo en la ronda a] abrir llamado con ['holdout-2']; P1 queda GASTADA; el mensaje nombra el caso reservado: True
+    KitError: las rondas no tienen las mismas unidades: solo en a ['caso-xxxyyy-2026-05-05|07-11', 'caso-xxxyyy-2026-05-05|11-15'], solo en b []
+.
+[0.0.3 reservado solo en la ronda b] abrir llamado con ['holdout-2']; P1 queda GASTADA; el mensaje nombra el caso reservado: True
+    KitError: las rondas no tienen las mismas unidades: solo en a [], solo en b ['caso-xxxyyy-2026-05-05|07-11', 'caso-xxxyyy-2026-05-05|11-15']
+.
+[0.0.4 desarrollo en una sola ronda] abrir llamado con ['holdout-2']; P1 queda GASTADA; el mensaje nombra el caso reservado: False
+    KitError: las rondas no tienen las mismas unidades: solo en a ['caso-xxxyyy-2026-05-07|07-11', 'caso-xxxyyy-2026-05-07|11-15'], solo en b []
+.
+[0.0.4 desarrollo mal formado] abrir llamado con ['holdout-2']; P1 queda GASTADA; el mensaje nombra el caso reservado: False
+    KitError: fb_sintetico-2026-09-15-sesion-01-113673de: falta ': ' entre sesion y decision en 'si esto se parsea, se ha leido una etiqueta'
+.
+[0.0.4 duplicado del reservado] abrir llamado con ['holdout-2']; P1 queda GASTADA; el mensaje nombra el caso reservado: True
+    KitError: 2026-09-15-sesion-01: caso-xxxyyy-2026-05-05 tiene dos LABEL_CASE activos (fb_sintetico-2026-09-15-sesion-01-073dcdda, fb_sintetico-2026-09-15-sesion-01-3ddec50a)
+.
+[0.0.4 nombre de ronda invalido (registros renombrados en memoria)] abrir llamado con ['holdout-2']; P1 queda GASTADA; el mensaje nombra el caso reservado: False
+    KitError: sesion invalida 'ronda-b' (AAAA-MM-DD-sesion-NN)
+.
+[0.0.4 vistos.yaml ilegible] abrir llamado con ['holdout-2']; P1 queda GASTADA; el mensaje nombra el caso reservado: False
+    KitError: vistos.yaml: claves meses y dias
+.
+[0.0.5 CLI] salida 1; abrir con ['holdout-2']; caso reservado en stderr: True; en stdout: False
+    stderr: ERROR: las rondas no tienen las mismas unidades: solo en a ['caso-xxxyyy-2026-05-05|07-11', 'caso-xxxyyy-2026-05-05|11-15'], solo en b []
+
+.
+8 passed in 89.24s (0:01:29)
