@@ -39,6 +39,8 @@ material protegido como a cualquiera.
    INCORRECTA o MATIZ, y lo dices con las dos citas.
 3. **Lo que el repo pide y el encargo no dice.** Busca con grep el nombre de la rama, su tema y
    sus ids en la Next Action de `PROJECT_STATE.md` y en sus «Pendientes heredados», en
+   `docs/state/DEUDA.md` (la deuda abierta: las deudas que nombran los ficheros o las piezas que el
+   contrato deja tocar, y las que tienen por dueño una rama como esta), en
    `docs/plan/HOJA-DE-RUTA.md` (los heredados van como `HER:n`), en `docs/state/HISTORIA.md`
    (registros de cierre), en los informes de `docs/validation/` y en
    `docs/runbooks/ERRORES-RECURRENTES.md`: «va a la fase 0 de», «pendiente con due» (el repo

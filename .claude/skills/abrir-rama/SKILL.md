@@ -67,7 +67,8 @@ para `PROJECT_STATE.md`.
    `rama`, `riesgo` con su motivo en el comentario, `artefacto: docs/validation/<NOMBRE>.md`,
    `tramo` (desde que `docs/plan/HOJA-DE-RUTA.md` esta en `main`: el titulo, o el id, de su `## `;
    entre comillas si lleva `: `; `make check` falla si falta o no existe en la hoja), `rutas_permitidas` (siempre `docs/encargos/`, `PROJECT_STATE.md`, `docs/state/HISTORIA.md`, el
-   artefacto y `docs/validation/HOLDOUT-EXPOSICIONES.md`, por la fila del dia del paso 6), `rutas_protegidas` y `comprobaciones`. **El artefacto tiene que existir y estar
+   artefacto y `docs/validation/HOLDOUT-EXPOSICIONES.md`, por la fila del dia del paso 6; y
+   `docs/state/DEUDA.md` si la rama va a pagar o anotar una deuda, como dice `docs/state/README.md`), `rutas_protegidas` y `comprobaciones`. **El artefacto tiene que existir y estar
    estadiado ya en el primer commit**: `make check` lo exige en cuanto hay contrato (medido el
    2026-10-01 al abrir `trabajo/cuarentena-por-defecto`). Nace con su cabecera y EN CURSO; la
    fase 0 la escribe fase-cero en su commit.
@@ -80,7 +81,9 @@ para `PROJECT_STATE.md`.
 5. **Archivo de PROJECT_STATE** (`docs/state/README.md`, «Como se archiva»):
    - `N` = `grep -c '^# Archivo ' docs/state/HISTORIA.md` mas uno;
    - `printf '\n# Archivo N · PROJECT_STATE.md de main en <sha corto> (<AAAA-MM-DD>), al abrir <rama>\n\n' >> docs/state/HISTORIA.md`;
-   - `git show main:PROJECT_STATE.md >> docs/state/HISTORIA.md`;
+   - `git show main:PROJECT_STATE.md >> docs/state/HISTORIA.md`: el `PROJECT_STATE.md` entero y
+     nada mas (`docs/state/DEUDA.md` no se archiva: su historia es git y lo que sale de el a
+     HISTORIA);
    - en `PROJECT_STATE.md`, `Completed Features` y `Change Log` vuelven a
      `— ninguna desde el Archivo N (<fecha>).`, y `Current Branch` y `Current Feature` dicen la rama
      nueva (EN CURSO, con su encargo y su informe), sustituyendo lo que habia.

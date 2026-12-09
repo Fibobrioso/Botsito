@@ -11,7 +11,7 @@ REQUIRED_SECTIONS = [
     "Tests Currently Passing",
     "Next Action",
     "Known Ambiguities",
-    "Technical Debt",
+    "Technical Debt",  # solo el puntero a docs/state/DEUDA.md (tests/unit/test_deuda.py)
     "Reglas vivas",
     "Completed Features",
     "Change Log",

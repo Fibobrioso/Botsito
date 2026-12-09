@@ -89,7 +89,10 @@ consultor cuanto mirar.
 y anadir tests cambia el recuento de `Tests Currently Passing`. `docs/validation/HOLDOUT-EXPOSICIONES.md`
 va SIEMPRE en una rama `trabajo/*`: desde `trabajo/guardias-holdout` (G2), su `make check` no sella
 sin la fila del dia estadiada, y la fila tiene que caber en el contrato (tambien la del commit de la
-fila del cierre, RITUAL.md, «Antes del merge: la fila de HOLDOUT del dia»).
+fila del cierre, RITUAL.md, «Antes del merge: la fila de HOLDOUT del dia»). `docs/state/DEUDA.md` va
+en `rutas_permitidas` si la rama paga o anota una deuda (desde `trabajo/deuda-a-su-fichero`,
+2026-12-08): se edita en el commit que la paga o la anota, nunca en el commit de estado de `main`
+(`docs/state/README.md`).
 
 ## Tres ejemplos
 

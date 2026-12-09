@@ -64,10 +64,17 @@ para el informe y lo que la FASE 0 mande escribir.
 3. **Inventariar punto por punto**, en el orden del encargo. Cada hallazgo con `fichero:linea` o
    el comando y su salida recortada a lo que demuestra. Cada cifra, contada contra su fuente en
    esta sesion; si la publica mas de un informe, se cita el mas reciente y se dice que hay otro.
-4. **Contrastar reglas con su ADR.** Toda regla que el inventario o el encargo usen se busca en el
+4. **Las deudas que toca la rama.** Buscar en `docs/state/DEUDA.md` las deudas que nombran los
+   ficheros o las piezas que `rutas_permitidas` del contrato deja tocar: un `grep` por cada ruta y
+   por el nombre de cada pieza (el modulo, el comando, el test, la skill, la regla). Listarlas en el
+   informe, en una seccion «Las deudas que toca la rama», cada una con «se paga», «se deja» o «no
+   aplica» y su porque; si no hay ninguna, se dice. Una deuda que la rama pague sale de
+   `docs/state/DEUDA.md` a HISTORIA en el commit que la paga, con `docs/state/DEUDA.md` en el
+   contrato (`docs/state/README.md`).
+5. **Contrastar reglas con su ADR.** Toda regla que el inventario o el encargo usen se busca en el
    ADR del que sale; si no coinciden, manda el ADR y se dice (`CLAUDE.md`, «Una prohibicion escrita
    aqui que no salga de un ADR»).
-5. **Escribir la seccion de decisiones**, con esta forma exacta:
+6. **Escribir la seccion de decisiones**, con esta forma exacta:
 
    ```
    ## Lo que necesito que decidas
@@ -77,10 +84,10 @@ para el informe y lo que la FASE 0 mande escribir.
 
    Una decision por punto, numerada desde 0, con opciones, recomendacion y porque. Nunca «lo que
    veas»: si ninguna opcion es recomendable, se dice por que.
-6. **Sellar y commitear**: `uv run botsito knowledge validate` primero si se toco `knowledge/`;
+7. **Sellar y commitear**: `uv run botsito knowledge validate` primero si se toco `knowledge/`;
    despues `make check > make-check.log 2>&1` (exit 0, ningun `failed`, `SELLO`) y commit del
    informe (con `HOLDOUT-EXPOSICIONES.md` si toca).
-7. **PARAR, salvo que el encargo diga cuando seguir** (y entonces se sigue y se para solo en sus
+8. **PARAR, salvo que el encargo diga cuando seguir** (y entonces se sigue y se para solo en sus
    condiciones, dicho en el informe). El mensaje a Aleks cabe en una pantalla: que se midio (de
    tres a seis lineas), lo que cambia respecto al encargo, la lista numerada de decisiones con la
    recomendacion, y «Espero tu respuesta a la PARADA».
@@ -91,7 +98,7 @@ para el informe y lo que la FASE 0 mande escribir.
    en «Respuesta del consultor a la PARADA», con su fecha. Sin resumir ni corregir.
 2. **Aplicarla punto por punto.** Por cada punto numerado: hecho, o PARADA nueva si al aplicarlo
    algo medido lo contradice (un test que dejaria de pasar, un contrato de capas, un fichero
-   congelado). Una PARADA nueva lleva el formato del paso 5 y se numera (PARADA 2, 3...). Nunca se
+   congelado). Una PARADA nueva lleva el formato del paso 6 y se numera (PARADA 2, 3...). Nunca se
    ajusta en silencio una decision del consultor.
 3. Si la respuesta no contesta a un punto de «Lo que necesito que decidas», se pregunta ANTES de
    seguir.
@@ -99,7 +106,7 @@ para el informe y lo que la FASE 0 mande escribir.
 ## Artefacto
 
 El informe de la rama con: el inventario por punto, «El encargo frente al repo» (con el informe del
-auditor), «Lo que no pude medir», las exposiciones declaradas (o «ninguna»), «Lo que necesito que
+auditor), «Las deudas que toca la rama», «Lo que no pude medir», las exposiciones declaradas (o «ninguna»), «Lo que necesito que
 decidas», y despues cada respuesta del consultor tal cual.
 
 ## Verificacion

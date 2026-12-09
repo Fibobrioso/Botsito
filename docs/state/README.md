@@ -2,24 +2,42 @@
 
 La historia de `PROJECT_STATE.md`. Nace el 2026-10-01 en `trabajo/dieta-y-skills`
 (docs/validation/DIETA-Y-SKILLS.md): `PROJECT_STATE.md` pesaba 418.819 bytes y cada sesion lo
-cargaba entero; ahora lleva solo el presente y lo demas vive aqui.
+cargaba entero; ahora lleva solo el presente y lo demas vive aqui. Desde el 2026-12-08
+(`trabajo/deuda-a-su-fichero`, docs/validation/DEUDA-A-SU-FICHERO.md) vive aqui tambien la deuda
+tecnica abierta, que hasta entonces era la seccion «Technical Debt» de `PROJECT_STATE.md`.
 
 - `HISTORIA.md` → SOLO SE AMPLIA. Cada version commiteada empieza, byte a byte, por la anterior, y
   su Archivo 1 es `PROJECT_STATE.md` entero tal como estaba en `df6aa2c`. Lo vigila
   `tests/unit/test_historia.py` contra el historial de git.
+- `DEUDA.md` → la deuda tecnica ABIERTA, una linea por deuda que apunta a su informe (abajo, «Que
+  va en cada sitio»). No es archivo: lo que deja de ser deuda abierta sale a `HISTORIA.md`. Lo
+  vigilan `tests/unit/test_deuda.py` (su forma y el puntero de `PROJECT_STATE.md`) y
+  `tests/unit/test_project_state_rutas.py` (las rutas que cita).
 
 ## Que va en cada sitio
 
 `PROJECT_STATE.md` lleva lo que es verdad HOY: la rama, `main` y su ultimo tag, el Next Action
-vigente, las ambiguedades abiertas, la deuda abierta (una linea cada una) y las reglas que solo
-vivian alli. No pasa de 25 KB (`tests/unit/test_project_state.py`). Lo que deja de ser verdad se
+vigente, las ambiguedades abiertas, el puntero a la deuda abierta y las reglas que solo vivian
+alli. No pasa de 25 KB (`tests/unit/test_project_state.py`). Lo que deja de ser verdad se
 SUSTITUYE, sin «Lo anterior:», porque lo anterior ya esta aqui.
+
+`DEUDA.md` lleva la deuda tecnica ABIERTA, una linea cada una. Hasta el 2026-12-08 la llevaba la
+seccion «Technical Debt» de `PROJECT_STATE.md`, que desde entonces se queda (es obligatoria) con
+una sola linea, «La deuda abierta vive en docs/state/DEUDA.md (una línea por deuda).», y ninguna
+vineta (`tests/unit/test_deuda.py`). Su forma: una cabecera -todo lo que va antes de la primera
+linea que empieza por «- »-, que dice que es el fichero y su regimen, y despues solo vinetas de una
+linea, sin lineas en blanco entre ellas.
 
 Dos reglas vigentes de sus secciones (hasta el 2026-10-08 solo las decian sus introducciones;
 pasadas aqui como texto operativo por decision del consultor en `trabajo/adelgazar-estado`):
 
-- **Technical Debt:** una deuda nueva entra con una linea que apunte a su informe; una pagada se
-  borra de aqui (y va a `HISTORIA.md` por «Que sale de PROJECT_STATE, y con que criterio»).
+- **La deuda tecnica** (en `DEUDA.md` desde el 2026-12-08; hasta entonces, «Technical Debt» de
+  `PROJECT_STATE.md`): una deuda nueva entra con una linea que apunte a su informe; una pagada se
+  borra de alli (y va a `HISTORIA.md` por «Que sale de PROJECT_STATE, y con que criterio»). Se
+  edita EN LA RAMA: en el commit que paga o anota la deuda, o en el `chore(cierre)` que saca el
+  contrato (`docs/runbooks/RITUAL.md`, «Antes del merge: el contrato sale de la rama»); NUNCA en el
+  commit de estado de `main`, porque alli, tras el tag, solo puede cambiar `PROJECT_STATE.md`
+  (`state check`, regla 5).
 - **Known Ambiguities:** abrir una ambiguedad anade su fila; cerrarla (RESUELTA o DECIDIDA) la
   quita. Guardia: `tests/unit/test_kit.py`, que exige que la tabla tenga exactamente los ids
   `ABIERTA` de `knowledge/spec/ambiguedades.yaml`, con el mismo titulo, clase y bloqueante.
@@ -51,6 +69,10 @@ Al ABRIR una rama (skill `abrir-rama`, paso de archivo), en la propia rama y ant
 2. En `PROJECT_STATE.md` se vacian `Completed Features` y `Change Log` (lo suyo ya esta en el
    archivo): `— ninguna desde el Archivo N (<fecha>).`
 
+El Archivo N copia `PROJECT_STATE.md` entero y nada mas: `DEUDA.md` no se archiva. Su historia es
+git y lo que sale de el a `HISTORIA.md` por el criterio de abajo (desde el 2026-12-08,
+`trabajo/deuda-a-su-fichero`).
+
 Asi el cierre de cada rama -que solo puede tocar `PROJECT_STATE.md` en `main`: `state check`,
 regla 5- queda archivado por la rama siguiente, y en `main` no cambia nada mas. Su registro de
 cierre (tag, commits, runs de la CI) ya entro antes, en la rama.
@@ -59,7 +81,9 @@ cierre (tag, commits, runs de la CI) ya entro antes, en la rama.
 
 Desde el 2026-10-08 (decision del consultor, `trabajo/adelgazar-estado`): una linea de «Pendientes
 heredados», «Technical Debt» o «Reglas vivas» sale de `PROJECT_STATE.md` SOLO si cumple una de
-estas condiciones, con su evidencia citada (fichero:linea, commit, tag o ADR):
+estas condiciones, con su evidencia citada (fichero:linea, commit, tag o ADR). Desde el 2026-12-08
+(`trabajo/deuda-a-su-fichero`) la deuda vive en `DEUDA.md`, y una linea de deuda sale de alli con
+las mismas condiciones:
 
 - (a) HECHA o PAGADA: hay commit, tag, ADR o test que lo muestra;
 - (b) REPETIDA: su contenido esta vivo, entero, en otra entrada de la Next Action, en `CLAUDE.md` o
@@ -73,6 +97,9 @@ reescribe. Lo que sale va al final de `HISTORIA.md`, con su texto literal, su co
 evidencia, en un bloque por clase: `# Pendiente heredado SALE`, `# Technical Debt PAGADA`,
 `# Technical Debt RECLASIFICADA` o `# Regla viva SUSTITUIDA`, seguido de
 `· sale de PROJECT_STATE.md en <rama> (<fecha>)`. En `PROJECT_STATE.md` no queda ni un resumen.
+Desde el 2026-12-08, los dos encabezados de la deuda son los mismos, `# Technical Debt PAGADA` y
+`# Technical Debt RECLASIFICADA`, pero van seguidos de `· sale de docs/state/DEUDA.md en <rama>
+(<fecha>)`, y es en `DEUDA.md` donde no queda ni un resumen.
 
 Desde el 2026-10-31 (decision del consultor, `trabajo/margen-pendiente`), y como **excepcion
 declarada** a «lo que se queda no se resume ni se reescribe», una condicion mas, que no saca la linea
@@ -90,6 +117,20 @@ de «. », «; » o «: », o tras el «)» que cierra un inciso, y los 200 byte
 linea y los 160 desde el «- » (la lectura estricta que propuso la fase 0, §0.h.2, y que el consultor
 acepto con su prevision); y la coma de una enumeracion no cuenta (respuesta del consultor a la
 PARADA, punto 6).
+
+Desde el 2026-12-08 (`trabajo/deuda-a-su-fichero`) la condicion (e) ya no se aplica a deudas
+nuevas: existia solo por el tope de `PROJECT_STATE.md`, y la deuda ya no vive alli. Las 29 lineas
+que la llevaban al salir de `PROJECT_STATE.md` siguen en `DEUDA.md` como estaban, con su remision a
+HISTORIA, donde esta su texto entero.
+
+Decisión de Aleks (2026-12-08, en el chat con el consultor; copiada tal cual en
+`trabajo/deuda-a-su-fichero`): «La lista de deudas técnicas sale de PROJECT_STATE.md a un fichero
+propio, con sus tests. El tope de 25.000 bytes de PROJECT_STATE.md se mantiene.» Sustituye a su
+decisión del 2026-10-30 («solo se replantea subirlo cuando no quede nada que recortar con las
+condiciones (a) a (e)»): trabajo/recorte-estado-2026-12 demostró que ya no quedaba nada que
+recortar.
+
+La del 2026-10-30, sustituida por la de arriba, queda como historia, tal cual:
 
 Decisión de Aleks (2026-10-30): el tope de 25.000 bytes se mantiene, porque cada sesión lee este
 fichero al arrancar; solo se replantea subirlo cuando no quede nada que recortar con las condiciones (a)

@@ -535,7 +535,7 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
   enero de 2025 (hecho hasta el 2025-01-09 en `trabajo/renovar-cierres-2026-11-26`: del 1 al 8
   de enero, sin fuente de FTMO en lo buscado, que se le pregunta antes de correr esta medida; NA:N,
   condición 1, leída como NA:I por ADR-0092 §5); las velas M1 y los ticks de esos meses, bajados y declarados
-  según los heredados 7 y 9; el riesgo del spread supuesto por la hora de pared (Technical Debt)
+  según los heredados 7 y 9; el riesgo del spread supuesto por la hora de pared (docs/state/DEUDA.md)
   en noviembre y en la extensión de invierno; y la construcción en el umbral de ADR-0070. La
   puerta no da «pasa» antes de F17 (el deslizamiento, heredado 10).
 - **Depende de:** R5.1 (G) y la re-corrida que cuenta, con su línea «habilita medir» en sí (ADR-0070 punto 5; ADR-0092 §5).
@@ -612,7 +612,7 @@ porta código de Python se prueba contra los mismos casos que sus tests.
 - **Refs:** ID:ADR-0082 · ID:ADR-0067 · ID:A-54 · ID:RN-029 · ID:RN-030 · ID:RN-031 · F:F31
 - **Qué es:** el freno de ADR-0067 portado al EA y el veto de la firma de RN-029, RN-030 y RN-031;
   RN-032 lee parámetros de la estrategia y espera a F26 (ADR-0082 D3). Arregla el docstring de
-  `engine/freno.py` (Technical Debt) y nombra la deuda de las citas de relleno de RN-029 a RN-032.
+  `engine/freno.py` (docs/state/DEUDA.md) y nombra la deuda de las citas de relleno de RN-029 a RN-032.
   reloj_dia_riesgo se resuelve con firma_huso_corte, comprobado contra huso_operativa al generar
   (ADR-0053 §4); cómo pasa MQL5 un nombre IANA a instantes lo decide esta rama.
 - **Depende de:** R6a.2 y R6a.3.
@@ -634,7 +634,7 @@ porta código de Python se prueba contra los mismos casos que sus tests.
   según `lote_si_no_cabe` (las dos opciones, con el valor que deje A-57); y el rechazo por margen.
   Con la ejecución 3 de la demo, que mide cuándo comprueba MT5 el margen de una pendiente stop
   (A.1).
-- **Depende de:** R6a.2, R6a.3, el script 1.2 de MedirDemoFTMO (HECHO, trabajo/margen-pendiente), la ejecución 3 de la demo (HECHA, ADR-0090 §4: M1-M3 no, M4 sin medir) y la decisión sobre la reserva de margen del bróker simulado (Technical Debt).
+- **Depende de:** R6a.2, R6a.3, el script 1.2 de MedirDemoFTMO (HECHO, trabajo/margen-pendiente), la ejecución 3 de la demo (HECHA, ADR-0090 §4: M1-M3 no, M4 sin medir) y la decisión sobre la reserva de margen del bróker simulado (docs/state/DEUDA.md).
 - **Quién:** la sesión, con el encargo del consultor.
 - **Hecho cuando:** el límite portado pasa los mismos casos que sus tests de Python.
 
@@ -781,7 +781,7 @@ porta código de Python se prueba contra los mismos casos que sus tests.
   R5.3.
 
 ### A.4 · La copia de seguridad
-- **Refs:** (Technical Debt de PROJECT_STATE, «Copia de seguridad de las crudas y los WAV: hecha hasta v17»)
+- **Refs:** (docs/state/DEUDA.md, «Copia de seguridad de las crudas y los WAV … falta v18 a v23 (entera en HISTORIA, Technical Debt ACORTADA)»)
 - **Qué es:** las crudas y los WAV fuera de la máquina: cada sesión nueva se añade tras su ingesta.
 - **Depende de:** nada. **Fecha límite: antes de grabar la próxima sesión con el trader.**
 - **Quién:** Aleks (el consultor no tiene acceso a su máquina ni a su Drive).
@@ -930,6 +930,14 @@ porta código de Python se prueba contra los mismos casos que sus tests.
 - **Quién:** la sesión, con el encargo del consultor.
 - **Hecho cuando:** las tres formas admitidas por la guardia con su test que las rompe a propósito (o descartadas por escrito), un camino de `main` que transcribe un audio suelto con cuarentena, y el README precisado.
 - **Estado:** el modo de audio suelto, HECHO (`scripts/transcribir_sesion.py --suelto`, `trabajo/respuestas-trader-2026-12-01`); quedan las tres guardias (`ffprobe` sobre un `.ogg`, el guion de recuento ciego y el `mv` de las capturas), el README de feedback y una cuarta guardia (la D de la PARADA de RESPUESTAS-TRADER-2026-12-01.md, decidida por Aleks): `pdftotext` sobre un PDF que no es código.
+
+### G.10 · La deuda técnica en su fichero
+- **Refs:** —
+- **Qué es:** la deuda técnica abierta sale de PROJECT_STATE.md a docs/state/DEUDA.md, byte a byte, con sus guardias (tests/unit/test_deuda.py y las rutas de test_project_state_rutas.py), y el cierre, las skills y el auditor dicen dónde vive y cuándo se edita (decisión de Aleks del 2026-12-08, docs/state/README.md).
+- **Depende de:** nada.
+- **Quién:** la sesión, con el encargo del consultor.
+- **Hecho cuando:** PROJECT_STATE.md lleva solo el puntero; DEUDA.md tiene su forma y sus rutas vigiladas; RITUAL, cerrar-rama, entregar-rama, README y CLAUDE.md dicen lo mismo, y fase-cero y el auditor buscan en DEUDA.md.
+- **Estado:** HECHA (`trabajo/deuda-a-su-fichero`, `stable/F40j-deuda-a-su-fichero`; DEUDA-A-SU-FICHERO.md).
 
 ## Carril: material reservado que no se toca
 
