@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/cierre-escrito
 
 ## Current Feature
-Ninguna abierta: trabajo/deuda-a-su-fichero cerrada en main (stable/F40j-deuda-a-su-fichero). Lo siguiente, en la Next Action.
+trabajo/cierre-escrito, EN CURSO: la fase 0 que no para y la 0.0 escritas en fase-cero, la orden de cierre como llega en RITUAL y cerrar-rama, y HOLDOUT sin filas ajenas en entregar-rama y el revisor. Encargo docs/encargos/trabajo-cierre-escrito.md; informe docs/validation/CIERRE-ESCRITO.md.
 
 ## Stable Main State
 9327f6fa · merge de `trabajo/deuda-a-su-fichero` (tag `stable/F40j-deuda-a-su-fichero`), sobre `stable/F40i-puerta-antes-de-f26` (1f5bf75f). Informe docs/validation/DEUDA-A-SU-FICHERO.md; el registro del cierre, al final de HISTORIA.
@@ -87,8 +87,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 104 (2026-12-08).
+— ninguna desde el Archivo 105 (2026-12-09).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 104 (2026-12-08).
+— ninguna desde el Archivo 105 (2026-12-09).

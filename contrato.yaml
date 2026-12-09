@@ -1,0 +1,35 @@
+rama: trabajo/cierre-escrito
+riesgo: medio  # cambia tres skills, dos agentes, RITUAL, CLAUDE.md y el README de docs/state; no toca src/, ningun hook ni el material
+artefacto: docs/validation/CIERRE-ESCRITO.md
+tramo: "Carril: guardias y deuda"
+rutas_permitidas:
+  - docs/encargos/trabajo-cierre-escrito.md
+  - docs/validation/CIERRE-ESCRITO.md
+  - docs/validation/HOLDOUT-EXPOSICIONES.md  # la fila de cada dia
+  - docs/state/HISTORIA.md  # el Archivo de la apertura y la deuda que sale
+  - PROJECT_STATE.md
+  - docs/state/DEUDA.md
+  - docs/state/README.md
+  - CLAUDE.md
+  - docs/runbooks/RITUAL.md
+  - .claude/skills/fase-cero/SKILL.md
+  - .claude/skills/entregar-rama/SKILL.md
+  - .claude/skills/cerrar-rama/SKILL.md
+  - .claude/skills/retomar-rama/SKILL.md
+  - .claude/agents/revisor.md
+  - .claude/agents/auditor-encargo.md
+  - tests/unit/test_estado_sesion.py
+  - tests/unit/test_revisor.py
+rutas_protegidas:
+  - knowledge/
+  - docs/adr/
+  - src/
+  - scripts/
+  - mql5/
+  - tools/
+  - .claude/hooks/
+  - .claude/settings.json
+comprobaciones:
+  - uv run botsito state check
+  - uv run pytest tests/unit/test_estado_sesion.py tests/unit/test_revisor.py tests/unit/test_skills.py tests/unit/test_push_atomico.py tests/unit/test_hooks_utf8.py tests/unit/test_deuda.py -q
+  - make check > make-check.log 2>&1
