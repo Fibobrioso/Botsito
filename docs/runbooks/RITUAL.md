@@ -95,15 +95,21 @@ La orden de cierre la escribe el consultor y la da Aleks tras revisar la rama. P
 **PASO 1**: uno o más commits de la rama, sellados, ANTES del `/cerrar-rama`, que copian la orden
 TAL CUAL al final del encargo (`docs/encargos/<rama con - en lugar de />.md`) y en el informe de la
 rama, y hacen en la rama lo que la orden mande. Así se hizo de F40f a F40j: un commit en F40f
-(96c6203c), F40g (34dc03e7), F40i (a7856359) y F40j (b3ea85fa), y dos en F40h (fc15008c y el «1b»,
-a4cf7d1d). Lo de este runbook a partir de aquí es el PASO 2, el del `/cerrar-rama` (skill
-`cerrar-rama`). Decisión del consultor, D4 de `trabajo/cierre-escrito`.
+(96c6203c), F40g (34dc03e7), F40i (a7856359) y F40j (b3ea85fa), y dos en F40h. Allí el primero,
+fc15008c, fue un PASO 1 **adelantado**: lo pidió un añadido del consultor ANTES de la orden, el
+añadido se copió tal cual como se copia una orden, y la rama siguió esperando la orden; el
+segundo, a4cf7d1d (el «1b»), llegó con la orden ya dada y la copió. Lo de este runbook a partir de
+aquí es el PASO 2, el del `/cerrar-rama` (skill `cerrar-rama`). Decisión del consultor, D4 de
+`trabajo/cierre-escrito`.
 
 - El PASO 1 se hace con el contrato todavía en la rama: lo que toca tiene que caber en sus
   `rutas_permitidas`, o la orden amplía el contrato en ese mismo commit (lo hizo F40g).
 - Corre en `trabajo/<rama>`, así que su `make check` pide la fila de HOLDOUT del día (G2): si ese
-  día la rama todavía no tiene fila, el PASO 1 la lleva (F40f); si ya la tiene, no (F40i y el «1b»
-  de F40h). Si el PASO 1 se hace el mismo día que el cierre, la fila del cierre ya está en la rama y
+  día la rama todavía no tiene fila, el PASO 1 la lleva; si ya la tiene, G2 no pide otra (F40i y el
+  «1b» de F40h no tocaron HOLDOUT). Pero si el PASO 1 declara una exposición nueva, lleva su
+  propia fila aunque la rama ya tenga otra ese día, porque toda exposición se declara el mismo día
+  (F40f declaró la exposición del auditor independiente del consultor, F40g añadió «la cuarta
+  fila del dia» y F40j la del diagnóstico). Si el PASO 1 se hace el mismo día que el cierre, la fila del cierre ya está en la rama y
   el commit propio de la fila (apartado «Antes del merge: la fila de HOLDOUT del día») no hace falta.
 - Sus commits se cuentan en la puerta de `git log --oneline main..trabajo/<rama>`, como el de la
   fila y el del contrato, y entran en el registro del cierre, como todos los de la rama.
@@ -252,9 +258,9 @@ git status --short
 git log --oneline main..trabajo/<rama>
 ```
 → **Puerta:** salen **los commits de la rama, en el número esperado** (el informe o la sesión lo
-dice antes), y ninguno más. El número esperado cuenta los de la rama hasta la entrega, los del
-PASO 1 de la orden si lo trajo, el de la fila del día si hizo falta y el `chore(cierre)` (skill
-`cerrar-rama`, Entradas).
+dice antes), y ninguno más. El número esperado son los que daba este mismo comando antes de
+empezar el `/cerrar-rama` (los del PASO 1 de la orden incluidos, si lo trajo), más el de la fila
+del día si hizo falta y el `chore(cierre)` (skill `cerrar-rama`, Entradas).
 
 ```
 git merge --no-ff trabajo/<rama> -m "merge: <qué entra, en una línea>"

@@ -65,14 +65,16 @@ si la orden lo manda, `docs/state/DEUDA.md` (paso 3). Nada mas.
 
 **Antes, el PASO 1 de la orden, si lo trae** (`RITUAL.md`, «La orden de cierre, como llega»): uno o
 mas commits de la rama, sellados, ANTES del `/cerrar-rama`, que copian la orden TAL CUAL al final
-del encargo y en el informe y hacen en la rama lo que la orden mande. Con el contrato todavia en la
+del encargo y en el informe y hacen en la rama lo que la orden mande (uno puede ir adelantado,
+pedido por un añadido del consultor antes de la orden: F40h, en `RITUAL.md`). Con el contrato todavia en la
 rama: lo que tocan cabe en sus `rutas_permitidas`, o la orden amplia el contrato en ese mismo
-commit; y llevan la fila de HOLDOUT del dia si ese dia la rama todavia no la tiene (G2). Lo de abajo
+commit; y llevan la fila de HOLDOUT del dia si ese dia la rama todavia no la tiene (G2), o la suya
+propia si declaran una exposicion nueva aunque ya haya otra ese dia (`RITUAL.md`). Lo de abajo
 es el PASO 2.
 
 1. **Puerta de entrada**: rama correcta, `git status --short` vacio, informe de la rama con su
-   estado y el informe del revisor pegado, y la orden de cierre copiada tal cual al final del
-   encargo y en el informe (por el PASO 1, si lo hubo).
+   estado y el informe del revisor pegado, y, si la orden trajo PASO 1, la orden copiada tal cual
+   al final del encargo y en el informe (la copia el PASO 1).
 2. `RITUAL.md`, «Antes del merge: la CI de Linux, si la rama toca la plataforma». Si toca hooks,
    rutas, el sistema de archivos o scripts que dependan de la plataforma y la CI de `fix/<rama>`
    no esta ya en verde, se empuja y se espera ANTES de seguir.

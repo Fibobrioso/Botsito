@@ -78,8 +78,7 @@ de GitHub con el sha escrito tal cual), Read, Edit para el informe, y el subagen
    (`RITUAL.md`, puntos 3 a 5), las lineas de la Next Action que salen, entran o cambian, las
    entradas de `docs/plan/HOJA-DE-RUTA.md` que cambian (p. ej. la de la rama, HECHA) y las lineas
    de `docs/state/DEUDA.md` que la orden de cierre tendria que sacar o meter: antes de la orden no
-   se tocan, y despues van al PASO 1 de la orden, si lo trae (`RITUAL.md`, «La orden de cierre,
-   como llega»), o al `chore(cierre)`; los dos son commits de la rama.
+   se tocan, y despues van al `chore(cierre)`, que tambien es un commit de la rama.
    La deuda que la propia rama paga o anota es otra cosa: se edita en `docs/state/DEUDA.md` en el
    commit que la paga o la anota (con la ruta en el contrato), y NUNCA en el commit de estado de
    `main` (`state check`, regla 5; `docs/state/README.md`).

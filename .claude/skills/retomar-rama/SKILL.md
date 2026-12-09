@@ -21,13 +21,12 @@ consultor.
 2. **Que me pidieron**: `docs/encargos/<rama con - en lugar de />.md` entero, incluidas las
    respuestas y añadidos del consultor copiados al final.
 3. **Que respondio el consultor**: en el encargo y en el informe (el `artefacto` de
-   `contrato.yaml`), cada «Respuesta del consultor», «Añadido» y PARADA, en orden de fecha. La
-   seccion de decisiones de una fase 0 lleva uno de los dos titulos de la skill `fase-cero`
-   (paso 6): «Lo que necesito que decidas» es una PARADA, y si va despues de la ultima respuesta se
-   espera: no se avanza; «Decisiones de la sesión (sin parada)» es la de una fase 0 que no para:
-   no espera respuesta, y la rama sigue con lo que diga el encargo. Si el hook de arranque dice
-   «ESPERANDO al consultor» y el informe no tiene ninguna PARADA real sin respuesta, es una
-   cabecera mal titulada: se dice como hallazgo y no se espera.
+   `contrato.yaml`), cada «Respuesta del consultor», «Añadido» y PARADA, en orden de fecha. Una
+   PARADA (o un «Lo que necesito que decidas») posterior a la ultima respuesta significa que se
+   espera: no se avanza. La seccion de decisiones de una fase 0 lleva uno de los dos titulos de la
+   skill `fase-cero` (paso 6): «Lo que necesito que decidas» es la de una fase 0 que para, y se
+   espera; «Decisiones de la sesión (sin parada)» es la de una fase 0 que no para, que no espera
+   respuesta.
 4. **Que se hizo**: el informe por fases, y el ultimo `make-check.log` si existe (exit, `failed`,
    `SELLO`).
 5. **Que falta**: los requisitos del encargo y de las respuestas sin evidencia en el informe ni en
