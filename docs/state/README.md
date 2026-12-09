@@ -123,6 +123,15 @@ nuevas: existia solo por el tope de `PROJECT_STATE.md`, y la deuda ya no vive al
 que la llevaban al salir de `PROJECT_STATE.md` siguen en `DEUDA.md` como estaban, con su remision a
 HISTORIA, donde esta su texto entero.
 
+Desde el 2026-12-09 (decision del consultor, D7 de `trabajo/cierre-escrito`), otro encabezado de la
+deuda, y otra **excepcion declarada** a «lo que se queda no se resume ni se reescribe»: una linea de
+deuda que se queda se REESCRIBE solo cuando una orden de cierre del consultor la nombra y lo manda.
+Su texto de antes va literal a HISTORIA, con el motivo y la orden que lo manda, bajo
+`# Technical Debt REESCRITA · excepción declarada en <rama> (<fecha>)`, y la linea nueva sigue en
+`DEUDA.md` (antes del 2026-12-08, en `PROJECT_STATE.md`). No es una via que la sesion elija: sin esa
+orden, una linea de deuda no se reescribe. HISTORIA lo usa una vez, en el cierre de
+`trabajo/grabador-sin-bucle` (2026-12-08), por el PASO 2 de su orden de cierre.
+
 Decisión de Aleks (2026-12-08, en el chat con el consultor; copiada tal cual en
 `trabajo/deuda-a-su-fichero`): «La lista de deudas técnicas sale de PROJECT_STATE.md a un fichero
 propio, con sus tests. El tope de 25.000 bytes de PROJECT_STATE.md se mantiene.» Sustituye a su

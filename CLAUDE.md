@@ -263,6 +263,19 @@ fuentes documentales).
 - **`make check` con la salida a un FICHERO, nunca a `/dev/null`:** `lint-imports` falla al escribir
   ahi y `make` sale con 2 aunque todo este verde. Guardia: la de Claude Code bloquea `make check` sin
   fichero de salida.
+- **Delante de una ejecucion, en el mismo comando, solo va preparacion; y detras, solo filtros.**
+  Una ejecucion, para la guardia, es un guion, codigo en linea, un heredoc, `make`, `pytest`,
+  `botsito` o lo que lanza `find -exec` o un alias de git (su cabecera), y tambien `date`; no
+  todo `uv run` lo es (`git add` seguido de `uv run ruff check` paso). Delante caben solo `cd` con
+  un argumento (no `-`), asignaciones con valor literal, `export NOMBRE=valor` literal y
+  `set -e`/`-u`/`-o pipefail`, sin ninguna redireccion; y una asignacion cuyo nombre no esta en
+  `NOMBRES_DE_ENTORNO` se niega igual (`PYTHONUTF8=1` pasa, `A=1` no). Detras, en la misma
+  tuberia, `head`, `tail`, `grep`, `wc`, `sort`, `uniq` o `cut` sin redirigir (`| tee` se niega).
+  Por eso `git add` seguido de `uv run botsito state check` o de `make check`, o `wc` seguido de
+  `date`, se niegan, y cada uno va en su llamada; varias lecturas de git encadenadas pasan, porque
+  no ejecutan nada. En PowerShell, ninguna ejecucion. Guardia: la de Claude Code (cabecera de
+  `.claude/hooks/guardia.py`, familia 3; `_es_preparacion` y `_exigir_lo_de_antes`), medida el
+  2026-12-09 (`docs/validation/CIERRE-ESCRITO.md`, «Negativas de la guardia»).
 - El `## Estado` de un ADR empieza por `ACTIVE` o `SUPERSEDED`, sin punto: se lee con `split()[0]`.
   Guardia: `tests/unit/test_adr.py`.
 - **Si una ejecucion larga en segundo plano muere con «system running low on memory», no es un fallo

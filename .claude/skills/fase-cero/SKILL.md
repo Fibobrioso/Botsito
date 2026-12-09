@@ -1,6 +1,6 @@
 ---
 name: fase-cero
-description: Hace la fase 0 de un encargo de Bot v3 -inventario medido en el repo, el encargo contrastado por el auditor, y la PARADA con las decisiones para el consultor- y, cuando llega su respuesta, la copia tal cual y la aplica punto por punto. Usala cuando un encargo pide «FASE 0», un inventario o una PARADA antes de escribir codigo, y cuando llega la respuesta del consultor a esa PARADA.
+description: Hace la fase 0 de un encargo de Bot v3 -la 0.0 y el inventario medidos en el repo, el encargo contrastado por el auditor, y la PARADA con las decisiones para el consultor, o las decisiones de la sesion si el encargo dice cuando seguir- y, cuando llega su respuesta, la copia tal cual y la aplica punto por punto. Usala cuando un encargo pide «FASE 0», un inventario o una PARADA antes de escribir codigo, y cuando llega la respuesta del consultor a esa PARADA.
 argument-hint: "<rama>"
 ---
 
@@ -64,6 +64,15 @@ para el informe y lo que la FASE 0 mande escribir.
 3. **Inventariar punto por punto**, en el orden del encargo. Cada hallazgo con `fichero:linea` o
    el comando y su salida recortada a lo que demuestra. Cada cifra, contada contra su fuente en
    esta sesion; si la publica mas de un informe, se cita el mas reciente y se dice que hay otro.
+   - **Lo primero, «0.0 · Afirmaciones del consultor».** Cada hecho que el encargo da por cierto
+     -un fichero, una linea, una cifra, lo que dice una regla, como se comporta un mecanismo- se
+     mide en la maquina y se marca CIERTA, FALSA o MATIZ con su evidencia, en una tabla del
+     informe, antes del resto del inventario; si el encargo trae su propia lista 0.0, esa entera.
+     **Una FALSA que cambia una decision es PARADA**, aunque el encargo diga cuando seguir. Es
+     decision de Aleks del 2026-11-29 (la fila de `trabajo/video-enero-2024` en
+     `docs/runbooks/ERRORES-RECURRENTES.md`), escrita aqui desde `trabajo/cierre-escrito` (D3).
+     El auditor del paso 2 marca lo mismo como CORRECTA, INCORRECTA o MATIZ: CORRECTA es CIERTA e
+     INCORRECTA es FALSA.
 4. **Las deudas que toca la rama.** Buscar en `docs/state/DEUDA.md` las deudas que nombran los
    ficheros o las piezas que `rutas_permitidas` del contrato deja tocar: un `grep` por cada ruta y
    por el nombre de cada pieza (el modulo, el comando, el test, la skill, la regla). Listarlas en el
@@ -74,7 +83,10 @@ para el informe y lo que la FASE 0 mande escribir.
 5. **Contrastar reglas con su ADR.** Toda regla que el inventario o el encargo usen se busca en el
    ADR del que sale; si no coinciden, manda el ADR y se dice (`CLAUDE.md`, «Una prohibicion escrita
    aqui que no salga de un ADR»).
-6. **Escribir la seccion de decisiones**, con esta forma exacta:
+6. **Escribir la seccion de decisiones**, con uno de dos titulos.
+
+   **Si la fase 0 para** (por defecto, o porque se da una condicion del encargo), con esta forma
+   exacta:
 
    ```
    ## Lo que necesito que decidas
@@ -84,13 +96,31 @@ para el informe y lo que la FASE 0 mande escribir.
 
    Una decision por punto, numerada desde 0, con opciones, recomendacion y porque. Nunca «lo que
    veas»: si ninguna opcion es recomendable, se dice por que.
+
+   **Si el encargo dice cuando seguir y no se da ninguna de sus condiciones**, la fase 0 no para y
+   la seccion se titula exactamente:
+
+   ```
+   ## Decisiones de la sesión (sin parada)
+   ```
+
+   con «parada» en minusculas, y NINGUNA cabecera de la fase 0 lleva la palabra en mayusculas. Debajo
+   va por que no para (ninguna condicion del encargo se da, una por una) y cada decision que la
+   sesion toma para seguir, con su porque. El porque del titulo: el hook de arranque
+   (`.claude/hooks/estado_sesion.py`) toma por PARADA toda cabecera del informe que contenga
+   «PARADA» o «Lo que necesito que decidas» y no «Respuesta del consultor», distinguiendo
+   mayusculas; si la ultima va detras de la ultima respuesta del informe y el encargo tiene menos
+   respuestas que PARADAS, dice «ESPERANDO al consultor» a la sesion siguiente. Un «(sin PARADA)» o
+   un «¿PARADA?» en un titulo lo disparo en ramas anteriores; el hook no cambia (D1 de
+   `trabajo/cierre-escrito`).
 7. **Sellar y commitear**: `uv run botsito knowledge validate` primero si se toco `knowledge/`;
    despues `make check > make-check.log 2>&1` (exit 0, ningun `failed`, `SELLO`) y commit del
    informe (con `HOLDOUT-EXPOSICIONES.md` si toca).
 8. **PARAR, salvo que el encargo diga cuando seguir** (y entonces se sigue y se para solo en sus
-   condiciones, dicho en el informe). El mensaje a Aleks cabe en una pantalla: que se midio (de
-   tres a seis lineas), lo que cambia respecto al encargo, la lista numerada de decisiones con la
-   recomendacion, y «Espero tu respuesta a la PARADA».
+   condiciones, dicho en el informe en «Decisiones de la sesión (sin parada)»). Si para, el
+   mensaje a Aleks cabe en una pantalla: que se midio (de tres a seis lineas), lo que cambia
+   respecto al encargo, la lista numerada de decisiones con la recomendacion, y «Espero tu
+   respuesta a la PARADA».
 
 ## Cuando llega la respuesta del consultor
 
@@ -98,20 +128,28 @@ para el informe y lo que la FASE 0 mande escribir.
    en «Respuesta del consultor a la PARADA», con su fecha. Sin resumir ni corregir.
 2. **Aplicarla punto por punto.** Por cada punto numerado: hecho, o PARADA nueva si al aplicarlo
    algo medido lo contradice (un test que dejaria de pasar, un contrato de capas, un fichero
-   congelado). Una PARADA nueva lleva el formato del paso 6 y se numera (PARADA 2, 3...). Nunca se
-   ajusta en silencio una decision del consultor.
+   congelado). Una PARADA nueva lleva el formato del paso 6 para cuando para («## Lo que necesito
+   que decidas») y se numera (PARADA 2, 3...). Nunca se ajusta en silencio una decision del
+   consultor.
 3. Si la respuesta no contesta a un punto de «Lo que necesito que decidas», se pregunta ANTES de
-   seguir.
+   seguir. Las de «Decisiones de la sesión (sin parada)» no esperan respuesta: el consultor las
+   revisa con la rama.
 
 ## Artefacto
 
-El informe de la rama con: el inventario por punto, «El encargo frente al repo» (con el informe del
-auditor), «Las deudas que toca la rama», «Lo que no pude medir», las exposiciones declaradas (o «ninguna»), «Lo que necesito que
-decidas», y despues cada respuesta del consultor tal cual.
+El informe de la rama con: la 0.0, el inventario por punto, «El encargo frente al repo» (con el
+informe del auditor), «Las deudas que toca la rama», «Lo que no pude medir», las exposiciones
+declaradas (o «ninguna»), y la seccion de decisiones del paso 6:
+«Lo que necesito que decidas» si para, y despues cada respuesta del consultor tal cual; o
+«Decisiones de la sesión (sin parada)» si no para.
 
 ## Verificacion
 
-- `git diff main --stat` en la PARADA: el informe, el encargo, el contrato, `PROJECT_STATE.md`,
-  `docs/state/HISTORIA.md`, `HOLDOUT-EXPOSICIONES.md` si toca, y lo que la FASE 0 mande escribir.
+- `git diff main --stat` en el commit de la fase 0 (el de la PARADA, o el de antes de seguir si no
+  para): el informe, el encargo, el contrato, `PROJECT_STATE.md`, `docs/state/HISTORIA.md`,
+  `HOLDOUT-EXPOSICIONES.md` si toca, y lo que la FASE 0 mande escribir.
+- La 0.0 esta en el informe, con un veredicto y su evidencia por afirmacion.
+- Si no para, ninguna cabecera de la fase 0 lleva «PARADA» ni «Lo que necesito que decidas»: el
+  `grep -n "^#"` del informe, filtrado por esas dos, no da ninguna de la fase 0.
 - Cada punto de la FASE 0 del encargo tiene su seccion en el informe.
 - Toda ruta del inventario se nombra literal en el comando que la mide.

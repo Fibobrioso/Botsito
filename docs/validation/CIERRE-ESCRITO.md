@@ -59,7 +59,7 @@ parte «como G.10» de la 15 es falsa y solo toca la propuesta para la orden de 
 | 13 | CIERTA | `docs/state/DEUDA.md` tiene 109 líneas (`wc -l`); la 107 empieza por «Restos de la mudanza de la deuda», la 108 por «Ni la skill entregar-rama ni el agente revisor» y la 109 por «La pregunta de A-56». |
 | 14 | CIERTA | `docs/state/README.md:88-93` (las condiciones (a) a (d)), `:95-99` («lo que se queda no se resume ni se reescribe»; texto literal, condición y evidencia; un encabezado por clase) y `:100-102` (los dos de la deuda, seguidos de `· sale de docs/state/DEUDA.md en <rama> (<fecha>)`). |
 | 15 | MATIZ | Sin entrada ni letra, CIERTO: `grep -n "cierre-escrito" docs/plan/HOJA-DE-RUTA.md` no da nada, y en `PROJECT_STATE.md` solo salen las dos líneas que escribió la apertura (`:7`, `:10`). Pero «como G.10» es FALSO: `docs/plan/HOJA-DE-RUTA.md:934` ya es «### G.10 · La deuda técnica en su fichero», HECHA en F40j (`:940`). La entrada se propone como G.11. No cambia ninguna decisión: la hoja no se toca en la rama. |
-| 16 | MATIZ | Edit: CIERTO, medido (abajo). El `uv run pytest tests/unit/test_estado_sesion.py` suelto con el test ya cambiado no se puede medir hasta F1, y se mide allí; el auditor avisa de que ese test nombra literal `knowledge/cases/holdout/1/caso.yaml` (`:154`), así que la guardia puede negarlo en cuanto cambie (precedente: PUERTA-ANTES-DE-F26.md, negativas). |
+| 16 | MATIZ | Edit: CIERTO, medido (abajo). El `uv run pytest tests/unit/test_estado_sesion.py` suelto con el test ya cambiado no se puede medir hasta F1, y se mide allí; el auditor avisa de que ese test nombra literal `knowledge/cases/holdout/1/caso.yaml` (`:154`), así que la guardia puede negarlo en cuanto cambie (precedente: PUERTA-ANTES-DE-F26.md, negativas). Medido en F1: la guardia lo DEJÓ (15 passed); la 16 queda CIERTA entera. |
 
 **La 16, medida (13:14).** Tras el commit de apertura, una edición reversible con Edit en cada uno
 de los seis ficheros de `.claude/` del contrato (`fase-cero`, `entregar-rama`, `cerrar-rama` y
@@ -264,6 +264,74 @@ Decisiones que toma la sesión para seguir, cada una con su porqué:
    redirecciones delante y nombra `NOMBRES_DE_ENTORNO` y `date`, todo medido (0.4, punto 9; las
    negativas, abajo).
 8. **Lo que queda de T8 y la clase RESPONDIDA** no entran: van a «Para la orden de cierre».
+
+## F1 · La fase 0 escrita y lo documental (D2, D3, D6, D7, D8)
+
+**El test primero (13:44 por `date`).** `tests/unit/test_revisor.py` gana el fragmento
+«Decisiones de la sesión (sin parada)» en la tupla de
+`test_las_instrucciones_tienen_los_dos_ejes_y_las_tres_gravedades`. Con `revisor.md` aún sin tocar,
+`uv run pytest tests/unit/test_revisor.py -q -k test_las_instrucciones_tienen_los_dos_ejes` falló:
+`AssertionError: Decisiones de la sesión (sin parada)` (`tests/unit/test_revisor.py:94`). El rojo
+no se commiteó.
+
+**Los dos de regresión** en `tests/unit/test_estado_sesion.py`, verdes antes y después porque el hook
+no cambia (`git diff main -- .claude/hooks` vacío): `test_la_fase_0_que_no_para_no_espera` (con
+«## Decisiones de la sesión (sin parada)», ni ESPERANDO ni AVISO) y
+`test_la_palabra_en_mayusculas_en_un_titulo_si_espera` (con «## Decisiones (sin PARADA)», ESPERANDO).
+`uv run pytest tests/unit/test_estado_sesion.py -p no:cacheprovider -k "fase_0_que_no_para or
+mayusculas_en_un_titulo" -rA`: `2 passed, 13 deselected`. Y el fichero entero, suelto y ya cambiado:
+`15 passed` (la segunda mitad de la 0.0, 16: la guardia no lo negó). `uv run botsito state check`
+pidió subir el recuento de 2424 a 2426, y `PROJECT_STATE.md` lo dice. La línea de pytest del
+contrato, con F1 estadiado: `113 passed` (sin `-q`: la configuración del proyecto ya lo pone, y con
+dos no sale la línea de resumen).
+
+**Lo que cambia, fichero por fichero:**
+
+- `.claude/skills/fase-cero/SKILL.md` (D2 y D3): la `description` nombra la 0.0 y las decisiones de
+  la sesión; el paso 3 gana como primer punto «0.0 · Afirmaciones del consultor», sin renumerar, con
+  la regla de la FALSA que cambia una decisión, su origen y la equivalencia con los veredictos del
+  auditor; el paso 6 da los dos títulos y por qué (el hook, con su condición exacta, leída en
+  `.claude/hooks/estado_sesion.py:106-123`); el paso 8, «Cuando llega la respuesta» (puntos 2 y 3),
+  Artefacto y Verificación los nombran. El título de Artefacto ya no está partido en dos líneas.
+- `.claude/skills/retomar-rama/SKILL.md` (D2): el punto 3 acepta los dos títulos, dice cuál es cuál
+  y qué hacer si el hook avisa de una espera que el informe no tiene.
+- `.claude/agents/revisor.md` (D2): el punto 5 del eje (b) acepta los dos títulos y dice cuál es
+  cuál; con el de la fase 0 que no para, pide que el informe diga por qué no paró y que ninguna
+  cabecera de la fase 0 dispare el hook (herencia 2 del auditor). El fragmento «Lo que necesito que
+  decidas» sigue.
+- `.claude/agents/auditor-encargo.md` (D3 y D8): lo primero que contrasta es la 0.0; sus
+  veredictos se corresponden con los de la 0.0 (decisión 4 de la sesión); y el orden lo da la hoja
+  de ruta, sin nombrar ninguna letra. La frase nueva dice además que la Next Action añade que el
+  consultor decide el orden en cada encargo, porque lo dice `PROJECT_STATE.md:23` («El orden lo
+  decide el consultor en cada encargo») y la cabecera de la hoja dice que lleva «El ORDEN y el
+  ESTADO vivos de todo lo pendiente» (`docs/plan/HOJA-DE-RUTA.md:3`): las dos son ciertas.
+- `CLAUDE.md` (D6): la viñeta nueva de «Trampas medidas», tras la de `make check` con la salida a un
+  fichero. Cada cosa que dice, de dónde sale: la lista de lo que cabe delante, de `_es_preparacion`
+  (`guardia.py:4185-4204`: `cd` con un argumento que no sea `-`; `export` con `NOMBRE=valor` en cada
+  argumento; `set` por `_set_admitido`; ninguna redirección ni heredoc); que una asignación fuera de
+  `NOMBRES_DE_ENTORNO` se niega, de la medida con `A=1` (la negativa no sale de esas dos funciones,
+  por eso la viñeta lo dice aparte); lo de detrás, del mensaje de la guardia y de la medida con
+  `| tee`; qué es una ejecución, de la cabecera (`guardia.py:43-48`: «un guion, codigo en linea, un
+  heredoc, `make`, `pytest`, `botsito`, lo que lanza `find -exec` o un alias de git»), más `date`
+  (medido) y menos `uv run ruff check` (medido sin querer, abajo); que PowerShell no admite
+  ninguna, de la cabecera (`guardia.py:48`, leída, no medida); y los ejemplos, de las medidas. No
+  escribe «dos ejecutables».
+
+**El primer `make check` de F1 salió en rojo** (entre las 13:44 y las 13:51 por `date`, en el paso
+de lint, el primero tras el contrato): `ruff check` dio
+`line-too-long` en el docstring nuevo de `tests/unit/test_estado_sesion.py:129` (101 > 100). Se
+acortó, y antes de relanzar se pasaron `ruff check`, `ruff format --check` y `mypy` sobre los dos
+tests (los tres en verde, 13:51). Al estadiar el arreglo, el comando
+`git add tests/unit/test_estado_sesion.py && uv run ruff check tests/unit/test_estado_sesion.py
+tests/unit/test_revisor.py` PASÓ la guardia, aunque lleva `git add` delante de `uv run`: la guardia
+no trata `uv run ruff` como una ejecución de las suyas. La primera redacción de la viñeta de D6
+decía «`git add` seguido de `uv run` … se niegan», que era más de lo medido (lo negado fue
+`uv run botsito state check`); se corrigió antes del commit, y la viñeta lo dice.
+- `docs/state/README.md` (D7): el encabezado `# Technical Debt REESCRITA · excepción declarada en
+  <rama> (<fecha>)` como otra excepción declarada, que solo abre una orden de cierre del consultor
+  que nombre la línea; con su único uso (`docs/state/HISTORIA.md:26385`, cierre de
+  `trabajo/grabador-sin-bucle`, PASO 2 de su orden, leído en `:26385-26394`). Dice «otro
+  encabezado» y no «el tercero» (decisión 3 de la sesión).
 
 ## Negativas de la guardia (declaradas en el momento)
 

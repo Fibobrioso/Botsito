@@ -87,6 +87,9 @@ def test_las_instrucciones_tienen_los_dos_ejes_y_las_tres_gravedades() -> None:
         # E5 de trabajo/entorno-code: la PARADA, sus respuestas tal cual y la tabla del encargo
         "Lo que necesito que decidas",
         "El encargo, punto por punto",
+        # D2 de trabajo/cierre-escrito: el titulo de la fase 0 que no para, que el hook no lee
+        # como PARADA (sin la palabra en mayusculas)
+        "Decisiones de la sesión (sin parada)",
     ):
         assert fragmento in texto, fragmento
 

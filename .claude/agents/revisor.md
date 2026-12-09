@@ -117,10 +117,16 @@ Con `docs/encargos/<rama>.md` delante:
 3. Lo que la rama hace y el encargo no pide: cada cosa, con su evidencia. Si el informe no lo
    justifica, **importa**.
 4. Lo que el encargo dice que NO se toca: compruebalo con el diff.
-5. Si el encargo pedia FASE 0: el informe tiene «Lo que necesito que decidas» (o su PARADA) y cada
-   respuesta del consultor copiada TAL CUAL, en el informe y al final del encargo (comparalas).
-   Y el informe tiene «El encargo, punto por punto» (la tabla de la skill `entregar-rama`): si
-   falta, **importa**. (E5 de `trabajo/entorno-code`.)
+5. Si el encargo pedia FASE 0: el informe tiene su 0.0 y su seccion de decisiones con uno de los
+   dos titulos de la skill `fase-cero` (paso 6). «Lo que necesito que decidas» (o su PARADA) es el
+   de la fase 0 que para, y entonces cada respuesta del consultor esta copiada TAL CUAL, en el
+   informe y al final del encargo (comparalas). «Decisiones de la sesión (sin parada)» es el de la
+   fase 0 que no para porque el encargo decia cuando seguir y no se dio ninguna de sus condiciones:
+   comprueba que el informe dice por que no paro. En ese caso ninguna cabecera de la fase 0 lleva
+   «PARADA» en mayusculas ni «Lo que necesito que decidas» (`grep -n "^#"` sobre el informe): el
+   hook de arranque la tomaria por una PARADA sin respuesta; si la lleva, **importa** (D2 de
+   `trabajo/cierre-escrito`). Y el informe tiene «El encargo, punto por punto» (la tabla de la
+   skill `entregar-rama`): si falta, **importa**. (E5 de `trabajo/entorno-code`.)
 6. Si el encargo pide pegar tu informe en el de la rama, NO lo pegas tu: lo devuelves.
 
 ## Lo que devuelves

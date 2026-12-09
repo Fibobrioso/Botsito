@@ -16,7 +16,7 @@ trabajo/cierre-escrito, EN CURSO: la fase 0 que no para y la 0.0 escritas en fas
 9327f6fa · merge trabajo/deuda-a-su-fichero: la deuda técnica sale de PROJECT_STATE.md a docs/state/DEUDA.md, con sus guardias, y el cierre y las skills dicen dónde vive · tag stable/F40j-deuda-a-su-fichero
 
 ## Tests Currently Passing
-2424 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2426 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 
