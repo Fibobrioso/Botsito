@@ -62,9 +62,13 @@ de GitHub con el sha escrito tal cual), Read, Edit para el informe, y el subagen
    de `main` (skill `comparar-con-main`) y pasando con el de la rama; comando y salida al informe.
 4. **Informe completo**: fase 0, PARADAS y respuestas tal cual, lo hecho por fase, desviaciones,
    exposiciones declaradas (o «ninguna»), regresion con hashes si la hubo, y `## Estado` sin
-   «EN CURSO». Y, preparadas para el commit del contrato del cierre (`RITUAL.md`, puntos 3 y 4),
-   las lineas de la Next Action que salen, entran o cambian y las entradas de
-   `docs/plan/HOJA-DE-RUTA.md` que cambian (p. ej. la de la rama, HECHA): en la rama no se tocan.
+   «EN CURSO». Y, preparadas para el commit del contrato del cierre (`RITUAL.md`, puntos 3 a 5),
+   las lineas de la Next Action que salen, entran o cambian, las entradas de
+   `docs/plan/HOJA-DE-RUTA.md` que cambian (p. ej. la de la rama, HECHA) y las lineas de
+   `docs/state/DEUDA.md` que la orden de cierre tendria que sacar o meter: en la rama no se tocan.
+   La deuda que la propia rama paga o anota es otra cosa: se edita en `docs/state/DEUDA.md` en el
+   commit que la paga o la anota (con la ruta en el contrato), y NUNCA en el commit de estado de
+   `main` (`state check`, regla 5; `docs/state/README.md`).
 5. **Tamaño de `PROJECT_STATE.md`**: `wc -c PROJECT_STATE.md`; el tope es el de
    `tests/unit/test_project_state.py`, y el saldo de bytes de la rama o el tope que fije el
    encargo, si fija alguno.

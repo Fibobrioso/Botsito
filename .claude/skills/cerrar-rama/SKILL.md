@@ -1,6 +1,6 @@
 ---
 name: cerrar-rama
-description: Cierra en main una rama de trabajo de Bot v3 siguiendo docs/runbooks/RITUAL.md (contrato fuera junto con el registro del cierre en HISTORIA y la fila de ERRORES-RECURRENTES, CI de Linux si toca la plataforma, merge, tag, PROJECT_STATE, make check sellado, commit de estado, push atomico, CI en verde y borrado de la rama local y de su fix/<rama> remota). Solo con una orden de cierre explicita de Aleks.
+description: Cierra en main una rama de trabajo de Bot v3 siguiendo docs/runbooks/RITUAL.md (contrato fuera junto con el registro del cierre en HISTORIA, la fila de ERRORES-RECURRENTES y lo que la orden mande de la deuda de docs/state/DEUDA.md, CI de Linux si toca la plataforma, merge, tag, PROJECT_STATE, make check sellado, commit de estado, push atomico, CI en verde y borrado de la rama local y de su fix/<rama> remota). Solo con una orden de cierre explicita de Aleks.
 disable-model-invocation: true
 argument-hint: "<rama> <tag stable/...> [\"mensaje del merge\"]"
 ---
@@ -42,7 +42,7 @@ Si esta skill y el runbook discrepan, gana el runbook y se dice en el informe.
 - Ningun `--no-verify`, ningun `push --force`, ningun `git add -A` en `main`, ningun `revert`: lo
   bloquean la guardia y `.claude/settings.json`. **Una guardia no se rodea.**
 - En `main`, tras el tag, el commit de estado toca SOLO `PROJECT_STATE.md` (`state check`,
-  regla 5). Un arreglo de codigo tras una CI roja es OTRO cierre, con su orden propia
+  regla 5): tampoco `docs/state/DEUDA.md`, que se edita en la rama (paso 3). Un arreglo de codigo tras una CI roja es OTRO cierre, con su orden propia
   (`RITUAL.md`, «Si la CI sale roja»).
 - `PROJECT_STATE.md` se edita sustituyendo, sin «Lo anterior:», y no pasa de 25 KB; no se archiva en
   `main` (eso lo hace la rama siguiente, skill `abrir-rama`).
@@ -54,7 +54,8 @@ Si esta skill y el runbook discrepan, gana el runbook y se dice en el informe.
 
 Bash (git, `make`, `uv run botsito state check`, `curl` contra la API de GitHub o `gh run`), Read
 para el log de `make check`, Edit para `PROJECT_STATE.md` y, en la rama, para
-`docs/state/HISTORIA.md` y `docs/runbooks/ERRORES-RECURRENTES.md`. Nada mas.
+`docs/state/HISTORIA.md`, `docs/runbooks/ERRORES-RECURRENTES.md` y, si la orden lo manda,
+`docs/state/DEUDA.md` (paso 3). Nada mas.
 
 ## El recorrido
 
@@ -80,7 +81,11 @@ para el log de `make check`, Edit para `PROJECT_STATE.md` y, en la rama, para
      25.000 bytes; si no, se para antes del commit;
    - junto a la Next Action, `docs/plan/HOJA-DE-RUTA.md` (punto 4 del runbook): lo que sale pasa a
      `**Estado:** HECHA` con su evidencia y lo que entra va a su tramo; `test_hoja_de_ruta.py`,
-     dentro de `make check`, es la puerta.
+     dentro de `make check`, es la puerta;
+   - lo que la orden mande de la deuda, en `docs/state/DEUDA.md` (punto 5 del runbook), si la rama
+     no lo hizo ya en el commit que la pago o la anoto: una pagada sale a HISTORIA con su condicion
+     y el encabezado `· sale de docs/state/DEUDA.md en <rama> (<fecha>)` (`docs/state/README.md`),
+     una nueva entra con su linea. Aqui o antes en la rama; en `main`, nunca.
 4. `RITUAL.md`, «Los pasos, con sus puertas», en su orden: `git checkout main`, `status` vacio,
    `log main..<rama>` con el numero esperado, merge `--no-ff` (si `pre-merge-commit` rechaza:
    el bloque de `merge --abort` del runbook), tag anotado, lectura del sha (`branch`, `HEAD` y
@@ -88,6 +93,7 @@ para el log de `make check`, Edit para `PROJECT_STATE.md` y, en la rama, para
 5. Edicion de `PROJECT_STATE.md`: SOLO las lineas de cabecera de la lista del runbook (si la orden
    la acota, manda la orden, pero `Current Branch` tiene que decir `main` o `state check` falla).
    La Next Action no: ya cambio en el paso 3, y aqui solo si la orden lo pide expresamente.
+   `docs/state/DEUDA.md` tampoco, nunca: cambio en el paso 3 o antes, en la rama.
    **No se anade NADA a Change Log ni a Completed Features**, aunque la orden no lo repita: esa
    historia es el registro de HISTORIA del paso 3. `git add PROJECT_STATE.md`,
    las dos puertas de una sola linea, y `uv run botsito state check` en la VENTANA C: aqui un ERROR
@@ -119,7 +125,7 @@ de la CI y su `conclusion`.
 
 - `git log --oneline -3 main` = commit de estado, merge, ultimo commit de la rama, que es el
   `chore(cierre)` con el contrato fuera, el registro de HISTORIA y la fila de ERRORES-RECURRENTES
-  (y la Next Action y la hoja de ruta, si la orden las cambia).
+  (y la Next Action, la hoja de ruta y `docs/state/DEUDA.md`, si la orden las cambia).
 - `git show --stat HEAD` (el commit de estado) = solo `PROJECT_STATE.md`, y su diff no toca
   Change Log ni Completed Features.
 - `git rev-parse <tag>^{commit}` = el merge, y `Last Stable Commit` de `PROJECT_STATE.md` empieza

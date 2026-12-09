@@ -298,6 +298,74 @@ comprobaciones del contrato (`test_project_state.py`, `test_project_state_rutas.
 `test_la_lista_de_la_guardia_es_la_que_se_calcula` (DEUDA.md no entra en la lista de ficheros con
 texto oculto), en verde.
 
+## F2 · El cierre, las skills y la hoja (2026-12-08)
+
+Ningún fichero de `.claude/` pidió confirmación al editarse (0.0, 12): los cambios de `.claude/` van
+en este commit y no hay parche pendiente para Aleks.
+
+### Dónde y cuándo se edita la deuda (D3)
+
+La regla, la misma en todos los sitios: la deuda se edita EN LA RAMA, en el commit que la paga o la
+anota, o en el `chore(cierre)` si la manda la orden de cierre; NUNCA en el commit de estado de
+`main` (`state check`, regla 5).
+
+- `docs/runbooks/RITUAL.md`, en los seis sitios del inventario: la frase de lo que admite el
+  `chore(cierre)` en el apartado de la fila de HOLDOUT (entra `docs/state/DEUDA.md`); un punto 5
+  nuevo en «Antes del merge: el contrato sale de la rama» (la deuda junto a la Next Action, con los
+  encabezados de salida); su bloque de comandos (`git add docs/state/DEUDA.md   # solo si el punto 5
+  la cambió`, que la guardia deja pasar: la sesión estadió así DEUDA.md en F1); su puerta de
+  `git status`; lo que se edita en el commit de estado (DEUDA.md no, nunca); y la puerta de una
+  sola línea del commit de estado. El `git push --atomic` único y las frases de PYTHONUTF8 que fijan
+  `test_push_atomico.py` y `test_hooks_utf8.py`, intactos.
+- `.claude/skills/cerrar-rama/SKILL.md`: la `description`, los Límites (el commit de estado
+  tampoco toca DEUDA.md), las Herramientas (Edit para DEUDA.md en la rama, si la orden lo manda: sin
+  esto la skill lo prohibía con su «Nada mas»), el paso 3 (la deuda junto a la Next Action y la
+  hoja, punto 5 del runbook), el paso 5 y la Verificación.
+- `.claude/skills/entregar-rama/SKILL.md`, paso 4: lo que se prepara para el `chore(cierre)` incluye
+  las líneas de DEUDA.md que la orden tendría que sacar o meter, y la deuda que la propia rama paga
+  o anota se edita en el commit que la paga o la anota.
+- `docs/state/README.md` y `CLAUDE.md` lo dicen igual desde F1.
+
+### Que no se pierda de vista (D4b, D4c, D4d)
+
+- `.claude/skills/fase-cero/SKILL.md`: un paso 4 nuevo, «Las deudas que toca la rama»: un `grep` en
+  DEUDA.md por cada ruta de `rutas_permitidas` y por cada pieza, y la lista en el informe con «se
+  paga», «se deja» o «no aplica». Los pasos 4 a 7 pasan a 5 a 8; la remisión interna «el formato
+  del paso 5» pasa a «del paso 6», y el Artefacto nombra la sección nueva. Nada de fuera cita los
+  pasos de `fase-cero` por número (`git grep`). Esta rama la hizo a mano en su fase 0 («Las deudas
+  que nombran lo que esta rama toca»).
+- `.claude/agents/auditor-encargo.md`, punto 3: busca también en `docs/state/DEUDA.md` (las deudas
+  que nombran lo que el contrato deja tocar y las que tienen por dueño una rama como esta). El
+  frontmatter, intacto (`test_revisor.py`).
+- `.claude/skills/abrir-rama/SKILL.md`: las rutas de siempre del contrato recuerdan
+  `docs/state/DEUDA.md` si la rama va a pagar o anotar una deuda; el paso 5 dice que el Archivo copia
+  `PROJECT_STATE.md` entero y nada más, y que DEUDA.md no se archiva.
+- `docs/runbooks/CONTRATO-DE-RAMA.md`: la misma nota, en el párrafo de las rutas de siempre (en la
+  prosa: los bloques ```yaml que lee `test_contrato_rama.py` no cambian).
+
+### La hoja de ruta (D7)
+
+- R5.6, R6a.4 y R6a.6 (ABIERTAS): «(Technical Debt)» pasa a «(docs/state/DEUDA.md)».
+- A.4, el Refs: cita la línea de deuda tal como está hoy, «Copia de seguridad de las crudas y los WAV
+  … falta v18 a v23 (entera en HISTORIA, Technical Debt ACORTADA)», en DEUDA.md. Con eso se cumple la
+  herencia H6 de `docs/validation/RECORTE-ESTADO-2026-12.md` («lo arregla la rama que toque la
+  hoja»; auditor, punto 5). El «Estado» de A.4 no se toca (va a «Para la orden de cierre»).
+- G.5, HECHA, no se toca. La hoja es documento vivo: lo escrito no lleva recuentos.
+
+### Las menciones que no se persiguen (D8)
+
+Por fichero y recuento, tras F2 (`git grep -c 'Technical Debt'`): `tests/contract/test_regla_mes_sin_filas.py`
+1, `src/botsito/cases/holdout.py` 1, `src/botsito/cases/ingesta.py` 1, `scripts/contrato_rama.py` 1,
+`.claude/skills/ingerir-sesion/SKILL.md` 1, `docs/runbooks/ERRORES-RECURRENTES.md` 11,
+`docs/runbooks/DECISIONES-DE-PROCESO.md` 3, `docs/runbooks/MIRAR-EL-MATERIAL.md` 1 y
+`docs/plan/MASTER_PLAN.html` 1. Fuera del ámbito: `docs/adr/` 14 en 11 ADR, `mql5/JOURNAL.md` 1 y
+`docs/HANDOFF.md` 5. Ninguna es una instrucción viva (0.2), así que el contrato no se amplió por D8.
+Las que quedan en los ficheros que esta rama edita son el nombre de la sección o de los encabezados
+de HISTORIA (`# Technical Debt PAGADA`, …), que siguen siendo esos.
+
+No hay tests nuevos en F2: el recuento sigue en 2424.
+
 ## Estado
 
-EN CURSO: fase 0 y F1 hechas; sigue F2 (el cierre, las skills y la hoja).
+EN CURSO: fase 0, F1 y F2 hechas; sigue la entrega (CI de Linux por `fix/deuda-a-su-fichero`, el
+revisor y el informe final).

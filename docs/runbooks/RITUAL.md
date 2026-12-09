@@ -116,7 +116,7 @@ El `make check` del commit del contrato (abajo) corre en `trabajo/<rama>`, y des
 `trabajo/guardias-holdout` no sella sin la fila de `docs/validation/HOLDOUT-EXPOSICIONES.md` del
 día (reloj local) que nombre la rama, estadiada (G2: `docs/runbooks/CONTRATO-DE-RAMA.md`, «Que
 comprueba `make check`, y que no»). Ese commit solo admite el contrato, HISTORIA,
-ERRORES-RECURRENTES, `PROJECT_STATE.md` y la hoja de ruta (su puerta), así que **si la fila del día
+ERRORES-RECURRENTES, `PROJECT_STATE.md`, la hoja de ruta y `docs/state/DEUDA.md` (su puerta), así que **si la fila del día
 del cierre no está ya en la rama, va ANTES, en un commit propio de la rama, sellado**, con el
 mensaje `docs(<rama>): la fila de HOLDOUT del <día>, antes de los make check del cierre`
 (respuesta del consultor a la PARADA final de `trabajo/guardias-holdout`, punto 1; así lo hizo
@@ -179,6 +179,15 @@ la orden las pedía). Van aquí porque en `main`, tras el tag, solo puede cambia
    rama deja hecho se marca. `tests/unit/test_hoja_de_ruta.py`, dentro de `make check`, falla si
    una letra viva no está en la hoja, si una entrada HECHA sigue viva o si la Next Action depende de
    una letra que ya no está: el sello de este commit es la puerta.
+5. **Junto a la Next Action, la deuda** (`docs/state/DEUDA.md`, desde `trabajo/deuda-a-su-fichero`,
+   2026-12-08): lo que la orden de cierre mande de la deuda se hace aquí, en este commit, si la rama
+   no lo hizo ya en el commit que la pagó o la anotó. Una deuda pagada, repetida, sustituida o que no
+   es deuda sale a `docs/state/HISTORIA.md` con su condición y su evidencia, bajo
+   `# Technical Debt PAGADA` o `# Technical Debt RECLASIFICADA` seguido de
+   `· sale de docs/state/DEUDA.md en <rama> (<fecha>)`; una nueva entra con su línea
+   (`docs/state/README.md`). **NUNCA en el commit de estado de `main`**: allí, tras el tag, solo
+   puede cambiar `PROJECT_STATE.md` (`state check`, regla 5). Si la orden no toca la deuda, este
+   punto no toca nada.
 
 El commit se llama siempre `chore(cierre): sale el contrato y entra el registro en HISTORIA`.
 
@@ -188,6 +197,7 @@ git rm contrato.yaml
 git add docs/state/HISTORIA.md docs/runbooks/ERRORES-RECURRENTES.md
 git add PROJECT_STATE.md   # solo si el punto 3 cambió la Next Action
 git add docs/plan/HOJA-DE-RUTA.md   # solo si el punto 4 la cambió
+git add docs/state/DEUDA.md   # solo si el punto 5 la cambió
 make check > make-check.log 2>&1
 grep "SELLO: make check en verde" make-check.log
 rm make-check.log
@@ -195,8 +205,9 @@ git commit -m "chore(cierre): sale el contrato y entra el registro en HISTORIA"
 ```
 → **Puerta:** la rama es la de trabajo; `git status --short` da `D  contrato.yaml`,
 `M  docs/state/HISTORIA.md` y `M  docs/runbooks/ERRORES-RECURRENTES.md` (las tres en la primera
-columna), más `M  PROJECT_STATE.md` si el punto 3 cambió la Next Action y
-`M  docs/plan/HOJA-DE-RUTA.md` si el punto 4 cambió la hoja de ruta; y `make check` dice
+columna), más `M  PROJECT_STATE.md` si el punto 3 cambió la Next Action,
+`M  docs/plan/HOJA-DE-RUTA.md` si el punto 4 cambió la hoja de ruta y `M  docs/state/DEUDA.md` si
+el punto 5 cambió la deuda; y `make check` dice
 `CONTRATO: sin contrato.yaml` y, en la línea siguiente, `G2: fila de HOLDOUT-EXPOSICIONES del <hoy>
 para trabajo/<rama>, estadiada`. Sin contrato, `make check` no comprueba nada del contrato, pero
 G2 sí actúa: sin la fila del día (apartado anterior), sale en rojo.
@@ -262,7 +273,9 @@ líneas de cabecera: Current Branch (`main`), Current Feature, Stable Main State
 Commit. **La Next Action ya cambió en la rama, en el commit del contrato (punto 3 de arriba): aquí
 solo cambia si la orden de cierre lo pide expresamente**, y solo en lo que pida (punto Y, decisión
 del consultor del 2026-10-08; hasta entonces este paso la nombraba entre las líneas que se editan
-aquí). **Desde el 2026-10-01 (`trabajo/dieta-y-skills`) se SUSTITUYE lo que deja de ser
+aquí). **`docs/state/DEUDA.md` no se toca aquí, nunca**: la deuda cambió en la rama (punto 5 de
+arriba, o el commit que la pagó o la anotó), y tras el tag `state check` (regla 5) rechaza todo
+fichero que no sea `PROJECT_STATE.md`. **Desde el 2026-10-01 (`trabajo/dieta-y-skills`) se SUSTITUYE lo que deja de ser
 verdad, sin «Lo anterior:»**: lo de antes ya está en `docs/state/HISTORIA.md`, y la rama siguiente
 archiva allí este `PROJECT_STATE.md` al abrirse (`docs/state/README.md`). **En el commit de estado no
 se añade NADA a Change Log ni a Completed Features**, aunque la orden no lo repita: la historia del
@@ -297,7 +310,7 @@ git status --short
 → **Puerta:** `git status --short` da **una sola línea, `M  PROJECT_STATE.md`**, con la **M en la
 PRIMERA columna** (estadiado). Una `M` en la segunda columna (` M`) significa que no se ha estadiado.
 Cualquier otra línea es un fichero de más, y tras el tag en `main` no puede cambiar nada más
-(MASTER_PLAN §F).
+(MASTER_PLAN §F); tampoco `docs/state/DEUDA.md` (punto 5 de arriba).
 
 ```
 uv run botsito state check
