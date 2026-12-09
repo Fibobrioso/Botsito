@@ -49,9 +49,11 @@ sellar.
 (CLAUDE.md, «nada escribe mientras corre `make check`») y lo alargarian. Las ejecuta el revisor
 (`.claude/agents/revisor.md`), que pega su salida en su informe.
 
-**En `main` no se exige**, y no debe llegar: el contrato sale de la rama ANTES del merge, como
-primer paso del ritual tras la orden de cierre (RITUAL.md, «Antes del merge: el contrato sale de
-la rama»). Si llegara a `main`, la rama siguiente lo heredaria y su `make check` fallaria por la
+**En `main` no se exige**, y no debe llegar: el contrato sale de la rama ANTES del merge, en el
+último commit de la rama, el `chore(cierre)` (RITUAL.md, «Antes del merge: el contrato sale de
+la rama»). Si la orden de cierre trae un PASO 1 (RITUAL.md, «La orden de cierre, como llega»), sus
+commits van antes, con el contrato todavía en la rama: lo que tocan cabe en `rutas_permitidas`, o
+la orden amplía el contrato en ese mismo commit. Si llegara a `main`, la rama siguiente lo heredaria y su `make check` fallaria por la
 regla del contrato heredado, que es justo lo que se quiere: nadie trabaja con el contrato de otro.
 
 ## Los patrones

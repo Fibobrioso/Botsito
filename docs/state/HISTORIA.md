@@ -27242,3 +27242,19 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 104 (2026-12-08).
+
+# Technical Debt PAGADA · sale de docs/state/DEUDA.md en trabajo/cierre-escrito (2026-12-09)
+
+Condición (a), PAGADA (decisión del consultor, D9 del encargo de trabajo/cierre-escrito: sale en el
+commit de D5, que es el de F2). La paga trabajo/cierre-escrito (CIERRE-ESCRITO.md, F2). Su texto
+literal en `docs/state/DEUDA.md`, con su evidencia:
+
+- Ni la skill entregar-rama ni el agente revisor llevan escrito el comando para ver las filas propias de HOLDOUT-EXPOSICIONES (git diff -U0, o el número de línea), y en trabajo/deuda-a-su-fichero se imprimieron filas ajenas dos veces (DEUDA-A-SU-FICHERO.md, desviaciones 1 y 7). Dueño: la próxima rama de guardias.
+
+  (`docs/state/DEUDA.md:108`.) Condición (a): el commit de F2 de trabajo/cierre-escrito (su sha, en
+  el registro de su cierre). `.claude/skills/entregar-rama/SKILL.md` («Limites») y
+  `.claude/agents/revisor.md` (eje (a), punto 3) llevan escrito que de
+  `docs/validation/HOLDOUT-EXPOSICIONES.md` solo se mira la fila propia, con
+  `git diff -U0 main -- docs/validation/HOLDOUT-EXPOSICIONES.md` o por su número de línea, nunca
+  con un Read, un `grep` que imprima filas ni un `git diff` sin `-U0`; y que el comando que se le
+  pasa a un subagente va entero y con `-U0` (entregar-rama, «Limites» y paso 8).

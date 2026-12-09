@@ -333,6 +333,69 @@ decía «`git add` seguido de `uv run` … se niegan», que era más de lo medid
   `trabajo/grabador-sin-bucle`, PASO 2 de su orden, leído en `:26385-26394`). Dice «otro
   encabezado» y no «el tercero» (decisión 3 de la sesión).
 
+## F2 · El cierre y la entrega (D4, D5, D9)
+
+Los precedentes del PASO 1, medidos por la sesión antes de escribir (13:53-14:00 por `date`), con
+`git log --oneline -N "stable/<tag>^{commit}^2"` y `git show --stat --format= <sha>`:
+
+| Tag | PASO 1 | ¿Toca HOLDOUT? | ¿Toca el contrato? | Después |
+|---|---|---|---|---|
+| F40f | 96c6203c | sí | — | 34e0e88b (la fila del 2026-12-07) y bdd2c06a (`chore(cierre)`) |
+| F40g | 34dc03e7 | — | sí (lo amplía) | a8548a3f (`chore(cierre)`) |
+| F40h | fc15008c («paso 1 del cierre, adelantado») y a4cf7d1d («paso 1b») | a4cf7d1d, no | — | 9f9e7a4f (`chore(cierre)`) |
+| F40i | a7856359 | no | — | 5699ec53 (`chore(cierre)`) |
+| F40j | b3ea85fa («la revisión del consultor, la fila del diagnóstico y la orden de cierre») | — | — | 221661a2 (`chore(cierre)`) |
+
+Las casillas con «—» no se midieron. `git log --oneline "stable/F40j-deuda-a-su-fichero^{commit}^1..stable/F40j-deuda-a-su-fichero^{commit}^2"`
+da 7 commits, el último el `chore(cierre)`: es el comando que cerrar-rama gana en Verificación,
+probado aquí sobre un tag real.
+
+**Lo que cambia, fichero por fichero:**
+
+- `docs/runbooks/RITUAL.md` (D4), solo prosa: los 18 bloques de código son idénticos a los de
+  e9b481d3 (un guion de la carpeta de trabajo, de solo lectura, que extrae los bloques de
+  `git show HEAD:docs/runbooks/RITUAL.md` y del fichero y los compara: «bloques en HEAD: 18; ahora:
+  18; identicos: True»).
+  - Un apartado nuevo, «La orden de cierre, como llega: el PASO 1», antes de «Antes del merge: la CI
+    de Linux»: qué es el PASO 1 (uno o más commits, decisión 1 de la sesión), los precedentes, que
+    cabe en el contrato o la orden lo amplía, cuándo lleva la fila, que se cuenta en la puerta y en
+    el registro (D4a); y D4e.
+  - La fila del día: puede haberla traído el PASO 1, y su commit se cuenta como el del contrato y los
+    del PASO 1.
+  - La frase del «único commit» pasa a «Es el último commit de la rama. Antes de él, el cierre puede
+    haber añadido otros…» (D4a).
+  - El registro gana dos viñetas: las filas de HOLDOUT de la rama por fecha, sin copiarlas, con el
+    comando `-U0`, y las decisiones de la orden (D4b).
+  - La puerta de `git log --oneline main..trabajo/<rama>` dice qué entra en el número esperado (D4a).
+  - El párrafo que habla del mensaje final del cierre gana su contenido: sha, tag, run y
+    `conclusion`, las ramas que quedan en local y en `origin`, el tamaño de `PROJECT_STATE.md` y el
+    número de viñetas de DEUDA.md (D4c).
+- `docs/runbooks/CONTRATO-DE-RAMA.md` (D4a, decisión 2 de la sesión): el contrato sale en el
+  `chore(cierre)`, y el PASO 1 va antes, con el contrato en la rama.
+- `.claude/skills/cerrar-rama/SKILL.md` (D4):
+  - D4e en «Cuando se ejecuta».
+  - Entradas gana «La orden de cierre, TAL CUAL» y el número de commits cuenta el PASO 1 (D4a).
+  - Herramientas nombra la hoja de ruta (D4d).
+  - Un párrafo «Antes, el PASO 1 de la orden» encabeza el recorrido sin renumerar los pasos, y la
+    puerta de entrada pide la orden copiada (D4a).
+  - El registro del paso 3, como el de RITUAL (D4b).
+  - Artefacto nombra la hoja y DEUDA.md y el mensaje final entero (D4c, D4d).
+  - Verificación gana la cuenta de los commits que entraron con el merge (D4a).
+- `.claude/skills/entregar-rama/SKILL.md` (D5):
+  - Límites: las horas con `date`; de HOLDOUT, solo la fila propia, con el comando `-U0` y qué
+    trae la cabecera del trozo; y el comando, entero y con `-U0`, para un subagente.
+  - El paso 4: la sección «Negativas de la guardia», escrita en el momento; y lo preparado para la
+    orden va al PASO 1 o al `chore(cierre)`.
+  - El paso 6: `state check` antes del `make check` si el commit añade o quita tests.
+  - El paso 8: el comando `-U0` va en el alcance del revisor.
+- `.claude/agents/revisor.md` (D5): en el punto 3 del eje (a), solo las filas de la rama, con el
+  comando `-U0` o por número de línea; en el punto 9, el ensayo sobre copias sueltas se busca
+  también en el diff (`git diff --name-status main...HEAD` y `git status --short`).
+- `docs/state/DEUDA.md` (D9): sale la línea 108 («Ni la skill entregar-rama ni el agente revisor…»)
+  y entra en `docs/state/HISTORIA.md`, al final, bajo «# Technical Debt PAGADA · sale de
+  docs/state/DEUDA.md en trabajo/cierre-escrito (2026-12-09)», con su texto literal, su condición
+  (a) y su evidencia. «Restos de la mudanza…» y la de A-56 no se tocan.
+
 ## Negativas de la guardia (declaradas en el momento)
 
 1. 12:46, al comprobar la base: `grep … && git rev-parse … && wc -c … && grep -c … && grep -c … &&
@@ -340,6 +403,10 @@ decía «`git add` seguido de `uv run` … se niegan», que era más de lo medid
    Se partió como propone la guardia: los recuentos en una llamada y `date` en otra.
 2. 13:14, tras las ediciones reversibles de la 16: `git status --short; echo …; date '+%H:%M'` lo
    negó: «ejecutar `date`: antes, en el mismo comando, va `git status --short`». Igual: dos llamadas.
+3. 13:53, al medir los precedentes del PASO 1: `for t in F40f F40g F40h F40i F40j; do :; done;
+   git tag -l "stable/F40[f-j]*"` lo negó: «ejecutar `for t`: el bucle `for` fija `t`, que no esta
+   en la lista (`NOMBRES_DE_ENTORNO`)». El bucle, vacío, se coló por error delante del comando; se
+   rehízo sin él (`git tag -l` solo), y cada `git log` de los precedentes fue en su llamada.
 
 Y una del clasificador de Claude Code, no de la guardia: a las 12:48, un `git grep -n -F "| Fecha |"`
 sobre `tests`, `scripts`, `docs/runbooks` y `.claude/skills` para hallar las columnas de la tabla de

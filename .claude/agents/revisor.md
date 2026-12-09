@@ -64,6 +64,12 @@ Recorre, en este orden, y anota lo que compruebas aunque salga bien:
    transcripcion, hay una fila de ese DIA en `docs/validation/HOLDOUT-EXPOSICIONES.md`. Un
    fotograma se abrio por un instante LOCALIZADO antes (ADR-0038), no por muestreo. Ningun
    agregado de un mes con dias reservados. La cruda de una sesion en cuarentena no se cita.
+   De `docs/validation/HOLDOUT-EXPOSICIONES.md` miras SOLO las filas de la rama, con
+   `git diff -U0 main -- docs/validation/HOLDOUT-EXPOSICIONES.md` o por numero de linea: nunca un
+   Read del fichero, un `grep` que imprima filas ni un `git diff` sin `-U0`, porque las filas
+   ajenas pueden llevar fechas o cifras de dias reservados (una deuda abierta de
+   `docs/state/DEUDA.md`; la regla, D5 de `trabajo/cierre-escrito`). La cabecera de cada trozo de
+   ese diff trae, como contexto, una linea de prosa del fichero, nunca una fila.
 4. **Los regimenes de cambio.** `git diff --name-status main...HEAD` sobre `knowledge/evidence/`,
    `knowledge/feedback/`, `data/manifests/`, `knowledge/corpus/transcripciones/` y
    `knowledge/corpus/fotogramas/`: solo `A`. `knowledge/corpus/libros.yaml`: solo lineas anadidas.
@@ -93,8 +99,11 @@ Recorre, en este orden, y anota lo que compruebas aunque salga bien:
    (`src/botsito/spec/modelo.py`).
 9. **Lo demas de `CLAUDE.md`.** Las cifras van en el registro de parametros, no en la forma
    ejecutable; el informe de la rama existe y acaba en su estado; ningun ensayo de un script que
-   escribe se hizo sobre copias sueltas (si el informe lo cuenta); nada afirma mas de lo que su
-   cita sostiene (comprueba al menos tres citas del informe contra su fuente).
+   escribe se hizo sobre copias sueltas: lo buscas en lo que el informe cuenta Y en el diff
+   (`git diff --name-status main...HEAD` y `git status --short`: una copia, un fichero con sufijo de
+   copia o un guion anadido que escribe en el repo, sin un clon de `git worktree add` declarado en
+   el informe, es un hallazgo); nada afirma mas de lo que su cita sostiene (comprueba al menos
+   tres citas del informe contra su fuente).
 10. **La afirmacion de cada item de evidencia nuevo.** En cada item que la rama ANADE a
    `knowledge/evidence/` (`git diff --name-status main...HEAD -- knowledge/evidence/`, las `A`),
    lee su `cita_literal` y su `afirmacion` con Read: la afirmacion no dice nada que su cita no
