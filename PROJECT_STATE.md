@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/puerta-antes-de-f26
+main
 
 ## Current Feature
-trabajo/puerta-antes-de-f26, EN CURSO: la puerta del holdout sin sus tres huecos. Encargo docs/encargos/trabajo-puerta-antes-de-f26.md; informe docs/validation/PUERTA-ANTES-DE-F26.md.
+Ninguna abierta: trabajo/puerta-antes-de-f26 cerrada en main (stable/F40i-puerta-antes-de-f26). Lo siguiente, en la Next Action.
 
 ## Stable Main State
-9ebdc0fa · merge de `trabajo/grabador-sin-bucle` (tag `stable/F40h-grabador-sin-bucle`), sobre `stable/F40g-kappa-una-particion` (9180f393). Informe docs/validation/GRABADOR-SIN-BUCLE.md; el registro del cierre, al final de HISTORIA.
+1f5bf75f · merge de `trabajo/puerta-antes-de-f26` (tag `stable/F40i-puerta-antes-de-f26`), sobre `stable/F40h-grabador-sin-bucle` (9ebdc0fa). Informe docs/validation/PUERTA-ANTES-DE-F26.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-9ebdc0fa · merge trabajo/grabador-sin-bucle: GrabarTicksFTMO 1.1, sin el bucle que llenó el disco el 2026-12-07, y el lector que suma los ticks tarde de la 1.0 y la 1.1 · tag stable/F40h-grabador-sin-bucle
+1f5bf75f · merge trabajo/puerta-antes-de-f26: gastar_pregunta decide con el lector de la puerta, kappa comprueba antes de gastar y leer_fichero niega lo desconocido · tag stable/F40i-puerta-antes-de-f26
 
 ## Tests Currently Passing
 2416 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
