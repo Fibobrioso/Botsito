@@ -931,6 +931,14 @@ porta código de Python se prueba contra los mismos casos que sus tests.
 - **Hecho cuando:** las tres formas admitidas por la guardia con su test que las rompe a propósito (o descartadas por escrito), un camino de `main` que transcribe un audio suelto con cuarentena, y el README precisado.
 - **Estado:** el modo de audio suelto, HECHO (`scripts/transcribir_sesion.py --suelto`, `trabajo/respuestas-trader-2026-12-01`); quedan las tres guardias (`ffprobe` sobre un `.ogg`, el guion de recuento ciego y el `mv` de las capturas), el README de feedback y una cuarta guardia (la D de la PARADA de RESPUESTAS-TRADER-2026-12-01.md, decidida por Aleks): `pdftotext` sobre un PDF que no es código.
 
+### G.10 · La deuda técnica en su fichero
+- **Refs:** —
+- **Qué es:** la deuda técnica abierta sale de PROJECT_STATE.md a docs/state/DEUDA.md, byte a byte, con sus guardias (tests/unit/test_deuda.py y las rutas de test_project_state_rutas.py), y el cierre, las skills y el auditor dicen dónde vive y cuándo se edita (decisión de Aleks del 2026-12-08, docs/state/README.md).
+- **Depende de:** nada.
+- **Quién:** la sesión, con el encargo del consultor.
+- **Hecho cuando:** PROJECT_STATE.md lleva solo el puntero; DEUDA.md tiene su forma y sus rutas vigiladas; RITUAL, cerrar-rama, entregar-rama, README y CLAUDE.md dicen lo mismo, y fase-cero y el auditor buscan en DEUDA.md.
+- **Estado:** HECHA (`trabajo/deuda-a-su-fichero`, `stable/F40j-deuda-a-su-fichero`; DEUDA-A-SU-FICHERO.md).
+
 ## Carril: material reservado que no se toca
 
 - Febrero de 2026 (heredado 6): no se toca ni se descarga.

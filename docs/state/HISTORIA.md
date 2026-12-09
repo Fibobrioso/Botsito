@@ -27023,3 +27023,125 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 103 (2026-12-08).
+
+# Registro de cierre · `trabajo/deuda-a-su-fichero` (2026-12-09)
+
+- **La orden.** Orden de cierre de Aleks del 2026-12-09, tras la revisión del consultor, pasada por
+  su auditor independiente, sobre `0951d537` en `fix/deuda-a-su-fichero`. Su cabecera dice 11:45 de
+  Lima; se recibió hacia las 10:40 del reloj local. Se copió tal cual al final del encargo en el
+  PASO 1 (`b3ea85fa`), y la revisión del consultor entró en el informe. Aleks tecleó después
+  `/cerrar-rama trabajo/deuda-a-su-fichero stable/F40j-deuda-a-su-fichero`. La sesión arrancó con la
+  rama puesta y siguió el RITUAL.md y la skill `cerrar-rama` de la rama, que ya nombran
+  `docs/state/DEUDA.md`.
+  - La rama tenía 6 commits sobre `main` (`7b407bb7`) al terminar el PASO 1; con este, 7, los que la
+    orden espera.
+  - El cierre cae el mismo día que la fila de HOLDOUT del 2026-12-09 de la rama, así que no hace
+    falta otra.
+- **El tag.** `stable/F40j-deuda-a-su-fichero`, comprobado inexistente en local y en origin en el
+  PASO 1, y otra vez antes del tag. El merge es
+  `git rev-parse "stable/F40j-deuda-a-su-fichero^{commit}"`, y su sha queda en `Last Stable Commit`.
+- **Lo hecho** (Carril: guardias y deuda; DEUDA-A-SU-FICHERO.md): la deuda técnica sale de
+  `PROJECT_STATE.md` a `docs/state/DEUDA.md`, con sus guardias, por la decisión de Aleks del
+  2026-12-08, y el cierre y las skills dicen dónde vive.
+  - **La fase 0** (`8a05e674`). La 0.0: 12 afirmaciones, 0 FALSAS y 3 con MATIZ. La 0.1, lo que fijan
+    `test_skills`, `test_revisor` y `test_push_atomico`; la 0.2, el inventario. El auditor del
+    encargo revisó 29 afirmaciones: 24 correctas, 0 incorrectas y 5 con matiz. Sin PARADA, por las
+    condiciones del encargo.
+  - **F1** (`a682456a`, D1, D2, D5 y D6). Las 83 viñetas pasan byte a byte (sha256 `5836e695…f7efa`
+    en los dos lados) a `docs/state/DEUDA.md`, con su cabecera. En `PROJECT_STATE.md` queda el
+    encabezado con una línea que apunta allí: de 24.355 a 10.184 bytes. Entran
+    `tests/unit/test_deuda.py` (nuevo) y las rutas de DEUDA.md en
+    `tests/unit/test_project_state_rutas.py`, con sus casos rotos a propósito, y el motivo nuevo de
+    la exención de `tests/contract/test_documentos_vivos.py`. El README de `docs/state` lleva la
+    decisión de Aleks tal cual, y CLAUDE.md, su punto nuevo. Comparado con `main` en un clon de `D:`.
+  - **F2** (`2ecfd473`, D3, D4, D7 y D8). RITUAL, `cerrar-rama` y `entregar-rama` dicen dónde y
+    cuándo se edita la deuda. `fase-cero` gana el paso de las deudas que toca la rama; el auditor
+    busca en DEUDA.md; `abrir-rama` y CONTRATO-DE-RAMA llevan la nota de la ruta. La hoja nombra
+    DEUDA.md en R5.6, R6a.4 y R6a.6, y en el Refs de A.4. Las menciones que no se persiguen,
+    listadas.
+  - **La entrega** (`0951d537`): la CI, el revisor y lo hecho con sus hallazgos, y la fila del
+    2026-12-09.
+  - **El PASO 1** (`b3ea85fa`): la orden copiada, la fila del diagnóstico sin rama del consultor, la
+    revisión del consultor en el informe y el blame de la pregunta de A-56.
+  - **Tests:** 2424 funciones (2416 en `main`). El último `make check` de la rama antes de este commit
+    dio 4246 passed y 6 xfailed.
+- **CI** (de Linux, por `fix/deuda-a-su-fichero`). En los dos runs el único fallo es el aceptado
+  (`test_state_check_ok_on_real_repo`, por el nombre `fix/`):
+  - run 48233760433 sobre `2ecfd473`: «1 failed, 4148 passed, 103 skipped»;
+  - run 48239430757 sobre `0951d537`: «1 failed, 4148 passed, 103 skipped».
+
+  Dispensa de la orden (PASO 1.5), con sus palabras: «no hace falta otro push a fix/, porque desde
+  aquí solo cambian documentos y una línea de DEUDA.md que el consultor ya pasó por los dos tests;
+  la CI de main tras el push atómico es la puerta». Ni el PASO 1 ni este `chore(cierre)` fueron a
+  `fix/`.
+- **Revisor.** Una pasada sobre `2ecfd473` (`.claude/agents/revisor.md`, `model: opus`), con el
+  alcance del encargo. Su informe va pegado al final del informe, con lo hecho por hallazgo.
+  - Eje (a): 0 bloquea, 1 importa y 4 menor. Eje (b): 0 bloquea, 1 importa y 4 menor.
+  - a1 y b1, las filas ajenas de HOLDOUT, declaradas.
+  - Los ocho menores, corregidos en `0951d537` sin segunda pasada.
+- **Las desviaciones** (informe, «Desviaciones»):
+  1. un `grep` de la sesión imprimió tres filas ajenas de HOLDOUT-EXPOSICIONES;
+  2. CLAUDE.md se adelantó un commit a `fase-cero`;
+  3. D3 trae más pasajes que los que enumeraba el encargo (los del auditor);
+  4. cambió el motivo de la exención de «## Technical Debt», no la exención;
+  5. la comparación con `main` se hizo antes del commit de F1, sobre el clon del ensayo;
+  6. dos renumeraciones;
+  7. el `git diff` sin `-U0` que la sesión dio al revisor le imprimió otras tres filas ajenas.
+- **La revisión del consultor** (en la orden, tal cual en el encargo y en el informe):
+  - **C1** (importa; error del consultor; el revisor no lo vio). D3 nombraba RITUAL, `cerrar-rama` y
+    `entregar-rama` en bloque, sin los pasajes de lo que admite el `chore(cierre)`; los encontró el
+    auditor del encargo. Lección: cuando un encargo cambia una regla del cierre, se buscan con grep
+    TODAS las listas de «qué admite el commit» antes de escribir la decisión.
+  - **C2** (menor; error del consultor; el revisor no lo vio). D1 decía que la exención no cambia y
+    D5 pedía cambiar su motivo. Bien resuelto.
+  - **C3** (importa; de la sesión; el revisor lo vio, a1 y b1). Las dos impresiones de filas ajenas.
+    No queman: son filas del día de ramas del 6 al 8 de diciembre, que el consultor identificó con
+    `git blame` sin leer su texto.
+  - **C4** (menor; de la sesión). Los ocho menores, sin segunda pasada. Aceptado.
+  - **C5** (menor; guardia; el revisor no lo vio). El hook de arranque leyó el título «¿PARADA?» como
+    una PARADA sin respuesta. Va a la rama de guardias.
+  - **C6** (importa; error del consultor, fuera de la rama). El diagnóstico sin rama del 2026-12-09
+    llevaba en dos listas de lectura `knowledge/cases/meses_reservados.yaml` y
+    `knowledge/spec/ambiguedades.yaml`. Lección: de esos dos ficheros se dan claves y tramos, nunca
+    el fichero entero ni un grep con contexto.
+  - **Contradicción del informe.** La fase 0 y la desviación 3 no listan los mismos pasajes de D3. No
+    se corrige: queda dicho.
+- **Las decisiones de la orden.**
+  1. La Next Action no cambia. `PROJECT_STATE.md` no entra en este commit, así que no hay bloque
+     «Next Action HECHA».
+  2. La hoja gana G.10 justo tras G.9, con «Estado: HECHA», tal como la proponía el informe. Nada más
+     de la hoja.
+  3. Entran tres líneas al final de `docs/state/DEUDA.md`, las de la orden, en su orden: los restos de
+     la mudanza; el comando para ver las filas propias de HOLDOUT; y el agregado de la pregunta de
+     A-56. Es el primer uso de la regla nueva. No sale ninguna, así que no hay bloque «Technical Debt
+     PAGADA». DEUDA.md queda con 86 viñetas; `test_deuda.py` y `test_project_state_rutas.py` pasan
+     con ellas.
+  4. La clase «Technical Debt REESCRITA» sigue siendo una excepción declarada.
+  5. A.4 no se toca.
+  6. Las tres filas de HOLDOUT de la rama se quedan con «No».
+- **El blame de la pregunta de A-56** (PASO 1), sin imprimir su contenido. Las líneas 1966-1973 de
+  `knowledge/spec/ambiguedades.yaml` las escribió un solo commit, `10a39223` (2026-10-11), de
+  `trabajo/activar-sesion-04` (merge `cbe8e096`, `stable/F37m-activar-sesion-04`).
+- **El uso del plan.** No medido.
+- **PROJECT_STATE.md.** 10.184 bytes en la rama, por debajo de 25.000; este commit no lo toca. Nada a
+  Completed Features ni a Change Log.
+- **Commits de la rama** (7):
+  - `f924b585` la apertura: encargo, contrato, Archivo 104, el informe con la base y la fila de
+    HOLDOUT del 2026-12-08;
+  - `8a05e674` la fase 0;
+  - `a682456a` F1, la mudanza y sus guardias;
+  - `2ecfd473` F2, el cierre, las skills y la hoja;
+  - `0951d537` la entrega: la CI, el revisor y sus hallazgos, y la fila del 2026-12-09;
+  - `b3ea85fa` el PASO 1 de la orden de cierre;
+  - y este, `chore(cierre)`: sale el contrato y entran este registro, la fila de
+    ERRORES-RECURRENTES, G.10 y las tres líneas de DEUDA.md.
+- **Las filas de HOLDOUT-EXPOSICIONES de la rama.** Tres, las tres con «No» (decisión 6):
+  - la del 2026-12-08 (`f924b585`);
+  - la del 2026-12-09 (`0951d537`);
+  - la del diagnóstico sin rama del consultor (`b3ea85fa`), con la fecha de hoy y el nombre de la
+    rama.
+
+  Las dos primeras dicen lo que leen los `make check` de la rama (el M1 de marzo y de junio para
+  calentar) y cubren también los del cierre.
+- **ERRORES-RECURRENTES.** Su tabla tiene cuatro columnas y ninguna de notas, así que C4 y C6 van en
+  la cuarta, la de «Que se le escapo», bajo «Notas».
