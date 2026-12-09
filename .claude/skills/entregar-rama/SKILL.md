@@ -25,7 +25,17 @@ de Linux») y `.claude/agents/revisor.md`; aqui solo el orden y las puertas. La 
 - Ningun commit sin sello; nunca `--no-verify`; nada se reescribe para que una guardia no lo vea.
 - **Una desviacion no declarada es un defecto**, aunque el resultado sea mejor: todo lo hecho de
   otra forma o de mas se declara en el informe con su porque.
-- El informe no afirma nada que no muestre (`fichero:linea`, comando y salida, o hash).
+- El informe no afirma nada que no muestre (`fichero:linea`, comando y salida, o hash). Sus horas
+  salen de `date`, en su propia llamada, no de memoria ni estimadas.
+- **De `docs/validation/HOLDOUT-EXPOSICIONES.md` solo se mira la fila propia**: con
+  `git diff -U0 main -- docs/validation/HOLDOUT-EXPOSICIONES.md`, que ensena solo lo que la rama
+  anade (y, en la cabecera de cada trozo, como contexto, la ultima linea anterior que empieza por
+  letra, que es de prosa: nunca una fila, que empieza por `|`), o por su numero de linea. Nunca un
+  Read del fichero, un `grep` que imprima filas ni un `git diff` sin `-U0`, cuyo contexto por
+  defecto imprime filas ajenas: en `trabajo/deuda-a-su-fichero` se imprimieron asi dos veces, una
+  con un `grep` y otra con el `git diff` sin `-U0` que se le dio al revisor
+  (`docs/validation/DEUDA-A-SU-FICHERO.md`, desviaciones 1 y 7). El comando que se le pasa a un
+  subagente va entero y con `-U0` (D5 de `trabajo/cierre-escrito`).
 - Una rama `trabajo/<x>` se empuja como `fix/<x>`, SIN tocar la local, con la forma exacta de
   `RITUAL.md`. Una `feature/*` ya dispara la CI con su nombre.
 - **Si el clasificador niega un push**, se da a Aleks el comando exacto para lanzarlo con «!» desde
@@ -62,11 +72,13 @@ de GitHub con el sha escrito tal cual), Read, Edit para el informe, y el subagen
    de `main` (skill `comparar-con-main`) y pasando con el de la rama; comando y salida al informe.
 4. **Informe completo**: fase 0, PARADAS y respuestas tal cual, lo hecho por fase, desviaciones,
    exposiciones declaradas (o «ninguna»), regresion con hashes si la hubo, y `## Estado` sin
-   «EN CURSO». Y, preparadas para el commit del contrato del cierre (`RITUAL.md`, puntos 3 a 5),
-   las lineas de la Next Action que salen, entran o cambian, las entradas de
-   `docs/plan/HOJA-DE-RUTA.md` que cambian (p. ej. la de la rama, HECHA) y las lineas de
-   `docs/state/DEUDA.md` que la orden de cierre tendria que sacar o meter: antes de la orden no se
-   tocan, y despues van al `chore(cierre)`, que tambien es un commit de la rama.
+   «EN CURSO». Las negativas de la guardia van en una seccion propia, «Negativas de la guardia»,
+   escrita en el momento y no al final: cada una con su hora (`date`), el comando negado, lo que
+   dijo la guardia y lo que se hizo. Y, preparadas para el commit del contrato del cierre
+   (`RITUAL.md`, puntos 3 a 5), las lineas de la Next Action que salen, entran o cambian, las
+   entradas de `docs/plan/HOJA-DE-RUTA.md` que cambian (p. ej. la de la rama, HECHA) y las lineas
+   de `docs/state/DEUDA.md` que la orden de cierre tendria que sacar o meter: antes de la orden no
+   se tocan, y despues van al `chore(cierre)`, que tambien es un commit de la rama.
    La deuda que la propia rama paga o anota es otra cosa: se edita en `docs/state/DEUDA.md` en el
    commit que la paga o la anota (con la ruta en el contrato), y NUNCA en el commit de estado de
    `main` (`state check`, regla 5; `docs/state/README.md`).
@@ -74,8 +86,10 @@ de GitHub con el sha escrito tal cual), Read, Edit para el informe, y el subagen
    `tests/unit/test_project_state.py`, y el saldo de bytes de la rama o el tope que fije el
    encargo, si fija alguno.
 6. **Sello y commit**: `git add` de los ficheros nombrados, `uv run botsito knowledge validate` si
-   se toco `knowledge/`, `make check > make-check.log 2>&1`, esperar, leer el log (exit 0, ningun
-   `failed`, la linea `SELLO`), commit. Si este `make check` empieza en un dia sin la fila de
+   se toco `knowledge/`, `uv run botsito state check` si el commit anade o quita funciones de test
+   (el recuento de «Tests Currently Passing» de `PROJECT_STATE.md` falla al FINAL de `make check`),
+   `make check > make-check.log 2>&1`, esperar, leer el log (exit 0, ningun `failed`, la linea
+   `SELLO`), commit. Si este `make check` empieza en un dia sin la fila de
    `docs/validation/HOLDOUT-EXPOSICIONES.md` de la rama (al volver aqui desde los pasos 7 u 8, o
    pasada la medianoche), la fila se escribe y se estadia ANTES: en `trabajo/*`, G2 no sella sin ella.
 7. **CI de Linux, si toca la plataforma** (`RITUAL.md`): `git push origin trabajo/<x>:refs/heads/fix/<x>`,
@@ -89,7 +103,8 @@ de GitHub con el sha escrito tal cual), Read, Edit para el informe, y el subagen
    el nombre `fix/`. Cualquier otro se arregla en la rama y se vuelve al paso 6. Un run cancelado
    por tiempo no es resultado: `gh run rerun <run>`. El run que cuenta es el del ULTIMO commit.
 8. **Revisor**, con el informe ya terminado: lanzar el subagente `revisor` con la rama y el alcance
-   del encargo. Pegar su informe al final del de la rama TAL CUAL, salvo lo que cite de un tramo no
+   del encargo, y con el comando para ver las filas de la rama en HOLDOUT-EXPOSICIONES escrito
+   entero y con `-U0` (Limites). Pegar su informe al final del de la rama TAL CUAL, salvo lo que cite de un tramo no
    citable, que se retira diciendo cuantas retiradas. Cada hallazgo **bloquea** o **importa** se
    arregla o se contesta en «Lo que se hizo con los hallazgos del revisor», uno por uno; si se
    arreglo algo, se vuelve al paso 6 (y al 7 si toca la plataforma).

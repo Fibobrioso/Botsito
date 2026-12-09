@@ -263,6 +263,25 @@ fuentes documentales).
 - **`make check` con la salida a un FICHERO, nunca a `/dev/null`:** `lint-imports` falla al escribir
   ahi y `make` sale con 2 aunque todo este verde. Guardia: la de Claude Code bloquea `make check` sin
   fichero de salida.
+- **Delante de una ejecucion, en el mismo comando, solo va preparacion; y detras, en su misma
+  tuberia, solo filtros.** Son ejecuciones, para la guardia, entre otras, un guion, codigo en
+  linea, un heredoc, `make`, `pytest`, `botsito` o lo que lanza `find -exec` o un alias de git (su
+  cabecera), y tambien `date`; la lista no es cerrada (un bucle `for` que fija una variable fuera
+  de `NOMBRES_DE_ENTORNO` se niega, y un subcomando de git fuera de la lista cerrada de la guardia
+  se niega aunque solo lea: `git check-attr`, solo o detras de `git status`), y no todo `uv run`
+  lo es (`git add` seguido de `uv run ruff check` paso). Delante caben solo `cd` con un argumento
+  (no `-`), asignaciones con valor literal, `export NOMBRE=valor` literal y
+  `set -e`/`-u`/`-o pipefail`, sin ninguna redireccion; y una asignacion cuyo nombre no esta en
+  `NOMBRES_DE_ENTORNO` se niega igual (`PYTHONUTF8=1` pasa, `A=1` no). Detras, en la misma
+  tuberia, `head`, `tail`, `grep`, `wc`, `sort`, `uniq` o `cut` sin redirigir (`| tee` se niega).
+  Por eso `git add` seguido de `uv run botsito state check` o de `make check`, o `wc` seguido de
+  `date`, se niegan, y cada uno va en su llamada. Detras de una ejecucion, fuera de la tuberia,
+  puede ir lo que no ejecuta (`uv run botsito state check` seguido de `git add` paso), pero no otra
+  ejecucion: esa la tiene a ella delante (`uv run botsito state check`, `git add` y `make check`
+  encadenados se niegan por el `make check`). `git status`, `git log` y `wc -c` encadenados pasan.
+  En PowerShell, ninguna ejecucion. Guardia: la de Claude Code (cabecera de
+  `.claude/hooks/guardia.py`, familia 3; `_es_preparacion` y `_exigir_lo_de_antes`), medida el
+  2026-12-09 (`docs/validation/CIERRE-ESCRITO.md`, «Negativas de la guardia»).
 - El `## Estado` de un ADR empieza por `ACTIVE` o `SUPERSEDED`, sin punto: se lee con `split()[0]`.
   Guardia: `tests/unit/test_adr.py`.
 - **Si una ejecucion larga en segundo plano muere con «system running low on memory», no es un fallo

@@ -21,6 +21,9 @@ Si esta skill y el runbook discrepan, gana el runbook y se dice en el informe.
   cargarla (medido el 2026-10-01, primer cierre). Si el texto es una orden de cierre de Aleks, la
   sesion lee este fichero y lo sigue igual, y lo dice.
 - Una tarea autonoma o nocturna NUNCA cierra: deja la rama sellada y espera.
+- **Si la rama cambia `docs/runbooks/RITUAL.md` o esta skill, se siguen los de la rama, no los de
+  `main`**: se leen con la rama puesta, antes del `git checkout main`, y se siguen hasta el final
+  (`RITUAL.md`, «La orden de cierre, como llega»).
 - Si la rama esta en WAITING_FOR_USER_VALIDATION o el informe no dice «lista para revisión», se
   pregunta antes de seguir.
 
@@ -31,7 +34,8 @@ Si esta skill y el runbook discrepan, gana el runbook y se dice en el informe.
 | Rama (`trabajo/<x>` o `feature/<x>`) | el argumento, o `git branch --show-current` | se pregunta |
 | Tag `stable/<...>` | el argumento o la orden | se propone siguiendo el ultimo `git tag -l "stable/*" --sort=-creatordate` y se CONFIRMA antes del merge |
 | Mensaje del merge, una linea | el argumento o el informe de la rama | se propone y se confirma |
-| Numero de commits esperado | `git log --oneline main..<rama>` ANTES de empezar, mas el del contrato, mas el de la fila de HOLDOUT del dia si hizo falta (paso 3) | — |
+| La orden de cierre, TAL CUAL | la conversacion, de Aleks | sin ella no se cierra |
+| Numero de commits esperado | `git log --oneline main..<rama>` ANTES de empezar el recorrido (cuenta ya los del PASO 1 de la orden, si lo trajo), mas el de la fila de HOLDOUT del dia si hizo falta y el del contrato (paso 3) | — |
 | Si la rama se empujo como `fix/<x>` | el informe de la rama, o `git ls-remote --heads origin fix/<x>` | — |
 | Commits de la rama y runs de su CI, para el registro de HISTORIA | `git log --oneline main..<rama>`; `gh run list --branch fix/<x>` y el §de la CI del informe | — |
 | Hallazgos del revisor, para ERRORES-RECURRENTES | el informe de la rama (el revisor pegado) | — |
@@ -54,13 +58,23 @@ Si esta skill y el runbook discrepan, gana el runbook y se dice en el informe.
 
 Bash (git, `make`, `uv run botsito state check`, `curl` contra la API de GitHub o `gh run`), Read
 para el log de `make check`, Edit para `PROJECT_STATE.md` y, en la rama, para
-`docs/state/HISTORIA.md`, `docs/runbooks/ERRORES-RECURRENTES.md` y, si la orden lo manda,
-`docs/state/DEUDA.md` (paso 3). Nada mas.
+`docs/state/HISTORIA.md`, `docs/runbooks/ERRORES-RECURRENTES.md`, `docs/plan/HOJA-DE-RUTA.md` y,
+si la orden lo manda, `docs/state/DEUDA.md` (paso 3). Nada mas.
 
 ## El recorrido
 
+**Antes, el PASO 1 de la orden, si lo trae** (`RITUAL.md`, «La orden de cierre, como llega»): uno o
+mas commits de la rama, sellados, ANTES del `/cerrar-rama`, que copian la orden TAL CUAL al final
+del encargo y en el informe y hacen en la rama lo que la orden mande (uno puede ir adelantado,
+pedido por un añadido del consultor antes de la orden: F40h, en `RITUAL.md`). Con el contrato todavia en la
+rama: lo que tocan cabe en sus `rutas_permitidas`, o la orden amplia el contrato en ese mismo
+commit; y llevan la fila de HOLDOUT del dia si ese dia la rama todavia no la tiene (G2), o la suya
+propia si declaran una exposicion nueva aunque ya haya otra ese dia (`RITUAL.md`). Lo de abajo
+es el PASO 2.
+
 1. **Puerta de entrada**: rama correcta, `git status --short` vacio, informe de la rama con su
-   estado y el informe del revisor pegado.
+   estado y el informe del revisor pegado, y, si la orden trajo PASO 1, la orden copiada tal cual
+   al final del encargo y en el informe (la copia el PASO 1).
 2. `RITUAL.md`, «Antes del merge: la CI de Linux, si la rama toca la plataforma». Si toca hooks,
    rutas, el sistema de archivos o scripts que dependan de la plataforma y la CI de `fix/<rama>`
    no esta ya en verde, se empuja y se espera ANTES de seguir.
@@ -72,7 +86,10 @@ para el log de `make check`, Edit para `PROJECT_STATE.md` y, en la rama, para
    commit, SIEMPRE, aunque la orden de cierre no lo repita** (el mismo apartado del runbook; en
    `main` ya no se puede):
    - el registro del cierre al final de `docs/state/HISTORIA.md`, con
-     `stable/<tag>^{commit}`, los commits de la rama y los runs de la CI;
+     `stable/<tag>^{commit}`, los commits de la rama (los del PASO 1 incluidos), los runs de la
+     CI, las filas de `docs/validation/HOLDOUT-EXPOSICIONES.md` de la rama por su fecha y sin
+     copiarlas (`git diff -U0 main -- docs/validation/HOLDOUT-EXPOSICIONES.md` las ensena sin las
+     ajenas), y las decisiones de la orden, si trae alguna;
    - la fila de la rama en la tabla de `docs/runbooks/ERRORES-RECURRENTES.md`, con los hallazgos
      del revisor y los del consultor. Si la orden no trae los del consultor, se preguntan antes de
      este commit;
@@ -117,15 +134,22 @@ dice, se pregunta a Aleks.
 ## Artefacto
 
 `main` con el merge, el tag y el commit de estado en `origin`, la CI en verde y la rama borrada; y,
-dentro del merge, el registro del cierre en `docs/state/HISTORIA.md` y la fila de la rama en
-`docs/runbooks/ERRORES-RECURRENTES.md`. Se termina diciendo el sha final de `main`, el tag, el run
-de la CI y su `conclusion`.
+dentro del merge, el registro del cierre en `docs/state/HISTORIA.md`, la fila de la rama en
+`docs/runbooks/ERRORES-RECURRENTES.md` y, si la orden los cambia, `docs/plan/HOJA-DE-RUTA.md` y
+`docs/state/DEUDA.md`. Se termina diciendo, en el mensaje final: el sha final de `main`, el tag, el
+run de la CI de `main` y su `conclusion`; las ramas que quedan en local y en `origin`
+(`git branch --list` y `git ls-remote --heads origin`); el tamaño de `PROJECT_STATE.md`
+(`wc -c`); el numero de viñetas de `docs/state/DEUDA.md` (`grep -c '^- '`); y lo demas que pida la
+orden (`RITUAL.md`, el parrafo del mensaje final).
 
 ## Verificacion
 
 - `git log --oneline -3 main` = commit de estado, merge, ultimo commit de la rama, que es el
   `chore(cierre)` con el contrato fuera, el registro de HISTORIA y la fila de ERRORES-RECURRENTES
   (y la Next Action, la hoja de ruta y `docs/state/DEUDA.md`, si la orden las cambia).
+- Los commits de la rama que entraron con el merge son los de Entradas, en numero (los del PASO 1,
+  el de la fila si hizo falta y el `chore(cierre)` incluidos):
+  `git log --oneline "stable/<tag>^{commit}^1..stable/<tag>^{commit}^2"`.
 - `git show --stat HEAD` (el commit de estado) = solo `PROJECT_STATE.md`, y su diff no toca
   Change Log ni Completed Features.
 - `git rev-parse <tag>^{commit}` = el merge, y `Last Stable Commit` de `PROJECT_STATE.md` empieza

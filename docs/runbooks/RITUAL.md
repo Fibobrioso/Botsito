@@ -89,6 +89,37 @@ no está.
 Así se ejecutó el cierre de `trabajo/mayo-dev-ingerido` el 2026-09-22, en este orden. Una línea `!`
 por paso, mirando la salida de cada una.
 
+### La orden de cierre, como llega: el PASO 1 (desde el 2026-12-09)
+
+La orden de cierre la escribe el consultor y la da Aleks tras revisar la rama. Puede traer un
+**PASO 1**: uno o más commits de la rama, sellados, ANTES del `/cerrar-rama`, que copian la orden
+TAL CUAL al final del encargo (`docs/encargos/<rama con - en lugar de />.md`) y en el informe de la
+rama, y hacen en la rama lo que la orden mande. Así se hizo de F40f a F40j: un commit en F40f
+(96c6203c), F40g (34dc03e7), F40i (a7856359) y F40j (b3ea85fa), y dos en F40h. Allí el primero,
+fc15008c, fue un PASO 1 **adelantado**: lo pidió un añadido del consultor ANTES de la orden, el
+añadido se copió tal cual como se copia una orden, y la rama siguió esperando la orden; el
+segundo, a4cf7d1d (el «1b»), llegó con la orden ya dada y la copió. Lo de este runbook a partir de
+aquí es el PASO 2, el del `/cerrar-rama` (skill `cerrar-rama`). Decisión del consultor, D4 de
+`trabajo/cierre-escrito`.
+
+- El PASO 1 se hace con el contrato todavía en la rama: lo que toca tiene que caber en sus
+  `rutas_permitidas`, o la orden amplía el contrato en ese mismo commit (lo hizo F40g).
+- Corre en `trabajo/<rama>`, así que su `make check` pide la fila de HOLDOUT del día (G2): si ese
+  día la rama todavía no tiene fila, el PASO 1 la lleva; si ya la tiene, G2 no pide otra (F40i y el
+  «1b» de F40h no tocaron HOLDOUT). Pero si el PASO 1 declara una exposición nueva, lleva su
+  propia fila aunque la rama ya tenga otra ese día, porque toda exposición se declara el mismo día
+  (F40f declaró la exposición del auditor independiente del consultor, F40g añadió «la cuarta
+  fila del dia» y F40j la del diagnóstico). Si el PASO 1 se hace el mismo día que el cierre, la fila del cierre ya está en la rama y
+  el commit propio de la fila (apartado «Antes del merge: la fila de HOLDOUT del día») no hace falta.
+- Sus commits se cuentan en la puerta de `git log --oneline main..trabajo/<rama>`, como el de la
+  fila y el del contrato, y entran en el registro del cierre, como todos los de la rama.
+
+**Si la rama que se cierra cambia este runbook o la skill `cerrar-rama`, la sesión que cierra lee
+los de la rama, no los de `main`**: los lee con la rama puesta, antes del `git checkout main`, y los
+sigue hasta el final, aunque en `main` digan otra cosa (precedente: el cierre de
+`trabajo/deuda-a-su-fichero`, `docs/validation/DEUDA-A-SU-FICHERO.md`, «Para la orden de cierre»,
+punto 1).
+
 ### Antes del merge: la CI de Linux, si la rama toca la plataforma (desde el 2026-10-01)
 
 **Toda rama que toque hooks (`scripts/git-hooks/`, `.claude/hooks/`), rutas, el sistema de archivos
@@ -121,7 +152,8 @@ del cierre no está ya en la rama, va ANTES, en un commit propio de la rama, sel
 mensaje `docs(<rama>): la fila de HOLDOUT del <día>, antes de los make check del cierre`
 (respuesta del consultor a la PARADA final de `trabajo/guardias-holdout`, punto 1; así lo hizo
 `trabajo/sesion-07` en `f663aa2`). La fila dice qué leerán los `make check` del cierre: el M1 de
-marzo y de junio para calentar, como todos. Si la fila del día ya está, este commit no hace falta.
+marzo y de junio para calentar, como todos. Si la fila del día ya está (la puede haber traído el
+PASO 1 de la orden, apartado «La orden de cierre, como llega»), este commit no hace falta.
 
 ```
 git branch --show-current
@@ -137,14 +169,15 @@ fecha de hoy y el `SELLO`. El contrato sigue en la rama en este commit, así que
 caber en él: si `rutas_permitidas` no nombra `docs/validation/HOLDOUT-EXPOSICIONES.md`, el
 `make check` sale en rojo por `CONTRATO:` y la ruta se añade al contrato en este mismo commit
 (`docs/runbooks/CONTRATO-DE-RAMA.md`, «La plantilla»). Este commit se cuenta en la puerta de
-`git log --oneline main..trabajo/<rama>`, como el del contrato.
+`git log --oneline main..trabajo/<rama>`, como el del contrato y los del PASO 1.
 
 ### Antes del merge: el contrato sale de la rama (desde el 2026-10-01)
 
 Si la rama tiene `contrato.yaml` (`docs/runbooks/CONTRATO-DE-RAMA.md`), sale de ella ANTES del
 merge, en la propia rama y con su sello, porque en `main` no se exige y la rama siguiente lo
-heredaría. Es el único commit que el cierre añade a la rama, salvo el de la fila del día del
-apartado anterior cuando hace falta, y los dos se cuentan en la puerta de
+heredaría. Es el último commit de la rama. Antes de él, el cierre puede haber añadido otros: los del
+PASO 1 de la orden (apartado «La orden de cierre, como llega») y el de la fila del día del apartado
+anterior cuando hace falta; todos se cuentan en la puerta de
 `git log --oneline main..trabajo/<rama>`.
 
 **TODO cierre lleva, en ESTE MISMO commit, dos cosas más. Son OBLIGATORIAS aunque la orden de cierre
@@ -158,7 +191,10 @@ la orden las pedía). Van aquí porque en `main`, tras el tag, solo puede cambia
      existe, y el literal queda después en `Last Stable Commit`;
    - los commits de la rama, con su sha corto y de qué trata cada uno, más este;
    - los runs de la CI, con el commit de cada uno y su resultado (los de la CI de Linux por
-     `fix/<rama>`, si la rama se empujó así; si no hubo ninguno, se dice).
+     `fix/<rama>`, si la rama se empujó así; si no hubo ninguno, se dice);
+   - las filas de `docs/validation/HOLDOUT-EXPOSICIONES.md` de la rama, por su fecha y cuántas, sin
+     copiarlas (se ven sin las ajenas con `git diff -U0 main -- docs/validation/HOLDOUT-EXPOSICIONES.md`);
+   - las decisiones de la orden de cierre, si trae alguna (D4 de `trabajo/cierre-escrito`).
 2. **La fila de la rama en la tabla de `docs/runbooks/ERRORES-RECURRENTES.md`** («La tabla»), con
    las cuatro columnas: los hallazgos del revisor (cuántos de cada gravedad, dónde están en el
    informe y qué se hizo con ellos), los del consultor, y lo que se le escapó al revisor o lo que hay
@@ -222,7 +258,9 @@ git status --short
 git log --oneline main..trabajo/<rama>
 ```
 → **Puerta:** salen **los commits de la rama, en el número esperado** (el informe o la sesión lo
-dice antes), y ninguno más.
+dice antes), y ninguno más. El número esperado son los que daba este mismo comando antes de
+empezar el `/cerrar-rama` (los del PASO 1 de la orden incluidos, si lo trajo), más el de la fila
+del día si hizo falta y el `chore(cierre)` (skill `cerrar-rama`, Entradas).
 
 ```
 git merge --no-ff trabajo/<rama> -m "merge: <qué entra, en una línea>"
@@ -395,7 +433,12 @@ Aleks con «!». La CI que cuenta sigue siendo la del commit de estado (`HEAD`),
 del intento relanzado. Qué run se canceló o se relanzó, a qué minuto y por qué se dice en el informe
 de la rama si era el de `fix/<rama>`, y en el mensaje final del cierre si era el de `main`: el registro
 del cierre ya entró con el merge, y tras el tag en `main` solo puede cambiar `PROJECT_STATE.md`
-(«Antes del merge: el contrato sale de la rama»).
+(«Antes del merge: el contrato sale de la rama»). Ese mensaje final dice, además del sha final de
+`main`, el tag, el run de la CI de `main` y su `conclusion`: las ramas que quedan en local y en
+`origin` (`git branch --list` y `git ls-remote --heads origin`, tras el borrado de abajo), el
+tamaño de `PROJECT_STATE.md` (`wc -c`) y el número de viñetas de `docs/state/DEUDA.md`
+(`grep -c '^- '`); y lo demás que pida la orden (D4 de `trabajo/cierre-escrito`; skill
+`cerrar-rama`, Artefacto).
 
 ```
 git branch -d trabajo/<rama>

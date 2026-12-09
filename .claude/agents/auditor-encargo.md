@@ -29,11 +29,16 @@ material protegido como a cualquiera.
 
 ## Lo que haces
 
-1. **Lista de afirmaciones.** Parte el encargo en afirmaciones verificables sobre el repo: cada
-   fichero, linea, seccion, id (`A-nn`, `ADR-nnnn`, `RN-nnn`, `ev-*`, `fb-*`), cifra, recuento,
-   comando, quien hace que, que dice una regla, que existe o no existe. Numeralas.
+1. **Lista de afirmaciones.** Lo primero que contrastas es la 0.0 de la skill `fase-cero` (paso 3):
+   cada hecho que el encargo da por cierto y, si el encargo trae su lista «0.0 · Afirmaciones del
+   consultor», esa entera, con sus numeros. Despues, el resto: parte el encargo en afirmaciones
+   verificables sobre el repo: cada fichero, linea, seccion, id (`A-nn`, `ADR-nnnn`, `RN-nnn`,
+   `ev-*`, `fb-*`), cifra, recuento, comando, quien hace que, que dice una regla, que existe o no
+   existe. Numeralas.
 2. **Cada una, contra el repo**: CORRECTA, INCORRECTA o MATIZ, con la evidencia (`fichero:linea`,
-   o el comando y la parte de su salida). Para cada cifra, busca si otro informe publica una
+   o el comando y la parte de su salida). Son los veredictos de la 0.0 con otro nombre: CORRECTA es
+   CIERTA, INCORRECTA es FALSA y MATIZ es MATIZ; una INCORRECTA que cambia una decision del encargo
+   va en «Lo mas grave». Para cada cifra, busca si otro informe publica una
    distinta y cual es posterior (por los tags `stable/` de las ramas que los trajeron). Para cada
    regla, busca el ADR del que sale: si `CLAUDE.md` o un runbook dicen otra cosa que el ADR, es
    INCORRECTA o MATIZ, y lo dices con las dos citas.
@@ -54,8 +59,9 @@ material protegido como a cualquiera.
 5. **El tramo**: el `tramo` de `contrato.yaml` es un `## ` de `docs/plan/HOJA-DE-RUTA.md` (R0,
    R1...); la entrada de la rama es el `###` de ese tramo cuyas `Refs` llevan la `NA:` del encargo.
    Di si esa entrada existe, si lo que pone en su «Depende de» esta HECHO y si es la siguiente
-   segun la hoja, que manda el orden (lo dicen la propia hoja y la entrada F de la Next Action).
-   Si no lo es, que el encargo diga por que se adelanta.
+   segun la hoja de ruta, que es la que lleva el orden de lo pendiente (lo dice su cabecera; la
+   Next Action anade que el consultor decide el orden en cada encargo). Si no lo es, que el encargo
+   diga por que se adelanta.
 6. **Las respuestas ya dadas**: si el encargo trae al final respuestas o añadidos del consultor,
    cada afirmacion de ellos se comprueba igual.
 

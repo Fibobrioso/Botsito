@@ -939,6 +939,14 @@ porta código de Python se prueba contra los mismos casos que sus tests.
 - **Hecho cuando:** PROJECT_STATE.md lleva solo el puntero; DEUDA.md tiene su forma y sus rutas vigiladas; RITUAL, cerrar-rama, entregar-rama, README y CLAUDE.md dicen lo mismo, y fase-cero y el auditor buscan en DEUDA.md.
 - **Estado:** HECHA (`trabajo/deuda-a-su-fichero`, `stable/F40j-deuda-a-su-fichero`; DEUDA-A-SU-FICHERO.md).
 
+### G.11 · El cierre escrito
+- **Refs:** —
+- **Qué es:** lo que los cierres de F40f a F40j hacían sin que estuviera escrito, y la fase 0 que no para: fase-cero da título a la fase 0 que no para y escribe la 0.0; RITUAL y cerrar-rama escriben el PASO 1 de la orden de cierre, el registro y el mensaje final; entregar-rama y el revisor miran de HOLDOUT-EXPOSICIONES solo la fila propia (git diff -U0); CLAUDE.md dice qué puede ir delante de una ejecución; el README de docs/state recoge REESCRITA (encargo de trabajo/cierre-escrito, D1 a D9).
+- **Depende de:** nada.
+- **Quién:** la sesión, con el encargo del consultor.
+- **Hecho cuando:** RITUAL, cerrar-rama y entregar-rama dicen lo mismo del PASO 1, las cuentas y el mensaje final; una fase 0 que no para no dispara el hook; la deuda de las filas de HOLDOUT sale de DEUDA.md.
+- **Estado:** HECHA (`trabajo/cierre-escrito`, `stable/F40k-cierre-escrito`; CIERRE-ESCRITO.md).
+
 ## Carril: material reservado que no se toca
 
 - Febrero de 2026 (heredado 6): no se toca ni se descarga.

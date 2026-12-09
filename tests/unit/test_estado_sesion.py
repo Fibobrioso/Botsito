@@ -125,6 +125,23 @@ def test_parada_sin_respuesta_espera(e: ModuleType, tmp_path: Path) -> None:
     assert not [x for x in salida if "ESPERANDO" in x or "AVISO" in x], salida
 
 
+def test_la_fase_0_que_no_para_no_espera(e: ModuleType, tmp_path: Path) -> None:
+    """Regresion (D1 y D2 de trabajo/cierre-escrito): el hook no cambia, y la skill fase-cero da
+    a la fase 0 que no para un titulo con «parada» en minusculas, que el hook no casa."""
+    repo = _repo(tmp_path)
+    _informe(repo, "## 0. Fase 0\n\n## Decisiones de la sesión (sin parada)\n\n0. algo\n")
+    salida = e.estado(repo)
+    assert not [x for x in salida if "ESPERANDO" in x or "AVISO" in x], salida
+
+
+def test_la_palabra_en_mayusculas_en_un_titulo_si_espera(e: ModuleType, tmp_path: Path) -> None:
+    """Regresion (D1 de trabajo/cierre-escrito): por eso la skill prohibe la palabra en mayusculas
+    en las cabeceras de una fase 0 que no para; el hook la lee como una PARADA sin respuesta."""
+    repo = _repo(tmp_path)
+    _informe(repo, "## 0. Fase 0\n\n## Decisiones (sin PARADA)\n\n0. algo\n")
+    assert "ESPERANDO al consultor: la ultima PARADA no tiene respuesta" in e.estado(repo)
+
+
 def test_respuesta_copiada_solo_al_encargo(e: ModuleType, tmp_path: Path) -> None:
     repo = _repo(tmp_path)
     _informe(repo, "## 1. Lo que necesito que decidas\n\n0. algo\n")
