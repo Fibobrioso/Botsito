@@ -120,3 +120,80 @@ Dado por Aleks (consultor) el 2026-12-08, en un solo mensaje. Copiado tal cual.
 > Estadiar → make check a fichero → leer el log → commit. Nunca --no-verify. Una guardia no se rodea. Nada escribe mientras corre make check. Un guion que escriba en el repo se ensaya antes en un clon de git worktree, aunque sea corto.
 >
 > Termina con: «Rama lista para revisión, NO cerrada.»
+
+## Orden de cierre (2026-12-09)
+
+Pegada por Aleks en un solo mensaje, recibida a las 10:40 (reloj local). Copiada tal cual.
+
+> Modelo: Opus 5.5 · Esfuerzo: medio
+>
+> ORDEN DE CIERRE de Aleks para trabajo/deuda-a-su-fichero, tras la revisión del consultor (2026-12-09, 11:45 de Lima), pasada por su auditor independiente. Tag: stable/F40j-deuda-a-su-fichero. Esta orden NO cierra por sí sola: haces el PASO 1, me lo dices, y el cierre empieza cuando Aleks escriba /cerrar-rama solo en una línea.
+>
+> VEREDICTO DEL CONSULTOR
+> Revisado 0951d537 en fix/deuda-a-su-fichero contra main 7b407bb7. La mudanza es byte a byte (83 viñetas, el mismo sha256 5836e695…f7efa en la sección de main y en DEUDA.md, medido por el consultor y por su auditor). Ninguna guardia se debilita: test_project_state.py solo gana un comentario, la exención de test_documentos_vivos.py cambia de motivo y no de alcance, y test_deuda.py y test_project_state_rutas.py son altas con sus casos rotos a propósito. RITUAL, cerrar-rama, entregar-rama, README y CLAUDE.md dicen lo mismo sobre dónde y cuándo se edita la deuda. La rama se cierra.
+>
+> ANTES DE EMPEZAR (si algo no cuadra, PARADA y me lo dices)
+> - La rama puesta es trabajo/deuda-a-su-fichero, no main, y de ella lees docs/runbooks/RITUAL.md y la skill cerrar-rama: los de main todavía no nombran docs/state/DEUDA.md.
+> - git status --short vacío; git rev-parse HEAD empieza por 0951d537; git rev-parse main origin/main da 7b407bb7 las dos veces; git log --oneline main..HEAD da 5 commits.
+> - El tag stable/F40j-deuda-a-su-fichero no existe ni en local ni en origin.
+> - Mira la fecha del reloj local. La rama ya tiene fila de HOLDOUT del 2026-12-09. Si el chore(cierre) cae en otro día, la fila de ese día va antes, en su commit propio, como manda RITUAL («Antes del merge: la fila de HOLDOUT del día»). En ese fichero, siempre por número de línea o con git diff -U0, sin imprimir filas ajenas.
+>
+> PASO 1 · Commit previo en la rama, sellado
+> 1. Copia esta orden TAL CUAL al final de docs/encargos/trabajo-deuda-a-su-fichero.md, bajo «## Orden de cierre (2026-12-09)».
+> 2. Una fila NUEVA en docs/validation/HOLDOUT-EXPOSICIONES.md, con la fecha de hoy y el nombre de esta rama, por el diagnóstico sin rama del consultor de esta madrugada (C:\Users\USER\Desktop\diagnosticos\NOCHE-2026-12-09\RESUMEN.md, sección «Exposición, por partes», que es tu única fuente: no abras los ficheros que nombra). La fila dice, sin copiar ninguna fecha ni cifra: qué fichero y sección vio cada subagente y a qué hora; que el diagnóstico no abrió rama, no commiteó y no usa nada de lo visto; y el juicio del consultor, que es este:
+>    - las fechas de meses_reservados.yaml (campo motivo), ENTRADA-MARZO.md, REJILLA-H4.md, DEMO-FTMO.md y PREREGISTRO.md son fechas de calendario o de proceso en documentos commiteados, sin etiqueta ni resultado: no queman;
+>    - las cifras de meses de desarrollo ya están publicadas y declaradas por sus ADR: no son holdout;
+>    - el agregado de la pregunta de A-56 en knowledge/spec/ambiguedades.yaml lo vio el autor del terreno 7; el consultor no lo ha leído ni ha comprobado su origen; no se usa; no quema ninguna partición, con la reserva de que su origen queda por comprobar (decisión 3, tercera línea);
+>    - el consultor cruzó por recuento, sin abrirlas, las fechas de octubre y noviembre que quedaron en la carpeta de salida contra las de CLAUDE.md, PROJECT_STATE.md, la hoja de ruta, RITUAL, ERRORES-RECURRENTES, el README de docs/state y las fechas de commit de main: no queda ninguna sin explicar.
+>    Columna de quema: No. Quién: subagentes de una sesión de Claude Code, por encargo del consultor.
+>    Además, para el informe y sin imprimir el contenido: git blame -s -L 1966,1973 main -- knowledge/spec/ambiguedades.yaml | cut -c1-9 | sort -u, y de cada sha, git log -1 --format='%h %ad %s' --date=short. Solo eso: qué commit y qué rama escribieron esas líneas.
+> 3. En docs/validation/DEUDA-A-SU-FICHERO.md:
+>    a) en «La CI de Linux», el run del último commit. Aleks informa del 48239430757; compruébalo con gh (que es de 0951d537, su conclusión, y que el único test que falla es tests/unit/test_cli.py::test_state_check_ok_on_real_repo) y escribe lo que midas. Si falla otro test, PARADA.
+>    b) antes de «## Estado», una sección «## Revisión del consultor y orden de cierre (2026-12-09)» con el veredicto, los hallazgos C1 a C6, las decisiones 1 a 6 y lo que dio el blame del punto 2.
+>    c) «## Estado» conserva su frase y gana una: «Rama lista para revisión, NO cerrada. Revisada por el consultor; orden de cierre recibida el 2026-12-09.»
+> 4. git add de los tres ficheros → make check > make-check.log 2>&1 → lee el log (exit 0, ningún failed, la línea SELLO) → commit: docs(deuda-a-su-fichero): la revisión del consultor, la fila del diagnóstico y la orden de cierre.
+> 5. Dispensa de esta orden, que el registro del cierre dirá con esas palabras: no hace falta otro push a fix/, porque desde aquí solo cambian documentos y una línea de DEUDA.md que el consultor ya pasó por los dos tests; la CI de main tras el push atómico es la puerta.
+> 6. Dime: «PASO 1 terminado», el sha, el recuento de make check, el run de la CI comprobado y lo que dio el blame. Y espera.
+>
+> HALLAZGOS DEL CONSULTOR (van al informe, al registro y a la fila de ERRORES-RECURRENTES)
+> C1 · importa · error del consultor; el revisor no lo vio. D3 del encargo nombraba RITUAL, cerrar-rama y entregar-rama en bloque, sin enumerar los pasajes que dicen qué admite el chore(cierre); los encontró el auditor del encargo en la fase 0 (informe, «El encargo frente al repo», punto 4, y desviación 3). Lección para el consultor: cuando un encargo cambia una regla del cierre, se buscan con grep TODAS las listas de «qué admite el commit» en RITUAL y en cerrar-rama antes de escribir la decisión.
+> C2 · menor · error del consultor; el revisor no lo vio. D1 decía que la exención de «## Technical Debt» «no cambia» y D5 pedía cambiar su motivo (desviación 4). Bien resuelto: sigue la exención, cambia el texto.
+> C3 · importa · de la sesión; el revisor lo vio (a1, b1). Dos veces se imprimieron filas ajenas de HOLDOUT-EXPOSICIONES.md: un grep de la sesión (líneas 269, 291 y 292 de main) y un git diff sin -U0 dado al revisor (290 a 292). Juicio del consultor: NO queman. Son filas del día de ramas del 6 al 8 de diciembre (trabajo/preparacion-julio-2024, trabajo/grabador-sin-bucle dos veces y la apertura de trabajo/puerta-antes-de-f26), identificadas con git blame por su commit, sin leer su texto. Las dos filas de la rama se quedan como están, con «No».
+> C4 · menor · de la sesión. Los ocho menores del revisor se corrigieron en 0951d537 sin segunda pasada. Aceptado: el consultor leyó ese diff. Dos son de redacción y el de entregar-rama quita una contradicción con RITUAL (b4) sin crear regla nueva.
+> C5 · menor · guardia; el revisor no lo vio. El hook de arranque leyó el título «¿PARADA?» como una PARADA sin respuesta. Va a la rama de guardias.
+> C6 · importa · error del consultor, fuera de la rama. En el diagnóstico sin rama del 2026-12-09, dos listas de lectura del consultor incluían knowledge/cases/meses_reservados.yaml (su campo motivo lleva fechas de meses reservados) y knowledge/spec/ambiguedades.yaml (la pregunta de A-56). Lección para el consultor: de esos dos ficheros se dan claves y tramos, nunca el fichero entero, y nunca un grep con contexto.
+> Informe que se contradice: la fase 0 y la desviación 3 no listan los mismos pasajes de D3 (paso 3 frente a paso 5 de cerrar-rama; entregar-rama solo en una). No se corrige ahora; queda dicho aquí.
+> Recuento de la 0.0 para la serie: 12 afirmaciones, 0 FALSAS, 3 con MATIZ.
+>
+> DECISIONES DEL CONSULTOR
+> 1. Next Action: no cambia. PROJECT_STATE.md no entra en el chore(cierre).
+> 2. Hoja de ruta: entra G.10 tal como la propones en «Para la orden de cierre», 2, justo después de G.9, con su «Estado: HECHA». Nada más de la hoja. En este cierre, Edit de docs/plan/HOJA-DE-RUTA.md por esta orden, aunque Herramientas de cerrar-rama no lo nombre.
+> 3. Deuda (primer uso de la regla nueva): entran TRES líneas al final de docs/state/DEUDA.md, exactamente estas y en este orden:
+> - Restos de la mudanza de la deuda (DEUDA-A-SU-FICHERO.md, «Las menciones que no se persiguen», «Lo que no se pudo medir o decidir» y «Para la orden de cierre» 6): Herramientas y Artefacto de la skill cerrar-rama no nombran la hoja de ruta; docs/state/README.md no recoge el encabezado «Technical Debt REESCRITA» que HISTORIA ya usa; siguen las remisiones viejas a «PROJECT_STATE.md, Technical Debt» que el informe lista; y el agente auditor-encargo toma el orden de «la entrada F de la Next Action», que hoy trata de otra cosa. Dueño: la próxima rama de guardias.
+> - Ni la skill entregar-rama ni el agente revisor llevan escrito el comando para ver las filas propias de HOLDOUT-EXPOSICIONES (git diff -U0, o el número de línea), y en trabajo/deuda-a-su-fichero se imprimieron filas ajenas dos veces (DEUDA-A-SU-FICHERO.md, desviaciones 1 y 7). Dueño: la próxima rama de guardias.
+> - La pregunta de A-56 en knowledge/spec/ambiguedades.yaml lleva, según el diagnóstico sin rama del 2026-12-09 (terreno 7), un agregado por mes sobre un rango que incluye un mes con días reservados; el consultor no lo ha leído ni comprobado, y lo ve cualquiera que lea la spec. Falta saber de dónde sale, si su rama lo declaró y si tiene que salir del texto (docs/runbooks/AMBIGUEDADES.md). Dueño: la próxima rama que toque ambiguedades.yaml, por encargo del consultor.
+>    Ninguna deuda sale.
+> 4. La clase «Technical Debt REESCRITA» sigue siendo una excepción declarada, no una regla, hasta la rama de guardias.
+> 5. A.4 (el rango de vídeos de la copia de seguridad) no se toca: depende de un dato que solo tiene Aleks, y el consultor se lo pregunta.
+> 6. Las tres filas de HOLDOUT de la rama (8 y 9 de diciembre y la del diagnóstico) se quedan con «No».
+>
+> PASO 2 · El cierre (solo tras el /cerrar-rama de Aleks), siguiendo RITUAL.md de la rama
+> chore(cierre): sale el contrato y entra el registro en HISTORIA, con:
+> - git rm contrato.yaml;
+> - docs/state/HISTORIA.md: el registro del cierre al final, con la forma del de trabajo/puerta-antes-de-f26 (la orden, el tag con stable/F40j-deuda-a-su-fichero^{commit}, lo hecho por fase con sus sha, la CI de Linux con sus dos runs y la dispensa del PASO 1.5, el revisor, las desviaciones, C1 a C6 y las decisiones 1 a 6);
+> - docs/runbooks/ERRORES-RECURRENTES.md: la fila de la rama, rellenada como dice «Como se rellena» (con el modelo del revisor, leído de su fichero): el revisor, 0 bloquea, 2 importa, 8 menor; lo que no vio y vio el consultor: C1, C2 y C5; C3 lo vio el revisor; C4 y C6 van en la columna de notas; las lecciones de C1, C3 y C6;
+> - docs/plan/HOJA-DE-RUTA.md: G.10 (decisión 2);
+> - docs/state/DEUDA.md: las tres líneas de la decisión 3.
+> Puerta: git status --short da D contrato.yaml y M en HISTORIA, ERRORES-RECURRENTES, HOJA-DE-RUTA y DEUDA.md, las cinco en la primera columna, y nada más; make check sella. Si test_deuda.py o test_project_state_rutas.py fallan por las líneas nuevas, PARADA con el mensaje del test: no las reescribas por tu cuenta.
+> git log --oneline main..trabajo/deuda-a-su-fichero tiene que dar 7 commits (los 5 de hoy, el PASO 1 y el chore(cierre)); 8 si hizo falta el commit de la fila de otro día.
+>
+> Merge --no-ff con este mensaje:
+> merge trabajo/deuda-a-su-fichero: la deuda técnica sale de PROJECT_STATE.md a docs/state/DEUDA.md, con sus guardias, y el cierre y las skills dicen dónde vive
+> Tag anotado stable/F40j-deuda-a-su-fichero con este mensaje:
+> F40j · la deuda técnica, en su fichero
+>
+> Commit de estado en main: SOLO la cabecera de PROJECT_STATE.md (Current Branch main; Current Feature; Stable Main State con el merge, el tag, «sobre stable/F40i-puerta-antes-de-f26 (1f5bf75f)» y el informe; Last Stable Commit). Ni la Next Action, ni Tests Currently Passing (ya dice 2424), ni Change Log, ni Completed Features, ni docs/state/DEUDA.md. Mensaje: docs(state): trabajo/deuda-a-su-fichero, cerrada en main (stable/F40j-deuda-a-su-fichero).
+> make check sellado, push atómico de main y el tag en un solo comando (Aleks elige «1. Yes»), CI de main en verde, y solo entonces se borran la rama local y fix/deuda-a-su-fichero en origin.
+>
+> INFORME FINAL
+> sha de main y del merge; el tag y a qué commit apunta; run de la CI de main y su conclusión; ramas que quedan en local y en origin; tamaño de PROJECT_STATE.md en bytes; número de viñetas de docs/state/DEUDA.md (tienen que ser 86); y una línea sobre cómo fue el primer cierre con la regla nueva: qué paso de RITUAL o de cerrar-rama no casó con lo que hubo que hacer, si alguno.
