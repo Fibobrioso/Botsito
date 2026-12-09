@@ -11,11 +11,15 @@ esa guardia, y lo que solo se usa en algunas tareas vive en `docs/runbooks/` con
 
 1. `PROJECT_STATE.md`: el presente, y manda sobre cualquier otro documento. La historia vive en
    `docs/state/HISTORIA.md`: se lee solo si la tarea la necesita.
-2. `docs/plan/features/<Current Feature>.md`, si hay funcionalidad abierta.
-3. `docs/HANDOFF.md`: un archivo congelado de las primeras semanas (hasta el 2026-09-21), que ya no
+2. `docs/state/DEUDA.md`: la deuda tecnica abierta, una linea por deuda (desde el 2026-12-08; antes
+   era una seccion de `PROJECT_STATE.md`, que hoy solo apunta aqui). No se lee entera al empezar:
+   antes de tocar una pieza -un fichero, un comando, una regla- se buscan ahi las deudas que la
+   nombran, y la fase 0 las lista (skill `fase-cero`).
+3. `docs/plan/features/<Current Feature>.md`, si hay funcionalidad abierta.
+4. `docs/HANDOFF.md`: un archivo congelado de las primeras semanas (hasta el 2026-09-21), que ya no
    se actualiza; se lee solo si la tarea necesita ese contexto, y si contradice a
    `PROJECT_STATE.md`, manda `PROJECT_STATE.md`.
-4. `make check > make-check.log 2>&1`.
+5. `make check > make-check.log 2>&1`.
 
 Si `Current Feature` esta en WAITING_FOR_USER_VALIDATION, se pregunta antes de avanzar.
 
@@ -90,11 +94,19 @@ commit.** Si quedan cambios sin estadiar o ficheros sin seguir, `make check` lo 
 - `docs/validation/` → un informe CERRADO en `main` se corrige con un RECUADRO DE CORRECCION al
   principio (o junto al pasaje que corrige), con fecha y rama, y el cuerpo queda intacto (practica de
   `F14A-INGESTA.md` y ADR-0037 §7, escrita como regla el 2026-09-22). Nada lo comprueba
-  mecanicamente todavia (Technical Debt).
+  mecanicamente todavia (es deuda abierta, en `docs/state/DEUDA.md`).
 - `PROJECT_STATE.md` → solo el PRESENTE: lo que deja de ser verdad se SUSTITUYE, sin
   «Lo anterior:», porque lo de antes ya esta archivado (regla del 2026-10-01, `trabajo/dieta-y-skills`;
   el cierre lo edita asi, `RITUAL.md`). Guardia: `tests/unit/test_project_state.py` (sus secciones y
-  un tope de 25.000 bytes).
+  un tope de 25.000 bytes). Su seccion «Technical Debt» lleva solo la linea que apunta a
+  `docs/state/DEUDA.md` (desde el 2026-12-08; guardia: `tests/unit/test_deuda.py`).
+- `docs/state/DEUDA.md` → solo la deuda ABIERTA, una linea por deuda que apunta a su informe: una
+  nueva entra con su linea; una pagada, repetida, sustituida o que no es deuda SALE a
+  `docs/state/HISTORIA.md` con las condiciones (a) a (d) de `docs/state/README.md`. Se edita en la
+  rama -en el commit que paga o anota la deuda, o en el `chore(cierre)`-, NUNCA en el commit de
+  estado de `main` (`state check`, regla 5), y no se archiva con el Archivo N (regla del 2026-12-08,
+  decision de Aleks, `trabajo/deuda-a-su-fichero`). Guardias: `tests/unit/test_deuda.py` (su forma y
+  el puntero de `PROJECT_STATE.md`) y `tests/unit/test_project_state_rutas.py` (las rutas que cita).
 - `docs/state/HISTORIA.md` → SOLO SE AMPLIA: al abrir cada rama se anade al final, como `# Archivo N`,
   el `PROJECT_STATE.md` de `main` entero (`docs/state/README.md`). Guardia:
   `tests/unit/test_historia.py` contra el historial.

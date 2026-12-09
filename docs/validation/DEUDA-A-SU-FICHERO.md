@@ -200,7 +200,104 @@ puede hacer byte a byte (83 viñetas de una línea, con su sha256). Las decision
 declaradas arriba: las lecciones de ERRORES-RECURRENTES no se editan; REESCRITA y la remisión vieja
 del auditor van a la orden de cierre; los pasajes de D3 que el encargo no enumera entran en F2.
 
+## F1 · La mudanza, sus guardias y sus reglas (2026-12-08)
+
+### La mudanza (D1, D2)
+
+Un guion de la sesión, fuera del repo (en su carpeta de trabajo; recibe la raíz por argumento),
+ensayado primero en un clon `git worktree add --detach D:/wtdeuda HEAD` y después ejecutado sobre el
+repo, con la misma salida en los dos:
+
+| Medida | Valor |
+|---|---|
+| Viñetas que salen de `PROJECT_STATE.md` (en orden, cada una con su `\n`) | 83, sha256 `5836e695ed7eecdcaa09c749c4cf8086f0370afab08fadac14691d7b249f7efa` |
+| Viñetas que entran en `docs/state/DEUDA.md`, releídas del disco | 83, sha256 `5836e695ed7eecdcaa09c749c4cf8086f0370afab08fadac14691d7b249f7efa` (iguales byte a byte) |
+| Acortadas (llevan «Technical Debt ACORTADA») | 29 |
+| Línea de introducción que sale | «Una linea por deuda ABIERTA; texto entero y criterio de salida: `docs/state/README.md`.»: sigue siendo cierta y pasa, tal cual, a la cabecera de DEUDA.md |
+| Líneas en blanco descartadas entre viñetas | 1 (la que había entre la viñeta de los fotogramas de un tramo no citable y la de la ingesta) |
+| `PROJECT_STATE.md` | 24.355 → 10.184 bytes (`main`: 24.260) |
+| `docs/state/DEUDA.md` | 15.706 bytes, de ellos 1.555 de cabecera |
+
+En `PROJECT_STATE.md` queda `## Technical Debt` con una sola línea, «La deuda abierta vive en
+docs/state/DEUDA.md (una línea por deuda).», y la línea en blanco de antes de `## Reglas vivas`.
+Las secciones y su orden no cambian. La cabecera de DEUDA.md dice qué es el fichero, de dónde sale,
+su régimen (D2: entra la nueva, sale con (a) a (d) a HISTORIA, la (e) ya no para deudas nuevas, se
+edita en la rama y nunca en el commit de estado), que antes de tocar una pieza se buscan ahí sus
+deudas, sus guardias y que no es documento vivo; ninguna línea suya empieza por «- ».
+
+### Las guardias (D5)
+
+- `tests/unit/test_deuda.py` (nuevo, 6 funciones): la sección de PROJECT_STATE.md lleva
+  exactamente el puntero y ninguna viñeta; DEUDA.md existe, sin CR, acaba en salto de línea, tiene
+  cabecera y, tras ella, solo viñetas de una línea no vacías.
+- `tests/unit/test_project_state_rutas.py` (2 funciones más): las rutas que cita DEUDA.md existen,
+  con la misma expresión `_RUTA` que las de PROJECT_STATE.md. `test_las_rutas_de_project_state_existen`
+  no cambia ni una línea, y ahora exige además `docs/state/DEUDA.md`, porque el puntero la cita.
+- Los ids: `ids_citados` recorre todo `docs/` (`src/botsito/validation/ids_citados.py`,
+  `documentos`), así que DEUDA.md queda cubierta sin cambios, con el matiz de la 0.0, 4: vigila
+  `ev-*`, `fb-*` y `ADR-NNNN`, no `A-nn` ni `RN-nnn`, igual que hacía en PROJECT_STATE.md. No es
+  motivo de PARADA (no se pierde nada).
+- `tests/contract/test_documentos_vivos.py`: DEUDA.md NO entra en `VIVOS`, y lo dice un comentario
+  junto a la lista (cada deuda lleva las cifras del día en que se anotó). La exención de
+  «## Technical Debt» se queda (la sección sigue, D1) con su motivo al día: apunta a DEUDA.md.
+- `tests/unit/test_project_state.py`: solo un comentario junto a «Technical Debt» en
+  `REQUIRED_SECTIONS`. El tope de 25.000 y las secciones, iguales.
+
+Recuento: 2416 → 2424 funciones de test (`uv run botsito state check`).
+
+| Test | Qué fija | El caso que rompe |
+|---|---|---|
+| `test_deuda.py::test_project_state_solo_apunta_a_la_deuda` | la sección de PROJECT_STATE, solo con el puntero | sobre el árbol de `main`: falla (83 viñetas y la introducción); sintéticos en `test_project_state_roto_falla`: `vineta-en-project-state`, `sin-puntero`, `puntero-cambiado`, `linea-de-mas`, `sin-seccion` |
+| `test_deuda.py::test_la_deuda_vive_en_su_fichero_con_su_forma` | DEUDA.md existe y tiene su forma | sobre `main`: falla («falta docs/state/DEUDA.md», y las viñetas de PROJECT_STATE); sintéticos: `test_sin_deuda_md_falla` y, en `test_deuda_md_rota_falla`, `linea-que-no-es-vineta`, `linea-en-blanco`, `vineta-de-dos-lineas`, `vineta-vacia`, `sin-cabecera`, `sin-salto-final`, `con-cr` |
+| `test_deuda.py::test_el_arbol_bueno_pasa` | el control: un árbol sintético bien formado no da ningún problema | — |
+| `test_project_state_rutas.py::test_las_rutas_de_la_deuda_existen` | las rutas que cita DEUDA.md existen | sobre `main`: falla («falta docs/state/DEUDA.md»); sintético: `test_una_ruta_inexistente_en_la_deuda_falla` (una deuda que cita `src/botsito/no_existe.py:12` y `docs/validation/NO-EXISTE.md`: las dos salen) |
+| `test_project_state_rutas.py::test_las_rutas_de_project_state_existen` | sin cambios | — (ahora también rompe si falta DEUDA.md) |
+
+### La comparación con `main` (skill `comparar-con-main`, «Para probar un test con el código de main»)
+
+Dos clones desechables en `D:` (`git worktree add --detach D:/wtmain main` y `D:/wtdeuda HEAD`,
+este con la mudanza ensayada), con `test_deuda.py` y `test_project_state_rutas.py` de la rama
+copiados dentro, y `uv run pytest tests/unit/test_deuda.py tests/unit/test_project_state_rutas.py
+-q -p no:cacheprovider --tb=line` en cada uno:
+
+- `main`: `FF...............F.`, 3 fallan y 16 pasan. Fallan
+  `test_project_state_solo_apunta_a_la_deuda` (84 problemas: uno por cada una de las 83 viñetas y
+  otro porque la sección no es solo el puntero), `test_la_deuda_vive_en_su_fichero_con_su_forma`
+  (85: los mismos y «falta docs/state/DEUDA.md») y `test_las_rutas_de_la_deuda_existen`
+  («AssertionError: falta docs/state/DEUDA.md»). Los 16 que pasan son los sintéticos, que no
+  dependen del árbol, y la comprobación de rutas de PROJECT_STATE de siempre.
+- La rama (con los cuatro ficheros de tests del contrato que tocan esto: `test_deuda.py`,
+  `test_project_state_rutas.py`, `test_project_state.py` y `test_documentos_vivos.py`): 33 pasan.
+
+Los dos clones se borraron (`git worktree remove --force`, porque llevaban su `.venv` y los tests
+copiados sin seguir) y `git worktree prune`; `git worktree list` volvió a dar solo el repo. Ningún
+tag ni rama se creó en ellos. La primera versión de `test_las_rutas_de_la_deuda_existen` fallaba en
+`main` por un `FileNotFoundError` y no por lo que afirma: se le añadió la aserción de que el
+fichero existe antes de leerlo.
+
+### Las reglas escritas (D6, la parte de F1)
+
+- `docs/state/README.md`: la lista de ficheros de `docs/state` (entra DEUDA.md, con sus guardias);
+  «Que va en cada sitio» (PROJECT_STATE lleva el puntero; DEUDA.md, la deuda, con su forma; la regla
+  de la deuda dice cuándo se edita: en la rama, nunca en el commit de estado); «Como se archiva»
+  (DEUDA.md no se archiva); el criterio de salida, que vale igual para DEUDA.md, con sus dos
+  encabezados seguidos de «sale de docs/state/DEUDA.md»; la condición (e), que ya no se aplica a
+  deudas nuevas (las 29 se quedan como están); la decisión de Aleks del 2026-12-08 tal cual, y la
+  del 2026-10-30 debajo, como historia.
+- `CLAUDE.md`: en «Por donde se empieza», el punto 2 nuevo (la deuda en DEUDA.md y que antes de
+  tocar una pieza se buscan ahí las deudas que la nombran; los puntos 2 a 4 pasan a 3 a 5, y nada
+  los cita por número fuera de informes viejos); el régimen de `PROJECT_STATE.md` dice que su
+  «Technical Debt» solo apunta; una línea nueva en «Regímenes de cambio» para `docs/state/DEUDA.md`
+  con sus guardias; y la remisión del pasaje de `docs/validation/` nombra el fichero. Las frases que
+  fijan `test_revisor.py` y `test_sello_make_check.py` no se tocan.
+
+Comprobado antes del `make check`, con todo estadiado: `uv run botsito state check` OK; las
+comprobaciones del contrato (`test_project_state.py`, `test_project_state_rutas.py`,
+`test_deuda.py`, `test_documentos_vivos.py`, `test_hoja_de_ruta.py`) más `test_historia.py`,
+`test_ids_citados.py`, `test_tree.py`, `test_revisor.py`, `test_sello_make_check.py` y
+`test_la_lista_de_la_guardia_es_la_que_se_calcula` (DEUDA.md no entra en la lista de ficheros con
+texto oculto), en verde.
+
 ## Estado
 
-EN CURSO: fase 0 hecha, sin PARADA; siguen F1 (la mudanza, sus guardias y sus reglas) y F2 (el
-cierre, las skills y la hoja).
+EN CURSO: fase 0 y F1 hechas; sigue F2 (el cierre, las skills y la hoja).

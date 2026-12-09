@@ -53,6 +53,9 @@ VIVOS = (
     # el orden y el estado vivos del trabajo (`trabajo/hoja-de-ruta`): nombra ids, nunca recuentos
     "docs/plan/HOJA-DE-RUTA.md",
 )
+# docs/state/DEUDA.md NO es un documento vivo (rama `trabajo/deuda-a-su-fichero`, 2026-12-08): cada
+# deuda lleva las cifras del dia en que se anoto, igual que cuando era la seccion «## Technical
+# Debt» de PROJECT_STATE, que ya estaba exenta. Su forma la vigila tests/unit/test_deuda.py.
 
 # PROJECT_STATE lleva el presente y, hasta que la rama siguiente lo archive, lo cerrado desde el
 # ultimo archivo de docs/state/HISTORIA.md (rama `trabajo/dieta-y-skills`). Estas secciones son
@@ -64,7 +67,8 @@ SECCIONES_EXENTAS = {
     "## Completed Features": "archivo: lo cerrado vive en el registro de cierre de HISTORIA",
     "## Stable Main State": "describe `main`, no la rama: sus cifras son las del ultimo tag",
     "## Tests Currently Passing": "la vigila `state check`, que la compara con pytest",
-    "## Technical Debt": "describe deudas con las cifras del dia en que se anotaron",
+    # desde trabajo/deuda-a-su-fichero (2026-12-08) solo lleva el puntero (tests/unit/test_deuda.py)
+    "## Technical Debt": "apunta a docs/state/DEUDA.md, con las cifras del dia de cada deuda",
     "## Change Log": "archivo: cada entrada dice lo que era cierto ese dia; el cierre no anade",
 }
 
