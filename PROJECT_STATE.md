@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/deuda-a-su-fichero
+main
 
 ## Current Feature
-trabajo/deuda-a-su-fichero, EN CURSO: la deuda técnica sale de PROJECT_STATE.md a un fichero propio. Encargo docs/encargos/trabajo-deuda-a-su-fichero.md; informe docs/validation/DEUDA-A-SU-FICHERO.md.
+Ninguna abierta: trabajo/deuda-a-su-fichero cerrada en main (stable/F40j-deuda-a-su-fichero). Lo siguiente, en la Next Action.
 
 ## Stable Main State
-1f5bf75f · merge de `trabajo/puerta-antes-de-f26` (tag `stable/F40i-puerta-antes-de-f26`), sobre `stable/F40h-grabador-sin-bucle` (9ebdc0fa). Informe docs/validation/PUERTA-ANTES-DE-F26.md; el registro del cierre, al final de HISTORIA.
+9327f6fa · merge de `trabajo/deuda-a-su-fichero` (tag `stable/F40j-deuda-a-su-fichero`), sobre `stable/F40i-puerta-antes-de-f26` (1f5bf75f). Informe docs/validation/DEUDA-A-SU-FICHERO.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-1f5bf75f · merge trabajo/puerta-antes-de-f26: gastar_pregunta decide con el lector de la puerta, kappa comprueba antes de gastar y leer_fichero niega lo desconocido · tag stable/F40i-puerta-antes-de-f26
+9327f6fa · merge trabajo/deuda-a-su-fichero: la deuda técnica sale de PROJECT_STATE.md a docs/state/DEUDA.md, con sus guardias, y el cierre y las skills dicen dónde vive · tag stable/F40j-deuda-a-su-fichero
 
 ## Tests Currently Passing
 2424 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
