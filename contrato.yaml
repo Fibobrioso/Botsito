@@ -1,5 +1,5 @@
 rama: trabajo/cierre-escrito
-riesgo: medio  # cambia tres skills, dos agentes, RITUAL, CLAUDE.md y el README de docs/state; no toca src/, ningun hook ni el material
+riesgo: medio  # cambia cuatro skills, dos agentes, RITUAL, CONTRATO-DE-RAMA, CLAUDE.md y el README de docs/state; no toca src/, ningun hook ni el material
 artefacto: docs/validation/CIERRE-ESCRITO.md
 tramo: "Carril: guardias y deuda"
 rutas_permitidas:
@@ -12,6 +12,7 @@ rutas_permitidas:
   - docs/state/README.md
   - CLAUDE.md
   - docs/runbooks/RITUAL.md
+  - docs/runbooks/CONTRATO-DE-RAMA.md  # ampliado en la fase 0: describe cuando sale el contrato (D4a)
   - .claude/skills/fase-cero/SKILL.md
   - .claude/skills/entregar-rama/SKILL.md
   - .claude/skills/cerrar-rama/SKILL.md
