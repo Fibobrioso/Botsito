@@ -26709,3 +26709,136 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 102 (2026-12-07).
+
+# Technical Debt PAGADA · sale de PROJECT_STATE.md en trabajo/puerta-antes-de-f26 (2026-12-08)
+
+Condición (a), PAGADAS las dos (orden de cierre del consultor del 2026-12-08, PASO 2). Las paga
+trabajo/puerta-antes-de-f26 (PUERTA-ANTES-DE-F26.md). Su texto literal en «Technical Debt», cada una
+con su evidencia:
+
+- EL FALLBACK DE `leer_fichero` JUZGA UNA CARPETA DESCONOCIDA BAJO LA AUTORIZACION DE `holdout-1` (2026-09-21, rama de la puerta por pregunta). Dueño: la rama del comando de medida de F26.
+
+  (`PROJECT_STATE.md:124`.) Condición (a): `e43cdbd3` (F3, D6). `leer_fichero` niega con
+  `HoldoutCerradoError`, sin pasar por `abrir`, lo que no está dentro de una partición de
+  `CARPETAS_RESERVADAS`: una carpeta desconocida, un fichero suelto en la raíz, el `README.md` de la
+  raíz y la carpeta misma. Lo de una partición conocida va a `abrir` con su propia partición, y la
+  comprobación de retirados sigue delante. Sus tests, en `tests/unit/test_puerta_holdout.py`:
+  `test_lo_que_no_es_de_una_particion_conocida_no_lo_abre_la_autorizacion_de_holdout_1`,
+  `test_la_carpeta_del_holdout_misma_se_niega_con_el_error_de_la_puerta` y
+  `test_solo_son_libres_los_readme_de_cada_particion_y_un_retirado_sigue_negado`. Con el código de
+  `main`, los 9 casos fallan.
+
+- `gastar_pregunta` no gasta una pregunta con el estado mal espaciado, partida en dos líneas o repetida: latente (KAPPA-UNA-PARTICION.md). Dueño: la rama de F26, antes de su primera pregunta.
+
+  (`PROJECT_STATE.md:160`.) Condición (a): `461a3e4b` (F1, D2 y D3). `gastar_pregunta` decide con
+  el mismo lector que la puerta: si la pregunta no quedaría GASTADA, se niega sin escribir. Después
+  de escribir relee, y se niega sin restaurar si no la lee GASTADA. Un fallo de E/S se envuelve en
+  el mismo error. Y un id de pregunta citado más de una vez cierra la puerta. Sus tests, en
+  `tests/unit/test_puerta_holdout.py`:
+  - `test_gastar_niega_sin_escribir_una_pregunta_que_no_quedaria_gastada` (las 13 familias, en 36
+    formas por LF, CRLF y BOM: 108 casos);
+  - `test_gastar_relee_lo_escrito_y_lanza_si_no_se_lee_gastada`;
+  - `test_gastar_envuelve_un_fallo_al_escribir_en_el_error_de_la_puerta`;
+  - `test_un_id_repetido_cierra_la_puerta_aunque_la_autorizacion_sea_buena`;
+  - `test_el_id_repetido_cierra_solo_su_pregunta`.
+
+  Con el código de `main`, los 115 casos fallan. El auditor independiente del consultor lo repasó
+  con 60.000 pre-registros aleatorios: con el código de la rama, ninguno quedó leído ABIERTO sin
+  gastar; con el de `main`, más de 3.600 (decisión 1 de la orden).
+
+# Registro de cierre · `trabajo/puerta-antes-de-f26` (2026-12-08)
+
+- **La orden.** Orden de cierre del consultor del 2026-12-08, pasada por su auditor independiente.
+  Su cabecera dice 19:50 de Lima; se recibió a las 19:35 del reloj local. La dio Aleks en la
+  conversación de la sesión tras revisar `a362a74b` en `fix/puerta-antes-de-f26`. Se copió tal
+  cual al final del encargo y en el informe en el PASO 1 (`a7856359`). Aleks tecleó después
+  `/cerrar-rama trabajo/puerta-antes-de-f26`.
+  - La rama tenía 8 commits sobre `main` (`f373c298`) al terminar el PASO 1; con este, 9, los que la
+    orden espera.
+  - El cierre cae el mismo día que la fila de HOLDOUT de la rama, así que no hace falta otra.
+- **El tag.** `stable/F40i-puerta-antes-de-f26`, comprobado inexistente en local y en origin en el
+  PASO 1, y otra vez antes del tag. El merge es
+  `git rev-parse "stable/F40i-puerta-antes-de-f26^{commit}"`, y su sha queda en `Last Stable Commit`.
+- **Lo hecho** (tramo R5; PUERTA-ANTES-DE-F26.md): la puerta del holdout, sin sus tres huecos, antes
+  de la primera pregunta.
+  - **La fase 0.** La 0.0 se midió en `main`: las 11 afirmaciones, CIERTAS (4 con matiz), y la
+    0.0.2 con un guion sintético en LF, CRLF y BOM. El auditor del encargo revisó 42 afirmaciones (33
+    CIERTAS, 0 FALSAS, 8 con MATIZ y 1 sin comprobar) y 5 herencias. Sin PARADA, por las condiciones
+    del encargo.
+  - **F1** (`461a3e4b`, D2 y D3): `gastar_pregunta` decide con el lector de la puerta
+    (`_texto_como_lo_lee_la_puerta` y `preguntas_del_preregistro`), y un id repetido cierra la
+    puerta.
+  - **F2** (`c7a0b10f`, D4 y D5): kappa comprueba antes de `abrir` y de gastar todo lo que se sabe
+    sin leer ningún valor reservado. Son el nombre de las rondas, `vistos.yaml`, la abierta con los
+    mismos casos en las dos rondas y sin duplicados (contados y no nombrados), y que la parte de
+    desarrollo case. Todo error posterior a gastar dice que la pregunta YA se gastó.
+  - **F3** (`e43cdbd3`, D6 a D8): `leer_fichero` niega lo que no es de una partición conocida. Entran
+    la enmienda del 2026-12-08 de ADR-0033, el recuadro de `knowledge/cases/fidelidad/README.md`
+    (`Fuente: ADR-0033`) y cinco recuadros de corrección en KAPPA-UNA-PARTICION.md.
+  - **La comparación con `main`** (`13dcadad`, skill `comparar-con-main`, clones desechables en
+    `D:`). Los 134 casos nuevos, y solo ellos, fallan con el código de `main`, cada uno por lo que
+    afirma. Con el código de la rama pasan los 250 de los cuatro ficheros del contrato.
+  - **La entrega** (`a362a74b`): el revisor y lo hecho con sus hallazgos.
+  - **El PASO 1** (`a7856359`): la orden copiada y el uso del plan.
+  - **Tests:** 2416 funciones (2405 en `main`). El último `make check` de la rama dio 4228 passed y
+    6 xfailed.
+- **CI** (de Linux, por `fix/puerta-antes-de-f26`). En los cuatro runs el único fallo es el aceptado
+  (`test_state_check_ok_on_real_repo`, por el nombre `fix/`):
+  - run 48173661872 sobre `e43cdbd3`: «1 failed, 4130 passed, 103 skipped»;
+  - run 48181756841 sobre `13dcadad`: «1 failed, 4130 passed, 103 skipped»;
+  - run 48190390712 sobre `a362a74b`: «1 failed, 4130 passed, 103 skipped»;
+  - run 48201707389 sobre `a7856359` (el PASO 1): «1 failed, 4130 passed, 103 skipped».
+
+  Este `chore(cierre)` no va a `fix/`, porque no toca la plataforma. La CI que cuenta es la de
+  `main`.
+- **Revisor.** Una pasada sobre `13dcadad`, con la regla de la línea del caso real y el alcance del
+  encargo. Su informe va pegado en el Anexo del informe, con lo hecho por hallazgo.
+  - Eje (a): 1 bloquea, 1 importa y 3 menor. A1 (dos guiones que escribieron en el repo sin ensayo
+    en un clon), declarado y medido después en un clon de `main`. A2 (la línea de un recuadro),
+    corregido. A3 y A5, corregidos; A4, mantenido.
+  - Eje (b): sin hallazgos.
+- **La revisión del consultor.** Aprobada sobre `a362a74b`, con el PASO 1 antes del cierre.
+  - Decisión 1: el código de F1, F2 y F3 queda como está.
+  - Decisión 2: las desviaciones, aceptadas; A1 va a ERRORES-RECURRENTES con su lección.
+  - Decisión 3: quitar la pista con `incluir_holdout`, y los recuentos de etiquetas antes de negar,
+    aceptados: son existencias, no valores.
+- **El uso del plan.** Al abrir no se midió; la medida del día, a las 10:52 de Lima, dio semana 59 %,
+  sesión 22 % y Fable 63 % de su cuota. Al entregar, no medido.
+- **Next Action.** G cambia: tras «y nombra quien llama (F40g)» entra «; desde F40i, sin los tres
+  huecos de PUERTA-ANTES-DE-F26.md». No sale ninguna entrada, así que no hay bloque «Next Action
+  HECHA». La línea «No existe el comando que mida F26…» no se toca.
+- **Hoja de ruta.** R5.1 gana, tras la frase de `trabajo/kappa-una-particion`, «Sin sus tres huecos
+  (HECHO en `trabajo/puerta-antes-de-f26`: `gastar_pregunta` y el id repetido, kappa antes de
+  gastar, `leer_fichero` sin fallback).». Sin «Estado: HECHA»: sigue abierta por febrero.
+- **PROJECT_STATE, Technical Debt.** Salen las líneas de `:124` y `:160` (arriba, PAGADAS) y no
+  entra ninguna. 24.340 bytes en este commit, por debajo de 25.000. Nada a Completed Features ni a
+  Change Log.
+- **Decisión 4 de la orden.** Siguen siendo de la rama del comando de F26, y su encargo los nombra:
+  - las frases de ADR-0036 y ADR-0037 sobre el freno de kappa, que no se abrieron;
+  - la primera línea de pregunta;
+  - lo que la enmienda del 2026-12-08 de ADR-0033 declara que NO cierra: un id repetido que la
+    autorización no cita; una línea de pregunta mal escrita que se puede commitear; una etiqueta mal
+    formada de la partición abierta; el README de la raíz del holdout.
+- **Decisión 5 de la orden.** `knowledge/cases/holdout/README.md` no se leyó y no se toca.
+- **La línea del caso real.** En `main` tras este merge, el tramo de
+  `tests/unit/test_puerta_holdout.py` que trabaja sobre el repo real sigue en el 39-119, y el id del
+  caso real reservado, en la 117: la rama solo añadió tests al final del fichero. Lo midió la sesión
+  sin imprimir ninguna línea: el 1-119 y el 39-119 dan el mismo sha256 que en `main`
+  (`6ba8db16…` y `747fa6bd…` con `sed -n 'A,Bp' | sha256sum`). Nadie lo lee ni lo imprime.
+- **Commits de la rama** (9):
+  - `4ec88c09` la apertura: encargo, contrato, Archivo 103, el informe con la base y la fila de
+    HOLDOUT del día;
+  - `7220d8b3` la fase 0: la 0.0, el inventario, el auditor y el anexo de medidas;
+  - `461a3e4b` F1, `gastar_pregunta` y el id repetido;
+  - `c7a0b10f` F2, kappa antes de gastar;
+  - `e43cdbd3` F3: `leer_fichero`, la enmienda de ADR-0033 y los recuadros;
+  - `13dcadad` la comparación con `main`, el encargo punto por punto y «Para la orden de cierre»;
+  - `a362a74b` la entrega: el revisor y sus hallazgos;
+  - `a7856359` el PASO 1 de la orden de cierre;
+  - y este, `chore(cierre)`: sale el contrato y entran este registro, la Technical Debt PAGADA, la
+    fila de ERRORES-RECURRENTES, la Next Action G y R5.1.
+- **La fila de HOLDOUT-EXPOSICIONES de la rama.** Una, del 2026-12-08, que entró en `4ec88c09`
+  antes del primer `make check`. No lleva ninguna fecha de día reservado, etiqueta ni id real. Dice
+  lo que leen los `make check` de la rama, que la rama no lee material y qué se leyó: código, tests
+  sintéticos, los cuatro ficheros del diagnóstico y los tramos de ADR nombrados. Cubre también los
+  `make check` del cierre, que leen lo mismo: el M1 de marzo y de junio para calentar, por recuento.

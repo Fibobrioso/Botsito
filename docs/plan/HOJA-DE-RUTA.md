@@ -480,6 +480,8 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
   unidades; el conjunto medido por tramo; los dos días de la sesión 1 fuera; A-56 no puntúa; A-16
   ABIERTA con la regla de ADR-0092 §9). La puerta abre una sola partición por pregunta (HECHO en
   `trabajo/kappa-una-particion`: la línea de la pregunta la escribe, y quien llama la nombra).
+  Sin sus tres huecos (HECHO en `trabajo/puerta-antes-de-f26`: `gastar_pregunta` y el id
+  repetido, kappa antes de gastar, `leer_fichero` sin fallback).
   Queda: pedir febrero de 2026 con vídeo y voz.
 - **Depende de:** nada para lo que queda; F26 depende además de febrero y de R5.2.
 - **Quién:** el consultor decide; Aleks pide febrero y autoriza la apertura (ADR-0021 §3); la
