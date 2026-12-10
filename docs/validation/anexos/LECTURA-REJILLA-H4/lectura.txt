@@ -1,0 +1,46 @@
+CRITERIO: docs/plan/REJILLA-H4.yaml (pre-registrado; sha256 6a8d1115d9a023fafdbb4de7deb1b9659cb9df994ad3c1f4cffae85c2c6e600a)
+REJILLA: anclaje_h4 = 17:00 America/New_York, velas de 240 min (la agregacion del repo)
+RELOJ DEL REGISTRO, como dato y sin uso en el veredicto: servidor = UTC + 120 min + verano de America/New_York (broker_offset_base y broker_dst)
+CAPA_HASH que cuenta: 6c846ba79456a1457e2b9e3b93cf56c0df140030730617fdee29cbe1ad059fda (Generado.mqh del commit 80b6072e)
+SIMBOLO que cuenta: EURUSD
+FICHEROS: 6, validan 6
+  journal_20261206.jsonl: valida (abre una cadena nueva)
+  journal_20261207.jsonl: valida (sigue la cadena de journal_20261206.jsonl)
+  journal_20261208.jsonl: valida (sigue la cadena de journal_20261207.jsonl)
+  journal_20261209.jsonl: valida (sigue la cadena de journal_20261208.jsonl)
+  journal_20261210.jsonl: valida (sigue la cadena de journal_20261209.jsonl)
+  journal_20261211.jsonl: valida (sigue la cadena de journal_20261210.jsonl)
+LINEAS vela_h4 en los ficheros que validan: 27; cuentan 27
+APERTURAS DISTINTAS que cuentan: 26
+  2026-12-04T20:00:00 servidor -> 2026-12-04T18:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-03; inicio de su dia no
+  2026-12-07T00:00:00 servidor -> 2026-12-06T22:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-06; inicio de su dia si
+  2026-12-07T04:00:00 servidor -> 2026-12-07T02:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-06; inicio de su dia no
+  2026-12-07T08:00:00 servidor -> 2026-12-07T06:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-06; inicio de su dia no
+  2026-12-07T12:00:00 servidor -> 2026-12-07T10:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-06; inicio de su dia no
+  2026-12-07T16:00:00 servidor -> 2026-12-07T14:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-06; inicio de su dia no
+  2026-12-07T20:00:00 servidor -> 2026-12-07T18:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-06; inicio de su dia no
+  2026-12-08T00:00:00 servidor -> 2026-12-07T22:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-07; inicio de su dia si
+  2026-12-08T04:00:00 servidor -> 2026-12-08T02:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-07; inicio de su dia no
+  2026-12-08T08:00:00 servidor -> 2026-12-08T06:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-07; inicio de su dia no
+  2026-12-08T12:00:00 servidor -> 2026-12-08T10:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-07; inicio de su dia no
+  2026-12-08T16:00:00 servidor -> 2026-12-08T14:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-07; inicio de su dia no
+  2026-12-08T20:00:00 servidor -> 2026-12-08T18:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-07; inicio de su dia no
+  2026-12-09T00:00:00 servidor -> 2026-12-08T22:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-08; inicio de su dia si
+  2026-12-09T04:00:00 servidor -> 2026-12-09T02:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-08; inicio de su dia no
+  2026-12-09T08:00:00 servidor -> 2026-12-09T06:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-08; inicio de su dia no
+  2026-12-09T12:00:00 servidor -> 2026-12-09T10:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-08; inicio de su dia no
+  2026-12-09T16:00:00 servidor -> 2026-12-09T14:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-08; inicio de su dia no
+  2026-12-09T20:00:00 servidor -> 2026-12-09T18:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-08; inicio de su dia no
+  2026-12-10T00:00:00 servidor -> 2026-12-09T22:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-09; inicio de su dia si
+  2026-12-10T04:00:00 servidor -> 2026-12-10T02:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-09; inicio de su dia no
+  2026-12-10T08:00:00 servidor -> 2026-12-10T06:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-09; inicio de su dia no
+  2026-12-10T12:00:00 servidor -> 2026-12-10T10:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-09; inicio de su dia no
+  2026-12-10T16:00:00 servidor -> 2026-12-10T14:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-09; inicio de su dia no
+  2026-12-10T20:00:00 servidor -> 2026-12-10T18:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-09; inicio de su dia no
+  2026-12-11T00:00:00 servidor -> 2026-12-10T22:00:00 UTC: inicio de vela si; dia de mercado del 2026-12-10; inicio de su dia si
+RELOJ DEL REGISTRO: da el mismo instante en todas las lineas que cuentan
+QUE NO SON INICIO DE VELA: 0
+DIAS DE MERCADO distintos: 6 (minimo 5)
+INICIOS DE DIA: 5 (minimo 3)
+VEREDICTO: CASA
+LO QUE SIGUE (no lo decide el yaml): no lo decide este yaml; lo tiene escrito ADR-0027 §4 con su recuadro de ADR-0090 §2 -si no coincide, se abre una ambigüedad y el valor no se toca por su cuenta; anclaje_h4 no cambia de valor ni de estado-, y lo aplica la rama de la lectura. Este yaml no cambia ningún valor

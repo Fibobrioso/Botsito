@@ -1,0 +1,11 @@
+Copia: data/rejilla_h4/copia-20261210-1729/ (fuera de git), hecha por Aleks a las 17:29 de Lima del 2026-12-10 con MetaTrader abierto y el EA puesto.
+En la carpeta solo estan estos seis ficheros (ls -la, 2026-12-10 17:30 de Lima). Bytes de ls -la (los mismos que imprimio PowerShell), lineas de wc -l, sha256 de sha256sum.
+
+nombre                  bytes   lineas  sha256
+journal_20261206.jsonl  180180     447  ff8ad2a3e2ffcff82d39c7cb2998e2eb50b2de37fb8f23483fd8aaedb193fcf7
+journal_20261207.jsonl  428197    1062  e27c4554f714922406bc61559a1f0a458d4025c80bfe51fb940b6009e7eb9a8a
+journal_20261208.jsonl  583716    1448  612ab9bb2bdf448e4ffb3325cd1319b331e381d94e41412f68ef990ebedfd223
+journal_20261209.jsonl  583716    1448  032f7b25b30740f091846661af9153258989f4ce0eaf61db52d072c453d82ac5
+journal_20261210.jsonl  423918    1050  bc72ee3baeb107e908d22c81ac1c8689f157efa2e0d00ec88e53fbedbc7bc3c7
+journal_20261211.jsonl   13168      32  36f68d656f09c90d4bcaa80a7305a1a527aede25c1899b4804bf6a442dc6e854
+total                  2212895    5487

@@ -1,0 +1,16 @@
+journal_20261206.jsonl: valida (abre una cadena nueva)
+  lineas 447: arranque 1, cuenta 1, latido 442, reloj 1, sesiones 1, vela_h4 1
+  arranque: cadena_anterior ninguna; simbolo el del criterio: si; capa_hash el de --commit: si; version_ea 1.2; build 6380
+journal_20261207.jsonl: valida (sigue la cadena de journal_20261206.jsonl)
+  lineas 1062: arranque 1, cambio_de_dia 1, cuenta 1, latido 1049, reloj 1, sesiones 2, vela_h4 7
+  arranque: cadena_anterior sigue; simbolo el del criterio: si; capa_hash el de --commit: si; version_ea 1.2; build 6380
+journal_20261208.jsonl: valida (sigue la cadena de journal_20261207.jsonl)
+  lineas 1448: cambio_de_dia 1, latido 1440, sesiones 1, vela_h4 6
+journal_20261209.jsonl: valida (sigue la cadena de journal_20261208.jsonl)
+  lineas 1448: cambio_de_dia 1, latido 1440, sesiones 1, vela_h4 6
+journal_20261210.jsonl: valida (sigue la cadena de journal_20261209.jsonl)
+  lineas 1050: arranque 1, cambio_de_dia 1, cuenta 1, fin 1, latido 1037, reloj 1, sesiones 2, vela_h4 6
+  arranque: cadena_anterior sigue; simbolo el del criterio: si; capa_hash el de --commit: si; version_ea 1.2; build 6380
+journal_20261211.jsonl: valida (sigue la cadena de journal_20261210.jsonl)
+  lineas 32: cambio_de_dia 1, latido 29, sesiones 1, vela_h4 1
+COPIA: VALE

@@ -142,6 +142,7 @@ copia del 2026-12-06), suelto; ninguna carpeta `copia-*` todavía.
 | 10:25:21 | `xargs grep -l -F 'JOURNAL.md' < lista` (afirmación 5, test a test) | «el guion, con la herramienta Write, y su ejecucion en OTRA llamada» | eso: un guion de solo lectura en la carpeta de trabajo (`buscar_journal_md.py`), lanzado en otra llamada |
 | 10:26:41 | `export CLAUDE_PROJECT_DIR=…` delante de pasar un JSON a la guardia (afirmación 13) | «sin esa variable» | eso: la misma orden sin la variable |
 | 10:27:04 | `ls -la data/rejilla_h4/ && git check-ignore … \|\| true` | delante de una ejecución, solo preparación; cada una en su llamada | eso: el `ls` solo; el `git check-ignore` no se repitió (no hacía falta) |
+| 17:31:41 | `sha256sum docs/validation/anexos/LECTURA-REJILLA-H4/* && uv run python -c …` (contar los CR del anexo) | «el guion … y su ejecucion en OTRA llamada»; delante, solo preparación | eso: el `sha256sum` en una llamada y el `uv run python -c` en otra |
 
 La hora es la de un `date` lanzado justo después de cada negativa.
 
@@ -189,3 +190,190 @@ nombre de la carpeta (`data/rejilla_h4/copia-AAAAMMDD-HHMM/`, nueva y vacía, he
 pasadas las 17:10 de Lima, con el EA puesto) y lo que le imprimió PowerShell (nombres y bytes). Su
 mensaje se copia tal cual aquí y al final del encargo, con la hora de `date`, bajo «Respuesta del
 consultor a la parada de la copia (la da Aleks)», en el commit de F3.
+
+## Respuesta del consultor a la parada de la copia (la da Aleks)
+
+Dos mensajes de Aleks, copiados tal cual (los mismos, con su hora, al final del encargo). El primero
+llegó a las 11:16:47 de Lima (`date`) sin la carpeta ni la salida de PowerShell, y antes de la
+copia: `data/rejilla_h4/` solo tenía el `journal_20261206.jsonl` suelto. La sesión no siguió y se
+los pidió. El segundo, el que vale, llegó a las 17:30:09 de Lima (`date`).
+
+Primer mensaje (11:16:47):
+
+> Respuesta a la parada de la copia. La carpeta y lo que imprimió PowerShell van arriba. El consultor aprueba tus puntos 1 a 4 tal como los propones: el relato del disco como dice GRABADOR-SIN-BUCLE.md:34 (el error era del encargo, y va a la fila de ERRORES-RECURRENTES del cierre); la frase b) dice también que en ese caso de borde la primera línea del día es cuenta, sin tocar las líneas 127-128; si la pasada previa sale con CRLF, al anexo va el mismo texto con LF, con el sha256 de los dos y declarado como desviación; y lo de anclaje_h4 en parametros.yaml y lo de mql5/ en la hoja van a «Para la orden de cierre». Sigue con F2.
+
+Segundo mensaje (17:30:09):
+
+> C:\Users\USER\Desktop\Bot v3\data\rejilla_h4\copia-20261210-1729
+>
+> Name                     Length
+> ----                     ------
+> journal_20261206.jsonl   180180
+> journal_20261207.jsonl   428197
+> journal_20261208.jsonl   583716
+> journal_20261209.jsonl   583716
+> journal_20261210.jsonl   423918
+> journal_20261211.jsonl    13168
+>
+> Respuesta a la parada de la copia. La carpeta y lo que imprimió PowerShell van arriba; la copia se hizo a las 17:29 de Lima, con MetaTrader abierto y el EA puesto. Son seis ficheros: el sexto es el del día del servidor que empezó a las 17:00 de Lima, el día en curso. El consultor aprueba tus puntos 1 a 4 tal como los propones: el relato del disco como dice GRABADOR-SIN-BUCLE.md:34 (el error era del encargo, y va a la fila de ERRORES-RECURRENTES del cierre); la frase b) dice también que en ese caso de borde la primera línea del día es cuenta, sin tocar las líneas 127-128; si la pasada previa sale con CRLF, al anexo va el mismo texto con LF, con el sha256 de los dos y declarado como desviación; y lo de anclaje_h4 en parametros.yaml y lo de mql5/ en la hoja van a «Para la orden de cierre». Sigue con F2.
+
+Cómo se aplica, punto por punto:
+1. El relato del disco, como dice `GRABADOR-SIN-BUCLE.md:34`: es lo que ya hace este informe (0.2,
+   fila a, y «Los huecos», abajo). La fila de ERRORES-RECURRENTES, a «Para la orden de cierre».
+2. La frase b) de D7 dirá también que en el caso de borde la primera línea del día es `cuenta`, sin
+   tocar `mql5/JOURNAL.md:127-128`: en F4.
+3. La pasada previa salió con CRLF: al anexo va el mismo texto con LF, con los dos sha256 (F2, abajo),
+   y se declara como desviación.
+4. Lo de `anclaje_h4` en `parametros.yaml` (H1) y lo de `mql5/` en la hoja (H3, fila g), a «Para la
+   orden de cierre».
+
+La copia: no dice con qué orden se hizo. D1 manda `Copy-Item`; el mensaje dice «PowerShell» y trae
+un listado con nombre y bytes. Se hizo a las 17:29 de Lima, pasadas las 17:10 de D1, con el EA
+puesto, en una carpeta nueva. Trae seis ficheros, uno más de los que esperaba el relato: el sexto,
+`journal_20261211.jsonl`, es el del día del servidor en curso. D1 manda leer la copia entera, y se
+lee entera.
+
+## F2 · La pasada previa (2026-12-10, de las 17:30 a las 17:31 de Lima)
+
+**1. La carpeta, sin abrir ningún fichero** (`ls -la`, `sha256sum` y `wc -l`). En la carpeta están
+los seis `journal_*.jsonl` y nada más. Sus bytes son los mismos que imprimió PowerShell, uno a uno.
+La lista entera está en el anexo (`lista-de-la-copia.txt`):
+
+| Fichero | Bytes | Líneas | sha256 |
+|---|---|---|---|
+| `journal_20261206.jsonl` | 180180 | 447 | `ff8ad2a3…93fcf7` |
+| `journal_20261207.jsonl` | 428197 | 1062 | `e27c4554…eb9a8a` |
+| `journal_20261208.jsonl` | 583716 | 1448 | `612ab9bb…dfd223` |
+| `journal_20261209.jsonl` | 583716 | 1448 | `032f7b25…d82ac5` |
+| `journal_20261210.jsonl` | 423918 | 1050 | `bc72ee3b…7bc3c7` |
+| `journal_20261211.jsonl` | 13168 | 32 | `36f68d65…c6e854` |
+
+**2. La orden**, en su propia llamada, con la salida a la carpeta de trabajo. La guardia la dejó
+pasar, y así la afirmación 13 queda medida con la carpeta real:
+
+    uv run python scripts/leer_rejilla_h4.py data/rejilla_h4/copia-20261210-1729 --commit 80b6072e --solo-validar > <carpeta de trabajo>/previa.txt 2>&1
+
+**3. La salida, tal cual** (copiada con LF; la desviación, en el punto 5):
+
+    journal_20261206.jsonl: valida (abre una cadena nueva)
+      lineas 447: arranque 1, cuenta 1, latido 442, reloj 1, sesiones 1, vela_h4 1
+      arranque: cadena_anterior ninguna; simbolo el del criterio: si; capa_hash el de --commit: si; version_ea 1.2; build 6380
+    journal_20261207.jsonl: valida (sigue la cadena de journal_20261206.jsonl)
+      lineas 1062: arranque 1, cambio_de_dia 1, cuenta 1, latido 1049, reloj 1, sesiones 2, vela_h4 7
+      arranque: cadena_anterior sigue; simbolo el del criterio: si; capa_hash el de --commit: si; version_ea 1.2; build 6380
+    journal_20261208.jsonl: valida (sigue la cadena de journal_20261207.jsonl)
+      lineas 1448: cambio_de_dia 1, latido 1440, sesiones 1, vela_h4 6
+    journal_20261209.jsonl: valida (sigue la cadena de journal_20261208.jsonl)
+      lineas 1448: cambio_de_dia 1, latido 1440, sesiones 1, vela_h4 6
+    journal_20261210.jsonl: valida (sigue la cadena de journal_20261209.jsonl)
+      lineas 1050: arranque 1, cambio_de_dia 1, cuenta 1, fin 1, latido 1037, reloj 1, sesiones 2, vela_h4 6
+      arranque: cadena_anterior sigue; simbolo el del criterio: si; capa_hash el de --commit: si; version_ea 1.2; build 6380
+    journal_20261211.jsonl: valida (sigue la cadena de journal_20261210.jsonl)
+      lineas 32: cambio_de_dia 1, latido 29, sesiones 1, vela_h4 1
+    COPIA: VALE
+
+**4. D3, línea a línea.** La copia vale a la primera: «COPIA: VALE», no «VALE SALVO EL ULTIMO
+FICHERO». Los seis ficheros validan, también el del día en curso, que sale con su última línea
+completa. Hay tres arranques, los que esperaba el relato. Los tres dicen «si» en el símbolo y en el
+capa_hash. La `cadena_anterior` es `ninguna` en el primero y `sigue` en los otros dos. Los tres
+llevan `version_ea` 1.2 y `build` 6380, el build de cada arranque que pide D8. Ningún fichero abre
+una cadena nueva salvo el primero, así que la pasada previa vería un día que faltara en medio. No se
+da ninguna condición de PARADA y se pasa el lector.
+
+**5. La desviación del CRLF** (punto 3 de la respuesta). Redirigida en Windows, la salida lleva CRLF:
+1302 bytes, 16 CR en 16 líneas, sha256
+`72cdda862b68ac5be4c26ee91bf8188ba0c9ef568b7120a2f8f1b3a415323d9d`. Al anexo
+(`pasada-previa.txt`) va el mismo texto con cada CRLF cambiado por LF y nada más: 1286 bytes, 0 CR,
+sha256 `36d17f8df265980b318b747f618c7861bde8cdeb6adb98ed01f0a4838a8d0fdc`. El cambio lo hizo un
+guion de la carpeta de trabajo, fuera del repo (`a_lf.py`, que lee bytes, cambia `\r\n` por `\n` y
+escribe bytes), y el fichero se llevó al anexo con `cp`.
+
+**El relato de la semana frente a la pasada previa** (D9: como relato, sin sacar ninguna regla):
+
+| Fichero (día del servidor) | Relato de Aleks | Lo que da la pasada previa |
+|---|---|---|
+| `journal_20261206` | primer arranque, 09:37:49 de Lima (09:37:53 por el runbook, 0.2 fila d); 447 líneas; arranque «ninguna» | 447 líneas; `arranque` 1 (`ninguna`, 1.2, build 6380); `fin` 0 |
+| `journal_20261207` | suspensión probable de hacia las 04:49 a las 08:49 de Lima, sin confirmar; disco C: lleno desde hacia las 09:53 (0.2 fila a); MetaTrader cerrado de hacia las 11:34 a las 12:04:21, con el EA puesto a mano; 1062 líneas; arranque «sigue» | 1062 líneas; `arranque` 1 (`sigue`, 1.2, build 6380); `fin` 0 |
+| `journal_20261208` | sin cortes; 1448 líneas | 1448 líneas; `arranque` 0; `fin` 0 |
+| `journal_20261209` | sin cortes; 1448 líneas | 1448 líneas; `arranque` 0; `fin` 0 |
+| `journal_20261210` | Windows Update reinició el equipo a las 02:00 de Lima; MetaTrader se abrió a las 08:45 y el EA volvió solo; a las 08:47, 555 líneas con un arranque «sigue» en la línea 547 | 1050 líneas (copiado a las 17:29); `arranque` 1 (`sigue`, 1.2, build 6380); `fin` 1 |
+| `journal_20261211` | (no estaba en el relato: es el día en curso, empezado a las 17:00 de Lima) | 32 líneas; `arranque` 0; `fin` 0 |
+
+En toda la copia hay 3 `arranque` y 1 `fin`. La pasada previa no da números de línea, así que la
+línea 547 del relato no se puede comprobar con ella. El `fin` del 10 y la falta de un `fin` el 7 son
+recuentos de la pasada previa. Qué cierre los produjo no lo mide esta rama, y no se saca ninguna
+regla (D9; 0.2, fila e: `fin` se escribe en todo `OnDeinit`).
+
+**El orden, para la frase b) de D7.** Los dos ficheros que tienen `arranque` y `cambio_de_dia` (el
+del 7 y el del 10) no dicen, solo con sus recuentos, cuál de los dos va primero. La pasada previa no
+permite afirmar nada del orden en el journal real, y no se afirma.
+
+## F3 · El lector (2026-12-10, a las 17:31 de Lima)
+
+**1. La orden, una sola vez**, en su propia llamada (la guardia la dejó pasar):
+
+    uv run python scripts/leer_rejilla_h4.py data/rejilla_h4/copia-20261210-1729 --commit 80b6072e --salida <carpeta de trabajo>/lectura.txt > <carpeta de trabajo>/lectura-stdout.txt 2>&1
+
+El `--salida` (`lectura.txt`) tiene 4924 bytes, 46 líneas, LF y sha256
+`9874a1b7bbc8a7960ff24884c39b72b7475216ef43e5e91f2d889db80a8225ee`. Es lo que va al anexo, con `cp`,
+como `lectura.txt`. Lo que se imprimió por pantalla, redirigido, es el mismo texto: medido con
+Python, es igual al `--salida` si se lee en cp1252 y se le quitan los CR. Tiene 4966 bytes porque
+lleva CRLF y sus cuatro caracteres no ASCII ocupan un byte cada uno. No va al repo.
+
+**2. El anexo**, `docs/validation/anexos/LECTURA-REJILLA-H4/`. Tres ficheros, copiados con `cp`
+desde la carpeta de trabajo, sin CR (medido) y con los mismos sha256 que sus originales:
+`pasada-previa.txt` (`36d17f8d…`), `lectura.txt` (`9874a1b7…`) y `lista-de-la-copia.txt`
+(`910d64b7…`). La lista se escribió a mano con lo que dieron `ls -la`, `wc -l` y `sha256sum`. A la
+copia no se le pasó nada más.
+
+**3. El veredicto, con las palabras del lector.** Las líneas de su informe, tal cual (las 26
+aperturas, una por línea, están en el anexo, líneas 15 a 40):
+
+    CRITERIO: docs/plan/REJILLA-H4.yaml (pre-registrado; sha256 6a8d1115d9a023fafdbb4de7deb1b9659cb9df994ad3c1f4cffae85c2c6e600a)
+    REJILLA: anclaje_h4 = 17:00 America/New_York, velas de 240 min (la agregacion del repo)
+    RELOJ DEL REGISTRO, como dato y sin uso en el veredicto: servidor = UTC + 120 min + verano de America/New_York (broker_offset_base y broker_dst)
+    CAPA_HASH que cuenta: 6c846ba79456a1457e2b9e3b93cf56c0df140030730617fdee29cbe1ad059fda (Generado.mqh del commit 80b6072e)
+    SIMBOLO que cuenta: EURUSD
+    FICHEROS: 6, validan 6
+    …
+    LINEAS vela_h4 en los ficheros que validan: 27; cuentan 27
+    APERTURAS DISTINTAS que cuentan: 26
+    …
+    RELOJ DEL REGISTRO: da el mismo instante en todas las lineas que cuentan
+    QUE NO SON INICIO DE VELA: 0
+    DIAS DE MERCADO distintos: 6 (minimo 5)
+    INICIOS DE DIA: 5 (minimo 3)
+    VEREDICTO: CASA
+    LO QUE SIGUE (no lo decide el yaml): no lo decide este yaml; lo tiene escrito ADR-0027 §4 con su recuadro de ADR-0090 §2 -si no coincide, se abre una ambigüedad y el valor no se toca por su cuenta; anclaje_h4 no cambia de valor ni de estado-, y lo aplica la rama de la lectura. Este yaml no cambia ningún valor
+
+**VEREDICTO: CASA.** Los recuentos son los del propio lector: 6 ficheros y los 6 validan; 27 líneas
+`vela_h4` y cuentan las 27, así que no hay ninguna línea que no cuente ni ningún motivo que dar; 26
+aperturas distintas, de las que 0 no son inicio de vela; 6 días de mercado distintos, con un mínimo
+de 5; 5 inicios de día, con un mínimo de 3. El reloj del registro da el mismo instante en todas las
+líneas que cuentan. El veredicto se lee en la línea «VEREDICTO:»; el código de salida no se usó.
+
+En la lista de aperturas del lector, la última (línea 40 del anexo:
+`2026-12-11T00:00:00 servidor -> 2026-12-10T22:00:00 UTC`, día de mercado del 2026-12-10, «inicio
+de su dia si») sale del sexto fichero, el del día en curso. Cuenta porque el fichero valida y D1
+manda leer la copia entera. No se excluyó ni se añadió ninguna línea.
+
+**Los huecos (D2), como contexto y sin excluir ninguna ventana.** El 2026-12-07 de Lima, tres
+ventanas en las que el EA pudo no escribir:
+- la suspensión probable, de hacia las 04:49 a las 08:49 (`GRABADOR-SIN-BUCLE.md:33`, sin confirmar);
+- el disco C: lleno, desde hacia las 09:53 (`:34`), y seguía lleno a las 10:00 (`:35`);
+- MetaTrader cerrado, de hacia las 11:34 a las 12:04:21 (`:36-37`).
+
+El 2026-12-10 de Lima, de las 02:00 a las 08:45, el reinicio de Windows Update (relato). El yaml
+no excluye ventanas, y el lector las ha leído todas. Lo que digan esos huecos del EA no se lee del
+veredicto. Límite de la lectura (afirmación 12): si una escritura de `vela_h4` falló en alguno de
+ellos, la apertura falta sin rastro en el journal. Eso solo podría restar aperturas, y el lector no
+da por falta ninguna.
+
+**4. D6.** El veredicto es CASA, así que se sigue con F4 y la entrega. No se abre ninguna
+ambigüedad, y `anclaje_h4` no se toca ni de valor ni de estado.
+
+Lecturas declaradas en esta fase: `docs/validation/REJILLA-H4.md:424-473`, la sección «El EA en la
+demo y la primera copia de su journal (2026-12-06)». La sesión la leyó para la frase a) de D7, que
+manda decir lo que salió en la copia del 2026-12-06 citando REJILLA-H4.md, y la localizó por su
+encabezado, al que apunta `DEMO-FTMO.md:412`. Además, `DEMO-FTMO.md:397-432` (el tramo de D1 y D3)
+y `mql5/JOURNAL.md:108-135`.

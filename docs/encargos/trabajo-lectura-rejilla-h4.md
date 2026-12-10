@@ -108,3 +108,28 @@ Dado por Aleks (consultor) el 2026-12-10, en un solo mensaje, recibido a las 10:
 > - Revisor, con el informe terminado y la LECTURA copiada, con este alcance además del suyo: que el veredicto del informe es el del lector, palabra por palabra; que la copia no se abrió ni se validó por otra vía; que no se excluyó ni se añadió ninguna línea a mano; que de mql5/ solo cambió JOURNAL.md y sus dos frases dicen lo medido; y que anclaje_h4 no se tocó. Si arreglas algo tras su pasada, segunda pasada sobre ese diff.
 > - Informe docs/validation/LECTURA-REJILLA-H4.md, con lo que pide la skill y además: el relato de la semana frente a lo que enseña la pasada previa (arranques, cadena_anterior, version_ea y build de cada uno); el veredicto; y «Para la orden de cierre» con: el Estado de R6a.8 que propones para la hoja (HECHA, si el veredicto fue CASA, con su cita); si propones un recuadro en ADR-0027 §4 que diga que la verificación está hecha, con su texto (no lo escribas: docs/adr/ está protegido); la línea de deuda de D8 y la de la afirmación 12 si salió CIERTA (docs/state/DEUDA.md está protegido en esta rama: la orden de cierre lo abrirá); lo que la observación de los dos reinicios aporta a la deuda de DEUDA.md:27, sin sacarla; y lo que quede por hacer con la demo antes de que venza la prueba.
 > - Frase final del informe y del mensaje: «Rama lista para revisión, NO cerrada.» Esta rama no cierra ni crea el tag: espera la orden de cierre de Aleks.
+
+## Respuesta del consultor a la parada de la copia (la da Aleks)
+
+Dos mensajes de Aleks, copiados tal cual. El primero llegó a las 11:16:47 de Lima (`date`), sin la
+carpeta ni la salida de PowerShell y antes de la copia: la sesión no siguió y se los pidió. El
+segundo, el que vale, llegó a las 17:30:09 de Lima (`date`).
+
+Primer mensaje (11:16:47):
+
+> Respuesta a la parada de la copia. La carpeta y lo que imprimió PowerShell van arriba. El consultor aprueba tus puntos 1 a 4 tal como los propones: el relato del disco como dice GRABADOR-SIN-BUCLE.md:34 (el error era del encargo, y va a la fila de ERRORES-RECURRENTES del cierre); la frase b) dice también que en ese caso de borde la primera línea del día es cuenta, sin tocar las líneas 127-128; si la pasada previa sale con CRLF, al anexo va el mismo texto con LF, con el sha256 de los dos y declarado como desviación; y lo de anclaje_h4 en parametros.yaml y lo de mql5/ en la hoja van a «Para la orden de cierre». Sigue con F2.
+
+Segundo mensaje (17:30:09):
+
+> C:\Users\USER\Desktop\Bot v3\data\rejilla_h4\copia-20261210-1729
+>
+> Name                     Length
+> ----                     ------
+> journal_20261206.jsonl   180180
+> journal_20261207.jsonl   428197
+> journal_20261208.jsonl   583716
+> journal_20261209.jsonl   583716
+> journal_20261210.jsonl   423918
+> journal_20261211.jsonl    13168
+>
+> Respuesta a la parada de la copia. La carpeta y lo que imprimió PowerShell van arriba; la copia se hizo a las 17:29 de Lima, con MetaTrader abierto y el EA puesto. Son seis ficheros: el sexto es el del día del servidor que empezó a las 17:00 de Lima, el día en curso. El consultor aprueba tus puntos 1 a 4 tal como los propones: el relato del disco como dice GRABADOR-SIN-BUCLE.md:34 (el error era del encargo, y va a la fila de ERRORES-RECURRENTES del cierre); la frase b) dice también que en ese caso de borde la primera línea del día es cuenta, sin tocar las líneas 127-128; si la pasada previa sale con CRLF, al anexo va el mismo texto con LF, con el sha256 de los dos y declarado como desviación; y lo de anclaje_h4 en parametros.yaml y lo de mql5/ en la hoja van a «Para la orden de cierre». Sigue con F2.
