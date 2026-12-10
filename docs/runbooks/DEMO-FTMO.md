@@ -424,8 +424,10 @@ Su última línea dice si la copia vale. Con «COPIA: VALE» o «COPIA: VALE SAL
 del día en curso salió cortado, y no cuenta), la sesión pasa el lector sobre la misma carpeta, con
 el mismo `--commit` y su `--salida`; con «COPIA: NO VALE», para sin pasarlo y lo dice. Antes de
 pasar el lector, mira también las líneas de cada fichero, no solo la última: la pasada previa no ve
-un día que falta justo antes de un reinicio del EA ni las últimas líneas enteras que faltan en el
-último fichero (`docs/validation/COPIA-DEL-JOURNAL.md`, F1). Para una copia de lectura no se usa
+un día que falta justo antes de un fichero que abre una cadena nueva (un `arranque` con
+`cadena_anterior` `ninguna` o `rota`; si el EA siguió la cadena, `sigue`, el hueco sí se ve), ni
+los últimos días si faltan enteros, ni las últimas líneas enteras que falten en el último fichero
+(`docs/validation/COPIA-DEL-JOURNAL.md`, F1). Para una copia de lectura no se usa
 `journal.py` por la línea de órdenes, porque imprime cada apertura.
 
 La comprobación que sigue fue la de la primera copia, la del 2026-12-06; las copias para la lectura
