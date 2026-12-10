@@ -12,9 +12,25 @@ lado como dato, de `broker_offset_base` y `broker_dst` (el `RelojServidor` de
 `botsito.mql5bridge.journal`. No imprime ningun precio: el journal no los trae.
 
     uv run python scripts/leer_rejilla_h4.py <journal o carpeta>... --commit <sha> --salida <f>
+    uv run python scripts/leer_rejilla_h4.py <journal o carpeta>... --commit <sha> --solo-validar
 
 `--commit` es el commit cuyo `mql5/` se compilo e instalo en la demo (D7 del encargo): de su
 `Generado.mqh` sale el `capa_hash` que tienen que llevar las lineas que cuentan.
+
+Los journals se dan sueltos o por carpeta (de una carpeta, sus `journal_*.jsonl`, sin bajar a sus
+subcarpetas), y su nombre tiene que ser exactamente `journal_AAAAMMDD.jsonl`, cada uno una vez: un
+fichero que no existe, otro nombre (una copia de Windows, «... (2)» o «... - copia») o el mismo
+nombre dos veces es un error, con salida 2, y no se adivina cual es el bueno (D1 de la rama
+`trabajo/copia-del-journal`).
+
+`--solo-validar` es la pasada previa (D2 de esa rama): del yaml solo lee el simbolo; no carga el
+registro, no calcula ninguna apertura ni da veredicto, y no escribe `--salida`, que con ella deja de
+ser obligatoria. Imprime, por fichero y en el orden en que se leen, si valida (y si no, el motivo) y
+su enlace con el anterior; si valida, sus lineas y cuantas de cada evento, y de cada `arranque` su
+`cadena_anterior`, si su `simbolo` es el del criterio, si su `capa_hash` es el de `--commit`, su
+`version_ea` y su `build`. Su ultima linea es una de tres: `COPIA: VALE` (salida 0), `COPIA: VALE
+SALVO EL ULTIMO FICHERO` (salida 0: solo el ultimo no vale, y es porque su ultima linea esta
+cortada) o `COPIA: NO VALE` (salida 1).
 """
 
 from __future__ import annotations
@@ -22,9 +38,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import importlib.util
+import re
 import subprocess
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
@@ -41,6 +58,12 @@ SIN_ARRANQUE = "sin arranque conocido"
 OTRO_SIMBOLO = "arranque en otro simbolo"
 OTRO_CAPA_HASH = "arranque con otro capa_hash"
 RELOJ_DUDOSO = "reloj del ordenador dudoso"
+# El nombre de un journal, exacto: uno por dia del servidor (`mql5/JOURNAL.md`; D1 de la rama
+# `trabajo/copia-del-journal`). Y los tres textos de la pasada previa (D2 de esa rama).
+NOMBRE_JOURNAL = re.compile(r"journal_\d{8}\.jsonl", re.ASCII)
+COPIA_VALE = "COPIA: VALE"
+COPIA_VALE_SALVO = "COPIA: VALE SALVO EL ULTIMO FICHERO"
+COPIA_NO_VALE = "COPIA: NO VALE"
 
 
 class RejillaError(ValueError):
@@ -411,14 +434,110 @@ def informe(
     return salida
 
 
+# ------------------------------------------------------------------------ la pasada previa
+
+
+def simbolo_del_criterio(raiz: Path) -> str:
+    """Del yaml del criterio, solo el simbolo: la pasada previa no usa nada mas (D2)."""
+    _src(raiz)
+    from botsito.comun.yaml_estricto import leer_yaml
+
+    return str(leer_yaml(raiz / CRITERIO)["simbolo"])
+
+
+def _buenos(ficheros: Sequence[Fichero]) -> list[bool]:
+    """Por fichero, si valida y ademas abre una cadena nueva o sigue al anterior, que tambien valida
+    (ese enlace ya lo comprobo `validar_ficheros`). El primero solo es bueno si abre una cadena."""
+    from botsito.mql5bridge.journal import GENESIS
+
+    salida: list[bool] = []
+    anterior = False
+    for f in ficheros:
+        abre = f.valida and f.lineas[0].objeto["prev"] == GENESIS
+        salida.append(f.valida and (abre or anterior))
+        anterior = f.valida
+    return salida
+
+
+def copia(ficheros: Sequence[tuple[str, bytes]], validados: Sequence[Fichero]) -> str:
+    """El texto de la copia (D2, con la decision 1 de la sesion de `trabajo/copia-del-journal`):
+    VALE si todos los ficheros son buenos; VALE SALVO EL ULTIMO FICHERO si lo son todos menos el
+    ultimo y este no vale porque su ultima linea esta cortada (no acaba en LF: el del dia en curso,
+    que el EA tiene abierto) y lo que trae entero es bueno; si no, NO VALE."""
+    if all(_buenos(validados)):
+        return COPIA_VALE
+    contenidos = dict(ficheros)
+    *antes, (nombre, contenido) = [(f.nombre, contenidos[f.nombre]) for f in validados]
+    if not contenido.endswith(b"\n"):
+        entero = contenido[: contenido.rfind(b"\n") + 1]
+        resto = [*antes, (nombre, entero)] if entero else antes
+        if all(_buenos(validar_ficheros(resto))):
+            return COPIA_VALE_SALVO
+    return COPIA_NO_VALE
+
+
+def _si(cierto: bool) -> str:
+    return "si" if cierto else "no"
+
+
+def informe_de_la_copia(
+    ficheros: Sequence[tuple[str, bytes]], simbolo: str, capa_hash: str
+) -> list[str]:
+    """Las lineas de la pasada previa (D2): por fichero, en el orden en que se leen, si valida (y si
+    no, el motivo del validador) y su enlace con el anterior; si valida, sus lineas y cuantas de
+    cada evento, y de cada `arranque` su `cadena_anterior`, si su `simbolo` es el del criterio, si
+    su `capa_hash` es el de `--commit`, su `version_ea` y su `build`. Ninguna apertura, ninguna hora
+    y ningun veredicto: la ultima linea es el texto de la copia."""
+    validados = validar_ficheros(ficheros)
+    salida: list[str] = []
+    for f in validados:
+        nombre = Path(f.nombre).name
+        if not f.valida:
+            salida.append(f"{nombre}: NO VALIDA: {f.motivo}")
+            continue
+        salida.append(f"{nombre}: valida ({f.enlace})")
+        eventos = Counter(str(x.objeto["ev"]) for x in f.lineas)
+        recuento = ", ".join(f"{ev} {n}" for ev, n in sorted(eventos.items()))
+        salida.append(f"  lineas {len(f.lineas)}: {recuento}")
+        for x in f.lineas:
+            if x.objeto["ev"] != "arranque":
+                continue
+            datos = x.objeto["datos"]
+            salida.append(
+                f"  arranque: cadena_anterior {datos['cadena_anterior']}; "
+                f"simbolo el del criterio: {_si(datos['simbolo'] == simbolo)}; "
+                f"capa_hash el de --commit: {_si(x.objeto['capa_hash'] == capa_hash)}; "
+                f"version_ea {datos['version_ea']}; build {datos['build']}"
+            )
+    salida.append(copia(ficheros, validados))
+    return salida
+
+
 # ---------------------------------------------------------------------------------- la orden
 
 
 def journals_de(rutas: Sequence[Path]) -> list[tuple[str, bytes]]:
-    """Los ficheros que se dan y, de cada carpeta que se da, sus `journal_*.jsonl`."""
+    """Los ficheros que se dan y, de cada carpeta que se da, sus `journal_*.jsonl` (sin bajar a sus
+    subcarpetas). Solo nombres exactos `journal_AAAAMMDD.jsonl`, cada uno una vez: un fichero que
+    no existe, otro nombre o el mismo nombre dos veces (en dos carpetas, o un fichero dado dos
+    veces) es un `RejillaError` que los nombra, y no se adivina cual es el bueno (D1)."""
+    faltan = [str(r) for r in rutas if not r.exists()]
+    if faltan:
+        raise RejillaError(f"no existe: {', '.join(faltan)}")
     ficheros: list[Path] = []
     for r in rutas:
         ficheros += sorted(r.glob("journal_*.jsonl")) if r.is_dir() else [r]
+    raros = [str(p) for p in ficheros if not NOMBRE_JOURNAL.fullmatch(p.name)]
+    if raros:
+        raise RejillaError(f"nombres que no son journal_AAAAMMDD.jsonl: {', '.join(raros)}")
+    rutas_por_nombre: dict[str, list[str]] = defaultdict(list)
+    for p in ficheros:
+        rutas_por_nombre[p.name].append(str(p))
+    repetidos = [
+        f"{n} ({', '.join(rs)})" for n, rs in sorted(rutas_por_nombre.items()) if len(rs) > 1
+    ]
+    if repetidos:
+        raise RejillaError(f"el mismo nombre mas de una vez: {'; '.join(repetidos)}")
     return [(str(p), p.read_bytes()) for p in ficheros]
 
 
@@ -426,9 +545,29 @@ def main(argv: Sequence[str] | None = None, raiz: Path = RAIZ) -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("journals", type=Path, nargs="+", help="ficheros o carpetas de journals")
     ap.add_argument("--commit", required=True, help="el commit del EA instalado en la demo (D7)")
-    ap.add_argument("--salida", type=Path, required=True)
+    ap.add_argument("--salida", type=Path, help="obligatoria, salvo con --solo-validar")
+    ap.add_argument(
+        "--solo-validar",
+        action="store_true",
+        help="la pasada previa: si la copia vale, sin aperturas ni veredicto; no escribe --salida",
+    )
     a = ap.parse_args(argv)
+    if a.salida is None and not a.solo_validar:
+        ap.error("--salida es obligatoria sin --solo-validar")
     _src(raiz)
+    if a.solo_validar:
+        try:
+            simbolo = simbolo_del_criterio(raiz)
+            capa_hash = capa_hash_del_commit(raiz, a.commit)
+            journals = journals_de(a.journals)
+            if not journals:
+                raise RejillaError("no hay ningun journal que leer")
+        except RejillaError as e:
+            print(f"ERROR: {e}", file=sys.stderr)
+            return 2
+        lineas = informe_de_la_copia(journals, simbolo, capa_hash)
+        print("\n".join(lineas))
+        return 1 if lineas[-1] == COPIA_NO_VALE else 0
     from botsito.config.registro import cargar_registro
 
     try:

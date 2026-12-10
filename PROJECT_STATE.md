@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/copia-del-journal
 
 ## Current Feature
-Ninguna abierta: trabajo/cierre-escrito cerrada en main (stable/F40k-cierre-escrito). Lo siguiente, en la Next Action.
+trabajo/copia-del-journal, EN CURSO: el lector de la rejilla H4 rechaza los journals mal nombrados o repetidos y gana una pasada previa, --solo-validar, que dice si la copia vale sin enseñar ninguna apertura; el runbook de la demo, con la copia en carpeta nueva. Encargo docs/encargos/trabajo-copia-del-journal.md; informe docs/validation/COPIA-DEL-JOURNAL.md.
 
 ## Stable Main State
 fdd9e6d6 · merge de `trabajo/cierre-escrito` (tag `stable/F40k-cierre-escrito`), sobre `stable/F40j-deuda-a-su-fichero` (9327f6fa). Informe docs/validation/CIERRE-ESCRITO.md; el registro del cierre, al final de HISTORIA.
@@ -16,7 +16,7 @@ fdd9e6d6 · merge de `trabajo/cierre-escrito` (tag `stable/F40k-cierre-escrito`)
 fdd9e6d6 · merge trabajo/cierre-escrito: la fase 0 que no para y la 0.0, escritas; RITUAL y cerrar-rama con el PASO 1 de la orden; HOLDOUT sin filas ajenas · tag stable/F40k-cierre-escrito
 
 ## Tests Currently Passing
-2426 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2442 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 
@@ -87,8 +87,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 105 (2026-12-09).
+— ninguna desde el Archivo 106 (2026-12-09).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 105 (2026-12-09).
+— ninguna desde el Archivo 106 (2026-12-09).

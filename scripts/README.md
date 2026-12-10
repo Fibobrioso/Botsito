@@ -111,6 +111,15 @@ Operaciones puntuales sin logica de negocio (llaman al paquete botsito o a git).
   `Generado.mqh` sale el `capa_hash` que cuenta. Ninguna cifra de negocio dentro, ningun precio. En
   su rama solo lo ejercen sus tests (`tests/unit/test_leer_rejilla_h4.py`, con journals
   sinteticos); la lectura de la demo va en su propia rama. Runbook: `docs/runbooks/DEMO-FTMO.md`.
+  Desde `trabajo/copia-del-journal`, solo nombres exactos `journal_AAAAMMDD.jsonl`, cada uno una
+  vez (de una carpeta, sus `journal_*.jsonl`, sin bajar a sus subcarpetas): un fichero que no
+  existe, otro nombre (una copia de Windows, «... (2)» o «... - copia») o el mismo nombre dos veces
+  es un error con salida 2, y no se adivina cual es el bueno. Y `--solo-validar`, la pasada previa
+  de una copia: del yaml solo lee el simbolo, no carga el registro, no calcula aperturas ni da
+  veredicto y no escribe `--salida` (que con ella deja de ser obligatoria); imprime por fichero si
+  valida, su enlace, sus lineas por evento y lo que trae cada `arranque`, y acaba en
+  `COPIA: VALE` (salida 0), `COPIA: VALE SALVO EL ULTIMO FICHERO` (salida 0: solo el ultimo, con
+  su ultima linea cortada) o `COPIA: NO VALE` (salida 1).
 - `medir_premisa_costes.py`: R4.10 (ADR-0100 §3 y §4 con ADR-0101; rama
   `trabajo/preparacion-julio-2024`): las dos medidas del backtest del trader con costes (R por
   riesgo y R con lote fijo), cada una con P tal cual y con P menos el spread, su remuestreo por dias

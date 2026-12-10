@@ -669,7 +669,11 @@ porta código de Python se prueba contra los mismos casos que sus tests.
   REJILLA-H4.md): el EA 1.2 con el journal v3 en la demo desde el 2026-12-06 a las 09:37:49 de Lima
   (commit `80b6072e`, `.ex5` `5ee3c8764a6da03159575946740327e342f7003b1e901c1d9584f3c96ad6c3a5`); el
   criterio de la lectura, pre-registrado en `docs/plan/REJILLA-H4.yaml`, y su lector,
-  `scripts/leer_rejilla_h4.py`. La lectura, en su propia rama, cuando el journal tenga la semana.
+  `scripts/leer_rejilla_h4.py`. Desde `trabajo/copia-del-journal` (`stable/F40l-copia-del-journal`;
+  COPIA-DEL-JOURNAL.md), el lector rechaza los journals mal nombrados o repetidos y tiene una pasada
+  previa, `--solo-validar`, que dice si la copia vale sin enseñar ninguna apertura; la copia, en una
+  carpeta nueva (`docs/runbooks/DEMO-FTMO.md`). La lectura, en su propia rama, cuando el journal
+  tenga la semana: primero la pasada previa, y el lector solo con la copia que vale.
 
 ## R6 · Plataforma
 

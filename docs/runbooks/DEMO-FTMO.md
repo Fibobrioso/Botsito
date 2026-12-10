@@ -394,13 +394,44 @@ mercado. El informe de la rama apunta ese commit y el sha256 del `.ex5` instalad
 - Tras cada arranque el EA vuelve a escribir la apertura de la vela H4 en curso: es lo esperado (la
   lectura cuenta aperturas distintas, no líneas).
 
-**Copiar el journal.** Cuando la sesión lo pida, copia los `journal_*.jsonl` de **MQL5 → Files →
-Botsito**, tal cual, sin abrirlos ni renombrarlos, a **`data/rejilla_h4/`** del repositorio (fuera de
-git), **con el EA puesto**. La primera copia con el EA puesto, la del 2026-12-06 a las 09:46 de
-Lima, validó entera con su última línea completa (`docs/validation/REJILLA-H4.md`); el Explorador
-enseñaba el fichero de MetaTrader con 0 KB y la copia pesó 6 KB: mientras el EA lo tiene abierto, el
-tamaño que enseña el Explorador no sirve de guía. Si una copia sale con la última línea cortada, se
-repite una vez y se dice.
+**Copiar el journal.** Cuando la sesión lo pida, copia **todos** los `journal_*.jsonl` sueltos de
+**MQL5 → Files → Botsito** (sus subcarpetas, como `pruebas`, que es del script de pruebas, se
+quedan: `mql5/JOURNAL.md:116` y `mql5/Scripts/BotsitoPruebasCapa.mq5:123`), tal cual, sin abrirlos
+ni renombrarlos y **con el EA puesto**, a una carpeta **nueva y vacía** del repositorio (fuera de
+git), **`data/rejilla_h4/copia-AAAAMMDD-HHMM/`**, con la fecha y la hora de Lima de la copia. Nunca
+encima de ficheros que ya estén: así ni «Omitir» deja el fichero viejo de un día ni «Mantener
+ambos» deja un duplicado. La copia del 2026-12-06 que ya está suelta en `data/rejilla_h4/` no se
+toca ni se mezcla: a la sesión se le da la carpeta de la copia nueva, y el lector solo lee los
+ficheros de esa carpeta (no baja a sus subcarpetas ni sube a la de arriba).
+
+El fichero del día en curso del servidor lo tiene abierto el EA, que sigue escribiendo en él, y
+puede salir con la última línea cortada; los de los días que ya cerraron, no. Por eso la copia se
+hace **unos diez minutos después del cambio de día del servidor**, cuando el día que interesa ya
+cerró. En diciembre de 2026 el servidor va siete horas por delante de Lima (el primer arranque del
+EA, el 2026-12-06: las 16:37:53 del servidor fueron las 09:37:53 de Lima;
+`docs/validation/REJILLA-H4.md:459-460`, en «El EA en la demo y la primera copia de su journal
+(2026-12-06)»): su día cambia a las 17:00 de Lima, y la copia va hacia las 17:10. Mientras el EA
+tiene abierto un fichero, el tamaño que enseña el Explorador no sirve de guía (el 2026-12-06
+enseñaba 0 KB y la copia pesó 6 KB). Si la copia no vale, se repite una vez, en otra carpeta nueva,
+y se dice.
+
+**Lo que hace la sesión con una copia para la lectura.** Primero, la pasada previa del lector sobre
+la carpeta de la copia, que no aplica el criterio ni enseña ninguna apertura (`scripts/README.md`):
+
+    uv run python scripts/leer_rejilla_h4.py data/rejilla_h4/copia-AAAAMMDD-HHMM --commit <el del EA instalado> --solo-validar
+
+Su última línea dice si la copia vale. Con «COPIA: VALE» o «COPIA: VALE SALVO EL ULTIMO FICHERO» (el
+del día en curso salió cortado, y no cuenta), la sesión pasa el lector sobre la misma carpeta, con
+el mismo `--commit` y su `--salida`; con «COPIA: NO VALE», para sin pasarlo y lo dice. Antes de
+pasar el lector, mira también las líneas de cada fichero, no solo la última: la pasada previa no ve
+un día que falta justo antes de un fichero que abre una cadena nueva (un `arranque` con
+`cadena_anterior` `ninguna` o `rota`; si el EA siguió la cadena, `sigue`, el hueco sí se ve), ni
+los últimos días si faltan enteros, ni las últimas líneas enteras que falten en el último fichero
+(`docs/validation/COPIA-DEL-JOURNAL.md`, F1). Para una copia de lectura no se usa
+`journal.py` por la línea de órdenes, porque imprime cada apertura.
+
+La comprobación que sigue fue la de la primera copia, la del 2026-12-06; las copias para la lectura
+siguen el párrafo de arriba, «Lo que hace la sesión con una copia para la lectura».
 
 **Lo que comprueba la sesión en la primera copia**, sin aplicar el criterio de la lectura:
 
