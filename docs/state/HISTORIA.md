@@ -27488,3 +27488,135 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 105 (2026-12-09).
+
+# Registro de cierre · `trabajo/copia-del-journal` (2026-12-10)
+
+- **La orden.** Orden de cierre de Aleks del 2026-12-10, tras la revisión del consultor, pasada por
+  su auditor independiente, sobre `3a6ad482` en `fix/copia-del-journal`. Se recibió a las 00:31 de
+  Lima (`date`). Se copió tal cual al final del encargo y en el informe en el PASO 1 (`faf63708`).
+  Aleks tecleó después `/cerrar-rama` solo en una línea (la sesión empezó el cierre a las 01:12,
+  `date`). La sesión siguió el RITUAL.md y la skill `cerrar-rama` de la rama, leídos con la rama
+  puesta (la rama no los cambia).
+  - La rama tenía 6 commits sobre `main` (`e785ac01`) al terminar el PASO 1; con este, 7, los que la
+    orden espera.
+  - El cierre cae el mismo día que la fila de HOLDOUT del 2026-12-10, la del PASO 1, así que no hace
+    falta otra.
+- **El tag.** `stable/F40l-copia-del-journal`, comprobado inexistente en local y en origin al recibir
+  la orden, y otra vez antes del tag. El merge es
+  `git rev-parse "stable/F40l-copia-del-journal^{commit}"`, y su sha queda en `Last Stable Commit`.
+- **Lo hecho** (tramo R6a, R6a.8; COPIA-DEL-JOURNAL.md): el lector de la rejilla H4
+  (`scripts/leer_rejilla_h4.py`) ya no puede dar un veredicto falso por una copia mal hecha del
+  journal, y tiene una pasada previa que dice si la copia vale sin enseñar ninguna apertura. Solo
+  journals sintéticos, de enero de 2030; la rama no ejecutó el lector sobre datos reales.
+  - **La fase 0** (`9b93212a`). La 0.0: 13 afirmaciones; 11 CIERTAS y 2 con MATIZ (la 10 y la 12),
+    ninguna FALSA; la 13, sin medir por diseño, quedó en MATIZ al medirla en F1. El auditor del
+    encargo revisó 45 afirmaciones: 36 correctas, 0 incorrectas, 8 con matiz y 1 sin veredicto (la
+    13), y halló 5 herencias. Sin parada, con «Decisiones de la sesión (sin parada)» y sus
+    decisiones 1 a 6.
+  - **F1** (`ae494ae1`, D1, D2 y D4). D1: los nombres estrictos `journal_AAAAMMDD.jsonl`; las copias
+    de Windows, los otros nombres, los repetidos y un suelto que no existe dan `RejillaError` y
+    salida 2, antes de leer ningún fichero. D2: `--solo-validar`, que lee solo el símbolo del
+    criterio, no carga registro, rejilla ni reloj, no imprime aperturas ni veredicto, no escribe
+    `--salida` y acaba en «COPIA: VALE» (0), «COPIA: VALE SALVO EL ULTIMO FICHERO» (0) o «COPIA: NO
+    VALE» (1). D4: el README de `scripts/` y el docstring. Tests: 16 funciones nuevas en
+    `tests/unit/test_leer_rejilla_h4.py`, sin editar ninguna de antes; con el guion de `main`, 19 en
+    rojo y 23 en verde, y con el de la rama, 42 en verde; diez mutaciones (M1 a M9 y M2b), cada una
+    con su rojo, en un clon desechable; el caso byte a byte con ficheros bien nombrados, igual que en
+    `main`; `mypy --strict` sobre el guion, sin errores.
+  - **F2** (`f630a89f`, D3 y D5). El runbook `docs/runbooks/DEMO-FTMO.md`: «Copiar el journal»
+    reescrito (carpeta nueva y vacía, todos los journals con el EA puesto, unos diez minutos tras el
+    cambio de día del servidor, se repite una vez en otra carpeta nueva), el párrafo nuevo «Lo que
+    hace la sesión con una copia para la lectura» y la frase delante del bloque de la primera copia.
+    D5, en «Para la orden de cierre»: el orden para la rama de la lectura, las herencias y el
+    «Estado» de R6a.8. El mismo commit trajo las secciones de la entrega.
+  - **Los hallazgos del revisor** (`3a6ad482`): sus dos pasadas, pegadas, y los arreglos.
+  - **El PASO 1** (`faf63708`): la orden copiada, la fila de HOLDOUT del 2026-12-10, el run del
+    último commit comprobado con gh y la frase de la orden en «Estado».
+  - **Tests:** 2442 funciones (2426 en `main`). El último `make check` de la rama antes de este commit
+    dio 4270 passed y 6 xfailed.
+- **CI** (de Linux, por `fix/copia-del-journal`). En los dos runs el único fallo es el aceptado
+  (`test_state_check_ok_on_real_repo`, por el nombre `fix/`):
+  - run 48468685896 sobre `f630a89f`: «1 failed, 4172 passed, 103 skipped»;
+  - run 48475870852 sobre `3a6ad482`: «1 failed, 4172 passed, 103 skipped».
+
+  Dispensa de la orden (PASO 1.5), con sus palabras: «no hace falta otro push a fix/, porque desde
+  aquí solo cambian documentos; la CI de main tras el push atómico es la puerta». Ni el PASO 1 ni
+  este `chore(cierre)` fueron a `fix/`.
+- **Revisor.** Dos pasadas (`.claude/agents/revisor.md`, `model: opus`), con la LECTURA, el alcance
+  del encargo y el añadido del consultor tal cual. Sus dos informes van pegados al final del informe,
+  con lo hecho por hallazgo.
+  - Primera, sobre `f630a89f`. Eje (a): 1 bloquea, 1 importa y 2 menor. Eje (b): 0 bloquea, 1
+    importa y 3 menor; requisitos, 34 hechos más 1 hecho de otra forma, 1 parcial y 3 pendientes de
+    la entrega. A1 (bloquea): tres guiones de la carpeta de trabajo escribieron en el repo sin
+    ensayarse antes en un clon; se ensayaron después y casan con lo commiteado. b1 (importa): las
+    horas de cinco negativas, estimadas; corregidas desde el registro de la sesión. A2 (importa):
+    declarada.
+  - Segunda, sobre lo arreglado sin commitear: 0 bloquea, 0 importa y 2 menor (s1, arreglado; s2,
+    declarado).
+  - Todo, arreglado o declarado en `3a6ad482`. El mensaje de ese commit dice «6 menor» para la
+    primera pasada, y son 5 (2 del eje a y 3 del eje b); el informe da los recuentos por eje.
+- **Las desviaciones** (informe, «Desviaciones»), ocho:
+  1. D2 con la decisión 1 de la sesión: «VALE SALVO» solo si el último falla por su última línea
+     cortada, y el primer fichero tiene que abrir cadena;
+  2. la negativa 3: un guion de medida reescrito tras una negativa, en vez de seguir lo que proponía
+     o parar; su dato no se usa (A2);
+  3. tres guiones que escribieron en el repo sin ensayarse antes en un clon, ensayados después (A1);
+  4. las horas de las negativas 1 a 5, estimadas y corregidas (b1);
+  5. un Edit en la misma tanda que el `git add` y el `make check` de F1 (A4);
+  6. en el runbook, la frase del Explorador, la que manda mirar las líneas de cada fichero y el
+     cambio de condición de «se repite una vez» (b4);
+  7. de más: cinco tests, cuatro mutaciones (M2b y M7 a M9), las secciones de la entrega en el commit
+     de F2 y «si» y «no» sin tilde;
+  8. la 0.0.13: la orden suelta del guion cambiado no se lanzó (negativa 7); la sustituyen los tests
+     que llaman a `main`.
+- **La revisión del consultor** (en la orden, tal cual en el encargo y en el informe):
+  - **C1** (importa; error del consultor; lo vio el auditor-encargo en la fase 0, sus puntos 32 y
+    33, y lo cerró la sesión con su decisión 1). D2, al pie de la letra («VALE SALVO si el único que
+    no valida es el último»), dejaba pasar con salida 0 un hueco justo antes del último fichero.
+    Lección: una condición de un encargo se prueba, antes de escribirla, contra cada caso que la rama
+    quiere cazar; y se escribe nombrando lo que vale y negando lo demás.
+  - **C2** (menor; error del consultor). La 12 de la 0.0 decía que `scripts/` no pasa por mypy en
+    `make check`, sin la excepción de `scripts/contrato_rama.py`, que sí pasa.
+  - **C3** (menor; del consultor, por el diseño de D2; el revisor no lo vio). Con un arranque de otro
+    símbolo o de otro `capa_hash`, la pasada previa lo dice con «no» en su línea, pero acaba en
+    «COPIA: VALE» y sale con 0; el runbook no nombra esos dos «no». No se cambia en esta rama: el
+    encargo de la lectura mandará detenerse ante cualquier «no» de esas líneas.
+  - **C4** (de la sesión, vistas por su revisor o declaradas por ella; no cuentan como hallazgos del
+    consultor): A1, b1, A2, las negativas 4, 6 y 8 (trampas ya escritas) y el Edit de la misma tanda
+    que el `make check` de F1.
+- **Las decisiones de la orden.**
+  1. La decisión 1 de la sesión queda aprobada tal como está en el código; el caso de borde de una
+     lista de un solo fichero cortado («VALE SALVO») se queda así.
+  2. A2: basta con la declaración; va a ERRORES-RECURRENTES con su lección.
+  3. La Next Action no cambia. `PROJECT_STATE.md` no entra en este commit, así que no hay bloque
+     «Next Action HECHA».
+  4. La hoja: solo el «Estado» de R6a.8, que sigue EN MARCHA, con la frase de esta rama detrás de su
+     lector y la última frase nueva («… primero la pasada previa, y el lector solo con la copia que
+     vale»). Nada más de la hoja.
+  5. Entran al final de DEUDA.md las cuatro líneas de la orden: mypy de `scripts/`, los puntos 3 y 7
+     de revisor.md, el literal «.» de la guardia y el mensaje final en RITUAL.md. DEUDA.md queda con
+     90 viñetas, y `test_deuda.py`, `test_project_state_rutas.py` y `test_hoja_de_ruta.py` pasan con
+     ellas (39 passed). Ninguna sale.
+  6. Las filas de HOLDOUT de la rama se quedan con «No».
+  7. Lo que «Para la orden de cierre» deja para la rama de la lectura (el orden exacto y las
+     herencias) no cambia nada en este cierre: lo recoge su encargo.
+- **Negativas de la guardia en el cierre.** Ninguna hasta este commit.
+- **El uso del plan.** No medido.
+- **PROJECT_STATE.md.** 10.314 bytes en la rama, por debajo de 25.000; este commit no lo toca. Nada a
+  Completed Features ni a Change Log.
+- **Commits de la rama** (7):
+  - `6ac77db3` la apertura: encargo, contrato, Archivo 106, el informe con la base y la fila de
+    HOLDOUT del 2026-12-09;
+  - `9b93212a` la fase 0;
+  - `ae494ae1` F1;
+  - `f630a89f` F2 y la entrega sin CI ni revisor;
+  - `3a6ad482` los hallazgos del revisor;
+  - `faf63708` el PASO 1 de la orden de cierre;
+  - y este, `chore(cierre)`. Sale el contrato, y entran este registro, la fila de
+    ERRORES-RECURRENTES, el «Estado» de R6a.8 y las cuatro líneas de DEUDA.md.
+- **Las filas de HOLDOUT-EXPOSICIONES de la rama.** Dos, con «No» (decisión 6):
+  - la del 2026-12-09, de la apertura (`6ac77db3`);
+  - la del 2026-12-10, del PASO 1 y el cierre (`faf63708`).
+
+  Las dos dicen lo que leen los `make check` de la rama (el M1 de marzo y de junio para calentar); la
+  segunda cubre los del cierre.
