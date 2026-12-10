@@ -1,7 +1,7 @@
 # LECTURA-REJILLA-H4 · La lectura de R6a.8: el lector pre-registrado sobre el journal real de la demo
 
-> PLANTILLA: informe de la rama `trabajo/lectura-rejilla-h4`. Estado: EN CURSO («Estado», al
-> final). La base, la 0.0, el inventario 0.1, el auditor 0.2, F1, la parada de la copia, la pasada
+> PLANTILLA: informe de la rama `trabajo/lectura-rejilla-h4`. Estado: LISTA PARA REVISIÓN, NO
+> cerrada («Estado», al final). La base, la 0.0, el inventario 0.1, el auditor 0.2, F1, la parada de la copia, la pasada
 > previa, el veredicto del lector, las dos frases de `mql5/JOURNAL.md`, «El encargo, punto por
 > punto», las negativas de la guardia, las desviaciones, «Lo que no se pudo medir o decidir», «Para
 > la orden de cierre», la CI y el revisor se escriben aquí según avanza la rama.
@@ -420,3 +420,163 @@ del journal y no obliga a recompilar ni a reinstalar. El formato, los eventos, e
 escribe el EA no cambian, y `JOURNAL.md` no se compila. Desde este commit, `git diff 80b6072e
 main -- mql5/` ya no sale vacío al cerrar la rama. Lo que eso pide en la hoja (0.2, fila g; H3) va a
 «Para la orden de cierre».
+
+## La entrega
+
+**D7 tras el commit de F4** (`git diff --stat 80b6072e HEAD -- mql5/`, en su propia llamada):
+
+     mql5/JOURNAL.md | 15 ++++++++++++---
+     1 file changed, 12 insertions(+), 3 deletions(-)
+
+**Lo que no cambia** (`git diff --stat main...HEAD`, tras F4):
+
+     PROJECT_STATE.md                                   |   8 +-
+     contrato.yaml                                      |  32 ++
+     docs/encargos/trabajo-lectura-rejilla-h4.md        | 135 +++++++
+     docs/state/HISTORIA.md                             |  97 +++++
+     docs/validation/HOLDOUT-EXPOSICIONES.md            |   1 +
+     docs/validation/LECTURA-REJILLA-H4.md              | 422 +++++++++++++++++++++
+     .../anexos/LECTURA-REJILLA-H4/lectura.txt          |  46 +++
+     .../LECTURA-REJILLA-H4/lista-de-la-copia.txt       |  11 +
+     .../anexos/LECTURA-REJILLA-H4/pasada-previa.txt    |  16 +
+     mql5/JOURNAL.md                                    |  15 +-
+     10 files changed, 776 insertions(+), 7 deletions(-)
+
+`PROJECT_STATE.md` mide 10.271 bytes (`wc -c`), por debajo del tope de 25.000.
+
+Ningún fichero de `rutas_protegidas`: ni `docs/plan/REJILLA-H4.yaml`, ni `scripts/`, ni `tests/`, ni
+`knowledge/`, ni `docs/adr/`, ni `docs/state/DEUDA.md`, ni `docs/plan/HOJA-DE-RUTA.md`, ni nada de
+`mql5/` fuera de `JOURNAL.md`. `sha256sum docs/plan/REJILLA-H4.yaml` sigue en `6a8d1115…600a`
+(medido tras F4). `anclaje_h4` no se tocó (`knowledge/` sin cambios en el diff).
+
+## El encargo, punto por punto
+
+| # | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| 1 | Abrir con `abrir-rama`; encargo tal cual | Hecho | `34fcc0ec`; «Base» |
+| 2 | QUÉ NO CAMBIA: yaml, lector y tests; `anclaje_h4`; `knowledge/`; de `mql5/` solo `JOURNAL.md` y en F4; hoja y DEUDA; MetaTrader, `D:\` | Hecho | «La entrega»: el diff contra `main` y contra `80b6072e`; la sesión no abrió la carpeta de MetaTrader ni `D:\` |
+| 3 | LECTURA | Hecho, con dos lecturas declaradas | `HOJA-DE-RUTA.md:650-653` (0.2) y `REJILLA-H4.md:424-473` (F3, «Lecturas declaradas»): fuera de los tramos por número que nombra el encargo, por las razones dichas; la copia, solo con `ls`, `sha256sum`, `wc -l` y el lector |
+| 4 | D1: la copia, la hace Aleks pasadas las 17:10, con el EA puesto, carpeta nueva; se lee entera | Hecho | Respuesta de Aleks (17:29); seis ficheros, todos leídos |
+| 5 | D2: criterio tal cual, ninguna ventana excluida, huecos como contexto | Hecho | F3, «Los huecos» |
+| 6 | D3: pasada previa primero; líneas de cada fichero; símbolo, capa_hash, cadena | Hecho | F2, puntos 3 y 4 |
+| 7 | D4: `--commit 80b6072e` | Hecho | F2 y F3, las órdenes |
+| 8 | D5: anexo con las tres cosas; la copia fuera de git | Hecho de otra forma (la pasada previa, con LF) | F2.5 y F3.2; desviación 1 |
+| 9 | D6: veredicto sin interpretar, leído en «VEREDICTO:» | Hecho | F3.3: CASA |
+| 10 | D7: F1 antes; a) y b); diff solo `JOURNAL.md`; `test_capa_mt5.py` en verde | Hecho | F1; F4; «La entrega» |
+| 11 | D8: el build de cada arranque; la deuda propuesta | Hecho | F2.4 (6380 los tres); «Para la orden de cierre», 3 |
+| 12 | D9: DEUDA:27 no se paga; las dos observaciones como relato | Hecho | F2, el relato frente a la pasada previa; «Para la orden de cierre», 5 |
+| 13 | El relato: recuento de `arranque` y `fin` por fichero | Hecho | F2, la tabla |
+| 14 | FASE 0: 0.0, 0.1, 0.2, un commit, sin parada | Hecho | `e2bf874c` |
+| 15 | F1 | Hecho | F1 |
+| 16 | PARADA DE LA COPIA: la respuesta tal cual, con su hora, bajo la cabecera pedida, en el commit de F3 | Hecho | `d35b513e`; las dos respuestas, en el encargo y aquí |
+| 17 | F2.1 a F2.4 | Hecho | F2 |
+| 18 | F3.1 a F3.4 (el lector una vez; `cp`; el veredicto con sus palabras; D6) | Hecho | F3 |
+| 19 | F4, un commit | Hecho | `b63160c5` |
+| 20 | Cada commit: estadiar → `make check` → leer → commit; cada ejecución en su llamada; horas con `date` | Hecho | los cuatro `make check`, abajo |
+| 21 | Negativas de la guardia, en el momento | Hecho | «Las negativas de la guardia»: cuatro, en las cuatro lo que propuso |
+| 22 | La respuesta del consultor, puntos 1 a 4 | Hecho | «Respuesta del consultor…», cómo se aplica |
+| 23 | ENTREGA: push como `fix/`, CI de Linux; revisor con su alcance; informe con lo pedido; frase final | Hecho | «La CI», «El revisor» |
+
+Los `make check` de la rama, todos en verde y sellados: apertura `34fcc0ec` (4270 passed, 6 xfailed,
+22 min), fase 0 `e2bf874c` (la misma cuenta), F3 `d35b513e` (4270 passed, 6 xfailed,
+22 min 44 s, árbol `d29e457c`), F4 `b63160c5` (4270 passed, 6 xfailed, 22 min 44 s, árbol `1bd58194`).
+
+## Desviaciones
+
+1. **La salida de la pasada previa va al anexo con LF, no con los bytes de la redirección (CRLF).**
+   Aprobada por el consultor (punto 3 de su respuesta): sha256 de las dos en F2.5.
+2. **D7, decidida por el consultor:** `mql5/JOURNAL.md` cambia sin versión nueva y sin recompilar
+   (F4).
+3. **La primera respuesta de Aleks (11:16:47) no traía la copia:** la sesión no siguió y la pidió; se
+   copian las dos.
+4. **La copia trae seis ficheros, no los cinco del relato:** el sexto es el día en curso; valida y
+   cuenta (D1, «se lee la copia entera»). Sin él, el veredicto no se ha recalculado: el encargo no
+   lo pide y sería una cuenta a mano.
+5. **Lecturas fuera de los tramos por número del encargo:** `HOJA-DE-RUTA.md:650-653` (0.2) y
+   `REJILLA-H4.md:424-473` (F3).
+6. **Un guion de la carpeta de trabajo escribió un fichero** (`a_lf.py`, la pasada previa con LF),
+   fuera del repo; al repo solo entró con `cp`. Otro guion de solo lectura sacó del registro de la
+   conversación el texto exacto de la primera respuesta de Aleks (`primer_mensaje.py`), porque el
+   resumen de la conversación la traía de segunda mano.
+
+## Lo que no se pudo medir o decidir
+
+- Qué orden usó Aleks para copiar (D1 decía `Copy-Item`; su mensaje dice «PowerShell»).
+- La línea 547 del relato (el arranque del 10): la pasada previa no da números de línea.
+- Qué cierre produjo el `fin` del 10 ni por qué falta en el 7 (0.2, fila e).
+- Qué hace MQL5 con el disco lleno (`FileWriteArray` a medias, `FileFlush`): se leyó el código
+  (afirmación 12), no se midió.
+- El orden de `arranque` y `cambio_de_dia` en el journal real (F2, «El orden»).
+
+Exposiciones: ninguna más allá de la fila del día, que ya nombraba la pasada del lector (las horas
+de apertura H4 del servidor, sin precios).
+
+## Para la orden de cierre
+
+1. **El Estado de R6a.8 en `docs/plan/HOJA-DE-RUTA.md`: HECHA.** Texto propuesto, en lugar del de
+   `:668-676`: «HECHA (`trabajo/lectura-rejilla-h4`, `stable/F40m-lectura-rejilla-h4`;
+   LECTURA-REJILLA-H4.md): la copia de la semana del 2026-12-06 al 2026-12-10 más el día en curso
+   (`data/rejilla_h4/copia-20261210-1729/`, fuera de git; sha256 de cada fichero en
+   `anexos/LECTURA-REJILLA-H4/lista-de-la-copia.txt`), «COPIA: VALE» a la primera, y el lector
+   pre-registrado con `--commit 80b6072e`: VEREDICTO: CASA (26 aperturas, todas inicio de vela; 6 días
+   de mercado y 5 inicios de día). `anclaje_h4` no cambia de valor ni de estado. Lo que queda de la
+   demo, en DEUDA.md.» Cita: el «Hecho cuando» de `:666-667` («el journal trae las aperturas H4 de una
+   semana con un cambio de día y caen a las 17:00 de Nueva York»), y F3 de este informe. Y en el
+   «Qué es» (`:658-660`, H3 y fila g de la 0.2): que desde esta rama `mql5/` del commit difiere del
+   del tag solo en `mql5/JOURNAL.md`, documentación que no se compila (D7 de este encargo).
+2. **El recuadro de ADR-0027 §4** (no escrito: `docs/adr/` está protegido). Texto propuesto, junto
+   al recuadro de ADR-0090 §2:
+   «> **Recuadro del 2026-12-10 (`trabajo/lectura-rejilla-h4`): la verificación de este punto está
+   > hecha.** El EA 1.2 escribió en la demo de FTMO las aperturas H4 del servidor del 2026-12-04 al
+   > 2026-12-11 (hora del servidor), y el lector pre-registrado (`docs/plan/REJILLA-H4.yaml`,
+   > `scripts/leer_rejilla_h4.py`) dio CASA: las 26 aperturas distintas son inicio de vela de la
+   > rejilla de `anclaje_h4` (17:00 de Nueva York, 240 min), en 6 días de mercado y con 5 inicios de
+   > día (LECTURA-REJILLA-H4.md, F3; su salida, en `anexos/LECTURA-REJILLA-H4/lectura.txt`). No se abre
+   > ninguna ambigüedad y `anclaje_h4` no cambia de valor ni de estado.»
+3. **La deuda de D8**, para `docs/state/DEUDA.md` (protegido aquí). Línea propuesta: «Las pruebas del
+   script de la capa (`BotsitoPruebasCapa.mq5`) siguen sin repetirse en el build 6380 en el que corre
+   el EA (REJILLA-H4.md, «Para la orden de cierre», 11): las ocasiones del 2026-12-07 y del 2026-12-10
+   no se aprovecharon (LECTURA-REJILLA-H4.md, D8). Dueño: el desmontaje de la demo, antes de que
+   venza la prueba (hacia el 2026-12-17), con el mismo `.ex5`, el golden v3 y el build del día
+   apuntado.»
+4. **La deuda de la afirmación 12** (CIERTA, con dos matices). Línea propuesta: «El EA v3 da la vela
+   H4 por escrita aunque `JournalEscribir` falle (`mql5/Experts/Botsito.mq5:47-48` no mira lo que
+   devuelve, y `g_ultima_h4` impide reintentarla en esa sesión del EA): con el disco lleno puede
+   faltar una apertura sin rastro en el journal (solo un `Print` en Expertos). Solo resta aperturas,
+   nunca da un NO CASA. Qué hace MQL5 con el disco lleno no está medido (LECTURA-REJILLA-H4.md, 0.0,
+   12). Dueño: la próxima rama que toque el EA.»
+5. **Lo que los dos reinicios aportan a `DEUDA.md:27`, sin sacarla.** Tras los dos, el EA volvió a
+   escribir `arranque` con `cadena_anterior` `sigue`, el mismo símbolo, el mismo `capa_hash`, la
+   versión 1.2 y el build 6380 (F2). La cadena siguió válida a través de los seis ficheros y el lector
+   no encontró ninguna apertura que no fuera inicio de vela (F3). El del 2026-12-07 no dejó `fin` y el
+   del 2026-12-10 sí. Es una observación de dos reinicios, no una prueba: sigue sin medir cuándo
+   escribe `vela_h4` (sin prueba dinámica) y si una deriva del reloj mueve `desfase_s`. Propuesta: la
+   línea `:27` gana «dos reinicios observados en la demo (2026-12-07 y 2026-12-10), con la cadena
+   seguida (LECTURA-REJILLA-H4.md, F2)» y sigue abierta.
+6. **Lo que queda por hacer con la demo antes de que venza la prueba (hacia el 2026-12-17):** las
+   pruebas del script en el 6380 (punto 3); la lectura del grabador F17 1.1 (`DEUDA.md:106`, otra
+   rama), que comparte MetaTrader; y decidir el desmontaje (quitar el EA, o dejarlo escribiendo): no
+   lo decide esta rama. El journal sigue creciendo: una copia nueva no cambia esta lectura, que es la
+   de `copia-20261210-1729`.
+7. **H1: las descripciones de `knowledge/spec/parametros.yaml`** (punto 4 de la respuesta): la de
+   `anclaje_h4` (`:323-330`, «sigue SIN HACER: la mide R6a.8») y la de `broker_dst` (`:172-174`)
+   quedan viejas. Se corrigen en una rama con `knowledge/` en su contrato, con `botsito spec docs
+   --escribir` en el mismo commit y el trailer `Fuente:`, sin tocar valor ni `estado: CONFIRMED`
+   (`:339`).
+8. **Para la fila de ERRORES-RECURRENTES del cierre:** el relato del disco lleno del encargo, que
+   decía «de las 08:49 a hacia las 09:53» cuando su fuente dice que se llenó hacia las 09:53
+   (`GRABADOR-SIN-BUCLE.md:34`; punto 1 de la respuesta: el error era del encargo); y la omisión
+   del 2026-12-07, cuando no se repitieron las pruebas del script en la ocasión que fijó REJILLA-H4.md
+   (D8: omisión del consultor). Más lo que encuentre el revisor.
+9. **H6:** la rama no es de fidelidad y no lleva la excepción a RUMBO §6; se declara sin decidir
+   nada (0.2).
+10. **`PROJECT_STATE.md`:** la Next Action no tiene entrada propia de R6a.8 (la F dice «R6a, en los
+    huecos»): nada sale ni entra por esta rama, salvo lo que el cierre escriba de Current
+    Branch y Completed Features.
+
+## Estado
+
+LISTA PARA REVISIÓN, NO cerrada (2026-12-10). La lectura de R6a.8 está hecha: VEREDICTO: CASA. Las
+dos frases de `mql5/JOURNAL.md`, corregidas. Faltan la CI de Linux por `fix/lectura-rejilla-h4` y
+el revisor, que se apuntan abajo. La rama no cierra ni crea el tag: espera la orden de cierre de
+Aleks.

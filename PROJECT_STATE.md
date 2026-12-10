@@ -7,7 +7,7 @@
 trabajo/lectura-rejilla-h4
 
 ## Current Feature
-trabajo/lectura-rejilla-h4, EN CURSO: la lectura de R6a.8 (el lector pre-registrado sobre la copia del journal de la demo) y las dos frases viejas de mql5/JOURNAL.md. Encargo docs/encargos/trabajo-lectura-rejilla-h4.md; informe docs/validation/LECTURA-REJILLA-H4.md.
+trabajo/lectura-rejilla-h4, LISTA PARA REVISIÓN (NO cerrada; VEREDICTO: CASA): la lectura de R6a.8 (el lector pre-registrado sobre la copia del journal de la demo) y las dos frases viejas de mql5/JOURNAL.md. Encargo docs/encargos/trabajo-lectura-rejilla-h4.md; informe docs/validation/LECTURA-REJILLA-H4.md.
 
 ## Stable Main State
 ad8f5de6 · merge de `trabajo/copia-del-journal` (tag `stable/F40l-copia-del-journal`), sobre `stable/F40k-cierre-escrito` (fdd9e6d6). Informe docs/validation/COPIA-DEL-JOURNAL.md; el registro del cierre, al final de HISTORIA.
