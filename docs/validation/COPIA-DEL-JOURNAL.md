@@ -137,6 +137,12 @@ la 0.0 y 32 del resto del encargo), 36 correctas, **0 incorrectas**, 8 con matiz
   enseña la única `vela_h4` de la primera copia de la demo, ya en `main` (el criterio está fijado por
   su sha256, así que verla no lo puede cambiar). La fila del día ya dice que la rama no lee material
   del trader ni ningún journal real.
+- En F1, F2 y la entrega: de `DEMO-FTMO.md`, otra vez las 395-442; de `REJILLA-H4.md`, por
+  `grep -n`, el encabezado de la 424 y las líneas 446 y 459-460 (horas del 2026-12-06, de
+  diciembre); de `mql5/JOURNAL.md`, las 22-51, 70-83 y 114-135, y de `mql5/`, un `grep` de las rutas
+  `Botsito\\…` (la 116 de JOURNAL.md y la 123 del script de pruebas); de `PROJECT_STATE.md`, la Next
+  Action; de `scripts/README.md`, las 98-119; y de `.claude/skills/entregar-rama/SKILL.md`, entero.
+  Ninguna exposición más.
 
 ## Las negativas de la guardia
 
@@ -152,6 +158,7 @@ escribe en el repo mientras corre) y copiadas aquí al terminar:
 | 5 | hacia las 20:57 | ese guion, con una variable y un bucle: «el nombre de entorno `deuda` no esta en la lista cerrada» | sin esa variable | lo que propuso: un `grep -c` por pieza con la ruta literal |
 | 6 | hacia las 21:03 (`date` a las 21:03:58, justo después) | `grep -c $'\r'` sobre este informe (contar retornos de carro antes de estadiarlo): «el argumento `$'\r'` se construye al ejecutarse» (la misma negativa que lista REJILLA-H4.md:505: error de la sesión) | rutas literales sin argumentos que se construyan; un fichero, con Read | la herramienta Grep sobre la ruta literal del informe, en modo recuento: 0 |
 | 7 | 21:45 (`date` a las 21:45:23, justo después) | F1, 0.0.13: `uv run python scripts/leer_rejilla_h4.py <carpeta temporal de sintéticos> --commit HEAD --solo-validar`, con el guion ya cambiado: «el codigo carga o ejecuta `sys.path.insert(...)`: cambia `sys.path` con un valor que no se calcula» (el `_src` del lector, que ya estaba en `main`; regla del punto 9 de la respuesta a la PARADA de `trabajo/guardia-g1`) | el módulo por una ruta o un nombre literal, o sin cargarlo | nada: no se reescribe ni se lanza de otra forma. Es la regla conocida (un guion cambiado en la rama lo lanza Aleks con `!`); lo que la orden haría lo ejercen los tests, que llaman a `main` (sección F1, 0.0.13) |
+| 8 | 21:51 (`date` a las 21:51:41, justo después) | `git status --short; date` antes del `make check` de F1: «ejecutar `date`: antes, en el mismo comando, va `git status --short`» (la trampa de `CLAUDE.md`, «Trampas medidas»: error de la sesión) | cada ejecución en su llamada | lo que propuso. Esta fila entró en el commit de F2: el Edit que la añadía falló (el texto de la fila 7 no casaba) y el `make check` de F1, lanzado en la misma tanda, ya corría sin ella; nada se escribe en el repo mientras corre |
 
 La 3 es, además, un falso positivo de la guardia: un `"."` dentro de una expresión que no abre nada
 se lee como la carpeta actual. Hallazgo **importa** para la rama de guardias (entrada propuesta en
@@ -344,9 +351,176 @@ de D1 no solo hayan visto en rojo el código de `main`, sino también el de la r
   en medio da lo mismo que una copia mal hecha. La copia se repite una vez (runbook); si vuelve a
   dar «NO VALE», lo decide la rama de la lectura (Para la orden de cierre, 1).
 
+## F2 · El runbook (D3)
+
+`docs/runbooks/DEMO-FTMO.md`: el párrafo «Copiar el journal» (las líneas 397-403 de `main`)
+reescrito, el párrafo nuevo «Lo que hace la sesión con una copia para la lectura» y una frase
+delante del bloque «Lo que comprueba la sesión en la primera copia», que no cambia. Nada más del
+runbook: `git diff -U0 main -- docs/runbooks/DEMO-FTMO.md` da un solo trozo, `@@ -397,7 +397,36 @@`
+(entran 36 líneas y salen 7), y el bloque de la primera copia sigue igual, de la línea 434 en
+adelante. El texto nuevo se escribió fuera del repo mientras corría el `make check` de F1 y entró
+con un guion de la carpeta de trabajo que cambia el párrafo viejo, buscado byte a byte, por el
+nuevo; después, un Edit para nombrar el párrafo nuevo en la frase de delante del bloque.
+
+Lo que dice, frente a D3:
+
+- **Una carpeta nueva y vacía por copia**, `data/rejilla_h4/copia-AAAAMMDD-HHMM/` con la fecha y la
+  hora de Lima, nunca encima de ficheros que ya estén: así el diálogo de Windows no llega a ofrecer
+  «Omitir» (que deja el fichero viejo de un día) ni «Mantener ambos» (que deja el « (2)» que D1
+  rechaza).
+- **La copia suelta del 2026-12-06** no se toca ni se mezcla: a la sesión se le da la carpeta nueva.
+- **El glob no baja ni sube**, comprobado en el código (`journals_de`: un glob sin `**` por cada
+  carpeta que se da, 0.0.1) y fijado por `test_la_carpeta_de_la_copia_no_baja_a_sus_subcarpetas_ni_sube`,
+  en verde con el guion de `main` y con el de la rama (F1). Por eso las subcarpetas de **Botsito**,
+  como `pruebas`, donde escribe el script de pruebas (`mql5/Scripts/BotsitoPruebasCapa.mq5:123`), se
+  quedan, y una copia vieja en `data/rejilla_h4/` no entra.
+- **Todos los `journal_*.jsonl`, tal cual, con el EA puesto.**
+- **El del día en curso puede salir cortado**, y la copia va unos diez minutos después del cambio de
+  día del servidor. El ejemplo de diciembre se confirmó antes de escribirlo: el primer arranque del
+  EA, `srv` 16:37:53 y `gmt` 14:37:53, «las 09:37:53 de Lima» (`REJILLA-H4.md:459-460`): el servidor
+  va siete horas por delante de Lima, su día cambia a las 17:00 de Lima y la copia va hacia las
+  17:10. Se cita en el runbook. Solo vale para diciembre (el servidor cambia de hora en verano y Lima
+  no), y el runbook lo dice así.
+- **«Se repite una vez y se dice»**, en otra carpeta nueva.
+- **El párrafo nuevo**: la pasada previa primero (la orden, con `--solo-validar`); con «COPIA: VALE»
+  o «COPIA: VALE SALVO EL ULTIMO FICHERO», el lector sobre la misma carpeta; con «COPIA: NO VALE», se
+  para; `journal.py` por la línea de órdenes no se usa para copias de lectura, porque imprime cada
+  apertura (0.0.6).
+- **La frase delante del bloque de la primera copia**: fue la comprobación de la copia del
+  2026-12-06; las copias para la lectura siguen el párrafo nuevo.
+
+Dos cosas más de lo que nombra D3, declaradas: la frase del Explorador, que se queda (decisión 5), y
+una frase en el párrafo nuevo que manda mirar las líneas de cada fichero y no solo la última,
+porque la pasada previa no ve dos cosas (F1, «Lo que la pasada previa no ve»): sin ella, el runbook
+diría menos de lo que el código hace y no hace.
+
+Ningún test lee este runbook (0.0.10); el `make check` de F2 lo comprueba igual.
+
+## El encargo, punto por punto
+
+| # | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| B1 | Base comprobada con git antes del primer commit, con sus sha, el tamaño de `PROJECT_STATE.md` y las viñetas de DEUDA | Hecho | «Base, comprobada con git al abrir»: 10.050 bytes y 86 viñetas |
+| B2 | Las skills de F40k, como están escritas | Hecho | `abrir-rama`, `fase-cero` y `entregar-rama`, en su orden |
+| C1 | El contrato: rama, riesgo, artefacto, tramo, rutas y comprobaciones | Hecho | `contrato.yaml`; cada `make check`, con su línea `CONTRATO:` en verde. No se amplió |
+| O | Todo con journals sintéticos; ningún journal real | Hecho | los tests y la copia de 0.0.13, de enero de 2030, escritos en carpetas temporales |
+| N1 | `docs/plan/` sin tocar; el criterio, lo que cuenta y el veredicto, igual | Hecho | `git diff --stat main...HEAD` (abajo); `test_rejilla_h4_criterio.py`, verde; `leer_aperturas`, `aperturas_distintas`, `veredicto` e `informe`, sin una línea cambiada (F1, «La regresión byte a byte») |
+| N2 | Para ficheros bien nombrados, el informe sin la opción nueva, byte a byte el de `main` | Hecho | `test_el_informe_de_una_copia_bien_nombrada_es_el_de_main`, verde antes y después (F1) |
+| N3 | `mql5/`, `tools/`, `src/`, los ADR, la spec, el lector de F17 y DEUDA, sin tocar | Hecho | `git diff --stat main...HEAD` (abajo) |
+| N4 | Ningún test de hoy se borra, se relaja ni se edita; el de las cifras, igual y verde | Hecho | el diff del test solo añade: el `import re` de la cabecera y los tests nuevos detrás de los de hoy (F1) |
+| N5 | La rama no ejecuta el lector sobre datos reales ni abre `data/`, MetaTrader ni `D:\` | Hecho | el lector solo corrió en los tests (carpetas temporales de pytest); la orden suelta sobre `C:/Users/USER/cdj-tmp/` la negó la guardia (negativa 7) |
+| L | La LECTURA | Hecho | «Lo que se leyó, y las exposiciones»; de REJILLA-H4.md y DEMO-FTMO.md, tramos por número de línea; ninguna fecha de octubre copiada; HOLDOUT, solo con `git diff -U0` |
+| D1 | Nombres estrictos | Hecho | F1: `journals_de`, sus 9 casos rojos con `main` y M9 |
+| D2 | `--solo-validar` | Hecho, con la decisión 1 | F1; las dos condiciones que la letra dejaba abiertas, cerradas hacia el lado de parar (decisión 1). «si» y «no» sin tilde, como el resto de lo que imprime el lector («inicio de vela si») |
+| D3 | El runbook | Hecho, con dos frases de más declaradas | F2 |
+| D4 | `scripts/README.md` y el docstring | Hecho | F1, «El guion» |
+| D5 | El orden, las herencias y el «Estado» de R6a.8 | Hecho | «Para la orden de cierre», 1 a 3 |
+| F0 | La fase 0: 0.0 (13), 0.1, 0.2 y 0.3, en un commit con su `make check`, y el título de decisiones de la skill | Hecho | 9b93212a; «Decisiones de la sesión (sin parada)» |
+| F1a | Rojos de verdad antes del cambio, sin commitear el rojo | Hecho | F1: los tests entraron con el guion de `main` y no se commitearon hasta tener el guion |
+| F1b | Las cinco pruebas de la opción, cada una con su mutación | Hecho | F1: M1 a M6 (M2 y M2b para el corte de en medio), y M7 a M9 de más |
+| F1c | Las dos regresiones, verdes antes y después | Hecho | F1 |
+| F1d | F1 en un commit | Hecho | ae494ae1 |
+| F2 | El runbook en un commit | Hecho | el commit `docs(copia-del-journal): F2 ...`, que trae también la fila 8 de las negativas y estas secciones de la entrega |
+| P | Cada commit: estadiar, `state check` si hay tests, `make check`, leer el log, commit; horas con `date` | Hecho | los cuatro commits, con su sello; el `state check` de F1 pidió el recuento nuevo de tests (2426 a 2442 en `PROJECT_STATE.md`) |
+| E1 | Push como `fix/copia-del-journal` y CI de Linux del último commit | Pendiente al escribir el commit de F2 | «La CI», en el commit siguiente |
+| E2 | Revisor con la LECTURA, el alcance de más y el añadido con sus mismas palabras | Pendiente al escribir el commit de F2 | «El revisor», en el commit siguiente |
+| E3 | El informe con los tests y su rojo o mutación, la regresión, mypy y «Para la orden de cierre» | Hecho | F1 y «Para la orden de cierre» |
+| E4 | La frase final, sin cerrar ni crear el tag | Hecho | «Estado» |
+
+Lo que la rama cambia frente a `main` (`git diff --name-status main`, con lo de F2 ya en el árbol):
+los diez ficheros del contrato y ninguno más: `PROJECT_STATE.md`, `contrato.yaml` (nuevo),
+`docs/encargos/trabajo-copia-del-journal.md` (nuevo), `docs/runbooks/DEMO-FTMO.md`,
+`docs/state/HISTORIA.md`, `docs/validation/COPIA-DEL-JOURNAL.md` (nuevo),
+`docs/validation/HOLDOUT-EXPOSICIONES.md`, `scripts/README.md`, `scripts/leer_rejilla_h4.py` y
+`tests/unit/test_leer_rejilla_h4.py`. Nada de `knowledge/`, `docs/adr/`, `src/`, `mql5/`,
+`tools/`, `docs/plan/`, `.claude/`, `data/`, `docs/state/DEUDA.md`, `scripts/leer_ordenes_f17.py` ni
+`tests/unit/test_rejilla_h4_criterio.py`.
+
+`PROJECT_STATE.md`: 10.314 bytes (10.050 en `main`; el tope de `tests/unit/test_project_state.py` es 25.000).
+
+## Para la orden de cierre
+
+1. **D5 · El orden exacto para la rama de la lectura** (lo que esta rama deja escrito; el runbook lo
+   dice para Aleks en `docs/runbooks/DEMO-FTMO.md`, «Copiar el journal» y «Lo que hace la sesión con
+   una copia para la lectura»):
+   1. Antes de nada, D7 del encargo de `trabajo/rejilla-h4-servidor` (`:45`): que `mql5/` en el
+      commit instalado (80b6072e) sea el de `stable/F40d-rejilla-h4-servidor`. Esta rama no toca
+      `mql5/` (contrato), así que no la mueve.
+   2. La copia: todos los `journal_*.jsonl` sueltos de **Botsito**, con el EA puesto, a una carpeta
+      NUEVA y vacía `data/rejilla_h4/copia-AAAAMMDD-HHMM/`, unos diez minutos después del cambio de
+      día del servidor (hacia las 17:10 de Lima en diciembre).
+   3. `uv run python scripts/leer_rejilla_h4.py data/rejilla_h4/copia-AAAAMMDD-HHMM --commit <el del
+      EA instalado> --solo-validar`, y se mira su última línea.
+   4. Con «COPIA: VALE» o «COPIA: VALE SALVO EL ULTIMO FICHERO», el lector sobre la MISMA carpeta,
+      con el mismo `--commit` y su `--salida`. Con «COPIA: NO VALE», se para sin pasarlo: la copia se
+      repite una vez en otra carpeta nueva, y se dice. Nunca `journal.py` por la línea de órdenes
+      sobre una copia de lectura: imprime las aperturas.
+   5. Que un «NO VALE» no distingue una copia mal hecha de un journal que de verdad trae un fichero
+      roto en medio (un reinicio con la última línea cortada, el «rota» del mapa T5): lo dicen las
+      líneas de cada fichero de la pasada previa, y lo decide esa rama con su encargo. Y que la
+      pasada previa no ve un fichero que falta antes de uno que abre cadena, ni las últimas líneas
+      enteras que faltan en el último (F1, «Lo que la pasada previa no ve»): la sesión mira sus
+      líneas, no solo la última.
+   6. La guardia: medido que niega lanzar el lector por la línea de órdenes mientras el guion
+      difiere del de `main` (negativa 7, por el `sys.path.insert` de `_src`), y que lo deja con el
+      guion igual al de `main` (0.0.3). Si la rama de la lectura no cambia el guion, lo lanza la
+      sesión; si lo cambia, lo lanza Aleks con `!`. Sin medir: con una carpeta de
+      `data/rejilla_h4/` como argumento (esta rama no abre `data/`).
+2. **D5 · Las herencias que esta rama no toca**, para el encargo de la rama de la lectura:
+   - las dos frases viejas de `mql5/JOURNAL.md`: la de `:118-119` («copiarlos con el EA puesto **no
+     está medido**», medido una vez el 2026-12-06) y la de `:129-130` (`vela_h4` «nunca delante» de
+     `cambio_de_dia`, con el caso de borde del revisor de R6a.8), `REJILLA-H4.md`, «Para la orden de
+     cierre», 10 y 13; con la regla de `mql5/JOURNAL.md:10` («Cambiar cualquier cosa de este
+     documento es una **versión nueva**, con su lector»), que decide si corregirlas es una v4
+     (auditor, H2);
+   - D7 (arriba, 1.1);
+   - las pruebas del script en el build del día (`REJILLA-H4.md:560-567` y `:632-639`): se repiten en
+     la primera ocasión en que MetaTrader tenga que cerrarse por otro motivo, apuntando el build;
+   - el hueco y el reinicio del 2026-12-07: el journal del EA tiene un hueco desde hacia las 11:34
+     hasta las 12:04:21 de Lima y un reinicio de MetaTrader, y el EA se volvió a cargar a mano
+     (`GRABADOR-SIN-BUCLE.md:36-37` y `:774-776`: «esa ventana no se lee como comportamiento del
+     EA»);
+   - la deuda del EA v3 (`docs/state/DEUDA.md:27`: sin medir qué hace tras un reinicio de
+     MetaTrader), que va con ese reinicio (auditor, H3).
+3. **D5 · El «Estado» de R6a.8 que propongo** (`docs/plan/HOJA-DE-RUTA.md:668-672`; `docs/plan/`
+   está protegido en esta rama, así que lo aplica el cierre si el consultor lo da por bueno): sigue
+   EN MARCHA, y detrás de «… y su lector, `scripts/leer_rejilla_h4.py`.» entra: «Desde
+   `trabajo/copia-del-journal` (`stable/F40l-copia-del-journal`; COPIA-DEL-JOURNAL.md), el lector
+   rechaza los journals mal nombrados o repetidos y tiene una pasada previa, `--solo-validar`, que
+   dice si la copia vale sin enseñar ninguna apertura; la copia, en una carpeta nueva
+   (`docs/runbooks/DEMO-FTMO.md`).» Y la última frase queda: «La lectura, en su propia rama, cuando
+   el journal tenga la semana: primero la pasada previa, y el lector solo con la copia que vale.»
+4. **Hallazgo del consultor para la rama de guardias**: los puntos 3 y 7 de `.claude/agents/revisor.md`
+   se contradicen para `docs/validation/HOLDOUT-EXPOSICIONES.md`: el 3 (`:67-69`) manda mirarlo solo
+   con `git diff -U0` o por número de línea, y nunca con un diff sin `-U0`; el 7 (`:93-96`) manda
+   `git diff main...HEAD -- <fichero>` (con contexto) sobre todo informe de `docs/validation` que ya
+   estaba en `main` y la rama cambia, y HOLDOUT lo es (auditor, 41). `revisor.md` no se edita en esta
+   rama: `.claude/` está protegido.
+5. **Hallazgo de la sesión para la rama de guardias** (importa): la guardia negó un guion de medida
+   que no abre nada por un literal `"."` dentro de `ord(".")`, leído como «la carpeta `.`» (negativa
+   3). Entrada propuesta para la Next Action: «la guardia no toma por ruta un `"."` que no es
+   argumento de una función que abre ficheros (negativa 3 de COPIA-DEL-JOURNAL.md)».
+6. **mypy de `scripts/`** (0.0.12 y auditor, H4): `REJILLA-H4.md:617` dice que la falta de mypy sobre
+   `scripts/` «ya está en Technical Debt», y `docs/state/DEUDA.md` no tiene ninguna línea con «mypy».
+   Esta rama no la añade (`docs/state/DEUDA.md` está protegido); si el consultor la quiere, es una
+   línea en el `chore(cierre)` con DEUDA en el contrato, o en la rama que la pague.
+7. **Para la fila de `docs/runbooks/ERRORES-RECURRENTES.md` del cierre**: de la sesión, la negativa 3
+   (reescribir un guion tras una negativa, en vez de seguir lo que proponía o parar; su dato no se
+   usó), las 4, 6 y 8 (un bucle `for`, un `$'\r'` y un `date` detrás de otra orden: trampas ya
+   escritas en `CLAUDE.md` o en REJILLA-H4.md) y un Edit lanzado en la misma tanda que el
+   `git add` y el `make check` de F1, que falló sin que lo demás esperara (la fila 8 entró en el
+   commit siguiente).
+8. **La Next Action**: no sale ni cambia ninguna línea (ninguna nombra la copia del journal; R6a va
+   «en los huecos», F). Entra, si el consultor la quiere, una para la rama de guardias con los
+   hallazgos 4 y 5. **La hoja de ruta**: solo el «Estado» de R6a.8 (3). **DEUDA**: nada sale; entra,
+   si el consultor la quiere, la de mypy (6).
+9. **Fuera del repo** quedan, desechables, `C:/Users/USER/cdj-tmp/` (los borradores, los guiones de
+   medida y la copia sintética de 0.0.13) y los ficheros de la carpeta de trabajo de la sesión; el
+   clon de las mutaciones ya se borró.
+
 ## Estado
 
-EN CURSO: fase 0 y F1 hechas; sigue F2 (el runbook).
+EN CURSO: fase 0, F1 y F2 hechas; faltan la CI de `fix/copia-del-journal` y el revisor.
 
 ## Anexo A · El informe del auditor-encargo, tal cual
 
