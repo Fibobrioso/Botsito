@@ -1,0 +1,32 @@
+rama: trabajo/lectura-rejilla-h4
+riesgo: medio  # lee por primera vez el journal real de la demo con el lector y corrige dos frases de mql5/JOURNAL.md; no toca codigo, ni el criterio pre-registrado, ni la spec
+artefacto: docs/validation/LECTURA-REJILLA-H4.md
+tramo: "R6a · La capa de MT5 que no decide operaciones (ADR-0082)"
+rutas_permitidas:
+  - docs/encargos/trabajo-lectura-rejilla-h4.md
+  - docs/validation/LECTURA-REJILLA-H4.md
+  - docs/validation/anexos/LECTURA-REJILLA-H4/  # las dos salidas del lector y la lista de sha256 de la copia
+  - docs/validation/HOLDOUT-EXPOSICIONES.md  # la fila de cada dia
+  - docs/state/HISTORIA.md  # el Archivo de la apertura
+  - PROJECT_STATE.md
+  - mql5/JOURNAL.md
+rutas_protegidas:
+  - knowledge/
+  - docs/adr/
+  - src/
+  - scripts/
+  - tests/
+  - tools/
+  - docs/plan/
+  - docs/runbooks/
+  - .claude/
+  - data/
+  - docs/state/DEUDA.md
+  - mql5/Experts/
+  - mql5/Include/
+  - mql5/Scripts/
+  - mql5/README.md
+comprobaciones:
+  - uv run botsito state check
+  - uv run pytest tests/unit/test_leer_rejilla_h4.py tests/unit/test_rejilla_h4_criterio.py tests/contract/test_capa_mt5.py -q
+  - make check > make-check.log 2>&1
