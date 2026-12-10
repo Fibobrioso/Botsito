@@ -115,8 +115,14 @@ es una versión nueva. No son de la firma, del bróker, del instrumento ni de la
 
 `MQL5\Files\Botsito\journal_AAAAMMDD.jsonl`, uno por **día del servidor** (`srv`). Se abren con
 `FILE_READ|FILE_WRITE|FILE_BIN|FILE_SHARE_READ` y se escribe al final (`FileSeek`): nunca se
-truncan. `FILE_SHARE_READ` deja leerlos a otros mientras el EA los tiene abiertos, pero copiarlos con
-el EA puesto **no está medido**: las copias de la demo se hicieron con el EA quitado.
+truncan. `FILE_SHARE_READ` deja leerlos a otros mientras el EA los tiene abiertos, y copiarlos con
+el EA puesto está medido dos veces en la demo: el 2026-12-06, con el Explorador, el fichero del día
+validó entero, con su última línea completa (`docs/validation/REJILLA-H4.md`, «El EA en la demo y
+la primera copia de su journal (2026-12-06)»); y el 2026-12-10, desde PowerShell, los seis ficheros
+de la semana validaron a la primera, también el del día en curso
+(`docs/validation/LECTURA-REJILLA-H4.md`, F2). Aun así, el fichero del día en curso lo tiene
+abierto el EA y puede salir con la última línea cortada: la copia para una lectura se hace cuando
+el día que interesa ya cerró (`docs/runbooks/DEMO-FTMO.md`, «Copiar el journal»).
 
 - **La cadena sigue entre días y entre reinicios.** Al arrancar, el EA busca el journal más
   reciente de la carpeta y lee su última línea: si valida (acaba en LF, empieza por
@@ -127,7 +133,10 @@ el EA puesto **no está medido**: las copias de la demo se hicieron con el EA qu
 - El cambio de día abre el fichero del día nuevo; su primera línea (`cambio_de_dia`) lleva el `prev`
   de la última del día anterior. Con el EA corriendo seguido; si a medianoche no está puesto, el
   fichero del día lo abre lo primero que escriba (`arranque`, por ejemplo). En v3, `vela_h4` va
-  detrás de `cambio_de_dia` y `sesiones`, nunca delante.
+  detrás de `cambio_de_dia` y `sesiones` con el EA corriendo seguido. Tiene un caso de borde: si el
+  EA arranca sin conexión antes del cambio de día y conecta ya en el día nuevo, escribe `cuenta`,
+  `reloj`, `sesiones` y `vela_h4` antes del `cambio_de_dia`, y la primera línea del fichero del día
+  nuevo es entonces `cuenta` (`docs/validation/REJILLA-H4.md`, «Para la orden de cierre», 13).
 - El validador lee uno o varios ficheros, en orden, como una sola cadena; una cadena nueva en medio
   solo es válida si la abre un `arranque` con `cadena_anterior: rota`:
 

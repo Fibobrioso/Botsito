@@ -377,3 +377,46 @@ demo y la primera copia de su journal (2026-12-06)». La sesión la leyó para l
 manda decir lo que salió en la copia del 2026-12-06 citando REJILLA-H4.md, y la localizó por su
 encabezado, al que apunta `DEMO-FTMO.md:412`. Además, `DEMO-FTMO.md:397-432` (el tramo de D1 y D3)
 y `mql5/JOURNAL.md:108-135`.
+
+F2 y F3 van en el commit `d35b513e`. Su `make check` salió en verde y sellado: 4270 passed,
+6 xfailed, en 22 min 44 s; `CONTRATO:` y `G2:` en verde; sello sobre el árbol `d29e457c`.
+
+## F4 · Las dos frases de `mql5/JOURNAL.md` (2026-12-10, hacia las 18:00 de Lima)
+
+Se hace porque el veredicto fue CASA (D6), y con D7 comprobado en F1. Solo cambian las dos frases.
+La línea 10 y las 127-128 quedan intactas: el diff empieza en la 118 y la siguiente parte empieza en
+la 130 vieja, `git diff -U0`.
+
+**a) La frase de las líneas 118-119.** Antes decía «… pero copiarlos con el EA puesto **no está
+medido**: las copias de la demo se hicieron con el EA quitado.» Ahora dice que copiarlos con el EA
+puesto está medido dos veces en la demo, y lo que salió cada vez:
+- el 2026-12-06, con el Explorador, el fichero del día validó entero, con su última línea completa
+  (REJILLA-H4.md:471-472);
+- el 2026-12-10, desde PowerShell, los seis ficheros validaron a la primera, también el del día en
+  curso (F2, arriba).
+
+Añade que el fichero del día en curso puede salir con la última línea cortada, por lo que la copia
+para una lectura se hace cuando el día ya cerró (`DEMO-FTMO.md:407-413`). La de hoy validó a la
+primera, y así se dice. No nombra `Copy-Item`, porque el mensaje de Aleks no dice la orden: dice
+«PowerShell».
+
+**b) La frase de las líneas 129-130.** Antes decía «En v3, `vela_h4` va detrás de `cambio_de_dia`
+y `sesiones`, nunca delante.» Pierde el «nunca delante» y dice que ese orden vale con el EA
+corriendo seguido. Gana el caso de borde de REJILLA-H4.md, punto 13 (`:646-650`): si el EA arranca
+sin conexión antes del cambio de día y conecta ya en el día nuevo, escribe `cuenta`, `reloj`,
+`sesiones` y `vela_h4` antes del `cambio_de_dia`, y la primera línea del fichero del día nuevo es
+entonces `cuenta`. Lo último es el punto 2 de la respuesta: no se tocan las líneas 127-128. No
+afirma nada del journal real, porque la pasada previa no lo permite (F2, «El orden»).
+
+**Las comprobaciones de D7:**
+- Antes del commit, `git diff --stat 80b6072e -- mql5/`: `mql5/JOURNAL.md | 15 ++++++++++++---`,
+  1 file changed, y ningún otro fichero.
+- `git diff --stat 80b6072e HEAD -- mql5/`, tras el commit: en «La entrega».
+- `uv run pytest tests/unit/test_leer_rejilla_h4.py tests/unit/test_rejilla_h4_criterio.py tests/contract/test_capa_mt5.py -q`:
+  todo en verde.
+
+**Desviación decidida por el consultor (D7):** cambiar `mql5/JOURNAL.md` no es una versión nueva
+del journal y no obliga a recompilar ni a reinstalar. El formato, los eventos, el lector y lo que
+escribe el EA no cambian, y `JOURNAL.md` no se compila. Desde este commit, `git diff 80b6072e
+main -- mql5/` ya no sale vacío al cerrar la rama. Lo que eso pide en la hoja (0.2, fila g; H3) va a
+«Para la orden de cierre».
