@@ -37,7 +37,7 @@ Las trece del encargo, medidas en esta rama sobre `main` (los ficheros que citan
 | 1 | `journals_de` recoge `sorted(r.glob("journal_*.jsonl"))` de cada carpeta y el fichero suelto tal cual; el glob no es recursivo y casa «journal_X (2).jsonl» | CIERTA | `scripts/leer_rejilla_h4.py:417-422`, el glob en la `:421`: un patrón sin `**` solo mira las entradas directas de la carpeta, y `*` casa espacios y paréntesis. Lo fijan en F1 tests que corren también con el código de `main`: los rojos de D1 (el glob de hoy lee « (2)» y « - copia») y `test_la_carpeta_de_la_copia_no_baja_a_sus_subcarpetas_ni_sube`. |
 | 2 | `validar_ficheros` ordena por (nombre, ruta), pone `anterior` a `None` si un fichero no valida o no sigue al anterior; `Fichero` guarda nombre, si valida, motivo, enlace y líneas, vacías si no valida | CIERTA | `:181` (la clave), `:186` y `:200` (`anterior = None`), `:164-170` (la clase, `lineas = ()` por defecto), `:185` y `:199` (sin líneas), `:203` (con ellas). La función va de la `:173` a la `:205`. |
 | 3 | `main` exige `--commit` y `--salida`, devuelve 2 ante un `RejillaError` y 0 si no; argparse sale con 2 ante un argumento mal dado; un fichero suelto inexistente da hoy una traza | CIERTA | `:428-429` (`required=True`), `:444-446` (`return 2`), `:450` (`return 0`). Medido con el guion de `main` (2026-12-09, tras sellar la apertura): `uv run python scripts/leer_rejilla_h4.py --commit HEAD` da «error: the following arguments are required: journals, --salida» y sale con 2; con un `journal_20300107.jsonl` suelto que no existe (en una carpeta temporal fuera del repo), traza que acaba en `FileNotFoundError: [Errno 2] No such file or directory`. Matiz de forma (auditor, 3 y 43): argparse no hace que `main` DEVUELVA 2, lanza `SystemExit(2)`; por eso la regresión de `--salida` (F1) espera `SystemExit` con código 2 y el requisito nuevo sale por `ap.error`. |
-| 4 | Los tests nombran sus journals `journal_AAAAMMDD.jsonl`, solo `test_la_orden_con_el_commit_y_una_carpeta` pasa por `journals_de`, y D1 no cambia ningún resultado de hoy | CIERTA por lectura; la ejecución tras D1, en F1 | `tests/unit/test_leer_rejilla_h4.py:75-77` (`journal_{dia:%Y%m%d}.jsonl`) y la `:273` (el único nombre escrito a mano, también así); `lector.main` solo en `:412`, `:419` y `:420`, y `journals_de` solo desde `main` (`leer_rejilla_h4.py:440`); en la `:420` el commit falso falla antes (`:439`). Lo que dan los tests de hoy con D1 ya escrito se mide en F1 (sección F1). |
+| 4 | Los tests nombran sus journals `journal_AAAAMMDD.jsonl`, solo `test_la_orden_con_el_commit_y_una_carpeta` pasa por `journals_de`, y D1 no cambia ningún resultado de hoy | CIERTA (por lectura en la fase 0; medida en F1: los 20 casos de hoy, en verde con el guion de `main` y con el de la rama) | `tests/unit/test_leer_rejilla_h4.py:75-77` (`journal_{dia:%Y%m%d}.jsonl`) y la `:273` (el único nombre escrito a mano, también así); `lector.main` solo en `:412`, `:419` y `:420`, y `journals_de` solo desde `main` (`leer_rejilla_h4.py:440`); en la `:420` el commit falso falla antes (`:439`). Lo que dan los tests de hoy con D1 ya escrito se mide en F1 (sección F1). |
 | 5 | El test de las cifras exige enteros en {0, 1, 2, 1000} y ningún texto con «EURUSD», «17:00», «America/New_York», «1800», «120» ni «240» | CIERTA | `test_leer_rejilla_h4.py:380-396`: los `bool` quedan fuera (`:389`), y los textos son todos los `ast.Constant` de tipo `str`: docstrings, y también los trozos literales de cada f-string. |
 | 6 | `journal.py`, por la línea de órdenes, imprime cada `vela_h4` con sus datos; el lector usa de él `leer`, `GENESIS` y `JournalError` | CIERTA | `src/botsito/mql5bridge/journal.py:298-301` (`vela_h4` en la tupla de la `:299`), que `main` imprime en la `:321`; el lector los importa en `leer_rejilla_h4.py:177` (y `GENESIS` también en la `:242`). |
 | 7 | `arranque` trae en `datos` `version_ea`, `build`, `simbolo`, `conectado` y `cadena_anterior` (ninguna, sigue o rota); `capa_hash` es clave de la línea; existe `fin` | CIERTA | `mql5/JOURNAL.md:75`, `:65` (la tabla de claves de la línea) y `:82`. |
@@ -46,7 +46,7 @@ Las trece del encargo, medidas en esta rama sobre `main` (los ficheros que citan
 | 10 | DEMO-FTMO.md, «Copiar el journal» (397-403) y el bloque siguiente (405-415); ningún test fija texto del runbook y no es documento vivo | MATIZ | Los dos tramos, en `docs/runbooks/DEMO-FTMO.md:397-403` y `:405-415`. `tests/contract/test_documentos_vivos.py:46-55`: no está en `VIVOS`. De los tests que nombran `DEMO-FTMO` o `docs/runbooks` (`git grep -l` sobre `tests`, sin `test_guardia_claude.py`), ninguno lee este runbook: `test_journal_demo_cierre.py:7` lo nombra en su docstring, y los demás leen otros runbooks o solo la carpeta (`test_tree.py:13`). Ninguna skill ni documento vivo cita sus líneas (`git grep -n -o 'DEMO-FTMO\.md:[0-9][0-9-]*'`: solo informes cerrados y encargos, que citan el `main` de su día). El matiz: `tests/unit/test_guardia_claude.py` no se ha mirado (lo prohíbe la LECTURA del encargo); lo cubre el `make check` de F2. |
 | 11 | Goldens y anexos de journals, todos `journal_AAAAMMDD.jsonl`; ningún uso de hoy da al lector otro nombre | CIERTA | `git ls-files tests/golden/journal tests/golden/journal_v2 tests/golden/journal_v3`: 9 ficheros, todos así. Con rutas literales y por recuento: `git ls-files -- 'tests/golden/*journal*.jsonl' 'docs/validation/anexos/*journal*.jsonl' 'mql5/*journal*.jsonl' \| wc -l` = 77 (9 goldens y 68 anexos), y `... \| grep -c -v -E '/journal_[0-9]{8}\.jsonl$'` = 0. El lector solo lo usan sus tests: `git grep -l leer_rejilla_h4 -- src scripts mql5 tools Makefile pyproject.toml .github` da su entrada de `scripts/README.md`, el propio guion y el docstring de `journal.py:34`; no se ha ejecutado nunca sobre un journal de la demo (REJILLA-H4.md:283-284). |
 | 12 | `scripts/` no pasa por mypy en `make check`; `uv run mypy --strict scripts/leer_rejilla_h4.py` a mano | MATIZ | Para este guion, cierto: `Makefile:40` pasa mypy por `packages = ["botsito", "tests"]` (`pyproject.toml:61`) y `Makefile:41` solo pasa en estricto los tres hooks y `scripts/contrato_rama.py`. Para «`scripts/`» entero, no: `contrato_rama.py` sí pasa, y esa línea prueba que mypy admite un fichero suelto de `scripts/`. El test del lector sí pasa por mypy estricto en `make check` (`tests`). Medido con el guion de `main`: `uv run mypy --strict scripts/leer_rejilla_h4.py` da «Success: no issues found in 1 source file»: mypy admite el fichero suelto. Después de F1, otra vez (sección F1). Además (auditor, H4): REJILLA-H4.md:617 dice que esta deuda «ya está en Technical Debt», y `docs/state/DEUDA.md` no tiene ninguna línea con «mypy»: a «Para la orden de cierre». |
-| 13 | Sin medir: que la guardia deja `uv run pytest` sobre el test cambiado y `uv run python scripts/leer_rejilla_h4.py` con sintéticos de una carpeta temporal, con el guion cambiado | SIN MEDIR en la fase 0 | Se mide en F1, con el guion y el test ya cambiados (sección F1). |
+| 13 | Sin medir: que la guardia deja `uv run pytest` sobre el test cambiado y `uv run python scripts/leer_rejilla_h4.py` con sintéticos de una carpeta temporal, con el guion cambiado | SIN MEDIR en la fase 0; en F1, MATIZ | Medida en F1, con el guion y el test ya cambiados: `uv run pytest` pasa la guardia; la orden del guion cambiado, no (negativa 7). Detalle en la sección F1. |
 
 ## 0.1 · Lo que los tests de hoy fijan de la salida del guion
 
@@ -151,6 +151,7 @@ escribe en el repo mientras corre) y copiadas aquí al terminar:
 | 4 | hacia las 20:55 | un bucle `for p in ...; do grep -c ...; done` (0.2): «el bucle `for` fija `p`, que no esta en `NOMBRES_DE_ENTORNO`» (la trampa ya escrita en `CLAUDE.md`, «Trampas medidas»: error de la sesión) | el guion con Write y su ejecución en otra llamada | lo que propuso |
 | 5 | hacia las 20:57 | ese guion, con una variable y un bucle: «el nombre de entorno `deuda` no esta en la lista cerrada» | sin esa variable | lo que propuso: un `grep -c` por pieza con la ruta literal |
 | 6 | hacia las 21:03 (`date` a las 21:03:58, justo después) | `grep -c $'\r'` sobre este informe (contar retornos de carro antes de estadiarlo): «el argumento `$'\r'` se construye al ejecutarse» (la misma negativa que lista REJILLA-H4.md:505: error de la sesión) | rutas literales sin argumentos que se construyan; un fichero, con Read | la herramienta Grep sobre la ruta literal del informe, en modo recuento: 0 |
+| 7 | 21:45 (`date` a las 21:45:23, justo después) | F1, 0.0.13: `uv run python scripts/leer_rejilla_h4.py <carpeta temporal de sintéticos> --commit HEAD --solo-validar`, con el guion ya cambiado: «el codigo carga o ejecuta `sys.path.insert(...)`: cambia `sys.path` con un valor que no se calcula» (el `_src` del lector, que ya estaba en `main`; regla del punto 9 de la respuesta a la PARADA de `trabajo/guardia-g1`) | el módulo por una ruta o un nombre literal, o sin cargarlo | nada: no se reescribe ni se lanza de otra forma. Es la regla conocida (un guion cambiado en la rama lo lanza Aleks con `!`); lo que la orden haría lo ejercen los tests, que llaman a `main` (sección F1, 0.0.13) |
 
 La 3 es, además, un falso positivo de la guardia: un `"."` dentro de una expresión que no abre nada
 se lee como la carpeta actual. Hallazgo **importa** para la rama de guardias (entrada propuesta en
@@ -226,9 +227,126 @@ Las decisiones que la sesión toma para seguir, con su porqué (el consultor las
    de Windows, no baja ni sube) lo fijan tests de F1 que corren con el código de `main`. Se declara
    como error de la sesión y como falso positivo de la guardia.
 
+## F1 · Nombres estrictos (D1) y la pasada previa (D2)
+
+**Los tests, antes que el guion.** Los tests nuevos entraron en `tests/unit/test_leer_rejilla_h4.py`
+con el guion todavía igual al de `main` (`git diff main --numstat` del guion, vacío; el del test,
+`334 0`: solo añade), y `uv run pytest tests/unit/test_leer_rejilla_h4.py -v` dio **42 recogidos:
+23 en verde y 19 en rojo**. Los 23 verdes son los 20 casos de hoy (15 funciones) y las tres
+regresiones; los 19 rojos, los 9 casos de D1 (con el guion de `main`, `assert (0 == 2)`: el glob lee
+el fichero y `main` da 0; el que no existe, `FileNotFoundError`) y los 10 de D2 (sin
+`--solo-validar`, `--salida` es obligatoria y argparse sale con `SystemExit(2)`). Con el guion de
+la rama: **42 en verde**. Ningún test de hoy se ha borrado, relajado ni editado (el diff solo
+añade, más el `import re` de la cabecera), y
+`test_el_lector_no_lleva_las_cifras_del_criterio_ni_del_registro` sigue como está y en verde: el
+guion nuevo solo lleva los enteros 0, 1, 2 y 1000, y ningún texto con las cifras prohibidas
+(comprobado también antes de llevarlo al repo, con la misma regla sobre el borrador).
+
+| Test nuevo | Con el guion de `main` | Con el de la rama | Lo que lo demuestra |
+|---|---|---|---|
+| `test_una_copia_de_windows_en_la_carpeta_es_un_error` (« (2)» y « - copia») | rojo: `0 == 2` | verde | el rojo de `main`, y M9 |
+| `test_un_fichero_suelto_con_otro_nombre_es_un_error` (5 nombres: « (2)», « - copia», `lunes.jsonl`, siete cifras, `.jsonl.txt`) | rojo: `0 == 2` | verde | el rojo de `main`, y M9 |
+| `test_el_mismo_dia_dos_veces_es_un_error` (en dos carpetas, y un fichero suelto y en su carpeta) | rojo: `0 == 2` | verde | el rojo de `main` |
+| `test_un_fichero_suelto_que_no_existe_es_un_error` | rojo: `FileNotFoundError` | verde | el rojo de `main` |
+| `test_la_carpeta_de_la_copia_no_baja_a_sus_subcarpetas_ni_sube` | verde | verde | regresión (0.0.1 y D3) |
+| `test_sin_solo_validar_la_salida_sigue_siendo_obligatoria` | verde | verde | regresión |
+| `test_el_informe_de_una_copia_bien_nombrada_es_el_de_main` | verde | verde | regresión byte a byte (abajo) |
+| `test_solo_validar_una_cadena_buena_vale_sin_ensenar_ninguna_apertura` | rojo | verde | M1 |
+| `test_solo_validar_el_fichero_de_en_medio_cortado_no_vale` («a media linea» y «entre dos lineas») | rojo | verde | M2 («entre dos lineas») y M2b (los dos) |
+| `test_solo_validar_solo_el_ultimo_cortado_vale_salvo_el_ultimo` | rojo | verde | M3 (y M2b) |
+| `test_solo_validar_un_hueco_antes_del_ultimo_no_vale` | rojo | verde | M2 y M2b (decisión 1) |
+| `test_solo_validar_una_copia_sin_sus_primeros_ficheros_no_vale` | rojo | verde | M7 (decisión 1) |
+| `test_solo_validar_dice_no_al_otro_simbolo_y_al_otro_capa_hash` | rojo | verde | M4 y M5 |
+| `test_solo_validar_no_escribe_la_salida_aunque_se_de` | rojo | verde | M6 |
+| `test_solo_validar_no_carga_el_registro_ni_aplica_el_criterio` | rojo | verde | M8 |
+| `test_solo_validar_tambien_rechaza_los_nombres_raros` | rojo | verde | M9 |
+
+**La regresión byte a byte.** `test_el_informe_de_una_copia_bien_nombrada_es_el_de_main` se
+escribió y pasó con el guion de `main` antes de tocarlo (es uno de los 23 verdes de arriba), y sigue
+en verde con el de la rama: cinco días sintéticos de enero de 2030, bien nombrados y con el
+`capa_hash` del `Generado.mqh` de `HEAD`, sin `--solo-validar`; el fichero de `--salida` y lo
+impreso son, byte a byte, las líneas que el test escribe (el formato del lector, con lo que sale del
+yaml y del registro tomado de ellos: `sha256`, anclaje, reloj, mínimos y `lo_que_sigue`): 30
+aperturas, «VEREDICTO: CASA». Es la forma que el encargo admite («un test que fije la salida antes
+de tocar el guion») en vez de `comparar-con-main`. Y el resto del lector no se toca: el diff contra
+`main` quita tres líneas (el `import` de `collections`, que suma `Counter`; el docstring de
+`journals_de`; y el `--salida` con `required=True`) y añade el resto.
+
+**El guion.** `scripts/leer_rejilla_h4.py`:
+- D1, en `journals_de` (`:519`): primero, las rutas que no existen; después, el glob de hoy por
+  carpeta, sin bajar; y todo nombre que no sea exactamente `journal_\d{8}\.jsonl` (`:63`,
+  `fullmatch`, ASCII) o que salga más de una vez es un `RejillaError` con las rutas en el mensaje:
+  salida 2 con y sin `--solo-validar`.
+- D2: `simbolo_del_criterio` (`:440`, solo `simbolo` del yaml), `_buenos` y `copia` (`:448` y
+  `:462`, la decisión 1), `informe_de_la_copia` (`:483`) y, en `main` (`:544`), `--salida` sin
+  `required` con `ap.error` si falta sin `--solo-validar` (`:556`) y la rama de `--solo-validar`
+  (`:558-570`), que vuelve antes de importar `cargar_registro`: no carga el registro, la rejilla ni
+  el reloj, y no llama a `leer_aperturas`, `aperturas_distintas`, `veredicto` ni `informe` (lo fija
+  `test_solo_validar_no_carga_el_registro_ni_aplica_el_criterio`, que los cambia por funciones que
+  fallan). Sale con 1 si la última línea es «COPIA: NO VALE» y con 0 si no (`:570`).
+- D4: la segunda línea de uso y dos párrafos (D1 y D2, con los tres textos y sus salidas) en el
+  docstring, y la entrada de `scripts/README.md`.
+
+**0.0.4 y 0.0.13, medidas.** La 0.0.4: los 20 casos de hoy, en verde con el guion de `main` y con el
+de la rama. La 0.0.13: la guardia deja `uv run pytest` sobre el test cambiado, en el repo y en el
+clon de las mutaciones; **no deja** lanzar el guion cambiado por la línea de órdenes
+(`uv run python scripts/leer_rejilla_h4.py <carpeta temporal> --commit HEAD --solo-validar`:
+negativa 7, por el `sys.path.insert` de `_src`, que ya estaba en `main`). No se rodea. Lo que esa
+orden haría lo ejercen los tests, que llaman a `main` con los mismos argumentos (todo salvo el
+`if __name__ == "__main__"`, que no cambia). Con el guion ya en `main`, la guardia lo deja lanzar,
+como en la fase 0 (0.0.3) con el de hoy. Si Aleks quiere verlo antes del cierre, la copia sintética
+de tres días que la sesión escribió fuera del repo sigue en su sitio:
+`! uv run python scripts/leer_rejilla_h4.py C:/Users/USER/cdj-tmp/copia-20300110-1710 --commit HEAD --solo-validar`
+(con el `capa_hash` de `HEAD`; tiene que acabar en «COPIA: VALE» y salir con 0).
+
+**mypy y ruff.** `uv run mypy --strict scripts/leer_rejilla_h4.py` con el guion de la rama:
+«Success: no issues found in 1 source file» (en la fase 0, con el de `main`, lo mismo). El test
+pasa por mypy estricto dentro de `make check`. `ruff check` y `ruff format --check` sobre los dos
+ficheros, limpios.
+
+**Las mutaciones.** En un clon desechable (`git worktree add --detach C:/Users/USER/cdj-mut HEAD`,
+con el guion y el test de la rama copiados encima, y los 42 en verde antes de mutar), una cada vez,
+vista en rojo y deshecha copiando otra vez el guion de la rama; al final, `cmp` de los dos ficheros
+contra los de la rama, los 42 otra vez en verde, y el clon borrado (`git worktree remove --force`,
+por su `.venv` y los dos ficheros copiados) antes del `make check`. Ninguna corrió con un
+`make check` en marcha. M2b y M7 a M9 van más allá de lo que pide el encargo: M2b, porque M2 no ve
+el corte «a media linea» (el fichero cortado ya no valida por sí solo, sin enlace que comprobar);
+M7 y M8, para las dos pruebas de la decisión 1 y de «no carga el registro»; M9, para que los tests
+de D1 no solo hayan visto en rojo el código de `main`, sino también el de la rama sin la regla.
+
+| Mutación | Qué cambia | Tests en rojo |
+|---|---|---|
+| M1 | la pasada previa imprime la primera apertura de cada fichero | `..._una_cadena_buena_vale_sin_ensenar_ninguna_apertura` |
+| M2 | `validar_ficheros` no comprueba el enlace con el anterior | `..._el_fichero_de_en_medio_cortado_no_vale[entre dos lineas]`, `..._un_hueco_antes_del_ultimo_no_vale` y uno de hoy, `test_un_fichero_que_no_sigue_la_cadena_del_anterior_no_cuenta` |
+| M2b | la copia solo mira los ficheros que validan | `..._el_fichero_de_en_medio_cortado_no_vale` (los dos), `..._solo_el_ultimo_cortado_vale_salvo_el_ultimo` y `..._un_hueco_antes_del_ultimo_no_vale` |
+| M3 | «VALE SALVO EL ULTIMO FICHERO» se trata como «NO VALE» | `..._solo_el_ultimo_cortado_vale_salvo_el_ultimo` |
+| M4 | no compara el símbolo (dice siempre «si») | `..._dice_no_al_otro_simbolo_y_al_otro_capa_hash` |
+| M5 | no compara el `capa_hash` (dice siempre «si») | `..._dice_no_al_otro_simbolo_y_al_otro_capa_hash` |
+| M6 | con `--solo-validar` escribe `--salida` si se da | `..._no_escribe_la_salida_aunque_se_de` |
+| M7 | el primer fichero no tiene que abrir una cadena | `..._una_copia_sin_sus_primeros_ficheros_no_vale` |
+| M8 | la pasada previa carga el criterio entero y el registro | `..._no_carga_el_registro_ni_aplica_el_criterio` |
+| M9 | `journals_de` deja pasar cualquier nombre | los 7 casos de nombres de D1 y `..._tambien_rechaza_los_nombres_raros` |
+
+**Lo que la pasada previa no ve.** Tres cosas, que no la hacen dar un veredicto falso al lector
+(lee lo que hay), pero que la sesión tiene que mirar en sus líneas y no solo en la última:
+
+- **Un fichero que falta justo antes de uno que abre una cadena nueva** (un reinicio del EA): el que
+  abre no tiene enlace que comprobar, y la copia puede salir «VALE». Como en el lector de `main`
+  (`validar_ficheros`, `scripts/leer_rejilla_h4.py:211-212`), un fichero que abre cadena cuenta sin
+  mirar si su `arranque` dice `rota` o `ninguna` (`mql5/JOURNAL.md:131-132` solo admite `rota` en
+  medio); la pasada previa imprime los nombres, en orden, y el `cadena_anterior` de cada arranque,
+  y ahí se ve el día que falta o la cadena que no debía abrirse.
+- **Las últimas líneas enteras que faltan en el último fichero**: «borrar las últimas líneas no se
+  detecta» (`mql5/JOURNAL.md:49-50`). Un fichero del día en curso copiado justo entre dos líneas sale
+  «VALE»; por eso el runbook pide la copia diez minutos después del cambio de día, con el día que
+  interesa ya cerrado.
+- **Que un «NO VALE» sea de la copia o del journal**: un journal que de verdad trae un fichero roto
+  en medio da lo mismo que una copia mal hecha. La copia se repite una vez (runbook); si vuelve a
+  dar «NO VALE», lo decide la rama de la lectura (Para la orden de cierre, 1).
+
 ## Estado
 
-EN CURSO: fase 0 hecha, sin parada (ninguna condición del encargo se da); sigue F1.
+EN CURSO: fase 0 y F1 hechas; sigue F2 (el runbook).
 
 ## Anexo A · El informe del auditor-encargo, tal cual
 

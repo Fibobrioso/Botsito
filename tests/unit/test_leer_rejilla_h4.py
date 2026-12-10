@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import ast
 import importlib.util
+import re
 import sys
 from collections.abc import Iterator
 from datetime import datetime, timedelta
@@ -418,3 +419,336 @@ def test_la_orden_con_el_commit_y_una_carpeta(
     vacia.mkdir()
     assert lector.main([str(vacia), "--commit", "HEAD", "--salida", str(salida)], RAIZ) == 2
     assert lector.main([str(carpeta), "--commit", "0" * 40, "--salida", str(salida)], RAIZ) == 2
+
+
+# --- trabajo/copia-del-journal: nombres estrictos (D1), la pasada previa (D2) y la regresion ----
+# Fechas sinteticas de enero de 2030 (LECTURA del encargo de la rama), con su propia constante: los
+# ayudantes de arriba, de enero de 2026, no se tocan. El lunes 7 de enero de 2030 a las 00:00 del
+# servidor son las 17:00 del domingo en Nueva York, como el LUNES de arriba.
+
+LUNES_2030 = datetime(2030, 1, 7)
+HORAS_H4 = (0, 4, 8, 12, 16, 20)
+
+
+def _cadena_2030(dias: int = 3, capa: str = CAPA) -> Journal:
+    """`dias` dias del servidor desde el lunes 7 de enero de 2030, un fichero por dia con la vela de
+    cada hora de la rejilla, todo con el `capa_hash` que se da (como `_semana`)."""
+    j = Journal()
+    for d in range(dias):
+        dia = LUNES_2030 + timedelta(days=d)
+        j.fichero(dia)
+        if d == 0:
+            j.arranque(dia, "ninguna", capa=capa)
+        else:
+            antes = (dia - timedelta(days=1)).date().isoformat()
+            datos = {"dia_anterior": antes, "dia_nuevo": dia.date().isoformat()}
+            j.linea("cambio_de_dia", datos, dia, capa=capa)
+        for h in HORAS_H4:
+            j.vela(dia + timedelta(hours=h), capa=capa)
+    return j
+
+
+def _carpeta(tmp_path: Path, ficheros: list[tuple[str, bytes]], nombre: str = "copia") -> Path:
+    carpeta = tmp_path / nombre
+    carpeta.mkdir()
+    for n, contenido in ficheros:
+        (carpeta / n).write_bytes(contenido)
+    return carpeta
+
+
+def _orden(lector: ModuleType, rutas: list[Path], tmp_path: Path, *otras: str) -> tuple[int, Path]:
+    """`main` con `--commit HEAD` y `--salida`; devuelve la salida y el fichero de `--salida`."""
+    salida = tmp_path / "salida.txt"
+    argumentos = [str(r) for r in rutas] + ["--commit", "HEAD", "--salida", str(salida), *otras]
+    return lector.main(argumentos, RAIZ), salida
+
+
+def _solo_validar(
+    lector: ModuleType, carpeta: Path, capsys: pytest.CaptureFixture[str]
+) -> tuple[int, list[str]]:
+    codigo = lector.main([str(carpeta), "--commit", "HEAD", "--solo-validar"], RAIZ)
+    return codigo, capsys.readouterr().out.splitlines()
+
+
+# D1: rojos antes del cambio (el glob de hoy los lee y `main` da 0; el que no existe, una traza).
+
+
+@pytest.mark.parametrize("copia", ["journal_20300107 (2).jsonl", "journal_20300107 - copia.jsonl"])
+def test_una_copia_de_windows_en_la_carpeta_es_un_error(
+    lector: ModuleType, tmp_path: Path, capsys: pytest.CaptureFixture[str], copia: str
+) -> None:
+    ficheros = _cadena_2030(1).bytes()
+    carpeta = _carpeta(tmp_path, [*ficheros, (copia, ficheros[0][1])])
+    codigo, salida = _orden(lector, [carpeta], tmp_path)
+    assert codigo == 2 and not salida.exists()
+    assert copia in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    "nombre",
+    [
+        "journal_20300107 (2).jsonl",
+        "journal_20300107 - copia.jsonl",
+        "lunes.jsonl",
+        "journal_2030017.jsonl",
+        "journal_20300107.jsonl.txt",
+    ],
+)
+def test_un_fichero_suelto_con_otro_nombre_es_un_error(
+    lector: ModuleType, tmp_path: Path, capsys: pytest.CaptureFixture[str], nombre: str
+) -> None:
+    ((_, contenido),) = _cadena_2030(1).bytes()
+    suelto = tmp_path / nombre
+    suelto.write_bytes(contenido)
+    codigo, salida = _orden(lector, [suelto], tmp_path)
+    assert codigo == 2 and not salida.exists()
+    assert nombre in capsys.readouterr().err
+
+
+def test_el_mismo_dia_dos_veces_es_un_error(
+    lector: ModuleType, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    ficheros = _cadena_2030(1).bytes()
+    a = _carpeta(tmp_path, ficheros, "a")
+    b = _carpeta(tmp_path, ficheros, "b")
+    # en dos carpetas
+    codigo, salida = _orden(lector, [a, b], tmp_path)
+    assert codigo == 2 and not salida.exists()
+    assert "journal_20300107.jsonl" in capsys.readouterr().err
+    # y un mismo fichero dado dos veces: suelto y en su carpeta
+    codigo, salida = _orden(lector, [a, a / "journal_20300107.jsonl"], tmp_path)
+    assert codigo == 2 and not salida.exists()
+    assert "journal_20300107.jsonl" in capsys.readouterr().err
+
+
+def test_un_fichero_suelto_que_no_existe_es_un_error(
+    lector: ModuleType, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    falta = tmp_path / "journal_20300107.jsonl"
+    codigo, salida = _orden(lector, [falta], tmp_path)
+    assert codigo == 2 and not salida.exists()
+    assert "journal_20300107.jsonl" in capsys.readouterr().err
+
+
+# Verdes antes y despues del cambio: lo que el lector de `main` ya hace y no cambia.
+
+
+def test_la_carpeta_de_la_copia_no_baja_a_sus_subcarpetas_ni_sube(
+    lector: ModuleType, tmp_path: Path
+) -> None:
+    """El glob mira solo las entradas directas de la carpeta que se da (D3 del encargo)."""
+    ficheros = _cadena_2030(2).bytes()
+    (tmp_path / ficheros[0][0]).write_bytes(b"una copia vieja, suelta en la carpeta de arriba\n")
+    copia = _carpeta(tmp_path, ficheros, "copia-20300108-1710")
+    (copia / "apartados").mkdir()
+    (copia / "apartados" / ficheros[1][0]).write_bytes(b"otra, en una subcarpeta\n")
+    assert lector.journals_de([copia]) == [(str(copia / n), c) for n, c in ficheros]
+
+
+def test_sin_solo_validar_la_salida_sigue_siendo_obligatoria(
+    lector: ModuleType, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    carpeta = _carpeta(tmp_path, _cadena_2030(1).bytes())
+    with pytest.raises(SystemExit) as salida:
+        lector.main([str(carpeta), "--commit", "HEAD"], RAIZ)
+    assert salida.value.code == 2
+    assert "--salida" in capsys.readouterr().err
+
+
+def test_el_informe_de_una_copia_bien_nombrada_es_el_de_main(
+    lector: ModuleType,
+    entorno: dict[str, Any],
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Fijado con el guion de `main` antes de tocarlo (F1): para ficheros bien nombrados, que
+    existen y no se repiten, el informe sin `--solo-validar` es byte a byte el de `main`. Lo que
+    sale del yaml y del registro se toma de ellos; el resto, el formato del lector, va escrito."""
+    capa = lector.capa_hash_del_commit(RAIZ, "HEAD")
+    carpeta = _carpeta(tmp_path, _cadena_2030(5, capa).bytes())
+    codigo, salida = _orden(lector, [carpeta], tmp_path)
+    assert codigo == 0
+    criterio, rejilla, reloj = entorno["criterio"], entorno["rejilla"], entorno["reloj"]
+    aperturas = []
+    for d in range(5):
+        dia = LUNES_2030 + timedelta(days=d)
+        mercado = (dia - timedelta(days=1)).date().isoformat()
+        for h in HORAS_H4:
+            servidor = dia + timedelta(hours=h)
+            utc = servidor - timedelta(seconds=SRV)
+            aperturas.append(
+                f"  {_iso(servidor)} servidor -> {_iso(utc)} UTC: inicio de vela si; "
+                f"dia de mercado del {mercado}; inicio de su dia {'si' if h == 0 else 'no'}"
+            )
+    nombres = [f"journal_{LUNES_2030 + timedelta(days=d):%Y%m%d}.jsonl" for d in range(5)]
+    enlaces = ["abre una cadena nueva"] + [f"sigue la cadena de {n}" for n in nombres[:-1]]
+    esperado = [
+        f"CRITERIO: docs/plan/REJILLA-H4.yaml (pre-registrado; sha256 {criterio.sha256})",
+        f"REJILLA: anclaje_h4 = {rejilla.anclaje}, velas de {rejilla.periodo_min} min "
+        "(la agregacion del repo)",
+        "RELOJ DEL REGISTRO, como dato y sin uso en el veredicto: servidor = UTC + "
+        f"{reloj.base_minutos} min + verano de {reloj.huso or 'ninguno'} "
+        "(broker_offset_base y broker_dst)",
+        f"CAPA_HASH que cuenta: {capa} (Generado.mqh del commit HEAD)",
+        f"SIMBOLO que cuenta: {criterio.simbolo}",
+        "FICHEROS: 5, validan 5",
+        *[f"  {n}: valida ({e})" for n, e in zip(nombres, enlaces, strict=True)],
+        "LINEAS vela_h4 en los ficheros que validan: 30; cuentan 30",
+        "APERTURAS DISTINTAS que cuentan: 30",
+        *aperturas,
+        "RELOJ DEL REGISTRO: da el mismo instante en todas las lineas que cuentan",
+        "QUE NO SON INICIO DE VELA: 0",
+        f"DIAS DE MERCADO distintos: 5 (minimo {criterio.dias_minimo})",
+        f"INICIOS DE DIA: 5 (minimo {criterio.inicios_de_dia_minimo})",
+        "VEREDICTO: CASA",
+        f"LO QUE SIGUE (no lo decide el yaml): {criterio.lo_que_sigue}",
+    ]
+    texto = "\n".join(esperado) + "\n"
+    assert salida.read_bytes() == texto.encode("utf-8")
+    assert capsys.readouterr().out == texto
+
+
+# D2, la pasada previa: cada test se demostro con una mutacion del guion vista en rojo y deshecha
+# (docs/validation/COPIA-DEL-JOURNAL.md, F1).
+
+
+def test_solo_validar_una_cadena_buena_vale_sin_ensenar_ninguna_apertura(
+    lector: ModuleType, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    capa = lector.capa_hash_del_commit(RAIZ, "HEAD")
+    j = _cadena_2030(3, capa)
+    codigo, lineas = _solo_validar(lector, _carpeta(tmp_path, j.bytes()), capsys)
+    assert codigo == 0
+    assert lineas == [
+        "journal_20300107.jsonl: valida (abre una cadena nueva)",
+        "  lineas 7: arranque 1, vela_h4 6",
+        "  arranque: cadena_anterior ninguna; simbolo el del criterio: si; "
+        "capa_hash el de --commit: si; version_ea 1.2; build 5000",
+        "journal_20300108.jsonl: valida (sigue la cadena de journal_20300107.jsonl)",
+        "  lineas 7: cambio_de_dia 1, vela_h4 6",
+        "journal_20300109.jsonl: valida (sigue la cadena de journal_20300108.jsonl)",
+        "  lineas 7: cambio_de_dia 1, vela_h4 6",
+        "COPIA: VALE",
+    ]
+    texto = "\n".join(lineas)
+    for d in range(3):
+        for h in HORAS_H4:
+            assert _iso(LUNES_2030 + timedelta(days=d, hours=h)) not in texto
+    assert re.search(r"\d{2}:\d{2}", texto) is None and "2030-01" not in texto
+    for veredicto in ("CASA", "INSUFICIENTE", "VEREDICTO"):
+        assert veredicto not in texto
+
+
+@pytest.mark.parametrize("corte", ["a media linea", "entre dos lineas"])
+def test_solo_validar_el_fichero_de_en_medio_cortado_no_vale(
+    lector: ModuleType, tmp_path: Path, capsys: pytest.CaptureFixture[str], corte: str
+) -> None:
+    ficheros = _cadena_2030(3).bytes()
+    nombre, contenido = ficheros[1]
+    if corte == "a media linea":
+        ficheros[1] = (nombre, contenido[:-10])
+    else:  # perdio sus dos ultimas lineas enteras: valida solo, y el siguiente no lo sigue
+        ficheros[1] = (nombre, b"".join(x + b"\n" for x in contenido.splitlines()[:-2]))
+    codigo, lineas = _solo_validar(lector, _carpeta(tmp_path, ficheros), capsys)
+    assert codigo == 1 and lineas[-1] == "COPIA: NO VALE"
+
+
+def test_solo_validar_solo_el_ultimo_cortado_vale_salvo_el_ultimo(
+    lector: ModuleType, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    ficheros = _cadena_2030(3).bytes()
+    nombre, contenido = ficheros[-1]
+    ficheros[-1] = (nombre, contenido[:-10])
+    codigo, lineas = _solo_validar(lector, _carpeta(tmp_path, ficheros), capsys)
+    assert codigo == 0 and lineas[-1] == "COPIA: VALE SALVO EL ULTIMO FICHERO"
+    assert lineas[-2].startswith("journal_20300109.jsonl: NO VALIDA: ")
+    assert lineas[-2].endswith("(truncada)")
+
+
+def test_solo_validar_un_hueco_antes_del_ultimo_no_vale(
+    lector: ModuleType, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Decision 1 de la sesion: si el ultimo no valida porque no sigue al anterior, no es un
+    corte."""
+    ficheros = _cadena_2030(3).bytes()
+    del ficheros[1]  # falta el del martes: el del miercoles no sigue al del lunes
+    codigo, lineas = _solo_validar(lector, _carpeta(tmp_path, ficheros), capsys)
+    assert codigo == 1 and lineas[-1] == "COPIA: NO VALE"
+    assert "no sigue la cadena de journal_20300107.jsonl" in lineas[-2]
+
+
+def test_solo_validar_una_copia_sin_sus_primeros_ficheros_no_vale(
+    lector: ModuleType, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Decision 1 de la sesion: el primero tiene que abrir una cadena nueva."""
+    ficheros = _cadena_2030(3).bytes()[1:]
+    codigo, lineas = _solo_validar(lector, _carpeta(tmp_path, ficheros), capsys)
+    assert codigo == 1 and lineas[-1] == "COPIA: NO VALE"
+    assert lineas[0] == (
+        "journal_20300108.jsonl: valida (su enlace con el anterior, sin comprobar: es el primero)"
+    )
+
+
+def test_solo_validar_dice_no_al_otro_simbolo_y_al_otro_capa_hash(
+    lector: ModuleType, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    capa = lector.capa_hash_del_commit(RAIZ, "HEAD")
+    j = _cadena_2030(1, capa)
+    tarde = LUNES_2030 + timedelta(hours=21)
+    j.arranque(tarde, "sigue", simbolo="GBPUSD", capa=capa)
+    j.arranque(tarde + timedelta(minutes=1), "sigue", capa=OTRA_CAPA)
+    codigo, lineas = _solo_validar(lector, _carpeta(tmp_path, j.bytes()), capsys)
+    assert codigo == 0
+    assert [x for x in lineas if x.startswith("  arranque:")] == [
+        "  arranque: cadena_anterior ninguna; simbolo el del criterio: si; "
+        "capa_hash el de --commit: si; version_ea 1.2; build 5000",
+        "  arranque: cadena_anterior sigue; simbolo el del criterio: no; "
+        "capa_hash el de --commit: si; version_ea 1.2; build 5000",
+        "  arranque: cadena_anterior sigue; simbolo el del criterio: si; "
+        "capa_hash el de --commit: no; version_ea 1.2; build 5000",
+    ]
+
+
+def test_solo_validar_no_escribe_la_salida_aunque_se_de(
+    lector: ModuleType, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    carpeta = _carpeta(tmp_path, _cadena_2030(1).bytes())
+    codigo, salida = _orden(lector, [carpeta], tmp_path, "--solo-validar")
+    assert codigo == 0 and not salida.exists()
+    assert capsys.readouterr().out.splitlines()[-1] == "COPIA: VALE"
+
+
+def test_solo_validar_no_carga_el_registro_ni_aplica_el_criterio(
+    lector: ModuleType,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import botsito.config.registro as registro
+
+    def prohibido(*_: object, **__: object) -> None:
+        raise AssertionError("la pasada previa no lo usa")
+
+    for nombre in (
+        "cargar_criterio",
+        "rejilla_del_registro",
+        "reloj_del_registro",
+        "leer_aperturas",
+        "aperturas_distintas",
+        "veredicto",
+        "informe",
+    ):
+        monkeypatch.setattr(lector, nombre, prohibido)
+    monkeypatch.setattr(registro, "cargar_registro", prohibido)
+    codigo, lineas = _solo_validar(lector, _carpeta(tmp_path, _cadena_2030(2).bytes()), capsys)
+    assert codigo == 0 and lineas[-1] == "COPIA: VALE"
+
+
+def test_solo_validar_tambien_rechaza_los_nombres_raros(
+    lector: ModuleType, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    ficheros = _cadena_2030(1).bytes()
+    carpeta = _carpeta(tmp_path, [*ficheros, ("journal_20300107 (2).jsonl", ficheros[0][1])])
+    assert lector.main([str(carpeta), "--commit", "HEAD", "--solo-validar"], RAIZ) == 2
+    impreso = capsys.readouterr()
+    assert impreso.out == "" and "journal_20300107 (2).jsonl" in impreso.err
