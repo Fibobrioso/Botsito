@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/copia-del-journal
+main
 
 ## Current Feature
-trabajo/copia-del-journal, EN CURSO: el lector de la rejilla H4 rechaza los journals mal nombrados o repetidos y gana una pasada previa, --solo-validar, que dice si la copia vale sin enseñar ninguna apertura; el runbook de la demo, con la copia en carpeta nueva. Encargo docs/encargos/trabajo-copia-del-journal.md; informe docs/validation/COPIA-DEL-JOURNAL.md.
+Ninguna abierta: trabajo/copia-del-journal cerrada en main (stable/F40l-copia-del-journal). Lo siguiente, en la Next Action.
 
 ## Stable Main State
-fdd9e6d6 · merge de `trabajo/cierre-escrito` (tag `stable/F40k-cierre-escrito`), sobre `stable/F40j-deuda-a-su-fichero` (9327f6fa). Informe docs/validation/CIERRE-ESCRITO.md; el registro del cierre, al final de HISTORIA.
+ad8f5de6 · merge de `trabajo/copia-del-journal` (tag `stable/F40l-copia-del-journal`), sobre `stable/F40k-cierre-escrito` (fdd9e6d6). Informe docs/validation/COPIA-DEL-JOURNAL.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-fdd9e6d6 · merge trabajo/cierre-escrito: la fase 0 que no para y la 0.0, escritas; RITUAL y cerrar-rama con el PASO 1 de la orden; HOLDOUT sin filas ajenas · tag stable/F40k-cierre-escrito
+ad8f5de6 · merge trabajo/copia-del-journal: el lector de la rejilla H4 rechaza los journals mal nombrados o repetidos y gana la pasada previa --solo-validar; el runbook de la copia, en carpeta nueva · tag stable/F40l-copia-del-journal
 
 ## Tests Currently Passing
 2442 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
