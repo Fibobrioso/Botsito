@@ -95,3 +95,73 @@ Dado por Aleks (consultor) el 2026-12-09, en un solo mensaje, recibido a las 20:
 > - Añadido del consultor para el revisor, que le pasas con estas mismas palabras: el punto 7 de .claude/agents/revisor.md (git diff main...HEAD -- <fichero> sobre cada informe de docs/validation que ya estaba en main y la rama cambia) NO se aplica a docs/validation/HOLDOUT-EXPOSICIONES.md. Para ese fichero vale solo su punto 3: git diff -U0 main -- docs/validation/HOLDOUT-EXPOSICIONES.md o el número de línea, nunca un diff sin -U0, ni un Read, ni un grep que imprima filas. Tampoco un git diff de docs/validation entero: los ficheros se nombran uno a uno. Si el revisor imprime aun así una fila ajena, se declara en el informe como desviación, sin copiarla. En «Para la orden de cierre», como hallazgo del consultor para la rama de guardias: los puntos 3 y 7 de revisor.md se contradicen para ese fichero. revisor.md no se edita en esta rama: .claude/ está protegido.
 > - Informe docs/validation/COPIA-DEL-JOURNAL.md, con lo que pide la skill y además: los tests nuevos con su rojo o su mutación; el caso de regresión byte a byte; el resultado de mypy; y «Para la orden de cierre» con lo de D5 y el hallazgo de revisor.md.
 > - Frase final del informe y del mensaje: «Rama lista para revisión, NO cerrada.» Esta rama no cierra ni crea el tag: espera la orden de cierre de Aleks.
+
+## Orden de cierre (2026-12-10)
+
+Pegada por Aleks en un solo mensaje, recibida a las 00:31 de Lima (`date`). Copiada tal cual.
+
+> Modelo: Opus 5.5 · Esfuerzo: medio
+>
+> ORDEN DE CIERRE de Aleks para trabajo/copia-del-journal, tras la revisión del consultor (2026-12-10; la hora de recepción la pones tú con date), pasada por su auditor independiente. Tag: stable/F40l-copia-del-journal. Esta orden NO cierra por sí sola: haces el PASO 1, me lo dices, y el cierre empieza cuando Aleks escriba /cerrar-rama solo en una línea.
+>
+> VEREDICTO DEL CONSULTOR
+> Revisado 3a6ad482 en fix/copia-del-journal contra main e785ac01, en el clon del consultor y por su auditor. La rama toca solo las diez rutas de su contrato; el test del lector solo gana líneas (16 funciones nuevas, ninguna de las de antes editada); src/, mql5/, tools/, docs/plan/, docs/adr/, knowledge/, .claude/ y docs/state/DEUDA.md, sin diff. Leído el diff del lector entero: D1 rechaza antes de leer ningún fichero; --solo-validar no llama a nada que calcule aperturas ni cargue el registro; y los motivos que imprime de un fichero que no valida salen de journal.py, que en ninguno de sus mensajes copia srv, gmt ni un valor de datos (de una línea mal formada sí puede copiar sus claves o su v, seq, desfase_s o ev, que el EA no usa para una apertura). El runbook dice lo que el código hace, y dice también lo que la pasada previa no ve. La rama se cierra.
+>
+> ANTES DE EMPEZAR (si algo no cuadra, te detienes y me lo dices)
+> - La rama puesta es trabajo/copia-del-journal, y de ella lees docs/runbooks/RITUAL.md y la skill cerrar-rama.
+> - git status --short vacío; HEAD empieza por 3a6ad482; git rev-parse main origin/main da e785ac01 las dos veces; git log --oneline main..HEAD da 5 commits.
+> - El tag stable/F40l-copia-del-journal no existe ni en local ni en origin.
+> - La rama tiene fila de HOLDOUT del 2026-12-09 y hoy es otro día: la fila de hoy va en el PASO 1 (punto 2). Si el chore(cierre) cae en un día distinto del PASO 1, la fila de ese día va antes, en su commit propio, como manda RITUAL.
+> - Vale la LECTURA del encargo para todo el cierre: de docs/validation/HOLDOUT-EXPOSICIONES.md, solo el número de línea o git diff -U0 main -- docs/validation/HOLDOUT-EXPOSICIONES.md; nada de lo que esa lista veta.
+> - Al copiar esta orden al informe, ninguna cabecera (línea que empiece por #) puede llevar la palabra de la parada en mayúsculas: el hook de arranque la leería como una sin respuesta. Usa solo la cabecera que te doy abajo.
+>
+> PASO 1 · Commit previo en la rama, sellado
+> 1. Copia esta orden TAL CUAL al final de docs/encargos/trabajo-copia-del-journal.md, bajo «## Orden de cierre (2026-12-10)», y TAL CUAL en docs/validation/COPIA-DEL-JOURNAL.md, antes de «## Estado», bajo «## Revisión del consultor y orden de cierre (2026-12-10)». En las copias, el cuerpo de la orden va como cita (líneas con «> »), sin cabeceras dentro. Los guiones que uses para insertar se ensayan ANTES en un clon desechable (el hallazgo A1 de tu revisor), o lo haces con Edit.
+> 2. Una fila NUEVA en docs/validation/HOLDOUT-EXPOSICIONES.md, con la fecha de hoy y el nombre de esta rama, detrás de la tuya del 2026-12-09: el PASO 1 de la orden de cierre y el cierre; sus make check leen lo que leen todos, sin abrir particiones ni libros; la rama no lee material del trader ni ningún journal real. Exposición: ninguna. Columna de quema: No. Esta orden no declara ninguna exposición del consultor ni de sus auditores. Localiza el sitio por número de línea o con git diff -U0, con el guion que ya ensayaste en el clon.
+> 3. En docs/validation/COPIA-DEL-JOURNAL.md, además:
+>    a) en «La CI», el run del último commit: Aleks informa del 48475870852 sobre 3a6ad482; compruébalo con gh (commit, conclusión y que el único test que falla es tests/unit/test_cli.py::test_state_check_ok_on_real_repo). Si falla otro, te detienes;
+>    b) «## Estado» conserva lo que dice (con su «lista para revisión») y gana una frase: «Revisada por el consultor; orden de cierre recibida el 2026-12-10.»
+> 4. git add de los tres ficheros → make check > make-check.log 2>&1 → lee el log → commit: docs(copia-del-journal): la revisión del consultor, la fila del día y la orden de cierre.
+> 5. Dispensa de esta orden, que el registro dirá con esas palabras: no hace falta otro push a fix/, porque desde aquí solo cambian documentos; la CI de main tras el push atómico es la puerta.
+> 6. Dime «PASO 1 terminado», el sha, el recuento de make check y el run comprobado. Y espera.
+>
+> HALLAZGOS DEL CONSULTOR (van al registro y a la fila de ERRORES-RECURRENTES)
+> C1 · importa · error del consultor; lo vio el auditor-encargo en la fase 0 (sus puntos 32 y 33) y lo cerró la sesión con su decisión 1. D2, al pie de la letra («VALE SALVO si el único que no valida es el último»), dejaba pasar con salida 0 un hueco justo antes del último fichero, que es una de las copias mal hechas que la rama tenía que cazar. Lección para el consultor: una condición de un encargo se prueba, antes de escribirla, contra cada caso que la rama quiere cazar; y se escribe nombrando lo que vale y negando lo demás.
+> C2 · menor · error del consultor. La 12 de la 0.0 decía que scripts/ no pasa por mypy en make check, sin la excepción de scripts/contrato_rama.py, que sí pasa.
+> C3 · menor · del consultor, por el diseño de D2; el revisor no lo vio. Con un arranque de otro símbolo o de otro capa_hash, la pasada previa lo dice con «no» en su línea, pero su última línea sigue siendo «COPIA: VALE» y sale con 0. El runbook manda mirar las líneas de cada fichero y no nombra esos dos «no». No se cambia en esta rama: el encargo de la lectura mandará detenerse ante cualquier «no» de esas líneas antes de pasar el lector.
+> C4 · de la sesión, vistas por su revisor o declaradas por ella (no cuentan como hallazgos del consultor): A1 (bloquea), tres guiones que escribieron en el repo sin ensayo previo en un clon, ensayados después; b1 (importa), las horas de cinco negativas estimadas sin date, corregidas desde el registro de la sesión; A2 (importa), un guion de medida reescrito tras una negativa en vez de seguir lo que proponía o detenerse, sin arreglo posible y con su dato sin usar; tres trampas ya escritas en CLAUDE.md o en REJILLA-H4.md (negativas 4, 6 y 8); y un Edit lanzado en la misma tanda que el git add y el make check de F1.
+> Recuento de la 0.0 para la serie: 13 afirmaciones; 11 CIERTAS, 2 con MATIZ (la 10 y la 12) y ninguna FALSA; la 13, sin medir por diseño, quedó en MATIZ al medirla en F1.
+>
+> DECISIONES DEL CONSULTOR
+> 1. La decisión 1 de la sesión («VALE SALVO» solo si el último fichero falla por su última línea cortada; el primer fichero tiene que abrir cadena) queda aprobada tal como está en el código. El caso de borde que declara (una lista de un solo fichero cortado da «VALE SALVO») se queda así: lo cubre la lectura de las líneas, que ya manda el runbook.
+> 2. A2 del revisor: basta con la declaración. Va a la fila de ERRORES-RECURRENTES con su lección (si lo que se hace tras una negativa no es lo que la guardia propuso, la sesión se detiene).
+> 3. Next Action: no cambia. PROJECT_STATE.md no entra en el chore(cierre).
+> 4. Hoja de ruta: solo el «Estado» de R6a.8, con el texto que propones en «Para la orden de cierre», 3, tal cual: sigue EN MARCHA, entra la frase de trabajo/copia-del-journal detrás de «… y su lector, `scripts/leer_rejilla_h4.py`.», y la última frase pasa a ser la que propones. Ojo al editar: en la hoja, «y su lector,» cierra una línea y «`scripts/leer_rejilla_h4.py`.» abre la siguiente (hacia 671-672), así que la frase no está seguida. Nada más de la hoja.
+> 5. Deuda: ninguna sale. Entran cuatro líneas nuevas al final de docs/state/DEUDA.md, en este orden y exactamente estas:
+> - En make check, mypy no pasa por scripts/, salvo por scripts/contrato_rama.py (COPIA-DEL-JOURNAL.md, 0.0, afirmación 12); REJILLA-H4.md daba esta deuda por anotada y no lo estaba. Dueño: la próxima rama de infraestructura que toque el Makefile.
+> - Los puntos 3 y 7 de .claude/agents/revisor.md se contradicen para docs/validation/HOLDOUT-EXPOSICIONES.md: el 3 solo lo deja mirar con git diff -U0 o por número de línea, y el 7 manda un git diff con contexto sobre todo informe de docs/validation que ya estaba en main y la rama cambia (COPIA-DEL-JOURNAL.md, «Para la orden de cierre», 4). Dueño: la próxima rama de guardias.
+> - La guardia toma por la carpeta actual un literal «.» que no es argumento de nada que abra ficheros, y niega el guion que lo lleva (COPIA-DEL-JOURNAL.md, «Las negativas de la guardia», 3). Dueño: la próxima rama de guardias.
+> - En docs/runbooks/RITUAL.md, lo que tiene que decir el mensaje final de un cierre está dentro del párrafo de la CI que no registra ningún paso, y solo lo encuentra quien lee ese párrafo (lo dijo la sesión al cerrar trabajo/cierre-escrito; COPIA-DEL-JOURNAL.md, «Revisión del consultor y orden de cierre»). Dueño: la próxima rama de guardias.
+> 6. Las filas de HOLDOUT de la rama se quedan con «No».
+> 7. Lo que «Para la orden de cierre» deja para la rama de la lectura (1 y 2: el orden exacto y las herencias) no cambia nada en este cierre: lo recoge su encargo.
+>
+> PASO 2 · El cierre (solo tras el /cerrar-rama de Aleks), siguiendo RITUAL.md y cerrar-rama de la rama
+> chore(cierre): sale el contrato y entra el registro en HISTORIA, con:
+> - git rm contrato.yaml;
+> - docs/state/HISTORIA.md: al final, el registro del cierre con la forma del de trabajo/cierre-escrito (la orden, el tag con stable/F40l-copia-del-journal^{commit}, lo hecho por fase con sus sha, los dos runs de la CI de fix/ y la dispensa del PASO 1.5, las dos pasadas del revisor, las ocho desviaciones, las filas de HOLDOUT de la rama por su fecha, C1 a C4 y las decisiones 1 a 7);
+> - docs/runbooks/ERRORES-RECURRENTES.md: la fila de la rama, como dice «Como se rellena», con el modelo del revisor leído de su fichero: las dos pasadas con sus recuentos, leídos del informe; lo que no vio y vio el consultor: C3; C1 lo vio el auditor-encargo; C2 es de la 0.0; C4 no cuenta; las lecciones de C1, de A1 y de A2;
+> - docs/plan/HOJA-DE-RUTA.md: el «Estado» de R6a.8 (decisión 4);
+> - docs/state/DEUDA.md: las cuatro líneas de la decisión 5.
+> Puerta: git status --short da D contrato.yaml y M en HISTORIA, ERRORES-RECURRENTES, HOJA-DE-RUTA y DEUDA.md, las cinco en la primera columna, y nada más; make check sella. Si test_deuda.py, test_project_state_rutas.py o test_hoja_de_ruta.py fallan por las líneas de las decisiones 4 y 5, te detienes con el mensaje del test: no las reescribas por tu cuenta.
+> git log --oneline main..trabajo/copia-del-journal tiene que dar 7 commits (los 5 de la entrega, el PASO 1 y el chore(cierre)); 8 si hizo falta el commit de la fila de otro día.
+>
+> Merge --no-ff con este mensaje:
+> merge trabajo/copia-del-journal: el lector de la rejilla H4 rechaza los journals mal nombrados o repetidos y gana la pasada previa --solo-validar; el runbook de la copia, en carpeta nueva
+> Tag anotado stable/F40l-copia-del-journal con este mensaje:
+> F40l · la copia del journal, comprobada antes de leerla
+>
+> Commit de estado en main: SOLO la cabecera de PROJECT_STATE.md (Current Branch main; Current Feature; Stable Main State con el merge, el tag, «sobre stable/F40k-cierre-escrito (fdd9e6d6)» y el informe; Last Stable Commit). Ni la Next Action, ni Tests Currently Passing (ya dice 2442), ni Change Log, ni Completed Features, ni DEUDA.md. Mensaje: docs(state): trabajo/copia-del-journal, cerrada en main (stable/F40l-copia-del-journal).
+> make check sellado, push atómico de main y el tag en un solo comando (Aleks elige «1. Yes»), CI de main en verde, y solo entonces se borran la rama local y fix/copia-del-journal en origin.
+>
+> MENSAJE FINAL
+> El que manda Artefacto de cerrar-rama (sha final de main, tag, run de la CI de main y su conclusion, ramas que quedan, tamaño de PROJECT_STATE.md y viñetas de DEUDA.md, que tienen que ser 90), y dos cosas más que pide esta orden: el sha del merge, y si la guardia deja lanzar ya, con el guion igual al de main, uv run python scripts/leer_rejilla_h4.py C:/Users/USER/cdj-tmp/copia-20300110-1710 --commit HEAD --solo-validar (la copia sintética de fuera del repo): su última línea y su código de salida, o la negativa tal cual, sin rodearla.
