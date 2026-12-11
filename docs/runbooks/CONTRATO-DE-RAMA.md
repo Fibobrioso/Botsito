@@ -45,14 +45,19 @@ el prefijo que iguala `trabajo/x` con `fix/x`. Actua tambien en el `make check` 
 de HOLDOUT del dia»). No comprueba que la fila se escribiera ANTES de leer nada: solo que esta al
 sellar.
 
+En la CI de `fix/<rama>`, que toda rama `trabajo/*` espera antes de declararse lista para revision
+(RITUAL.md, «Antes del merge: la CI de Linux»), el contrato SI se comprueba, porque ese prefijo
+iguala `trabajo/x` con `fix/x` (la linea `CONTRATO:` sale en el log del run 48681843322, medido en
+`trabajo/textos-de-infraestructura`), y G2 no actua.
+
 **`make check` NO ejecuta las `comprobaciones`.** Podrian escribir en el repositorio mientras corre
 (CLAUDE.md, «nada escribe mientras corre `make check`») y lo alargarian. Las ejecuta el revisor
 (`.claude/agents/revisor.md`), que pega su salida en su informe.
 
 **En `main` no se exige**, y no debe llegar: el contrato sale de la rama ANTES del merge, en el
 último commit de la rama, el `chore(cierre)` (RITUAL.md, «Antes del merge: el contrato sale de
-la rama»). Si la orden de cierre trae un PASO 1 (RITUAL.md, «La orden de cierre, como llega»), sus
-commits van antes, con el contrato todavía en la rama: lo que tocan cabe en `rutas_permitidas`, o
+la rama»). La orden de cierre trae siempre un PASO 1 (RITUAL.md, «La orden de cierre, como
+llega»; D6 de `trabajo/textos-de-infraestructura`), y sus commits van antes, con el contrato todavía en la rama: lo que tocan cabe en `rutas_permitidas`, o
 la orden amplía el contrato en ese mismo commit. Si llegara a `main`, la rama siguiente lo heredaria y su `make check` fallaria por la
 regla del contrato heredado, que es justo lo que se quiere: nadie trabaja con el contrato de otro.
 

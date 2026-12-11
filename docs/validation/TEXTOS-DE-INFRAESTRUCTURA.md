@@ -443,6 +443,89 @@ F1 quedó en `683f3301` (su `make check`: 4270 passed, 6 xfailed, 0 failed, `SEL
   la carpeta de trabajo con `cp`) y editar con Edit las dos skills y los dos agentes de esta fase.
   CIERTA.
 
+## 9. F3 · El cierre (D5, D6, D7, D12 y la segunda deuda de D11)
+
+F2 quedó en `f96b92e0` (su `make check`: 4270 passed, 6 xfailed, 0 failed, `SELLO` sobre el árbol
+`5abd255e`, PICO 581 MiB).
+
+- **D12, primero el test, en verde sobre lo que había.** `tests/unit/test_skills.py` gana
+  `problemas_de_las_citas_de_ritual` (función pura), `test_las_citas_de_ritual_existen` (sobre el
+  repo real; falla también si el patrón no casa con ninguna cita), `test_una_cita_que_existe_pasa`
+  (tres casos sobre `tmp_path`: sin tilde y sin el paréntesis del título, partida y en minúsculas, y
+  una frase) y `test_una_cita_rota_falla` (cuatro casos: un título que no está, uno que no es el
+  arranque, uno que solo cita el propio RITUAL y una frase que no está). Tres funciones de test más:
+  2442 → 2445 en `PROJECT_STATE.md` (`uv run botsito state check`, OK). Con RITUAL todavía sin
+  tocar: `uv run pytest tests/unit/test_skills.py -q`, todo en verde; `ruff check`, `ruff format
+  --check` y `mypy` del fichero, limpios.
+- **El rojo natural.** Cambié el encabezado de D5 antes de poner al día la cita de `cerrar-rama`, y
+  `uv run pytest tests/unit/test_skills.py -q -k "citas_de_ritual_existen"` dio (sin commitear):
+
+  ```
+  E         Left contains one more item: '.claude/skills/cerrar-rama/SKILL.md:79: cita «Antes del merge: la CI de Linux, si la rama toca la plataforma» de RITUAL.md, que no esta'
+  FAILED tests/unit/test_skills.py::test_las_citas_de_ritual_existen - Assertio...
+  ```
+
+  (las comillas angulares salieron como `�` en la consola cp1252). Es de regresión sobre el repo
+  real; el rojo a propósito lo dan los siete casos de `tmp_path`.
+- **D5, en `RITUAL.md`**, apartado «Antes del merge: la CI de Linux por `fix/<rama>`, en toda rama
+  `trabajo/*`…» (conserva el arranque y el motivo histórico): toda rama `trabajo/*` se empuja como
+  `fix/<rama>` y espera su run, toque o no la plataforma; la definición con nombre, **la CI de fix/
+  ACEPTADA**, con lo medido en la 0.0, 9 (run 48681843322: `failure`, el único paso en rojo «Run make
+  check», `1 failed, 4172 passed, 103 skipped`, ese test; el 40056337257 con 2); lo que ese run no
+  prueba (`make` parado en `test`: ni `state`, ni `config`, ni `knowledge`, ni `sellar` en Linux);
+  los runs cancelados, sin pasos o rotos en ffmpeg, que no son resultado (decisión 2 de la fase 0);
+  y la puerta: el último commit anterior a la orden, los commits del cierre sin otro run salvo un
+  PASO 1 que toque algo que se ejecuta. Al día también: el registro del cierre (los runs de
+  `fix/<rama>` con sus fallos y si fueron ACEPTADA), y el borrado de `fix/<rama>` («si la rama se
+  empujó así» pasa a «toda rama `trabajo/*` se empujó así», y su «con la CI en verde», que es la de
+  `main`, dice ahora «la CI de `main`»: inventario 0.2). Los demás «en verde» no se tocan (D5): un
+  primer borrador había precisado también «la CI de `main`» en el `git branch -d` de RITUAL y en el
+  paso 8, el Artefacto y la description de `cerrar-rama`; lo vi antes de commitear, paré mi
+  `make check` de F3 (TaskStop) y lo devolví a su texto de `main`. En `cerrar-rama`: la
+  description (solo la CI de `fix/`), la entrada de `fix/<x>` y el paso 2, que cita el apartado
+  por su arranque. En `entregar-rama`: la description, la introducción, la entrada (el
+  run de `fix/<x>`, en lugar de «Si toca la plataforma»), los pasos 7, 8 y 9, el mensaje final y la
+  Verificación; el id del test aceptado va sin comillas invertidas. En `CONTRATO-DE-RAMA.md`, junto a
+  G2: en la CI de `fix/` el contrato sí se comprueba y G2 no (decisión 6 de la fase 0).
+- **D6**: `RITUAL.md` («Trae SIEMPRE un PASO 1», y si una orden llega sin él no se empieza el cierre:
+  se le dice a Aleks, que lo lleva al consultor) y su «si lo trajo» de la puerta de `git log`;
+  `cerrar-rama`, Entradas («que la orden trae siempre»), el PASO 1 y el paso 1; `CONTRATO-DE-RAMA.md`,
+  «La orden de cierre trae siempre un PASO 1».
+- **D7**: `RITUAL.md` gana «### El mensaje final del cierre», la última sección de «Los pasos, con
+  sus puertas», con lo de antes más el run cancelado o relanzado, el cierre interrumpido y retomado
+  y las negativas posteriores al `chore(cierre)`; el párrafo de la CI que no registra pasos deja
+  una remisión. `cerrar-rama`, Artefacto, cita la sección por su nombre (y lo guarda D12).
+- **D11, segunda deuda**: la línea «En docs/runbooks/RITUAL.md, lo que tiene que decir el mensaje
+  final…» (la 113 de `main`, 112 tras F1) sale de `docs/state/DEUDA.md` (93 → 92 viñetas) y entra al
+  final de HISTORIA como PAGADA, con su texto literal, su condición y su evidencia.
+- **Los bloques de código de RITUAL, intactos:** un guion de la carpeta de trabajo
+  (`bloques_ritual.py`, solo lee y compara) da `bloques en main: 18 en la rama: 18 identicos: True`.
+  Y `tests/unit/test_push_atomico.py`, `tests/unit/test_hooks_utf8.py` y
+  `tests/unit/test_contrato_rama.py`, en verde con el pytest suelto.
+- **Las citas de otra forma, repasadas a mano** (las que no ve D12): las que RITUAL se hace a sí
+  mismo («La primera vez con la puerta», «Antes del merge: la fila de HOLDOUT del día», «La orden de
+  cierre, como llega», «Antes del merge: la CI de Linux», «Antes del merge: el contrato sale de la
+  rama» y el arranque en negrita «Si un run de la CI no registra ningún paso en diez minutos, o
+  falla en el paso de ffmpeg», que no es un encabezado sino el arranque de un párrafo), la de
+  `entregar-rama` entre paréntesis («Antes del merge: la CI de Linux») y las de `cerrar-rama` en
+  «Cuando se ejecuta» y en el PASO 1 («La orden de cierre, como llega»): todas siguen existiendo.
+  «Para la orden de cierre», en RITUAL, es la sección de otro informe, no de RITUAL.
+
+### La tabla de coherencia
+
+Lo que dice cada texto, tras F3, de los cuatro temas.
+
+| Tema | `RITUAL.md` | `cerrar-rama` | `entregar-rama` | `CONTRATO-DE-RAMA.md` | `DECISIONES-DE-PROCESO.md` | `CLAUDE.md` |
+|---|---|---|---|---|---|---|
+| La CI de `fix/` | :126-170: toda rama `trabajo/*`; la definición «la CI de fix/ ACEPTADA»; lo que no prueba; la puerta, el último commit anterior a la orden; :222-225 (registro), :478-482 (borrado, con la CI de `main`) | :3, :39, :81-86: la CI de fix/ ACEPTADA del último commit, citando el apartado | :3, :10-11, :21, :99-113, :120, :127-128, :138: toda rama, ACEPTADA, sin «en verde» | :48-51: en `fix/` se comprueba el contrato y G2 no | no habla de ella | no habla de ella |
+| El PASO 1 | :93-123: SIEMPRE; sin él, no se empieza el cierre; :295 | :38, :67-75, :79-80: SIEMPRE; sin él, no se empieza | no habla de él (no cierra) | :59: siempre | no habla de él | no habla de él (la regla de main remite a `cerrar-rama`) |
+| El mensaje final del cierre | :487-505, la sección; :469-473, la remisión | :145-146: cita la sección | su mensaje final es el de la entrega, otra cosa | no habla de él | no habla de él | no habla de él |
+| La negativa de la guardia | :466-468 (cita la regla, letra d); :498-499 (las posteriores al `chore(cierre)` van al mensaje final) | :47-48: cita la regla | :42-49: cita la regla; el `Makefile`, caso de la letra d; :79-82, la sección del informe (letra e) | no habla de ella | :28 (la del 2026-10-21, intacta) y :31 (la nueva, que la precisa) | :336-357: la regla entera, a) a f) |
+
+Ningún par dice cosas distintas: donde un texto no habla de un tema, otro lo dice y él no lo
+contradice. La 2026-10-21 de `DECISIONES-DE-PROCESO.md` sigue diciendo «PARADA» sin las letras c y
+d, porque sus entradas no se editan; la del 2026-12-11, justo debajo, la precisa y lo dice.
+
 ## Negativas de la guardia
 
 | # | Hora (`date`) | Comando | Lo que dijo la guardia | Lo que se hizo |
@@ -454,9 +537,10 @@ F1 quedó en `683f3301` (su `make check`: 4270 passed, 6 xfailed, 0 failed, `SEL
 | 5 | hacia las 23:26 (`date` siguiente: 23:27:03) | `git commit … && git log --oneline -1 && date …` | «ejecutar `date`: antes, en el mismo comando, va `git commit …`» | la forma que propone: el `date` en su propia llamada. Lo dice CLAUDE.md, «Trampas medidas» |
 | 6 | hacia las 23:30 (`date` siguiente: 23:30:50) | `git add docs/validation/TEXTOS-DE-INFRAESTRUCTURA.md && git status --short && uv run botsito knowledge validate > … 2>&1` | «ejecutar `botsito knowledge validate`: antes, en el mismo comando, va `git add …`» | la forma que propone: cada uno en su llamada. Lo dice CLAUDE.md, «Trampas medidas» |
 | 7 | hacia las 23:56 (`date` siguiente: 23:56:32) | `git diff --stat && grep -c $'\r' <ocho ficheros>` | «el argumento `$'\r'` se construye al ejecutarse y este comando lee contenido» | la forma que propone para contar: un guion con Write (`contar_cr.py`, solo imprime el número de CR de cada fichero) en otra llamada. Ya lo dice la memoria de la sesión: CR se cuenta con Python |
+| 8 | hacia las 01:12 del 2026-12-11 (`date` siguiente: 01:12:06) | `git add PROJECT_STATE.md && uv run botsito state check` | «ejecutar `botsito state check`: antes, en el mismo comando, va `git add PROJECT_STATE.md`» | la forma que propone: cada uno en su llamada. Lo dice CLAUDE.md, «Trampas medidas» |
 | A | hacia las 23:12 (la hora, del auditor) | del auditor-encargo: un bucle `for f in …; do echo "$f $(grep -c …)"; done` | «el argumento `$f` se construye al ejecutarse…; rutas LITERALES» | el auditor siguió la forma propuesta: un `grep -c` con las rutas literales |
 
-Las 1, 3, 5, 6 y 7 son formas que `CLAUDE.md` ya da por negadas: errores míos, no falsos positivos de la
+Las 1, 3, 5, 6, 7 y 8 son formas que `CLAUDE.md` ya da por negadas: errores míos, no falsos positivos de la
 guardia. Ninguna es algo legítimo negado: no propongo ninguna línea de deuda por ellas.
 
 Una nota del `git diff -U0` de la fila propia: la cabecera de su único trozo trae, como contexto, una
@@ -465,4 +549,4 @@ línea de prosa del fichero («Qué es cada cosa, en corto…»), no una fila: l
 
 ## Estado
 
-EN CURSO: fase 0, F1 y F2 hechas, sin parada; sigue F3.
+EN CURSO: fase 0, F1, F2 y F3 hechas, sin parada; sigue la entrega.

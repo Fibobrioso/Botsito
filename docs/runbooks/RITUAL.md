@@ -92,8 +92,9 @@ una.
 
 ### La orden de cierre, como llega: el PASO 1 (desde el 2026-12-09)
 
-La orden de cierre la escribe el consultor y la da Aleks tras revisar la rama. Puede traer un
-**PASO 1**: uno o más commits de la rama, sellados, ANTES del `/cerrar-rama`, que copian la orden
+La orden de cierre la escribe el consultor y la da Aleks tras revisar la rama. Trae SIEMPRE un
+**PASO 1** (D6 de `trabajo/textos-de-infraestructura`, decisión del consultor; hasta entonces
+«puede traer»): uno o más commits de la rama, sellados, ANTES del `/cerrar-rama`, que copian la orden
 TAL CUAL al final del encargo (`docs/encargos/<rama con - en lugar de />.md`) y en el informe de la
 rama, y hacen en la rama lo que la orden mande. Así se hizo de F40f a F40j: un commit en F40f
 (96c6203c), F40g (34dc03e7), F40i (a7856359) y F40j (b3ea85fa), y dos en F40h. Allí el primero,
@@ -101,7 +102,8 @@ fc15008c, fue un PASO 1 **adelantado**: lo pidió un añadido del consultor ANTE
 añadido se copió tal cual como se copia una orden, y la rama siguió esperando la orden; el
 segundo, a4cf7d1d (el «1b»), llegó con la orden ya dada y la copió. Lo de este runbook a partir de
 aquí es el PASO 2, el del `/cerrar-rama` (skill `cerrar-rama`). Decisión del consultor, D4 de
-`trabajo/cierre-escrito`.
+`trabajo/cierre-escrito`. **Si una orden llega sin PASO 1, la sesión no empieza el cierre**: se lo
+dice a Aleks, que lo lleva al consultor.
 
 - El PASO 1 se hace con el contrato todavía en la rama: lo que toca tiene que caber en sus
   `rutas_permitidas`, o la orden amplía el contrato en ese mismo commit (lo hizo F40g).
@@ -121,11 +123,13 @@ sigue hasta el final, aunque en `main` digan otra cosa (precedente: el cierre de
 `trabajo/deuda-a-su-fichero`, `docs/validation/DEUDA-A-SU-FICHERO.md`, «Para la orden de cierre»,
 punto 1).
 
-### Antes del merge: la CI de Linux, si la rama toca la plataforma (desde el 2026-10-01)
+### Antes del merge: la CI de Linux por `fix/<rama>`, en toda rama `trabajo/*` (desde el 2026-10-01; en toda rama desde el 2026-12-11)
 
-**Toda rama que toque hooks (`scripts/git-hooks/`, `.claude/hooks/`), rutas, el sistema de archivos
-o scripts que dependan de la plataforma se empuja como rama y espera la CI de Linux en verde ANTES
-del merge a `main`.** Los tests en local corren en Windows, y Windows tapa tres cosas que Linux no:
+**Toda rama `trabajo/*` se empuja como `fix/<rama>` y espera su run antes de declararse lista para
+revisión, toque o no la plataforma** (D5 de `trabajo/textos-de-infraestructura`, decisión del
+consultor; así lo hicieron las ramas desde F40f). Hasta entonces se pedía solo a la rama que tocara
+hooks (`scripts/git-hooks/`, `.claude/hooks/`), rutas, el sistema de archivos o scripts que dependan
+de la plataforma, por lo que sigue. Los tests en local corren en Windows, y Windows tapa tres cosas que Linux no:
 el separador `\`, `os.path.normcase` (que en Linux no baja a minúsculas) y las mayúsculas y
 minúsculas de las rutas. Así salió roja la CI de `main` tras cerrar `trabajo/guardias-claude`
 (run 36889215829, con todo verde en local; `docs/validation/GUARDIAS-CLAUDE.md`, recuadro inicial).
@@ -134,13 +138,37 @@ Una rama `trabajo/*` no dispara la CI (`.github/workflows/ci.yml` solo corre en 
 `feature/**` y `fix/**`), así que se empuja con otro nombre, sin tocar la local:
 `git push origin trabajo/<rama>:refs/heads/fix/<rama>` (en texto y no en bloque: los bloques de este
 runbook solo llevan el push atómico de `main` y el tag, `tests/unit/test_push_atomico.py`).
-→ **Puerta:** la CI de ese commit termina en `"conclusion": "success"`, salvo UN fallo esperado y
-solo ese: `state check` avisa de que `PROJECT_STATE` declara `trabajo/<rama>` y la rama es
-`fix/<rama>` (`test_state_check_ok_on_real_repo`). Cualquier otro fallo para el merge. Medido el
-2026-10-01 con `trabajo/guardia-linux` (run 36894169605, intento 2: 1 fallo, ese). Si la CI se
-cancela por tiempo antes de `make check` (el intento 1 se colgó 20 minutos instalando `ffmpeg`), no
-es un resultado: se relanza con `gh run rerun <run>`. La rama remota `fix/<rama>` se borra al final
-del ritual, con las demás.
+**La CI de fix/ ACEPTADA** (la definición, con este nombre; los demás textos la citan así). Es un
+run del último commit de la rama, terminado, cuyos únicos fallos son los que causa el nombre
+`fix/`: hoy uno, `tests/unit/test_cli.py::test_state_check_ok_on_real_repo`, porque
+`PROJECT_STATE.md` declara `trabajo/<rama>` y la rama del run es `fix/<rama>`. Esos fallos se
+cuentan en el log de fallos (`gh run view <run> --log-failed`: sus líneas `FAILED` y el resumen
+`N failed`), no se dan por supuestos; cualquier otro fallo detiene la entrega o el merge. El run
+termina con `"conclusion": "failure"` aunque sea la CI de fix/ ACEPTADA: de esa CI no se dice «en
+verde». Medido el 2026-12-10 en `trabajo/textos-de-infraestructura` sobre el run 48681843322
+(`fix/lectura-rejilla-h4`, commit 92d11ff0): `failure`; el único paso en rojo, «Run make check»;
+`1 failed, 4172 passed, 103 skipped`, y el fallo es ese test. Un segundo fallo detrás del
+aceptado sale en el mismo log: el run 40056337257 (`fix/guardia-ci`) dio 2.
+
+Lo que ese run NO prueba: `make` se para en el primer objetivo que falla (`Makefile`), y el test
+aceptado falla en `test`, así que en Linux no llegan a correr `state`, `config`, `knowledge` ni
+`sellar` (el log del run 48681843322 acaba en `make: *** [Makefile:51: test] Error 1`, sin
+ninguno de los cuatro). Esos los prueban el `make check` sellado de cada commit, en local, y la CI
+de `main` tras el push atómico.
+
+Un run cancelado o sin ningún paso, o que falla en el paso de ffmpeg antes de `make check`, no es
+un resultado: se relanza como dice el párrafo «Si un run de la CI no registra ningún paso en diez
+minutos, o falla en el paso de ffmpeg», más abajo (así fue el 2026-10-01 con
+`trabajo/guardia-linux`: el intento 1 del run 36894169605 se colgó 20 minutos instalando `ffmpeg`, y
+el intento 2 dio un fallo, el aceptado). Qué run se canceló o se relanzó se dice en el informe de la
+rama.
+
+→ **Puerta:** la CI de fix/ ACEPTADA del último commit de la rama anterior a la orden de cierre.
+Los commits del cierre (los del PASO 1, el de la fila del día y el `chore(cierre)`) no piden otro
+run: su puerta es el `make check` sellado de cada uno y la CI de `main` tras el push atómico. Si un
+PASO 1 toca algo que se ejecuta (código, tests, hooks, `Makefile`, workflows), la orden pide otro
+run, y vale la misma definición. La rama remota `fix/<rama>` se borra al final del ritual, con las
+demás.
 
 ### Antes del merge: la fila de HOLDOUT del día (desde el 2026-11-20)
 
@@ -191,8 +219,10 @@ la orden las pedía). Van aquí porque en `main`, tras el tag, solo puede cambia
    - el tag, y el merge escrito como `git rev-parse "stable/<tag>^{commit}"`: su sha todavía no
      existe, y el literal queda después en `Last Stable Commit`;
    - los commits de la rama, con su sha corto y de qué trata cada uno, más este;
-   - los runs de la CI, con el commit de cada uno y su resultado (los de la CI de Linux por
-     `fix/<rama>`, si la rama se empujó así; si no hubo ninguno, se dice);
+   - los runs de la CI, con el commit de cada uno y su resultado: los de la CI de Linux por
+     `fix/<rama>`, que tiene toda rama `trabajo/*` («Antes del merge: la CI de Linux»), con sus
+     fallos y si fueron la CI de fix/ ACEPTADA, y los cancelados o relanzados; una `feature/*`
+     dispara la CI con su nombre;
    - las filas de `docs/validation/HOLDOUT-EXPOSICIONES.md` de la rama, por su fecha y cuántas, sin
      copiarlas (se ven sin las ajenas con `git diff -U0 main -- docs/validation/HOLDOUT-EXPOSICIONES.md`);
    - las decisiones de la orden de cierre, si trae alguna (D4 de `trabajo/cierre-escrito`).
@@ -262,7 +292,7 @@ git log --oneline main..trabajo/<rama>
 ```
 → **Puerta:** salen **los commits de la rama, en el número esperado** (el informe o la sesión lo
 dice antes), y ninguno más. El número esperado son los que daba este mismo comando antes de
-empezar el `/cerrar-rama` (los del PASO 1 de la orden incluidos, si lo trajo), más el de la fila
+empezar el `/cerrar-rama` (los del PASO 1 de la orden incluidos), más el de la fila
 del día si hizo falta y el `chore(cierre)` (skill `cerrar-rama`, Entradas).
 
 ```
@@ -439,24 +469,40 @@ lanza con «!»). La CI que cuenta sigue siendo la del commit de estado (`HEAD`)
 del intento relanzado. Qué run se canceló o se relanzó, a qué minuto y por qué se dice en el informe
 de la rama si era el de `fix/<rama>`, y en el mensaje final del cierre si era el de `main`: el registro
 del cierre ya entró con el merge, y tras el tag en `main` solo puede cambiar `PROJECT_STATE.md`
-(«Antes del merge: el contrato sale de la rama»). Ese mensaje final dice, además del sha final de
-`main`, el tag, el run de la CI de `main` y su `conclusion`: las ramas que quedan en local y en
-`origin` (`git branch --list` y `git ls-remote --heads origin`, tras el borrado de abajo), el
-tamaño de `PROJECT_STATE.md` (`wc -c`) y el número de viñetas de `docs/state/DEUDA.md`
-(`grep -c '^- '`); y lo demás que pida la orden (D4 de `trabajo/cierre-escrito`; skill
-`cerrar-rama`, Artefacto).
+(«Antes del merge: el contrato sale de la rama»). Lo que dice ese mensaje, entero, está en «El
+mensaje final del cierre», al final de estos pasos.
 
 ```
 git branch -d trabajo/<rama>
 ```
 → **Solo con la CI en verde.** `-d` y no `-D`: si git se niega, es que algo no está fusionado.
 
-Si la rama se empujó como `fix/<rama>` para la CI de Linux («Antes del merge: la CI de Linux»), su
-rama remota se borra también aquí, con la CI en verde: `git push origin --delete fix/<rama>` (en
+La rama remota `fix/<rama>` (toda rama `trabajo/*` se empujó así para la CI de Linux: «Antes del
+merge: la CI de Linux») se borra también aquí, con la CI de `main` en verde: `git push origin --delete fix/<rama>` (en
 texto y no en bloque, como el push de la rama: `tests/unit/test_push_atomico.py`).
 → **Puerta:** `git ls-remote --heads origin fix/<rama>` sale vacío. La guardia de Claude Code solo
 deja borrar así ramas `trabajo/`, `feature/` o `fix/`, nombradas una a una; `main`, un tag o un
 borrado que mezcle alguno de ellos los bloquea entero (`trabajo/dieta-y-skills`).
+
+### El mensaje final del cierre
+
+El cierre termina con un mensaje a Aleks (D4 de `trabajo/cierre-escrito`; aquí desde D7 de
+`trabajo/textos-de-infraestructura`, que lo sacó del párrafo de la CI que no registra ningún paso;
+skill `cerrar-rama`, Artefacto). Dice:
+- el sha final de `main`, el tag, el run de la CI de `main` y su `conclusion`;
+- si un run de la CI de `main` se canceló o se relanzó, cuál, a qué minuto y por qué (el párrafo
+  «Si un run de la CI no registra ningún paso en diez minutos, o falla en el paso de ffmpeg»): tras
+  el tag, en `main` solo puede cambiar `PROJECT_STATE.md`, y el registro del cierre ya entró con el
+  merge;
+- si el cierre se interrumpió y se retomó, en qué punto y qué se repitió;
+- las negativas de la guardia o del clasificador posteriores al `chore(cierre)`, con su hora, el
+  comando y lo que se hizo (`CLAUDE.md`, «Una guardia no se rodea»): las de antes ya están en el
+  informe de la rama;
+- las ramas que quedan en local y en `origin` (`git branch --list` y `git ls-remote --heads origin`,
+  tras el borrado de arriba);
+- el tamaño de `PROJECT_STATE.md` (`wc -c`) y el número de viñetas de `docs/state/DEUDA.md`
+  (`grep -c '^- '`);
+- y lo demás que pida la orden.
 
 ## Si la CI sale roja
 

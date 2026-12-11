@@ -1,6 +1,6 @@
 ---
 name: entregar-rama
-description: Deja una rama de Bot v3 «lista para revision» -repaso del encargo punto por punto, make check sellado, CI de Linux por fix/<rama> si toca la plataforma, informe completo con su estado, revisor con su alcance y su informe pegado- y da a Aleks el resumen final. Usala cuando el trabajo de una rama esta hecho y el encargo termina en «Rama lista para revision, NO cerrada».
+description: Deja una rama de Bot v3 «lista para revision» -repaso del encargo punto por punto, make check sellado, la CI de fix/ ACEPTADA del ultimo commit (toda rama trabajo/* se empuja como fix/<rama>), informe completo con su estado, revisor con su alcance y su informe pegado- y da a Aleks el resumen final. Usala cuando el trabajo de una rama esta hecho y el encargo termina en «Rama lista para revision, NO cerrada».
 argument-hint: "<rama>"
 ---
 
@@ -8,7 +8,8 @@ argument-hint: "<rama>"
 
 El final de toda rama, en un solo recorrido. No cierra nada: el cierre es `cerrar-rama`, y solo con
 orden de Aleks. Las reglas viven en `CLAUDE.md`, `docs/runbooks/RITUAL.md` («Antes del merge: la CI
-de Linux») y `.claude/agents/revisor.md`; aqui solo el orden y las puertas. La fila de la rama en
+de Linux», donde esta la definicion de la CI de fix/ ACEPTADA) y `.claude/agents/revisor.md`; aqui
+solo el orden y las puertas. La fila de la rama en
 `ERRORES-RECURRENTES.md` NO se escribe aqui: la escribe `cerrar-rama`.
 
 ## Entradas
@@ -17,7 +18,7 @@ de Linux») y `.claude/agents/revisor.md`; aqui solo el orden y las puertas. La 
 |---|---|---|
 | El encargo y las respuestas del consultor | `docs/encargos/<rama con - en lugar de />.md` (al final) y el informe | — |
 | El informe | el `artefacto` de `contrato.yaml` | se pregunta |
-| Si toca la plataforma | el encargo, o el diff: hooks, rutas, sistema de archivos, scripts que dependan del sistema (`RITUAL.md`), y zoneinfo (lo piden los encargos: `docs/encargos/trabajo-cases-rejilla.md`) | en la duda, SI |
+| El run de `fix/<x>` del ultimo commit | `gh run list --branch fix/<x>` | se empuja (paso 7): toda rama `trabajo/*` lo tiene, toque o no la plataforma (D5 de `trabajo/textos-de-infraestructura`) |
 | El alcance del revisor | el encargo («Pasa el revisor ... con este alcance») | los dos ejes de siempre |
 
 ## Limites
@@ -95,31 +96,36 @@ de GitHub con el sha escrito tal cual), Read, Edit para el informe, y el subagen
    `SELLO`), commit. Si este `make check` empieza en un dia sin la fila de
    `docs/validation/HOLDOUT-EXPOSICIONES.md` de la rama (al volver aqui desde los pasos 7 u 8, o
    pasada la medianoche), la fila se escribe y se estadia ANTES: en `trabajo/*`, G2 no sella sin ella.
-7. **CI de Linux, si toca la plataforma** (`RITUAL.md`): `git push origin trabajo/<x>:refs/heads/fix/<x>`,
+7. **CI de Linux por `fix/<x>`, en toda rama `trabajo/*`** (`RITUAL.md`, «Antes del merge: la CI de
+   Linux»): `git push origin trabajo/<x>:refs/heads/fix/<x>`,
    esperar el run (como dice el mensaje de la guardia, `trabajo/guardia-ci`: una consulta suelta
    con `gh run view <run>`; si hay que esperar, una espera sin consulta (`sleep` en segundo plano)
    y despues otra consulta suelta) y anotar numero, commit y resultado: con
    `gh run list --branch fix/<x>`, o por
    la API de check-runs con el sha de 40 caracteres escrito tal cual (las ordenes de cierre del
    consultor, `docs/state/HISTORIA.md`), que vale tambien si el clasificador niega lo otro; el
-   log de un fallo, con `gh run view <run> --log-failed`. Unico fallo aceptado: `state check` por
-   el nombre `fix/`. Cualquier otro se arregla en la rama y se vuelve al paso 6. Un run cancelado
-   por tiempo no es resultado: `gh run rerun <run>`. El run que cuenta es el del ULTIMO commit.
+   log de un fallo, con `gh run view <run> --log-failed`. El run tiene que ser la CI de fix/
+   ACEPTADA (la definicion, en `RITUAL.md`): sus unicos fallos, contados en ese log, los que causa
+   el nombre `fix/` (hoy uno, test_state_check_ok_on_real_repo de `tests/unit/test_cli.py`); el run
+   sale `failure` igual, y no se dice «en verde». Cualquier otro fallo se arregla en la rama y se
+   vuelve al paso 6. Un run cancelado, sin pasos o roto en el paso de ffmpeg no es resultado: se
+   relanza como dice `RITUAL.md`. El run que cuenta es el del ULTIMO commit.
 8. **Revisor**, con el informe ya terminado: lanzar el subagente `revisor` con la rama y el alcance
    del encargo, con la LECTURA propia del encargo copiada entera, si la trae (el agente lee por su
    cuenta `docs/runbooks/LECTURA.md`, antes que `CLAUDE.md`), y con el comando para ver las filas
    de la rama en HOLDOUT-EXPOSICIONES escrito entero y con `-U0` (Limites). Pegar su informe al final del de la rama TAL CUAL, salvo lo que cite de un tramo no
    citable, que se retira diciendo cuantas retiradas. Cada hallazgo **bloquea** o **importa** se
    arregla o se contesta en «Lo que se hizo con los hallazgos del revisor», uno por uno; si se
-   arreglo algo, se vuelve al paso 6 (y al 7 si toca la plataforma).
-9. **Ultimo commit sellado** y, si toca, el ultimo push a `fix/<x>` con su run en verde.
+   arreglo algo, se vuelve al paso 6 y al 7.
+9. **Ultimo commit sellado** y el ultimo push a `fix/<x>`, con la CI de fix/ ACEPTADA de ese commit.
 10. **Frase final** del informe y del mensaje: «Rama lista para revisión, NO cerrada.»
 
 ## El mensaje final a Aleks
 
 Cabe en una pantalla, en este orden:
 - commits de la rama (sha corto y de que tratan);
-- runs de la CI (numero, commit y resultado), o «sin CI: no toca la plataforma» con el motivo;
+- runs de la CI de `fix/<x>` (numero, commit, fallos contados en el log, y si es la CI de fix/
+  ACEPTADA), y los cancelados o relanzados;
 - el encargo: N requisitos, cuantos hechos, y las desviaciones declaradas en una linea cada una;
 - el revisor: cuantos bloquea / importa / menor, y que se hizo;
 - lo que pide decidir al consultor, si algo;
@@ -129,4 +135,4 @@ Cabe en una pantalla, en este orden:
 
 - `git status --short` vacio y el ultimo commit sellado.
 - El informe tiene «El encargo, punto por punto», el informe del revisor, sus respuestas y `## Estado`.
-- Si toca la plataforma: el ultimo run de `fix/<x>` es del ultimo commit de la rama.
+- El ultimo run de `fix/<x>` es del ultimo commit de la rama y es la CI de fix/ ACEPTADA.

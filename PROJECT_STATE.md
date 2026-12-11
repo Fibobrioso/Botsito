@@ -16,7 +16,7 @@ ca46624f · merge de `trabajo/lectura-rejilla-h4` (tag `stable/F40m-lectura-reji
 ca46624f · merge trabajo/lectura-rejilla-h4: la lectura de R6a.8, VEREDICTO: CASA (26 aperturas H4 del servidor de la demo, todas en la rejilla de anclaje_h4; 6 días de mercado y 5 inicios de día) · tag stable/F40m-lectura-rejilla-h4
 
 ## Tests Currently Passing
-2442 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2445 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 

@@ -27963,3 +27963,19 @@ sale en el commit de D2, que es el de F1). La paga trabajo/textos-de-infraestruc
   nombre `docs/validation/HOLDOUT-EXPOSICIONES.md`, que es del punto 3 y solo se mira como dice el
   punto 3; el punto 3 añade que tampoco con `git show`; y `tests/unit/test_revisor.py` fija la
   excepción (visto en rojo antes de cambiar `revisor.md` y en verde después).
+
+# Technical Debt PAGADA · sale de docs/state/DEUDA.md en trabajo/textos-de-infraestructura (2026-12-11)
+
+Condición (a), PAGADA (decisión del consultor, D11 del encargo de trabajo/textos-de-infraestructura:
+sale en el commit de D7, que es el de F3). La paga trabajo/textos-de-infraestructura
+(TEXTOS-DE-INFRAESTRUCTURA.md, F3). Su texto literal en `docs/state/DEUDA.md`, con su evidencia:
+
+- En docs/runbooks/RITUAL.md, lo que tiene que decir el mensaje final de un cierre está dentro del párrafo de la CI que no registra ningún paso, y solo lo encuentra quien lee ese párrafo (lo dijo la sesión al cerrar trabajo/cierre-escrito; COPIA-DEL-JOURNAL.md, «Revisión del consultor y orden de cierre»). Dueño: la próxima rama de guardias.
+
+  (`docs/state/DEUDA.md:112`, la 113 de `main`.) Condición (a): el commit de F3 de
+  trabajo/textos-de-infraestructura (su sha, en el registro de su cierre). `docs/runbooks/RITUAL.md`
+  tiene la sección «### El mensaje final del cierre» al final de «Los pasos, con sus puertas», con lo
+  que decía el párrafo más el run cancelado o relanzado, el cierre interrumpido y retomado y las
+  negativas de la guardia posteriores al `chore(cierre)`; el párrafo de la CI deja una remisión, y la
+  skill `cerrar-rama` (Artefacto) cita la sección por su nombre, cita que guarda
+  `tests/unit/test_skills.py` (`test_las_citas_de_ritual_existen`).
