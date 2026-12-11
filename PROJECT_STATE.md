@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/textos-de-infraestructura
+main
 
 ## Current Feature
-trabajo/textos-de-infraestructura, EN CURSO: los textos de trabajo (skills, agentes, RITUAL, CLAUDE.md, runbooks) que están viejos, se contradicen o faltan, y dos tests de texto. Encargo docs/encargos/trabajo-textos-de-infraestructura.md; informe docs/validation/TEXTOS-DE-INFRAESTRUCTURA.md.
+Ninguna abierta: trabajo/textos-de-infraestructura cerrada en main (stable/F40n-textos-de-infraestructura). Lo siguiente, en la Next Action.
 
 ## Stable Main State
-ca46624f · merge de `trabajo/lectura-rejilla-h4` (tag `stable/F40m-lectura-rejilla-h4`), sobre `stable/F40l-copia-del-journal` (ad8f5de6). Informe docs/validation/LECTURA-REJILLA-H4.md; el registro del cierre, al final de HISTORIA.
+87538a7e · merge de `trabajo/textos-de-infraestructura` (tag `stable/F40n-textos-de-infraestructura`), sobre `stable/F40m-lectura-rejilla-h4` (ca46624f). Informe docs/validation/TEXTOS-DE-INFRAESTRUCTURA.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-ca46624f · merge trabajo/lectura-rejilla-h4: la lectura de R6a.8, VEREDICTO: CASA (26 aperturas H4 del servidor de la demo, todas en la rejilla de anclaje_h4; 6 días de mercado y 5 inicios de día) · tag stable/F40m-lectura-rejilla-h4
+87538a7e · merge trabajo/textos-de-infraestructura: los textos de trabajo dicen una sola cosa (último tag, revisor, negativa de la guardia, LECTURA.md, la CI de fix/ ACEPTADA, PASO 1 siempre, mensaje final) · tag stable/F40n-textos-de-infraestructura
 
 ## Tests Currently Passing
 2445 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
