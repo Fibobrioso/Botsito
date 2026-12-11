@@ -1,0 +1,40 @@
+rama: trabajo/restos-de-textos
+riesgo: bajo  # solo textos (skills, un agente, RITUAL, CLAUDE.md, runbooks) y un test de texto que se amplia; no toca src/, ningun hook ni el material
+artefacto: docs/validation/RESTOS-DE-TEXTOS.md
+tramo: "Carril: guardias y deuda"
+rutas_permitidas:
+  - docs/encargos/trabajo-restos-de-textos.md
+  - docs/validation/RESTOS-DE-TEXTOS.md
+  - docs/validation/HOLDOUT-EXPOSICIONES.md
+  - docs/state/HISTORIA.md
+  - PROJECT_STATE.md
+  - CLAUDE.md
+  - docs/runbooks/RITUAL.md
+  - docs/runbooks/LECTURA.md
+  - docs/runbooks/README.md
+  - docs/runbooks/AMBIGUEDADES.md
+  - docs/runbooks/ERRORES-RECURRENTES.md
+  - .claude/skills/cerrar-rama/SKILL.md
+  - .claude/skills/entregar-rama/SKILL.md
+  - .claude/skills/fase-cero/SKILL.md
+  - .claude/skills/activar-sesion/SKILL.md
+  - .claude/agents/auditor-encargo.md
+  - tests/unit/test_skills.py
+rutas_protegidas:
+  - knowledge/
+  - docs/adr/
+  - docs/plan/
+  - docs/state/DEUDA.md
+  - src/
+  - scripts/
+  - mql5/
+  - tools/
+  - .claude/hooks/
+  - .claude/settings.json
+  - .github/
+  - Makefile
+  - docs/runbooks/DECISIONES-DE-PROCESO.md
+comprobaciones:
+  - uv run botsito state check
+  - uv run pytest tests/unit/test_skills.py tests/unit/test_revisor.py tests/unit/test_push_atomico.py tests/unit/test_hooks_utf8.py tests/unit/test_estado_sesion.py -q
+  - make check > make-check.log 2>&1
