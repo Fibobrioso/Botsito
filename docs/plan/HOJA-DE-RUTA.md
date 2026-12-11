@@ -665,15 +665,14 @@ porta código de Python se prueba contra los mismos casos que sus tests.
 - **Quién:** la sesión, con el encargo del consultor; Aleks pone el EA en la demo.
 - **Hecho cuando:** el journal trae las aperturas H4 de una semana con un cambio de día y caen a las
   17:00 de Nueva York, o se abre una ambigüedad.
-- **Estado:** EN MARCHA (`trabajo/rejilla-h4-servidor`, `stable/F40d-rejilla-h4-servidor`;
-  REJILLA-H4.md): el EA 1.2 con el journal v3 en la demo desde el 2026-12-06 a las 09:37:49 de Lima
-  (commit `80b6072e`, `.ex5` `5ee3c8764a6da03159575946740327e342f7003b1e901c1d9584f3c96ad6c3a5`); el
-  criterio de la lectura, pre-registrado en `docs/plan/REJILLA-H4.yaml`, y su lector,
-  `scripts/leer_rejilla_h4.py`. Desde `trabajo/copia-del-journal` (`stable/F40l-copia-del-journal`;
-  COPIA-DEL-JOURNAL.md), el lector rechaza los journals mal nombrados o repetidos y tiene una pasada
-  previa, `--solo-validar`, que dice si la copia vale sin enseñar ninguna apertura; la copia, en una
-  carpeta nueva (`docs/runbooks/DEMO-FTMO.md`). La lectura, en su propia rama, cuando el journal
-  tenga la semana: primero la pasada previa, y el lector solo con la copia que vale.
+- **Estado:** HECHA (`trabajo/lectura-rejilla-h4`, `stable/F40m-lectura-rejilla-h4`;
+  LECTURA-REJILLA-H4.md): la copia de la semana del 2026-12-06 al 2026-12-10 más el día en curso
+  (`data/rejilla_h4/copia-20261210-1729/`, fuera de git; sha256 de cada fichero en
+  `anexos/LECTURA-REJILLA-H4/lista-de-la-copia.txt`), «COPIA: VALE» a la primera, y el lector
+  pre-registrado con `--commit 80b6072e`: VEREDICTO: CASA (26 aperturas, todas inicio de vela; 6 días
+  de mercado y 5 inicios de día). `anclaje_h4` no cambia de valor ni de estado. Desde esta rama,
+  `mql5/` de main difiere del commit instalado (`80b6072e`) solo en `mql5/JOURNAL.md`, documentación
+  que no se compila. Lo que queda de la demo, en `docs/state/DEUDA.md`.
 
 ## R6 · Plataforma
 
@@ -769,7 +768,7 @@ porta código de Python se prueba contra los mismos casos que sus tests.
 - **Depende de:** la respuesta de FTMO.
 - **Quién:** Aleks pregunta; la sesión registra la respuesta parafraseada (RESPUESTAS-FTMO).
 - **Hecho cuando:** las respuestas están registradas.
-- **Estado:** Registrada la respuesta del 2026-11-20 (ticket MVT-CQNXT-065), parafraseada (ACTIVAR-SESION-08.md, FTMO-REGLAS.md): las lecturas no cuentan para las 2.000 peticiones; se permite un programa propio en Python que decide; los límites valen para Swing. Sin respuesta: P-D1, lo del heredado 27 y la pregunta 6 de A-55; de A-54, las rechazadas, las cancelaciones por separado y qué hace el servidor al pasarse. No paga lo que R6a.7 espera sobre el modo de margen. Reabrir ADR-0082 §4 es un ADR nuevo de Aleks. Enviado el 2026-11-26 (hilo nuevo): si la prueba gratuita ejecuta como el Challenge y la cuenta real (P4-08), y si medir con un guion propio, con dos tamaños de lote, es práctica prohibida, hiperactividad o afecta a un Challenge futuro (R13, R16 y R17); FTMO contestó el 2026-11-27 y el 2026-12-02 (ticket MBL-WDWQW-823; parafraseado en ACTIVAR-RESPUESTAS-2026-12-02.md, «Correos de FTMO del 26-nov al 2-dic»): la medida de las órdenes stop no se corre (decisión del 2026-11-27), F17 de solo lectura sigue y R17 queda como riesgo para el ADR de C.
+- **Estado:** Registrada la respuesta del 2026-11-20 (ticket MVT-CQNXT-065), parafraseada (ACTIVAR-SESION-08.md, FTMO-REGLAS.md): las lecturas no cuentan para las 2.000 peticiones; se permite un programa propio en Python que decide; los límites valen para Swing. Sin respuesta: P-D1, lo del heredado 27 y la pregunta 6 de A-55; de A-54, las rechazadas, las cancelaciones por separado y qué hace el servidor al pasarse. No paga lo que R6a.7 espera sobre el modo de margen. Reabrir ADR-0082 §4 es un ADR nuevo de Aleks. Enviado el 2026-11-26 (hilo nuevo): si la prueba gratuita ejecuta como el Challenge y la cuenta real (P4-08), y si medir con un guion propio, con dos tamaños de lote, es práctica prohibida, hiperactividad o afecta a un Challenge futuro (R13, R16 y R17); FTMO contestó el 2026-11-27 y el 2026-12-02 (ticket MBL-WDWQW-823; parafraseado en ACTIVAR-RESPUESTAS-2026-12-02.md, «Correos de FTMO del 26-nov al 2-dic»): la medida de las órdenes stop no se corre (decisión del 2026-11-27), F17 de solo lectura sigue y R17 queda como riesgo para el ADR de C. Enviado el 2026-12-10 (hilo nuevo, de Aleks a soporte): la pregunta 6 del ticket VDW-DPMWR-965 (A-55); si una petición rechazada cuenta para las 2.000 y qué hace el servidor al pasarse (A-54); el tope de volumen sumado en EURUSD (P-D1, punto 3); qué es la «maximum capital allocation rule» (heredado 27); y si una pendiente stop tampoco reserva margen en el Challenge y en la FTMO Account (ADR-0090 §4). Respuesta pendiente.
 
 ### A.3 · La agenda con el trader
 - **Refs:** (la confirmación escrita del paso 0 de `docs/runbooks/ENTRADA-MARZO.md`; lo que queda del paso 0 vive en R5.3)
@@ -972,7 +971,7 @@ sus ambigüedades, sin revisar cada informe a fondo.
 | F:F18, F:F19, F:F20, F:F21 | HECHA, con ambigüedades abiertas | `MOTOR-SESGO-H4.md`, `LIQUIDEZ-M15.md`, `BREAKER-M1.md`, `BE-AL-TICK.md` |
 | F:F14 | PARCIAL: casos y particiones, sin cierre formal | `CASOS-AGOSTO-ABRIL.md`, `GUARDA-DE-HOLDOUT.md` |
 | F:F16 | PARCIAL: ticks congelados en CSV, no Parquet | `TICKS-LLENADO.md` |
-| F:F17 | PARCIAL: el script de medición (tres ejecuciones, ADR-0071 y ADR-0090) y las tres partes de ADR-0099 §5 en código; el historial, corrido (los cuatro meses CUBREN); el grabador, en marcha (1.1); la medida de las órdenes stop, sin correr | `DEMO-EJECUCION-1.md`, `DEMO-EJECUCIONES-2-3.md`, `F17-HISTORIAL.md`, `F17-ORDENES.md`, `F17-CORRIDA-HISTORIAL.md`, `GRABADOR-SIN-BUCLE.md` |
+| F:F17 | PARCIAL: el script de medición (tres ejecuciones, ADR-0071 y ADR-0090) y las tres partes de ADR-0099 §5 en código; el historial, corrido (los cuatro meses CUBREN); el grabador, en marcha (1.1); la medida de las órdenes stop no se corre (decisión del 2026-11-27, A.2) | `DEMO-EJECUCION-1.md`, `DEMO-EJECUCIONES-2-3.md`, `F17-HISTORIAL.md`, `F17-ORDENES.md`, `F17-CORRIDA-HISTORIAL.md`, `GRABADOR-SIN-BUCLE.md` |
 | F:F22 | PARCIAL: el motor es un intérprete de la spec | `ARNES-MOTOR.md` |
 | F:F23 | PARCIAL: bucle y reloj, sin journal | `ARNES-MOTOR.md` |
 | F:F24 | PARCIAL: broker, llenado y cuenta, sin contador de N | `CABLEADO-SIMULADOR.md` |

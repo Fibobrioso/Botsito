@@ -33,6 +33,14 @@ phase: post-F13
    > real en el journal»: el EA escribe en el journal de la demo la hora de apertura de las velas H4
    > (`iTime`), antes de R6a.7 y de F33.
    > `anclaje_h4` no cambia de valor ni de estado.
+
+   > **Recuadro del 2026-12-10 (`trabajo/lectura-rejilla-h4`): la verificación de este punto está
+   > hecha.** El EA 1.2 escribió en la demo de FTMO las aperturas H4 del servidor del 2026-12-04 al
+   > 2026-12-11 (hora del servidor), y el lector pre-registrado (`docs/plan/REJILLA-H4.yaml`,
+   > `scripts/leer_rejilla_h4.py`) dio CASA: las 26 aperturas distintas son inicio de vela de la
+   > rejilla de `anclaje_h4` (17:00 de Nueva York, 240 min), en 6 días de mercado y con 5 inicios de
+   > día (LECTURA-REJILLA-H4.md, F3; su salida, en `anexos/LECTURA-REJILLA-H4/lectura.txt`). No se abre
+   > ninguna ambigüedad y `anclaje_h4` no cambia de valor ni de estado.
 5. **A-19 queda CERRADA como DECIDIDA**, con este ADR como `decision`. Era una verificación y no un
    juicio del trader, y el reglamento la contesta.
 6. **La semana de riesgo del trader corta con el mismo reloj.** `perdida_maxima_semanal` es un freno

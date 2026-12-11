@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/lectura-rejilla-h4
 
 ## Current Feature
-Ninguna abierta: trabajo/copia-del-journal cerrada en main (stable/F40l-copia-del-journal). Lo siguiente, en la Next Action.
+trabajo/lectura-rejilla-h4, LISTA PARA REVISIÓN (NO cerrada; VEREDICTO: CASA): la lectura de R6a.8 (el lector pre-registrado sobre la copia del journal de la demo) y las dos frases viejas de mql5/JOURNAL.md. Encargo docs/encargos/trabajo-lectura-rejilla-h4.md; informe docs/validation/LECTURA-REJILLA-H4.md.
 
 ## Stable Main State
 ad8f5de6 · merge de `trabajo/copia-del-journal` (tag `stable/F40l-copia-del-journal`), sobre `stable/F40k-cierre-escrito` (fdd9e6d6). Informe docs/validation/COPIA-DEL-JOURNAL.md; el registro del cierre, al final de HISTORIA.
@@ -87,8 +87,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 106 (2026-12-09).
+— ninguna desde el Archivo 107 (2026-12-10).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 106 (2026-12-09).
+— ninguna desde el Archivo 107 (2026-12-10).
