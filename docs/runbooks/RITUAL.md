@@ -86,8 +86,9 @@ no está.
 
 ## Los pasos, con sus puertas
 
-Así se ejecutó el cierre de `trabajo/mayo-dev-ingerido` el 2026-09-22, en este orden. Una línea `!`
-por paso, mirando la salida de cada una.
+Así se ejecutó el cierre de `trabajo/mayo-dev-ingerido` el 2026-09-22, en este orden. Hoy lo recorre
+Claude Code con `/cerrar-rama` (skill `cerrar-rama`): una llamada por paso, mirando la salida de cada
+una.
 
 ### La orden de cierre, como llega: el PASO 1 (desde el 2026-12-09)
 
@@ -221,7 +222,9 @@ la orden las pedía). Van aquí porque en `main`, tras el tag, solo puede cambia
    es deuda sale a `docs/state/HISTORIA.md` con su condición y su evidencia, bajo
    `# Technical Debt PAGADA` o `# Technical Debt RECLASIFICADA` seguido de
    `· sale de docs/state/DEUDA.md en <rama> (<fecha>)`; una nueva entra con su línea
-   (`docs/state/README.md`). **NUNCA en el commit de estado de `main`**: allí, tras el tag, solo
+   (`docs/state/README.md`). Una línea que se queda solo se reescribe cuando la orden de cierre la
+   nombra y lo manda: es la excepción declarada `# Technical Debt REESCRITA`, que describe
+   `docs/state/README.md`. **NUNCA en el commit de estado de `main`**: allí, tras el tag, solo
    puede cambiar `PROJECT_STATE.md` (`state check`, regla 5). Si la orden no toca la deuda, este
    punto no toca nada.
 
@@ -294,7 +297,7 @@ se decide con el consultor.
 **Antes del tag** (2026-10-05, `trabajo/respuestas-ftmo`; fuente: decisión del consultor; la
 comprobación venía de las órdenes de cierre de F36y y F36z):
 
-- Antes del tag, se mira en HISTORIA el último tag cerrado y se comprueba que el nuevo no existe ni en local ni en origin; si algo falla, se para.
+- Antes del tag, se mira el último tag cerrado y se comprueba que el nuevo no existe ni en local ni en origin; si algo falla, se para. El último cerrado es el que nombra «Last Stable Commit» de `PROJECT_STATE.md`, que aquí todavía es el anterior: el último registro de cierre de HISTORIA ya es el de este cierre, con el tag nuevo (D1 de `trabajo/textos-de-infraestructura`; skill `abrir-rama`, paso 1).
 - Agotadas las letras de una serie, se sigue en el número siguiente con la a; un número posterior a F35 es un contador, no una fase del MASTER_PLAN.
 
 Tras `stable/F36z` la serie sigue en `stable/F37a-<nombre>`.
@@ -373,6 +376,8 @@ grep "SELLO: make check en verde" make-check.log
 → **Puerta:** una línea con el hash del árbol. Si en su lugar sale un `AVISO: ... NO se sella`, hay
 algo sin estadiar o sin seguir: se arregla y se repite `make check`. Sin esta línea, el commit se
 rechazará.
+→ En el mismo log se lee también su última línea, `PICO DE MEMORIA`, antes del `rm make-check.log`
+(skill `cerrar-rama`, paso 6).
 
 ```
 rm make-check.log

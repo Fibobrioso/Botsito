@@ -129,8 +129,15 @@ deuda que se queda se REESCRIBE solo cuando una orden de cierre del consultor la
 Su texto de antes va literal a HISTORIA, con el motivo y la orden que lo manda, bajo
 `# Technical Debt REESCRITA · excepción declarada en <rama> (<fecha>)`, y la linea nueva sigue en
 `DEUDA.md` (antes del 2026-12-08, en `PROJECT_STATE.md`). No es una via que la sesion elija: sin esa
-orden, una linea de deuda no se reescribe. HISTORIA lo usa una vez, en el cierre de
-`trabajo/grabador-sin-bucle` (2026-12-08), por el PASO 2 de su orden de cierre.
+orden, una linea de deuda no se reescribe. HISTORIA lo usa dos veces: en el cierre de
+`trabajo/grabador-sin-bucle` (2026-12-08), por el PASO 2 de su orden de cierre, y en el de
+`trabajo/cierre-escrito` (2026-12-09), por la decision 3 de la suya (medido el 2026-12-10 en
+`trabajo/textos-de-infraestructura`: `grep -n "^# Technical Debt REESCRITA" docs/state/HISTORIA.md`
+da dos encabezados).
+
+Otro encabezado de la deuda existe en HISTORIA y no se usa para deudas nuevas:
+`# Technical Debt RESPONDIDA`, una sola vez, en `trabajo/respuestas-ftmo` (2026-10-05). Una deuda
+que sale va como PAGADA o RECLASIFICADA (arriba).
 
 Decisión de Aleks (2026-12-08, en el chat con el consultor; copiada tal cual en
 `trabajo/deuda-a-su-fichero`): «La lista de deudas técnicas sale de PROJECT_STATE.md a un fichero

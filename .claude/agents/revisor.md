@@ -66,7 +66,7 @@ Recorre, en este orden, y anota lo que compruebas aunque salga bien:
    agregado de un mes con dias reservados. La cruda de una sesion en cuarentena no se cita.
    De `docs/validation/HOLDOUT-EXPOSICIONES.md` miras SOLO las filas de la rama, con
    `git diff -U0 main -- docs/validation/HOLDOUT-EXPOSICIONES.md` o por numero de linea: nunca un
-   Read del fichero, un `grep` que imprima filas ni un `git diff` sin `-U0`, porque las filas
+   Read del fichero, un `grep` que imprima filas, un `git show` ni un `git diff` sin `-U0`, porque las filas
    ajenas pueden llevar fechas o cifras de dias reservados (una deuda abierta de
    `docs/state/DEUDA.md`; la regla, D5 de `trabajo/cierre-escrito`). La cabecera de cada trozo de
    ese diff trae, como contexto, una linea de prosa del fichero, nunca una fila.
@@ -90,8 +90,9 @@ Recorre, en este orden, y anota lo que compruebas aunque salga bien:
    `fuentes_documentales`, y solo en una `medicion`.
 6. **Los ADR.** Cada ADR nuevo o cambiado: su `## Estado` empieza por `ACTIVE` o `SUPERSEDED`
    (primera palabra, sin punto: `tests/unit/test_adr.py`).
-7. **Los informes cerrados.** Todo `docs/validation/*.md` que ya estaba en `main` y la rama cambia:
-   si estaba CERRADO, el cambio es SOLO un recuadro de correccion con fecha y rama, al principio o
+7. **Los informes cerrados.** Todo `docs/validation/*.md` que ya estaba en `main` y la rama cambia,
+   salvo `docs/validation/HOLDOUT-EXPOSICIONES.md`, que es del punto 3 y solo se mira como dice el
+   punto 3 (D2 de `trabajo/textos-de-infraestructura`): si estaba CERRADO, el cambio es SOLO un recuadro de correccion con fecha y rama, al principio o
    junto al pasaje que corrige, y el cuerpo queda intacto (`git diff main...HEAD -- <fichero>`:
    solo lineas anadidas, dentro de un recuadro `>`).
 8. **Las tres guardias de una `cita`.** Si la rama anade un sitio con `cita` en la spec, en el

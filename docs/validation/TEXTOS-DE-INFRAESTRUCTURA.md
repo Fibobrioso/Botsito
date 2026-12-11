@@ -355,6 +355,56 @@ Lo que decido para seguir, con su porqué:
 8. **Ninguna línea nueva de deuda.** Lo que esta rama descubre y no paga va a «Para la orden de
    cierre».
 
+## 7. F1 · Lo viejo y lo que se contradice (D1, D2, D9, D10 y la primera deuda de D11)
+
+- **D2, primero el test.** `tests/unit/test_revisor.py` gana un fragmento (con su comentario) en
+  `test_las_instrucciones_tienen_los_dos_ejes_y_las_tres_gravedades`: «salvo
+  `docs/validation/HOLDOUT-EXPOSICIONES.md`, que es del punto 3». Con `revisor.md` sin tocar,
+  `uv run pytest tests/unit/test_revisor.py -q -k "dos_ejes"` dio (sin commitear el rojo):
+
+  ```
+  E           AssertionError: salvo `docs/validation/HOLDOUT-EXPOSICIONES.md`, que es del punto 3
+  FAILED tests/unit/test_revisor.py::test_las_instrucciones_tienen_los_dos_ejes_y_las_tres_gravedades
+  ```
+
+  Después, `.claude/agents/revisor.md`: el punto 3 añade «un `git show`» a lo que nunca se usa, y el
+  punto 7 exceptúa por su nombre el fichero («salvo `docs/validation/HOLDOUT-EXPOSICIONES.md`, que
+  es del punto 3 y solo se mira como dice el punto 3»). El mismo pytest, entero: 57 en verde.
+- **D1.** `.claude/skills/abrir-rama/SKILL.md`, paso 1: el último tag sale de «Stable Main State» y
+  «Last Stable Commit» de `PROJECT_STATE.md` de `main`, `state check` contrasta el sha con que
+  empieza «Last Stable Commit», y HISTORIA lo cruza por el primer `stable/` del tramo del último
+  «# Registro de cierre · », con los tres comandos tal como se ejecutaron sobre `main` al abrir (su
+  salida, en «1. La base»). Y, por H6 del auditor, `RITUAL.md`, «Antes del tag»: el último cerrado
+  es el de «Last Stable Commit», porque en ese punto el último registro de HISTORIA ya es el del
+  cierre en curso.
+- **D9.** a) `RITUAL.md`, «Los pasos, con sus puertas»: «Una línea `!` por paso» pasa a «Hoy lo
+  recorre Claude Code con `/cerrar-rama` (skill `cerrar-rama`): una llamada por paso, mirando la
+  salida de cada una»; las líneas 5 y 18, sin tocar. b) Tras la puerta del SELLO del commit de
+  estado, en prosa fuera del bloque: se lee también `PICO DE MEMORIA` antes del `rm make-check.log`.
+  c) El punto 5 nombra la excepción `# Technical Debt REESCRITA` y remite a `docs/state/README.md`,
+  que dice ahora «dos veces» (grabador-sin-bucle, 2026-12-08, y cierre-escrito, 2026-12-09, medido
+  con `grep -n "^# Technical Debt REESCRITA"`) y que `# Technical Debt RESPONDIDA` existe una sola
+  vez (`trabajo/respuestas-ftmo`, 2026-10-05, HISTORIA:4980) y no se usa para deudas nuevas.
+- **D10.** `docs/adr/README.md`: una nota en prosa bajo la tabla sobre el 0087 y el 0095, con los
+  números sueltos y ninguna fila nueva. El motivo del 0087, de `ACTIVAR-SESION-05-MOTOR.md:28`
+  (el ADR que tendría S-15) y `docs/state/DEUDA.md:40`; el del 0095, de `LAMINAS-7B.md:13-15`; y
+  `PREREGISTRO-INVENTARIO.md:12-15`, que los cita como saltados.
+- **D11, primera deuda.** La línea 111 de `docs/state/DEUDA.md` sale (94 → 93 viñetas) y entra al
+  final de HISTORIA bajo «# Technical Debt PAGADA · sale de docs/state/DEUDA.md en
+  trabajo/textos-de-infraestructura (2026-12-11)», con su texto literal, su condición y su evidencia.
+  La fecha es la del commit de F1, que cae pasada la medianoche.
+- **La 23 de la 0.0, medida:** Claude Code dejó hacer Edit sobre `.claude/agents/revisor.md` y
+  `.claude/skills/abrir-rama/SKILL.md`, y la guardia dejó lanzar suelto el pytest de
+  `tests/unit/test_revisor.py` cambiado. CIERTA para F1; crear `docs/runbooks/LECTURA.md`, en F2.
+- Antes del `make check`: los siete tests de texto de la 0.1 (y `test_historia.py` y
+  `test_project_state_rutas.py`) en verde con el pytest suelto, y ningún CR en los ocho ficheros.
+- La fila de HOLDOUT del 2026-12-11, con el mismo guion, ensayado otra vez en un clon desechable de
+  `git worktree add` y comprobado con `git diff -U0` (una línea, la 302).
+- **Desviación:** para poner esta sección detrás de «Decisiones de la sesión (sin parada)» usé un
+  guion de la carpeta de trabajo (`mover_f1.py`) que reescribió este informe en el repo sin
+  ensayarlo antes en un clon, contra `CLAUDE.md` («Ensayos aislados», 1). Solo toca este informe, que
+  no estaba commiteado con esta sección; lo comprobé después con `grep -n "^## "` y `git diff --stat`.
+
 ## Negativas de la guardia
 
 | # | Hora (`date`) | Comando | Lo que dijo la guardia | Lo que se hizo |
@@ -365,9 +415,10 @@ Lo que decido para seguir, con su porqué:
 | 4 | 23:10:08 | un guion de la carpeta de trabajo que cargaba `scripts/contrato_rama.py` con `importlib` y una ruta calculada | «la ruta del fichero que carga no se calcula»; propone una ruta LITERAL | la forma que propone: la ruta literal; medido (0.0, 22) |
 | 5 | hacia las 23:26 (`date` siguiente: 23:27:03) | `git commit … && git log --oneline -1 && date …` | «ejecutar `date`: antes, en el mismo comando, va `git commit …`» | la forma que propone: el `date` en su propia llamada. Lo dice CLAUDE.md, «Trampas medidas» |
 | 6 | hacia las 23:30 (`date` siguiente: 23:30:50) | `git add docs/validation/TEXTOS-DE-INFRAESTRUCTURA.md && git status --short && uv run botsito knowledge validate > … 2>&1` | «ejecutar `botsito knowledge validate`: antes, en el mismo comando, va `git add …`» | la forma que propone: cada uno en su llamada. Lo dice CLAUDE.md, «Trampas medidas» |
+| 7 | hacia las 23:56 (`date` siguiente: 23:56:32) | `git diff --stat && grep -c $'\r' <ocho ficheros>` | «el argumento `$'\r'` se construye al ejecutarse y este comando lee contenido» | la forma que propone para contar: un guion con Write (`contar_cr.py`, solo imprime el número de CR de cada fichero) en otra llamada. Ya lo dice la memoria de la sesión: CR se cuenta con Python |
 | A | hacia las 23:12 (la hora, del auditor) | del auditor-encargo: un bucle `for f in …; do echo "$f $(grep -c …)"; done` | «el argumento `$f` se construye al ejecutarse…; rutas LITERALES» | el auditor siguió la forma propuesta: un `grep -c` con las rutas literales |
 
-Las 1, 3, 5 y 6 son formas que `CLAUDE.md` ya da por negadas: errores míos, no falsos positivos de la
+Las 1, 3, 5, 6 y 7 son formas que `CLAUDE.md` ya da por negadas: errores míos, no falsos positivos de la
 guardia. Ninguna es algo legítimo negado: no propongo ninguna línea de deuda por ellas.
 
 Una nota del `git diff -U0` de la fila propia: la cabecera de su único trozo trae, como contexto, una
@@ -376,4 +427,4 @@ línea de prosa del fichero («Qué es cada cosa, en corto…»), no una fila: l
 
 ## Estado
 
-EN CURSO: fase 0 hecha, sin parada; siguen F1, F2 y F3.
+EN CURSO: fase 0 y F1 hechas, sin parada; siguen F2 y F3.

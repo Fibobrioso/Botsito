@@ -90,6 +90,9 @@ def test_las_instrucciones_tienen_los_dos_ejes_y_las_tres_gravedades() -> None:
         # D2 de trabajo/cierre-escrito: el titulo de la fase 0 que no para, que el hook no lee
         # como PARADA (sin la palabra en mayusculas)
         "Decisiones de la sesión (sin parada)",
+        # D2 de trabajo/textos-de-infraestructura: el punto 7 (los informes cerrados) exceptua
+        # HOLDOUT-EXPOSICIONES, que solo se mira como dice el punto 3 (git diff -U0 o la linea)
+        "salvo `docs/validation/HOLDOUT-EXPOSICIONES.md`, que es del punto 3",
     ):
         assert fragmento in texto, fragmento
 

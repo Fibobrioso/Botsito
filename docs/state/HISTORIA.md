@@ -27949,3 +27949,17 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 107 (2026-12-10).
+
+# Technical Debt PAGADA · sale de docs/state/DEUDA.md en trabajo/textos-de-infraestructura (2026-12-11)
+
+Condición (a), PAGADA (decisión del consultor, D11 del encargo de trabajo/textos-de-infraestructura:
+sale en el commit de D2, que es el de F1). La paga trabajo/textos-de-infraestructura
+(TEXTOS-DE-INFRAESTRUCTURA.md, F1). Su texto literal en `docs/state/DEUDA.md`, con su evidencia:
+
+- Los puntos 3 y 7 de .claude/agents/revisor.md se contradicen para docs/validation/HOLDOUT-EXPOSICIONES.md: el 3 solo lo deja mirar con git diff -U0 o por número de línea, y el 7 manda un git diff con contexto sobre todo informe de docs/validation que ya estaba en main y la rama cambia (COPIA-DEL-JOURNAL.md, «Para la orden de cierre», 4). Dueño: la próxima rama de guardias.
+
+  (`docs/state/DEUDA.md:111`.) Condición (a): el commit de F1 de trabajo/textos-de-infraestructura
+  (su sha, en el registro de su cierre). El punto 7 de `.claude/agents/revisor.md` exceptúa por su
+  nombre `docs/validation/HOLDOUT-EXPOSICIONES.md`, que es del punto 3 y solo se mira como dice el
+  punto 3; el punto 3 añade que tampoco con `git show`; y `tests/unit/test_revisor.py` fija la
+  excepción (visto en rojo antes de cambiar `revisor.md` y en verde después).
