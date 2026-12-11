@@ -27717,3 +27717,138 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 106 (2026-12-09).
+
+# Registro de cierre · `trabajo/lectura-rejilla-h4` (2026-12-10)
+
+- **La orden.** Orden de cierre de Aleks del 2026-12-10, tras la revisión del consultor, pasada por
+  su auditor independiente, sobre `92d11ff0` en `fix/lectura-rejilla-h4`. Se recibió a las 20:22:07
+  de Lima (`date`). Se copió tal cual, como cita, al final del encargo y en el informe en el PASO 1
+  (`b65473d1`). Aleks tecleó después «/cerrar-rama.» en una línea, y la sesión lo tomó como la orden
+  del PASO 2 (empezó a las 20:49, `date`). La sesión siguió el RITUAL.md y la skill `cerrar-rama`
+  de la rama, leídos con la rama puesta (la rama no los cambia).
+  - La rama tenía 7 commits sobre `main` (`396368b2`) al terminar el PASO 1; con este, 8, los que la
+    orden espera.
+  - El cierre cae el mismo día que la fila de HOLDOUT de la rama (2026-12-10), así que no hace falta
+    otra.
+- **El tag.** `stable/F40m-lectura-rejilla-h4`, comprobado inexistente en local y en origin al
+  recibir la orden. El merge es `git rev-parse "stable/F40m-lectura-rejilla-h4^{commit}"`, y su sha
+  queda en `Last Stable Commit`.
+- **Lo hecho** (tramo R6a, R6a.8; LECTURA-REJILLA-H4.md): la lectura de la rejilla H4 real del
+  servidor de la demo de FTMO con el lector pre-registrado, y las dos frases viejas de
+  `mql5/JOURNAL.md`.
+  - **La apertura** (`34fcc0ec`): el encargo, el contrato, el Archivo 107, el informe con la base y la
+    fila de HOLDOUT del 2026-12-10.
+  - **La fase 0 y F1** (`e2bf874c`). La 0.0: 13 afirmaciones; 13 CIERTAS, cuatro con matiz (2, 10, 11
+    y 12) y la 13 medida sin lanzar el lector; ninguna FALSA. El auditor del encargo: 41 afirmaciones,
+    29 correctas, 1 incorrecta (el relato del disco lleno, C1) y 11 con matiz, y 6 herencias (H1 a
+    H6). F1, vacía: `mql5/` de `main` es el del commit instalado `80b6072e`. Sin parada, con
+    «Decisiones de la sesión (sin parada)» y sus decisiones 1 a 4.
+  - **La parada de la copia**: dos mensajes de Aleks, copiados tal cual (11:16:47, sin la copia, y
+    17:30:09). La copia, `data/rejilla_h4/copia-20261210-1729/` (fuera de git), hecha a las 17:29 de
+    Lima con el EA puesto: seis ficheros, el sexto del día en curso.
+  - **F2 y F3** (`d35b513e`). La pasada previa: «COPIA: VALE», tres arranques (`ninguna`, `sigue`,
+    `sigue`), los tres con «si» en el símbolo y en el `capa_hash`, versión 1.2 y build 6380; su salida,
+    con CRLF, al anexo con LF y los dos sha256. El lector, una vez, con `--commit 80b6072e`: 6
+    ficheros validan; 27 líneas `vela_h4`, cuentan 27; 26 aperturas distintas, 0 que no son inicio
+    de vela; 6 días de mercado (mínimo 5) y 5 inicios de día (mínimo 3); VEREDICTO: CASA. Anexo en
+    `docs/validation/anexos/LECTURA-REJILLA-H4/` (la pasada previa, el `--salida` y la lista de la
+    copia).
+  - **F4** (`b63160c5`): las dos frases de `mql5/JOURNAL.md` (D7): copiar con el EA puesto está
+    medido dos veces; el «nunca delante» sale y entra el caso de borde. Frente a `80b6072e`, de
+    `mql5/` solo cambia `JOURNAL.md`.
+  - **La entrega** (`2ea8b937`) y **los hallazgos del revisor** (`92d11ff0`), con la condición del
+    tick en la frase b) (b3).
+  - **El PASO 1** (`b65473d1`): la orden copiada; la frase b) gana «; leído en el código, sin medir en
+    la demo»; el contrato se amplía por la orden (sale `docs/adr/` de `rutas_protegidas`, entra
+    ADR-0027 en `rutas_permitidas`; precedente `34dc03e7`, comprobado con `git show --stat`); el
+    recuadro de ADR-0027 §4; el run 48681843322 comprobado con gh; la frase de la orden en «Estado».
+  - **Tests:** la rama no añade ni cambia ninguno. El último `make check` antes de este commit dio
+    4270 passed y 6 xfailed.
+- **CI** (de Linux, por `fix/lectura-rejilla-h4`). En los dos runs el único fallo es el aceptado
+  (`test_state_check_ok_on_real_repo`, por el nombre `fix/`):
+  - run 48675780937 sobre `2ea8b937`: «1 failed, 4172 passed, 103 skipped»;
+  - run 48681843322 sobre `92d11ff0`: «1 failed, 4172 passed, 103 skipped».
+
+  Dispensa de la orden (PASO 1.7), con sus palabras: «no hace falta otro push a fix/, porque desde
+  aquí solo cambian documentos; la CI de main tras el push atómico es la puerta». Ni el PASO 1 ni
+  este `chore(cierre)` fueron a `fix/`.
+- **Revisor.** Dos pasadas (`.claude/agents/revisor.md`, `model: opus`), con la LECTURA, lo que la
+  sesión leyó de más, el comando de HOLDOUT con `-U0` y el alcance del encargo. Sus dos informes van
+  pegados en el informe, con lo hecho por hallazgo.
+  - Primera, sobre `2ea8b937`. Eje (a): 0 bloquea, 2 importa y 2 menor. Eje (b): 1 bloquea, 4
+    importa y 2 menor; requisitos, 34 hechos (2 de otra forma), 1 parcial y 2 pendientes de la
+    entrega. b1 (bloquea): la entrega sin terminar. b3 (importa): el caso de borde de la frase b) sin
+    la condición del tick (C3). a1, a2, b2, b4 (importa), arreglados; b5 (importa), contestado en la
+    desviación 6; a3, a4, b6, b7 (menor), arreglados o declarados.
+  - Segunda, sobre el diff de los arreglos: todo lo de la primera, cerrado; 0 bloquea, 1 importa (n1,
+    dos filas de «El encargo, punto por punto» sin su desviación) y 2 menor (n2, n3), arreglados.
+  - Todo, arreglado o contestado en `92d11ff0`.
+- **Las desviaciones** (informe, «Desviaciones»), siete:
+  1. la pasada previa al anexo con LF y no con CRLF (aprobada en la respuesta a la parada de la
+     copia, punto 3);
+  2. `mql5/JOURNAL.md` cambia sin versión nueva y sin recompilar (D7, del consultor);
+  3. la primera respuesta de Aleks no traía la copia: la sesión no siguió, y se copian las dos;
+  4. la copia trae seis ficheros: el sexto, del día en curso, valida y cuenta;
+  5. dos lecturas fuera de los tramos del encargo (`HOJA-DE-RUTA.md:650-653` y
+     `REJILLA-H4.md:424-473`);
+  6. dos guiones de la carpeta de trabajo escribieron fuera del repo, sin ensayo en un clon;
+  7. la frase b) lleva la condición del tick, que D7 b) no traía (b3).
+- **La revisión del consultor** (en la orden, tal cual en el encargo y en el informe):
+  - **C1** (menor; error del consultor en el encargo; lo vio la sesión en la fase 0, con el auditor).
+    El relato decía que el disco C: estuvo lleno «de las 08:49 a hacia las 09:53» del 2026-12-07; la
+    fuente (`GRABADOR-SIN-BUCLE.md:34`) dice que se llenó hacia las 09:53. Lección: lo que trae un
+    auditor se relee en la fuente antes de copiarlo a un encargo, también cuando es un relato.
+  - **C2** (importa; omisión del consultor). REJILLA-H4.md, «Para la orden de cierre», 11, mandaba
+    repetir las pruebas del script en la primera ocasión en que MetaTrader se cerrara; la ocasión se
+    dio el 2026-12-07 y nadie la recogió. Lección: una herencia con condición entra en DEUDA.md con
+    su dueño el día en que se escribe.
+  - **C3** (importa; error del consultor; lo vio el revisor, b3). La frase b) de D7 y el punto 13 de
+    REJILLA-H4.md describían el caso de borde sin la condición del tick. Patrón 5.
+  - **C4** (menor; error del consultor, fuera del encargo). Dijo que la copia traería cinco ficheros;
+    trae seis, porque a las 17:00 de Lima el EA abre el fichero del día siguiente del servidor.
+    Lección: al fijar la hora de una copia, se cuenta también el fichero que esa hora abre.
+  - **C5** (de la sesión, declaradas por ella o vistas por su revisor; no cuentan como hallazgos del
+    consultor): la entrega sin terminar en la primera pasada; los dos guiones sin clon (desviación
+    6); las dos lecturas de más (desviación 5); el guion llamado «de solo lectura» que escribía (a1);
+    y cuatro negativas de la guardia, las cuatro seguidas como proponía.
+  - Recuento de la 0.0: 13 afirmaciones; 13 CIERTAS, cuatro con matiz (2, 10, 11 y 12) y la 13 medida
+    sin lanzar el lector; ninguna FALSA. Fuera de la 0.0 llegaron a la sesión dos errores del
+    consultor (C1 y C3).
+- **Las decisiones de la orden.**
+  1. El veredicto es el del lector: CASA. No se abre ninguna ambigüedad y `anclaje_h4` no cambia de
+     valor ni de estado (ADR-0027 §4).
+  2. Desviación 4, aprobada: el sexto fichero valida y cuenta; no se recalcula nada sin él.
+  3. Desviación 7, aprobada: la frase b) se queda con la condición del tick y las palabras del PASO
+     1.2.
+  4. Desviaciones 1, 2, 3, 5 y 6: bastan como están declaradas.
+  5. La Next Action no cambia. `PROJECT_STATE.md` no entra en este commit, así que no hay bloque
+     «Next Action HECHA».
+  6. La hoja, tres cambios: el «Estado» de R6a.8 pasa a HECHA con el texto propuesto y su retoque
+     (`mql5/` de main difiere de `80b6072e` solo en `mql5/JOURNAL.md`); A.2 gana la frase del envío
+     a soporte del 2026-12-10; y la fila F:F17 dice que la medida de las órdenes stop no se corre
+     (decisión del 2026-11-27, A.2).
+  7. ADR-0027: el recuadro de su punto 4, en el PASO 1 (`b65473d1`).
+  8. Ninguna deuda sale y la línea 27 no se toca. Entran al final de DEUDA.md las cuatro líneas de la
+     orden: las pruebas del script en el build 6380, la vela H4 dada por escrita aunque la escritura
+     falle, las descripciones viejas de `anclaje_h4` y `broker_dst`, y el recuadro de REJILLA-H4.md
+     con la línea 10 de `mql5/JOURNAL.md`. DEUDA.md queda con 94 viñetas, y `test_deuda.py`,
+     `test_project_state_rutas.py`, `test_hoja_de_ruta.py` y `test_documentos_vivos.py` pasan con
+     ellas y con la hoja (49 passed).
+  9. Las filas de HOLDOUT de la rama se quedan con «No». La orden no declara ninguna exposición.
+  10. Lo del desmontaje y de RUMBO §6 no cambia nada en este cierre.
+- **Negativas de la guardia en el cierre.** Ninguna hasta este commit.
+- **PROJECT_STATE.md.** 10.313 bytes en la rama, por debajo de 25.000; este commit no lo toca. Nada a
+  Completed Features ni a Change Log.
+- **Commits de la rama** (8):
+  - `34fcc0ec` la apertura;
+  - `e2bf874c` la fase 0 y F1;
+  - `d35b513e` F2 y F3 (VEREDICTO: CASA);
+  - `b63160c5` F4;
+  - `2ea8b937` la entrega;
+  - `92d11ff0` los hallazgos del revisor;
+  - `b65473d1` el PASO 1 de la orden de cierre;
+  - y este, `chore(cierre)`. Sale el contrato, y entran este registro, la fila de
+    ERRORES-RECURRENTES, los tres cambios de la hoja y las cuatro líneas de DEUDA.md.
+- **Las filas de HOLDOUT-EXPOSICIONES de la rama.** Una, con «No» (decisión 9): la del 2026-12-10,
+  de la apertura (`34fcc0ec`). Dice lo que leen los `make check` de la rama (el M1 de marzo y de
+  junio para calentar) y el lector sobre la copia; cubre también los del PASO 1 y el cierre.
