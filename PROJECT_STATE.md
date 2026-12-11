@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/textos-de-infraestructura
 
 ## Current Feature
-Ninguna abierta: trabajo/lectura-rejilla-h4 cerrada en main (stable/F40m-lectura-rejilla-h4). Lo siguiente, en la Next Action.
+trabajo/textos-de-infraestructura, EN CURSO: los textos de trabajo (skills, agentes, RITUAL, CLAUDE.md, runbooks) que están viejos, se contradicen o faltan, y dos tests de texto. Encargo docs/encargos/trabajo-textos-de-infraestructura.md; informe docs/validation/TEXTOS-DE-INFRAESTRUCTURA.md.
 
 ## Stable Main State
 ca46624f · merge de `trabajo/lectura-rejilla-h4` (tag `stable/F40m-lectura-rejilla-h4`), sobre `stable/F40l-copia-del-journal` (ad8f5de6). Informe docs/validation/LECTURA-REJILLA-H4.md; el registro del cierre, al final de HISTORIA.
@@ -87,8 +87,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 107 (2026-12-10).
+— ninguna desde el Archivo 108 (2026-12-10).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 107 (2026-12-10).
+— ninguna desde el Archivo 108 (2026-12-10).

@@ -1,0 +1,42 @@
+rama: trabajo/textos-de-infraestructura
+riesgo: medio  # cambia cuatro skills, dos agentes, RITUAL, CLAUDE.md, cuatro runbooks o README y dos tests de texto; no toca src/, ningun hook ni el material
+artefacto: docs/validation/TEXTOS-DE-INFRAESTRUCTURA.md
+tramo: "Carril: guardias y deuda"
+rutas_permitidas:
+  - docs/encargos/trabajo-textos-de-infraestructura.md
+  - docs/validation/TEXTOS-DE-INFRAESTRUCTURA.md
+  - docs/validation/HOLDOUT-EXPOSICIONES.md  # la fila de cada dia
+  - docs/state/HISTORIA.md  # el Archivo de la apertura y las deudas que salen
+  - PROJECT_STATE.md
+  - docs/state/DEUDA.md
+  - docs/state/README.md
+  - CLAUDE.md
+  - docs/runbooks/RITUAL.md
+  - docs/runbooks/LECTURA.md  # nuevo
+  - docs/runbooks/README.md
+  - docs/runbooks/CONTRATO-DE-RAMA.md
+  - docs/runbooks/DECISIONES-DE-PROCESO.md  # solo una entrada nueva, D3
+  - docs/adr/README.md
+  - .claude/skills/abrir-rama/SKILL.md
+  - .claude/skills/fase-cero/SKILL.md
+  - .claude/skills/entregar-rama/SKILL.md
+  - .claude/skills/cerrar-rama/SKILL.md
+  - .claude/agents/revisor.md
+  - .claude/agents/auditor-encargo.md
+  - tests/unit/test_skills.py
+  - tests/unit/test_revisor.py
+rutas_protegidas:
+  - knowledge/
+  - docs/adr/0*.md  # todos los ADR; el README del indice no
+  - src/
+  - scripts/
+  - mql5/
+  - tools/
+  - .claude/hooks/
+  - .claude/settings.json
+  - .github/
+  - Makefile
+comprobaciones:
+  - uv run botsito state check
+  - uv run pytest tests/unit/test_skills.py tests/unit/test_revisor.py tests/unit/test_push_atomico.py tests/unit/test_hooks_utf8.py tests/unit/test_deuda.py tests/unit/test_adr.py tests/unit/test_estado_sesion.py -q
+  - make check > make-check.log 2>&1
