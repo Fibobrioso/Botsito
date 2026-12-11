@@ -40,10 +40,9 @@ solo el orden y las puertas. La fila de la rama en
 - Una rama `trabajo/<x>` se empuja como `fix/<x>`, SIN tocar la local, con la forma exacta de
   `RITUAL.md`. Una `feature/*` ya dispara la CI con su nombre.
 - **Si la guardia o el clasificador niegan algo, un push incluido**, vale la regla de `CLAUDE.md`
-  («Una guardia no se rodea»). Sin forma propuesta ni nada dicho por el encargo, su letra d): se
-  renuncia a una medida de la que no depende nada, o se para y se da a Aleks el comando exacto, que
-  si es legitimo lo lanza con «!» (como practica suya, no como hecho medido: en el cuadro de
-  Claude Code, no en otra terminal, y con toda ruta de Windows entre comillas).
+  («Una guardia no se rodea»). Sin forma propuesta ni nada dicho por el encargo, vale su letra d),
+  que esta skill no repite: dos salidas y ninguna mas, renunciar a la medida o parar con el
+  comando exacto para Aleks, que lo lanza con «!» como dice esa letra.
 - **Si la rama cambia el `Makefile`** (un caso particular de esa letra d): la guardia de Claude
   Code no deja ejecutar ningun `make` (sus recetas son codigo sin revisar: medido en
   `trabajo/entorno-code`): ese `make check` lo lanza Aleks con «!», y se dice en el informe.

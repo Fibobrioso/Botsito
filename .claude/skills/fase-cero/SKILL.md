@@ -43,10 +43,7 @@ Si esta skill y esos ficheros discrepan, ganan ellos y se dice en el informe.
   - toda exposicion, aunque sea dudosa, se declara el MISMO DIA en
     `docs/validation/HOLDOUT-EXPOSICIONES.md` y en el informe.
 - **Una guardia no se rodea.** Ante una negativa de la guardia o del clasificador vale la regla de
-  `CLAUDE.md` («Una guardia no se rodea», letras a) a f)): la forma propuesta, si la hay; lo que el
-  encargo dijo de antemano, si lo dijo; y si no, renunciar a una medida de la que no depende nada o
-  detenerse con el comando exacto para Aleks. Cada negativa, en el momento, en «Negativas de la
-  guardia».
+  `CLAUDE.md` con ese nombre, entera (letras a) a f)); aqui no se repite.
 - **La ayuda de un comando se lee en `src/botsito/cli.py`**, no ejecutando `--help`.
 - **Lo que no se puede medir no se afirma**: va en «Lo que no pude medir», con el motivo.
 

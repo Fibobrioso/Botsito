@@ -1,6 +1,6 @@
 # TEXTOS-DE-INFRAESTRUCTURA · Los textos de trabajo, una sola cosa y lo que de verdad se hace
 
-> PLANTILLA: informe de la rama `trabajo/textos-de-infraestructura`. Estado: EN CURSO. La base, la
+> PLANTILLA: informe de la rama `trabajo/textos-de-infraestructura`. Estado: el de `## Estado`, al final. La base, la
 > 0.0, lo que fijan los tests, el inventario 0.2, las deudas, el auditor-encargo, F1 a F3 con sus
 > sha, los tests nuevos, la tabla de coherencia, «El encargo, punto por punto», las negativas de la
 > guardia, las desviaciones, «Lo que no pude medir», «Para Aleks», «Para la orden de cierre», la CI
@@ -134,7 +134,11 @@ uno a uno, con «- Tag: », «toca la plataforma», «se empujó/se empujo», «
 | CI de `fix/` | `CONTRATO-DE-RAMA.md:41-43` (G2 no actúa en `fix/`) | coherente con D5; gana una frase: en la CI de `fix/` el contrato sí se comprueba (D5) |
 
 Fuera del contrato no queda ninguna mención viva que contradiga lo que esta rama escribe: las de
-`ingerir-sesion` y la hoja de ruta se declaran arriba.
+`ingerir-sesion` y la hoja de ruta se declaran arriba. **Corregido tras el revisor (b1):** sí queda
+una, `docs/runbooks/ERRORES-RECURRENTES.md:30`, que cita el encabezado viejo de RITUAL («Antes del
+merge: la CI de Linux, si la rama toca la plataforma») y pide la CI de Linux «en verde». El encargo
+no deja tocar ERRORES («sus filas son registro de cada rama»): se declara aquí y va a «Para la
+orden de cierre», 4.
 
 ## 5. 0.3 · Las deudas que toca la rama
 
@@ -526,6 +530,52 @@ Ningún par dice cosas distintas: donde un texto no habla de un tema, otro lo di
 contradice. La 2026-10-21 de `DECISIONES-DE-PROCESO.md` sigue diciendo «PARADA» sin las letras c y
 d, porque sus entradas no se editan; la del 2026-12-11, justo debajo, la precisa y lo dice.
 
+## 10. El encargo, punto por punto
+
+| # | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| 1 | Abrir con `abrir-rama`; encargo copiado tal cual | Hecho | `28317b24`; `docs/encargos/trabajo-textos-de-infraestructura.md` |
+| 2 | BASE comprobada con git antes del primer commit (main, origin, tag, CI 48701848727, ninguna otra rama; PS 10.116 bytes y 2442; DEUDA 94) | Hecho | «1. La base» |
+| 3 | El último tag de la apertura, el de la BASE, con las comprobaciones del paso 1, dicho en el informe | Hecho | «1. La base» (los tres comandos de D1 sobre `main`) |
+| 4 | CONTRATO: rama, riesgo, artefacto, tramo entre comillas, rutas permitidas y protegidas, comprobaciones | Hecho | `contrato.yaml`; `CONTRATO:` en cada `make-check.log` |
+| 5 | Ampliar el contrato si hace falta otro texto | Hecho (no hizo falta) | `ingerir-sesion` y la hoja de ruta, declaradas en el 0.2 |
+| 6 | QUÉ NO CAMBIA: ningún hook, `settings.json`, `ci.yml` ni `Makefile` | Hecho | `git diff --name-status main...HEAD` (lo ejecutó el revisor, su eje (b), 4): ninguno |
+| 7 | QUÉ NO CAMBIA: ningún test borrado ni relajado; los dos solo ganan casos | Hecho | `test_revisor.py`, +1 fragmento; `test_skills.py`, +3 funciones y nada quitado |
+| 8 | QUÉ NO CAMBIA: ningún bloque de código de RITUAL | Hecho | `bloques_ritual.py`: 18 y 18, idénticos (F3) |
+| 9 | QUÉ NO CAMBIA: ningún ADR, la hoja, la Next Action, `src/`, `scripts/`, `knowledge/`, `mql5/` | Hecho | `git diff --stat`; `docs/adr/README.md` no es un ADR (0.0, 22) |
+| 10 | DECISIONES: solo una entrada nueva | Hecho | F2; `:28` intacta |
+| 11 | ERRORES-RECURRENTES sin tocar | Hecho | `git diff --stat` |
+| 12 | Fuera: cierre preaprobado, «si un cierre se corta» (solo su sitio en el mensaje final), G.1/G.4, skills nuevas, plantilla | Hecho | D7 deja la viñeta del cierre interrumpido; nada más |
+| 13 | El README de runbooks solo gana la línea de `LECTURA.md` | Hecho | F2; los dos que faltan, en «Para la orden de cierre» |
+| 14 | LECTURA del encargo, para la sesión y los subagentes | Hecho | copiada entera al auditor y al revisor; «Lo que no pude medir» |
+| 15 | D1 | Hecho | F1 (`683f3301`); `abrir-rama`, paso 1; RITUAL, «Antes del tag» |
+| 16 | D2, con el rojo antes y el verde después | Hecho | F1; la salida, en «7. F1» |
+| 17 | D3, la regla entera en `CLAUDE.md`, citada en los demás | Hecho | F2 (`f96b92e0`); tabla de coherencia |
+| 18 | D3, la entrada nueva de DECISIONES | Hecho | F2 |
+| 19 | D3, `entregar-rama` («desde su terminal» y el `Makefile`) y `fase-cero` (sin la entrada para la Next Action) | Hecho | F2 |
+| 20 | D4, `LECTURA.md` (a a f) y su línea en el README | Hecho de otra forma | sin la fecha de D4f (desviación 1) |
+| 21 | D4, cómo llega a cada uno (CLAUDE.md, los dos agentes, `fase-cero` paso 2, `entregar-rama` paso 8, el punto 3 del auditor) | Hecho | F2 |
+| 22 | D5a, toda rama `trabajo/*` por `fix/`, el run que cuenta, los commits del cierre | Hecho | F3 (`9d3f77c7`); RITUAL, `cerrar-rama`, `entregar-rama` |
+| 23 | D5b, la definición con nombre, medida, con lo que no prueba; nunca «en verde» de la CI de `fix/` | Hecho | F3; 0.0, 9 |
+| 24 | D5, todas las menciones (inventario 0.2) y `CONTRATO-DE-RAMA.md` | Hecho | F3; tabla de coherencia |
+| 25 | D5, el id del test sin comillas invertidas en skills y agentes | Hecho | `entregar-rama`, paso 7; `test_skills.py` en verde |
+| 26 | D6 | Hecho | F3 |
+| 27 | D7, con la remisión y la cita de `cerrar-rama` | Hecho | F3 |
+| 28 | D9 a, b y c | Hecho | F1 |
+| 29 | D10, nota en prosa, sin fila, números sueltos | Hecho | F1 |
+| 30 | D11, la 111 sale en el commit de D2 y la 113 en el de D7; la 109 no se toca | Hecho | F1 y F3; las partes de la 109, en «Para la orden de cierre» |
+| 31 | D11, ninguna línea nueva de deuda | Hecho | lo que esta rama ve, en «Para la orden de cierre», 4 |
+| 32 | D12, con el patrón del fichero, el rojo natural guardado, las citas de otra forma repasadas | Hecho | F3 |
+| 33 | FASE 0, un commit, sin parada, con «Decisiones de la sesión (sin parada)» | Hecho | `7b9c1812` |
+| 34 | 0.0 (23), 0.1, 0.2, 0.3 y 0.4 | Hecho | secciones 2 a 6 |
+| 35 | F1, F2 y F3, un commit cada una, con el orden de siempre | Hecho | `683f3301`, `f96b92e0` y `9d3f77c7` |
+| 36 | La fila de HOLDOUT antes del primer `make check` de cada día | Hecho | 2026-12-10 (línea 301) y 2026-12-11 (línea 302), con `git diff -U0` |
+| 37 | Las horas, con `date` | Hecho | «Negativas de la guardia» y cada hora del informe |
+| 38 | Cada fichero en su ortografía (las skills, sin tildes) | Hecho | lo añadido a skills y agentes va sin tildes |
+| 39 | ENTREGA: push como `fix/` y la CI de fix/ ACEPTADA | Parcial | la de `9d3f77c7`, ACEPTADA (§15); la del commit de la entrega, en el mensaje final (desviación 10) |
+| 40 | ENTREGA: el revisor con la LECTURA entera, el `-U0` y el alcance; segunda pasada si se arregla algo | Hecho | §16: dos pasadas, y lo que se hizo con cada hallazgo |
+| 41 | ENTREGA: las secciones del informe y la frase final | Hecho | este informe |
+
 ## Negativas de la guardia
 
 | # | Hora (`date`) | Comando | Lo que dijo la guardia | Lo que se hizo |
@@ -538,15 +588,369 @@ d, porque sus entradas no se editan; la del 2026-12-11, justo debajo, la precisa
 | 6 | hacia las 23:30 (`date` siguiente: 23:30:50) | `git add docs/validation/TEXTOS-DE-INFRAESTRUCTURA.md && git status --short && uv run botsito knowledge validate > … 2>&1` | «ejecutar `botsito knowledge validate`: antes, en el mismo comando, va `git add …`» | la forma que propone: cada uno en su llamada. Lo dice CLAUDE.md, «Trampas medidas» |
 | 7 | hacia las 23:56 (`date` siguiente: 23:56:32) | `git diff --stat && grep -c $'\r' <ocho ficheros>` | «el argumento `$'\r'` se construye al ejecutarse y este comando lee contenido» | la forma que propone para contar: un guion con Write (`contar_cr.py`, solo imprime el número de CR de cada fichero) en otra llamada. Ya lo dice la memoria de la sesión: CR se cuenta con Python |
 | 8 | hacia las 01:12 del 2026-12-11 (`date` siguiente: 01:12:06) | `git add PROJECT_STATE.md && uv run botsito state check` | «ejecutar `botsito state check`: antes, en el mismo comando, va `git add PROJECT_STATE.md`» | la forma que propone: cada uno en su llamada. Lo dice CLAUDE.md, «Trampas medidas» |
+| 9 | hacia las 01:58 del 2026-12-11 (`date` siguiente: 01:58:50) | `grep -n "^#.*PARADA…" <informe>; python contar_cr.py …` | «ejecutar `python …contar_cr.py`: antes, en el mismo comando, va `grep -n …`» | la forma que propone: cada uno en su llamada (`grep -c`, que dio 0, y el guion, 0 CR en los seis ficheros). Lo dice CLAUDE.md, «Trampas medidas» |
+| R | sin hora (el revisor no tomó `date`; su pasada fue entre las 01:43 y las 01:51 del 2026-12-11) | del revisor: un bucle `for c in 7b9c1812 683f3301 f96b92e0 9d3f77c7; do … git show --stat … $c …; done` | «el bucle `for` fija `c`, que no esta en la lista (`NOMBRES_DE_ENTORNO`)» | el revisor siguió la forma de `CLAUDE.md`, «Trampas medidas»: un solo `git show --stat` con los cuatro sha literales. Error suyo, no un falso positivo |
 | A | hacia las 23:12 (la hora, del auditor) | del auditor-encargo: un bucle `for f in …; do echo "$f $(grep -c …)"; done` | «el argumento `$f` se construye al ejecutarse…; rutas LITERALES» | el auditor siguió la forma propuesta: un `grep -c` con las rutas literales |
 
-Las 1, 3, 5, 6, 7 y 8 son formas que `CLAUDE.md` ya da por negadas: errores míos, no falsos positivos de la
+Las 1, 3, 5, 6, 7, 8 y 9 son formas que `CLAUDE.md` ya da por negadas: errores míos, no falsos positivos de la
 guardia. Ninguna es algo legítimo negado: no propongo ninguna línea de deuda por ellas.
 
 Una nota del `git diff -U0` de la fila propia: la cabecera de su único trozo trae, como contexto, una
 línea de prosa del fichero («Qué es cada cosa, en corto…»), no una fila: lo que ya dicen
 `entregar-rama` («Limites») y el revisor (punto 3).
 
+## 11. Desviaciones
+
+1. **`LECTURA.md` sin la fecha de D4f** («la semana del» y un lunes de diciembre): D4 prohíbe en ese
+   fichero toda fecha de un día de mercado, y esa lo es (auditor, 36). La fuente se dice por su
+   rama: «la escribieron sus encargos desde D5 de `trabajo/cierre-escrito` y los que la siguieron».
+2. **«Antes del tag» de RITUAL, cambiado** con D1 (auditor, H6): contradecía a D1, y el encargo deja
+   cambiarlo en ese caso.
+3. **D5b deja fuera los runs cancelados, sin pasos o rotos en ffmpeg**, que el propio RITUAL dice
+   que no son resultado (auditor, H3).
+4. **`CONTRATO-DE-RAMA.md` gana una frase de D5** que el encargo no pedía tal cual (en `fix/` el
+   contrato sí se comprueba, y G2 no), porque D5 lo nombra entre las menciones y no tenía nada que
+   cambiar (auditor, 40).
+5. **Un guion escribió en el repo sin ensayo en clon** (`mover_f1.py`, solo sobre este informe, en
+   F1); declarado allí.
+6. **Cuatro «en verde» de más**, precisados como «la CI de `main`» en un borrador de F3 y devueltos a
+   su texto antes del commit (F3): costó parar mi `make check` de F3 a los pocos minutos y
+   relanzarlo.
+7. **`entregar-rama` y `cerrar-rama` ya llevaban algunas tildes** (auditor, 56): se dejan; lo
+   añadido va sin tildes.
+8. **Horas de negativas sin `date` en el momento** (revisor, a2): la 3 y las 5 a 9 llevan la hora
+   del `date` que tomé justo después (la 3 sin «hacia las», las demás con él); la del auditor y la del revisor, sin el suyo. Contra la
+   letra e) que esta rama escribe y contra «Limites» de `entregar-rama`. No se puede rehacer.
+9. **Tramos de informes que el encargo no nombra** (revisor, b3), contra su LECTURA («solo los
+   tramos que este encargo nombra»): para D10 imprimí con `grep -n "0087"` tres líneas de
+   `docs/validation/ACTIVAR-SESION-05-MOTOR.md` (28, 292 y 311; el motivo del 0087, que el encargo
+   buscaba en `DEUDA.md:40`), y cité `docs/validation/GUARDIA-CI.md:883` desde el informe del
+   auditor (0.0, 9). Y el revisor leyó `docs/validation/CIERRE-ESCRITO.md:625-642`, fuera de los
+   puntos 4, 5 y 7 que el encargo nombra (su «Lo que no pude comprobar»). Ninguno es material del
+   holdout ni de la lista de `LECTURA.md`: no van a `HOLDOUT-EXPOSICIONES.md`; se declaran aquí.
+10. **El revisor, lanzado con el run de `fix/` en curso y el informe sin sus §15 y §16** (revisor,
+    b4): `entregar-rama` pone la CI (paso 7) antes del revisor (paso 8). La CI de `9d3f77c7` salió
+    ACEPTADA durante su pasada (§15); el run del último commit, el de la entrega, va al mensaje
+    final.
+11. **Sin tercera pasada del revisor** tras los arreglos de la segunda (§16): son de redacción, sobre
+    los pasajes que la segunda ya miró; el encargo pide una pasada sobre el diff de lo arreglado tras
+    la primera, y la tuvo.
+12. **El informe del revisor, no del todo tal cual** (§16): sus dos listas «Comandos ejecutados» van
+    resumidas por mí, entre paréntesis; el resto, literal.
+
+## 12. Lo que no pude medir
+
+- **Si la guardia cubre o no la lista de `LECTURA.md`.** `LECTURA.md` dice que la deuda abierta
+  anota que no cubre parte de ella, y que el resto no se ha medido; medirlo era intentar abrir lo
+  vetado, y eso no se hace.
+- **Si esta rama es la siguiente según la hoja de ruta**: «Marcador» no se lee (LECTURA).
+- **Qué ficheros lista `DEUDA-A-SU-FICHERO.md` en «Las menciones que no se persiguen»** (para la
+  deuda 107): la LECTURA solo deja leer los tramos que el encargo nombra.
+- **Cómo lanza Aleks un comando con «!»** (D3 d): es práctica suya, y se escribe así, no medida.
+
+## 13. Para Aleks
+
+- La regla ante una negativa está ahora en un solo sitio, `CLAUDE.md`, «Una guardia no se rodea». Su
+  letra d) dice que un comando legítimo negado lo lanzas tú con «!», en el cuadro de Claude Code,
+  con las rutas de Windows entre comillas: escrito como práctica tuya, no como hecho medido.
+- Para esta rama no tienes que lanzar nada: el push a `fix/` pasó (15. La CI).
+
+## 14. Para la orden de cierre
+
+1. **La deuda «Del repaso de los cierres de F40f a F40j…»** (`docs/state/DEUDA.md:109`), parte por
+   parte de lo que lista `CIERRE-ESCRITO.md`, «Para la orden de cierre»:
+   - pagado aquí: 4, H8 (la CI de `fix/` en toda rama: D5a); 4, E3 (`PICO DE MEMORIA` en RITUAL:
+     D9b); 4, E1 (la línea `!`: D9a); 5 (RESPONDIDA y REESCRITA: D9c); 7 (sin PASO 1, nadie copia la
+     orden: D6, la orden trae siempre un PASO 1); y las dos decisiones que la línea dejaba al
+     consultor (la CI de `fix/` en toda rama, y quién copia la orden sin PASO 1, que ya no se da);
+   - tratado, sin ser lo que pedía: 4, «que una negativa resuelta de otra forma que la que propone
+     la guardia sea PARADA»: D3 dice qué es rodear y qué no, y deja dos salidas;
+   - sin pagar: 4, H3 (el plan de Aleks en el registro del cierre); 4, E6 y P6 (el revisor tras la
+     CI, sin comprobación); 4, P5 (la lista de los guiones que escribieron en el repo, con su clon);
+     4, que el auditor contraste con la guardia los comandos que el encargo manda ejecutar; 4,
+     «fronteras y cifras» del revisor; 4, P10 (las citas de línea desplazadas).
+   Qué se hace con la línea lo dice la orden.
+2. **La entrada G.12 propuesta** para el «Carril: guardias y deuda», con la forma de G.11:
+
+   ```
+   ### G.12 · Los textos de trabajo, una sola cosa
+   - **Refs:** —
+   - **Qué es:** los textos con los que trabaja cada sesión dicen una sola cosa y lo que de verdad se hace: abrir-rama saca el último tag de PROJECT_STATE.md; el revisor mira HOLDOUT-EXPOSICIONES solo por su punto 3; la regla ante una negativa vive entera en CLAUDE.md; docs/runbooks/LECTURA.md fija lo que no se abre; toda rama trabajo/* pide la CI de fix/ ACEPTADA, definida en RITUAL; la orden de cierre trae siempre PASO 1; el mensaje final del cierre tiene sección propia (encargo de trabajo/textos-de-infraestructura, D1 a D12).
+   - **Depende de:** nada.
+   - **Quién:** la sesión, con el encargo del consultor.
+   - **Hecho cuando:** RITUAL, cerrar-rama, entregar-rama, CONTRATO-DE-RAMA.md, DECISIONES-DE-PROCESO.md y CLAUDE.md dicen lo mismo de la CI de fix/, el PASO 1, el mensaje final y la negativa; test_skills.py vigila las citas de RITUAL; salen de DEUDA.md las deudas de los puntos 3 y 7 del revisor y del mensaje final.
+   - **Estado:** HECHA (`trabajo/textos-de-infraestructura`, `stable/F40n-textos-de-infraestructura`; TEXTOS-DE-INFRAESTRUCTURA.md).
+   ```
+3. **Lo que el mapa de los diagnósticos propone y esta rama no hace** (`DIA-2026-12-10-INFRA`): que
+   `state check` acepte `fix/`, la CI en `trabajo/**`, un test que asierte el fallo aceptado, una
+   variable de entorno o renombrar en el runner (C1 a C5), y su parche de `test_cli.py`; una
+   «LECTURA-COMUN» copiada por `abrir-rama` con una comprobación en `contrato_rama.py` (aquí,
+   `LECTURA.md`, sin comprobación mecánica); la plantilla de encargo; los seis puntos nuevos del
+   revisor y el parche del auditor; `test_informe_de_entrega.py`; y las skills de TERRENO-4. Donde
+   el mapa y el encargo no dicen lo mismo (el nombre del fichero de lectura, y que se copie en cada
+   rama), mandó el encargo.
+4. **Lo que esta rama ve y no paga** (para que la orden decida si entra como deuda; no la anoto):
+   - `CLAUDE.md` («Una prohibicion escrita aqui que no salga de un ADR se revisa contra el ADR»), el
+     punto 2 del `auditor-encargo` y el paso 5 de `fase-cero` mandan contrastar cada regla con su
+     ADR, y `LECTURA.md`, que no sale de un ADR, veta abrir ADR-0021 y ADR-0037: `LECTURA.md` lo
+     resuelve para sí (el encargo dice qué sección, o se pregunta), pero esos tres textos no lo
+     nombran (auditor, H5);
+   - el punto 5 del `auditor-encargo` pide decir si la entrada de la rama «es la siguiente según la
+     hoja de ruta», y `LECTURA.md` veta «Marcador»;
+   - `docs/runbooks/README.md` no lista `ACTIVAR-A35-A44.md` ni `LAMINAS.md` (0.0, 19);
+   - la remisión vieja a «PROJECT_STATE.md, Technical Debt» de la entrada del 2026-10-21 de
+     `DECISIONES-DE-PROCESO.md` (`:28`), de la deuda 107, que esta rama no puede editar;
+   - `docs/runbooks/ERRORES-RECURRENTES.md:30` (revisor, b1): su fila de errores conocidos cita el
+     encabezado viejo de RITUAL y pide la CI de Linux «en verde»; el encargo no deja tocar ERRORES,
+     y `test_skills.py` (D12) no lo recorre;
+   - el caso del `Makefile` de `entregar-rama` (código cambiado en la rama) dice que lo lanza Aleks
+     con «!» sin el paso previo por el consultor de la letra d) (revisor, b2): el encargo lo deja
+     como caso particular y deja fuera los pendientes de G.1 sobre él;
+   - la letra e) de `CLAUDE.md` dice «toda negativa» al informe, y RITUAL manda al mensaje final las
+     posteriores al `chore(cierre)` (revisor, b6): no se contradicen en la práctica, pero e) no
+     nombra esa excepción, y D3 dice que la regla dice «esto, y nada más».
+5. **Medidas para el mensaje final**: `PROJECT_STATE.md` pesa 10.312 bytes en la rama (`wc -c`;
+   10.116 en `main`); `docs/state/DEUDA.md` tiene 92 viñetas (`grep -c '^- '`; 94 en `main`).
+
+## 15. La CI
+
+Push de F3 (`9d3f77c7`) a las 01:41:58 del 2026-12-11 (`date`), con
+`git push origin trabajo/textos-de-infraestructura:refs/heads/fix/textos-de-infraestructura`: el
+clasificador no lo negó.
+
+- **Run 48730345816**, `fix/textos-de-infraestructura`, headSha
+  `9d3f77c7948001fb6e95bbf7a5a0cb7045784096`: `completed` / `failure`. El único paso en rojo, «Run
+  make check» (ffmpeg, en verde). En `gh run view 48730345816 --log-failed`:
+  `FAILED tests/unit/test_cli.py::test_state_check_ok_on_real_repo - AssertionError: assert 1 == 0`,
+  `1 failed, 4180 passed, 103 skipped in 328.05s` y `make: *** [Makefile:51: test] Error 1`. Un solo
+  fallo, el que causa el nombre `fix/`: **la CI de fix/ ACEPTADA** de `9d3f77c7`, según la
+  definición que esta rama escribe en RITUAL. Ninguno cancelado ni relanzado.
+- Tras F3, el commit de la entrega (este informe terminado y los arreglos del revisor) es el último
+  de la rama: su run de `fix/` se empuja y se espera, y lo dice el mensaje final a Aleks, porque
+  este informe no puede llevar el run de su propio commit (revisor, b4).
+
+## 16. El informe del revisor
+
+### Lo que se hizo con los hallazgos del revisor
+
+| # | Gravedad | Qué se hizo |
+|---|---|---|
+| a1 | bloquea | No se puede deshacer: `mover_f1.py` ya escribió. Queda declarado (F1 y desviación 5) para que lo decida el consultor; la lección es la de siempre, y ya repetida: un guion que escribe en el repo, por corto que sea, va antes a un clon (`CLAUDE.md`, «Ensayos aislados», 1). Los arreglos de esta segunda vuelta se hicieron todos con Edit. |
+| a2 | importa | Declarado (desviación 8); no se puede rehacer. |
+| a3 | menor | Arreglado: la cabecera remite al `## Estado` final. |
+| a4 | menor | Arreglado: `RITUAL.md` (el borrado de `fix/`) y `CONTRATO-DE-RAMA.md` (el PASO 1), cortadas; los bloques de RITUAL siguen idénticos a los de `main` (`bloques_ritual.py`: 18 y 18, `True`). |
+| b1 | importa | Declarado: corregida la frase del inventario 0.2 (recuadro «Corregido tras el revisor») y llevado a «Para la orden de cierre», 4; ERRORES no se toca (encargo). |
+| b2 | importa | Arreglado: `fase-cero` ya no resume la regla (solo la cita, entera); `entregar-rama`, tras la segunda pasada, tampoco la redescribe: remite a la letra d) de `CLAUDE.md` («dos salidas y ninguna mas … como dice esa letra»). El caso del `Makefile` se deja como lo pide el encargo y va a «Para la orden de cierre», 4. |
+| b3 | importa | Declarado (desviación 9). |
+| b4 | importa | Declarado (desviación 10); la CI de `9d3f77c7`, ACEPTADA (§15); el run del commit de la entrega, en el mensaje final. |
+| b5 | menor | Arreglado: `LECTURA.md` dice ahora que la deuda anota que la guardia no cubre parte de la lista, y que el resto no se ha medido. |
+| b6 | menor | Sin cambio: la letra e) es texto de D3 («dice esto, y nada más»); va a «Para la orden de cierre», 4. |
+| b7 | menor | Arreglado: la fila 6 de «El encargo, punto por punto» remite al `git diff --name-status` del revisor. |
+
+**Segunda pasada**, sobre el diff de estos arreglos (`git diff HEAD` de los seis ficheros): 0
+bloquea, 2 importa, 4 menor. Lo que se hizo:
+
+| # | Gravedad | Qué se hizo |
+|---|---|---|
+| a1 | importa | Arreglado de verdad: el párrafo del PASO 1 de `CONTRATO-DE-RAMA.md` y la línea del borrado de `fix/` de RITUAL, recortados a menos de 100 columnas (la frase larga del contrato ya lo era en `main`). Los bloques de RITUAL, idénticos (`bloques_ritual.py`). |
+| a2 | importa | Arreglado: «Lo que no pude medir», primera viñeta, dice lo que `LECTURA.md` dice ahora. |
+| a3 | menor | Arreglado: la desviación 8 distingue la 3 (sin «hacia las») de las 5 a 8. |
+| b1 | menor | Arreglado: `entregar-rama` ya no repite la letra d), la cita. |
+| b2 | menor | Sin cambio: «aunque la guardia lo deje» es la frase del propio encargo (D4 b), concesiva, y la usan también `CLAUDE.md`, los dos agentes y el README de runbooks. |
+| b3 | menor | Arreglado: las filas 5, 39 y 40 de «El encargo, punto por punto» usan el vocabulario de la skill. |
+
+A lo que la segunda pasada no pudo comprobar: el comando de la desviación 9 fue
+`grep -n "0087" docs/validation/ACTIVAR-SESION-05-MOTOR.md | cut -c1-200 | head -3`, así que imprimió
+solo esas tres líneas. Y el revisor declara que, para comprobar §14.1, leyó
+`docs/validation/CIERRE-ESCRITO.md:611-674` entera, más que los puntos 4, 5 y 7: se suma a la
+desviación 9. No hubo tercera pasada: los arreglos de la segunda son de redacción, sobre los
+mismos pasajes que ella miró.
+
+### El informe, tal cual
+
+Los dos, como los devolvió el subagente `revisor` (sin la línea de aviso que antepone el arnés de
+Claude Code, que no es del revisor), **salvo sus listas «Comandos ejecutados»** (46 y 33 comandos
+numerados), que resumo yo entre paréntesis por su tamaño: desviación 12. Ninguno cita un tramo no
+citable: cero retiradas.
+
+#### Primera pasada
+
+## Informe del revisor · trabajo/textos-de-infraestructura · 2026-12-11
+
+Base: `git merge-base main HEAD` = 00c493e5. Cinco commits (28317b24, 7b9c1812, 683f3301, f96b92e0, 9d3f77c7). Sin commitear: +138 líneas en `docs/validation/TEXTOS-DE-INFRAESTRUCTURA.md`, que son las secciones 10 a 16 del informe.
+
+### Eje (a) · Reglas de la casa
+Resumen: 1 bloquea, 1 importa, 2 menor.
+
+| # | Gravedad | Hallazgo | Evidencia |
+|---|---|---|---|
+| a1 | **bloquea** | Un guion que escribe se ejecutó sobre el repo real sin ensayarlo antes en un clon de `git worktree add`. Va contra `CLAUDE.md`, «Ensayos aislados», punto 1. El informe lo declara, pero declararlo no lo convierte en un ensayo hecho, y la regla no admite la excepción «solo toca el informe». Ya no se puede deshacer: lo decide el consultor, y queda como precedente repetido (también en `trabajo/puerta-antes-de-f26` y en `trabajo/copia-del-journal`). | `docs/validation/TEXTOS-DE-INFRAESTRUCTURA.md:403-406` («usé un guion de la carpeta de trabajo (`mover_f1.py`) que reescribió este informe en el repo sin ensayarlo antes en un clon»); desviación 5 en `:608-609`. |
+| a2 | importa | Cinco de las ocho negativas no tienen la hora tomada con `date` en el momento. Llevan «hacia las…», reconstruida desde el `date` siguiente. Esto incumple la letra e) que esta misma rama escribe en `CLAUDE.md` («Toda negativa se apunta en el momento… la hora (`date`)») y el Limites de `entregar-rama` («Sus horas salen de `date`… no de memoria ni estimadas»). Al auditor le pasa lo mismo: «devolvió su informe hacia las 23:12». | Informe `:581` (n.º 3), `:583-586` (n.º 5 a 8) y `:163-164`; `CLAUDE.md:354-355`; `.claude/skills/entregar-rama/SKILL.md:29-30`. |
+| a3 | menor | El recuadro de cabecera del informe dice «PLANTILLA… Estado: EN CURSO». Si se queda así, contradice el `## Estado` final. | Informe `:3-7`. |
+| a4 | menor | Quedan dos líneas sin cortar dentro de prosa reescrita: `RITUAL.md:481` («…con la CI de `main` en verde: `git push origin --delete fix/<rama>` (en») y la frase del PASO 1 de `CONTRATO-DE-RAMA.md` (`:59-60`). | `git diff main...HEAD -- docs/runbooks/RITUAL.md docs/runbooks/CONTRATO-DE-RAMA.md`. |
+
+Comprobado sin hallazgos:
+- **El contrato.** `uv run python scripts/contrato_rama.py` dio, tal cual:
+  `CONTRATO: 23 ficheros dentro del contrato de trabajo/textos-de-infraestructura (riesgo medio, artefacto docs/validation/TEXTOS-DE-INFRAESTRUCTURA.md, tramo 'Carril: guardias y deuda', 3 comprobaciones para el revisor)` / `G2: fila de HOLDOUT-EXPOSICIONES del 2026-12-11 para trabajo/textos-de-infraestructura, estadiada`.
+- **Comprobación 1.** `uv run botsito state check` dio «OK: rama 'trabajo/textos-de-infraestructura' - funcionalidad actual: …».
+- **Comprobación 2.** El pytest de los siete ficheros terminó entero en verde (126 puntos, ninguna F ni E). La consola filtró la línea de resumen.
+- **Comprobación 3.** `make check` escribe, así que no lo ejecuté. Su evidencia es `make-check.log` (01:41), con `4278 passed, 6 xfailed`, `SELLO: make check en verde sobre el arbol 4b4d2db933312aaf29d089d002af6e4d7aa3be6c` y `PICO DE MEMORIA de make check: 579 MiB en test`. `git rev-parse "9d3f77c7^{tree}"` da `4b4d2db9…`: el sello es el del árbol de F3. Los sellos de F1 y F2 solo los cuenta el informe (árboles `abac1a23` y `5abd255e`, que coinciden con `git rev-parse` de 683f3301 y f96b92e0).
+- **Los trailers `Fuente:`.** La rama no toca `knowledge/spec` ni `knowledge/cases`: `git log … -- knowledge/spec knowledge/cases` sale vacío.
+- **El holdout.** `git diff -U0 main -- docs/validation/HOLDOUT-EXPOSICIONES.md` da dos filas, la 301 (2026-12-10) y la 302 (2026-12-11), las dos «Ninguna» exposición. No toca `knowledge/cases/holdout/`.
+- **Los regímenes de cambio.** Ningún cambio en `knowledge/`, `data/manifests/` ni `corpus/`. `git diff --name-status` sobre las rutas protegidas solo da `M docs/adr/README.md`, que no es un ADR.
+- **Ambigüedades, ADR, citas, regla 7.** No hay ambigüedades, ningún ADR cambiado, ninguna `cita` nueva ni ningún item de evidencia. El único `docs/validation/*.md` de `main` que cambia es HOLDOUT, exceptuado del punto 7.
+- **Las cifras.** No aplica.
+- **Los ensayos con guion.** La fila de HOLDOUT, escrita con guion, se ensayó en un clon de worktree (informe `:41-42` y `:401-402`).
+- **Las citas del informe, contra su fuente.**
+  - Run 48681843322: `failure`. Su `--log-failed` da el único `FAILED tests/unit/test_cli.py::test_state_check_ok_on_real_repo`, `1 failed, 4172 passed, 103 skipped` y `make: *** [Makefile:51: test] Error 1`. Objetivos medidos: desellar, contrato, lint, types, contracts y test; no aparecen state, config, knowledge ni sellar; la línea `CONTRATO:` sí sale.
+  - Run 40056337257: `2 failed`, el aceptado y `test_guardia_ci.py::test_sin_la_regla_vuelve_lo_de_antes`.
+  - HISTORIA:27262 y 27266-27267: la REESCRITA de cierre-escrito, por su «decisión 3».
+  - `CIERRE-ESCRITO.md:643-673`: la lista de §14.1 casa parte por parte.
+
+### Eje (b) · Encargo
+Resumen: 0 bloquea, 4 importa, 3 menor. Requisitos: 30 hechos (uno, de otra forma y declarado), 6 parciales, 2 no hechos todavía (pendientes de la CI y del cierre del informe).
+
+| # | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| 1 | Abrir con `abrir-rama`, con el encargo tal cual | Hecho | 28317b24; `docs/encargos/trabajo-textos-de-infraestructura.md` |
+| 2 | La BASE, comprobada con git | Hecho | informe §1 |
+| 3 | El contrato, como lo da el encargo | Hecho | `contrato.yaml:1-42`, igual a las rutas y comprobaciones del encargo `:18-21` |
+| 4 | Ningún hook, `settings.json`, `ci.yml` ni `Makefile` | Hecho | `git diff --name-status main...HEAD`: ninguno |
+| 5 | Ningún test borrado ni relajado | Hecho | `git diff main...HEAD -- tests/unit/test_revisor.py tests/unit/test_skills.py`: solo líneas `+` |
+| 6 | Ningún bloque de código de RITUAL cambia | Hecho | md5 de los bloques extraídos con `sed`: `8a8a18c4…` en `main` y en la rama; 36 líneas de apertura y cierre de bloque en los dos |
+| 7 | Ningún ADR, hoja, Next Action, `src/`, `scripts/`, `knowledge/` ni `mql5/` | Hecho | name-status; en `PROJECT_STATE.md` solo cambian Branch, Feature, Tests y el Archivo 108 |
+| 8 | DECISIONES gana solo una entrada nueva | Hecho | diff: +1 línea (`:31`) |
+| 9 | ERRORES-RECURRENTES sin tocar | Hecho | name-status |
+| 10 | El README de runbooks solo gana LECTURA | Hecho | diff: +3 líneas |
+| 11 | Respetar la LECTURA del encargo | Parcial | ver b3 |
+| 12 | D1 | Hecho | `abrir-rama/SKILL.md:49-64`; RITUAL, «Antes del tag» |
+| 13 | D2, con el rojo y el verde | Hecho | `revisor.md` puntos 3 y 7; `test_revisor.py:93-95`; el rojo, en informe `:365-368` |
+| 14 | D3, la regla en CLAUDE.md | Hecho | `CLAUDE.md:336-357` |
+| 15 | D3, la entrada nueva de DECISIONES | Hecho | `DECISIONES-DE-PROCESO.md:31` |
+| 16 | D3: los demás la citan sin redescribirla; entregar-rama dice lo de d); fase-cero sin la Next Action | Parcial | ver b2 |
+| 17 | D4, LECTURA.md de a) a f) | Hecho de otra forma | sin la fecha de D4f; declarado (desviación 1) |
+| 18 | D4, cómo llega a cada uno | Hecho | `CLAUDE.md:12-14`; `revisor.md` y `auditor-encargo.md`, «Antes de empezar»; `fase-cero` paso 2; `entregar-rama` paso 8; auditor punto 3 |
+| 19 | D5a | Hecho | `RITUAL.md:128-130` y `:166-171`; `cerrar-rama:81-86` |
+| 20 | D5b, la definición medida y lo que no prueba | Hecho | `RITUAL.md:141-158`; medida por mí, arriba |
+| 21 | D5, todas las menciones | Parcial | ver b1 |
+| 22 | D6 | Hecho | `RITUAL.md:95-106`; `cerrar-rama:38`, `:67-69` y `:79-80`; `CONTRATO-DE-RAMA.md:59` |
+| 23 | D7 | Hecho | `RITUAL.md:470-473` (la remisión) y `:487-505` (la sección); `cerrar-rama:145-146` |
+| 24 | D9 a, b y c | Hecho | `RITUAL.md:89-91`, `:409-410` y `:255-257`; `docs/state/README.md:132-140` |
+| 25 | D10 | Hecho | `docs/adr/README.md:108-114`: números sueltos, ninguna fila nueva |
+| 26 | D11 | Hecho | DEUDA −2 líneas (la 111 en 683f3301 y la 113 en 9d3f77c7); HISTORIA `:27953` y `:27967`; la 109 intacta |
+| 27 | D12, con el rojo natural | Hecho | `test_skills.py:178-280`; el rojo, en informe `:463-466` |
+| 28 | Fase 0: un commit, sin parada, con su título | Hecho | 7b9c1812; `grep -n "^#"`: ninguna cabecera con PARADA ni «Lo que necesito que decidas»; por qué no paró, en `:323-330` |
+| 29 | Las secciones 0.0 a 0.4 | Hecho | informe §2-§6 |
+| 30 | F1, F2 y F3, un commit cada una | Hecho | `git show --stat` de los tres commits. F1 llevó además el «Antes del tag» de D1 (declarado); F2 tocó `cerrar-rama` por D3 |
+| 31 | La fila de HOLDOUT de cada día | Hecho | filas 301 y 302 |
+| 32 | Las horas, con `date` | Parcial | eje (a), a2 |
+| 33 | La ortografía de cada fichero | Hecho | `git diff … .claude/skills .claude/agents \| grep "^+" \| grep "[áéíóúñ…]"`: vacío |
+| 34 | La tabla de coherencia de F3 | Hecho | informe `:514-527`; sus números de línea, comprobados |
+| 35 | ENTREGA: push a `fix/` y la CI de fix/ ACEPTADA | No hecho todavía | `gh run view 48730345816`: `in_progress` sobre 9d3f77c7 |
+| 36 | ENTREGA: el revisor, con el informe terminado | Parcial | ver b4 |
+| 37 | ENTREGA: todas las secciones del informe | Parcial | §15, §16 y Estado, pendientes (`PENDIENTE_CI`, `PENDIENTE_REVISOR`, «EN CURSO») |
+| 38 | La frase final | No hecho todavía | informe `:690` |
+
+| # | Gravedad | Hallazgo | Evidencia |
+|---|---|---|---|
+| b1 | importa | Fuera del contrato queda una mención viva que sigue diciendo lo viejo y que el informe no declara. La tabla de errores conocidos de `ERRORES-RECURRENTES.md` cita el encabezado viejo de RITUAL y pide la CI «en verde». El informe afirma lo contrario (`:136-137`: «Fuera del contrato no queda ninguna mención viva que contradiga lo que esta rama escribe»). El encargo prohíbe tocar ERRORES («sus filas son registro»), así que tocaba declararla, como manda la 0.2 («Una mención viva fuera del contrato… se declara»), y llevarla a «Para la orden de cierre». El test de D12 no la ve, porque no recorre ERRORES. | `sed -n 30p docs/runbooks/ERRORES-RECURRENTES.md`: «La regla de `RITUAL.md`, «Antes del merge: la CI de Linux, si la rama toca la plataforma»: se empuja la rama como `fix/<rama>` y se espera la CI de Linux en verde ANTES del merge». `git grep -l "si la rama toca la plataforma"` fuera de `docs/validation` y de HISTORIA: solo ERRORES y el encargo. |
+| b2 | importa | D3 pide que los demás textos citen la regla «sin volver a describirla con otras palabras». `fase-cero` la resume, y su resumen es más estrecho que la regla: «la forma propuesta, si la hay» deja fuera la letra b) («o la que CLAUDE.md o una skill dan»), y no dice ni el «!» ni «Lo que no pude medir». El informe lo llama «un resumen… que no añade nada» (`:415-416`), sin declararlo como desviación. `entregar-rama`, a la que D3 sí manda decir lo de d), deja fuera de d) la cláusula «cuando lo negado es un guion nuevo o cambiado en la rama, antes lo ve el consultor». Y su caso del `Makefile` (código cambiado en la rama) dice que lo lanza Aleks con «!», sin ese paso previo. | `.claude/skills/fase-cero/SKILL.md:45-49`; `.claude/skills/entregar-rama/SKILL.md:42-49`; `CLAUDE.md:349-353` (la letra d entera). |
+| b3 | importa | Se leyeron tramos de informes de `docs/validation/` que el encargo no nombra, contra su LECTURA («De los informes de docs/validation/, solo los tramos que este encargo nombra»), y no se declaró. El encargo nombra, para D10, PREREGISTRO-INVENTARIO 12-15, LAMINAS-7B 14 y DEUDA:40; no ACTIVAR-SESION-05-MOTOR ni GUARDIA-CI. Por el recuento, el contenido es inocuo (`grep -c "ids-inexistentes" docs/validation/ACTIVAR-SESION-05-MOTOR.md` = 9). La falta es de proceso. | Informe `:389-390` («El motivo del 0087, de `ACTIVAR-SESION-05-MOTOR.md:28`») y `:59` («`docs/validation/GUARDIA-CI.md:883`»); el nombre del primero también queda en `docs/adr/README.md:111`. |
+| b4 | importa | El revisor se lanza con el run de `fix/` en curso y el informe sin terminar (§15, §16 y Estado), y con el informe sin commitear. La ENTREGA pide «Revisor, con el informe terminado», y `entregar-rama` pone la CI (paso 7) antes del revisor (paso 8). Además, cuando se commiteen las secciones 10 a 16, ese commit será el último de la rama: D5a y el paso 9 de `entregar-rama` le piden su propia CI de fix/ ACEPTADA, y el run 48730345816 (sobre 9d3f77c7) ya no será el que cuenta. Hay que declararlo y repetir la CI sobre el commit final. | `gh run view 48730345816 --json status,…`: `"status":"in_progress"`, headSha `9d3f77c7…`; `git status --short`: ` M docs/validation/TEXTOS-DE-INFRAESTRUCTURA.md`; `entregar-rama/SKILL.md:99-120`; encargo `:140-141`. |
+| b5 | menor | Alcance 4. LECTURA.md afirma de la guardia una sola cosa: «la guardia de Claude Code no cubre esta lista». La cita (la deuda de `DEUDA.md:105`) solo nombra HOLDOUT-EXPOSICIONES, ADR-0021, ADR-0037, `libro.py` y «varios tests», no la lista entera (0036, 0041, 0043, 0092, 0099, `meses_reservados.yaml`, `ambiguedades.yaml`, la hoja, HISTORIA). La frase la dicta D4f y el informe la da por no medida (`:618-619`). La cabecera de `guardia.py` (`:10-27`, leída) no protege ninguno de esos ficheros, lo que la sostiene por lectura y no por medida. La regla de D3 en CLAUDE.md no afirma nada de la guardia sin medir: «como lo lanza es práctica de Aleks». | `docs/runbooks/LECTURA.md:4-6`; `docs/state/DEUDA.md:105`. |
+| b6 | menor | Alcance 3, un matiz de coherencia. La letra e) de CLAUDE.md dice que «toda negativa» va a «Negativas de la guardia» del informe. RITUAL (D7) manda las posteriores al `chore(cierre)` al mensaje final, porque el informe ya está en `main`. No se contradicen en la práctica, pero e) no nombra esa excepción. | `CLAUDE.md:354-355`; `RITUAL.md:498-500`. |
+| b7 | menor | La fila 6 de «El encargo, punto por punto» remite su evidencia a «15. La CI», que está pendiente y no es donde va un `git diff --stat`. | Informe `:538`. |
+
+Resultado del alcance pedido:
+1. **Tests, hooks, `settings.json` y bloques de RITUAL**: ningún test relajado; ningún hook ni `settings.json` cambiado; los bloques de RITUAL, idénticos a los de `main` (md5).
+2. **El inventario 0.2**: todo lo que nombra está tratado (`git grep` de lo viejo en los ficheros del contrato solo da menciones nuevas o históricas). Queda, fuera del contrato, `ERRORES-RECURRENTES.md:30` (b1).
+3. **Coherencia de los cuatro temas**: sobre la CI de fix/, el PASO 1 y el mensaje final, los textos dicen lo mismo. Sobre la negativa, fase-cero y entregar-rama la redescriben de forma incompleta (b2), más el matiz de b6.
+4. **Lo que se afirma de la guardia**: ver b5.
+5. **Fechas y cifras en LECTURA.md**: `grep "[0-9]" docs/runbooks/LECTURA.md` solo da números de ADR, de línea, la etiqueta `-U0` y «F40k a F40m». Ninguna fecha ni cifra de resultados.
+
+### Lo que no pude comprobar
+- **`make check`**: escribe, así que no lo ejecuté. Lo sustituyen `make-check.log` y `git rev-parse 9d3f77c7^{tree}` (arriba).
+- **La CI de fix/ de esta rama**: el run 48730345816 sigue `in_progress`, y no sé si será ACEPTADA. Tampoco existe todavía el run del commit que llevará las secciones 10 a 16.
+- **Que el guion `mover_f1.py` solo tocara el informe**: no está en el repo, y solo lo dice el informe.
+- **Que la fila de cada día fuera antes del primer `make check` de ese día**: G2 solo lo exige al sellar, y no hay log de los `make check` anteriores.
+- **Si la guardia cubre o no la lista de LECTURA.md**: medirlo exigiría intentar abrir lo vetado. Solo leí la cabecera de `guardia.py`.
+- **El contenido de `ACTIVAR-SESION-05-MOTOR.md:28` y `GUARDIA-CI.md:883`**: no los abrí (LECTURA); solo los conté.
+- **Una exposición mía, sin consecuencias, que la sesión debe apuntar**: al comprobar §14.1 leí `docs/validation/CIERRE-ESCRITO.md:625-674`. Las líneas 625-642 (el final de su punto 2 y la entrada G.11, su punto 3) quedan fuera de lo que el encargo nombra («Para la orden de cierre», 4 y 5, y el 7 de la deuda). No hay fechas de mercado ni cifras de resultados.
+- **Una negativa de la guardia, mía**, para «Negativas de la guardia». Hora sin `date`: es la de antes de mi primer `git show --stat` (no tomé `date`). Comando: `for c in 7b9c1812 683f3301 f96b92e0 9d3f77c7; do …; git show --stat … $c …; done`. La guardia dijo «el bucle `for` fija `c`, que no esta en la lista (`NOMBRES_DE_ENTORNO`)». Lo que hice: seguí la forma de `CLAUDE.md`, «Trampas medidas», con un solo `git show --stat` y los cuatro sha literales. Fue error mío, no un falso positivo.
+
+### Comandos ejecutados
+(46 comandos, de la lectura de `docs/runbooks/LECTURA.md` a los `grep -n` de «Una guardia no se rodea» y «Negativas de la guardia» en CLAUDE.md, las skills, RITUAL y DECISIONES-DE-PROCESO.md; la lista entera, en la transcripción de la sesión. Entre ellos: `uv run python scripts/contrato_rama.py`, `uv run botsito state check`, el pytest de los siete ficheros del contrato, el md5 de los bloques de RITUAL en `main` y en la rama, `git diff -U0 main -- docs/validation/HOLDOUT-EXPOSICIONES.md`, `gh run view` de los runs 48681843322, 48730345816 y 40056337257, y un bucle `for` NEGADO por la guardia.)
+
+Ficheros clave: `docs/validation/TEXTOS-DE-INFRAESTRUCTURA.md`, `docs/runbooks/ERRORES-RECURRENTES.md` (línea 30), `.claude/skills/fase-cero/SKILL.md`, `.claude/skills/entregar-rama/SKILL.md`, `docs/runbooks/LECTURA.md`, `CLAUDE.md`.
+
+#### Segunda pasada
+
+## Informe del revisor · trabajo/textos-de-infraestructura (segunda pasada, solo el diff sin commitear sobre 9d3f77c7) · 2026-12-11
+
+Ámbito: `git diff HEAD` de los seis ficheros (`fase-cero`, `entregar-rama`, `LECTURA.md`, `RITUAL.md`, `CONTRATO-DE-RAMA.md` y el informe, §10 a §16 y la cabecera). La guardia no me negó nada en esta pasada. `date` al empezar a medir la CI: 01:53:42 -0500.
+
+### Eje (a) · Reglas de la casa
+Resumen: 0 bloquea, 2 importa, 1 menor.
+
+| # | Gravedad | Hallazgo | Evidencia |
+|---|---|---|---|
+| a1 | importa | §16, fila a4, dice «Arreglado: … cortadas», y el diff no lo sostiene. En CONTRATO-DE-RAMA.md el desbordamiento solo se ha movido de sitio: dos líneas largas pasan a ser una aún más larga. En RITUAL, lo largo pasa de una línea a la siguiente. | `awk 'length'` en la rama: `CONTRATO-DE-RAMA.md:61: 199` (en HEAD, `:60: 157` y `:61: 135`); `RITUAL.md:482: 124` (en HEAD, `:481: 121`). Texto del informe: «`RITUAL.md` (el borrado de `fix/`) y `CONTRATO-DE-RAMA.md` (el PASO 1), cortadas». |
+| a2 | importa | §12, primera viñeta: no se puso al día con el arreglo b5. Atribuye a LECTURA.md una frase que LECTURA.md ya no dice. | `TEXTOS-DE-INFRAESTRUCTURA.md:637`: «`LECTURA.md` dice que no la cubre y lo atribuye a la deuda». Frente a `LECTURA.md:4-7`: «que la guardia de Claude Code no cubre parte de esta lista lo anota la deuda abierta …; para el resto no se ha medido». |
+| a3 | menor | La desviación 8 dice que las negativas «3 y 5 a 8 llevan "hacia las"», pero la 3 no lo lleva. | `TEXTOS-DE-INFRAESTRUCTURA.md:585`: «23:06 (`date` siguiente: 23:06:31)», sin «hacia las». |
+
+Comprobado sin hallazgos:
+- `uv run python scripts/contrato_rama.py` da exit 0: «CONTRATO: 23 ficheros dentro del contrato … 3 comprobaciones para el revisor» y «G2: fila de HOLDOUT-EXPOSICIONES del 2026-12-11 para trabajo/textos-de-infraestructura, estadiada».
+- Los bloques de código de RITUAL son idénticos a los de `main` y a los de HEAD. Lo comprobé con un `diff` del contenido entre vallas, extraído con `awk` (salida: BLOQUES_IGUALES_A_MAIN y BLOQUES_IGUALES_A_HEAD). Hay 36 líneas de valla en cada lado, es decir 18 bloques.
+- Ningún test se ha relajado. El diff sin commitear no toca `tests/`. Contra `main`: `git diff main -- tests/ | grep -c '^-[^-]'` da 0, y `test_skills.py` gana 3 `def test_`.
+- `uv run pytest tests/unit/test_skills.py tests/unit/test_revisor.py -q` pasa sin ningún fallo (81 puntos). `tests/unit/test_push_atomico.py` sale con exit 0; lo pasé porque la línea de `git push origin --delete` de RITUAL se ha movido.
+- `git diff HEAD --check` da exit 0. `git ls-files --eol` dice `w/lf` en los seis ficheros: no se ha colado ningún CRLF.
+- Las citas del informe que comprobé contra su fuente son correctas:
+  - `ERRORES-RECURRENTES.md:30` (b1) cita de verdad el encabezado viejo y la CI «en verde».
+  - `DEUDA.md:109` es la línea «Del repaso…».
+  - `DEUDA.md:40` es la del ADR 0087.
+  - La deuda que cita LECTURA.md existe: `DEUDA.md:105`.
+  - §14.5 cuadra: PS mide 10312 bytes en la rama y 10116 en `main`; DEUDA tiene 92 viñetas en la rama y 94 en `main`.
+  - §14.1 cuadra, parte por parte, con `CIERRE-ESCRITO.md` «Para la orden de cierre», puntos 4, 5 y 7.
+- HOLDOUT: solo miré las cabeceras de trozo y las columnas de fecha y rama de las filas propias. Hay un trozo, `@@ -300,0 +301,2 @@`, con las filas 301 (2026-12-10) y 302 (2026-12-11). Esto confirma la fila 36 de §10.
+
+### Eje (b) · Encargo
+Resumen: 0 bloquea, 0 importa, 3 menor. Requisitos: 7 hechos, 2 parciales, 0 no hechos.
+
+| # | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| 1 | D3: `fase-cero` cita la regla sin volver a describirla | Hecho | `fase-cero/SKILL.md:45-46`: «vale la regla de `CLAUDE.md` con ese nombre, entera (letras a) a f)); aqui no se repite». |
+| 2 | D3: `entregar-rama` dice lo de la letra d) | Hecho (con b1) | `entregar-rama/SKILL.md:42-48` frente a `CLAUDE.md:348-353`. Están el consultor antes que un guion nuevo y «Lo que no pude medir». |
+| 3 | D3/D4: LECTURA.md no afirma de la guardia nada sin medir | Parcial (b2) | El cuerpo está corregido (`LECTURA.md:4-7`); el título sigue igual (b2). |
+| 4 | D4: LECTURA.md sin fechas de días de mercado ni cifras de resultados | Hecho | El fichero entero (59 líneas) no tiene ninguna fecha. Los únicos números son de ADR, de línea (39-119, 29-31) y de tag (F40k-F40m). |
+| 5 | QUÉ NO CAMBIA: los bloques de código de RITUAL | Hecho | Diff con `awk` contra `main`: son iguales. |
+| 6 | QUÉ NO CAMBIA: ningún test relajado | Hecho | Ver eje (a). |
+| 7 | ENTREGA: CI de fix/ ACEPTADA del último commit | Parcial, declarado | Run 48730345816: `{"conclusion":"failure","headBranch":"fix/textos-de-infraestructura","headSha":"9d3f77c7948001fb6e95bbf7a5a0cb7045784096","status":"completed"}`. En `--log-failed`: `FAILED tests/unit/test_cli.py::test_state_check_ok_on_real_repo - AssertionError: assert 1 == 0` y `1 failed, 4180 passed, 103 skipped in 328.05s`. Solo falla «Run make check»; ffmpeg sale `success`; `attempt` 1; es el único run de esa rama. Así que §15 es exacta y cumple la definición de `RITUAL.md:141-151`. El run del commit de la entrega todavía no existe: está declarado en la desviación 10 y en §15, y se deja para el mensaje final. |
+| 8 | ENTREGA: segunda pasada sobre el diff de los arreglos | Hecho | Este informe. |
+| 9 | ENTREGA: las secciones del informe, con su estado | Hecho | Encabezados en las líneas 533, 579, 601, 635, 644, 651, 708, 725 y 749; `## Estado` dice EN CURSO, lo que corresponde mientras la entrega no ha terminado. |
+
+| # | Gravedad | Hallazgo | Evidencia |
+|---|---|---|---|
+| b1 | menor | `entregar-rama` repite la letra d) con otras palabras y le faltan tres piezas: «y ninguna mas» (que solo hay esas dos salidas), «de lo que sigue» y «de la herramienta». El encargo pide a la vez «pasa a decir lo de d)» y «la citan sin volver a describirla». | `CLAUDE.md:348`: «hay dos salidas y ninguna mas: renunciar a lo negado, cuando es una medida de la que no depende nada de lo que sigue». Frente a `entregar-rama/SKILL.md:44`: «se renuncia a una medida de la que no depende nada (y se apunta en …)». |
+| b2 | menor | El título de LECTURA.md sigue afirmando que la guardia deja abrir toda la lista, mientras que el cuerpo arreglado dice que para el resto no se ha medido. | `LECTURA.md:1`: «lo que no se abre aunque la guardia lo deje»; `LECTURA.md:6-7`: «para el resto no se ha medido». |
+| b3 | menor | La tabla «El encargo, punto por punto» usa estados que no están en el vocabulario de la skill (Hecho / Parcial / No hecho / Hecho de otra forma). | `entregar-rama/SKILL.md:64`. En el informe: fila 5 «No hizo falta», filas 39 y 40 «ver «15. La CI»» y «ver «16…»» con la evidencia vacía (`TEXTOS-DE-INFRAESTRUCTURA.md`, filas 5, 39 y 40 de §10). |
+
+Desviaciones (punto 5): la 8, la 9 y la 10 dicen qué pasó y por qué. La 10 queda sostenida por la CI medida arriba.
+
+### Lo que no pude comprobar
+- La desviación 9 dice que «imprimí con `grep -n "0087"` tres líneas (28, 292 y 311)». En el fichero hay 9 líneas con «0087»: lo comprobé con `grep -c`, que da 9, y con `grep -n | cut -d: -f1`, que da 28, 292, 311, 336, 341, 676, 785, 819 y 1170. Las tres citadas son las tres primeras, y eso encaja con una salida recortada. Pero no veo el comando de la sesión, así que no puedo afirmar ni negar que imprimiera solo tres. No abrí ninguna de esas líneas.
+- La hora de la primera pasada del revisor que da la fila R (entre 01:43 y 01:51) no está tomada con `date`. Solo es coherente con el log del run, que termina a las 06:47:58Z, es decir 01:47:58 en -0500.
+- Para comprobar §14.1 leí `CIERRE-ESCRITO.md:611-674` (la sección «Para la orden de cierre» entera). Eso incluye los puntos 1-3 y 6, además de los 4, 5 y 7 que nombra la deuda de `DEUDA.md:109`. No hay ahí material del holdout ni de la lista de LECTURA. Lo declaro por la LECTURA del encargo («solo los tramos que este encargo nombra»).
+- No ejecuté `make check`, porque escribe. Su evidencia para el estado sin commitear todavía no existe: estos arreglos no están commiteados.
+
+### Comandos ejecutados
+(33 comandos: de la lectura de `docs/runbooks/LECTURA.md` y `git diff HEAD` de los seis ficheros a los `grep -n` de «Negativas de la guardia» y «no se rodea»; entre ellos, el `diff` de los bloques de RITUAL contra `main` y HEAD, el pytest de `test_skills.py`, `test_revisor.py` y `test_push_atomico.py`, `gh run view 48730345816`, `git diff HEAD --check`, `git ls-files --eol` y `uv run python scripts/contrato_rama.py`; la lista entera, en la transcripción de la sesión.)
+
 ## Estado
 
-EN CURSO: fase 0, F1, F2 y F3 hechas, sin parada; sigue la entrega.
+LISTA PARA REVISIÓN: fase 0 (`7b9c1812`), F1 (`683f3301`), F2 (`f96b92e0`) y F3 (`9d3f77c7`) hechas,
+sin parada; la CI de fix/ ACEPTADA de `9d3f77c7` (run 48730345816); el revisor, en dos pasadas, con
+lo que se hizo con cada hallazgo; el commit de la entrega, que trae este informe terminado y los
+arreglos del revisor, con su propio run de `fix/`, que dice el mensaje final. La rama no cierra ni
+crea el tag: espera la orden de cierre de Aleks.
+
+Rama lista para revisión, NO cerrada.

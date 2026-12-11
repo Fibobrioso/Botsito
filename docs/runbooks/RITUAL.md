@@ -478,8 +478,9 @@ git branch -d trabajo/<rama>
 → **Solo con la CI en verde.** `-d` y no `-D`: si git se niega, es que algo no está fusionado.
 
 La rama remota `fix/<rama>` (toda rama `trabajo/*` se empujó así para la CI de Linux: «Antes del
-merge: la CI de Linux») se borra también aquí, con la CI de `main` en verde: `git push origin --delete fix/<rama>` (en
-texto y no en bloque, como el push de la rama: `tests/unit/test_push_atomico.py`).
+merge: la CI de Linux») se borra también aquí, con la CI de `main` en verde:
+`git push origin --delete fix/<rama>` (en texto y no en bloque, como el push de la rama:
+`tests/unit/test_push_atomico.py`).
 → **Puerta:** `git ls-remote --heads origin fix/<rama>` sale vacío. La guardia de Claude Code solo
 deja borrar así ramas `trabajo/`, `feature/` o `fix/`, nombradas una a una; `main`, un tag o un
 borrado que mezcle alguno de ellos los bloquea entero (`trabajo/dieta-y-skills`).

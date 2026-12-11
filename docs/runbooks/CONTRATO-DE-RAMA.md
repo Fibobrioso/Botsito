@@ -57,9 +57,10 @@ iguala `trabajo/x` con `fix/x` (la linea `CONTRATO:` sale en el log del run 4868
 **En `main` no se exige**, y no debe llegar: el contrato sale de la rama ANTES del merge, en el
 último commit de la rama, el `chore(cierre)` (RITUAL.md, «Antes del merge: el contrato sale de
 la rama»). La orden de cierre trae siempre un PASO 1 (RITUAL.md, «La orden de cierre, como
-llega»; D6 de `trabajo/textos-de-infraestructura`), y sus commits van antes, con el contrato todavía en la rama: lo que tocan cabe en `rutas_permitidas`, o
-la orden amplía el contrato en ese mismo commit. Si llegara a `main`, la rama siguiente lo heredaria y su `make check` fallaria por la
-regla del contrato heredado, que es justo lo que se quiere: nadie trabaja con el contrato de otro.
+llega»; D6 de `trabajo/textos-de-infraestructura`), y sus commits van antes, con el contrato
+todavía en la rama: lo que tocan cabe en `rutas_permitidas`, o la orden amplía el contrato en
+ese mismo commit. Si llegara a `main`, la rama siguiente lo heredaria y su `make check` fallaria
+por la regla del contrato heredado, que es justo lo que se quiere: nadie trabaja con el contrato de otro.
 
 ## Los patrones
 

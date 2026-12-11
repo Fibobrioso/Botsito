@@ -1,10 +1,11 @@
 # Lectura: lo que no se abre aunque la guardia lo deje
 
 El suelo de lectura que, hasta la rama que escribió este fichero, cada encargo copiaba a mano en su
-sección LECTURA. Se lee **antes de leer nada**, porque es una regla escrita y no una barrera: la
-guardia de Claude Code no cubre esta lista (lo anota la deuda abierta de `docs/state/DEUDA.md` que
-empieza por «HOLDOUT-EXPOSICIONES.md, ADR-0021, ADR-0037…»). Escrito en
-`trabajo/textos-de-infraestructura` (D4 de su encargo).
+sección LECTURA. Se lee **antes de leer nada**, porque es una regla escrita y no una barrera: que
+la guardia de Claude Code no cubre parte de esta lista lo anota la deuda abierta de
+`docs/state/DEUDA.md` que empieza por «HOLDOUT-EXPOSICIONES.md, ADR-0021, ADR-0037…»; para el resto
+no se ha medido, y no se mide intentando abrirlo. Escrito en `trabajo/textos-de-infraestructura`
+(D4 de su encargo).
 
 ## Para quién vale
 
