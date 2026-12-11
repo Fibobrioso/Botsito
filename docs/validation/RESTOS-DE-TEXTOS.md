@@ -337,6 +337,56 @@ Dicen lo mismo. Las tres formas de nombrar el último tag (RITUAL 340, cerrar-ra
 menciones de una negativa remiten a la regla de `CLAUDE.md` o dicen lo que dice una de sus letras.
 Las cuatro de un ADR vetado dicen la misma cosa con las mismas palabras entre comillas.
 
+## 6. Los commits
+
+| sha | Qué | `make check` |
+|---|---|---|
+| 32d2bf48 | la apertura: encargo, contrato, Archivo 109, `PROJECT_STATE.md`, el informe y la fila del día | 4278 passed, 6 xfailed; SELLO b7f5eefc; 584 MiB |
+| ed5c57f4 | la fase 0 (§1 y §2, decisiones, negativas) | 4278 passed, 6 xfailed; SELLO 5087140b; 579 MiB |
+| 095ed69c | F1: D1 a D7 y §3 a §5 de este informe | 4278 passed, 6 xfailed; `CONTRATO:` 18 ficheros; SELLO 6bb408df; 582 MiB |
+| el de la entrega | este informe completo | en el mensaje final (va dentro del commit) |
+
+Ninguno con un `failed`: la única línea del log con esa palabra es el resumen («6 xfailed»).
+
+## 7. El encargo, punto por punto
+
+| # | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| 1 | Abrir con `abrir-rama`; el encargo tal cual en `docs/encargos/trabajo-restos-de-textos.md` | Hecho | 32d2bf48 |
+| 2 | BASE comprobada con git; si el paso 1 nuevo de abrir-rama casó | Hecho | §1: casó tal como está escrito |
+| 3 | Contrato: rama, riesgo bajo, artefacto, tramo entre comillas, las 17 permitidas tal cual y sin nada detrás, las 13 protegidas, las tres comprobaciones | Hecho | `contrato.yaml`; auditor, 34 |
+| 4 | Ningún hook, settings.json, `.github/`, Makefile, `src/`, `scripts/`, `knowledge/`, `mql5/`, ADR, hoja de ruta ni Next Action | Hecho | `git diff --stat main...HEAD`: solo rutas del contrato (§3, y el `CONTRATO:` del log de F1) |
+| 5 | Ningún bloque de código de RITUAL; todo en prosa | Hecho | §3: 18 bloques idénticos |
+| 6 | Ningún test se borra ni se relaja | Hecho | el único test tocado amplía su lista (D7) |
+| 7 | DECISIONES-DE-PROCESO.md no se toca; D2 no contradice su entrada del 2026-12-11 | Hecho | ruta protegida, sin diff; auditor, 22 |
+| 8 | DEUDA.md: ninguna línea sale ni cambia; lo pagado de la 117, en «Para la orden de cierre» | Hecho | sin diff; «Para la orden de cierre», 1 |
+| 9 | Qué hacer si un cierre se corta: no entra | Hecho | nada escrito de eso |
+| 10 | G.1, G.4, cierre preaprobado, skills nuevas: no entran | Hecho | — |
+| 11 | La pregunta de A-56: no se abre ni se corrige | Hecho | `knowledge/` sin diff; nadie abrió `ambiguedades.yaml` |
+| 12 | LECTURA: `LECTURA.md` entero, para la sesión, el auditor y el revisor; de la hoja solo el carril; de HISTORIA, encabezados y tramos; de `docs/validation/`, solo las dos secciones de TEXTOS | Hecho | §2 y desviación 3 (los recuentos por `git grep` sobre HISTORIA) |
+| 13 | D1a | Hecho | §3 |
+| 14 | D1b, sin recuento exacto | Hecho | §3 |
+| 15 | D1c | Hecho | §3 |
+| 16 | D1d | Hecho | §3 |
+| 17 | D2a, D2b y el Makefile de entregar-rama | Hecho | §3 |
+| 18 | D3, en prosa, donde RITUAL describe cada pieza | Hecho | §3 |
+| 19 | D4a (LECTURA y las tres líneas) | Hecho, con la decisión de la sesión 1 | §3; los seis textos de fuera, en «Para la orden de cierre» |
+| 20 | D4b | Hecho, con la decisión de la sesión 2 | §3 |
+| 21 | D4c | Hecho | §3 |
+| 22 | D5 | Hecho | §3 |
+| 23 | D6 | Hecho | §3 |
+| 24 | D7: el test, visto en rojo sin commitear, y después la celda | Hecho, con la desviación 1 | §4 |
+| 25 | FASE 0 en un commit con su `make check`; «## Decisiones de la sesión (sin parada)»; ninguna cabecera con la palabra de la parada en mayúsculas | Hecho | ed5c57f4; `grep -n "^#"` del informe, ninguna |
+| 26 | 0.0 con CIERTA, FALSA o MATIZ | Hecho | §2.0 |
+| 27 | 0.1 con `git grep` sobre los ficheros del contrato, uno a uno | Hecho | §2.1 |
+| 28 | 0.2 | Hecho | §2.2 |
+| 29 | 0.3, el auditor antes del inventario | Hecho | §2.3 |
+| 30 | F1 en un commit; test primero; la tabla de coherencia | Hecho | 095ed69c; §4 y §5 |
+| 31 | Cada commit con su orden; la fila del día antes del primer `make check`; horas con `date`; ningún guion escribe en el repo; cada fichero en su ortografía | Hecho | §6; la fila, en 32d2bf48; los guiones de la carpeta de trabajo solo leen |
+| 32 | Push como `fix/restos-de-textos` y la CI de fix/ ACEPTADA del último commit | en «La CI» | — |
+| 33 | Revisor con el informe terminado, el run visto y su alcance | en «El informe del revisor» | — |
+| 34 | El informe con todas sus secciones, en su orden, y la frase final | Hecho con la entrega | este fichero |
+
 ## Negativas de la guardia
 
 | Hora (`date`) | Comando | Lo que dijo la guardia | Lo que se hizo |
@@ -345,17 +395,125 @@ Las cuatro de un ADR vetado dicen la misma cosa con las mismas palabras entre co
 | 16:23:53 | un `git grep … \| sort \| uniq -c` seguido, por descuido, de un bucle vacío `for n in 1; do :; done` | «ejecutar `:`: antes, en el mismo comando, va `git grep …`» | el mismo `git grep` sin el bucle, que sobraba |
 | 16:53:30 | `uv run python` de un guion de la carpeta de trabajo que hacía `sys.path.insert(0, str(raiz / …))` con la raíz de un argumento | «cambia `sys.path` con un valor que no se calcula. Como reescribirlo: el modulo o el guion por una ruta o un nombre LITERAL» | la forma que propone: el guion, con la ruta de `tests/unit` literal en `sys.path.insert` |
 | 16:53:45 | `for_lines="5 7 …"; sed -n -e 5p … docs/state/DEUDA.md` (una asignación que sobraba) | «el nombre de entorno `for_lines` no esta en la lista cerrada (`NOMBRES_DE_ENTORNO`)… Como reescribirlo: sin esa variable» | la forma que propone: el `sed -n` sin la asignación |
+| 18:08:21 | `git commit … && git log --oneline -1 && git status --short && date "+%Y-%m-%d %H:%M:%S"` (el commit de F1 con un `date` detrás) | «ejecutar `date`: antes, en el mismo comando, va `git commit …`» | el commit solo, y el `date` en su propia llamada (la forma que da `CLAUDE.md`) |
 
-Las cuatro eran formas que `CLAUDE.md` («Trampas medidas») ya da por negadas; ninguna era legítima,
-y ninguna pide corrección de la guardia.
+Las cinco eran formas que `CLAUDE.md` («Trampas medidas») ya da por negadas (un bucle `for`, una
+asignación fuera de `NOMBRES_DE_ENTORNO`, una ejecución detrás de otra, `sys.path` sin literal);
+ninguna era legítima, y ninguna pide corrección de la guardia. Son descuidos de la sesión: la
+desviación 4.
+
+## Desviaciones
+
+1. **D7 decía «Nada más del test cambia», y cambió también su comentario** (decisión de la sesión
+   4): el bloque de comentario que dice qué textos recorre la función nombra los tres nuevos, para
+   no quedar viejo en el mismo commit. Ninguna línea de código más.
+2. **LECTURA.md, «Quién manda», cambió una frase que el encargo no nombraba** (decisión de la sesión
+   2): «si no lo dice, se pregunta antes de abrirlo» pasa a decir lo de D4b, para que la tabla de F1
+   diga una sola cosa. `LECTURA.md` está en el contrato.
+3. **Recuentos con `git grep -c -i` y `-o` sobre `docs/state/HISTORIA.md` entero** (§2.1): el
+   encargo deja de HISTORIA solo encabezados y tramos por número de línea. No imprimieron texto
+   (recuento por fichero, y por línea solo la palabra buscada); se declara porque recorrieron el
+   fichero entero.
+4. **Cinco negativas de la guardia por formas que `CLAUDE.md` ya da por negadas** (arriba). Todas se
+   resolvieron con la forma que proponía la guardia.
+5. **D5 tocó también el paso 9 de `entregar-rama`**, no solo «El mensaje final a Aleks»: el paso
+   decía que el run del último commit se anota, y ahora dice que va en el mensaje final, para no
+   contradecirlo.
+6. **La línea 2 del README de runbooks** dice lo que la carpeta tiene hoy en una frase con los
+   temas, y que F33 todavía no tiene runbook: el encargo pedía «dice lo que la carpeta tiene hoy»,
+   sin forma.
 
 ## Lo que no pude medir
 
 - Qué texto de `CLAUDE.md` fija `tests/unit/test_guardia_claude.py`, que `LECTURA.md` veta (auditor,
-  «Lo que no pude comprobar»): los cambios de D2 y D4 en `CLAUDE.md` los prueba el `make check`.
+  «Lo que no pude comprobar»): no se abrió. Los cambios de D2 y D4 en `CLAUDE.md` pasaron el
+  `make check` de F1 (4278 passed), que lo corre.
 - Si la rama es la siguiente de la hoja: saberlo pide «Marcador», que `LECTURA.md` veta; el encargo
   dice por qué va ahora.
+- Que los cierres de F40m y F40n siguieran `cerrar-rama` leyéndola tras un `/cerrar-rama.` (D1d): lo
+  midió el auditor en `HISTORIA.md:27726` y `:28006` (auditor, 19); la sesión no leyó esas líneas.
+- Que una cita con la forma del test en la fila de ERRORES-RECURRENTES de un cierre futuro se
+  resuelva: depende de lo que escriba ese cierre («Para Aleks», 2).
+
+## Para Aleks
+
+1. **La coautoría de los otros bloques de RITUAL** (auditor, 30): D1c explica en prosa que el commit
+   de estado va sin la línea de coautoría. Los bloques de la fila de HOLDOUT del día y del
+   `chore(cierre)` también van con `-m` y sin ella, y el `chore(cierre)` de F40n (fc7a2625) sí la
+   llevó. Esta rama no lo decide: si el consultor quiere la misma frase para esos dos bloques, es
+   otra línea de prosa.
+2. **Desde D7, todo `ERRORES-RECURRENTES.md` está bajo el test de las citas de RITUAL** (auditor,
+   herencia 4), también la fila que añade cada `chore(cierre)`. Si esa fila cita RITUAL con la forma
+   «`RITUAL.md`, «…»», la cita tiene que resolverse o el `make check` del `chore(cierre)` sale en
+   rojo; y si un día cambia un encabezado de RITUAL citado así en una fila de rama, el test pide
+   tocar una fila que no se edita. Hoy ninguna fila de rama tiene esa forma.
+3. **El push a `fix/`**: el resultado, en «La CI».
+
+## Para la orden de cierre
+
+1. **La deuda «De trabajo/textos-de-infraestructura queda sin resolver…»** (`docs/state/DEUDA.md:117`),
+   parte por parte:
+   - de lo que lista `TEXTOS-DE-INFRAESTRUCTURA.md`, «Para la orden de cierre», 4:
+     - CLAUDE.md, el auditor-encargo y fase-cero frente al veto de ADR de LECTURA.md: **pagado**
+       (D4b);
+     - el punto 5 del auditor-encargo frente a «Marcador»: **pagado** (D4c);
+     - `docs/runbooks/README.md` sin dos runbooks: **pagado** (D6);
+     - la remisión vieja a «PROJECT_STATE.md, Technical Debt» de `DECISIONES-DE-PROCESO.md:28`:
+       **sin pagar** (ruta protegida en esta rama; es también de la deuda 107);
+     - `ERRORES-RECURRENTES.md:30`: **pagado** (D7);
+     - el caso del `Makefile` de entregar-rama sin el consultor antes: **pagado** (D2);
+     - la letra e) sin su excepción: **pagado** (D2b);
+   - del consultor y de su auditor:
+     - el veto de LECTURA.md a `ambiguedades.yaml` frente a CLAUDE.md, AMBIGUEDADES.md y
+       activar-sesion: **pagado en esos tres y en LECTURA.md** (D4a). **Sin tratar**: seis textos
+       más lo nombran sin remitir al veto (`.claude/agents/revisor.md:89`,
+       `docs/runbooks/SESION-DE-PREGUNTAS.md:111,121,253`, `docs/runbooks/ACTIVAR-A35-A44.md:196`,
+       `docs/runbooks/ENTRADA-MARZO.md:140`, `docs/state/README.md:43,176`; decisión de la sesión
+       1). El veto mismo dura lo que dure la deuda 108;
+     - la letra a) sin quién: **pagado** (D2a);
+     - los tres formatos que RITUAL no fijaba: **pagado** (D3);
+     - el test de las citas sin ERRORES, LECTURA ni DECISIONES: **pagado** (D7); que da por buena
+       una cita corta (cualquier prefijo de un encabezado, `test_skills.py:234`): **sin pagar** (D7:
+       «Nada más del test cambia»);
+     - dónde queda el run de fix/ del commit de la entrega: **pagado** (D5).
+
+   Si la orden lo quiere así, una línea que sustituya a la 117 con lo que queda (la propone la
+   sesión; la decide la orden):
+
+   ```
+   - De trabajo/textos-de-infraestructura y trabajo/restos-de-textos queda sin resolver: la remisión vieja a «PROJECT_STATE.md, Technical Debt» de docs/runbooks/DECISIONES-DE-PROCESO.md:28 (también de la deuda de las remisiones viejas); que el test de las citas de RITUAL de tests/unit/test_skills.py da por buena una cita corta (cualquier prefijo de un encabezado); y que seis textos que D4a de trabajo/restos-de-textos no tocó nombran knowledge/spec/ambiguedades.yaml sin remitir al veto de docs/runbooks/LECTURA.md (RESTOS-DE-TEXTOS.md, «Para la orden de cierre», 1). Dueño: la próxima rama de textos de infraestructura.
+   ```
+2. **La deuda «Qué se hace si un cierre se corta…»** (`docs/state/DEUDA.md:116`) tiene por dueño
+   «la próxima rama de textos de infraestructura», que es esta, y el encargo la dejó fuera (auditor,
+   herencia 5). La orden dice si se reescribe su dueño.
+3. **La entrada G.13 propuesta** para el «Carril: guardias y deuda», con la forma de G.12:
+
+   ```
+   ### G.13 · Los restos de los textos de trabajo
+   - **Refs:** —
+   - **Qué es:** los huecos conocidos de los textos de trabajo/textos-de-infraestructura, cerrados: cerrar-rama propone el tag desde «Last Stable Commit» y dice qué hacer con un /cerrar-rama mal tecleado; RITUAL dice el test saltado sin contrato, el commit de estado sin coautoría, los formatos del registro y de las cabeceras de PROJECT_STATE.md, y dónde queda el run de fix/ de la entrega; CLAUDE.md dice quién rodea y la excepción de la letra e); LECTURA.md, CLAUDE.md, el auditor-encargo y fase-cero dicen lo mismo de un ADR vetado y de ambiguedades.yaml; el README de runbooks, completo; test_skills.py mira también ERRORES-RECURRENTES.md, LECTURA.md y DECISIONES-DE-PROCESO.md (encargo de trabajo/restos-de-textos, D1 a D7).
+   - **Depende de:** G.12.
+   - **Quién:** la sesión, con el encargo del consultor.
+   - **Hecho cuando:** RITUAL, cerrar-rama, entregar-rama, abrir-rama, LECTURA.md, el auditor-encargo, fase-cero y CLAUDE.md dicen lo mismo del último tag, de una negativa de la guardia y de un ADR vetado (RESTOS-DE-TEXTOS.md, §5); test_las_citas_de_ritual_existen recorre los tres textos nuevos y pasa.
+   - **Estado:** HECHA (`trabajo/restos-de-textos`, `stable/F40o-restos-de-textos`; RESTOS-DE-TEXTOS.md).
+   ```
+4. **La Next Action no cambia**: el encargo no lo pide y la rama no deja ninguna letra hecha.
+5. **Medidas**: `PROJECT_STATE.md` pesa 10.278 bytes en la rama (`wc -c`; 10.168 en `main`);
+   `docs/state/DEUDA.md` tiene 94 viñetas (`grep -c '^- '`), las mismas que en `main`.
+6. **Exposiciones**: ninguna. La fila del día dice «Ninguna» y «No».
+
+## La CI
+
+Este informe va dentro del commit de la entrega, que se empuja como `fix/restos-de-textos`: su run
+no puede estar aquí (D5). Lo trae el commit siguiente, el del informe del revisor, y el run de ese
+último commit va en el mensaje final a Aleks.
+
+## El informe del revisor
+
+Se lanza con este informe terminado y el run de fix/ de la entrega ya visto; su informe, tal cual,
+va en el commit siguiente.
 
 ## Estado
 
-EN CURSO.
+Entregada: D1 a D7 hechos, con la fase 0 y F1 sellados; falta la pasada del revisor, que va con
+el informe terminado y el run de fix/ ya visto.
