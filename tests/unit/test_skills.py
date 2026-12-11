@@ -12,6 +12,7 @@ nombra una skill o un agente que no existe; o le falta su cabecera (`name` igual
 from __future__ import annotations
 
 import re
+import unicodedata
 from pathlib import Path
 
 import pytest
@@ -172,3 +173,108 @@ def test_una_plantilla_no_falla(tmp_path: Path, plantilla: str) -> None:
 def test_la_linea_y_la_puntuacion_no_cuentan(tmp_path: Path) -> None:
     texto = BUENA.format(n="x") + "Ver `docs/runbooks/RITUAL.md:61`, y `docs/runbooks/RITUAL.md`.\n"
     assert problemas(_arbol(tmp_path, {"x": texto})) == []
+
+
+# --------------------------- las citas de RITUAL.md (D12 de trabajo/textos-de-infraestructura)
+#
+# Las skills, los agentes, CONTRATO-DE-RAMA.md, el README de docs/state y CLAUDE.md citan apartados
+# y frases de RITUAL.md con la forma «RITUAL.md, «texto»» (con o sin comillas invertidas en el
+# nombre del fichero, y aunque la cita parta linea). Si RITUAL.md cambia un encabezado, la cita
+# queda senalando a la nada sin que nadie lo note (patron 5). Cada cita tiene que existir en
+# RITUAL.md: como arranque de uno de sus encabezados o, si es una frase y no un titulo, tal cual
+# en su texto (fuera de los encabezados y de lo que el propio RITUAL.md pone entre comillas
+# angulares, para que un titulo viejo que RITUAL.md todavia cite de si mismo no cuente). Se
+# compara con los espacios colapsados y sin contar tildes ni mayusculas. Solo esta forma: las
+# citas que RITUAL.md se hace a si mismo y las que van de otra manera se repasan a mano.
+
+CITA_DE_RITUAL = re.compile(r"RITUAL\.md`?,\s*«([^«»]*)»")
+ENCABEZADO = re.compile(r"^#+[ \t]+(.*)$", re.M)
+ENTRE_ANGULARES = re.compile(r"«[^«»]*»")
+
+
+def _normal(texto: str) -> str:
+    descompuesto = unicodedata.normalize("NFKD", texto)
+    sin_tildes = "".join(c for c in descompuesto if not unicodedata.combining(c))
+    return " ".join(sin_tildes.lower().split())
+
+
+def textos_que_citan_ritual(raiz: Path) -> list[Path]:
+    salida = [p for _, p in piezas(raiz)]
+    salida += [
+        raiz / "docs" / "runbooks" / "CONTRATO-DE-RAMA.md",
+        raiz / "docs" / "state" / "README.md",
+        raiz / "CLAUDE.md",
+    ]
+    return [p for p in salida if p.is_file()]
+
+
+def citas_de_ritual(raiz: Path) -> list[tuple[str, int, str]]:
+    """`(fichero, linea, texto citado)` de cada cita «RITUAL.md, «texto»»."""
+    salida = []
+    for fichero in textos_que_citan_ritual(raiz):
+        texto = fichero.read_text(encoding="utf-8")
+        for m in CITA_DE_RITUAL.finditer(texto):
+            linea = texto.count("\n", 0, m.start()) + 1
+            salida.append((fichero.relative_to(raiz).as_posix(), linea, m.group(1)))
+    return salida
+
+
+def problemas_de_las_citas_de_ritual(raiz: Path) -> list[str]:
+    ritual = (raiz / "docs" / "runbooks" / "RITUAL.md").read_text(encoding="utf-8")
+    encabezados = [_normal(e) for e in ENCABEZADO.findall(ritual)]
+    cuerpo = _normal(ENTRE_ANGULARES.sub(" ", ENCABEZADO.sub(" ", ritual)))
+    salida = []
+    for fichero, linea, citado in citas_de_ritual(raiz):
+        buscado = _normal(citado)
+        es_titulo = any(e.startswith(buscado) for e in encabezados)
+        if not buscado or not (es_titulo or buscado in cuerpo):
+            corto = " ".join(citado.split())
+            salida.append(f"{fichero}:{linea}: cita «{corto}» de RITUAL.md, que no esta")
+    return salida
+
+
+def test_las_citas_de_ritual_existen() -> None:
+    assert citas_de_ritual(RAIZ), "ninguna cita de RITUAL.md: el patron ya no casa con nada"
+    assert problemas_de_las_citas_de_ritual(RAIZ) == []
+
+
+def _arbol_con_ritual(tmp_path: Path, ritual: str, skill: str) -> Path:
+    raiz = _arbol(tmp_path, {"x": BUENA.format(n="x") + skill})
+    (raiz / "docs" / "runbooks" / "RITUAL.md").write_text(ritual, encoding="utf-8")
+    return raiz
+
+
+RITUAL_DE_PRUEBA = (
+    "# El ritual\n\n## Los pasos\n\n### Antes del merge: la fila del día (desde ayer)\n\n"
+    "La CI que cuenta es la del\n`docs(state)`, que es `HEAD`.\n\n"
+    "Esto remite a «Un titulo viejo».\n"
+)
+
+
+@pytest.mark.parametrize(
+    "cita",
+    [
+        "`RITUAL.md`, «Antes del merge: la fila del dia»",  # sin tilde y sin el parentesis
+        "RITUAL.md, «antes del merge:\n  la fila del día»",  # sin comillas, partida y en minusculas
+        "`RITUAL.md`, «La CI que cuenta es la del `docs(state)`, que es `HEAD`»",  # una frase
+    ],
+)
+def test_una_cita_que_existe_pasa(tmp_path: Path, cita: str) -> None:
+    raiz = _arbol_con_ritual(tmp_path, RITUAL_DE_PRUEBA, f"Ver {cita}.\n")
+    assert len(citas_de_ritual(raiz)) == 1
+    assert problemas_de_las_citas_de_ritual(raiz) == []
+
+
+@pytest.mark.parametrize(
+    "cita",
+    [
+        "`RITUAL.md`, «Antes del merge: la CI de Linux»",  # un encabezado que no esta
+        "`RITUAL.md`, «la fila del dia»",  # no es el arranque del encabezado
+        "`RITUAL.md`, «Un titulo viejo»",  # solo lo cita el propio RITUAL.md
+        "`RITUAL.md`, «La CI que cuenta es la del merge»",  # una frase que no esta
+    ],
+)
+def test_una_cita_rota_falla(tmp_path: Path, cita: str) -> None:
+    raiz = _arbol_con_ritual(tmp_path, RITUAL_DE_PRUEBA, f"Ver {cita}.\n")
+    salida = problemas_de_las_citas_de_ritual(raiz)
+    assert len(salida) == 1 and "que no esta" in salida[0], salida

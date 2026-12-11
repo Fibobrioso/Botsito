@@ -4,6 +4,9 @@ Operacion en demo y real (F33): arranque, pre-vuelo, incidentes, kill-switch. Va
 - `RITUAL.md` · el ritual de cierre de una rama, con sus puertas. Desde el 2026-09-26 lo ejecuta
   Claude Code solo ante una orden de cierre explicita de Aleks; desde el 2026-10-01, con la skill
   `cerrar-rama`.
+- `LECTURA.md` · lo que no se abre aunque la guardia lo deje, y como se mira sin abrir: el suelo
+  de lectura de la sesion, de todo subagente y de los diagnosticos sin rama, que hasta el
+  2026-12-11 copiaba a mano cada encargo (`trabajo/textos-de-infraestructura`, D4).
 - `MIRAR-EL-MATERIAL.md` · como se abre un fotograma (por instante localizado), donde esta el texto
   de cada transcripcion, el reloj de FX Replay (Europe/Madrid; decia «UTC+2 fijo» hasta el
   2026-10-06, con su recuadro) y por que cambio tres veces la regla de

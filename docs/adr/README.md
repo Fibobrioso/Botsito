@@ -104,3 +104,11 @@ Una decision por fichero, `NNNN-titulo.md`, con el formato de `0000-template.md`
 | 0100 | La premisa se mide con un backtest del trader con costes y con dos diagnósticos de construcción, con la lectura escrita antes | ACTIVE (decisión de Aleks del 2026-11-24; números del consultor aprobados el 2026-11-24; pre-registra la lectura del backtest del trader con costes y dos diagnósticos de construcción en `docs/plan/PREMISA-COSTES.yaml`, fijado por `tests/unit/test_premisa_costes.py`; declara de construcción los meses de 2024 de ese backtest; aplica ADR-0092 §6 con recuadros; no cambia ninguna cifra pre-registrada ni la salida C; §3 enmendado por ADR-0101: el spread que no se puede ver en los precios se mide de las dos formas; recuadro de Aleks del 2026-12-06 en §2: enero de 2024 se mide entero con sus dos reglas, y julio no hereda la excepción) |
 | 0101 | El spread que no se ve en los precios se mide de las dos formas | ACTIVE (decisión de Aleks del 2026-12-06, propuesta por el consultor; enmienda ADR-0100 §3 en el caso en que no se puede saber si los precios llevan el spread: cada medida, con P tal cual y con P menos `spread_pips`, y «no concluyente» si las dos lecturas difieren; julio de 2024, sin la excepción de enero; declara lo visto y cubre `docs/plan/MEDIDA-COSTES-2024.yaml`; no cambia ninguna cifra de ADR-0100 ni `PREMISA-COSTES.yaml`) |
 | 0037 | La granularidad del dato decide que se abre, no el tipo de fichero | ACTIVE (con correccion del 2026-09-21 en su decision 7: el objetivo no es `idealTP` ni `maxTP`, es la regla `objetivo_rr`) |
+
+Dos numeros no tienen fichero hoy, y por eso no tienen fila (la tabla solo lista los ADR que
+existen: `tests/unit/test_adr.py`). El 0087 es el que tendria la respuesta S-15 si llega a ser ADR:
+`trabajo/activar-sesion-05-motor` lo dejo sin crear (`docs/validation/ACTIVAR-SESION-05-MOTOR.md`,
+sus `ids-inexistentes`), y `docs/state/DEUDA.md` lo anota hasta que lo cree una rama, que es la
+que saca esa linea. El 0095 lo reservaba el encargo de `trabajo/laminas-sesion-7b` para el arreglo
+de su F2, que no encontro nada que arreglar (`docs/validation/LAMINAS-7B.md`, sus
+`ids-inexistentes`). `docs/validation/PREREGISTRO-INVENTARIO.md` cita los dos como numeros saltados.

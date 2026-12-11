@@ -46,10 +46,22 @@ para `PROJECT_STATE.md`.
    `trabajo/entorno-code`):
    - `git rev-parse --short main` igual al sha del encargo, y `main` = `origin/main`
      (`git rev-parse main origin/main` da dos veces el mismo);
-   - el ultimo tag de `docs/state/HISTORIA.md` (la ultima linea `- Tag: ` de sus registros de
-     cierre) apunta al merge sobre el que esta `main`: `git rev-parse "stable/<tag>^{commit}"` igual
-     a `git rev-parse main^1` (`main` es el commit de estado sobre el merge), y esta en origin
-     (`git ls-remote --tags origin stable/<tag>` no sale vacio);
+   - el ultimo tag sale del `PROJECT_STATE.md` de `main`: es el que nombran «Stable Main State»
+     (el que va tras «tag»; tras «sobre» va el anterior) y «Last Stable Commit» (al final, tras
+     «tag»); `state check` contrasta con git el sha con que empieza «Last Stable Commit», no el
+     nombre del tag. `docs/state/HISTORIA.md` lo cruza: el primer `stable/` del tramo del ultimo
+     encabezado `# Registro de cierre · ` es ese mismo tag, lleve su vineta la etiqueta que lleve
+     (los cierres la han escrito de tres formas distintas, asi que no se busca por la etiqueta).
+     Asi se hizo al abrir `trabajo/textos-de-infraestructura` (D1 de su encargo):
+     `git show main:PROJECT_STATE.md | grep -A1 -e "^## Stable Main State" -e "^## Last Stable Commit"`;
+     `git show main:docs/state/HISTORIA.md | grep -n "^# Registro de cierre · " | tail -1`, que da
+     la linea `<N>` del ultimo encabezado; y
+     `git show main:docs/state/HISTORIA.md | tail -n +<N> | grep -m1 -o "stable/[A-Za-z0-9._-]*"`.
+     Si no nombran el mismo tag, se para;
+   - ese tag apunta al merge sobre el que esta `main`: `git rev-parse "stable/<tag>^{commit}"` igual
+     a `git rev-parse main^1` (`main` es el commit de estado sobre el merge, y
+     `git rev-parse --short main^1` es el sha con que empieza «Last Stable Commit»), y esta en
+     origin (`git ls-remote --tags origin stable/<tag>` no sale vacio);
    - la CI de `main` sobre su HEAD (el commit de estado, no el merge: `RITUAL.md`, «La CI que
      cuenta es la del `docs(state)`, que es `HEAD`») en `completed` / `success`, por la API de check-runs
      con el sha de 40 caracteres escrito tal cual (las ordenes de cierre del consultor,

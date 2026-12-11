@@ -1,6 +1,6 @@
 ---
 name: cerrar-rama
-description: Cierra en main una rama de trabajo de Bot v3 siguiendo docs/runbooks/RITUAL.md (contrato fuera junto con el registro del cierre en HISTORIA, la fila de ERRORES-RECURRENTES y lo que la orden mande de la deuda de docs/state/DEUDA.md, CI de Linux si toca la plataforma, merge, tag, PROJECT_STATE, make check sellado, commit de estado, push atomico, CI en verde y borrado de la rama local y de su fix/<rama> remota). Solo con una orden de cierre explicita de Aleks.
+description: Cierra en main una rama de trabajo de Bot v3 siguiendo docs/runbooks/RITUAL.md (contrato fuera junto con el registro del cierre en HISTORIA, la fila de ERRORES-RECURRENTES y lo que la orden mande de la deuda de docs/state/DEUDA.md, la CI de fix/ ACEPTADA del ultimo commit de la rama, merge, tag, PROJECT_STATE, make check sellado, commit de estado, push atomico, CI en verde y borrado de la rama local y de su fix/<rama> remota). Solo con una orden de cierre explicita de Aleks.
 disable-model-invocation: true
 argument-hint: "<rama> <tag stable/...> [\"mensaje del merge\"]"
 ---
@@ -35,8 +35,8 @@ Si esta skill y el runbook discrepan, gana el runbook y se dice en el informe.
 | Tag `stable/<...>` | el argumento o la orden | se propone siguiendo el ultimo `git tag -l "stable/*" --sort=-creatordate` y se CONFIRMA antes del merge |
 | Mensaje del merge, una linea | el argumento o el informe de la rama | se propone y se confirma |
 | La orden de cierre, TAL CUAL | la conversacion, de Aleks | sin ella no se cierra |
-| Numero de commits esperado | `git log --oneline main..<rama>` ANTES de empezar el recorrido (cuenta ya los del PASO 1 de la orden, si lo trajo), mas el de la fila de HOLDOUT del dia si hizo falta y el del contrato (paso 3) | — |
-| Si la rama se empujo como `fix/<x>` | el informe de la rama, o `git ls-remote --heads origin fix/<x>` | — |
+| Numero de commits esperado | `git log --oneline main..<rama>` ANTES de empezar el recorrido (cuenta ya los del PASO 1 de la orden, que la orden trae siempre), mas el de la fila de HOLDOUT del dia si hizo falta y el del contrato (paso 3) | — |
+| La rama `fix/<x>` y su run (toda rama `trabajo/*` se empuja asi) | el informe de la rama, o `git ls-remote --heads origin fix/<x>` y `gh run list --branch fix/<x>` | se empuja y se espera (paso 2) |
 | Commits de la rama y runs de su CI, para el registro de HISTORIA | `git log --oneline main..<rama>`; `gh run list --branch fix/<x>` y el §de la CI del informe | — |
 | Hallazgos del revisor, para ERRORES-RECURRENTES | el informe de la rama (el revisor pegado) | — |
 | Hallazgos del CONSULTOR, para ERRORES-RECURRENTES | la orden de cierre | **se preguntan ANTES del commit del contrato**: no se deducen ni se dejan en «se apunta al cerrar» |
@@ -44,7 +44,8 @@ Si esta skill y el runbook discrepan, gana el runbook y se dice en el informe.
 ## Limites
 
 - Ningun `--no-verify`, ningun `push --force`, ningun `git add -A` en `main`, ningun `revert`: lo
-  bloquean la guardia y `.claude/settings.json`. **Una guardia no se rodea.**
+  bloquean la guardia y `.claude/settings.json`. **Una guardia no se rodea**: ante una negativa de
+  la guardia o del clasificador, la regla de `CLAUDE.md` con ese nombre.
 - En `main`, tras el tag, el commit de estado toca SOLO `PROJECT_STATE.md` (`state check`,
   regla 5): tampoco `docs/state/DEUDA.md`, que se edita en la rama (paso 3). Un arreglo de codigo tras una CI roja es OTRO cierre, con su orden propia
   (`RITUAL.md`, «Si la CI sale roja»).
@@ -63,7 +64,9 @@ si la orden lo manda, `docs/state/DEUDA.md` (paso 3). Nada mas.
 
 ## El recorrido
 
-**Antes, el PASO 1 de la orden, si lo trae** (`RITUAL.md`, «La orden de cierre, como llega»): uno o
+**Antes, el PASO 1 de la orden, que la orden trae SIEMPRE** (`RITUAL.md`, «La orden de cierre,
+como llega»; D6 de `trabajo/textos-de-infraestructura`). Si una orden llega sin PASO 1, no se
+empieza el cierre: se le dice a Aleks, que lo lleva al consultor. El PASO 1 son uno o
 mas commits de la rama, sellados, ANTES del `/cerrar-rama`, que copian la orden TAL CUAL al final
 del encargo y en el informe y hacen en la rama lo que la orden mande (uno puede ir adelantado,
 pedido por un añadido del consultor antes de la orden: F40h, en `RITUAL.md`). Con el contrato todavia en la
@@ -73,11 +76,14 @@ propia si declaran una exposicion nueva aunque ya haya otra ese dia (`RITUAL.md`
 es el PASO 2.
 
 1. **Puerta de entrada**: rama correcta, `git status --short` vacio, informe de la rama con su
-   estado y el informe del revisor pegado, y, si la orden trajo PASO 1, la orden copiada tal cual
-   al final del encargo y en el informe (la copia el PASO 1).
-2. `RITUAL.md`, «Antes del merge: la CI de Linux, si la rama toca la plataforma». Si toca hooks,
-   rutas, el sistema de archivos o scripts que dependan de la plataforma y la CI de `fix/<rama>`
-   no esta ya en verde, se empuja y se espera ANTES de seguir.
+   estado y el informe del revisor pegado, y la orden copiada tal cual al final del encargo y en el
+   informe (la copia el PASO 1).
+2. `RITUAL.md`, «Antes del merge: la CI de Linux»: el ultimo commit de la rama anterior a la orden
+   tiene que tener la CI de fix/ ACEPTADA (la definicion, con ese nombre, en ese apartado: sus
+   unicos fallos, contados en el log, los que causa el nombre `fix/`). Si no la tiene, se empuja y
+   se espera ANTES de seguir. Los commits del cierre (los del PASO 1, el de la fila del dia y el
+   `chore(cierre)`) no piden otro run, salvo que la orden lo pida porque su PASO 1 toca algo que
+   se ejecuta.
 3. `RITUAL.md`, «Antes del merge: la fila de HOLDOUT del dia»: si la rama no tiene ya la fila de
    `docs/validation/HOLDOUT-EXPOSICIONES.md` del dia del cierre, va antes, en su propio commit
    sellado (`docs(<rama>): la fila de HOLDOUT del <dia>, antes de los make check del cierre`),
@@ -136,11 +142,8 @@ dice, se pregunta a Aleks.
 `main` con el merge, el tag y el commit de estado en `origin`, la CI en verde y la rama borrada; y,
 dentro del merge, el registro del cierre en `docs/state/HISTORIA.md`, la fila de la rama en
 `docs/runbooks/ERRORES-RECURRENTES.md` y, si la orden los cambia, `docs/plan/HOJA-DE-RUTA.md` y
-`docs/state/DEUDA.md`. Se termina diciendo, en el mensaje final: el sha final de `main`, el tag, el
-run de la CI de `main` y su `conclusion`; las ramas que quedan en local y en `origin`
-(`git branch --list` y `git ls-remote --heads origin`); el tamaño de `PROJECT_STATE.md`
-(`wc -c`); el numero de viñetas de `docs/state/DEUDA.md` (`grep -c '^- '`); y lo demas que pida la
-orden (`RITUAL.md`, el parrafo del mensaje final).
+`docs/state/DEUDA.md`. Se termina con el mensaje final que dice `RITUAL.md`, «El mensaje final del
+cierre» (la lista entera esta alli, y solo alli).
 
 ## Verificacion
 

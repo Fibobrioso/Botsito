@@ -950,6 +950,14 @@ porta código de Python se prueba contra los mismos casos que sus tests.
 - **Hecho cuando:** RITUAL, cerrar-rama y entregar-rama dicen lo mismo del PASO 1, las cuentas y el mensaje final; una fase 0 que no para no dispara el hook; la deuda de las filas de HOLDOUT sale de DEUDA.md.
 - **Estado:** HECHA (`trabajo/cierre-escrito`, `stable/F40k-cierre-escrito`; CIERRE-ESCRITO.md).
 
+### G.12 · Los textos de trabajo, una sola cosa
+- **Refs:** —
+- **Qué es:** los textos con los que trabaja cada sesión dicen una sola cosa y lo que de verdad se hace: abrir-rama saca el último tag de PROJECT_STATE.md; el revisor mira HOLDOUT-EXPOSICIONES solo por su punto 3; la regla ante una negativa vive entera en CLAUDE.md; docs/runbooks/LECTURA.md fija lo que no se abre; toda rama trabajo/* pide la CI de fix/ ACEPTADA, definida en RITUAL; la orden de cierre trae siempre PASO 1; el mensaje final del cierre tiene sección propia (encargo de trabajo/textos-de-infraestructura, D1 a D12).
+- **Depende de:** nada.
+- **Quién:** la sesión, con el encargo del consultor.
+- **Hecho cuando:** RITUAL, cerrar-rama, entregar-rama, CONTRATO-DE-RAMA.md, DECISIONES-DE-PROCESO.md y CLAUDE.md dicen lo mismo de la CI de fix/, el PASO 1, el mensaje final y la negativa; test_skills.py vigila las citas de RITUAL; salen de DEUDA.md las deudas de los puntos 3 y 7 del revisor y del mensaje final.
+- **Estado:** HECHA (`trabajo/textos-de-infraestructura`, `stable/F40n-textos-de-infraestructura`; TEXTOS-DE-INFRAESTRUCTURA.md).
+
 ## Carril: material reservado que no se toca
 
 - Febrero de 2026 (heredado 6): no se toca ni se descarga.

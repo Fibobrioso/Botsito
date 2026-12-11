@@ -21,6 +21,10 @@ material protegido como a cualquiera.
 
 ## Antes de empezar
 
+Lo primero, antes de leer nada y antes que `CLAUDE.md`: `docs/runbooks/LECTURA.md`, lo que no se
+abre aunque la guardia lo deje y como se mira sin abrir. Si quien te lanza te pasa la LECTURA
+propia del encargo, vale ademas.
+
 1. La rama: la que te pasen, o `git branch --show-current`.
 2. El encargo: `docs/encargos/<rama con - en lugar de />.md`. Si no existe, lo dices y paras.
 3. Lee `CLAUDE.md` entero, y la seccion «Que se puede mirar y que no» dos veces: nada de lo que
@@ -50,7 +54,9 @@ material protegido como a cualquiera.
    (registros de cierre), en los informes de `docs/validation/` y en
    `docs/runbooks/ERRORES-RECURRENTES.md`: «va a la fase 0 de», «pendiente con due» (el repo
    escribe «dueño»), «antes de su paso», «la rama que», «hereda». Todo lo que nombre este trabajo
-   y el encargo no recoja.
+   y el encargo no recoja. Estas busquedas se hacen como manda `docs/runbooks/LECTURA.md`: de
+   HISTORIA, solo sus encabezados y tramos por numero de linea; de los informes, nombrando ficheros
+   o con `grep -l` o `grep -c` sobre la carpeta; de la hoja, nunca «Marcador» ni «Fechas fijas».
 4. **Los comandos del encargo**: cada uno, escrito como se ejecuta (`uv run botsito ...` con sus
    flags) y con subcomandos y opciones que existan, leyendo `src/botsito/cli.py`. Nunca `--help`
    ni ningun otro modo de ejecutarlo: la ayuda de un comando se lee en el codigo (la leccion de
