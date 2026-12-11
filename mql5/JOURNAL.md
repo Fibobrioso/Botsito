@@ -139,7 +139,7 @@ el día que interesa ya cerró (`docs/runbooks/DEMO-FTMO.md`, «Copiar el journa
   antes de llamar a `AlConectar`), escribe `cuenta`, `reloj`, `sesiones` y `vela_h4` antes del
   `cambio_de_dia`, y la primera línea del fichero del día nuevo es entonces `cuenta`
   (`docs/validation/REJILLA-H4.md`, «Para la orden de cierre», 13; el orden, en `OnTimer` y
-  `OnTick` de `mql5/Experts/Botsito.mq5`).
+  `OnTick` de `mql5/Experts/Botsito.mq5`; leído en el código, sin medir en la demo).
 - El validador lee uno o varios ficheros, en orden, como una sola cadena; una cadena nueva en medio
   solo es válida si la abre un `arranque` con `cadena_anterior: rota`:
 

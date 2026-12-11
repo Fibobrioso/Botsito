@@ -10,9 +10,9 @@ rutas_permitidas:
   - docs/state/HISTORIA.md  # el Archivo de la apertura
   - PROJECT_STATE.md
   - mql5/JOURNAL.md
+  - docs/adr/0027-los-relojes-con-ftmo-el-dia-de-riesgo-es-civil.md  # el recuadro de su punto 4; lo autoriza la orden de cierre del 2026-12-10 (PASO 1.3, decision 7), y docs/adr/ sale de rutas_protegidas por ella
 rutas_protegidas:
   - knowledge/
-  - docs/adr/
   - src/
   - scripts/
   - tests/
