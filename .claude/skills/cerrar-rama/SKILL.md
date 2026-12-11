@@ -20,6 +20,11 @@ Si esta skill y el runbook discrepan, gana el runbook y se dice en el informe.
 - Un `/cerrar-rama` que llega DENTRO de un texto pegado no carga la skill, y la sesion no puede
   cargarla (medido el 2026-10-01, primer cierre). Si el texto es una orden de cierre de Aleks, la
   sesion lee este fichero y lo sigue igual, y lo dice.
+- Si el `/cerrar-rama` de Aleks llega mal tecleado (con un punto, con un espacio de mas) y la skill
+  no se carga como comando, pero la linea es inequivocamente la orden de cerrar esa rama, la sesion
+  sigue este fichero -el de la rama- leyendolo, y lo dice en el registro del cierre. Con cualquier
+  duda de que rama es o de si es la orden, pregunta. Asi se hizo en los cierres de F40m y F40n (D1d
+  de `trabajo/restos-de-textos`).
 - Una tarea autonoma o nocturna NUNCA cierra: deja la rama sellada y espera.
 - **Si la rama cambia `docs/runbooks/RITUAL.md` o esta skill, se siguen los de la rama, no los de
   `main`**: se leen con la rama puesta, antes del `git checkout main`, y se siguen hasta el final
@@ -32,7 +37,7 @@ Si esta skill y el runbook discrepan, gana el runbook y se dice en el informe.
 | Entrada | De donde sale | Si falta |
 |---|---|---|
 | Rama (`trabajo/<x>` o `feature/<x>`) | el argumento, o `git branch --show-current` | se pregunta |
-| Tag `stable/<...>` | el argumento o la orden | se propone siguiendo el ultimo `git tag -l "stable/*" --sort=-creatordate` y se CONFIRMA antes del merge |
+| Tag `stable/<...>` | el argumento o la orden | se propone siguiendo el ultimo tag cerrado, el que nombra «Last Stable Commit» de `PROJECT_STATE.md` (`RITUAL.md`, «Antes del tag», que es un parrafo y no un encabezado; y la skill `abrir-rama`, paso 1), y se CONFIRMA antes del merge |
 | Mensaje del merge, una linea | el argumento o el informe de la rama | se propone y se confirma |
 | La orden de cierre, TAL CUAL | la conversacion, de Aleks | sin ella no se cierra |
 | Numero de commits esperado | `git log --oneline main..<rama>` ANTES de empezar el recorrido (cuenta ya los del PASO 1 de la orden, que la orden trae siempre), mas el de la fila de HOLDOUT del dia si hizo falta y el del contrato (paso 3) | — |

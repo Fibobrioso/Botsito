@@ -45,7 +45,9 @@ solo el orden y las puertas. La fila de la rama en
   comando exacto para Aleks, que lo lanza con «!» como dice esa letra.
 - **Si la rama cambia el `Makefile`** (un caso particular de esa letra d): la guardia de Claude
   Code no deja ejecutar ningun `make` (sus recetas son codigo sin revisar: medido en
-  `trabajo/entorno-code`): ese `make check` lo lanza Aleks con «!», y se dice en el informe.
+  `trabajo/entorno-code`): ese `make check` lo lanza Aleks con «!», y se dice en el informe. Antes
+  de que lo lance, el consultor ve el diff del `Makefile`, como manda esa letra d) para un guion
+  nuevo o cambiado en la rama (D2 de `trabajo/restos-de-textos`).
 - El codigo de `main` se prueba en un clon `--detach` (skill `comparar-con-main`), nunca con un
   checkout en el repo real.
 
@@ -116,7 +118,8 @@ de GitHub con el sha escrito tal cual), Read, Edit para el informe, y el subagen
    citable, que se retira diciendo cuantas retiradas. Cada hallazgo **bloquea** o **importa** se
    arregla o se contesta en «Lo que se hizo con los hallazgos del revisor», uno por uno; si se
    arreglo algo, se vuelve al paso 6 y al 7.
-9. **Ultimo commit sellado** y el ultimo push a `fix/<x>`, con la CI de fix/ ACEPTADA de ese commit.
+9. **Ultimo commit sellado** y el ultimo push a `fix/<x>`, con la CI de fix/ ACEPTADA de ese commit,
+   que va en el mensaje final y no en el informe (abajo).
 10. **Frase final** del informe y del mensaje: «Rama lista para revisión, NO cerrada.»
 
 ## El mensaje final a Aleks
@@ -124,7 +127,10 @@ de GitHub con el sha escrito tal cual), Read, Edit para el informe, y el subagen
 Cabe en una pantalla, en este orden:
 - commits de la rama (sha corto y de que tratan);
 - runs de la CI de `fix/<x>` (numero, commit, fallos contados en el log, y si es la CI de fix/
-  ACEPTADA), y los cancelados o relanzados;
+  ACEPTADA), y los cancelados o relanzados. El del ultimo commit, el de la entrega, va solo aqui:
+  el informe no puede llevarlo, porque va dentro de ese commit; el PASO 1 de la orden de cierre lo
+  comprueba y lo anade al informe (`RITUAL.md`, «La orden de cierre, como llega»; D5 de
+  `trabajo/restos-de-textos`);
 - el encargo: N requisitos, cuantos hechos, y las desviaciones declaradas en una linea cada una;
 - el revisor: cuantos bloquea / importa / menor, y que se hizo;
 - lo que pide decidir al consultor, si algo;

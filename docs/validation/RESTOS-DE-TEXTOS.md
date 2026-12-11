@@ -240,6 +240,103 @@ ha habido ninguna exposición. Las decisiones que toma la sesión para seguir:
    no como encabezado (auditor, 27). La cita de cerrar-rama (D1a) va con esa forma y nombra el
    párrafo como párrafo.
 
+## 3. F1: lo hecho (D1 a D7)
+
+Un commit (su sha, en §6). Todo con Edit; ningún guion escribió en el repo. Cada fichero, en su
+ortografía: sin tildes en las skills, el agente, `CLAUDE.md`, `AMBIGUEDADES.md`, el README y
+ERRORES-RECURRENTES; con tildes en RITUAL y LECTURA.
+
+- **D7, primero** (§4): `tests/unit/test_skills.py`, `textos_que_citan_ritual` recorre además
+  `docs/runbooks/ERRORES-RECURRENTES.md`, `docs/runbooks/LECTURA.md` y
+  `docs/runbooks/DECISIONES-DE-PROCESO.md`; visto en rojo sin commitear; después,
+  `ERRORES-RECURRENTES.md:30`, solo la celda «Que hacer»: la cita pasa a «Antes del merge: la CI de
+  Linux» y «la CI de Linux en verde» a «la CI de fix/ ACEPTADA».
+- **D1a**: `cerrar-rama/SKILL.md:40`, el tag se propone desde el último tag cerrado, el de «Last
+  Stable Commit» (`RITUAL.md`, «Antes del tag», nombrado como párrafo; y `abrir-rama`, paso 1).
+- **D1b**: RITUAL, en la puerta del `chore(cierre)` (tras la 282) y donde se lee el log del commit
+  de estado (tras «PICO DE MEMORIA»): sin `contrato.yaml` sale un test saltado más,
+  `test_el_contrato_de_la_rama_actual_si_lo_hay_es_valido` de `tests/unit/test_contrato_rama.py`, y
+  es lo esperado. Sin recuento.
+- **D1c**: RITUAL, tras la puerta del bloque del commit de estado: el mensaje es el literal del
+  bloque y va sin la línea de coautoría; no es un olvido (6db8914f frente a fc7a2625 y df210502).
+- **D1d**: `cerrar-rama/SKILL.md:23-27`, el `/cerrar-rama` mal tecleado: si la línea es
+  inequívocamente la orden, se sigue el fichero de la rama leyéndolo y se dice en el registro; con
+  duda, se pregunta.
+- **D2a y D2b**: `CLAUDE.md`, letra a) (quién rodea: la sesión o un subagente suyo; que Aleks lance
+  con «!» un comando legítimo no es rodear, es la letra d) y letra e) (las negativas posteriores al
+  `chore(cierre)`, al mensaje final, `RITUAL.md`, «El mensaje final del cierre»).
+  `entregar-rama/SKILL.md:46-50`: antes de que Aleks lance el `make check` de una rama que cambia el
+  `Makefile`, el consultor ve su diff.
+- **D3**: RITUAL, en el registro del cierre (224-226: nombra su tag antes que ningún otro `stable/`)
+  y donde se editan las cabeceras de `PROJECT_STATE.md` (353-358: «Stable Main State», el tag nuevo
+  tras «tag» y el anterior tras «sobre»; «Last Stable Commit» acaba en «· tag stable/<tag>»).
+- **D4a**: `LECTURA.md:26-31` remite a la deuda de `DEUDA.md` que nombra el fichero (la de la
+  pregunta de A-56), sin decir qué lleva, y dice que una rama de ambigüedades o de activación lo abre
+  solo si su encargo levanta el veto nombrándolo. Ganan su línea: `CLAUDE.md:238-240` («Ambiguedades»),
+  `AMBIGUEDADES.md:6-9` y `activar-sesion/SKILL.md:32-35`.
+- **D4b**: `auditor-encargo.md:47-51` (punto 2), `fase-cero/SKILL.md:84-88` (paso 5) y
+  `CLAUDE.md:216-223`: si el ADR está en la lista de LECTURA y el encargo no levanta el veto, no se
+  abre: «sin contrastar: ADR vetado por LECTURA.md», y decide el consultor. `LECTURA.md:50-55`
+  («Quién manda») dice lo mismo, en vez de «se pregunta antes de abrirlo» (decisión de la sesión 2).
+- **D4c**: `auditor-encargo.md:73-74` (punto 5): si no puede saberse sin leer «Marcador», lo dice
+  así, sin leerlo.
+- **D5**: RITUAL, «La orden de cierre, como llega» (una viñeta nueva) y `entregar-rama`, «El mensaje
+  final a Aleks» y su paso 9: el run de fix/ del commit de la entrega va en el mensaje final, y el
+  PASO 1 de la orden lo comprueba y lo añade al informe.
+- **D6**: `docs/runbooks/README.md`, la línea 2 (ya no «Vacio hasta F33»: dice lo que la carpeta
+  tiene hoy y que F33 todavía no tiene runbook) y dos entradas al final, `ACTIVAR-A35-A44.md` y
+  `LAMINAS.md`, sacadas de su encabezado (la primera, también de su NOTA).
+
+Lo que no cambió, medido:
+- Los 18 bloques de código de RITUAL, idénticos a los de `main`: un guion de la carpeta de trabajo
+  extrae los bloques ```` ``` ```` de `git show main:docs/runbooks/RITUAL.md` y del fichero de la
+  rama y los compara: «bloques main: 18 rama: 18», «identicos: True».
+- Las citas de RITUAL que mira el test, con los textos nuevos: 23, y «problemas: []» (las nuevas:
+  `cerrar-rama:40` «Antes del tag», que el test resuelve como frase del cuerpo; `entregar-rama:132`
+  «La orden de cierre, como llega»; `CLAUDE.md:364` «El mensaje final del cierre»; y las dos de
+  ERRORES-RECURRENTES).
+- `uv run pytest tests/unit/test_skills.py tests/unit/test_revisor.py tests/unit/test_push_atomico.py tests/unit/test_hooks_utf8.py tests/unit/test_estado_sesion.py tests/unit/test_contrato_rama.py -q`:
+  todo en verde (130 tests). Ningún test se borra ni se relaja; el recuento de funciones de test no
+  cambia (la rama no añade ninguna).
+
+## 4. El test de D7, en rojo
+
+Con la lista de `textos_que_citan_ritual` ampliada y `ERRORES-RECURRENTES.md:30` todavía sin tocar,
+sin commitear, a las 17:30:30 (`date`):
+
+```
+uv run pytest tests/unit/test_skills.py -q -k test_las_citas_de_ritual_existen
+F
+>       assert problemas_de_las_citas_de_ritual(RAIZ) == []
+E       AssertionError: assert ['docs/runboo... que no esta'] == []
+E         Left contains one more item: 'docs/runbooks/ERRORES-RECURRENTES.md:30: cita «Antes del merge: la CI de Linux, si la rama toca la plataforma» de RITUAL.md, que no esta'
+FAILED tests/unit/test_skills.py::test_las_citas_de_ritual_existen - Assertio...
+```
+
+(En la consola, las comillas angulares salieron como `�`, por la página de códigos de Windows.) Con
+la celda corregida, el mismo comando da `.`.
+
+## 5. La tabla de coherencia
+
+Lo que dicen los ocho textos, pasaje por pasaje, del último tag, de una negativa de la guardia y de
+un ADR vetado (líneas de la rama tras F1). «—»: el texto no habla de eso.
+
+| Texto | El último tag | Una negativa de la guardia | Un ADR vetado por LECTURA.md |
+|---|---|---|---|
+| `RITUAL.md` | 340: el último cerrado es el de «Last Stable Commit»; 224-226: el registro del cierre nombra su tag antes que ningún otro `stable/`; 353-358: las formas de «Stable Main State» y «Last Stable Commit». (74-78, la ventana A, habla del último tag de git antes del tag nuevo: es el mismo) | 486: remite a `CLAUDE.md`, letra d), el comando exacto a Aleks; 518-520: las posteriores al `chore(cierre)`, al mensaje final | — |
+| `cerrar-rama` | 40: se propone desde el último cerrado, el de «Last Stable Commit» (RITUAL, «Antes del tag»; `abrir-rama`, paso 1) | 52-53: la regla de `CLAUDE.md` con ese nombre | — |
+| `entregar-rama` | — | 42-45: la regla de `CLAUDE.md`, letra d); 46-50: el `Makefile`, por la letra d), con el consultor antes; 80-83: la sección «Negativas de la guardia», con hora, comando, lo dicho y lo hecho | — |
+| `abrir-rama` | 49-59: sale de «Stable Main State» (tras «tag») y «Last Stable Commit» (al final), cruzado con el primer `stable/` del último registro de HISTORIA | — | — |
+| `LECTURA.md` | — | — | 50-55: el encargo dice qué sección; si no, no se abre, «sin contrastar: ADR vetado por LECTURA.md», decide el consultor |
+| `auditor-encargo` | — | — | 47-51: lo mismo, salvo que el encargo levante el veto nombrándolo |
+| `fase-cero` | — | 45-46: la regla de `CLAUDE.md`, entera | 84-88: lo mismo que LECTURA |
+| `CLAUDE.md` | — | 342-366: la regla entera, a) con quién rodea y e) con la excepción del `chore(cierre)` | 216-223: lo mismo que LECTURA |
+
+Dicen lo mismo. Las tres formas de nombrar el último tag (RITUAL 340, cerrar-rama 40, abrir-rama
+49-59) leen «Last Stable Commit»; RITUAL fija además los formatos que abrir-rama cruza. Las seis
+menciones de una negativa remiten a la regla de `CLAUDE.md` o dicen lo que dice una de sus letras.
+Las cuatro de un ADR vetado dicen la misma cosa con las mismas palabras entre comillas.
+
 ## Negativas de la guardia
 
 | Hora (`date`) | Comando | Lo que dijo la guardia | Lo que se hizo |

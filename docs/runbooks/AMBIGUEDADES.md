@@ -3,6 +3,11 @@
 Lo que hace falta SOLO cuando una tarea toca `knowledge/spec/ambiguedades.yaml`. Mudado TAL CUAL
 desde `CLAUDE.md` el 2026-10-01, en `trabajo/dieta-y-skills`; alli queda una linea que apunta aqui.
 
+`knowledge/spec/ambiguedades.yaml` esta en la lista de `docs/runbooks/LECTURA.md`, por la deuda
+abierta de `docs/state/DEUDA.md` que nombra ese fichero: una rama de ambiguedades o de activacion
+de una sesion lo abre solo si su encargo levanta ese veto nombrandolo (`LECTURA.md`, «Quién
+manda»). Lo de abajo vale para esa rama (D4a de `trabajo/restos-de-textos`).
+
 > **CORRECCION (2026-10-01, `trabajo/dieta-y-skills`).** Desde hoy la tabla «Known Ambiguities» de
 > `PROJECT_STATE.md` lleva solo las ABIERTAS, con su titulo, clase, bloqueante y «resuelve en», y
 > `tests/unit/test_kit.py` (`test_project_state_refleja_las_ambiguedades_abiertas`) exige que sean
