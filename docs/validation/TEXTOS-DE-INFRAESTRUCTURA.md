@@ -728,6 +728,13 @@ clasificador no lo negó.
 - Tras F3, el commit de la entrega (este informe terminado y los arreglos del revisor) es el último
   de la rama: su run de `fix/` se empuja y se espera, y lo dice el mensaje final a Aleks, porque
   este informe no puede llevar el run de su propio commit (revisor, b4).
+- **Run 48735226589** (añadida en el PASO 1 de la orden de cierre), `fix/textos-de-infraestructura`,
+  headSha `e35f1ebc0b73be611333f240467158f5e915287c` (el commit de la entrega), `attempt` 1:
+  `completed` / `failure`. El único paso en rojo, «Run make check» (ffmpeg, en verde). En
+  `gh run view 48735226589 --log-failed`, una sola línea `FAILED` (`grep -c`: 1),
+  `FAILED tests/unit/test_cli.py::test_state_check_ok_on_real_repo - AssertionError: assert 1 == 0`,
+  y `1 failed, 4180 passed, 103 skipped in 452.71s (0:07:32)` y `make: *** [Makefile:51: test] Error 1`:
+  **la CI de fix/ ACEPTADA** de `e35f1ebc`. Medido el 2026-12-11 tras recibir la orden.
 
 ## 16. El informe del revisor
 
@@ -945,12 +952,89 @@ Desviaciones (punto 5): la 8, la 9 y la 10 dicen qué pasó y por qué. La 10 qu
 ### Comandos ejecutados
 (33 comandos: de la lectura de `docs/runbooks/LECTURA.md` y `git diff HEAD` de los seis ficheros a los `grep -n` de «Negativas de la guardia» y «no se rodea»; entre ellos, el `diff` de los bloques de RITUAL contra `main` y HEAD, el pytest de `test_skills.py`, `test_revisor.py` y `test_push_atomico.py`, `gh run view 48730345816`, `git diff HEAD --check`, `git ls-files --eol` y `uv run python scripts/contrato_rama.py`; la lista entera, en la transcripción de la sesión.)
 
+## Revisión del consultor y orden de cierre (2026-12-11)
+
+Dada por Aleks, recibida a las 10:00:31 de Lima (`date`). Copiada tal cual, como cita; la misma
+copia está al final del encargo.
+
+> Modelo: Opus 5.5 · Esfuerzo: medio
+>
+> ORDEN DE CIERRE de Aleks para trabajo/textos-de-infraestructura, tras la revisión del consultor (2026-12-11; la hora de recepción la pones tú con date), pasada por su auditor independiente. Tag: stable/F40n-textos-de-infraestructura. Esta orden NO cierra por sí sola: haces el PASO 1, me lo dices, y el cierre empieza cuando Aleks escriba /cerrar-rama solo en una línea.
+>
+> VEREDICTO DEL CONSULTOR
+> Revisado e35f1ebc en fix/textos-de-infraestructura contra main 00c493e5, en el clon del consultor y por su auditor. La rama toca solo rutas de su contrato: cuatro skills, los dos agentes, CLAUDE.md, RITUAL.md, LECTURA.md (nuevo), CONTRATO-DE-RAMA.md, DECISIONES-DE-PROCESO.md (una entrada nueva), los README de docs/runbooks, docs/state y docs/adr, DEUDA.md, los dos tests, el encargo, el informe, las filas del día, el Archivo 108, PROJECT_STATE.md y contrato.yaml. Ningún hook, ni settings.json, ni el Makefile, ni .github/, ni src/, scripts/, knowledge/, mql5/ ni ningún ADR. Los 18 bloques de código de RITUAL.md son idénticos a los de main (comparados por el consultor). Leídos los textos nuevos enteros: dicen lo que pedían D1 a D12. La rama se cierra.
+>
+> ANTES DE EMPEZAR (si algo no cuadra, te detienes y me lo dices)
+> - La rama puesta es trabajo/textos-de-infraestructura, y de ella lees docs/runbooks/RITUAL.md, docs/runbooks/LECTURA.md y la skill cerrar-rama: es el primer cierre que usa los textos que esta rama escribió.
+> - git status --short vacío; HEAD empieza por e35f1ebc; git rev-parse main origin/main da 00c493e5 las dos veces; git log --oneline main..HEAD da 6 commits.
+> - El tag stable/F40n-textos-de-infraestructura no existe ni en local ni en origin.
+> - La fila de HOLDOUT del día: si la rama ya tiene la del día en que hagas el PASO 1, no escribes otra; si no, entra en el propio PASO 1. Y si el chore(cierre) cae en un día distinto del PASO 1, la suya va antes, en su commit propio, como manda RITUAL.
+> - Vale docs/runbooks/LECTURA.md de la rama para todo el cierre, y la LECTURA del encargo. De docs/plan/HOJA-DE-RUTA.md, solo el «Carril: guardias y deuda».
+> - Al copiar esta orden al informe, ninguna cabecera (línea que empiece por #) puede llevar la palabra de la parada en mayúsculas. Usa solo las cabeceras que te doy abajo.
+>
+> PASO 1 · Commit previo en la rama, sellado
+> 1. Copia esta orden TAL CUAL al final de docs/encargos/trabajo-textos-de-infraestructura.md, bajo «## Orden de cierre (2026-12-11)», y TAL CUAL en docs/validation/TEXTOS-DE-INFRAESTRUCTURA.md, antes de «## Estado», bajo «## Revisión del consultor y orden de cierre (2026-12-11)». En las copias, el cuerpo de la orden va como cita (líneas con «> »), sin cabeceras dentro. Hazlo con Edit: ningún guion que escriba en el repo.
+> 2. Comprueba con gh el run 48735226589: que es sobre e35f1ebc y que es la CI de fix/ ACEPTADA como la define el RITUAL de la rama (un solo FAILED, tests/unit/test_cli.py::test_state_check_ok_on_real_repo, contado en el log de fallos). Si falla otro, te detienes. En el informe, «15. La CI» gana una viñeta con ese run y lo que mediste, marcada «(añadida en el PASO 1 de la orden de cierre)».
+> 3. En el informe, «## Estado» conserva lo que dice y gana una frase: «Revisada por el consultor; orden de cierre recibida el 2026-12-11.»
+> 4. En docs/state/README.md, la frase que empieza por «HISTORIA lo usa dos veces:» y acaba en «da dos encabezados).» deja de llevar la cuenta, que este cierre dejaría vieja (decisión 6a). Pasa a decir, y nada más: «Los cierres que la han usado se listan con `grep -n "^# Technical Debt REESCRITA" docs/state/HISTORIA.md`.» El resto del párrafo no cambia.
+> 5. git add de los tres ficheros (el encargo, el informe y docs/state/README.md; y HOLDOUT-EXPOSICIONES.md si hizo falta la fila) → make check > make-check.log 2>&1 → lee el log → commit: docs(textos-de-infraestructura): la revisión del consultor y la orden de cierre.
+> 6. No hay otro push a fix/: lo dice ya el RITUAL de la rama («Antes del merge: la CI de Linux», la puerta), porque este PASO 1 no toca nada que se ejecute.
+> 7. Dime «PASO 1 terminado», el sha, el recuento de make check y el run comprobado. Y espera.
+>
+> HALLAZGOS DEL CONSULTOR (van al registro y a la fila de ERRORES-RECURRENTES)
+> C1 · importa · error del consultor en el encargo; lo vio el auditor-encargo (afirmación 31). D4 decía que tests/unit/test_push_atomico.py impide cualquier git push en un bloque de cualquier runbook; solo lo exige a RITUAL.md, y a los demás les niega el push de main o de un tag sin --atomic. Venía de adoptar una frase del auditor del consultor sin leer la segunda función del test. Es la misma lección de C1 de trabajo/lectura-rejilla-h4, repetida a la rama siguiente: lo que trae un auditor se relee en la fuente antes de copiarlo a un encargo. No llegó a ningún texto: la sesión no lo escribió.
+> C2 · menor · error del consultor en el encargo; lo vio el auditor-encargo (36). D4 prohibía en LECTURA.md toda fecha de un día de mercado y D4f mandaba escribir una. La sesión lo resolvió nombrando la rama en vez de la fecha (desviación 1).
+> C3 · menor · error del consultor en la 0.0 (afirmación 21): la frase de la cabecera de DECISIONES-DE-PROCESO.md está en las líneas 10-11, no 9-10.
+> C4 · importa · error del consultor, fuera de la rama. El traspaso entre dos chats del consultor llevó como hallazgo pendiente «falta la fila del 0095 en el índice de ADR», que el propio consultor había descartado ese día; añadir la fila habría roto tests/unit/test_adr.py. Se recomprobó antes de escribir el encargo y D10 pidió una nota en prosa. Lección: lo que se descarta se quita del buzón el mismo día; un traspaso no arrastra hallazgos sin su veredicto.
+> C5 · menor · del consultor, fuera de la rama. Anunció a Aleks que esta rama llevaría «qué se hace si un cierre se corta» y lo sacó tras su auditoría (la tabla de estados tenía estados sin fila y filas que no se distinguían). Se le dijo a Aleks al entregar el encargo; entra como deuda (decisión 6).
+> C6 · menor · hallazgo del consultor que el revisor no vio. El cruce del último tag que abrir-rama hace desde esta rama (el primer «stable/» del tramo del último registro de cierre) da por hecho que el registro nombra su tag antes que ningún otro, y RITUAL (lo que lleva el registro) no lo pide. Los ocho últimos registros lo cumplen. Lección para el revisor: cuando un texto nuevo depende del formato de otro, se busca qué texto fija ese formato. Entra en la deuda (decisión 6), y el registro de este cierre lo cumple (PASO 2).
+> C7 · menor, cuatro veces · defectos del encargo que vio el auditor-encargo y que la sesión resolvió con una desviación o una decisión suya: D5b chocaba con el párrafo de RITUAL sobre los runs que no son resultado (H3, desviación 3); «Antes del tag» contradecía a D1 (H6, desviación 2); D3 no daba el formato de una entrada de DECISIONES-DE-PROCESO.md (H2); y D5 nombraba CONTRATO-DE-RAMA.md entre las menciones sin que tuviera nada que cambiar (afirmación 40, desviación 4). Lección para el consultor: una definición nueva se contrasta con todos los párrafos del mismo runbook que hablan de lo mismo, no solo con el que sustituye.
+> C8 · de la sesión, declaradas por ella o vistas por su revisor (no cuentan como hallazgos del consultor): mover_f1.py reescribió el informe en el repo sin ensayo en un clon (bloquea del revisor, desviación 5; el revisor nombra dos precedentes, trabajo/puerta-antes-de-f26 y trabajo/copia-del-journal); horas de negativas tomadas después y no en el momento (desviación 8); lecturas fuera de los tramos del encargo, de la sesión y de su revisor (desviación 9); el revisor lanzado con el run en curso (desviación 10); y once negativas de la guardia, nueve de la sesión, una de su revisor y una del auditor-encargo, con lo que el informe dice de cada una en «Negativas de la guardia» (de siete de las nueve, que eran formas que CLAUDE.md ya da por negadas).
+> Recuento de la 0.0 para la serie: 23 afirmaciones; 21 CIERTAS, una con MATIZ (la 21) y la 23 medida en F1 y F2; ninguna FALSA. Fuera de la 0.0 llegaron a la sesión seis errores del consultor (C1, C2 y los cuatro de C7).
+>
+> DECISIONES DEL CONSULTOR
+> 1. Desviaciones 1, 2, 3 y 4, aprobadas: LECTURA.md sin la fecha; «Antes del tag» de RITUAL cambiado con D1; la definición de la CI de fix/ ACEPTADA deja fuera los runs cancelados, sin pasos o rotos en ffmpeg; y la frase de CONTRATO-DE-RAMA.md sobre el contrato y G2 en fix/.
+> 2. Desviación 5 (mover_f1.py): no se deshace nada. Lo único que tocó es el informe, y el consultor lo ha leído entero como quedó. Va a la fila de ERRORES-RECURRENTES como tercera repetición; la parte P5 de la deuda «Del repaso de los cierres…» sigue abierta por esto.
+> 3. Desviaciones 6 a 12: bastan como están declaradas; la 12 (las listas de comandos del revisor, resumidas) se acepta por esta vez. La 9 no es una exposición: ni docs/validation/ACTIVAR-SESION-05-MOTOR.md, ni GUARDIA-CI.md, ni CIERRE-ESCRITO.md son material del holdout ni están en la lista de LECTURA.md. La 11, aprobada: no hace falta tercera pasada.
+> 4. Next Action: no cambia. PROJECT_STATE.md no entra en el chore(cierre).
+> 5. Hoja de ruta, un cambio y nada más: entra la entrada G.12 tal cual la propones en «Para la orden de cierre», 2, al final del «Carril: guardias y deuda», detrás de G.11 y antes del encabezado del carril siguiente.
+> 6. Deuda, en el chore(cierre):
+>    a) La línea que empieza por «Del repaso de los cierres de F40f a F40j…» se REESCRIBE en su sitio, por esta orden (la excepción declarada de docs/state/README.md). Su texto de antes va literal a HISTORIA, con el motivo (esta rama pagó parte y decidió otra parte de otra forma, con D3) y esta decisión, bajo «# Technical Debt REESCRITA · excepción declarada en trabajo/textos-de-infraestructura (<fecha del día>)», con la forma del bloque de trabajo/cierre-escrito y, como él, al final de HISTORIA y delante del registro del cierre. La línea nueva es exactamente esta:
+> - Del repaso de los cierres de F40f a F40j queda sin escribir, de lo que lista CIERRE-ESCRITO.md, «Para la orden de cierre», 4: H3 (el plan de Aleks en el registro del cierre); E6 y P6 (el revisor tras la CI, sin comprobación); P5 (la lista de los guiones que escribieron en el repo, con su clon); que el auditor contraste con la guardia los comandos que el encargo manda ejecutar; «fronteras y cifras» del revisor; y P10 (las citas de línea desplazadas). Lo demás lo pagó trabajo/textos-de-infraestructura, o lo decidió de otra forma con su D3 (TEXTOS-DE-INFRAESTRUCTURA.md, «Para la orden de cierre», 1). Dueño: la próxima rama de guardias.
+>    b) Entran dos líneas nuevas al final de docs/state/DEUDA.md, en este orden y exactamente estas:
+> - Qué se hace si un cierre se corta (la sesión muere entre el PASO 1 y el borrado final) no está escrito en docs/runbooks/RITUAL.md ni en las skills cerrar-rama y retomar-rama; el precedente, según el consultor y sin rastro en ningún informe, es el cierre de trabajo/copia-del-journal, cortado por un reinicio de la máquina y retomado midiendo primero y con un /cerrar-rama nuevo de Aleks. Salió del encargo de trabajo/textos-de-infraestructura (docs/encargos/trabajo-textos-de-infraestructura.md, «QUÉ NO CAMBIA») porque, según el consultor, su tabla de estados pide un ensayo en un git clone (C5 de su orden de cierre). Dueño: la próxima rama de textos de infraestructura.
+> - De trabajo/textos-de-infraestructura queda sin resolver lo que lista TEXTOS-DE-INFRAESTRUCTURA.md, «Para la orden de cierre», 4: entre ello, que CLAUDE.md, el auditor-encargo y fase-cero mandan contrastar cada regla con su ADR y docs/runbooks/LECTURA.md veta abrir algunos; que el auditor-encargo tiene que decir si la rama es la siguiente de la hoja y LECTURA.md veta «Marcador»; que docs/runbooks/README.md no lista dos runbooks; y que docs/runbooks/ERRORES-RECURRENTES.md cita el encabezado viejo de RITUAL y pide la CI de Linux «en verde». Y, del consultor y de su auditor: docs/runbooks/LECTURA.md veta como suelo knowledge/spec/ambiguedades.yaml, que CLAUDE.md («Ambiguedades»), docs/runbooks/AMBIGUEDADES.md y la skill activar-sesion mandan abrir, así que hasta resolverlo cada encargo que lo necesite levanta ese veto nombrándolo; la letra a) de «Una guardia no se rodea» no dice quién rodea, y leída al pie de la letra choca con su letra d); el cruce del último tag de la skill abrir-rama da por hechos tres formatos que RITUAL no fija (que el registro de cierre nombra su tag antes que ningún otro, y cómo acaban «Stable Main State» y «Last Stable Commit»); el test de las citas de RITUAL de tests/unit/test_skills.py no recorre ERRORES-RECURRENTES.md, LECTURA.md ni DECISIONES-DE-PROCESO.md y da por buena una cita corta; y ningún texto dice dónde queda el run de fix/ del commit de la entrega, que el informe no puede llevar. Dueño: la próxima rama de textos de infraestructura.
+>    DEUDA.md queda en 94 viñetas (92 más las dos nuevas). Ninguna otra línea sale ni cambia.
+> 7. Las filas de HOLDOUT de la rama se quedan con «No». Esta orden no declara ninguna exposición del consultor ni de sus auditores.
+> 8. Lo que «Para la orden de cierre», 3, dice del mapa de los diagnósticos no cambia nada en este cierre: lo recogen los encargos de las ramas siguientes.
+>
+> PASO 2 · El cierre (solo tras el /cerrar-rama de Aleks), siguiendo RITUAL.md y cerrar-rama de la rama
+> chore(cierre): sale el contrato y entra el registro en HISTORIA, con:
+> - git rm contrato.yaml;
+> - docs/state/HISTORIA.md: al final, el registro del cierre con la forma del de trabajo/lectura-rejilla-h4, que nombra stable/F40n-textos-de-infraestructura antes que cualquier otro «stable/» (C6): la orden, el tag con stable/F40n-textos-de-infraestructura^{commit}, lo hecho por fase con sus sha, los dos runs de la CI de fix/ (48730345816 sobre 9d3f77c7, la CI de fix/ ACEPTADA según el informe, y 48735226589 sobre e35f1ebc, con lo que midió el PASO 1.2), las dos pasadas del revisor, las doce desviaciones, las filas de HOLDOUT de la rama por su fecha, C1 a C8 y las decisiones 1 a 8. Y el bloque REESCRITA de la decisión 6a, donde test_historia.py lo admita;
+> - docs/runbooks/ERRORES-RECURRENTES.md: la fila de la rama, como dice «Como se rellena»: con el modelo del revisor leído de su fichero; las dos pasadas con sus recuentos, leídos del informe; lo que vio el auditor-encargo y era del consultor: C1, C2 y los cuatro de C7; C3, del consultor en la 0.0; C4 y C5, del consultor y fuera de la rama; C6, del consultor y no visto por el revisor; C8 no cuenta. En total, del consultor: 0 bloquea, 2 importa (C1 y C4) y 8 menor (C2, C3, C5, C6 y los cuatro de C7). Las lecciones de C1, C4, C6 y C7; y el recuento de la 0.0. Al contar C4, el número del ADR va suelto, sin el prefijo con guion. Solo la fila: su línea 30 no se toca (es de la deuda nueva);
+> - docs/plan/HOJA-DE-RUTA.md: la entrada G.12 de la decisión 5;
+> - docs/state/DEUDA.md: la decisión 6.
+> Puerta: git status --short da D contrato.yaml y M en HISTORIA, ERRORES-RECURRENTES, HOJA-DE-RUTA y DEUDA.md, las cinco en la primera columna, y nada más; make check sella. Si test_deuda.py, test_project_state_rutas.py, test_historia.py, test_hoja_de_ruta.py o test_documentos_vivos.py (este, en tests/contract) fallan por lo que mandan las decisiones 5 y 6, te detienes con el mensaje del test: no reescribas nada por tu cuenta.
+> git log --oneline main..trabajo/textos-de-infraestructura tiene que dar 8 commits (los 6 de la entrega, el PASO 1 y el chore(cierre)); 9 si hizo falta un commit con la fila de otro día.
+>
+> Merge --no-ff con este mensaje:
+> merge trabajo/textos-de-infraestructura: los textos de trabajo dicen una sola cosa (último tag, revisor, negativa de la guardia, LECTURA.md, la CI de fix/ ACEPTADA, PASO 1 siempre, mensaje final)
+> Tag anotado stable/F40n-textos-de-infraestructura con este mensaje:
+> F40n · los textos de trabajo, una sola cosa
+>
+> Commit de estado en main: SOLO la cabecera de PROJECT_STATE.md (Current Branch main; Current Feature; Stable Main State con el merge, el tag, «sobre stable/F40m-lectura-rejilla-h4 (ca46624f)» y el informe; Last Stable Commit, que acaba en «· tag stable/F40n-textos-de-infraestructura», como lo lee abrir-rama desde esta rama). Ni la Next Action, ni Tests Currently Passing, ni Change Log, ni Completed Features, ni DEUDA.md. Mensaje: docs(state): trabajo/textos-de-infraestructura, cerrada en main (stable/F40n-textos-de-infraestructura).
+> make check sellado, push atómico de main y el tag en un solo comando (Aleks elige «1. Yes»), CI de main en verde, y solo entonces se borran la rama local y fix/textos-de-infraestructura en origin.
+>
+> MENSAJE FINAL
+> El que manda RITUAL.md de la rama, «El mensaje final del cierre», entero (las viñetas de DEUDA.md tienen que ser 94), y dos cosas más que pide esta orden: el sha del merge; y lo que no casó de RITUAL, cerrar-rama o LECTURA.md al usarlos por primera vez, aunque sea menor.
+
 ## Estado
 
 LISTA PARA REVISIÓN: fase 0 (`7b9c1812`), F1 (`683f3301`), F2 (`f96b92e0`) y F3 (`9d3f77c7`) hechas,
 sin parada; la CI de fix/ ACEPTADA de `9d3f77c7` (run 48730345816); el revisor, en dos pasadas, con
 lo que se hizo con cada hallazgo; el commit de la entrega, que trae este informe terminado y los
 arreglos del revisor, con su propio run de `fix/`, que dice el mensaje final. La rama no cierra ni
-crea el tag: espera la orden de cierre de Aleks.
+crea el tag: espera la orden de cierre de Aleks. Revisada por el consultor; orden de cierre recibida el 2026-12-11.
 
 Rama lista para revisión, NO cerrada.
