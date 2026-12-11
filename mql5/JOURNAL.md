@@ -118,8 +118,8 @@ es una versión nueva. No son de la firma, del bróker, del instrumento ni de la
 truncan. `FILE_SHARE_READ` deja leerlos a otros mientras el EA los tiene abiertos, y copiarlos con
 el EA puesto está medido dos veces en la demo: el 2026-12-06, con el Explorador, el fichero del día
 validó entero, con su última línea completa (`docs/validation/REJILLA-H4.md`, «El EA en la demo y
-la primera copia de su journal (2026-12-06)»); y el 2026-12-10, desde PowerShell, los seis ficheros
-de la semana validaron a la primera, también el del día en curso
+la primera copia de su journal (2026-12-06)»); y el 2026-12-10, a una carpeta nueva, los seis
+ficheros de la semana validaron a la primera, también el del día en curso
 (`docs/validation/LECTURA-REJILLA-H4.md`, F2). Aun así, el fichero del día en curso lo tiene
 abierto el EA y puede salir con la última línea cortada: la copia para una lectura se hace cuando
 el día que interesa ya cerró (`docs/runbooks/DEMO-FTMO.md`, «Copiar el journal»).
@@ -134,9 +134,12 @@ el día que interesa ya cerró (`docs/runbooks/DEMO-FTMO.md`, «Copiar el journa
   de la última del día anterior. Con el EA corriendo seguido; si a medianoche no está puesto, el
   fichero del día lo abre lo primero que escriba (`arranque`, por ejemplo). En v3, `vela_h4` va
   detrás de `cambio_de_dia` y `sesiones` con el EA corriendo seguido. Tiene un caso de borde: si el
-  EA arranca sin conexión antes del cambio de día y conecta ya en el día nuevo, escribe `cuenta`,
-  `reloj`, `sesiones` y `vela_h4` antes del `cambio_de_dia`, y la primera línea del fichero del día
-  nuevo es entonces `cuenta` (`docs/validation/REJILLA-H4.md`, «Para la orden de cierre», 13).
+  EA arranca sin conexión antes del cambio de día, conecta ya en el día nuevo y lo primero que le
+  llega en el día nuevo es un tick (`OnTick`) y no un latido (`OnTimer`, que mira el cambio de día
+  antes de llamar a `AlConectar`), escribe `cuenta`, `reloj`, `sesiones` y `vela_h4` antes del
+  `cambio_de_dia`, y la primera línea del fichero del día nuevo es entonces `cuenta`
+  (`docs/validation/REJILLA-H4.md`, «Para la orden de cierre», 13; el orden, en `OnTimer` y
+  `OnTick` de `mql5/Experts/Botsito.mq5`).
 - El validador lee uno o varios ficheros, en orden, como una sola cadena; una cadena nueva en medio
   solo es válida si la abre un `arranque` con `cadena_anterior: rota`:
 
