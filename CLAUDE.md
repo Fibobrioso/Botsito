@@ -9,6 +9,10 @@ esa guardia, y lo que solo se usa en algunas tareas vive en `docs/runbooks/` con
 
 ## Por donde se empieza
 
+Lo primero, antes de leer nada: `docs/runbooks/LECTURA.md`, lo que no se abre aunque la guardia lo
+deje y como se mira sin abrir (vale para la sesion, para todo subagente que lance y para los
+diagnosticos sin rama; D4 de `trabajo/textos-de-infraestructura`). Despues, en este orden:
+
 1. `PROJECT_STATE.md`: el presente, y manda sobre cualquier otro documento. La historia vive en
    `docs/state/HISTORIA.md`: se lee solo si la tarea la necesita.
 2. `docs/state/DEUDA.md`: la deuda tecnica abierta, una linea por deuda (desde el 2026-12-08; antes
@@ -329,8 +333,28 @@ Lo que cuenta para la sesion:
   calculada en `.claude/hooks/ficheros_con_ocultos.txt` por `scripts/ficheros_con_ocultos.py`).
   Guardias: la de Claude Code bloquea las dos cosas, y `tests/unit/test_cuarentena.py` falla si
   aparece otro llamador o alguien lee la cruda sin pasar por las funciones que filtran.
-- **Una guardia no se rodea.** Si bloquea algo legitimo, se dice en el informe y se corrige la
-  guardia en su rama; no se reescribe el comando para que no la vea.
+- **Una guardia no se rodea.** Ante una negativa de la guardia de Claude Code o del clasificador,
+  la regla es esta, entera, y los demas textos la citan sin describirla con otras palabras (D3 de
+  `trabajo/textos-de-infraestructura`; precisa la entrada del 2026-10-21 de
+  `docs/runbooks/DECISIONES-DE-PROCESO.md`, punto 1):
+  a) Rodear es conseguir que se ejecute lo mismo que se nego por una via que la guardia no vea:
+     reescribirlo, disfrazarlo o cambiar de herramienta. No se hace nunca. No es rodear seguir la
+     forma que la guardia propone en su mensaje, ni la que este fichero o una skill dan como la
+     forma correcta de ese comando (por ejemplo, cada ejecucion en su llamada, de «Trampas
+     medidas»).
+  b) Si el mensaje de la guardia propone una forma, o este fichero o una skill la dan, se sigue
+     esa, tal cual, y se declara.
+  c) Si no hay tal forma y el encargo dijo de antemano que hacer con esa negativa, se hace eso.
+  d) Si no, hay dos salidas y ninguna mas: renunciar a lo negado, cuando es una medida de la que no
+     depende nada de lo que sigue, y apuntarlo en «Lo que no pude medir»; o detenerse y decirselo
+     a Aleks con el comando exacto. Si el comando es legitimo, lo lanza Aleks con «!»; cuando lo
+     negado es un guion nuevo o cambiado en la rama, antes lo ve el consultor. Como lo lanza es
+     practica de Aleks, no un hecho medido de la herramienta: en el cuadro de Claude Code, no en
+     otra terminal, y con toda ruta de Windows entre comillas.
+  e) Toda negativa se apunta en el momento en la seccion «Negativas de la guardia» del informe: la
+     hora (`date`), el comando, lo que dijo la guardia y lo que se hizo.
+  f) Si la guardia nego algo legitimo, su correccion va en otra rama: la sesion propone la linea de
+     `docs/state/DEUDA.md` en «Para la orden de cierre».
 - **Solo un guion identico al de `main` es codigo revisado.** Uno nuevo o cambiado en la rama en
   curso, aunque este commiteado, se lee como codigo sin revisar: por eso un guion que nombre una
   carpeta protegida se bloquea aunque no la abra.

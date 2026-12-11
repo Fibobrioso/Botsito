@@ -42,9 +42,11 @@ Si esta skill y esos ficheros discrepan, ganan ellos y se dice en el informe.
     necesita, es motivo de PARADA;
   - toda exposicion, aunque sea dudosa, se declara el MISMO DIA en
     `docs/validation/HOLDOUT-EXPOSICIONES.md` y en el informe.
-- **Una guardia no se rodea.** Si bloquea una medida legitima, es un hallazgo **importa** en el
-  informe, con una entrada propuesta para la Next Action que la corrija en su rama; no se reescribe
-  el comando para que no la vea.
+- **Una guardia no se rodea.** Ante una negativa de la guardia o del clasificador vale la regla de
+  `CLAUDE.md` («Una guardia no se rodea», letras a) a f)): la forma propuesta, si la hay; lo que el
+  encargo dijo de antemano, si lo dijo; y si no, renunciar a una medida de la que no depende nada o
+  detenerse con el comando exacto para Aleks. Cada negativa, en el momento, en «Negativas de la
+  guardia».
 - **La ayuda de un comando se lee en `src/botsito/cli.py`**, no ejecutando `--help`.
 - **Lo que no se puede medir no se afirma**: va en «Lo que no pude medir», con el motivo.
 
@@ -57,7 +59,9 @@ para el informe y lo que la FASE 0 mande escribir.
 ## El recorrido
 
 1. **Leer el encargo entero**, y las respuestas o añadidos del consultor que ya tenga al final.
-2. **Auditarlo antes de usarlo**: lanzar el subagente `auditor-encargo` con la rama. Cada
+2. **Auditarlo antes de usarlo**: lanzar el subagente `auditor-encargo` con la rama y, ademas, la
+   LECTURA propia del encargo copiada entera, si la trae (el agente lee por su cuenta
+   `docs/runbooks/LECTURA.md`, antes que `CLAUDE.md`). Cada
    afirmacion INCORRECTA o con MATIZ y cada herencia no recogida van al informe en «El encargo
    frente al repo», con su evidencia, y se trabaja con lo medido. Si una cambia lo que se pide, es
    motivo de PARADA aunque el encargo no la prevea.

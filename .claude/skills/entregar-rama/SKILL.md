@@ -38,11 +38,14 @@ de Linux») y `.claude/agents/revisor.md`; aqui solo el orden y las puertas. La 
   subagente va entero y con `-U0` (D5 de `trabajo/cierre-escrito`).
 - Una rama `trabajo/<x>` se empuja como `fix/<x>`, SIN tocar la local, con la forma exacta de
   `RITUAL.md`. Una `feature/*` ya dispara la CI con su nombre.
-- **Si el clasificador niega un push**, se da a Aleks el comando exacto para lanzarlo con «!» desde
-  su terminal; no se rodea.
-- **Si la rama cambia el `Makefile`**, la guardia de Claude Code no deja ejecutar ningun `make`
-  (sus recetas son codigo sin revisar: medido en `trabajo/entorno-code`): ese `make check` lo
-  lanza Aleks con «!», y se dice en el informe.
+- **Si la guardia o el clasificador niegan algo, un push incluido**, vale la regla de `CLAUDE.md`
+  («Una guardia no se rodea»). Sin forma propuesta ni nada dicho por el encargo, su letra d): se
+  renuncia a una medida de la que no depende nada, o se para y se da a Aleks el comando exacto, que
+  si es legitimo lo lanza con «!» (como practica suya, no como hecho medido: en el cuadro de
+  Claude Code, no en otra terminal, y con toda ruta de Windows entre comillas).
+- **Si la rama cambia el `Makefile`** (un caso particular de esa letra d): la guardia de Claude
+  Code no deja ejecutar ningun `make` (sus recetas son codigo sin revisar: medido en
+  `trabajo/entorno-code`): ese `make check` lo lanza Aleks con «!», y se dice en el informe.
 - El codigo de `main` se prueba en un clon `--detach` (skill `comparar-con-main`), nunca con un
   checkout en el repo real.
 
@@ -103,8 +106,9 @@ de GitHub con el sha escrito tal cual), Read, Edit para el informe, y el subagen
    el nombre `fix/`. Cualquier otro se arregla en la rama y se vuelve al paso 6. Un run cancelado
    por tiempo no es resultado: `gh run rerun <run>`. El run que cuenta es el del ULTIMO commit.
 8. **Revisor**, con el informe ya terminado: lanzar el subagente `revisor` con la rama y el alcance
-   del encargo, y con el comando para ver las filas de la rama en HOLDOUT-EXPOSICIONES escrito
-   entero y con `-U0` (Limites). Pegar su informe al final del de la rama TAL CUAL, salvo lo que cite de un tramo no
+   del encargo, con la LECTURA propia del encargo copiada entera, si la trae (el agente lee por su
+   cuenta `docs/runbooks/LECTURA.md`, antes que `CLAUDE.md`), y con el comando para ver las filas
+   de la rama en HOLDOUT-EXPOSICIONES escrito entero y con `-U0` (Limites). Pegar su informe al final del de la rama TAL CUAL, salvo lo que cite de un tramo no
    citable, que se retira diciendo cuantas retiradas. Cada hallazgo **bloquea** o **importa** se
    arregla o se contesta en «Lo que se hizo con los hallazgos del revisor», uno por uno; si se
    arreglo algo, se vuelve al paso 6 (y al 7 si toca la plataforma).

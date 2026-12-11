@@ -433,8 +433,9 @@ cancelado: se relanza una vez con `gh run rerun <run>`; si vuelve a fallar en el
 relanza más: se para y se lleva su log (`gh run view <run> --log-failed`) al consultor. No es
 «cualquier otro fallo» de la puerta de `fix/<rama>` ni una CI roja de las de abajo, que son las de
 `make check`. La guardia deja sueltos `gh run cancel`, `gh run rerun` y `gh run view <run> -v`
-(medido el 2026-12-05 en `trabajo/limpieza-tests-ci`); si el clasificador negara alguno, lo lanza
-Aleks con «!». La CI que cuenta sigue siendo la del commit de estado (`HEAD`), y su veredicto es el
+(medido el 2026-12-05 en `trabajo/limpieza-tests-ci`); si el clasificador negara alguno, vale la
+regla de `CLAUDE.md`, «Una guardia no se rodea» (su letra d: el comando exacto a Aleks, que lo
+lanza con «!»). La CI que cuenta sigue siendo la del commit de estado (`HEAD`), y su veredicto es el
 del intento relanzado. Qué run se canceló o se relanzó, a qué minuto y por qué se dice en el informe
 de la rama si era el de `fix/<rama>`, y en el mensaje final del cierre si era el de `main`: el registro
 del cierre ya entró con el merge, y tras el tag en `main` solo puede cambiar `PROJECT_STATE.md`

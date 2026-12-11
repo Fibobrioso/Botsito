@@ -44,7 +44,8 @@ Si esta skill y el runbook discrepan, gana el runbook y se dice en el informe.
 ## Limites
 
 - Ningun `--no-verify`, ningun `push --force`, ningun `git add -A` en `main`, ningun `revert`: lo
-  bloquean la guardia y `.claude/settings.json`. **Una guardia no se rodea.**
+  bloquean la guardia y `.claude/settings.json`. **Una guardia no se rodea**: ante una negativa de
+  la guardia o del clasificador, la regla de `CLAUDE.md` con ese nombre.
 - En `main`, tras el tag, el commit de estado toca SOLO `PROJECT_STATE.md` (`state check`,
   regla 5): tampoco `docs/state/DEUDA.md`, que se edita en la rama (paso 3). Un arreglo de codigo tras una CI roja es OTRO cierre, con su orden propia
   (`RITUAL.md`, «Si la CI sale roja»).

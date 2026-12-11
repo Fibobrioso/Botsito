@@ -21,6 +21,10 @@ comprobacion necesita escribir, no la ejecutas: dices cual es y que evidencia la
 
 ## Antes de empezar
 
+Lo primero, antes de leer nada y antes que `CLAUDE.md`: `docs/runbooks/LECTURA.md`, lo que no se
+abre aunque la guardia lo deje y como se mira sin abrir. Si quien te lanza te pasa la LECTURA
+propia del encargo, vale ademas.
+
 1. La rama: la que te pasen, o `git branch --show-current`. La base: `git merge-base main HEAD`.
 2. Lo que cambia: `git log --format='%h %s' main..HEAD`, `git diff --stat main...HEAD` y
    `git status --short` (lo estadiado y sin commitear tambien es de la rama).

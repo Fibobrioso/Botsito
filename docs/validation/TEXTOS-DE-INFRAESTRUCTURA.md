@@ -405,6 +405,44 @@ Lo que decido para seguir, con su porqué:
   ensayarlo antes en un clon, contra `CLAUDE.md` («Ensayos aislados», 1). Solo toca este informe, que
   no estaba commiteado con esta sección; lo comprobé después con `grep -n "^## "` y `git diff --stat`.
 
+## 8. F2 · La negativa y la lectura (D3 y D4)
+
+F1 quedó en `683f3301` (su `make check`: 4270 passed, 6 xfailed, 0 failed, `SELLO` sobre el árbol
+`abac1a23`, PICO 578 MiB).
+
+- **D3, la regla entera en `CLAUDE.md`**, en la viñeta «Una guardia no se rodea», con las letras a)
+  a f) del encargo y la remisión a la entrada que precisa. Y la citan, sin volver a describirla:
+  - `fase-cero` (Limites): la viñeta deja de pedir una entrada para la Next Action y remite a la
+    regla, con un resumen de sus salidas que no añade nada;
+  - `entregar-rama` (Limites): «desde su terminal» pasa a la letra d), dicha como práctica de Aleks
+    y no como hecho medido; el caso del `Makefile` se queda como caso particular de esa letra;
+  - `cerrar-rama` (Limites): «**Una guardia no se rodea**» remite a la regla de `CLAUDE.md`;
+  - `RITUAL.md`, el párrafo de la CI que no registra pasos: «si el clasificador negara alguno» remite
+    a la regla y a su letra d;
+  - `docs/runbooks/DECISIONES-DE-PROCESO.md` gana una entrada fechada el 2026-12-11, con el formato
+    de las que nacen allí (NACE AQUI, Origen, Problema, Alternativas, Estado): precisa el punto 1 de
+    la del 2026-10-21, que no se edita, y dice qué añade (c y d) y por qué decisión (D3).
+  Los casos particulares del inventario 0.2 que no se tocan (la forma correcta de un comando negado
+  en `abrir-rama`, `entregar-rama` y `RITUAL.md`) son la letra b) y no contradicen la regla.
+- **D4, `docs/runbooks/LECTURA.md`, nuevo**, con su línea en `docs/runbooks/README.md` (solo esa:
+  los dos runbooks que le faltan al README van a «Para la orden de cierre»). Lleva a) a f) del
+  encargo. Sin la fecha de D4f (decisión 1 de la fase 0) y sin cifras: los únicos números son los
+  de los ADR, el tramo de líneas de `test_puerta_holdout.py` y las líneas del encargo de
+  `trabajo/lectura-rejilla-h4`. De la guardia solo dice que no cubre la lista, y lo atribuye a la
+  deuda abierta que lo anota (`docs/state/DEUDA.md`, «HOLDOUT-EXPOSICIONES.md, ADR-0021,
+  ADR-0037…»): esta rama no lo midió. Cómo llega a cada uno:
+  - `CLAUDE.md`, «Por donde se empieza»: una frase antes de la lista, que la nombra como lo primero
+    que se lee, sin renumerar;
+  - `revisor.md` y `auditor-encargo.md`, «Antes de empezar»: la leen lo primero, antes que
+    `CLAUDE.md`, y les vale además la LECTURA del encargo si se la pasan;
+  - `fase-cero` (paso 2) y `entregar-rama` (paso 8): al subagente se le pasa además la LECTURA
+    propia del encargo, copiada entera;
+  - `auditor-encargo.md`, punto 3: sus búsquedas en HISTORIA, los informes y la hoja, como manda
+    `LECTURA.md`.
+- **La 23 de la 0.0, la otra mitad:** Claude Code dejó crear `docs/runbooks/LECTURA.md` (copiado de
+  la carpeta de trabajo con `cp`) y editar con Edit las dos skills y los dos agentes de esta fase.
+  CIERTA.
+
 ## Negativas de la guardia
 
 | # | Hora (`date`) | Comando | Lo que dijo la guardia | Lo que se hizo |
@@ -427,4 +465,4 @@ línea de prosa del fichero («Qué es cada cosa, en corto…»), no una fila: l
 
 ## Estado
 
-EN CURSO: fase 0 y F1 hechas, sin parada; siguen F2 y F3.
+EN CURSO: fase 0, F1 y F2 hechas, sin parada; sigue F3.
