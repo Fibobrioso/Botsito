@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/lectura-rejilla-h4
+main
 
 ## Current Feature
-trabajo/lectura-rejilla-h4, LISTA PARA REVISIÓN (NO cerrada; VEREDICTO: CASA): la lectura de R6a.8 (el lector pre-registrado sobre la copia del journal de la demo) y las dos frases viejas de mql5/JOURNAL.md. Encargo docs/encargos/trabajo-lectura-rejilla-h4.md; informe docs/validation/LECTURA-REJILLA-H4.md.
+Ninguna abierta: trabajo/lectura-rejilla-h4 cerrada en main (stable/F40m-lectura-rejilla-h4). Lo siguiente, en la Next Action.
 
 ## Stable Main State
-ad8f5de6 · merge de `trabajo/copia-del-journal` (tag `stable/F40l-copia-del-journal`), sobre `stable/F40k-cierre-escrito` (fdd9e6d6). Informe docs/validation/COPIA-DEL-JOURNAL.md; el registro del cierre, al final de HISTORIA.
+ca46624f · merge de `trabajo/lectura-rejilla-h4` (tag `stable/F40m-lectura-rejilla-h4`), sobre `stable/F40l-copia-del-journal` (ad8f5de6). Informe docs/validation/LECTURA-REJILLA-H4.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-ad8f5de6 · merge trabajo/copia-del-journal: el lector de la rejilla H4 rechaza los journals mal nombrados o repetidos y gana la pasada previa --solo-validar; el runbook de la copia, en carpeta nueva · tag stable/F40l-copia-del-journal
+ca46624f · merge trabajo/lectura-rejilla-h4: la lectura de R6a.8, VEREDICTO: CASA (26 aperturas H4 del servidor de la demo, todas en la rejilla de anclaje_h4; 6 días de mercado y 5 inicios de día) · tag stable/F40m-lectura-rejilla-h4
 
 ## Tests Currently Passing
 2442 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
