@@ -1,5 +1,9 @@
 # runbooks/
-Operacion en demo y real (F33): arranque, pre-vuelo, incidentes, kill-switch. Vacio hasta F33.
+Los procedimientos de trabajo de hoy, uno por fichero: el ritual de cierre y el contrato de una rama,
+lo que se lee y como se mira el material, las ambiguedades y las activaciones, las sesiones con el
+trader, el arnes del motor y su visor, la entrada de marzo, el calendario de cierres, lo que Aleks
+ejecuta en la demo de FTMO y los errores que ya se conocen. La operacion en
+demo y real (F33: arranque, pre-vuelo, incidentes, kill-switch) todavia no tiene el suyo.
 
 - `RITUAL.md` · el ritual de cierre de una rama, con sus puertas. Desde el 2026-09-26 lo ejecuta
   Claude Code solo ante una orden de cierre explicita de Aleks; desde el 2026-10-01, con la skill
@@ -47,3 +51,6 @@ Operacion en demo y real (F33): arranque, pre-vuelo, incidentes, kill-switch. Va
 - `RENOVAR-CIERRES.md` · cuando y como se renueva el calendario de cierres de FTMO
   (`knowledge/cuentas/cierres/`): por condicion, no cada semana; quien, de donde sale el dato y que
   bloquea la rama que conecte el bot en tiempo real.
+- `ACTIVAR-A35-A44.md` · activar RN-004 y RN-020 con la respuesta del trader (A-35 y A-44). Ya se
+  ejecuto con la sesion 5: su NOTA del 2026-10-26 dice lo que se fijo.
+- `LAMINAS.md` · las laminas del bot: como se generan y que no se ensena (`trabajo/laminas`).

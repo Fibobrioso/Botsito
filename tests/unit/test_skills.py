@@ -177,15 +177,16 @@ def test_la_linea_y_la_puntuacion_no_cuentan(tmp_path: Path) -> None:
 
 # --------------------------- las citas de RITUAL.md (D12 de trabajo/textos-de-infraestructura)
 #
-# Las skills, los agentes, CONTRATO-DE-RAMA.md, el README de docs/state y CLAUDE.md citan apartados
-# y frases de RITUAL.md con la forma «RITUAL.md, «texto»» (con o sin comillas invertidas en el
-# nombre del fichero, y aunque la cita parta linea). Si RITUAL.md cambia un encabezado, la cita
-# queda senalando a la nada sin que nadie lo note (patron 5). Cada cita tiene que existir en
-# RITUAL.md: como arranque de uno de sus encabezados o, si es una frase y no un titulo, tal cual
-# en su texto (fuera de los encabezados y de lo que el propio RITUAL.md pone entre comillas
-# angulares, para que un titulo viejo que RITUAL.md todavia cite de si mismo no cuente). Se
-# compara con los espacios colapsados y sin contar tildes ni mayusculas. Solo esta forma: las
-# citas que RITUAL.md se hace a si mismo y las que van de otra manera se repasan a mano.
+# Las skills, los agentes, CONTRATO-DE-RAMA.md, ERRORES-RECURRENTES.md, LECTURA.md,
+# DECISIONES-DE-PROCESO.md (desde D7 de trabajo/restos-de-textos), el README de docs/state y
+# CLAUDE.md citan apartados y frases de RITUAL.md con la forma «RITUAL.md, «texto»» (con o sin
+# comillas invertidas en el nombre del fichero, y aunque la cita parta linea). Si RITUAL.md cambia
+# un encabezado, la cita queda senalando a la nada sin que nadie lo note (patron 5). Cada cita
+# tiene que existir en RITUAL.md: como arranque de uno de sus encabezados o, si es una frase y no
+# un titulo, tal cual en su texto (fuera de los encabezados y de lo que el propio RITUAL.md pone
+# entre comillas angulares, para que un titulo viejo que RITUAL.md todavia cite de si mismo no
+# cuente). Se compara con los espacios colapsados y sin contar tildes ni mayusculas. Solo esta
+# forma: las citas que RITUAL.md se hace a si mismo y las que van de otra manera se repasan a mano.
 
 CITA_DE_RITUAL = re.compile(r"RITUAL\.md`?,\s*«([^«»]*)»")
 ENCABEZADO = re.compile(r"^#+[ \t]+(.*)$", re.M)
@@ -202,6 +203,9 @@ def textos_que_citan_ritual(raiz: Path) -> list[Path]:
     salida = [p for _, p in piezas(raiz)]
     salida += [
         raiz / "docs" / "runbooks" / "CONTRATO-DE-RAMA.md",
+        raiz / "docs" / "runbooks" / "ERRORES-RECURRENTES.md",
+        raiz / "docs" / "runbooks" / "LECTURA.md",
+        raiz / "docs" / "runbooks" / "DECISIONES-DE-PROCESO.md",
         raiz / "docs" / "state" / "README.md",
         raiz / "CLAUDE.md",
     ]

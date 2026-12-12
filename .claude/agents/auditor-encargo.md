@@ -45,7 +45,10 @@ propia del encargo, vale ademas.
    va en «Lo mas grave». Para cada cifra, busca si otro informe publica una
    distinta y cual es posterior (por los tags `stable/` de las ramas que los trajeron). Para cada
    regla, busca el ADR del que sale: si `CLAUDE.md` o un runbook dicen otra cosa que el ADR, es
-   INCORRECTA o MATIZ, y lo dices con las dos citas.
+   INCORRECTA o MATIZ, y lo dices con las dos citas. Si ese ADR esta en la lista de
+   `docs/runbooks/LECTURA.md` y el encargo no levanta el veto nombrandolo y diciendo que seccion se
+   lee, no lo abres: anotas «sin contrastar: ADR vetado por LECTURA.md», y lo decide el consultor
+   (`LECTURA.md`, «Quién manda»).
 3. **Lo que el repo pide y el encargo no dice.** Busca con grep el nombre de la rama, su tema y
    sus ids en la Next Action de `PROJECT_STATE.md` y en sus «Pendientes heredados», en
    `docs/state/DEUDA.md` (la deuda abierta: las deudas que nombran los ficheros o las piezas que el
@@ -67,7 +70,8 @@ propia del encargo, vale ademas.
    Di si esa entrada existe, si lo que pone en su «Depende de» esta HECHO y si es la siguiente
    segun la hoja de ruta, que es la que lleva el orden de lo pendiente (lo dice su cabecera; la
    Next Action anade que el consultor decide el orden en cada encargo). Si no lo es, que el encargo
-   diga por que se adelanta.
+   diga por que se adelanta. Si no puede saberse sin leer «Marcador» de la hoja, que
+   `docs/runbooks/LECTURA.md` veta, no lo lees: dices que no puede saberse sin leerlo.
 6. **Las respuestas ya dadas**: si el encargo trae al final respuestas o añadidos del consultor,
    cada afirmacion de ellos se comprueba igual.
 

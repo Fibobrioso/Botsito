@@ -216,7 +216,10 @@ Code bloquea su carpeta `Backtest marzo 2026`.
 **Una prohibicion escrita aqui que no salga de un ADR se revisa contra el ADR antes de aplicarla**:
 tres veces este fichero fue mas estricto que ADR-0021 sin que ningun ADR lo dijera y bloqueo un paso
 que el proceso exige. Si se aparta del ADR, o se corrige aqui o se cambia el ADR, pero no se deja el
-desacuerdo por escrito (historia de las tres, en `docs/runbooks/MIRAR-EL-MATERIAL.md`).
+desacuerdo por escrito (historia de las tres, en `docs/runbooks/MIRAR-EL-MATERIAL.md`). Si ese ADR
+esta en la lista de `docs/runbooks/LECTURA.md` y el encargo no levanta el veto nombrandolo y
+diciendo que seccion se lee, no se abre: se anota «sin contrastar: ADR vetado por LECTURA.md» y
+lo decide el consultor (`docs/runbooks/LECTURA.md`, «Quién manda»).
 - Guardia: la de Claude Code bloquea leer el contenido de lo del punto 3 (abajo). La barrera sigue
   siendo el codigo: `casos_reservados` y la puerta de ADR-0033.
 
@@ -232,6 +235,10 @@ tabla de `PROJECT_STATE.md` son exactamente las abiertas),
 `tests/contract/test_spec_docs_generados.py`, `tests/unit/test_hoja_preguntas.py` (la hoja de
 preguntas no lleva una cerrada) y `tests/unit/test_reabrir_y_fuente_documental.py` (REOPEN y
 fuentes documentales).
+
+`knowledge/spec/ambiguedades.yaml` esta en la lista de `docs/runbooks/LECTURA.md`, por la deuda
+abierta de `docs/state/DEUDA.md` que nombra ese fichero: una rama de ambiguedades o de activacion
+de una sesion lo abre solo si su encargo levanta ese veto nombrandolo (`LECTURA.md`, «Quién manda»).
 
 ## Como se trabaja
 
@@ -337,11 +344,12 @@ Lo que cuenta para la sesion:
   la regla es esta, entera, y los demas textos la citan sin describirla con otras palabras (D3 de
   `trabajo/textos-de-infraestructura`; precisa la entrada del 2026-10-21 de
   `docs/runbooks/DECISIONES-DE-PROCESO.md`, punto 1):
-  a) Rodear es conseguir que se ejecute lo mismo que se nego por una via que la guardia no vea:
-     reescribirlo, disfrazarlo o cambiar de herramienta. No se hace nunca. No es rodear seguir la
-     forma que la guardia propone en su mensaje, ni la que este fichero o una skill dan como la
-     forma correcta de ese comando (por ejemplo, cada ejecucion en su llamada, de «Trampas
-     medidas»).
+  a) Rodear es que la sesion, o un subagente suyo, consiga que se ejecute lo mismo que se nego por
+     una via que la guardia no vea: reescribirlo, disfrazarlo o cambiar de herramienta. No se hace
+     nunca. No es rodear seguir la forma que la guardia propone en su mensaje, ni la que este
+     fichero o una skill dan como la forma correcta de ese comando (por ejemplo, cada ejecucion en
+     su llamada, de «Trampas medidas»). Tampoco que Aleks lance con «!» un comando legitimo: es la
+     decision humana de la letra d).
   b) Si el mensaje de la guardia propone una forma, o este fichero o una skill la dan, se sigue
      esa, tal cual, y se declara.
   c) Si no hay tal forma y el encargo dijo de antemano que hacer con esa negativa, se hace eso.
@@ -352,7 +360,9 @@ Lo que cuenta para la sesion:
      practica de Aleks, no un hecho medido de la herramienta: en el cuadro de Claude Code, no en
      otra terminal, y con toda ruta de Windows entre comillas.
   e) Toda negativa se apunta en el momento en la seccion «Negativas de la guardia» del informe: la
-     hora (`date`), el comando, lo que dijo la guardia y lo que se hizo.
+     hora (`date`), el comando, lo que dijo la guardia y lo que se hizo. Salvo las posteriores al
+     `chore(cierre)`, que van al mensaje final del cierre, porque el informe ya esta cerrado
+     (`RITUAL.md`, «El mensaje final del cierre»).
   f) Si la guardia nego algo legitimo, su correccion va en otra rama: la sesion propone la linea de
      `docs/state/DEUDA.md` en «Para la orden de cierre».
 - **Solo un guion identico al de `main` es codigo revisado.** Uno nuevo o cambiado en la rama en

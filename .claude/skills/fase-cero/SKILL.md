@@ -83,7 +83,9 @@ para el informe y lo que la FASE 0 mande escribir.
    contrato (`docs/state/README.md`).
 5. **Contrastar reglas con su ADR.** Toda regla que el inventario o el encargo usen se busca en el
    ADR del que sale; si no coinciden, manda el ADR y se dice (`CLAUDE.md`, «Una prohibicion escrita
-   aqui que no salga de un ADR»).
+   aqui que no salga de un ADR»). Si ese ADR esta en la lista de `docs/runbooks/LECTURA.md` y el
+   encargo no levanta el veto nombrandolo y diciendo que seccion se lee, no se abre: se anota «sin
+   contrastar: ADR vetado por LECTURA.md» y lo decide el consultor (`LECTURA.md`, «Quién manda»).
 6. **Escribir la seccion de decisiones**, con uno de dos titulos.
 
    **Si la fase 0 para** (por defecto, o porque se da una condicion del encargo), con esta forma

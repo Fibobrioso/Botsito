@@ -116,6 +116,10 @@ dice a Aleks, que lo lleva al consultor.
   el commit propio de la fila (apartado «Antes del merge: la fila de HOLDOUT del día») no hace falta.
 - Sus commits se cuentan en la puerta de `git log --oneline main..trabajo/<rama>`, como el de la
   fila y el del contrato, y entran en el registro del cierre, como todos los de la rama.
+- El run de `fix/<rama>` del commit de la entrega no puede estar en el informe, que va dentro de
+  ese commit: lo trae el mensaje final de la entrega a Aleks (skill `entregar-rama`), y el PASO 1
+  lo comprueba y lo añade al informe. Así lo hizo la orden de cierre de F40n (su PASO 1.2: el run
+  48735226589 sobre e35f1ebc, en df210502; D5 de `trabajo/restos-de-textos`).
 
 **Si la rama que se cierra cambia este runbook o la skill `cerrar-rama`, la sesión que cierra lee
 los de la rama, no los de `main`**: los lee con la rama puesta, antes del `git checkout main`, y los
@@ -217,7 +221,10 @@ la orden las pedía). Van aquí porque en `main`, tras el tag, solo puede cambia
 1. **El registro del cierre en `docs/state/HISTORIA.md`**, al final del fichero, con el encabezado
    `# Registro de cierre · <rama> (<fecha>)` y, como mínimo:
    - el tag, y el merge escrito como `git rev-parse "stable/<tag>^{commit}"`: su sha todavía no
-     existe, y el literal queda después en `Last Stable Commit`;
+     existe, y el literal queda después en `Last Stable Commit`. El registro nombra su tag antes
+     que ningún otro `stable/`: la rama siguiente lee el último tag de `PROJECT_STATE.md` y lo
+     cruza con el primer `stable/` del tramo del último registro (skill `abrir-rama`, paso 1; D3
+     de `trabajo/restos-de-textos`);
    - los commits de la rama, con su sha corto y de qué trata cada uno, más este;
    - los runs de la CI, con el commit de cada uno y su resultado: los de la CI de Linux por
      `fix/<rama>`, que tiene toda rama `trabajo/*` («Antes del merge: la CI de Linux»), con sus
@@ -280,6 +287,10 @@ el punto 5 cambió la deuda; y `make check` dice
 `CONTRATO: sin contrato.yaml` y, en la línea siguiente, `G2: fila de HOLDOUT-EXPOSICIONES del <hoy>
 para trabajo/<rama>, estadiada`. Sin contrato, `make check` no comprueba nada del contrato, pero
 G2 sí actúa: sin la fila del día (apartado anterior), sale en rojo.
+→ Al leer el log: sin `contrato.yaml`, los tests salen con uno saltado más que en los commits de la
+rama, `test_el_contrato_de_la_rama_actual_si_lo_hay_es_valido` de `tests/unit/test_contrato_rama.py`,
+que se salta cuando no hay contrato. Es lo esperado, y lo mismo en el `make check` del commit de
+estado (D1b de `trabajo/restos-de-textos`).
 
 ```
 git checkout main
@@ -341,7 +352,11 @@ git rev-parse --short HEAD
 
 **La sesión edita SOLO `PROJECT_STATE.md`**, **sin estadiar** y sin commitear, y en él SOLO las
 líneas de cabecera: Current Branch (`main`), Current Feature, Stable Main State y Last Stable
-Commit. **La Next Action ya cambió en la rama, en el commit del contrato (punto 3 de arriba): aquí
+Commit. Dos de ellas tienen forma fija, porque la rama siguiente lee de ellas el último tag (skill
+`abrir-rama`, paso 1; D3 de `trabajo/restos-de-textos`): «Stable Main State» nombra el tag nuevo
+tras «tag» y el anterior tras «sobre» («<sha del merge> · merge de `<rama>` (tag `stable/<tag>`),
+sobre `stable/<anterior>` (<sha del merge anterior>). …»), y «Last Stable Commit» empieza por el
+sha del merge y acaba en «· tag stable/<tag>». **La Next Action ya cambió en la rama, en el commit del contrato (punto 3 de arriba): aquí
 solo cambia si la orden de cierre lo pide expresamente**, y solo en lo que pida (punto Y, decisión
 del consultor del 2026-10-08; hasta entonces este paso la nombraba entre las líneas que se editan
 aquí). **`docs/state/DEUDA.md` no se toca aquí, nunca**: la deuda cambió en la rama (punto 5 de
@@ -408,6 +423,8 @@ algo sin estadiar o sin seguir: se arregla y se repite `make check`. Sin esta l�
 rechazará.
 → En el mismo log se lee también su última línea, `PICO DE MEMORIA`, antes del `rm make-check.log`
 (skill `cerrar-rama`, paso 6).
+→ En `main` tampoco hay `contrato.yaml`: el test saltado de más es el mismo que en el
+`chore(cierre)`, `test_el_contrato_de_la_rama_actual_si_lo_hay_es_valido`, y es lo esperado.
 
 ```
 rm make-check.log
@@ -415,6 +432,9 @@ BOTSITO_ALLOW_MAIN=1 git commit -m "docs(state): trabajo/<rama>, cerrada en main
 ```
 → **Puerta:** el commit sale con su sha. Si sale `pre-commit: rechazado`, el árbol no es el que se
 probó: se vuelve a `make check`, nunca a `--no-verify`.
+→ El mensaje del commit de estado es el literal del bloque, y va sin la línea de coautoría que
+llevan los commits de la rama: no es un olvido (así el de F40n, 6db8914f, frente a fc7a2625 y
+df210502 de su rama; D1c de `trabajo/restos-de-textos`).
 
 ```
 git push --atomic origin main stable/<tag>

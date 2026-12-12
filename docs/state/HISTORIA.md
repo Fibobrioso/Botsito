@@ -28138,3 +28138,247 @@ viejo, literal:
   la apertura (`28317b24`), y la del 2026-12-11, de F1 (`683f3301`), porque la rama cruzó la
   medianoche (vistas con `git diff -U0 main`, solo su fecha y su rama); la segunda cubre también los
   `make check` del PASO 1 y del cierre.
+
+# Archivo 109 · PROJECT_STATE.md de main en 6db8914f (2026-12-11), al abrir trabajo/restos-de-textos
+
+# PROJECT STATE
+
+> Lo que es verdad HOY. Que va aqui, que va a `docs/state/HISTORIA.md` y como se archiva:
+> `docs/state/README.md`.
+
+## Current Branch
+main
+
+## Current Feature
+Ninguna abierta: trabajo/textos-de-infraestructura cerrada en main (stable/F40n-textos-de-infraestructura). Lo siguiente, en la Next Action.
+
+## Stable Main State
+87538a7e · merge de `trabajo/textos-de-infraestructura` (tag `stable/F40n-textos-de-infraestructura`), sobre `stable/F40m-lectura-rejilla-h4` (ca46624f). Informe docs/validation/TEXTOS-DE-INFRAESTRUCTURA.md; el registro del cierre, al final de HISTORIA.
+
+## Last Stable Commit
+87538a7e · merge trabajo/textos-de-infraestructura: los textos de trabajo dicen una sola cosa (último tag, revisor, negativa de la guardia, LECTURA.md, la CI de fix/ ACEPTADA, PASO 1 siempre, mensaje final) · tag stable/F40n-textos-de-infraestructura
+
+## Tests Currently Passing
+2445 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+
+## Next Action
+
+**AHORA** (2026-11-22). El orden lo decide el consultor en cada encargo; cada entrada dice de qué depende.
+
+D. Endurecer la guardia por formas raras de bash, git, awk, sed y PowerShell que ninguna sesión usa (lista en GUION-MISMO-COMANDO.md §1.26). Rama propia, sin prisa: la barrera real sigue siendo el código.
+
+
+F. La sesión 7 (7a y 7b, R4.3), ingerida y ACTIVADA; A-35, A-43, A-48 y A-58, respondidas en parte el 2026-12-02 (ACTIVAR-RESPUESTAS-2026-12-02.md): toma_antes_de_la_ventana pasó a no_cuenta; A-43, abierta solo por la retoma. La sesión 9, preparada (PREPARACION-SESION-9.md y docs/sesion-9/PREGUNTAS.md: S-1 A-35 con A-43, S-2 A-59 y S-3 A-58, el bloque de días y sus láminas, fuera del repo), sin grabar hasta R4.7; las láminas ya dibujan las esperas de ADR-0097. La corrida (3) de ADR-0070 §3 dio «no» (RECORRIDA-CONSTRUCCION-3.md); la línea base vigente es anexos/RECORRIDA-CONSTRUCCION-3/cuenta-por-mes.txt; el pivote de ADR-0093 §6, «una sesión más». La meta de ADR-0098 (salida C), ADR-0099 (historial F17: CUBRE) y el backtest del trader con costes (ADR-0100: enero y julio de 2024); el recuadro de enero, ADR-0101 y el criterio y el comando de la medida, escritos (PREPARACION-JULIO-2024.md); falta la rama de entrada de julio, en R4.7 y R4.10 de la hoja de ruta. El vídeo de mapeo (recibido el 2026-11-18): SIN ABRIR y fuera del repo, no se ingiere; octubre y noviembre de 2026, reservados. R6a, en los huecos.
+
+
+
+G. PREREGISTRO.md relleno (ADR-0096, F39g): la rentabilidad de ADR-0092 fijada; F26, diagnóstico con la referencia de ADR-0043 y la regla de las 36 unidades efectivas, sobre febrero de 2026 grabado con vídeo y voz (holdout-1 cerrada mientras tanto); ninguna pregunta ni autorización. La puerta abre una sola partición por pregunta, la que escribe su línea y nombra quien llama (F40g); desde F40i, sin los tres huecos de PUERTA-ANTES-DE-F26.md. Falta, con dueño: Aleks pide febrero al trader (mensaje del consultor); la rama del comando de medida de F26, que añade la primera pregunta con su partición; el hash de la spec, en la rama de la medida de rentabilidad (ADR-0096 §5). fidelidad-1: 4 retirados y 6 medibles; holdout-3: 1 y 7.
+
+I. Backtest de DICIEMBRE de 2025, recibido el 2026-10-09 (xlsx y capturas de Analytics, que no se abren nunca; SIN vídeo), SIN ABRIR y fuera del repo. El calendario de cierres ya lo cubre (RENOVAR-CIERRES-2025.md): entra por su propia rama cuando el consultor decida si es construcción o reservado, teniendo en cuenta que no trae vídeo. En v10 el trader ya comentó operaciones de diciembre (HOLDOUT-EXPOSICIONES, 2026-10-04); en la sesión 6 dijo que aún no lo ha grabado con su voz (SESION-06-EXTRACCION.md §3.5). Pesa más desde la 7a: el sesgo de enero depende de diciembre (Technical Debt).
+
+A. Opcional, para Aleks: el calendario de las noticias restringidas de FTMO (FAQ «Can I trade news?») de los meses de construcción, en corpus/noticias/ como CSV fecha_utc,hora_utc,divisa,evento; stops_cortos.py --noticias <csv> --ventana-min 2 da la medida (MARGEN-LOTE.md §2.b). El panel del límite diario quedó declarado el 2026-11-07 (HISTORIA, Next Action HECHA · A).
+
+Q. El trader da por bueno el backtest de agosto grabado en vídeo (S-16, sesión 4; ADR-0073 §5); Aleks le pide su exportación; hasta que llegue, los casos dev de agosto siguen saliendo del xlsx; al llegar, entra por su propia rama (libros.yaml solo se amplía) y ADR-0040/A-56 se revisan. Julio ya entró por su xlsx (ADR-0078); su exportación cubre solo del 1 al 17. En la sesión 6 no afirmó que la exportación esté en el Drive (§3.5); Aleks se la vuelve a pedir.
+
+M. **El break even de una venta que salta por el ASK** (ADR-0065 §6): sin objeto mientras break_even_condicion sea cierre (ACTIVAR-SESION-07.md).
+
+N. El calendario de cierres (knowledge/cuentas/cierres/) cubre del 9-1-2025 al 7-10-2026, ya pasado, y se renueva por condición, no cada semana (decisión del consultor del 2026-10-03, stable/F36s-renovar-cierres; docs/runbooks/RENOVAR-CIERRES.md). La condición 2 la cumple la lectura de SymbolInfoSessionTrade de R6a.1 (EA-CONEXION.md §11, el journal de la demo del 2026-10-21 en anexos/EA-CONEXION/demo-20261021-cierre/), y R6a.5 la usa (ADR-0082 D6).
+
+### Pendientes heredados (sin verificar)
+
+Del Next Action viejo, sin evidencia de estar hechos; texto entero: `docs/state/HISTORIA.md`;
+criterio de salida: `docs/state/README.md`.
+
+- 6. FEBRERO NO SE TOCA Y NO SE DESCARGA. Unico mes ciego limpio confirmado por el trader. Bajar sus velas es…
+- 7. JUNIO, LA GUARDIA Y LOS ONCE DIAS. La guardia de `stable/F14-cobertura` saca junio del universo de un…
+- 8. EL BRIEF PARA ABRIR LOS 4 `dev` DE SEPTIEMBRE, que es lo unico que se puede abrir de ese material y no se…
+- 9. LA CITA QUE YA TENEMOS CON UN PROBLEMA, y no es una deuda abstracta: RE-DESCARGAR UN MES ROMPE `kit build`…
+- 27. Para Aleks con FTMO: la «maximum capital allocation rule» y el asterisco de «USD/LOT*» (hoja de ruta, A.2); la medida de ADR-0090 §3 casa con leer «commission: 5» como ida y vuelta.
+## Known Ambiguities
+Las ABIERTAS, exactamente (`tests/unit/test_kit.py`); de donde salen: `docs/state/README.md`.
+
+| Id | Ambiguedad | Clase | Bloqueante | Resuelve en |
+|---|---|---|---|---|
+| A-13 | break even al toque o con cuerpo | pregunta | no | F11, F23, F26 |
+| A-16 | cuanto se separan las velas de Oanda de las de Dukascopy | medicion | no | F26 |
+| A-35 | cuándo un pivote de M15 está formado | pregunta | si | F19, F20 |
+| A-43 | si una liquidez de M15 tomada antes de las 7 cuenta para operar después | pregunta | no | F19, F20 |
+| A-48 | qué velas forman el bloque de la caja | pregunta | no | F20, F21 |
+| A-53 | la orden sin llenar cuando el precio toma otra liquidez de M15 | pregunta | no | F20, F22 |
+| A-54 | qué cuenta FTMO como petición al servidor y con qué margen frena el bot | medicion | no | F33 |
+| A-55 | qué hace FTMO con las órdenes pendientes antes de un cierre largo, y qué mercado cuenta | medicion | no | F33 |
+| A-56 | la regla del objetivo dicha por el trader frente a lo que mide su material | medicion | no | F26 |
+| A-58 | qué alto y qué bajo forman el rango de H4 cuando una H4 lo rompe | pregunta | no | F18 |
+| A-59 | qué haces con la orden cuando se forma la caja y el precio ya está más allá del 0 | pregunta | no | F20, F22 |
+
+Candidatas a ambiguedad sin abrir (de «Open Questions», tal cual):
+- Candidatas a ambiguedad de docs/validation/DISENO-ENTRADA-RUPTURA.md §2.8 (2026-09-28, ADR-0056), SIN ABRIR: C1 que hace con la orden pendiente cuando aparece una caja nueva (v7 n.o 2 redibujo la caja con la orden puesta); C2 y C3 abiertas como A-48 y A-49 (A-49 RESUELTA por la sesión 6); C4 el stop en dos tiempos y la orden sin stop de v8 n.o 1 (toca A-18 y A-11); C5 la caja frente a la toma de M15 (hay una caja anterior a la toma del productor; toca RN-004, RN-008 y A-29); C6 la orden 2 puntos mas alla del 0 en v7 n.o 3 (toca A-36); C7 cuanto vive una orden stop sin llenar.
+
+## Technical Debt
+La deuda abierta vive en docs/state/DEUDA.md (una línea por deuda).
+
+## Reglas vivas
+Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de los manifiestos, el LF y UTF-8, Decisions and Rationale y Known Issues: `docs/runbooks/DECISIONES-DE-PROCESO.md`, en sus secciones del mismo nombre.
+
+### Change Regimes (must be respected), lo que CLAUDE.md no dice
+- knowledge/cases/holdout/{1,2,3}/ → tres particiones reservadas; cada una se abre una sola vez. QUE CUENTA COMO ABRIRLA, quien lo autoriza y que se hace ante una exposicion: `knowledge/cases/holdout/README.md` (ADR-0021). No se lee desde ningun sitio salvo la puerta `botsito.cases.holdout`, que se niega sin `PREREGISTRO.md` relleno y sin autorizacion commiteada por particion; la guarda de `tests/conftest.py` vigila a cualquier llamante durante los tests, y `kit build` / `kit check` declaran las velas de dias reservados que leen, que no es abrir (ADR-0021, ADR-0033).
+
+### Things That Must Not Be Changed
+- Regimenes de cambio de knowledge/. · Pureza de domain/. · Parametros no se optimizan contra resultados.
+- La rentabilidad pre-registrada de ADR-0092, medida una vez sobre meses que el bot no ha visto, precede a todo lo que decida operaciones en vivo (F29, F30 y lo de F31-F32 que dependa de ellos), y la fidelidad sigue siendo la herramienta de construcción; la capa de plataforma de ADR-0082, que nunca decide una operación, puede ir antes.
+- La firma y el tipo de cuenta (FTMO 2-Step Swing, ADR-0026) no se cambian sin ADR: el tipo se elige EN LA COMPRA, Standard -> Swing no existe, y con Standard vuelve la restriccion de noticias entera (calendario, RN-028, `filtro_noticias`).
+
+## Completed Features
+Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
+— ninguna desde el Archivo 108 (2026-12-10).
+
+## Change Log
+Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
+— ninguna desde el Archivo 108 (2026-12-10).
+
+# Technical Debt REESCRITA · excepción declarada en trabajo/restos-de-textos (2026-12-11)
+
+La línea de `docs/state/DEUDA.md:117` que empieza por «De trabajo/textos-de-infraestructura queda sin
+resolver…» se queda en DEUDA.md, en su mismo sitio, reescrita, como EXCEPCIÓN declarada a «lo que se
+queda no se resume ni se reescribe» (`docs/state/README.md`). Es decisión del consultor (orden de
+cierre del 2026-12-11, decisión 4a), que la nombra y lo manda, con la línea nueva literal. El motivo:
+esta rama pagó casi todo lo que lista (el veto de ADR de LECTURA.md frente a CLAUDE.md, el
+auditor-encargo y fase-cero, D4b; «Marcador» en el auditor-encargo, D4c; el README de runbooks, D6;
+`ERRORES-RECURRENTES.md:30`, D7; el veto de `ambiguedades.yaml` en CLAUDE.md, AMBIGUEDADES.md,
+activar-sesion y LECTURA.md, D4a; quién rodea, D2a; los tres formatos de RITUAL, D3; el test de las
+citas sobre ERRORES, LECTURA y DECISIONES, D7; el run de fix/ de la entrega, D5);
+RESTOS-DE-TEXTOS.md, «Para la orden de cierre», 1. Queda lo que dice la línea nueva, que suma la
+coautoría de los bloques de RITUAL (C3 de la orden). Su texto viejo, literal:
+
+- De trabajo/textos-de-infraestructura queda sin resolver lo que lista TEXTOS-DE-INFRAESTRUCTURA.md, «Para la orden de cierre», 4: entre ello, que CLAUDE.md, el auditor-encargo y fase-cero mandan contrastar cada regla con su ADR y docs/runbooks/LECTURA.md veta abrir algunos; que el auditor-encargo tiene que decir si la rama es la siguiente de la hoja y LECTURA.md veta «Marcador»; que docs/runbooks/README.md no lista dos runbooks; y que docs/runbooks/ERRORES-RECURRENTES.md cita el encabezado viejo de RITUAL y pide la CI de Linux «en verde». Y, del consultor y de su auditor: docs/runbooks/LECTURA.md veta como suelo knowledge/spec/ambiguedades.yaml, que CLAUDE.md («Ambiguedades»), docs/runbooks/AMBIGUEDADES.md y la skill activar-sesion mandan abrir, así que hasta resolverlo cada encargo que lo necesite levanta ese veto nombrándolo; la letra a) de «Una guardia no se rodea» no dice quién rodea, y leída al pie de la letra choca con su letra d); el cruce del último tag de la skill abrir-rama da por hechos tres formatos que RITUAL no fija (que el registro de cierre nombra su tag antes que ningún otro, y cómo acaban «Stable Main State» y «Last Stable Commit»); el test de las citas de RITUAL de tests/unit/test_skills.py no recorre ERRORES-RECURRENTES.md, LECTURA.md ni DECISIONES-DE-PROCESO.md y da por buena una cita corta; y ningún texto dice dónde queda el run de fix/ del commit de la entrega, que el informe no puede llevar. Dueño: la próxima rama de textos de infraestructura.
+
+# Registro de cierre · `trabajo/restos-de-textos` (2026-12-11)
+
+- **El tag.** `stable/F40o-restos-de-textos`, comprobado inexistente en local y en origin al recibir
+  la orden. El merge es `git rev-parse "stable/F40o-restos-de-textos^{commit}"`, y su sha queda en
+  `Last Stable Commit`.
+- **La orden.** Orden de cierre de Aleks del 2026-12-11, tras la revisión del consultor, pasada por
+  su auditor independiente, sobre `0124193b` en `fix/restos-de-textos`. Se recibió a las 20:39:13 de
+  Lima (`date`). Se copió tal cual, como cita, al final del encargo y en el informe en el PASO 1
+  (`7f1dbf62`). Aleks tecleó después `/cerrar-rama` solo, que cargó la skill como comando (esta vez
+  no hizo falta D1d), y el PASO 2 empezó a las 21:20:57 (`date`). La sesión siguió el RITUAL.md, la
+  skill `cerrar-rama` y `docs/runbooks/LECTURA.md` de la rama, leídos con la rama puesta.
+  - La rama tenía 6 commits sobre `main` (`6db8914f`) al terminar el PASO 1; con este, 7, los que la
+    orden espera.
+  - El cierre cae el mismo día que las filas de HOLDOUT de la rama (2026-12-11), así que no hace
+    falta otra.
+- **Lo hecho** (Carril: guardias y deuda, G.13; RESTOS-DE-TEXTOS.md): los restos de los textos de
+  trabajo, de D1 a D7.
+  - **La apertura** (`32d2bf48`): el encargo, el contrato, el Archivo 109, el informe con la base (el
+    paso 1 nuevo de `abrir-rama` casó) y la fila de HOLDOUT del 2026-12-11.
+  - **La fase 0** (`ed5c57f4`), sin parada, con «Decisiones de la sesión (sin parada)». La 0.0: 13
+    afirmaciones; 12 CIERTAS y una con MATIZ (la 6); ninguna FALSA. El auditor del encargo: 37
+    afirmaciones, 32 correctas, 5 con matiz y ninguna incorrecta, y sus herencias.
+  - **F1** (`095ed69c`): D1 (cerrar-rama propone el tag desde «Last Stable Commit»; el test saltado
+    sin contrato y el commit de estado sin coautoría, en prosa en RITUAL; el `/cerrar-rama` mal
+    tecleado); D2 (quién rodea y la excepción de la letra e), en CLAUDE.md; el consultor ve el diff
+    del Makefile antes del «!», en entregar-rama); D3 (los formatos del registro y de las cabeceras
+    de PROJECT_STATE.md, en RITUAL); D4 (el veto de `ambiguedades.yaml` y el ADR vetado en LECTURA.md,
+    CLAUDE.md, AMBIGUEDADES.md, activar-sesion, el auditor-encargo y fase-cero; «Marcador» en el
+    auditor); D5 (el run de fix/ de la entrega va en el mensaje final y el PASO 1 lo añade); D6 (el
+    README de runbooks); D7 (el test de las citas de RITUAL recorre ERRORES, LECTURA y DECISIONES,
+    con su rojo visto antes, y la celda de `ERRORES-RECURRENTES.md:30` corregida). Los 18 bloques de
+    código de RITUAL, idénticos a los de `main`.
+  - **La entrega** (`95413330`): el informe terminado.
+  - **El revisor** (`0124193b`): sus tres pasadas pegadas, los quince arreglos y la CI de la entrega.
+  - **El PASO 1** (`7f1dbf62`): la orden copiada; el run 48908042908 comprobado con gh, en «La CI»;
+    las dos frases de la orden en «Estado» (C9); y la fila de HOLDOUT de la decisión 6.
+  - **Tests:** ninguna función nueva (2445); `test_skills.py` solo amplía la lista de textos que
+    recorre `test_las_citas_de_ritual_existen`. El último `make check` antes de este commit dio 4278
+    passed y 6 xfailed.
+- **CI** (de Linux, por `fix/restos-de-textos`). En los dos runs el único fallo es el aceptado
+  (`test_state_check_ok_on_real_repo`, por el nombre `fix/`), contado en el log de fallos: la CI de
+  fix/ ACEPTADA.
+  - run 48900172601 sobre `95413330`: «1 failed, 4180 passed, 103 skipped», según el informe;
+  - run 48908042908 sobre `0124193b`: «1 failed, 4180 passed, 103 skipped», una sola línea `FAILED`,
+    el único paso en rojo «Run make check», medido en el PASO 1.2 (D5 de esta rama, usado por primera
+    vez).
+
+  Ninguno cancelado ni relanzado. Ni el PASO 1 ni este `chore(cierre)` fueron a `fix/`: no tocan
+  nada que se ejecute (PASO 1.6 de la orden).
+- **Revisor.** Tres pasadas (`.claude/agents/revisor.md`, `model: opus`), con la LECTURA del encargo
+  entera y su alcance; los tres informes, pegados tal cual en el informe, con lo hecho por hallazgo.
+  - Primera, sobre `95413330`: 1 importa y 5 menor (eje (a) 0/1/3; eje (b) 0/0/2). a1 (importa): el
+    informe daba las cinco negativas por formas de «Trampas medidas»; arreglado.
+  - Segunda, sobre el diff de los arreglos: 1 importa (s1: `PROJECT_STATE.md:34` también remite a
+    «Technical Debt») y 4 menor; arreglados.
+  - Tercera, sobre los arreglos de la segunda: 4 menor; arreglados. Sin cuarta pasada (desviación 7).
+  - Quince hallazgos (6, 5 y 4), todos en `0124193b`.
+- **Las desviaciones** (informe, «Desviaciones»), siete:
+  1. el comentario del test de D7, también cambiado;
+  2. «Quién manda» de LECTURA.md, cambiado con D4b;
+  3. recuentos con `git grep` sobre HISTORIA entera;
+  4. cinco negativas de la guardia por descuidos de la sesión;
+  5. D5 tocó también el paso 9 de entregar-rama;
+  6. la línea 2 del README de runbooks, redactada por la sesión;
+  7. sin cuarta pasada del revisor.
+- **La revisión del consultor** (en la orden, tal cual en el encargo y en el informe):
+  - **C1** (importa; error del consultor en el encargo; lo vieron la 0.0, afirmación 6, con matiz, y
+    el auditor-encargo, afirmación 6 y herencia 3). D4a daba por completa la lista de textos que
+    nombran `knowledge/spec/ambiguedades.yaml` (tres); hay más, en cinco ficheros fuera del contrato
+    (nueve menciones, una sin listar). La sesión los dejó nombrados (su decisión 1). Lección para el
+    consultor: la lista de «los textos que nombran X» sale de un grep hecho ese día, con su comando
+    en la 0.0.
+  - **C2** (menor; error del consultor en el encargo; auditor-encargo, 33). D4b al pie de la letra
+    contradecía a «Quién manda» de LECTURA.md (desviación 2).
+  - **C3** (menor; error del consultor en el encargo; auditor-encargo, 30). D1c explicaba la
+    coautoría solo del commit de estado; a la deuda (decisión 4a).
+  - **C4** (menor, dos veces; imprecisiones del encargo; auditor-encargo, 27 y 32): el aviso de D7
+    sobre «Antes del tag» y «ninguna línea de DEUDA.md cambia», que quería decir antes de la orden.
+  - **C5** (menor; error del consultor en el encargo; auditor-encargo, herencias 1 y 2): no decía que
+    la cita corta del test y la remisión de `DECISIONES-DE-PROCESO.md:28` quedaban fuera.
+  - **C6** (menor; del consultor, fuera de la rama; auditor-encargo, herencia 5): «qué se hace si un
+    cierre se corta» salió por segunda vez de un encargo, y su deuda nombraba como dueña a esta
+    rama (decisión 4b).
+  - **C7** (menor; error del consultor al revisar): la decisión 6, abajo.
+  - **C8** (de la sesión, declaradas por ella o vistas por su revisor; no cuentan como hallazgos del
+    consultor): cinco negativas de la guardia por descuido (desviación 4); recuentos con `git grep`
+    sobre HISTORIA (desviación 3); los quince hallazgos del revisor; cuatro negativas del revisor
+    (una, un `grep` sobre el repo entero que la guardia negó sin imprimir nada); y una del
+    auditor-encargo.
+  - **C9** (menor; del consultor, de su auditor, que el revisor no vio): «## Estado» sumaba 6, 5 y 4
+    como «catorce»; son quince. Corregido en el PASO 1. Lección para el revisor: un total escrito al
+    lado de sus sumandos se suma.
+  - Recuento de la 0.0: 13 afirmaciones; 12 CIERTAS y una con MATIZ (la 6); ninguna FALSA. Fuera de
+    la 0.0 llegaron a la sesión seis errores del consultor (C2, C3, los dos de C4, C5 y C6); C1 es la
+    afirmación 6.
+- **Las decisiones de la orden.**
+  1. Desviaciones 1, 2, 5 y 6, aprobadas.
+  2. Desviaciones 3, 4 y 7: bastan como están declaradas; la 3 no es una exposición; la 7, aprobada.
+  3. La Next Action no cambia y `PROJECT_STATE.md` no entra en este commit, así que no hay bloque
+     «Next Action HECHA». La hoja, un cambio: entra G.13, tal cual la propone el informe («Para la
+     orden de cierre», 3), detrás de G.12.
+  4. La deuda: a) la línea «De trabajo/textos-de-infraestructura queda sin resolver…» se reescribe en
+     su sitio (el bloque REESCRITA de encima); b) la línea «Qué se hace si un cierre se corta…» no
+     cambia: su dueño, «la próxima rama de textos de infraestructura», es desde hoy la siguiente a
+     esta, y que salió también del encargo de esta rama lo dice C6. DEUDA.md queda con 94 viñetas.
+  5. Todo `ERRORES-RECURRENTES.md` queda bajo el test de las citas desde este cierre; la fila de esta
+     rama no cita RITUAL con esa forma.
+  6. Declaración del consultor: al revisar esta rama en su clon, el 2026-12-11, lanzó un `git diff`
+     sin `-U0` que incluía `docs/validation/HOLDOUT-EXPOSICIONES.md` e imprimió líneas de contexto de
+     ese fichero (filas de ramas del proyecto del 2026-12-10). Va contra `docs/runbooks/LECTURA.md`.
+     Lo que vio no lleva fechas de días de meses reservados ni cifras del trader. Exposición: no.
+     Las filas de la rama se quedan con «No».
+  7. Lo que «Para la orden de cierre» dice del test de la cita corta y de los textos que nombran
+     `ambiguedades.yaml` no cambia nada en este cierre: lo recoge la deuda de la decisión 4a.
+- **Negativas de la guardia en el cierre.** Ninguna hasta este commit.
+- **PROJECT_STATE.md.** 10.278 bytes en la rama, por debajo de 25.000; este commit no lo toca. Nada a
+  Completed Features ni a Change Log.
+- **Commits de la rama** (7):
+  - `32d2bf48` la apertura;
+  - `ed5c57f4` la fase 0, sin parada;
+  - `095ed69c` F1 (D1 a D7);
+  - `95413330` la entrega;
+  - `0124193b` el revisor (tres pasadas), sus arreglos y la CI de la entrega;
+  - `7f1dbf62` el PASO 1 de la orden de cierre;
+  - y este, `chore(cierre)`. Sale el contrato, y entran el bloque REESCRITA, este registro, la fila
+    de ERRORES-RECURRENTES, G.13 en la hoja y la decisión 4a en DEUDA.md.
+- **Las filas de HOLDOUT-EXPOSICIONES de la rama.** Dos, las dos del 2026-12-11 y con «No» (vistas
+  con `git diff -U0 main`, solo su fecha y su rama): la de la apertura (`32d2bf48`), que cubre
+  también los `make check` del PASO 1 y del cierre, y la de la declaración de la decisión 6 del
+  consultor (`7f1dbf62`).

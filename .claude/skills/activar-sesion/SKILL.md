@@ -29,6 +29,10 @@ La ultima activacion cerrada es `docs/validation/ACTIVAR-SESION-06-MOTOR.md`
 
 - **La fuente es la extraccion**: nada en cuarentena ni en tramos no citables; las citas, solo las
   que la extraccion ya dejo citables, por la CLI filtrada.
+- **`knowledge/spec/ambiguedades.yaml` esta en la lista de `docs/runbooks/LECTURA.md`**, por la
+  deuda abierta de `docs/state/DEUDA.md` que nombra ese fichero: una activacion lo abre solo si su
+  encargo levanta ese veto nombrandolo (`LECTURA.md`, «Quién manda»; D4a de
+  `trabajo/restos-de-textos`).
 - **Lo fijado no se pisa.** Si una respuesta contradice un valor CONFIRMED, una regla con su
   `literal`, un ADR o una respuesta anterior del trader: PARADA, con las dos fuentes. Se corrige
   por su regimen: `CORRECT` sobre parametro, regla o evidencia (con `supersede` si retira otro

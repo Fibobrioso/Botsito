@@ -23,7 +23,12 @@ pasa además, copiada entera, la LECTURA propia del encargo, si la trae.
 - `src/botsito/corpus/libro.py` y `tests/unit/test_guardia_claude.py`.
 - Las líneas 39 a 119 de `tests/unit/test_puerta_holdout.py`. El tramo es el de hoy: si una rama
   cambia ese fichero, su encargo da el tramo nuevo.
-- `knowledge/cases/meses_reservados.yaml` y `knowledge/spec/ambiguedades.yaml`.
+- `knowledge/cases/meses_reservados.yaml` y `knowledge/spec/ambiguedades.yaml`. Del segundo, por
+  qué está aquí lo dice la deuda abierta de `docs/state/DEUDA.md` que nombra ese fichero (la de la
+  pregunta de A-56). Una rama de ambigüedades o de activación de una sesión, que lo necesita, lo
+  abre solo si su encargo levanta este veto nombrándolo (abajo, «Quién manda»); a ella remiten
+  `CLAUDE.md` («Ambiguedades»), `docs/runbooks/AMBIGUEDADES.md` y la skill `activar-sesion` (D4a
+  de `trabajo/restos-de-textos`).
 - De `docs/plan/HOJA-DE-RUTA.md`, las secciones «Marcador» y «Fechas fijas».
 - De `docs/state/HISTORIA.md`, todo lo que no sea un tramo por número de línea o sus encabezados.
 
@@ -44,7 +49,11 @@ ficheros para comprobarla: por eso no se dice aquí qué lleva dentro cada uno.
 
 Un encargo puede añadir restricciones a esta lista. Para levantar una tiene que nombrarla y decir qué
 tramo se lee y para qué. Cuando haya que contrastar una regla con uno de los ADR de la lista, el
-encargo dice qué sección se lee; si no lo dice, se pregunta antes de abrirlo.
+encargo dice qué sección se lee; si no lo dice, no se abre: se anota «sin contrastar: ADR vetado
+por LECTURA.md» y lo decide el consultor. Así lo dicen también `CLAUDE.md` (el párrafo «Una
+prohibicion escrita aqui que no salga de un ADR…»), el punto 2 del `auditor-encargo` y el paso 5
+de `fase-cero` (D4b de `trabajo/restos-de-textos`; hasta entonces aquí decía «se pregunta antes de
+abrirlo»).
 
 ## Si algo de la lista se abre por error
 

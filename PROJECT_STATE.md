@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/restos-de-textos
 
 ## Current Feature
-Ninguna abierta: trabajo/textos-de-infraestructura cerrada en main (stable/F40n-textos-de-infraestructura). Lo siguiente, en la Next Action.
+trabajo/restos-de-textos, EN CURSO: los huecos que se conocen en los textos que escribió trabajo/textos-de-infraestructura (D1 a D7). Encargo docs/encargos/trabajo-restos-de-textos.md; informe docs/validation/RESTOS-DE-TEXTOS.md.
 
 ## Stable Main State
 87538a7e · merge de `trabajo/textos-de-infraestructura` (tag `stable/F40n-textos-de-infraestructura`), sobre `stable/F40m-lectura-rejilla-h4` (ca46624f). Informe docs/validation/TEXTOS-DE-INFRAESTRUCTURA.md; el registro del cierre, al final de HISTORIA.
@@ -87,8 +87,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 108 (2026-12-10).
+— ninguna desde el Archivo 109 (2026-12-11).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 108 (2026-12-10).
+— ninguna desde el Archivo 109 (2026-12-11).
