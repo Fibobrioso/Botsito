@@ -958,6 +958,14 @@ porta código de Python se prueba contra los mismos casos que sus tests.
 - **Hecho cuando:** RITUAL, cerrar-rama, entregar-rama, CONTRATO-DE-RAMA.md, DECISIONES-DE-PROCESO.md y CLAUDE.md dicen lo mismo de la CI de fix/, el PASO 1, el mensaje final y la negativa; test_skills.py vigila las citas de RITUAL; salen de DEUDA.md las deudas de los puntos 3 y 7 del revisor y del mensaje final.
 - **Estado:** HECHA (`trabajo/textos-de-infraestructura`, `stable/F40n-textos-de-infraestructura`; TEXTOS-DE-INFRAESTRUCTURA.md).
 
+### G.13 · Los restos de los textos de trabajo
+- **Refs:** —
+- **Qué es:** los huecos conocidos de los textos de trabajo/textos-de-infraestructura, cerrados: cerrar-rama propone el tag desde «Last Stable Commit» y dice qué hacer con un /cerrar-rama mal tecleado; RITUAL dice el test saltado sin contrato, el commit de estado sin coautoría, los formatos del registro y de las cabeceras de PROJECT_STATE.md, y dónde queda el run de fix/ de la entrega; CLAUDE.md dice quién rodea y la excepción de la letra e); LECTURA.md, CLAUDE.md, el auditor-encargo y fase-cero dicen lo mismo de un ADR vetado y de ambiguedades.yaml; el README de runbooks, completo; test_skills.py mira también ERRORES-RECURRENTES.md, LECTURA.md y DECISIONES-DE-PROCESO.md (encargo de trabajo/restos-de-textos, D1 a D7).
+- **Depende de:** G.12.
+- **Quién:** la sesión, con el encargo del consultor.
+- **Hecho cuando:** RITUAL, cerrar-rama, entregar-rama, abrir-rama, LECTURA.md, el auditor-encargo, fase-cero y CLAUDE.md dicen lo mismo del último tag, de una negativa de la guardia y de un ADR vetado (RESTOS-DE-TEXTOS.md, §5); test_las_citas_de_ritual_existen recorre los tres textos nuevos y pasa.
+- **Estado:** HECHA (`trabajo/restos-de-textos`, `stable/F40o-restos-de-textos`; RESTOS-DE-TEXTOS.md).
+
 ## Carril: material reservado que no se toca
 
 - Febrero de 2026 (heredado 6): no se toca ni se descarga.
