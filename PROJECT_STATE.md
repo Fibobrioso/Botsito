@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/restos-de-textos
+main
 
 ## Current Feature
-trabajo/restos-de-textos, EN CURSO: los huecos que se conocen en los textos que escribió trabajo/textos-de-infraestructura (D1 a D7). Encargo docs/encargos/trabajo-restos-de-textos.md; informe docs/validation/RESTOS-DE-TEXTOS.md.
+Ninguna abierta: trabajo/restos-de-textos cerrada en main (stable/F40o-restos-de-textos). Lo siguiente, en la Next Action.
 
 ## Stable Main State
-87538a7e · merge de `trabajo/textos-de-infraestructura` (tag `stable/F40n-textos-de-infraestructura`), sobre `stable/F40m-lectura-rejilla-h4` (ca46624f). Informe docs/validation/TEXTOS-DE-INFRAESTRUCTURA.md; el registro del cierre, al final de HISTORIA.
+969cfa21 · merge de `trabajo/restos-de-textos` (tag `stable/F40o-restos-de-textos`), sobre `stable/F40n-textos-de-infraestructura` (87538a7e). Informe docs/validation/RESTOS-DE-TEXTOS.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-87538a7e · merge trabajo/textos-de-infraestructura: los textos de trabajo dicen una sola cosa (último tag, revisor, negativa de la guardia, LECTURA.md, la CI de fix/ ACEPTADA, PASO 1 siempre, mensaje final) · tag stable/F40n-textos-de-infraestructura
+969cfa21 · merge trabajo/restos-de-textos: los restos de los textos de trabajo (tag desde Last Stable Commit, formatos del cierre, quién rodea, LECTURA y los ADR vetados, el run de la entrega, las citas de RITUAL) · tag stable/F40o-restos-de-textos
 
 ## Tests Currently Passing
 2445 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
