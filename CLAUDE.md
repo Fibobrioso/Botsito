@@ -217,9 +217,9 @@ Code bloquea su carpeta `Backtest marzo 2026`.
 tres veces este fichero fue mas estricto que ADR-0021 sin que ningun ADR lo dijera y bloqueo un paso
 que el proceso exige. Si se aparta del ADR, o se corrige aqui o se cambia el ADR, pero no se deja el
 desacuerdo por escrito (historia de las tres, en `docs/runbooks/MIRAR-EL-MATERIAL.md`). Si ese ADR
-esta en la lista de `docs/runbooks/LECTURA.md` y el encargo no levanta el veto nombrandolo, no se
-abre: se anota «sin contrastar: ADR vetado por LECTURA.md» y lo decide el consultor
-(`docs/runbooks/LECTURA.md`, «Quién manda»).
+esta en la lista de `docs/runbooks/LECTURA.md` y el encargo no levanta el veto nombrandolo y
+diciendo que seccion se lee, no se abre: se anota «sin contrastar: ADR vetado por LECTURA.md» y
+lo decide el consultor (`docs/runbooks/LECTURA.md`, «Quién manda»).
 - Guardia: la de Claude Code bloquea leer el contenido de lo del punto 3 (abajo). La barrera sigue
   siendo el codigo: `casos_reservados` y la puerta de ADR-0033.
 
@@ -235,6 +235,7 @@ tabla de `PROJECT_STATE.md` son exactamente las abiertas),
 `tests/contract/test_spec_docs_generados.py`, `tests/unit/test_hoja_preguntas.py` (la hoja de
 preguntas no lleva una cerrada) y `tests/unit/test_reabrir_y_fuente_documental.py` (REOPEN y
 fuentes documentales).
+
 `knowledge/spec/ambiguedades.yaml` esta en la lista de `docs/runbooks/LECTURA.md`, por la deuda
 abierta de `docs/state/DEUDA.md` que nombra ese fichero: una rama de ambiguedades o de activacion
 de una sesion lo abre solo si su encargo levanta ese veto nombrandolo (`LECTURA.md`, «Quién manda»).

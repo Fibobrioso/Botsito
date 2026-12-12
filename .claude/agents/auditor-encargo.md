@@ -46,9 +46,9 @@ propia del encargo, vale ademas.
    distinta y cual es posterior (por los tags `stable/` de las ramas que los trajeron). Para cada
    regla, busca el ADR del que sale: si `CLAUDE.md` o un runbook dicen otra cosa que el ADR, es
    INCORRECTA o MATIZ, y lo dices con las dos citas. Si ese ADR esta en la lista de
-   `docs/runbooks/LECTURA.md` y el encargo no levanta el veto nombrandolo, no lo abres: anotas
-   «sin contrastar: ADR vetado por LECTURA.md», y lo decide el consultor (`LECTURA.md`, «Quién
-   manda»).
+   `docs/runbooks/LECTURA.md` y el encargo no levanta el veto nombrandolo y diciendo que seccion se
+   lee, no lo abres: anotas «sin contrastar: ADR vetado por LECTURA.md», y lo decide el consultor
+   (`LECTURA.md`, «Quién manda»).
 3. **Lo que el repo pide y el encargo no dice.** Busca con grep el nombre de la rama, su tema y
    sus ids en la Next Action de `PROJECT_STATE.md` y en sus «Pendientes heredados», en
    `docs/state/DEUDA.md` (la deuda abierta: las deudas que nombran los ficheros o las piezas que el

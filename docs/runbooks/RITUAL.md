@@ -222,8 +222,9 @@ la orden las pedía). Van aquí porque en `main`, tras el tag, solo puede cambia
    `# Registro de cierre · <rama> (<fecha>)` y, como mínimo:
    - el tag, y el merge escrito como `git rev-parse "stable/<tag>^{commit}"`: su sha todavía no
      existe, y el literal queda después en `Last Stable Commit`. El registro nombra su tag antes
-     que ningún otro `stable/`: la rama siguiente toma por último tag el primer `stable/` del tramo
-     del último registro (skill `abrir-rama`, paso 1; D3 de `trabajo/restos-de-textos`);
+     que ningún otro `stable/`: la rama siguiente lee el último tag de `PROJECT_STATE.md` y lo
+     cruza con el primer `stable/` del tramo del último registro (skill `abrir-rama`, paso 1; D3
+     de `trabajo/restos-de-textos`);
    - los commits de la rama, con su sha corto y de qué trata cada uno, más este;
    - los runs de la CI, con el commit de cada uno y su resultado: los de la CI de Linux por
      `fix/<rama>`, que tiene toda rama `trabajo/*` («Antes del merge: la CI de Linux»), con sus
