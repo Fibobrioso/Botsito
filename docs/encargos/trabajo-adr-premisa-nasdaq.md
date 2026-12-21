@@ -2,12 +2,9 @@
 
 Dado por Aleks (consultor) el 2026-12-21, en un solo mensaje con dos textos pegados (el encargo y
 un AÑADIDO), recibido a las 17:30 de Lima (`date`). Copiados tal cual, uno detrás de otro. El ADR
-que el encargo manda escribir va declarado aquí en un bloque `ids-inexistentes`, como exige
-`knowledge validate`; el bloque solo exime a este documento, y sale en el commit que crea el ADR:
-
-```ids-inexistentes
-ADR-0102 — el encargo lo manda escribir en D1 (la salida C y la premisa en el NAS100); aún no existe
-```
+que el encargo manda escribir fue declarado aquí en un bloque `ids-inexistentes`, como exige
+`knowledge validate`, y el bloque salió en el commit que creó el ADR. Un segundo añadido, A8, llegó
+el mismo día, antes de ese commit, y va al final.
 
 ## El encargo
 
@@ -128,3 +125,16 @@ ADR-0102 — el encargo lo manda escribir en D1 (la salida C y la premisa en el 
 > - A7 (dato de Aleks, 2026-12-21, 17:26, con un guion del consultor fuera del repo, sin revisar por la sesión): stop estimado en el NAS100 en julio de 2024, trasladando la proporción entre el stop y las velas de M1 de 186 operaciones de EURUSD de construcción. Con la caja en M1: de 4 a 8 puntos de 07 a 15 hora de España, y de 14 a 24 de 16 a 22. Con la caja en M5: de 8 a 19 y de 33 a 52. Es una estimación del tamaño, no de resultados.
 > - En D1, punto 9, detrás de «con stops del Nasdaq supuestos y no medidos», añade: «; el 2026-12-21, antes de escribir este ADR, se estimó además el tamaño del stop por horas con las velas de julio de 2024, sin ninguna operación ni resultado de NAS100».
 > - Si el commit de D1 a D4 ya está hecho, no lo toques: déjalo escrito en el informe y en «Para la orden de cierre».
+
+## El añadido A8
+
+> AÑADIDO A8 del consultor (2026-12-21), para trabajo/adr-premisa-nasdaq. Cópialo tal cual al final del encargo.
+>
+> Verifica primero que ADR-0039 §1 solo admite leer la columna de fechas antes de declarar un libro con una excepción por libro (sus NOTAS de ADR-0046, ADR-0078 y ADR-0100). Si no es así, para y dilo.
+>
+> Si es así:
+> 1. La «Decision» de ADR-0102 gana un punto 11, literal: «La excepción de ADR-0039 §1 se extiende a los libros de NAS100 de este backtest (julio, abril, agosto y enero de 2024): Aleks lee solo su columna de fechas, la mínima y la máxima de dateStart, una vez y antes de declarar cada libro, para comprobar que no trae días de otros meses, y se declara el mismo día en HOLDOUT-EXPOSICIONES.md. Estos meses no se sortean.»
+> 2. docs/adr/0039-ningun-libro-se-lee-sin-su-formato-y-su-huso.md gana una NOTA fechada con lo mismo, con la forma de las anteriores y sin tocar el cuerpo. Va en el mismo commit que D1, D2 y D3. Si ese commit ya está hecho, en uno nuevo, sellado.
+> 3. El contrato añade ese fichero a rutas_permitidas en ese mismo commit.
+>
+> Nada más cambia.

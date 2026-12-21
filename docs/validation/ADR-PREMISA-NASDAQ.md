@@ -9,10 +9,6 @@ Rama `trabajo/adr-premisa-nasdaq`, abierta el 2026-12-21 desde `main` en 8ab8e8e
 estado sobre el merge 969cfa21 del tag `stable/F40o-restos-de-textos`). Encargo:
 `docs/encargos/trabajo-adr-premisa-nasdaq.md`, recibido a las 17:30 de Lima (`date`). Tramo: R4.
 
-```ids-inexistentes
-ADR-0102 — lo crea esta rama en el commit de D1 a D4; hasta entonces este informe lo nombra sin que exista
-```
-
 ## 1. La base
 
 Comprobada con git antes del primer commit (skill `abrir-rama`, paso 1), a las 17:30 de Lima:
@@ -48,6 +44,26 @@ El añadido del consultor, entero:
 
 El añadido llegó en el mismo mensaje que el encargo, antes de escribir el ADR: su frase va en el punto
 9 de la «Decision».
+
+El añadido A8, entero, a la vista de la sesión a las 18:17 (`date`), con la fase 0 ya escrita y su
+`make check` en marcha, y antes del commit de D1 a D4:
+
+> AÑADIDO A8 del consultor (2026-12-21), para trabajo/adr-premisa-nasdaq. Cópialo tal cual al final del encargo.
+>
+> Verifica primero que ADR-0039 §1 solo admite leer la columna de fechas antes de declarar un libro con una excepción por libro (sus NOTAS de ADR-0046, ADR-0078 y ADR-0100). Si no es así, para y dilo.
+>
+> Si es así:
+> 1. La «Decision» de ADR-0102 gana un punto 11, literal: «La excepción de ADR-0039 §1 se extiende a los libros de NAS100 de este backtest (julio, abril, agosto y enero de 2024): Aleks lee solo su columna de fechas, la mínima y la máxima de dateStart, una vez y antes de declarar cada libro, para comprobar que no trae días de otros meses, y se declara el mismo día en HOLDOUT-EXPOSICIONES.md. Estos meses no se sortean.»
+> 2. docs/adr/0039-ningun-libro-se-lee-sin-su-formato-y-su-huso.md gana una NOTA fechada con lo mismo, con la forma de las anteriores y sin tocar el cuerpo. Va en el mismo commit que D1, D2 y D3. Si ese commit ya está hecho, en uno nuevo, sellado.
+> 3. El contrato añade ese fichero a rutas_permitidas en ese mismo commit.
+>
+> Nada más cambia.
+
+Lo que pide verificar primero se cumple: ADR-0039 §1 no deja leer ningún libro sin declarar, y las
+únicas tres excepciones son sus NOTAS, cada una para unos libros nombrados y solo para la columna de
+fechas: la de ADR-0046 (marzo), la de ADR-0078 (julio de 2026) y la de ADR-0100 (enero y julio de
+2024, del backtest con costes). Ninguna cubre los libros de NAS100. Se sigue, y va en el commit de
+D1 a D4: el punto 11 de la «Decision», la NOTA y el fichero en `rutas_permitidas`.
 
 ## 3. 0.0 · Afirmaciones del consultor
 
@@ -271,6 +287,7 @@ que ninguna cifra pre-registrada esté copiada como valor.
 | 17:30:56 | `git checkout -b …` seguido de un `grep -c` cuya ruta salía de `$(ls -t …)` | el argumento se construye al ejecutarse | rutas literales, cada orden en su llamada (lo que propone) |
 | 17:31:49 | `cp`, `sed -i '304r …'` sobre HOLDOUT-EXPOSICIONES.md y dos órdenes más | un programa de `sed` fuera de lo admitido | la forma que propone: un guion escrito con Write y lanzado en otra llamada, que deja su salida fuera del repo sin imprimir ninguna línea; luego `cp` |
 | 17:36:00 | un `grep` seguido de `date` | `date` es una ejecución y llevaba otra orden delante | `date`, en su llamada |
+| 17:40:23 | `uv run pytest` del test nuevo, en una copia fuera del repo | el código nombra la carpeta «.», que contiene material protegido (el test buscaba el ADR con `glob`) | la forma que propone: rutas literales; el test nombra el ADR por su ruta entera |
 
 El auditor tuvo dos más, por la forma del comando, y las cuenta en su informe.
 
@@ -284,4 +301,4 @@ El auditor tuvo dos más, por la forma del comando, y las cuenta en su informe.
 
 ## Estado
 
-EN CURSO: fase 0 terminada, sin parada. Falta el commit de D1 a D4.
+EN CURSO: fase 0 terminada, sin parada, y D1 a D4 escritos. Falta el informe final y el revisor.

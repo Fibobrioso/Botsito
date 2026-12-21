@@ -1,0 +1,166 @@
+# La premisa en el NAS100, PRE-REGISTRADA antes de que el libro del trader llegue a nadie del
+# proyecto (ADR-0102, punto 5). Reglas propuestas por el consultor el 2026-12-12 y el 2026-12-21 y
+# aprobadas por Aleks al ordenar la rama trabajo/adr-premisa-nasdaq. Lo ya pre-registrado no se
+# copia: se nombra su clave en docs/plan/PREMISA-COSTES.yaml (premisa), en
+# docs/plan/MEDIDA-COSTES-2024.yaml (medida_2024), en knowledge/cases/criterio_fidelidad.yaml, bloque
+# rentabilidad (rentabilidad), en docs/plan/META-TECHO-PAREJAS.yaml (meta), en
+# knowledge/spec/parametros.yaml (registro) o en knowledge/cuentas/ftmo-2step-swing-100k.yaml
+# (perfil). Las condiciones del backtest son instrucciones para la plataforma del trader, no
+# parámetros del bot. Las letras de los comentarios son las de D2 del encargo.
+# NO SE EDITA: tests/unit/test_premisa_nasdaq.py fija su sha256, así que cambiar un byte exige
+# cambiar ese test a la vista en el mismo commit.
+decidido_el: "2026-12-21"
+decision: ADR-0102
+instrumento:
+  del_backtest: NAS100 de Dukascopy (USATECHIDXUSD)
+  en_ftmo: US100.cash, el CFD de la cuenta 2-Step Swing
+  registro_instrumento: no cambia
+
+# a)
+meses:
+  lista: ["2024-07", "2024-04", "2024-08", "2024-01"]
+  propuestos: los dos primeros de la lista
+  los_demas: entran de uno en uno, en el orden de la lista, mirando solo N o para reponer un mes que no vale; nunca por el resultado
+  condicion: ninguno operado antes por el trader en NAS100, declarado por él por escrito antes de que se abra el libro
+  relaja: ADR-0100 §2, que pedía esa declaración antes de empezar; julio ya está en marcha
+  ya_operado_en_nas100: se salta y entra el siguiente de la lista
+  enero_de_2024: lo operó en EURUSD; se dice junto a cualquier cifra que lo incluya
+  regimen: material de construcción por ADR-0102, para la premisa y nada más, con el régimen de ADR-0100 §2; entran SIN ABRIR y fuera del repo hasta su rama, no van a meses_reservados.yaml y no son construccion de criterio_fidelidad.yaml
+
+# b)
+condiciones:
+  activo: NAS100 de Dukascopy (USATECHIDXUSD)
+  cuenta_usd: 100000
+  spread_puntos_del_indice: "1.5"
+  comision: 0
+  apalancamiento: "1:10"
+  deslizamiento: sin activar
+  velas_suavizadas: desactivadas
+  periodo_de_julio: del 2024-07-01 00:00 al 2024-07-31 23:59
+  riesgo_por_operacion: premisa backtest_del_trader.condiciones.riesgo_por_operacion_pct
+  graba: vídeo y voz en directo de las sesiones enteras
+  exporta: el libro completo
+  no_manda: ni capturas de Analytics ni resultados
+  orden_que_no_cabe_por_margen: la abre con el tamaño máximo que le deje la plataforma y lo dice; el tamaño no entra en la medida, porque R sale de los precios
+
+# c)
+operativa:
+  escrito_del_trader: las temporalidades del sesgo, de la liquidez y de la caja, el horario y si cierra en el día
+  cuando: antes de que se abra el libro; sin ese escrito no se abre
+  si_llega_despues_de_empezar_a_operar: se acepta y se dice
+  cambia_de_temporalidades_dentro_de_un_mes: ese mes es no válida
+  cambia_entre_un_mes_y_otro: lo dice en un escrito nuevo; cuentan juntos solo los meses hechos con la operativa del último escrito, y los demás se tratan como no válidos y se reponen
+  operacion_fuera_de_su_horario: entra igual, contada aparte
+
+# d)
+cuando_vale:
+  por: mes, con el vídeo y la voz contra el libro
+  usa_solo: [la fecha, la dirección, la entrada, el stop inicial]
+  se_buscan: todas las filas, no hasta llegar a un mínimo
+  estados: los de VOZ-ENERO-2024.md (su §3.0), con la tolerancia de aquí en lugar de la de 3 puntos en todos ellos
+  tolerancia_entrada_puntos_del_indice: "1.5"
+  contradice: aparece con otra dirección, en otro minuto o con la entrada a más de tolerancia_entrada_puntos_del_indice
+  encontradas: COINCIDE y APARECE, con o sin entrada legible, también las débiles, que además se cuentan aparte
+  comprobado_si_se_cumplen_las_cinco:
+    sin_fila: ninguna operación nombrada por la voz o vista llenada en el vídeo queda sin fila
+    contradice: ninguna fila en CONTRADICE
+    encontradas_minimo_pct_de_todas_las_filas_del_mes: 50
+    no_aparece_maximo_pct_de_las_filas_cuya_hora_ensena_el_video: 10
+    condiciones: el spread, la comisión y el riesgo se ven o se dicen al menos una vez en el mes
+  las_demas_filas: sin comprobar, también las de una sesión sin grabar; se cuentan por causa
+  si_algo_falla: el mes es no válida, se dice qué faltó y no se lee ninguna cifra de él; no cuenta para N y se repone con el siguiente de la lista
+  relaja: la regla de tolerancia cero de VOZ-ENERO-2024.md y lo que pide ADR-0100 §2, a sabiendas (ADR-0102, punto 5)
+
+# n)
+unidades:
+  calculo: D, P y el spread, en unidades mínimas del precio
+  se_imprime_en: puntos del índice
+  escala_de_dukascopy: la de los precios de USATECHIDXUSD la mide la rama de entrada; aquí no se fija
+
+# e)
+medidas:
+  d: el valor absoluto de entrada menos stop inicial
+  p: salida menos entrada, por la dirección
+  comision: 0, salvo lo de costes_reales
+  r: p entre d, sin swap
+  sin_stop_inicial: fuera y contada
+  d_igual_a_0: error
+
+# f)
+formas_del_spread:
+  regla: ADR-0101, punto 1, aplicada a NAS100 por ADR-0102
+  tal_cual: p tal cual
+  menos_spread: p menos condiciones.spread_puntos_del_indice
+  lecturas_distintas: no_concluyente, por el spread sin determinar
+
+# g)
+costes_reales:
+  de: US100.cash en FTMO, cuando su historial esté leído
+  spread: para cada mes medido que el historial cubra, el spread mediano de las horas del horario declarado en operativa; lo que pase de condiciones.spread_puntos_del_indice se resta además a las operaciones de ese mes, en las dos formas
+  comision: si es distinta de 0, se pasa a puntos del índice en cada operación y se resta igual
+  mes_que_el_historial_no_cubre: la mayor de las medianas mensuales que sí haya, aunque sean de meses que no se miden, y se dice
+  mientras_no_este_leido: una lectura gana es «gana, PROVISIONAL»
+
+# h) y k)
+lectura:
+  sobre: todos los meses comprobados juntos, y nunca con menos de dos
+  de: una sola medida con lectura, la de R por riesgo
+  antes_de_leer:
+    cuando: la lista de meses no está agotada y, además, N es menor que rentabilidad n_minimo o hay menos de dos meses comprobados que aporten operaciones medidas
+    da: solo N y qué mes toca pedir; ni esperanza, ni percentiles, ni lectura
+  orden: [insuficiente, gana, no_gana, no_concluyente]
+  insuficiente: la lista de meses está agotada y, además, o hay menos de dos meses comprobados que aporten operaciones medidas o N es menor que rentabilidad n_minimo; solo se da N
+  gana: N al menos rentabilidad n_minimo, esperanza al menos rentabilidad esperanza_minima_r y percentil rentabilidad percentil_remuestreo mayor que 0
+  no_gana: esperanza menor que 0, o el percentil meta propios.percentil_alto por debajo de meta propios.techo_no_gana_si_percentil_alto_por_debajo_de_r
+  no_concluyente: el resto
+  un_mes_solo: nunca se da una cifra de un mes solo
+  que_se_hace_con_cada_una: ADR-0102, punto 6
+
+# i)
+limites_de_cuenta:
+  cuando: con gana
+  cuales: d) y e) del bloque rentabilidad, por esta cuenta y ninguna otra
+  cuenta: una por mes, que empieza en el capital inicial
+  mueve: cada operación mueve premisa backtest_del_trader.condiciones.riesgo_por_operacion_pct del capital inicial por su R, en el orden de dateEnd; los empates, por el orden del libro
+  dia: el de perfil firma_huso_corte
+  saldo_de_corte: el del último cierre anterior a las 00:00 de ese día (registro firma_base_perdida_diaria)
+  saldos_por_operacion:
+    minimo: el saldo antes de sumarla menos, por ella y por cada otra que esté abierta en ese instante, lo que costaría su stop en esa forma, (D + lo restado) ÷ D en R y nunca menos de 1
+    despues: el saldo después de sumarla
+  abiertas_a_las_00_00: para el día que acaba se mira también el saldo tras su último cierre (o el de corte, si no hubo) menos lo que costaría el stop de todas ellas, contra el saldo de corte de ese día; el día siguiente empieza con ese saldo sin restar los stops
+  falla_d: el saldo de corte menos cualquiera de esos saldos llega a rentabilidad perdida_diaria_max del capital inicial
+  falla_e: alguno de esos saldos baja del capital inicial menos rentabilidad perdida_total_max
+  basta: que falle en una de las dos formas de formas_del_spread para que la lectura sea no_concluyente
+  la_f: la de ADR-0092 §3, que aplica meta lecturas.techo, no se comprueba aparte; d) y e) son más estrictas que los límites de la firma
+
+# j)
+remuestreo:
+  por: días de mercado, con o sin operaciones, del primer al último día que el trader diga que grabó
+  con: rentabilidad replicas_remuestreo y semilla_remuestreo, y los percentiles rentabilidad percentil_remuestreo y meta propios.percentil_alto
+  dia_de_mercado: de lunes a viernes, en registro huso_operativa, salvo los que no tengan ninguna vela en el dataset del mes
+
+# l)
+imprime_sin_lectura:
+  - la mediana y los cuartiles de D
+  - cuántas operaciones no habrían cabido por margen con ese riesgo y con el apalancamiento de US100.cash que se lea en la plataforma, hoy sin comprobar
+  - el deslizamiento por operación que llevaría la esperanza a rentabilidad esperanza_minima_r
+  - el mismo cálculo con lote fijo (p entre la mediana de d), como diagnóstico
+
+# m)
+hereda_de_medida_2024:
+  columnas: las de medida_2024 columnas, y además dateEnd, el instante de la salida
+  control: medida_2024 control, con la c de medidas.comision (0) en lugar de la del EURUSD
+  al_lector: medida_2024 dias_de_mercado.al_lector
+  remuestreo: medida_2024 remuestreo
+  en_un_error: medida_2024 en_un_error
+  no_imprime: medida_2024 no_imprime
+  no_decide: medida_2024 no_decide
+  errores_en_su_orden:
+    - {error: "una fila cuyo día no está entre los de mercado de su mes", aplica: "sí", como: "los días de mercado son los de remuestreo; una fila fuera de ellos para el comando"}
+    - {error: "un número de filas del mes distinto del declarado", aplica: "sí", como: tal cual}
+    - {error: "una D igual a 0", aplica: "sí", como: tal cual}
+    - {error: "un libro sin la columna del control", aplica: "sí", como: tal cual}
+    - {error: "una dirección, una entrada, un stop inicial, una salida o un resultado en USD ilegibles", aplica: "sí", como: "la unidad es la de unidades.calculo, y también un dateEnd ilegible"}
+    - {error: "una declaración que no tiene la forma", aplica: "sí", como: "la forma de la declaración es la que fije la rama de entrada, y los estados admitidos son comprobado y no válida"}
+    - {error: "lo que el lector no acepta", aplica: "sí", como: tal cual}
+  no_hereda: [unidades, regla_1_de_enero, con_la_excepcion, rotulo]

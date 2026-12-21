@@ -172,6 +172,8 @@ trader; esta medida, si merece la pena acercarlo.
 
 > **RECUADRO de ADR-0099 (2026-11-23, `trabajo/puente-techo`; el cuerpo no se toca).** A lo que la salida C manda revisar (F17, S-14, A-16 y el contraste con el trader), ADR-0099 añade una medida que C no pedía: el puente del techo pieza a pieza, pre-registrado en `docs/plan/PUENTE-TECHO.yaml`. No cambia el modelo de §1 ni la salida, que sigue siendo C; releer la meta con otro modelo sigue pidiendo un ADR que declare lo visto (§5). El ADR de Aleks que C pide es el que ADR-0099 §7 acota.
 
+> **RECUADRO de ADR-0102 (2026-12-21, `trabajo/adr-premisa-nasdaq`; el cuerpo no se toca).** La salida C se resuelve en ADR-0102: el EURUSD en M1 queda congelado y no se graba la sesión siguiente.
+
 ### 4. Tres ajustes
 
 a) **El techo positivo es necesario, no suficiente.** Las operaciones son de un backtest manual en

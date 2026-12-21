@@ -43,6 +43,13 @@ phase: post-F14 (rama `trabajo/mayo-dev-ingerido`)
    > de otros meses (ADR-0037), y lo declara el mismo día en `HOLDOUT-EXPOSICIONES.md`. Estos meses
    > no se sortean.
 
+   > **NOTA del 2026-12-21 (ADR-0102, punto 11; añadido A8 del consultor; no reescribe el
+   > cuerpo).** La excepción de arriba se extiende a los libros del backtest del trader en NAS100
+   > (julio, abril, agosto y enero de 2024): Aleks lee solo su columna de fechas (la mínima y la
+   > máxima de `dateStart`), una vez y antes de declarar cada libro, para comprobar que no trae días
+   > de otros meses, y se declara el mismo día en `HOLDOUT-EXPOSICIONES.md`. Estos meses no se
+   > sortean.
+
 2. **Los formatos salen de un vocabulario cerrado** (`corpus.libros.FORMATOS`), hoy de dos:
    `AAAA/MM/DD HH:MM:SS` y `AAAA-MM-DD HH:MM:SS`. No hay DD/MM ni MM/DD: el orden de un formato con
    día y mes intercambiables no se ha demostrado en ningún libro. Un formato nuevo entra en el

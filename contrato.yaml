@@ -10,6 +10,7 @@ rutas_permitidas:
   - docs/adr/0100-la-premisa-se-mide-con-costes.md  # solo un recuadro
   - docs/adr/0099-la-salida-c-se-resuelve-midiendo-primero.md  # solo un recuadro
   - docs/adr/0098-la-meta-se-mide-en-la-corrida-3.md  # solo un recuadro
+  - docs/adr/0039-ningun-libro-se-lee-sin-su-formato-y-su-huso.md  # solo una NOTA (añadido A8)
   - docs/adr/README.md
   - docs/plan/PREMISA-NASDAQ.yaml  # nuevo
   - tests/unit/test_premisa_nasdaq.py  # nuevo
