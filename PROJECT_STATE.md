@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/adr-premisa-nasdaq
 
 ## Current Feature
-Ninguna abierta: trabajo/restos-de-textos cerrada en main (stable/F40o-restos-de-textos). Lo siguiente, en la Next Action.
+trabajo/adr-premisa-nasdaq, EN CURSO: el ADR de la salida C que pide ADR-0099 §7 y el criterio con que se leerá el backtest del trader en NAS100, escritos antes de que llegue el libro. Encargo docs/encargos/trabajo-adr-premisa-nasdaq.md; informe docs/validation/ADR-PREMISA-NASDAQ.md.
 
 ## Stable Main State
 969cfa21 · merge de `trabajo/restos-de-textos` (tag `stable/F40o-restos-de-textos`), sobre `stable/F40n-textos-de-infraestructura` (87538a7e). Informe docs/validation/RESTOS-DE-TEXTOS.md; el registro del cierre, al final de HISTORIA.
@@ -87,8 +87,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 109 (2026-12-11).
+— ninguna desde el Archivo 110 (2026-12-21).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 109 (2026-12-11).
+— ninguna desde el Archivo 110 (2026-12-21).
