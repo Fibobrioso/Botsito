@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/comando-premisa-nasdaq
+main
 
 ## Current Feature
-EN CURSO: trabajo/comando-premisa-nasdaq, F (1) de la Next Action (R4.11): el comando que medirá el backtest del trader en NAS100 con docs/plan/PREMISA-NASDAQ.yaml, escrito y probado con datos inventados. Encargo: docs/encargos/trabajo-comando-premisa-nasdaq.md; informe: docs/validation/COMANDO-PREMISA-NASDAQ.md.
+Ninguna abierta: trabajo/comando-premisa-nasdaq cerrada en main (stable/F40q-comando-premisa-nasdaq). Lo siguiente, en la Next Action.
 
 ## Stable Main State
-c2a54f05 · merge de `trabajo/adr-premisa-nasdaq` (tag `stable/F40p-adr-premisa-nasdaq`), sobre `stable/F40o-restos-de-textos` (969cfa21). Informe docs/validation/ADR-PREMISA-NASDAQ.md; el registro del cierre, al final de HISTORIA.
+5fd4e855 · merge de `trabajo/comando-premisa-nasdaq` (tag `stable/F40q-comando-premisa-nasdaq`), sobre `stable/F40p-adr-premisa-nasdaq` (c2a54f05). Informe docs/validation/COMANDO-PREMISA-NASDAQ.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-c2a54f05 · merge trabajo/adr-premisa-nasdaq: ADR-0102, la salida C cambia de objetivo y la premisa se mide en NAS100, con PREMISA-NASDAQ.yaml pre-registrado · tag stable/F40p-adr-premisa-nasdaq
+5fd4e855 · merge trabajo/comando-premisa-nasdaq: el comando que mide el backtest del trader en NAS100 con PREMISA-NASDAQ.yaml, su oráculo y sus tests, con libros inventados · tag stable/F40q-comando-premisa-nasdaq
 
 ## Tests Currently Passing
 2569 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
