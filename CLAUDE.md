@@ -182,7 +182,9 @@ la premisa: no van a meses_reservados.yaml ni son `construccion` de criterio_fid
 leen solo desde sus ramas de entrada (ADR-0100 §2, recuadro del 2026-11-28: la de enero de 2024,
 sin medidas, y la de julio de 2024, con las de los dos meses; y recuadro del 2026-11-29: y la del
 vídeo de enero de 2024, sin medidas; y recuadro del 2026-11-30: y la de la voz de enero de 2024,
-que solo localiza y comprueba).
+que solo localiza y comprueba). Desde ADR-0102, la rama de julio de 2024 en EURUSD no se hace;
+los meses de 2024 del backtest en NAS100 (julio y abril; si hacen falta, agosto y enero) son de
+construcción solo para la premisa y se leen solo desde su rama de entrada.
 
 **Lo minimo para fijar el universo SI se lee, y no es abrir.** De un backtest del trader se puede
 leer QUE DIAS CUBRE EL MATERIAL -la columna de fechas- porque eso no es leer una etiqueta ni medir

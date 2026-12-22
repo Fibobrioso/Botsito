@@ -186,6 +186,8 @@ Las dos combinaciones que no salen en la tabla («no gana» por riesgo con «no 
 fijo, y «no concluyente» por riesgo con «no gana» con lote fijo) se leen como la fila de «no
 concluyente».
 
+> **RECUADRO de ADR-0102 (2026-12-21, `trabajo/adr-premisa-nasdaq`; el cuerpo no se toca).** Esta medida no se completa: julio de 2024 en EURUSD no se hace y enero no se mide solo. La premisa se mide en el NAS100 con docs/plan/PREMISA-NASDAQ.yaml.
+
 ### 5. Diagnóstico: su registro frente a nuestra réplica, mes por mes
 
 Sobre los días `dev` de los cuatro meses de construcción, por mes y por los dos bloques {abril y
