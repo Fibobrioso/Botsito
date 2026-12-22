@@ -16,7 +16,7 @@ c2a54f05 · merge de `trabajo/adr-premisa-nasdaq` (tag `stable/F40p-adr-premisa-
 c2a54f05 · merge trabajo/adr-premisa-nasdaq: ADR-0102, la salida C cambia de objetivo y la premisa se mide en NAS100, con PREMISA-NASDAQ.yaml pre-registrado · tag stable/F40p-adr-premisa-nasdaq
 
 ## Tests Currently Passing
-2452 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2536 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 

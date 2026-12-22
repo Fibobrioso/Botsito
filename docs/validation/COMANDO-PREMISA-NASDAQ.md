@@ -33,8 +33,8 @@ La base cuadra con la del encargo en todo.
 |---|---|
 | W1 · leer y matriz de casos | hecha (8 agentes, solo lectura, antes de abrir la rama) |
 | Apertura de la rama y fase 0 | hecha (dabc600e) |
-| W2 · diseñar | hecha (7 agentes: tres diseños, un juez, dos críticos y un cierre) |
-| W3 · escribir y W4 · enfrentar | pendiente |
+| W2 · diseñar | hecha en 2f8ca9a9 (7 agentes: tres diseños, un juez, dos críticos y un cierre) |
+| W3 · escribir y W4 · enfrentar | hechas, en un commit (4 agentes; dos rondas; 1.640 libros al azar sin ninguna diferencia) |
 | W5 · atacar | pendiente |
 | W6 · contrastar | pendiente |
 | Entrega (README, revisor, CI de `fix/`) | pendiente |
@@ -170,6 +170,41 @@ Dos de esas filas pesan: el lector salta sin avisar una fila de otro mes o con l
 y por eso la declaración da el número de TODAS las filas de la pestaña; y no recorta los
 espacios de las celdas, así que lo hace el guion.
 
+## W3 · Escribir
+
+Cuatro agentes, ninguno con error y ninguno ejecutó nada. Tres escribieron a la vez y sin verse: el
+guion, el oráculo y los tests a mano; el cuarto, que solo vio los tests, el generador de casos al
+azar. Al que escribió el oráculo no se le dio el diseño, sino un extracto sin el cálculo: la forma de
+la declaración, los textos de la salida y las elecciones que ninguna clave trae. La fórmula de cada
+cifra la sacó del yaml.
+
+| Fichero | Líneas | Qué es |
+|---|---|---|
+| `scripts/medir_premisa_nasdaq.py` | 1.754 | el comando |
+| `tests/unit/oraculo_premisa_nasdaq.py` | 668 | la segunda implementación, sin funciones de test |
+| `tests/unit/test_medir_premisa_nasdaq.py` | 4.014 | 84 funciones de test, 408 casos |
+
+La sesión leyó enteros el guion y el oráculo antes de lanzarlos.
+
+## W4 · Enfrentar
+
+- **Primera ronda.** 396 casos en verde y 12 en rojo, todos por la única diferencia de fondo entre
+  los dos: un mes que sobra, porque los anteriores de la lista ya bastaban, pero que no se mide («no
+  válida» o saltado). El guion lo calculaba y lo listaba; el oráculo se negaba. PN:24 dice que los
+  demás meses entran «de uno en uno, mirando solo N o para reponer», y no dice qué pasa si entra uno
+  de más que no vale. El texto admite las dos lecturas, así que el comando se niega (3,
+  `mes-de-mas`) y va a las dudas (DU29). Con eso cambian la fila M60 de la matriz y §5.5 del diseño.
+  Los 12 rojos eran tests que ponían un mes caído detrás de dos que ya bastaban: se cambió el orden
+  de sus meses, no lo que esperan. Una consecuencia que conviene saber: con dos meses caídos, un
+  «gana» solo puede salir si enero está entre los medidos.
+- **Segunda ronda.** Ninguna diferencia: 1.640 semillas (40 por cada uno de los 41 perfiles), línea a
+  línea, en unos dos minutos. La constante `SEMILLAS` se subió para eso y volvió a 41.
+
+En la suite quedan 41 semillas, una por perfil, con 200 réplicas; una con las 10.000 del criterio; y
+seis de punta a punta, con su libro. Dos tests comprueban que esas semillas llegan de verdad a cada
+lectura, a cada corte, a cada rebaja y a cada línea de la salida, para que la comparación no sea
+vacía. El fichero entero tarda unos quince segundos.
+
 ## Negativas de la guardia
 
 | Hora | Quién | Comando | Lo que dijo | Lo que se hizo |
@@ -183,6 +218,7 @@ espacios de las celdas, así que lo hace el guion.
 | 01:17 | la sesión | `git add` de los seis ficheros de la apertura y, al final, `grep -c` con `$'\r'` para buscar CR | un argumento que se construye al ejecutarse | `git add` en su llamada, y los finales de línea con `git ls-files --eol` |
 | 01:43 | W2, el diseño parecido | dos lecturas y, al final, `date` | delante de una ejecución solo va preparación | `date`, en su llamada; a las lecturas se renunció |
 | 01:45 | W2, el diseño simple | `ls -la …; date` | lo mismo | lo mismo |
+| 02:56 | la sesión | `uv run python <carpeta de trabajo>/tanda.py …`, para partir la tanda larga en trozos | el guion cambia `sys.path` con un valor que no se calcula | se renunció al guion y se hizo como manda el encargo: subir la constante de semillas y devolverla |
 
 ## Lo que no pude medir
 
@@ -206,6 +242,7 @@ Lo que ninguna clave del yaml ni D1 a D9 resuelve. Las siglas, en el anexo.
 - **DU10 · La base de la pérdida diaria no es `saldo_corte_diario`.** Hoy lo es (PA:1965). **El comando**: 2, porque PN:147 solo describe esa. **Propuesta**: dejarlo así.
 - **DU11 · El «capital inicial» no tiene clave.** **El comando**: `condiciones.cuenta_usd` (PN:38), y 2 si no es igual al `saldo_inicial_cuenta` del perfil (PF:60). **Propuesta**: confirmarlo.
 - **DU26 · Un percentil puede ser la media de R de un solo día (D9).** Con tres días con operaciones o menos entre todos los meses, el percentil 5 impreso es justo el peor día. Pide cien operaciones en tres días. **El comando** lo imprime: ninguna clave pone un mínimo de días y no se lo inventa. **Propuesta**: que el consultor fije un mínimo de días con operaciones, o que lo acepte como caso imposible.
+- **DU29 · Un mes que sobra y que no vale o se saltó.** Los anteriores de la lista ya bastaban y aun así se declara uno más, «no válida» o saltado. PN:24 dice cuándo entra un mes, no qué se hace con uno que entró sin tener que entrar; y contarlo puede tumbar un «gana» (PN:136). **El comando**: 3. **Propuesta**: que no se declare, y que el informe de la rama de entrada lo diga: ese mes no había que pedirlo.
 
 Las que el comando NO puede ver, y por eso no puede negarse:
 
@@ -332,7 +369,7 @@ Campos que la declaración necesita y D2 no nombra (D2 dice «al menos»; los no
 | M57 | Julio «no válida» y abril comprobado | PN:87, 128 | 0: N y «toca agosto» | sí |
 | M58 | Julio saltado; abril y agosto bien | PN:31, 136 | se calcula; el saltado se lista y no cuenta para «más de uno» | sí |
 | M59 | Un comprobado DE MÁS: los anteriores de la lista ya daban N ≥ n_minimo con dos que aportan | PN:24 («mirando solo N… nunca por el resultado») | 3, nombra el mes que sobra, sin cifras (s: el código) | sí |
-| M60 | Uno de más, pero «no válida» o saltado | PN:24, 136 | se calcula: solo puede bajar un «gana»; se lista | sí |
+| M60 | Uno de más, pero «no válida» o saltado | PN:24, 136 | W4: 3, como M59 (DU29). La matriz decía: se calcula, y se lista | sí |
 
 ### 4. Libro y filas
 
