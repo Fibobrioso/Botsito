@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/adr-premisa-nasdaq
+main
 
 ## Current Feature
-trabajo/adr-premisa-nasdaq, EN CURSO: el ADR de la salida C que pide ADR-0099 §7 y el criterio con que se leerá el backtest del trader en NAS100, escritos antes de que llegue el libro. Encargo docs/encargos/trabajo-adr-premisa-nasdaq.md; informe docs/validation/ADR-PREMISA-NASDAQ.md.
+Ninguna abierta: trabajo/adr-premisa-nasdaq cerrada en main (stable/F40p-adr-premisa-nasdaq). Lo siguiente, en la Next Action.
 
 ## Stable Main State
-969cfa21 · merge de `trabajo/restos-de-textos` (tag `stable/F40o-restos-de-textos`), sobre `stable/F40n-textos-de-infraestructura` (87538a7e). Informe docs/validation/RESTOS-DE-TEXTOS.md; el registro del cierre, al final de HISTORIA.
+c2a54f05 · merge de `trabajo/adr-premisa-nasdaq` (tag `stable/F40p-adr-premisa-nasdaq`), sobre `stable/F40o-restos-de-textos` (969cfa21). Informe docs/validation/ADR-PREMISA-NASDAQ.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-969cfa21 · merge trabajo/restos-de-textos: los restos de los textos de trabajo (tag desde Last Stable Commit, formatos del cierre, quién rodea, LECTURA y los ADR vetados, el run de la entrega, las citas de RITUAL) · tag stable/F40o-restos-de-textos
+c2a54f05 · merge trabajo/adr-premisa-nasdaq: ADR-0102, la salida C cambia de objetivo y la premisa se mide en NAS100, con PREMISA-NASDAQ.yaml pre-registrado · tag stable/F40p-adr-premisa-nasdaq
 
 ## Tests Currently Passing
 2452 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
