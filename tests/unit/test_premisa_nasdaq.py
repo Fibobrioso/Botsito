@@ -3,11 +3,14 @@ proyecto (ADR-0102, punto 5; `docs/plan/PREMISA-NASDAQ.yaml`; rama `trabajo/adr-
 
 El modelo es `tests/unit/test_premisa_costes.py`: el yaml se fija por su sha256, escrito aqui, asi
 que cambiar un byte exige cambiar este test a la vista en el mismo commit. Ademas se lee con el
-lector estricto y se comprueban la decision, la lista de meses en su orden, las condiciones, las
-cinco condiciones de «Cuando vale» con sus dos porcentajes, los ordenes de la lectura, los limites
-de cuenta, lo que hereda de MEDIDA-COSTES-2024.yaml con un veredicto por error, que las claves a
-las que remite existen y que no copia ninguna cifra ya pre-registrada; y cinco mutaciones rompen a
-proposito.
+lector estricto y se comprueban la decision, la lista de meses en su orden, las condiciones, la
+operativa que manda, las seis condiciones de «Cuando vale» con sus tres porcentajes, el margen de
+la hora al contar velas, los ordenes de la lectura, los limites de cuenta, lo que hereda de
+MEDIDA-COSTES-2024.yaml con un veredicto por error, que las claves a las que remite existen y que
+no copia ninguna cifra ya pre-registrada; y ocho mutaciones rompen a proposito.
+
+Enmendado el 2026-12-21 con la respuesta del consultor a la revision, antes de que llegue ningun
+libro; la version anterior es la de 731a3ddf.
 """
 
 from __future__ import annotations
@@ -32,10 +35,11 @@ ADR = (
 PREMISA = RAIZ / "docs" / "plan" / "PREMISA-COSTES.yaml"
 MEDIDA = RAIZ / "docs" / "plan" / "MEDIDA-COSTES-2024.yaml"
 META = RAIZ / "docs" / "plan" / "META-TECHO-PAREJAS.yaml"
+F17 = RAIZ / "docs" / "plan" / "F17-HISTORIAL.yaml"
 CRITERIO = RAIZ / "knowledge" / "cases" / "criterio_fidelidad.yaml"
 PARAMETROS = RAIZ / "knowledge" / "spec" / "parametros.yaml"
 PERFIL = RAIZ / "knowledge" / "cuentas" / "ftmo-2step-swing-100k.yaml"
-SHA256 = "86627e16b3cee354bad7a25087ed289f4661d44bb8b2dc19c89fdba055b8b179"
+SHA256 = "31929d85be36318e0ec0a9c793a1538dfafb12cc1db5e677b0995a9f63b8b331"
 
 CLAVES = [
     "decidido_el", "decision", "instrumento", "meses", "condiciones", "operativa", "cuando_vale",
@@ -49,16 +53,20 @@ CONDICIONES = {
     "comision": 0,
     "apalancamiento": "1:10",
 }
-CINCO = {
+SEIS = {
     "sin_fila",
     "contradice",
+    "entrada_desviada",
     "encontradas_minimo_pct_de_todas_las_filas_del_mes",
     "no_aparece_maximo_pct_de_las_filas_cuya_hora_ensena_el_video",
     "condiciones",
 }
 ENCONTRADAS_MINIMO_PCT = 50
 NO_APARECE_MAXIMO_PCT = 10
+ENTRADA_DESVIADA_MAXIMO_PCT = 10
 TOLERANCIA = "1.5"
+MANDA = "manda la operativa del primer mes comprobado;"
+CONTANDO_VELAS = "una vela, "
 ORDEN = ["insuficiente", "gana", "no_gana", "no_concluyente"]
 LIMITES = {
     "cuando", "cuales", "cuenta", "mueve", "dia", "saldo_de_corte", "saldos_por_operacion",
@@ -66,7 +74,7 @@ LIMITES = {
 }  # fmt: skip
 HEREDA = {
     "columnas", "control", "al_lector", "remuestreo", "en_un_error", "no_imprime", "no_decide",
-    "errores_en_su_orden", "no_hereda",
+    "errores_en_su_orden", "si_el_comando_para", "no_hereda",
 }  # fmt: skip
 NO_HEREDA = ["unidades", "regla_1_de_enero", "con_la_excepcion", "rotulo"]
 
@@ -134,14 +142,23 @@ def problemas(doc: Any) -> list[str]:
     for clave, valor in CONDICIONES.items():
         if condiciones.get(clave) != valor:
             salida.append(f"condiciones.{clave} no es {valor!r}")
+    operativa = doc.get("operativa") or {}
+    if not str(operativa.get("cambia_entre_un_mes_y_otro")).startswith(MANDA):
+        salida.append("no manda la operativa del primer mes comprobado")
     vale = doc.get("cuando_vale") or {}
-    cinco = vale.get("comprobado_si_se_cumplen_las_cinco") or {}
-    if set(cinco) != CINCO:
-        salida.append("las condiciones de «Cuando vale» no son las cinco")
-    if cinco.get("encontradas_minimo_pct_de_todas_las_filas_del_mes") != ENCONTRADAS_MINIMO_PCT:
+    margen = vale.get("margen_de_hora") or {}
+    if not str(margen.get("en_el_eje_contando_velas")).startswith(CONTANDO_VELAS):
+        salida.append("el margen al contar velas no es una vela")
+    seis = vale.get("comprobado_si_se_cumplen_las_seis") or {}
+    if set(seis) != SEIS:
+        salida.append("las condiciones de «Cuando vale» no son las seis")
+    desviada = seis.get("entrada_desviada") or {}
+    if desviada.get("maximo_pct_de_las_filas_con_entrada_legible") != ENTRADA_DESVIADA_MAXIMO_PCT:
+        salida.append(f"el maximo de ENTRADA DESVIADA no es {ENTRADA_DESVIADA_MAXIMO_PCT}")
+    if seis.get("encontradas_minimo_pct_de_todas_las_filas_del_mes") != ENCONTRADAS_MINIMO_PCT:
         salida.append(f"el minimo de encontradas no es {ENCONTRADAS_MINIMO_PCT}")
     if (
-        cinco.get("no_aparece_maximo_pct_de_las_filas_cuya_hora_ensena_el_video")
+        seis.get("no_aparece_maximo_pct_de_las_filas_cuya_hora_ensena_el_video")
         != NO_APARECE_MAXIMO_PCT
     ):
         salida.append(f"el maximo de NO APARECE no es {NO_APARECE_MAXIMO_PCT}")
@@ -204,6 +221,8 @@ def test_las_claves_a_las_que_remite_existen() -> None:
     for clave in ("huso_operativa", "firma_base_perdida_diaria"):
         assert f"registro {clave}" in texto, clave
         assert clave in registro, clave
+    assert "cubre_si a_minutos_con_tick y b_huecos de docs/plan/F17-HISTORIAL.yaml" in texto
+    assert {"a_minutos_con_tick", "b_huecos"} <= set(leer_yaml(F17)["cubre_si"])
     assert "perfil firma_huso_corte" in texto
     assert "nombre: firma_huso_corte" in PERFIL.read_text(encoding="utf-8")
 
@@ -215,6 +234,7 @@ def test_cada_error_de_la_medida_de_2024_tiene_su_veredicto() -> None:
     assert len(veredictos) == len(errores)
     for error, veredicto in zip(errores, veredictos, strict=True):
         assert error.startswith(veredicto["error"]), veredicto["error"]
+    assert veredictos[4]["error"] == errores[4]  # el quinto, entero
     assert all(v["aplica"] in {"sí", "no"} and v["como"] for v in veredictos)
 
 
@@ -256,8 +276,32 @@ def test_el_yaml_y_el_adr_no_se_separan() -> None:
             "  no_hereda: [unidades, regla_1_de_enero, con_la_excepcion]\n",
             ["lo heredado de MEDIDA-COSTES-2024 no es lo decidido"],
         ),
+        (
+            "maximo_pct_de_las_filas_con_entrada_legible: 10,",
+            "maximo_pct_de_las_filas_con_entrada_legible: 20,",
+            ["el maximo de ENTRADA DESVIADA no es 10"],
+        ),
+        (
+            "la operativa del primer mes comprobado",
+            "la operativa del último escrito",
+            ["no manda la operativa del primer mes comprobado"],
+        ),
+        (
+            "en_el_eje_contando_velas: una vela",
+            "en_el_eje_contando_velas: dos velas",
+            ["el margen al contar velas no es una vela"],
+        ),
     ],
-    ids=["porcentaje", "meses", "orden", "copia_una_cifra", "herencia"],
+    ids=[
+        "porcentaje",
+        "meses",
+        "orden",
+        "copia_una_cifra",
+        "herencia",
+        "entrada_desviada",
+        "operativa_que_manda",
+        "margen_de_hora",
+    ],
 )
 def test_una_regla_cambiada_rompe(
     tmp_path: Path, viejo: str, nuevo: str, esperado: list[str]
