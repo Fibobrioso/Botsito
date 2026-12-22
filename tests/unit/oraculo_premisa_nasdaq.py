@@ -109,9 +109,11 @@ def _primero_y_ultimo(bloque: Mapping[str, Any], ops: Sequence[Op]) -> tuple[str
     return primero, ultimo
 
 
-def _hay_identicas(ops: Sequence[Op]) -> bool:
+def _repetidas(ops: Sequence[Op]) -> int:
+    """Cuantas tienen otra igual antes."""
+    repetidas = 0
     for i, una in enumerate(ops):
-        for otra in ops[i + 1 :]:
+        for otra in ops[:i]:
             if (
                 una["inicio"] == otra["inicio"]
                 and una["fin"] == otra["fin"]
@@ -121,8 +123,9 @@ def _hay_identicas(ops: Sequence[Op]) -> bool:
                 and una["salida"] == otra["salida"]
                 and una["usd"] == otra["usd"]
             ):
-                return True
-    return False
+                repetidas += 1
+                break
+    return repetidas
 
 
 def _medir_mes(mes: str, bloque: Mapping[str, Any], ops: Sequence[Op]) -> list[Medida]:
@@ -358,7 +361,7 @@ def oraculo(
                     " no se lee nada de él hasta que termine",
                 )
             )
-        if meses[mes]["filas_identicas"] == SIN_COMPROBAR and _hay_identicas(ops):
+        if meses[mes]["filas_identicas"] == SIN_COMPROBAR and _repetidas(ops):
             cortes.append(
                 _no_calcula(
                     "filas-identicas",
@@ -503,12 +506,24 @@ def oraculo(
         "## La medida",
         f"N {n}; meses: {', '.join(comprobados)}",
         f"fuera de la medida: sin stop inicial {sin_stop}; D igual a 0 {d_cero}",
-        "control (signo de P tal cual frente al del resultado en USD):"
-        f" casan {casan}; no casan {no_casan}; sin signo {sin_signo}",
-        "## Costes reales",
-        *lineas_de_costes,
-        "## R por riesgo",
     ]
+    repetidas = sum(_repetidas(filas[mes]) for mes in comprobados)
+    if repetidas > 0:
+        lineas.append(
+            f"filas idénticas a otra de su mes, declaradas órdenes distintas: {repetidas}"
+        )
+    lineas.append(
+        "control (signo de P tal cual frente al del resultado en USD):"
+        f" casan {casan}; no casan {no_casan}; sin signo {sin_signo}"
+    )
+    for mes in comprobados:
+        suyo = meses[mes]
+        lineas.append(
+            f"{mes}: precio por punto {suyo['precio_por_punto']};"
+            f" unidad mínima {suyo['unidad_minima']};"
+            f" días declarados sin velas {len(suyo['dias_sin_velas']['dias'])}"
+        )
+    lineas += ["## Costes reales", *lineas_de_costes, "## R por riesgo"]
     for forma in FORMAS:
         remuestreo = remuestreo_de[forma]
         lineas.append(

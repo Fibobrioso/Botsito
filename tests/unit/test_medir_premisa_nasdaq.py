@@ -19,8 +19,10 @@ import calendar
 import copy
 import hashlib
 import importlib.util
+import io
 import random
 import re
+import runpy
 import shutil
 import sys
 import zipfile
@@ -304,7 +306,10 @@ def comprobado(mes: str, filas: int) -> Doc:
     return {
         "estado": "comprobado",
         "declaracion_del_trader": del_trader(),
-        "libro": {"ruta": f"C:/inventado/{mes}.xlsx", "sha256": "0" * 64},
+        "libro": {
+            "ruta": f"C:/inventado/{mes}.xlsx",
+            "sha256": hashlib.sha256(mes.encode()).hexdigest(),
+        },
         "pestana": PESTANA,
         "cabeceras": list(CABECERAS),
         "filas": filas,
@@ -577,6 +582,8 @@ EJEMPLO = [
     "fuera de la medida: sin stop inicial 0; D igual a 0 0",
     "control (signo de P tal cual frente al del resultado en USD): "
     "casan 135; no casan 0; sin signo 0",
+    "2024-07: precio por punto 1; unidad mínima 0.01; días declarados sin velas 0",
+    "2024-04: precio por punto 1; unidad mínima 0.01; días declarados sin velas 0",
     "## Costes reales",
     "sin leer",
     "## R por riesgo",
@@ -662,10 +669,15 @@ def test_lo_que_no_cambia_ni_una_letra_del_ejemplo(
     comando: ModuleType, crit: Any, cambio: Callable[[Caso], None]
 ) -> None:
     """Ventas en lugar de compras, el stop al otro lado (D es un valor absoluto) o un mes con otra
-    escala de precio: la D, la P y la entrada en puntos son las mismas."""
+    escala de precio: la D, la P y la entrada en puntos son las mismas. La escala que se declara
+    si se imprime, tal cual."""
     c = base()
     cambio(c)
-    assert resolver(comando, crit, c) == (0, EJEMPLO)
+    codigo, lineas = resolver(comando, crit, c)
+    otra = "2024-04: precio por punto 10; unidad mínima 0.1; días declarados sin velas 0"
+    if otra in lineas:
+        lineas[lineas.index(otra)] = EJEMPLO[5]
+    assert (codigo, lineas) == (0, EJEMPLO)
 
 
 # =========================================================================== 1. el criterio
@@ -973,6 +985,33 @@ def test_la_declaracion_minima_y_main(
     assert comando.main(["--raiz", str(repo.raiz)]) == 3
 
 
+def test_main_con_sus_libros(
+    comando: ModuleType, repo: Repo, capsys: pytest.CaptureFixture[str]
+) -> None:
+    c = base()
+    libros = preparar(repo, c)
+    argumentos = ["--raiz", str(repo.raiz), "--declaracion", str(repo.declarar(c.doc))]
+    capsys.readouterr()
+    assert comando.main([*argumentos, *(x for libro in libros for x in ("--libro", libro))]) == 0
+    assert capsys.readouterr().out.splitlines()[:-LINEAS_DE_SELLO] == EJEMPLO
+
+
+def test_el_guion_sale_con_su_codigo_y_en_utf_8(
+    repo: Repo, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Lanzado como un guion y con la consola en cp1252."""
+    cruda = io.BytesIO()
+    consola = io.TextIOWrapper(cruda, encoding="cp1252", newline="\r\n")
+    monkeypatch.setattr(sys, "stdout", consola)
+    monkeypatch.setattr(sys, "argv", [str(COMANDO), "--raiz", str(repo.raiz)])
+    with pytest.raises(SystemExit) as fin:
+        runpy.run_path(str(COMANDO), run_name="__main__")
+    consola.flush()
+    escrito = cruda.getvalue()
+    assert fin.value.code == 3
+    assert "sin declaración".encode() in escrito and b"\r" not in escrito
+
+
 COMPLETA = """\
 declarado_el: "2027-02-20"
 rama: trabajo/entrada-inventada
@@ -1100,6 +1139,7 @@ MALAS: list[tuple[str, Cambio, str]] = [
     ("M25-vacia", pon("operativa.cita", ""), "declaracion/cita"),
     ("M25-espacios", pon(f"{J}.declaracion_del_trader.cita", "   "), "declaracion/cita"),
     ("M27-que-falto", quita(f"{A}.que_falto"), FORMA),
+    ("M27-que-falto-vacio", pon(f"{A}.que_falto", "  "), FORMA),
     ("M27-dias", quita(f"{A}.dias_operados"), FORMA),
     ("M27-causas", quita(f"{A}.causas"), FORMA),
     ("M27-dias-texto", pon(f"{A}.dias_operados", "zzz"), FORMA),
@@ -1124,8 +1164,10 @@ MALAS: list[tuple[str, Cambio, str]] = [
     ("M34-costes", quita("costes_reales"), FORMA),
     ("M34-sin-velas", quita(f"{J}.dias_sin_velas"), FORMA),
     ("M34-operativa-tarde", quita("operativa.tarde"), FORMA),
+    ("M34-operativa-tarde-texto", pon("operativa.tarde", "zzz"), FORMA),
     ("M34-tarde", quita(f"{J}.declaracion_del_trader.tarde"), FORMA),
     ("M34-tarde-texto", pon(f"{J}.declaracion_del_trader.tarde", "zzz"), FORMA),
+    ("M34-visto-texto", pon(f"{J}.declaracion_del_trader.lo_habia_visto", "zzz"), FORMA),
     ("M35-ruta", pon(f"{J}.libro.ruta", "zzz/julio.xlsx"), "declaracion/libro"),
     ("M35-sha", pon(f"{J}.libro.sha256", "zzz"), "declaracion/libro"),
     ("M35-sha-mayusculas", pon(f"{J}.libro.sha256", "A" * 64), "declaracion/libro"),
@@ -1155,6 +1197,7 @@ MALAS: list[tuple[str, Cambio, str]] = [
     ),
     ("M40-otro-mes", pon(f"{J}.dias_sin_velas.dias", ["2024-08-01"]), "declaracion/dias"),
     ("M40-sabado", pon(f"{J}.dias_sin_velas.dias", ["2024-07-06"]), "declaracion/dias"),
+    ("M40-sin-dataset", pon(f"{J}.dias_sin_velas.dataset", ""), "declaracion/dias"),
     ("M42", pon(f"{J}.dias_sin_velas.dias", JULIO), "declaracion/dias"),
     ("M43-falta", quita(f"{J}.unidad_minima"), FORMA),
     ("M43-cero", pon(f"{J}.unidad_minima", "0"), "declaracion/unidad"),
@@ -1162,6 +1205,9 @@ MALAS: list[tuple[str, Cambio, str]] = [
     ("M43-sin-comillas", pon(f"{J}.unidad_minima", 0.01), "declaracion/unidad"),
     ("M43-punto-cero", pon(f"{J}.precio_por_punto", "0.0"), "declaracion/unidad"),
     ("M43-punto-texto", pon(f"{J}.precio_por_punto", "zzz"), "declaracion/unidad"),
+    ("M43-punto-cinco", pon(f"{J}.precio_por_punto", "5"), "declaracion/unidad"),
+    ("M43-punto-cuarto", pon(f"{J}.precio_por_punto", "0.25"), "declaracion/unidad"),
+    ("M43-punto-medio", pon(f"{J}.precio_por_punto", "0.5"), "declaracion/unidad"),
     ("M45-huso", pon(f"{J}.horario.huso", "Europe/Zzz"), "declaracion/horario"),
     ("M45-huso-minusculas", pon(f"{J}.horario.huso", "europe/madrid"), "declaracion/horario"),
     ("M45-sin-tramos", pon(f"{J}.horario.tramos", []), "declaracion/horario"),
@@ -1183,6 +1229,7 @@ MALAS: list[tuple[str, Cambio, str]] = [
     ("M48-comision", pon("costes_reales.comision", "zzz"), "declaracion/costes"),
     ("M48-negativa", pon("costes_reales.meses.2024-07", "-1.9"), "declaracion/costes"),
     ("M48-mediana", pon("costes_reales.meses.2024-07", "zzz"), "declaracion/costes"),
+    ("M48-mediana-de-fuera", pon("costes_reales.meses.2026-10", "zzz"), "declaracion/costes"),
     ("M48-mes", pon("costes_reales.meses.2024-13", "1.9"), "declaracion/costes"),
     ("M49-sin-fuente", quita("costes_reales.fuente"), FORMA),
     ("M49-cita", pon("costes_reales.cita", "zzz no esta"), "declaracion/cita"),
@@ -1232,7 +1279,7 @@ def test_una_declaracion_que_no_es_un_mapa(comando: ModuleType, repo: Repo) -> N
     "fuente",
     [
         pytest.param("docs/validation/ZZZ.md", id="M23-no-existe"),
-        pytest.param("docs/latin-1.md", id="M23-no-es-utf-8"),
+        pytest.param("docs/validation/LATIN-1.md", id="M23-no-es-utf-8"),
         pytest.param("../fuera.md", id="M23-fuera"),
         pytest.param("{raiz}/" + FUENTE, id="M23-absoluta"),
         pytest.param("declaracion.yaml", id="M24-la-propia"),
@@ -1243,6 +1290,8 @@ def test_una_declaracion_que_no_es_un_mapa(comando: ModuleType, repo: Repo) -> N
         pytest.param("data/nota.md", id="M24-data"),
         pytest.param("DATA/nota.md", id="M24-data-mayusculas"),
         pytest.param("docs/../data/nota.md", id="M24-data-con-rodeo"),
+        pytest.param("docs/validation/../../data/nota.md", id="M24-data-desde-los-informes"),
+        pytest.param(FUENTE.replace("/", "\\"), id="M23-barra-invertida"),
     ],
 )
 def test_una_fuente_que_no_vale(comando: ModuleType, repo: Repo, fuente: str) -> None:
@@ -1251,12 +1300,24 @@ def test_una_fuente_que_no_vale(comando: ModuleType, repo: Repo, fuente: str) ->
     for rel in ("corpus/nota.md", "data/nota.md"):
         repo.escribir(rel, nota)
     (repo.raiz.parent / "fuera.md").write_text(nota, encoding="utf-8")
-    (repo.raiz / "docs" / "latin-1.md").write_bytes(f"{CITA_OPERATIVA} inventó".encode("latin-1"))
+    latina = repo.raiz / "docs" / "validation" / "LATIN-1.md"
+    latina.write_bytes(f"{CITA_OPERATIVA} inventó".encode("latin-1"))
     doc = rica()
     doc["operativa"]["fuente"] = fuente.format(raiz=repo.raiz.as_posix())
     if fuente in (PREMISA_NASDAQ, PERFIL):
         doc["operativa"]["cita"] = "ADR-0"  # esta en los dos
-    comprobar_error(medir(comando, repo, repo.declarar(doc), LIBROS_RICA), "declaracion/fuente")
+    contiene = "UnicodeDecodeError" if "LATIN-1" in fuente else ""
+    salida = medir(comando, repo, repo.declarar(doc), LIBROS_RICA)
+    comprobar_error(salida, "declaracion/fuente", contiene)
+
+
+def test_la_declaracion_no_se_cita_a_si_misma(comando: ModuleType, repo: Repo) -> None:
+    """Guardada entre los informes: por el sitio valdria, y toda cita estaria en ella."""
+    c = caso({})
+    suya = "docs/validation/DECLARACION-INVENTADA.md"
+    c.doc["operativa"]["fuente"] = suya
+    ruta = repo.escribir(suya, repo.declarar(c.doc).read_text(encoding="utf-8"))
+    comprobar_error(medir(comando, repo, ruta, []), "declaracion/fuente", "operativa")
 
 
 @pytest.mark.parametrize(
@@ -1274,6 +1335,14 @@ def test_los_libros_del_argumento_son_los_declarados(
     comando: ModuleType, repo: Repo, libros: list[str]
 ) -> None:
     comprobar_error(medir(comando, repo, repo.declarar(rica()), libros), "declaracion/argumento")
+
+
+def test_la_ruta_de_un_libro_puede_llevar_un_igual(comando: ModuleType, repo: Repo) -> None:
+    doc = rica()
+    doc["meses"]["2024-07"]["libro"]["ruta"] = "C:/a=b/julio.xlsx"
+    libros = ["2024-07=C:/a=b/julio.xlsx", LIBROS_RICA[1]]
+    salida = medir(comando, repo, repo.declarar(doc), libros)
+    comprobar_error(salida, "libro/lector", "2024-07")
 
 
 def test_la_ruta_del_argumento_vale_con_barras_de_windows(comando: ModuleType, repo: Repo) -> None:
@@ -1620,13 +1689,13 @@ def test_el_recuento_no_dice_ninguno_de_los_dos_numeros(
 
 
 def test_el_mismo_libro_en_dos_meses(comando: ModuleType, repo: Repo) -> None:
-    """M36: el libro de julio no trae ninguna fila de abril, y abril declara tres."""
+    """M36: la misma pestana del mismo libro no puede ser la de los dos."""
     c = caso({"2024-07": repartir(JULIO, 3), "2024-04": repartir(ABRIL, 3)})
     [julio, _] = preparar(repo, c)
     c.doc["meses"]["2024-04"]["libro"] = c.doc["meses"]["2024-07"]["libro"]
     libros = [julio, julio.replace("2024-07=", "2024-04=")]
     salida = medir(comando, repo, repo.declarar(c.doc), libros)
-    comprobar_error(salida, "libro/recuento", "2024-04")
+    comprobar_error(salida, "declaracion/libro", "2024-04")
 
 
 def test_otro_sha_otra_pestana_sin_declarar_y_sin_el_control(
@@ -1750,6 +1819,7 @@ def test_el_instante_de_la_salida(comando: ModuleType) -> None:
     assert lee("2024-10-27 02:30:00", [local, utc]) == datetime(2024, 10, 27, 2, 30, tzinfo=UTC)
     for malo in ("", "ayer", "2024/07/01", "2024/13/01 10:00:00"):
         assert lee(malo, [local, utc]) is None
+    assert lee("9999/12/31 23:59:59", [Lectura(barras, "America/New_York")]) is None
 
 
 # =========================================================================== 5. los dias
@@ -1808,6 +1878,12 @@ LOS_BORDES_DE_FUERA = [sin_stop(op("2024-07-31")), op("2024-07-01", d="0")]
             },
             JULIO[:-1],
             id="M106-sin-velas",
+        ),
+        pytest.param(  # un sabado: las filas lo estiran a los dos lados
+            repartir(JULIO, 69),
+            {"grabado": {"primero": "2024-07-06", "ultimo": "2024-07-06"}},
+            JULIO,
+            id="un-solo-dia-y-sin-mercado",
         ),
     ],
 )
@@ -2681,8 +2757,11 @@ def test_todas_las_rebajas_a_la_vez(comando: ModuleType, crit: Any) -> None:
 Movimiento = tuple[Op, str]  # la operacion y su R; lo que cuesta cada stop va aparte
 
 
-def saldos(comando: ModuleType, movs: Sequence[Movimiento], coste: str = "1") -> Any:
-    """`saldos_de_cuenta` con 100.000 de capital, 500 de riesgo y el dia de Praga."""
+def saldos(
+    comando: ModuleType, movs: Sequence[Movimiento], coste: str = "1", del_reves: bool = False
+) -> Any:
+    """`saldos_de_cuenta` con 100.000 de capital, 500 de riesgo y el dia de Praga. `del_reves` le
+    da la lista al reves, cada una con su orden del libro."""
     ops = [
         comando.Medida(
             mes=o["dia"][:7],
@@ -2698,6 +2777,8 @@ def saldos(comando: ModuleType, movs: Sequence[Movimiento], coste: str = "1") ->
         for n, (o, _) in enumerate(movs, start=1)
     ]
     rs, stops = [Fraction(r) for _, r in movs], [Fraction(coste)] * len(movs)
+    if del_reves:
+        ops, rs = ops[::-1], rs[::-1]
     return comando.saldos_de_cuenta(ops, rs, stops, CAPITAL, RIESGO, ZoneInfo("Europe/Prague"))
 
 
@@ -2841,6 +2922,9 @@ def test_tres_que_cierran_a_la_vez(comando: ModuleType) -> None:
         (X, "despues", 100000, 98500),
     ]
     assert fallan(comando, traza) == ("d",)
+    # el empate lo rompe el orden del libro, no el de la lista
+    movs = [*seguidas(X, 3), *tres[:2]]
+    assert saldos(comando, movs, del_reves=True) == saldos(comando, movs)
 
 
 @pytest.mark.parametrize(
@@ -3370,7 +3454,7 @@ def vestir(azar: random.Random, c: Caso, *, dias: bool = True, rebajan: bool = F
     comun = azar.choice(HORARIOS)
     for mes, ops in c.filas.items():
         bloque = c.doc["meses"][mes]
-        punto = Decimal(azar.choice(("1", "1", "10", "0.1", "0.25")))
+        punto = Decimal(azar.choice(("1", "1", "10", "0.1", "0.01")))
         bloque["precio_por_punto"] = str(punto)
         bloque["unidad_minima"] = format(punto * Decimal("0.01"), "f")
         for o in ops:
@@ -3921,6 +4005,8 @@ MOLDES = (
     r"fuera de la medida: sin stop inicial \d+; D igual a 0 \d+",
     r"control \(signo de P tal cual frente al del resultado en USD\): "
     r"casan \d+; no casan \d+; sin signo \d+",
+    r"filas idénticas a otra de su mes, declaradas órdenes distintas: [1-9]\d*",
+    rf"{UN_MES}: precio por punto [\d.]+; unidad mínima [\d.]+; días declarados sin velas \d+",
     rf"{UN_MES}: spread mediano {CIFRA}; se resta además {CIFRA}",
     rf"{UN_MES}: spread mediano {CIFRA}, el mayor de los que hay, porque el historial no lo cubre; "
     rf"se resta además {CIFRA}",
@@ -4012,3 +4098,779 @@ def test_las_semillas_traen_los_casos_raros() -> None:
                 hay["D igual a 0"] += o["stop"] == o["entrada"]
                 hay["una venta"] += o["direccion"] == -1
     assert [que for que, veces in hay.items() if not veces] == []
+
+
+# =========================================================================== 13. los ataques (W5)
+
+
+@pytest.mark.parametrize(
+    "sueltos",
+    [
+        pytest.param(["--libro", "2024-07=C:/inventado/Backtest", "zzz", "+31R.xlsx"], id="sobra"),
+        pytest.param(["--zzz", "20123.45"], id="otra-opcion"),
+        pytest.param(["--libro"], id="sin-valor"),
+        pytest.param(None, id="sin-raiz"),
+    ],
+)
+def test_los_argumentos_malos_no_se_repiten(
+    comando: ModuleType, repo: Repo, capsys: pytest.CaptureFixture[str], sueltos: list[str] | None
+) -> None:
+    ruta = repo.escribir("declaracion.yaml", MINIMO)
+    raiz = [] if sueltos is None else ["--raiz", str(repo.raiz)]
+    capsys.readouterr()
+    codigo = comando.main([*raiz, "--declaracion", str(ruta), *(sueltos or [])])
+    visto = capsys.readouterr()
+    comprobar_error((codigo, visto.out.splitlines()), "declaracion/argumento")
+    assert visto.err == "" and "zzz" not in visto.out and "20123" not in visto.out
+
+
+@pytest.mark.parametrize(("dias", "vale"), [(30, True), (31, False), (20240409, False)])
+def test_los_dias_operados_caben_en_su_mes(
+    comando: ModuleType, repo: Repo, dias: int, vale: bool
+) -> None:
+    """Es el unico numero de un mes caido que se imprime. Abril tiene 30 dias."""
+    meses = {"2024-07": saltado(), "2024-04": no_valida("otra", dias=dias)}
+    c = caso(meses, operativa="sin escribir")
+    salida = medir(comando, repo, repo.declarar(c.doc), [])
+    if vale:
+        assert salida == (0, ["N 0", "toca pedir 2024-08"])
+    else:
+        comprobar_error(salida, FORMA, "dias_operados")
+
+
+@pytest.mark.parametrize(
+    "fuente",
+    [
+        ".git/COMMIT_EDITMSG",
+        "docs/plan/nota.md",
+        "docs/nota.md",
+        "docs/validation/COPIA-INVENTADA.yaml",
+        "docs/validation/HOLDOUT-EXPOSICIONES.md",
+        "knowledge/cases/caso-inventado.yaml",
+        "knowledge/corpus/transcripciones/inventada.md",
+        "knowledge/feedback/fb-inventado.md",
+    ],
+)
+def test_solo_valen_de_fuente_los_informes_y_los_encargos(
+    comando: ModuleType, repo: Repo, fuente: str
+) -> None:
+    """La cita esta en el fichero: lo que no vale es el sitio. En los encargos, si."""
+    c = caso({})
+    buenas = ("docs/encargos/inventado.md", "docs/validation/anexos/inventado.md")
+    for donde, vale in ((fuente, False), *((buena, True) for buena in buenas)):
+        repo.escribir(donde, f"«{CITA_OPERATIVA}»\n")
+        c.doc["operativa"]["fuente"] = donde
+        salida = medir(comando, repo, repo.declarar(c.doc), [])
+        if vale:
+            assert salida == (0, ["N 0", "toca pedir 2024-07"])
+        else:
+            comprobar_error(salida, "declaracion/fuente", "operativa")
+
+
+@pytest.mark.parametrize("copiado", [False, True])
+def test_un_solo_libro_con_las_filas_de_dos_meses(
+    comando: ModuleType, repo: Repo, copiado: bool
+) -> None:
+    """Una pestana con las 69 de julio y las 66 de abril, y cada mes declara las suyas: el lector
+    aparta las del otro sin decirlo y el recuento cuadraria. Copiarlo con otro nombre es igual."""
+    c = base()
+    ruta = repo.libro("2024-07", [fila_de(o) for ops in c.filas.values() for o in ops])
+    rutas = {"2024-07": ruta, "2024-04": ruta.with_name("otra.xlsx") if copiado else ruta}
+    if copiado:
+        rutas["2024-04"].write_bytes(ruta.read_bytes())
+    for mes, suya in rutas.items():
+        c.doc["meses"][mes]["libro"] = {"ruta": suya.as_posix(), "sha256": sha256_de(suya)}
+    libros = [f"{mes}={suya.as_posix()}" for mes, suya in rutas.items()]
+    salida = medir(comando, repo, repo.declarar(c.doc), libros)
+    comprobar_error(salida, "declaracion/libro", "2024-04")
+
+
+@pytest.mark.parametrize(
+    ("mes", "dia", "vale"),
+    [
+        ("2026-12", "2027-01-10", True),
+        ("2027-01", "2027-01-10", False),
+        ("2027-02", "2027-01-10", False),
+        ("2027-01", "2027-01-29", False),  # el ultimo viernes de enero
+        ("2027-01", "2027-01-30", True),
+    ],
+)
+def test_la_mediana_de_un_mes_que_no_ha_terminado(
+    comando: ModuleType, repo: Repo, mes: str, dia: str, vale: bool
+) -> None:
+    """Con «no cubre» en los dos medidos, manda la de fuera y quita el PROVISIONAL. Que un mes que
+    no ha llegado «no cubre» es verdad."""
+    c = base(
+        costes_reales=costes(
+            {"2024-07": "no cubre", "2024-04": "no cubre", mes: "1.2", "2027-03": "no cubre"}
+        )
+    )
+    c.doc["declarado_el"] = dia
+    codigo, lineas = lanzar(comando, repo, c)
+    if vale:
+        assert codigo == 0 and "LECTURA: gana" in lineas
+    else:
+        comprobar_error((codigo, lineas), "declaracion/costes", "costes_reales.meses")
+
+
+@pytest.mark.parametrize(
+    ("viejo", "nuevo"),
+    [
+        pytest.param("n_minimo o hay menos", "n_minimo y hay menos", id="antes-de-leer"),
+        pytest.param("remuestreo mayor que 0", "remuestreo mayor que 0.05", id="gana"),
+        pytest.param("de esos saldos llega a", "de esos saldos pasa de", id="falla-d"),
+        pytest.param("viernes, en registro", "sábado, en registro", id="dia-de-mercado"),
+        pytest.param("la mayor de las medianas", "la menor de las medianas", id="medianas"),
+        pytest.param("por el spread sin determinar", "salvo que una sea gana", id="distintas"),
+    ],
+)
+def test_una_regla_en_prosa_cambiada_para(
+    comando: ModuleType, tmp_path: Path, viejo: str, nuevo: str
+) -> None:
+    """Esas reglas estan programadas en el guion: con otro texto habria que releerlo entero."""
+    otro = Repo(tmp_path / "repo")
+    otro.cambiar(PREMISA_NASDAQ, viejo, nuevo)
+    salida = medir(comando, otro, otro.escribir("declaracion.yaml", MINIMO), [])
+    comprobar_error(salida, "criterio/frase", "PREMISA-NASDAQ.yaml")
+    comprobar_error(lanzar(comando, otro, base()), "criterio/frase", "PREMISA-NASDAQ.yaml")
+
+
+@pytest.mark.parametrize(
+    ("entrada", "punto", "vale"),
+    [
+        pytest.param("200000", "10", True, id="buena"),
+        pytest.param("20000", "10", False, id="mal-en-un-mes"),
+        pytest.param("20000", "0.1", False, id="mal-hacia-el-otro-lado"),
+        pytest.param("200000", "0.1", False, id="al-reves"),
+        pytest.param("200000", "100", False, id="igual-de-lejos"),
+        pytest.param("200000", "1", False, id="sin-declararla"),
+        pytest.param("2000000", "10", False, id="un-cero-de-menos"),
+        pytest.param("16500", "1", True, id="el-indice-se-mueve"),
+        pytest.param("165000", "10", True, id="el-indice-se-mueve-en-otra-escala"),
+    ],
+)
+def test_otra_escala_en_un_mes_tiene_que_juntar_los_precios(
+    comando: ModuleType, repo: Repo, entrada: str, punto: str, vale: bool
+) -> None:
+    """Julio va a 20000 con 1 por punto. Si abril va mal, el spread pesaria lo que no es."""
+    c = base()
+    c.filas["2024-04"] = numerar(repartir(ABRIL, 66, entrada=entrada, d="100", p="50"))
+    c.doc["meses"]["2024-04"]["precio_por_punto"] = punto
+    codigo, lineas = lanzar(comando, repo, c)
+    if vale:
+        assert codigo == 0 and "LECTURA: gana, PROVISIONAL" in lineas
+    else:
+        comprobar_error((codigo, lineas), "libro/unidad", "2024-07, 2024-04")
+
+
+@pytest.mark.parametrize(
+    ("abril", "agosto"), [(("179000", "1"), ("190000", "10")), (("20000", "1"), ("20000", "10"))]
+)
+def test_con_tres_meses_basta_uno_en_otra_escala(
+    comando: ModuleType, repo: Repo, abril: tuple[str, str], agosto: tuple[str, str]
+) -> None:
+    """En el primero, abril va a 10 y dice 1: de punta a punta, 9,42 veces en puntos y 9,5 en crudo.
+    Con 90 operaciones no se calcula nada, y el error sale igual."""
+    c = caso({"2024-07": repartir(JULIO, 30)})
+    for mes, dias, (entrada, punto) in (("2024-04", ABRIL, abril), ("2024-08", AGOSTO, agosto)):
+        otro = caso({mes: repartir(dias, 30, entrada=entrada)})
+        c.filas[mes] = otro.filas[mes]
+        c.doc["meses"][mes] = otro.doc["meses"][mes] | {"precio_por_punto": punto}
+    comprobar_error(lanzar(comando, repo, c), "libro/unidad", "2024-07, 2024-04, 2024-08")
+
+
+def test_un_mes_sin_filas_no_tiene_escala_que_comparar(comando: ModuleType, repo: Repo) -> None:
+    c = caso({"2024-07": repartir(JULIO, 120), "2024-04": []})
+    c.doc["meses"]["2024-04"]["precio_por_punto"] = "10"
+    assert lanzar(comando, repo, c) == (0, ["N 120", "toca pedir 2024-08"])
+
+
+def test_las_identicas_declaradas_se_cuentan(comando: ModuleType, crit: Any) -> None:
+    """Tres veces la misma en julio y dos en abril: sobran 2 + 1. Sin repetidas no hay linea."""
+    julio, abril = repartir(JULIO, 69), repartir(ABRIL, 66)
+    c = caso({"2024-07": [*julio, julio[0], julio[0]], "2024-04": [*abril, abril[5]]})
+    for bloque in c.doc["meses"].values():
+        bloque["filas_identicas"] = {"cita": CITA_IDENTICAS, "fuente": FUENTE}
+    codigo, lineas = resolver(comando, crit, c)
+    assert codigo == 0
+    assert lineas[1] == "N 138; meses: 2024-07, 2024-04"
+    assert lineas[3] == "filas idénticas a otra de su mes, declaradas órdenes distintas: 3"
+
+
+@pytest.mark.parametrize("fin", ["9999/12/31 23:59:59", "9999/12/30 23:30:00"])
+@pytest.mark.parametrize("p", ["5", "-5"], ids=["con-gana", "sin-gana"])
+def test_el_ultimo_instante_del_calendario_es_ilegible(
+    comando: ModuleType, repo: Repo, p: str, fin: str
+) -> None:
+    """No tiene medianoche siguiente, que la cuenta mira: las 23:30 del 30 en UTC son ya el 31 en
+    Praga. El error no depende de la lectura."""
+    c = base(p)
+    filas = [fila_de(o, "UTC") for o in c.filas["2024-07"]]
+    filas[0][5] = fin
+    salida = lanzar(comando, repo, c, crudas={"2024-07": filas}, huso="UTC")
+    comprobar_error(salida, "libro/celda", "2024-07: el instante de la salida: ilegible")
+
+
+@pytest.mark.parametrize(
+    ("columna", "valor"), [(0, "02-07-2024 zzz"), (0, "2024/08/02 10:00:00"), (6, "9" * 5000)]
+)
+def test_nadie_escribe_por_su_cuenta_al_leer_un_libro(
+    comando: ModuleType, repo: Repo, capfd: pytest.CaptureFixture[str], columna: int, valor: str
+) -> None:
+    c, filas = tres_filas()
+    filas[1][columna] = valor
+    capfd.readouterr()
+    _, lineas = lanzar(comando, repo, c, crudas={"2024-07": filas})
+    visto = capfd.readouterr()
+    assert (visto.out, visto.err) == ("", "")
+    assert "zzz" not in "\n".join(lineas) and "9999" not in "\n".join(lineas)
+
+
+# --------------------------------------------------------------------------- el libro por dentro
+
+NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+NS_R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+NS_PAQUETE = "http://schemas.openxmlformats.org/package/2006/relationships"
+HOJA = "xl/worksheets/sheet{}.xml"
+
+
+def con_texto(ref: str, dentro: str) -> str:
+    return f'<c r="{ref}" t="inlineStr"><is>{dentro}</is></c>'
+
+
+def hoja(filas: Sequence[Sequence[str]], cambios: Mapping[str, str] | None = None) -> str:
+    """El XML de una hoja con su cabecera. `cambios`: referencia («E2») a el XML de esa celda."""
+    xml = [f'<worksheet xmlns="{NS}"><sheetData>']
+    for n, valores in enumerate([CABECERAS, *filas], start=1):
+        celdas = [(f"{'ABCDEFGH'[i]}{n}", valor) for i, valor in enumerate(valores)]
+        escritas = [(cambios or {}).get(r) or con_texto(r, f"<t>{v}</t>") for r, v in celdas]
+        xml.append(f'<row r="{n}">{"".join(escritas)}</row>')
+    return "".join([*xml, "</sheetData></worksheet>"])
+
+
+def paquete(
+    ruta: Path,
+    hojas: Sequence[tuple[str, int]],
+    partes: Mapping[str, str],
+    destino: str | None = "worksheets/sheet{}.xml",
+) -> None:
+    """Un xlsx. `hojas`: nombre y numero de su fichero, en el orden del libro. `destino`: como
+    escribe cada relacion su hoja; None, sin fichero de relaciones."""
+    lista = "".join(f'<sheet name="{x}" sheetId="{n}" r:id="rId{n}"/>' for x, n in hojas)
+    with zipfile.ZipFile(ruta, "w", zipfile.ZIP_DEFLATED) as z:
+        cabeza = f'<workbook xmlns="{NS}" xmlns:r="{NS_R}">'
+        z.writestr("xl/workbook.xml", f"{cabeza}<sheets>{lista}</sheets></workbook>")
+        if destino is not None:
+            suyas = "".join(
+                f'<Relationship Id="rId{n}" Type="{NS_R}/worksheet" Target="{destino.format(n)}"/>'
+                for n in sorted({n for _, n in hojas})
+            )
+            z.writestr(
+                "xl/_rels/workbook.xml.rels",
+                f'<Relationships xmlns="{NS_PAQUETE}">{suyas}</Relationships>',
+            )
+        for miembro, texto in partes.items():
+            z.writestr(miembro, texto)
+
+
+def con_julio(comando: ModuleType, repo: Repo, c: Caso, escribe: Callable[[Path], None]) -> Salida:
+    """De punta a punta, con el libro de julio escrito por `escribe` y declarado en libros.yaml."""
+    libros = preparar(repo, c)
+    ruta = Path(c.doc["meses"]["2024-07"]["libro"]["ruta"])
+    entrada = repo.libros[sha256_de(ruta)]
+    escribe(ruta)
+    repo.libros[sha256_de(ruta)] = dict(entrada)
+    repo.escribir_libros()
+    c.doc["meses"]["2024-07"]["libro"]["sha256"] = sha256_de(ruta)
+    return medir(comando, repo, repo.declarar(c.doc), libros)
+
+
+BIEN = "bien"
+TIPOS = {
+    "numero": ("E2", '<c r="E2"><v>20005</v></c>', BIEN),
+    "numero-con-tipo": ("E2", '<c r="E2" t="n"><v>20005</v></c>', BIEN),
+    "formula-con-valor": ("E2", '<c r="E2" t="str"><f>D2+15</f><v>20005</v></c>', BIEN),
+    "en-trozos": ("E2", con_texto("E2", "<r><t>200</t></r><r><t>05</t></r>"), BIEN),
+    "compartido": ("E2", '<c r="E2" t="s"><v>1</v></c>', "libro/lector"),
+    "booleano": ("E2", '<c r="E2" t="b"><v>1</v></c>', "libro/lector"),
+    "stop-booleano": ("D2", '<c r="D2" t="b"><v>1</v></c>', "libro/lector"),
+    "formula-sin-valor": ("E2", '<c r="E2"><f>D2+15</f></c>', "libro/lector"),
+    "stop-formula-sin-valor": ("D2", '<c r="D2"><f>C2-10</f></c>', "libro/lector"),
+    "stop-formula-vacia": ("D2", '<c r="D2"><f>C2-10</f><v></v></c>', "libro/lector"),
+    "stop-sin-su-sitio": (
+        "D2",
+        '<c t="inlineStr"><is><t>19990</t></is></c>',
+        "libro/lector",
+    ),
+    "stop-booleano-en-medio": ("D30", '<c r="D30" t="b"><v>1</v></c>', "libro/lector"),
+    "compartido-en-la-ultima": ("E70", '<c r="E70" t="s"><v>1</v></c>', "libro/lector"),
+    "usd-compartido": ("G2", '<c r="G2" t="s"><v>0</v></c>', "libro/lector"),
+    "repetida": (
+        "E2",
+        con_texto("E2", "<t>20005</t>") + con_texto("E2", "<t>30000</t>"),
+        "libro/lector",
+    ),
+    "fonetico": (
+        "E2",
+        con_texto("E2", '<t>20005</t><rPh sb="0" eb="1"><t>9</t></rPh>'),
+        "libro/lector",
+    ),
+    "error-de-excel": ("E2", '<c r="E2" t="e"><v>#N/A</v></c>', "libro/celda"),
+}
+
+
+@pytest.mark.parametrize("nombre", TIPOS)
+def test_una_celda_de_otro_tipo_se_lee_bien_o_para(
+    comando: ModuleType, repo: Repo, nombre: str
+) -> None:
+    """La primera fila de julio, con una celda escrita como lo haria otro programa. El lector da el
+    indice de un texto compartido, un 1 por VERDADERO y nada por una formula sin valor."""
+    ref, xml, espera = TIPOS[nombre]
+    c = base()
+    filas = [fila_de(o) for o in c.filas["2024-07"]]
+    partes = {HOJA.format(1): hoja(filas, {ref: xml})}
+    salida = con_julio(comando, repo, c, lambda ruta: paquete(ruta, [(PESTANA, 1)], partes))
+    if espera == BIEN:
+        assert salida[0] == 0 and salida[1][:-LINEAS_DE_SELLO] == EJEMPLO
+    else:
+        comprobar_error(salida, espera, "2024-07")
+
+
+@pytest.mark.parametrize(
+    ("hojas", "destino", "vale"),
+    [
+        pytest.param([(PESTANA, 1)], None, True, id="una-sin-relaciones"),
+        pytest.param([(PESTANA, 1)], "/xl/worksheets/sheet{}.xml", True, id="ruta-absoluta"),
+        pytest.param([(PESTANA, 1)], "../xl/worksheets/sheet{}.xml", True, id="con-rodeo"),
+        pytest.param([(PESTANA, 1), ("otra", 2)], "worksheets/sheet{}.xml", True, id="en-orden"),
+        pytest.param([("otra", 2), (PESTANA, 1)], "worksheets/sheet{}.xml", False, id="cambiadas"),
+        pytest.param([(PESTANA, 1), ("otra", 2)], None, False, id="dos-sin-relaciones"),
+        pytest.param([(PESTANA, 1), (PESTANA, 2)], "worksheets/sheet{}.xml", False, id="repetida"),
+    ],
+)
+def test_la_hoja_que_se_lee_es_la_declarada(
+    comando: ModuleType,
+    repo: Repo,
+    hojas: list[tuple[str, int]],
+    destino: str | None,
+    vale: bool,
+) -> None:
+    """La buena esta siempre en sheet1.xml; la otra trae las mismas filas, perdiendo."""
+    c = base()
+    buenas = [fila_de(o) for o in c.filas["2024-07"]]
+    malas = [[*fila[:4], "19995", fila[5], "-1"] for fila in buenas]
+    partes = {HOJA.format(1): hoja(buenas), HOJA.format(2): hoja(malas)}
+    salida = con_julio(comando, repo, c, lambda ruta: paquete(ruta, hojas, partes, destino))
+    if vale:
+        assert salida[0] == 0 and salida[1][:-LINEAS_DE_SELLO] == EJEMPLO
+    else:
+        comprobar_error(salida, "libro/lector", "2024-07")
+
+
+@pytest.mark.parametrize(
+    ("de_mas", "vale"), [("initialSL", False), ("dateEnd", False), ("otra", True)]
+)
+def test_una_columna_repetida_para(
+    comando: ModuleType, repo: Repo, de_mas: str, vale: bool
+) -> None:
+    """El lector da la ultima sin decirlo, y el control no lo ve: no mira ni el stop ni la hora."""
+    c = base()
+    crudas = {mes: [[*fila_de(o), "19995"] for o in ops] for mes, ops in c.filas.items()}
+    salida = lanzar(comando, repo, c, crudas=crudas, cabeceras=[*CABECERAS, de_mas])
+    if vale:
+        assert salida[0] == 0 and salida[1][:-LINEAS_DE_SELLO] == EJEMPLO
+    else:
+        comprobar_error(salida, "libro/lector", "2024-07")
+
+
+EN_V = {
+    f"{x}1": f'<c r="{x}1" t="str"><v>{texto}</v></c>'
+    for x, texto in zip("ABCDEFG", CABECERAS, strict=True)
+}
+EN_TROZOS = {"D1": con_texto("D1", "<r><t>initial</t></r><r><t>SL</t></r>")}
+STOP_BOOLEANO = {"D2": '<c r="D2" t="b"><v>1</v></c>'}
+OTRO_STOP = {"G1": f'{EN_V["G1"]}<c r="H1" t="str"><v>initialSL</v></c>'}
+
+
+@pytest.mark.parametrize(
+    ("cambios", "vale"),
+    [
+        pytest.param(EN_V, True, id="en-v"),
+        pytest.param(EN_V | STOP_BOOLEANO, False, id="en-v-y-un-booleano"),
+        pytest.param(OTRO_STOP, False, id="en-v-y-repetida"),
+        pytest.param(EN_TROZOS, True, id="en-trozos"),
+        pytest.param(EN_TROZOS | STOP_BOOLEANO, False, id="en-trozos-y-un-booleano"),
+        pytest.param({"D1": con_texto("D1", "<t>zzz</t>")}, False, id="otra-cabecera"),
+        pytest.param(  # en lo que no se declara cabe todo, y repetido
+            {
+                "G1": EN_V["G1"] + "".join(con_texto(f"{x}1", "<t>otra</t>") for x in "HI"),
+                "G2": con_texto("G2", "<t>1</t>")
+                + '<c r="H2" t="b"><v>1</v></c><c r="I2"><f>A2</f></c>',
+            },
+            True,
+            id="lo-que-no-se-declara",
+        ),
+    ],
+)
+def test_la_cabecera_se_encuentra_como_la_encuentra_el_lector(
+    comando: ModuleType, repo: Repo, cambios: dict[str, str], vale: bool
+) -> None:
+    c = base()
+    partes = {HOJA.format(1): hoja([fila_de(o) for o in c.filas["2024-07"]], cambios)}
+    salida = con_julio(comando, repo, c, lambda ruta: paquete(ruta, [(PESTANA, 1)], partes))
+    if vale:
+        assert salida[0] == 0 and salida[1][:-LINEAS_DE_SELLO] == EJEMPLO
+    else:
+        comprobar_error(salida, "libro/lector", "2024-07")
+
+
+def test_un_libro_con_un_mes_en_cada_pestana(comando: ModuleType, repo: Repo) -> None:
+    """El mismo libro en los dos meses, con otra pestana: ninguna fila es de otro mes."""
+    c = base()
+    preparar(repo, c)
+    entrada = dict(next(iter(repo.libros.values())))
+    ruta = Path(c.doc["meses"]["2024-07"]["libro"]["ruta"])
+    pestanas = {"2024-07": "de julio", "2024-04": "de abril"}
+    partes = {
+        HOJA.format(n): hoja([fila_de(o) for o in c.filas[mes]])
+        for n, mes in enumerate(pestanas, start=1)
+    }
+    paquete(ruta, [("de julio", 1), ("de abril", 2)], partes)
+    repo.libros[sha256_de(ruta)] = entrada
+    repo.escribir_libros()
+    for mes, pestana in pestanas.items():
+        c.doc["meses"][mes]["libro"] = {"ruta": ruta.as_posix(), "sha256": sha256_de(ruta)}
+        c.doc["meses"][mes]["pestana"] = pestana
+    libros = [f"{mes}={ruta.as_posix()}" for mes in pestanas]
+    codigo, lineas = medir(comando, repo, repo.declarar(c.doc), libros)
+    assert codigo == 0 and lineas[:-LINEAS_DE_SELLO] == EJEMPLO
+
+
+def _texto_plano(ruta: Path) -> None:
+    ruta.write_text("dateStart,side,entryPrice\n", encoding="utf-8")
+
+
+def _cortado(ruta: Path) -> None:
+    datos = ruta.read_bytes()
+    ruta.write_bytes(datos[: len(datos) // 2])
+
+
+def _byte_cambiado(ruta: Path) -> None:
+    datos = bytearray(ruta.read_bytes())
+    datos[datos.index(b"20005")] ^= 1  # sin comprimir: el CRC deja de casar
+    ruta.write_bytes(bytes(datos))
+
+
+def _sin_la_hoja(ruta: Path) -> None:
+    paquete(ruta, [(PESTANA, 1)], {})
+
+
+def _xml_cortado(ruta: Path) -> None:
+    paquete(ruta, [(PESTANA, 1)], {HOJA.format(1): hoja([])[:-20]})
+
+
+@pytest.mark.parametrize(
+    "rompe", [_texto_plano, _cortado, _byte_cambiado, _sin_la_hoja, _xml_cortado]
+)
+def test_un_fichero_roto_para(
+    comando: ModuleType, repo: Repo, rompe: Callable[[Path], None]
+) -> None:
+    comprobar_error(con_julio(comando, repo, base(), rompe), "libro/lector", "2024-07")
+
+
+# =========================================================================== 14. lo no visto
+
+
+@pytest.mark.parametrize(
+    ("cambios", "ident", "clave"),
+    [
+        pytest.param(
+            [
+                ("  comision: 0\n", "  comision: 2\n"),
+                ("comision: 0, salvo lo de", "comision: 2, salvo lo de"),
+            ],
+            "criterio/frase",
+            "medidas.comision",
+            id="comision-del-criterio-no-nula",
+        ),
+        pytest.param(
+            [("n_minimo o hay menos de dos meses", "n_minimo o hay menos de uno meses")],
+            "criterio/frase",
+            "lectura.antes_de_leer.cuando",
+            id="minimos-de-meses-sin-cruzar",
+        ),
+        pytest.param(
+            [
+                (
+                    "pasan del 5 % de las filas del mes, el mes es no válida",
+                    "pasan del 5 % de las filas del mes, el mes es no válida salvo en julio",
+                )
+            ],
+            "criterio/frase",
+            "medidas.fuera_maximo",
+            id="frase-con-cola",
+        ),
+        pytest.param(
+            [("cuenta_usd: 100000", "cuenta_usd: 200000")],
+            "criterio/capital",
+            "",
+            id="capital-solo-por-debajo",
+        ),
+    ],
+)
+def test_un_criterio_que_se_contradice_para(
+    comando: ModuleType,
+    tmp_path: Path,
+    cambios: list[tuple[str, str]],
+    ident: str,
+    clave: str,
+) -> None:
+    otro = Repo(tmp_path / "repo")
+    for viejo, nuevo in cambios:
+        otro.cambiar(PREMISA_NASDAQ, viejo, nuevo)
+    salida = medir(comando, otro, otro.escribir("declaracion.yaml", MINIMO), [])
+    comprobar_error(salida, ident, clave)
+
+
+ENTRADA_POR_SALIDA = [CABECERAS[i] for i in (0, 1, 4, 3, 2, 5, 6)]
+
+
+@pytest.mark.parametrize(
+    ("cambio", "ident"),
+    [
+        pytest.param(
+            pon(f"{J}.declaracion_del_trader.cita", "zzz no esta"),
+            "declaracion/cita",
+            id="cita-del-comprobado-sin-mirar",
+        ),
+        pytest.param(
+            pon("operativa.cita", CITA_OPERATIVA.upper()),
+            "declaracion/cita",
+            id="cita-sin-mayusculas",
+        ),
+        pytest.param(
+            pon(f"{J}.cabeceras", ENTRADA_POR_SALIDA),
+            "declaracion/cabeceras",
+            id="cabeceras-sin-orden",
+        ),
+        pytest.param(
+            pon(f"{J}.horario.tramos", [{"desde": "10:00", "hasta": "10:00"}]),
+            "declaracion/horario",
+            id="horario-vacio",
+        ),
+        pytest.param(
+            pon(f"{E}.temporalidades.sesgo", "D1"),
+            "declaracion/temporalidades",
+            id="temporalidades-solo-la-caja-sesgo",
+        ),
+        pytest.param(
+            pon(f"{E}.temporalidades.liquidez", "M5"),
+            "declaracion/temporalidades",
+            id="temporalidades-solo-la-caja-liquidez",
+        ),
+    ],
+)
+def test_mas_declaraciones_malas(
+    comando: ModuleType, repo: Repo, cambio: Cambio, ident: str
+) -> None:
+    """Sobre `rica()`, cuyos libros no existen: si pasara la declaracion, saldria libro/lector."""
+    doc = rica()
+    cambio(doc)
+    comprobar_error(medir(comando, repo, repo.declarar(doc), LIBROS_RICA), ident)
+
+
+def test_el_dia_de_una_fila_no_es_el_del_huso_del_horario(comando: ModuleType, repo: Repo) -> None:
+    """dias-en-el-huso-del-horario: las 00:30 del 11 en Madrid son las 18:30 del 10 en Nueva York,
+    y el 10 se declara sin velas. El dia es el 11, y no es ningun error."""
+    c = caso({"2024-07": [op("2024-07-11", "00:30")]})
+    c.doc["meses"]["2024-07"]["horario"] = horario("04:00", "06:00", "America/New_York")
+    c.doc["meses"]["2024-07"]["dias_sin_velas"]["dias"] = ["2024-07-10"]
+    assert lanzar(comando, repo, c) == (0, ["N 1", "toca pedir 2024-04"])
+
+
+def test_un_libro_que_no_existe_no_ensena_su_ruta(comando: ModuleType, repo: Repo) -> None:
+    """lector-con-su-texto: de la excepcion, solo su tipo; su texto lleva la ruta del libro."""
+    salida = medir(comando, repo, repo.declarar(rica()), LIBROS_RICA)
+    comprobar_error(salida, "libro/lector", "2024-07")
+    assert "inventado" not in salida[1][0]
+
+
+def test_un_percentil_0_con_denominadores_enormes(comando: ModuleType) -> None:
+    """percentil-a-28-cifras: a + a + b = 0 justo, con 41 cifras en cada uno. A 28 cifras, a baja a
+    10^40 y b se va a -(2 x 10^40 + 10^13): la suma deja de ser 0."""
+    a, comun = 10**40 + 4 * 10**12, 3**90
+    rs = [Fraction(a, comun), Fraction(a, comun), Fraction(-2 * a, comun)]
+    dado = comando.percentil_exacto(
+        rs, ["a", "a", "a"], ["a"], replicas=50, semilla=20261107, percentil=5
+    )
+    assert dado == (0, 0)
+
+
+def test_las_medianas_a_0_estan_leidas(comando: ModuleType, crit: Any) -> None:
+    """medianas-0-no-son-leidas: los dos meses, cubiertos, asi que el gana no es PROVISIONAL."""
+    c = base(costes_reales=costes({"2024-07": "0", "2024-04": "0"}))
+    codigo, lineas = resolver(comando, crit, c)
+    assert codigo == 0
+    assert seccion(lineas, "## Costes reales") == [
+        f"{mes}: spread mediano 0.0000; se resta además 0.0000" for mes in ("2024-07", "2024-04")
+    ]
+    assert linea(lineas, "LECTURA: ") == "LECTURA: gana"
+
+
+def test_el_stop_de_la_que_gana_lleva_el_spread(comando: ModuleType, crit: Any) -> None:
+    """el-stop-siempre-1R: con D = 7,5 el spread son 0,2 R. Cuatro de -1 R y una que gana: antes de
+    sumarla, menos el spread, 4 x 1,2 + 1,2 = 6 justos (con un stop de 1, 5,8); tal cual, 5."""
+    patron = {X: [*racha(X, 4, d="7.5"), mov(X, "14:00", "14:05", "1.5", "7.5")]}
+    c = caso({"2024-07": que_gana("2024-07", patron), "2024-04": que_gana("2024-04")})
+    codigo, lineas = resolver(comando, crit, c)
+    assert codigo == 0
+    comprobar_cuenta(lineas, D_EN_LAS_DOS[1:])
+
+
+def test_una_p_de_0_con_usd_0_no_tiene_signo(comando: ModuleType, crit: Any) -> None:
+    """control-cuenta-las-de-p-0: no casa ni deja de casar; contada dos veces, «no casan -1»."""
+    julio = [*repartir(JULIO, 69), op("2024-07-05", "18:00", p="0", usd="0")]
+    codigo, lineas = resolver(
+        comando, crit, caso({"2024-07": julio, "2024-04": repartir(ABRIL, 66)})
+    )
+    assert codigo == 0
+    assert linea(lineas, "control ").endswith("casan 135; no casan 0; sin signo 1")
+
+
+# =========================================================================== 15. las mutaciones
+
+Prueba = Callable[[ModuleType, Repo], Any]
+
+
+def con_declaracion(cambio: Cambio) -> Prueba:
+    """Lo que dice de `rica()` con ese cambio; sus libros no existen."""
+
+    def prueba(guion: ModuleType, repo: Repo) -> Any:
+        doc = rica()
+        cambio(doc)
+        return medir(guion, repo, repo.declarar(doc), LIBROS_RICA)
+
+    return prueba
+
+
+def con_filas(hacer: Callable[[], Caso]) -> Prueba:
+    """Lo que da `resolver` con ese caso."""
+
+    def prueba(guion: ModuleType, repo: Repo) -> Any:
+        return resolver(guion, guion.cargar_el_criterio(repo.raiz), hacer())
+
+    return prueba
+
+
+def _suma_cero(guion: ModuleType, _: Repo) -> Any:
+    # cortados a 28 cifras, el tercio y el sexto no llegan al medio, y el 0 seria negativo
+    rs = [Fraction(1, 3), Fraction(1, 6), Fraction(-1, 2)]
+    return guion.percentil_exacto(rs, ["a"] * 3, ["a"], replicas=50, semilla=7, percentil=5)
+
+
+def _revienta(guion: ModuleType, repo: Repo) -> Any:
+    def resolver_roto(*_: Any) -> None:
+        raise ValueError("zzz 20123.45")
+
+    bueno = guion.__dict__["resolver"]
+    guion.__dict__["resolver"] = resolver_roto
+    try:
+        return lanzar(guion, repo, tres_filas()[0])
+    finally:
+        guion.__dict__["resolver"] = bueno
+
+
+def _en_julio(patron: Mapping[str, Sequence[Op]]) -> Caso:
+    return caso({"2024-07": que_gana("2024-07", patron), "2024-04": que_gana("2024-04")})
+
+
+# Las diez que mas protegen, de las 112 de W5: el texto, su cambio y con que se nota
+MUTACIONES: dict[str, tuple[str, str, Prueba]] = {
+    # la entrada por la salida: lo que pierde gana
+    "cabeceras-sin-orden": (
+        "or tuple(valor[:-1]) != crit.columnas",
+        "or set(valor[:-1]) != set(crit.columnas)",
+        con_declaracion(pon(f"{J}.cabeceras", ENTRADA_POR_SALIDA)),
+    ),
+    "cita-del-comprobado-sin-mirar": (
+        "if isinstance(m, Comprobado | Saltado):",
+        "if isinstance(m, Saltado):",
+        con_declaracion(pon(f"{J}.declaracion_del_trader.cita", "zzz no esta")),
+    ),
+    "libro-antes-que-las-citas": (
+        "        comprobar_citas(decl, raiz, declaracion)\n"
+        "        rutas = emparejar_libros(libros, decl)\n",
+        "        rutas = emparejar_libros(libros, decl)\n"
+        "        for m in decl.comprobados():\n"
+        "            leer_libro(m, rutas[m.mes], crit, raiz)\n"
+        "        comprobar_citas(decl, raiz, declaracion)\n",
+        con_declaracion(pon("operativa.cita", "zzz no esta")),
+    ),
+    # con un mes vacio al lado, saldria la cifra de un mes solo
+    "basta-con-meses-vacios": (
+        "sum(n > 0 for n in ns) >= crit.minimo_meses",
+        "len(ns) >= crit.minimo_meses",
+        con_filas(lambda: caso({"2024-07": repartir(JULIO, 115), "2024-04": []})),
+    ),
+    "dias-solo-con-operaciones": (
+        "dias = [dia for mes in sorted(abarca) for dia in abarca[mes]]",
+        "dias = sorted({o.dia for o in ops})",
+        con_filas(
+            lambda: caso(
+                {"2024-07": repartir(JULIO[:6], 60), "2024-04": repartir(ABRIL[:4], 40, p="4")}
+            )
+        ),
+    ),
+    "percentil-sin-denominador-comun": (
+        "comun = math.lcm(*(r.denominator for r in rs))",
+        "comun = 10**28",
+        _suma_cero,
+    ),
+    # menos el spread, el stop de la que gana cuesta 1,2 R
+    "el-stop-siempre-1R": (
+        "[max(Fraction(1), (o.d + resta[nombre]) / o.d) for o, _ in suyas],",
+        "[Fraction(1) for _ in suyas],",
+        con_filas(
+            lambda: _en_julio({X: [*racha(X, 4, d="7.5"), mov(X, "14:00", "14:05", "1.5", "7.5")]})
+        ),
+    ),
+    # seis de -1 R son 3.000 justos, y el saldo de corte ya va por encima del capital
+    "diaria-sobre-el-corte": (
+        "s.corte - s.valor >= diaria * capital",
+        "s.corte - s.valor >= diaria * s.corte",
+        con_filas(lambda: _en_julio({X: racha(X, 6)})),
+    ),
+    "provisional-solo-sin-leer": (
+        'return "gana" if _medianas_leidas(decl.costes) else crit.provisional',
+        'return "gana" if decl.costes is not None else crit.provisional',
+        con_filas(
+            lambda: base(costes_reales=costes({"2024-07": "no cubre", "2024-04": "no cubre"}))
+        ),
+    ),
+    "excepcion-con-su-texto": (
+        'f"un error no previsto ({type(exc).__name__})"',
+        'f"un error no previsto ({exc})"',
+        _revienta,
+    ),
+}
+
+
+@pytest.mark.parametrize("nombre", MUTACIONES)
+def test_una_mutacion_del_guion_se_nota(
+    comando: ModuleType, repo: Repo, tmp_path: Path, nombre: str
+) -> None:
+    """El guion con un texto cambiado, en una copia: la misma prueba tiene que dar otra cosa."""
+    viejo, nuevo, prueba = MUTACIONES[nombre]
+    texto = COMANDO.read_text(encoding="utf-8")
+    assert texto.count(viejo) == 1
+    copia = tmp_path / "mutante.py"
+    copia.write_text(texto.replace(viejo, nuevo), encoding="utf-8", newline="\n")
+    spec = importlib.util.spec_from_file_location("mutante_de_la_premisa", copia)
+    assert spec is not None and spec.loader is not None
+    mutante = importlib.util.module_from_spec(spec)
+    sys.modules["mutante_de_la_premisa"] = mutante
+    try:
+        spec.loader.exec_module(mutante)
+        assert prueba(mutante, repo) != prueba(comando, repo)
+    finally:
+        del sys.modules["mutante_de_la_premisa"]

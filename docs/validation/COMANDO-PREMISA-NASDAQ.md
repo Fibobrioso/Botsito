@@ -34,9 +34,9 @@ La base cuadra con la del encargo en todo.
 | W1 · leer y matriz de casos | hecha (8 agentes, solo lectura, antes de abrir la rama) |
 | Apertura de la rama y fase 0 | hecha (dabc600e) |
 | W2 · diseñar | hecha en 2f8ca9a9 (7 agentes: tres diseños, un juez, dos críticos y un cierre) |
-| W3 · escribir y W4 · enfrentar | hechas, en un commit (4 agentes; dos rondas; 1.640 libros al azar sin ninguna diferencia) |
-| W5 · atacar | pendiente |
-| W6 · contrastar | pendiente |
+| W3 · escribir y W4 · enfrentar | hechas, en 453fd6ef (4 agentes; dos rondas; 1.640 libros al azar sin ninguna diferencia) |
+| W5 · atacar | hecha (19 agentes; tres rondas; 178 mutaciones distintas, una viva, declarada) |
+| W6 · contrastar | hecha, en el commit de W5 (4 agentes; 235 filas, ninguna incumplida) |
 | Entrega (README, revisor, CI de `fix/`) | pendiente |
 | Cola (diagnóstico sin rama) | pendiente |
 
@@ -114,6 +114,8 @@ ninguna decisión, y el yaml se puede cumplir. Para seguir, la sesión decide:
 2. No se lanzó el subagente `auditor-encargo`; lo hizo un agente de W1 con el mismo cometido.
 3. Los agentes de lectura mecánica (la 0.0 y las herencias) y los de contraste van con Sonnet, y los que diseñan,
    escriben o deciden, con Opus: es la preferencia de Aleks sobre el coste, guardada en la memoria.
+4. W5 y W6 van en un solo commit: W6 solo cambió cuatro comentarios del docstring y acabó antes del
+   `make check` de W5, que tarda veinte minutos.
 
 ## W1 · Leer
 
@@ -205,6 +207,115 @@ seis de punta a punta, con su libro. Dos tests comprueban que esas semillas lleg
 lectura, a cada corte, a cada rebaja y a cada línea de la salida, para que la comparación no sea
 vacía. El fichero entero tarda unos quince segundos.
 
+## W5 · Atacar
+
+Tres rondas, las que el encargo pone como máximo, y 19 agentes, ninguno con error. En cada una, unos
+atacan y otros, que no vieron su razonamiento, intentan tumbar cada hallazgo con la línea delante.
+Ningún agente ejecutó nada: sus tests los pasó la sesión a la rama, los lanzó y se quedó con los que
+valían.
+
+| Ronda | Agentes | Hallazgos | Se sostienen | Tumbados | Dudas |
+|---|---|---|---|---|---|
+| 1 · mutaciones, fugas, trampas, libro roto y cifras | 5 y 4 | 37, y 112 mutaciones | 18 | 18 | 1 |
+| 2 · los arreglos de la primera y el conjunto | 3 y 3 | 43, de ellos 36 mutaciones sin test | 42 | 0 | 1 |
+| 3 · los arreglos de la segunda y las trampas | 2 y 2 | 6 | 2 | 3 | 1 |
+
+La tercera todavía encontró dos cosas que cambiaban la lectura. Se arreglaron y tienen test, pero no
+hubo una ronda entera sin nada nuevo: se paró por el tope.
+
+### Lo que cambió en el comando
+
+Lo que podía dar una lectura que no era:
+
+1. **Un yaml enmendado se mediría con las reglas viejas.** Casi todas las reglas del yaml son prosa y
+   están programadas. El guion lleva ahora el sha256 del yaml del que se escribieron (`REGLAS`) y con
+   otro se niega (`criterio/frase`): si se enmienda, hay que releerlo y cambiar ese sha a propósito.
+2. **La escala de los precios mal declarada en un mes.** El spread de 1,5 puntos pesaba diez veces
+   menos y salía «gana». Ahora `precio_por_punto` tiene que ser una potencia de diez, y si otra
+   potencia de diez juntaría más los precios de los meses, para (`libro/unidad`). Y la escala
+   declarada de cada mes se imprime.
+3. **Un libro que el lector lee mal sin decirlo.** Medido con libros inventados: con una pestaña o una
+   columna repetida coge una de las dos sin avisar; coge la hoja por su orden y no por su relación; de
+   un texto compartido da el índice; de VERDADERO, un 1; de una fórmula sin valor, nada; y de una
+   celda sin su referencia, nada. El comando mira el fichero por dentro antes de llamar al lector y
+   para en todos (`libro/lector`). Un libro guardado otra vez con Excel lleva textos compartidos, así
+   que para siempre: hay que usar el que da la plataforma.
+4. **El mismo libro, con la misma pestaña, en dos meses**: el lector aparta las filas del otro mes sin
+   decirlo. Para (`declaracion/libro`).
+5. **Una mediana de un mes futuro o a medias quitaba el PROVISIONAL.** El yaml pide que el mes entero
+   cumpla (PN:120). Ahora tiene que haber terminado antes de `declarado_el`.
+6. **La cita podía estar en cualquier sitio**, también en el historial de git o en la propia
+   declaración. Solo valen los `.md` de `docs/validation` y `docs/encargos`, menos el de exposiciones.
+
+Lo que podía enseñar o romper algo:
+
+7. Un argumento de más se repetía en el error, y un nombre de fichero puede llevar un resultado
+   dentro. Ya no se repite nada de lo recibido.
+8. `dias_operados` era un número libre que se imprime: ahora no pasa de los días del mes.
+9. Una salida en el último día del calendario daba un error distinto según la lectura fuera gana o no.
+10. Se imprimen dos cosas más, sin decidir nada: por cada mes, su escala, su unidad mínima y cuántos
+    días declaró sin velas; y cuántas filas idénticas se declararon órdenes distintas.
+
+De los tumbados, los que conviene saber: la D menor que el spread (abajo, «Avisos sobre la regla»), un
+libro retocado a mano con celdas combinadas o con referencias en minúscula, y un tope de horas a una
+operación abierta.
+
+### Las mutaciones
+
+| Tanda | Mutaciones | Vivas |
+|---|---|---|
+| las 112 de la primera ronda, contra los tests de W4 | 112 | 12 |
+| esas, las de la segunda ronda y las de sus arreglos, contra los tests nuevos | 168 | 5 |
+| las que quedaban y las de la tercera ronda | 13 | 1 |
+
+De las cinco: una descubrió un test que no veía nada (tres operaciones que empatan, −1, +2 y −1 R: al
+revés son las mismas); dos eran de un código que la tercera ronda quitó; otra, de una comprobación que
+sobraba, porque el lector ya para, y se borró; y la quinta es equivalente, porque el lector solo
+acepta la cabecera en la primera fila (medido). La que sigue viva toma la primera entrada del mes en
+lugar de la mediana al comparar escalas: solo cambia algo si esa celda viene en otra escala (DU30).
+
+Quedan en la suite las diez que más protegen (`MUTACIONES`): cada una cambia un texto del guion en una
+copia y comprueba que la misma prueba da otra cosa.
+
+### Lo que quedó medido
+
+- El guion y el oráculo: 2.050 semillas tras la primera ronda y otras 2.050 con todos los arreglos
+  puestos, sin ninguna diferencia. Las dos líneas nuevas del oráculo las escribió la sesión, que ya
+  había leído el guion; el cálculo del oráculo no se tocó.
+- El fichero de tests: 115 funciones y 537 casos, en unos 28 segundos.
+- El peor bucle: una salida en el año 9998 hace que la cuenta recorra casi tres millones de días. Tarda
+  54 segundos y acaba. Se deja así.
+- 2.070 operaciones en un mes: menos de un segundo.
+
+### Avisos sobre la regla
+
+No son dudas del comando, que cumple lo escrito; son consecuencias que el consultor tiene que conocer
+antes de que llegue un libro:
+
+- **Una D menor que el spread se mide**, porque el yaml solo aparta la D igual a 0 (PN:103), y puede
+  dar un R enorme. Con ocho operaciones de D = 0,5 y 30 puntos a favor entre 135, sale «gana» aunque
+  las otras 127 pierdan. Pasaría si `initialSL` trae el stop ya movido. La rama de entrada tiene que
+  comprobar en el vídeo que es el stop con que se abrió.
+- **Un mes que aporta una sola operación basta** para tener «dos meses», y entonces la esperanza
+  impresa es casi la de un mes solo. El yaml no pone un mínimo por mes (se suma a DU26).
+
+## W6 · Contrastar
+
+Dos agentes que contrastan, uno el yaml clave por clave y otro D1 a D9 con lo que pide W3 y W4, y
+otros dos que intentan tumbar lo que marcaron. Sin errores y sin negativas de la guardia.
+
+| Qué | Filas | Cumple | Es de la rama de entrada | Duda ya escrita | Marcadas | Se sostienen |
+|---|---|---|---|---|---|---|
+| `docs/plan/PREMISA-NASDAQ.yaml`, clave por clave | 157 | 100 | 51 | 4 | 2 | 0 |
+| D1 a D9, W3 y W4, frase por frase | 78 | 68 | — | 2 | 8 | 3 |
+
+Ninguna clave ni ninguna letra incumplida. De las diez marcadas, siete no pedían nada: seis eran de
+proceso o ya las vigila el contrato, y la otra es el «nunca menos de 1» del coste del stop (PN:149),
+que con un spread positivo se cumple solo. Las tres que se sostienen: el docstring callaba cuatro
+reglas de W5 (escritas), y faltaban el tiempo del fichero de tests y el recuento de la última tanda
+larga (arriba). «Es de la rama de entrada» quiere decir que el comando no puede verlo: casar el libro
+con el vídeo, los plazos, el instrumento o lo que se le pide al trader.
+
 ## Negativas de la guardia
 
 | Hora | Quién | Comando | Lo que dijo | Lo que se hizo |
@@ -219,6 +330,15 @@ vacía. El fichero entero tarda unos quince segundos.
 | 01:43 | W2, el diseño parecido | dos lecturas y, al final, `date` | delante de una ejecución solo va preparación | `date`, en su llamada; a las lecturas se renunció |
 | 01:45 | W2, el diseño simple | `ls -la …; date` | lo mismo | lo mismo |
 | 02:56 | la sesión | `uv run python <carpeta de trabajo>/tanda.py …`, para partir la tanda larga en trozos | el guion cambia `sys.path` con un valor que no se calcula | se renunció al guion y se hizo como manda el encargo: subir la constante de semillas y devolverla |
+| 03:27 | la sesión | `wc -l …/W5/*; python …/mutantes.py …` | delante de una ejecución solo va preparación | cada uno en su llamada |
+| 03:28 | la sesión | `cd <clon desechable> && …/python.exe -m pytest tests/unit/test_medir_premisa_nasdaq.py --collect-only`, para lanzar los mutantes en un clon | el código nombra la carpeta `.`, que contiene material protegido | no se insistió: las mutaciones van como pide el encargo, en una copia en `tmp_path`, y el clon se quitó con `git worktree remove` |
+| sin hora | W5, uno de los que tumban | `T=1; sed -n …` | el nombre de entorno `T` | sin la variable, que sobraba |
+| sin hora | W5, el mismo | varias lecturas y un `ls` con la ruta calculada con `$(…)` | la ruta se construye al ejecutarse | se renunció: miraba cómo escribe `argparse` sus errores, y lo prueba un test |
+| 03:47 | la sesión | `uv run ruff check …; git diff --stat; date` | `date` detrás de otra ejecución | en su llamada |
+| 03:48 | la sesión | `sed -i '/…/,/…/{s/…/…/;…}'` sobre el fichero de tests | un programa de `sed` fuera de lo admitido | con la herramienta de edición |
+| hacia las 04:01 | la sesión | `export CARGA_MUTACIONES=…; uv run pytest …` | ese nombre de entorno no está en la lista | sin la variable, como propone: la ruta, escrita en el test temporal |
+| 04:02 | la sesión | tres lecturas y, al final, `date` | delante de una ejecución solo va preparación | en su llamada. Es el descuido más repetido de la noche |
+| 04:24 | la sesión | `uv run ruff check … \| tail -3; uv run botsito state check` | delante de una ejecución solo va preparación | cada uno en su llamada |
 
 ## Lo que no pude medir
 
@@ -232,7 +352,7 @@ Lo que ninguna clave del yaml ni D1 a D9 resuelve. Las siglas, en el anexo.
 
 - **DU1 · En qué orden se juntan los días en el sorteo.** Se sortea por posición (CFpy:631-639) y el orden cambia los percentiles. PN:22 lista 07, 04, 08, 01; G junta en orden cronológico (G:675); ninguna clave lo dice. **El comando**: calcula con los dos órdenes y, si alguna lectura cambia, se niega (3); lo que imprime es el cronológico. **Propuesta**: que el consultor fije YA el cronológico, antes de que llegue ningún libro; entonces la segunda cuenta se quita. Urge: esa negativa solo sale cuando la lectura está en un borde, así que fijarlo después de verla sería elegir la lectura, y contaría como caso tardío (PN:137).
 - **DU2 · Cómo pasa a puntos una comisión distinta de 0.** D6 lo deja a la rama que lea el historial; pero ese historial se lee después de un «gana, PROVISIONAL» (PN:119, 121), con las cifras de R ya leídas, y PN:137 convertiría ese «gana» en no_concluyente. **El comando**: 3. **Propuesta**: fijar la fórmula ahora: comisión de ida y vuelta por lote en USD, entre los USD que vale un punto del índice por lote; si fuera un porcentaje del nominal, ese porcentaje por la entrada.
-- **DU3 · Dos filas idénticas en las siete columnas que se leen.** ¿Dos órdenes a la vez o una fila repetida por la exportación? Cambia N y la esperanza. **El comando**: 3, mientras el campo diga «sin comprobar». **Propuesta**: que lo decida Aleks por escrito (PN:137) mirando si otra columna las distingue, sin mirar el resultado: «órdenes distintas», con cita, y se miden las dos; si es una repetición, otra exportación (PN:190).
+- **DU3 · Dos filas idénticas en las siete columnas que se leen, o que solo cambian en la salida.** Las primeras: ¿dos órdenes a la vez o una fila repetida por la exportación? Las segundas (la misma hora, dirección, entrada y stop, y otra salida): ¿una operación cerrada en partes o dos órdenes? El comando cuenta estas como dos, sin avisar, y no puede negarse sin parar un libro bueno; que las cuente la rama de entrada al casar el libro con el vídeo, que usa justo esas columnas, y que se decida antes de lanzar el comando. Cambia N y la esperanza. **El comando**: 3, mientras el campo diga «sin comprobar». **Propuesta**: que lo decida Aleks por escrito (PN:137) mirando si otra columna las distingue, sin mirar el resultado: «órdenes distintas», con una cita que diga cuántas son, y se miden las dos (el comando imprime el recuento); si es una repetición, otra exportación (PN:190).
 - **DU4 · Una fila que no es una operación cerrada**: una orden rechazada o sin llenar, o una posición abierta al acabar el mes. No se sabe si FX Replay las exporta. PN:185 la hace error, la otra exportación traería lo mismo y PN:190 tumbaría el mes entero. **El comando**: 2, sin apartarla. **Propuesta**: decidir antes de abrir el libro: una no llenada, fuera y contada aparte (no es una operación, como dice PN:80 del vídeo), con la señal que la distinga; una abierta al acabar el mes, fuera y contada aparte.
 - **DU5 · Una operación de las dos últimas horas del mes en un libro en UTC.** Es de la sesión del trader (PN:44, que no dice huso) y del mes siguiente en Madrid (PN:162). Reexportar no lo arregla y el mes caería. **El comando**: 2. **Propuesta**: fuera y contada aparte, decidido antes del libro; con el libro en hora de Madrid no pasa.
 - **DU6 · Un stop, una entrada o una salida de 0 o negativos.** Un stop 0 da una D enorme y un R casi nulo. **El comando**: 2, como precio ilegible (PN:185). **Propuesta**: dejarlo así hasta ver cómo escribe FX Replay «sin stop» en NAS100.
@@ -247,8 +367,13 @@ Lo que ninguna clave del yaml ni D1 a D9 resuelve. Las siglas, en el anexo.
 Las que el comando NO puede ver, y por eso no puede negarse:
 
 - **DU12 · El control no tiene consecuencia.** Si ninguna fila casa (columna o dirección equivocadas), sale «gana» igual. PN:174 lo hereda solo como recuento. **Propuesta**: no inventar un umbral; se imprimen los tres recuentos junto a la lectura, y el consultor decide si pone uno antes de ver ninguna cifra.
-- **DU13 · Volver a correr con la declaración cambiada tras ver una lectura.** PN:137 cubre lo no previsto, no un mes que pasa después a «no válida». **Propuesta**: el comando imprime el sha256 de la declaración y el del criterio, y el consultor decide si un cambio así cuenta como caso tardío.
+- **DU13 · Volver a correr con la declaración cambiada tras ver una lectura.** PN:137 cubre lo no previsto, no un mes que pasa después a «no válida». **Propuesta**: el comando imprime el sha256 de la declaración y el del criterio, y el consultor decide si un cambio así cuenta como caso tardío. Hay otra razón: comparando dos corridas en las que un mes pasa a «no válida», se despeja la esperanza de ese mes solo, que D9 prohíbe enseñar. Hasta que se decida, no se relanza con otra declaración sin una decisión escrita.
 - **DU14 · Un mes pedido que el trader no empieza** (z3, docs/validation/ADR-PREMISA-NASDAQ.md:1021). PN:29 no lo nombra: ni es «no válida» ni entra el siguiente; y si se declara, no se sabe si «no entregar en plazo lo pedido» (PN:136) lo cubre. **El comando** no añade regla: sin declarar, es el mes que toca pedir. **Propuesta**: que la frase de Aleks sobre z3 diga que sí es «no válida» pasado el plazo, y con esa causa.
+
+- **DU30 · Una celda de precio en otra escala dentro de un mes** (un 200050 entre los 20005). Da un R enorme y el comando no lo ve: mira la mediana del mes, y ninguna clave pone un tope. **Propuesta**: que la rama de entrada mida en las velas el mínimo y el máximo del mes, los declare, y el comando pare con un precio de fuera; o que lo compruebe a mano. Cambiaría D2, y por eso no se ha hecho.
+- **DU31 · La misma escala mal puesta en todos los meses, o en el único medido.** Nada con que compararla. **Propuesta**: que la rama de entrada pegue la medida (un precio del libro junto al de las velas a esa hora) y mire si los cuartiles de D que se imprimen son creíbles.
+- **DU32 · Un libro con dos meses.** Si el trader hace dos en una misma sesión de FX Replay, el libro los trae juntos y PN:181 lo hace error: caerían los dos. **Propuesta**: pedirle una sesión y un libro por mes. Y confirmar que `filas` son todas las de la pestaña, porque PN:182 dice «del mes» y es lo que permite ver una fila de más.
+- **DU33 · Qué pasa si se enmienda el yaml.** El comando solo corre con el texto de hoy. **Propuesta**: que lo que el consultor decida sobre z1 a z5, DU1 y DU2 entre en una sola enmienda ANTES de la rama de entrada, y que esa rama relea el guion y cambie el sha en él y en `tests/unit/test_premisa_nasdaq.py`.
 
 ### B. Solo cambian lo que se imprime o el código de salida: se elige lo simple y se declara
 
@@ -340,7 +465,7 @@ Campos que la declaración necesita y D2 no nombra (D2 dice «al menos»; los no
 | M33 | «Saltado» con la declaración del trader TARDÍA | PN:27 («no lo salta; el mes se mide») | 2 | sí |
 | M34 | `caso_no_previsto_tarde`, `apalancamiento`, `costes_reales`, los días sin vela o cualquier sí/no, ausentes | D2 | 2: no se supone «no» ni «sin comprobar» | sí |
 | M35 | Ruta relativa, sha mal formado, cabeceras que no son las del criterio más la del control | D2; PN:173, 184 | 2 | sí |
-| M36 | Dos meses con el mismo libro | PN:181 | sin control propio: lo caza el recuento de filas (M63) | sí |
+| M36 | Dos meses con el mismo libro | PN:181 | 2 si es la misma pestaña (`declaracion/libro`, desde W5); con una pestaña por mes, vale | sí |
 | M37 | Primer o último día grabado fuera del mes, o en orden inverso | D2 | 2 | sí |
 | M38 | El último día grabado cae en fin de semana (2024-08-31, sábado) | PN:159, 162 | vale: cuentan los días de mercado del rango | sí |
 | M39 | El rango no tiene ningún día de mercado y el libro tiene 0 filas | PN:159, 160 | 2: no hay «último día» | sí, si el lector acepta un libro con solo la cabecera (medirlo) |
@@ -582,6 +707,13 @@ e) `lectura_de_4` de G no conoce «insuficiente» (G:531-541): su orden se le pa
 ## Anexo · El diseño
 
 El elegido, tal como salió de W2. Lo que W4, W5 o W6 cambien de él se dice en su apartado, no aquí.
+
+De W5, lo que ya no es como dice abajo: las fuentes admitidas (§1.7); `precio_por_punto`, una potencia
+de diez, `dias_operados`, no más que los del mes, y la mediana, de un mes ya terminado (§1.3, §1.4 y
+§1.6); `criterio/frase` nombra también el fichero entero, y `libro/lector`, `libro/unidad` y
+`declaracion/libro` tienen más motivos (§3.1); dos líneas nuevas en la salida (§4.4); y el §7 se
+equivoca en una frase: con el stop repetido en dos columnas, el control NO lo delataría, porque no
+mira el stop.
 
 Nada ejecutado: diseño sobre el papel. Lo único comprobado (con Grep, contra el yaml real) es que los patrones de §0.2 casan, uno por frase.
 
