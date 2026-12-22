@@ -38,7 +38,8 @@ La base cuadra con la del encargo en todo.
 | W5 · atacar | hecha en 4f3ecaa0 (19 agentes; tres rondas; 178 mutaciones distintas, una viva, declarada) |
 | W6 · contrastar | hecha, en el commit de W5 (4 agentes; 235 filas, ninguna incumplida) |
 | Entrega (README, revisor, CI de `fix/`) | hecha, en el último commit |
-| Cola (diagnóstico sin rama) | va después de la entrega y fuera del repo: lo dice el mensaje final |
+| Cola (diagnóstico sin rama) | hecha después de la entrega y fuera del repo (6 agentes); una lectura indebida, en «Exposiciones» |
+| PASO 1 de la orden de cierre | hecho: «Respuesta del consultor a la entrega» |
 
 ## 3. 0.0 · Afirmaciones del consultor
 
@@ -119,6 +120,8 @@ ninguna decisión, y el yaml se puede cumplir. Para seguir, la sesión decide:
 5. D2 pide cada cita «con su fuente en el repo», y el comando solo admite los `.md` de `docs/validation` y
    `docs/encargos` (W5, punto 6). Deja fuera `knowledge/feedback/`: si la cita del trader acaba ahí, la rama
    de entrada la copia en su informe o amplía la lista, que está en `CARPETAS_DE_FUENTES`.
+6. A las 03:48, tras una negativa a `sed -i`, el fichero de tests se editó con la herramienta de edición, que la
+   guardia no mira (juicio del consultor, debajo de «Negativas de la guardia»).
 
 ## W1 · Leer
 
@@ -361,6 +364,21 @@ Con qué letra de «Una guardia no se rodea» (CLAUDE.md) se siguió cada una:
   `sed -i`. La sesión lo leyó como usar la herramienta que toca; ninguna de las dos abre nada protegido.
 - «Sin hora»: el agente no la dio y la sesión no la sabe. Es un fallo de la letra e).
 
+### El juicio del consultor sobre las dos (orden de cierre, 1.3)
+
+- **01:17**: no fue rodear. `git ls-files --eol` pasó por la guardia.
+- **03:48**: a la letra de a), sí es cambiar de herramienta por una que la guardia no mira. No tocó nada
+  protegido; consta como desviación (la 6), y el consultor acepta el resultado. En adelante, los ficheros se
+  editan con Edit desde el principio.
+
+### Las del PASO 1
+
+| Hora | Quién | Comando | Lo que dijo | Lo que se hizo |
+|---|---|---|---|---|
+| 09:04 | la sesión | `python …/lineas_vistas.py <carpeta de los registros>`, que cuenta qué números de línea imprimió cada lectura de un fichero vetado | el código recorre directorios que construye al ejecutarse y nombra material sensible | b): la forma que propone, la ruta literal dentro del guion |
+| 09:05 | la sesión | `find` sobre el Escritorio, Descargas y D:, para ver si había llegado algo | lista los nombres de dentro de `knowledge/cases/holdout/{1,2,3}` | b): rutas literales que no lo contienen, con `ls` y sin bajar de carpeta |
+| 09:07 | la sesión | `C=…; cp …`, para traer las tres copias al repo | el nombre de entorno `C` | b): sin la variable, que sobraba |
+
 ## Lo que no pude medir
 
 - ADR-0092 §3 (`limites_de_cuenta.la_f`): sin contrastar, ADR vetado por LECTURA.md.
@@ -469,14 +487,39 @@ Las que el comando NO puede ver, y por eso no puede negarse:
 
 ## Exposiciones
 
-Ninguna. La fila del día de `docs/validation/HOLDOUT-EXPOSICIONES.md` declara lo que leen los
-`make check`. No llegó nada del trader durante la noche, que la sesión sepa: no se miró su carpeta.
+Dos lecturas indebidas, de proceso, declaradas el 2026-12-22 en `docs/validation/HOLDOUT-EXPOSICIONES.md`,
+cada una en su fila (orden de cierre, 1.4). De ninguna consta que nombrara un día reservado ni un resultado,
+y no se ha vuelto a abrir ningún fichero para comprobarlo:
+
+1. **La de la cola de esta sesión.** A las 05:23, el agente del terreno 1 lanzó dos `grep` por patrón sobre
+   `docs/state/HISTORIA.md`, que LECTURA.md solo deja leer por tramo o por encabezados. Imprimieron 17 líneas:
+   la 701, de la 1013 a la 1027 y la 1233. Por los encabezados entre los que caen, son puntos de «Next Action»
+   y de «Pendientes heredados (sin verificar)» de los Archivos 1 a 3, y un encabezado. Las vio ese agente, que
+   lo declaró; otro releyó después la 701 por su número, que sí está permitido. A su nota pasó un solo
+   pendiente, el que buscaba (dos datasets con el mismo prefijo). La sesión no las ha visto.
+2. **La de otra sesión**, la investigación sin rama NOCHE-2026-12-22-INVESTIGACION. Hacia la 01:21, un agente
+   que contrastaba su terreno B lanzó un `grep` sobre `docs/plan/HOJA-DE-RUTA.md` e imprimió una línea, la
+   1037, de «Fechas fijas». No la copió y dejó de leer. Lo dicen su `RESUMEN.md` y su `B-us100-en-ftmo.md`.
+   Qué nombraba la línea no consta, más allá de su sección.
+
+Las horas y los números de línea de la primera salen del registro de los agentes, con un guion que solo da
+números. Ese guion miró la sesión y todos sus agentes: ninguna otra lectura por patrón imprimió líneas de
+HISTORIA fuera de sus encabezados o de un tramo ya leído por su número, ni de «Marcador» o «Fechas fijas».
+Su límite: solo ve las salidas que numeran sus líneas o cuya orden nombra el fichero.
+
+La otra fila del día de la rama declara lo que leen los `make check`. No ha llegado nada del trader: mirados,
+el 2026-12-22 entre las 09:03 y las 09:06, solo los nombres y las fechas de su carpeta del corpus, del
+Escritorio, de Descargas y de la raíz de D:.
 
 ## La CI de Linux
 
 Run 51025358583, de 4f3ecaa0 (W5 y W6): la CI de `fix/` ACEPTADA. 4.732 tests en verde y un solo fallo,
 el que causa el nombre `fix/` (`tests/unit/test_cli.py::test_state_check_ok_on_real_repo`), contado en
-`gh run view 51025358583 --log-failed`. El del último commit no puede ir aquí: va en el mensaje final.
+`gh run view 51025358583 --log-failed`.
+
+Run 51033061734, de 0d1e8627 (la entrega): la CI de `fix/` ACEPTADA de la entrega. 4.740 tests en verde,
+103 saltados y el mismo y único fallo, contado igual. Comprobado de nuevo el 2026-12-22 a las 09:03, en el
+PASO 1.
 
 ## Para la orden de cierre
 
@@ -1831,6 +1874,82 @@ Equivalentes, sin test posible: quitar `max(1, …)` (lo restado nunca es negati
 - **El más simple**, descartado: guarda la declaración como dict sin tipos y acumula para `mes-de-mas` la N de un mes que se corta. De él: una mediana es número o `no cubre`; `caso_no_previsto_tarde` es `false` o texto; el rótulo de enero en una sola regla; el horario comparado como texto; `filas_identicas` sin veredicto aparte.
 - **El que más se parece al anterior**, descartado: declaraciones del trader en una lista aparte que hay que cruzar con los meses, textos mitad con tildes y mitad sin ellas, y no dice cuánto se resta por los costes. De él: el sello solo con cálculo, el 2 cruzado en tres frases, el saltado sacado de su frase y la causa de cada celda.
 
+## Respuesta del consultor a la entrega
+
+Pegada por Aleks el 2026-12-22 y recibida a las 09:03 de Lima, con la rama entregada en 0d1e8627. Tal cual:
+
+> Modelo: Opus · Esfuerzo: medio, sin workflows
+>
+> ORDEN DE CIERRE de trabajo/comando-premisa-nasdaq (2026-12-22), revisada por el consultor y dada por Aleks al pegarla. Tag: stable/F40q-comando-premisa-nasdaq. Mensaje del merge: «merge trabajo/comando-premisa-nasdaq: el comando que mide el backtest del trader en NAS100 con PREMISA-NASDAQ.yaml, su oráculo y sus tests, con libros inventados».
+>
+> Haz solo el PASO 1 y para en «PASO 1 terminado». El cierre empieza cuando Aleks escriba /cerrar-rama en su línea.
+>
+> LECTURA: docs/runbooks/LECTURA.md, sin vetos levantados. Si ha llegado algo de NAS100 del trader (libro, vídeo o capturas que no sean de la configuración), PARADA sin abrirlo. Si algo de esta orden no cuadra con el repo, PARADA.
+>
+> ================ PASO 1 · en la rama, con el contrato puesto ================
+>
+> 1.1 Copia esta orden TAL CUAL al final del encargo y en el informe, en una sección «## Respuesta del consultor a la entrega». Comprueba el run 51033061734 (sobre 0d1e8627) y apúntalo en el informe como la CI de fix/ ACEPTADA de la entrega.
+>
+> 1.2 LAS DUDAS. El comando se cierra como está. DU1 a DU34 y z1 a z5 no se contestan aquí: las contesta el encargo de la rama siguiente, la enmienda única de PREMISA-NASDAQ.yaml, con el comando ajustado en el mismo commit. Hasta que esa rama cierre no se abre ningún libro ni se corre el comando sobre nada real. Dilo así en el informe, debajo de la orden.
+>
+> 1.3 LAS DOS NEGATIVAS. Apunta el juicio del consultor en el informe, sin cambiar la tabla:
+> - 01:17: no fue rodear; `git ls-files --eol` pasó por la guardia.
+> - 03:48: a la letra de a), sí es cambiar de herramienta por una que la guardia no mira. No tocó nada protegido; consta como desviación, y el consultor acepta el resultado. En adelante, los ficheros se editan con Edit desde el principio.
+>
+> 1.4 DOS LECTURAS INDEBIDAS, que se declaran hoy en docs/validation/HOLDOUT-EXPOSICIONES.md, cada una en su fila, y en «Exposiciones» del informe, que hoy dice «Ninguna». Se dice de qué tipo eran las líneas, quién las vio y a qué hora, sin copiarlas; no se vuelve a abrir el fichero para comprobarlo, y lo que no conste se dice.
+> - La de tu cola: un agente buscó en docs/state/HISTORIA.md de una forma que LECTURA.md no permite e imprimió unas 17 líneas de pendientes.
+> - La de otra sesión, la investigación sin rama NOCHE-2026-12-22-INVESTIGACION (sin escribir en el repo): un agente imprimió una línea de «Fechas fijas» de la hoja de ruta, no la copió y dejó de leer. Lo dice su mensaje final, que Aleks pasó al consultor; su RESUMEN.md está en C:\Users\USER\AppData\Local\Temp\claude\s\176776302473\scratchpad\NOCHE-2026-12-22-INVESTIGACION. Si no puedes leerlo, la fila dice que viene de ese mensaje.
+> Si consta que alguna línea nombraba un día reservado o un resultado, primero se declara como exposición y después es PARADA.
+>
+> 1.5 Un solo commit sellado. No cambia código ni tests, así que la orden no pide otro run. Termina con «PASO 1 terminado», su sha, su hora y el número de commits de la rama sobre main.
+>
+> ================ PASO 2 · el cierre (con /cerrar-rama) ================
+>
+> En el commit chore(cierre), con el registro de HISTORIA y la salida del contrato:
+>
+> A. HOJA DE RUTA, R4.11, Estado: «ABIERTA; el comando de la medida, HECHO (`trabajo/comando-premisa-nasdaq`); ahora, la enmienda única del criterio, antes de abrir ningún libro; después, la rama de entrada de julio, cuando estén la declaración del trader, su operativa y el libro».
+>
+> B. NEXT ACTION, F. De «Lo siguiente, en este orden:» solo cambian los puntos (1) y (2), que quedan así: «(1) la enmienda única de docs/plan/PREMISA-NASDAQ.yaml, con scripts/medir_premisa_nasdaq.py ajustado en el mismo commit, que contesta DU1 a DU34 (COMANDO-PREMISA-NASDAQ.md) y z1 a z5 (ADR-PREMISA-NASDAQ.md) antes de abrir ningún libro; (2) la rama de entrada de julio de 2024 en NAS100, cuando Aleks tenga por escrito la declaración y la operativa del trader y el libro, SIN ABRIR.» Lo demás de F no cambia. El comando pasa a HISTORIA con el texto literal del punto (1) que sale, bajo «# Next Action HECHA · F · …», diciendo que F sigue viva.
+>
+> C. DEUDA (docs/state/DEUDA.md, con el régimen de docs/state/README.md). Aceptadas tus propuestas 1 y 2 de «Para la orden de cierre», y entra una más:
+> - No hay ningún programa que saque de un vídeo la lista de sus operaciones ni que la case con el libro según cuando_vale de docs/plan/PREMISA-NASDAQ.yaml; en los libros anteriores se comparó operación por operación, sin programa (VIDEO-JULIO.md y VOZ-ENERO-2024.md). Dueño: la rama de entrada de NAS100 o la de su vídeo.
+>
+> D. Tu propuesta 5, «Para la rama de entrada», va al registro de HISTORIA y la hereda esa rama.
+>
+> E. ERRORES-RECURRENTES. Los del revisor, más estos del consultor, que el revisor no vio:
+> - importa: el criterio se fijó por sha256 sin el orden de los días en el sorteo, sin la conversión de una comisión y sin decir qué son dos filas iguales o una orden sin llenar; salieron al programarlo. Lección: antes de fijar un criterio, escribir o esbozar el programa que lo aplica.
+> - menor: el encargo pidió tres estados por mes (D2) y el yaml admite dos (DU7), y dejó la comisión para después de leer, cuando ya contaría como caso no previsto tardío (DU2).
+> De la sesión, menor: varias negativas sin hora ni letra, una edición por otra herramienta tras una negativa (03:48) y la lectura de HISTORIA de la cola.
+>
+> F. INFORME FINAL: el que pide RITUAL.md, con el sha de main, el tag, el run de la CI de main, las ramas que quedan, el tamaño de PROJECT_STATE.md y el número de deudas.
+
+### Las dudas (1.2)
+
+El comando se cierra como está. **DU1 a DU34 y z1 a z5 no se contestan aquí**: las contesta el encargo de la
+rama siguiente, la enmienda única de `docs/plan/PREMISA-NASDAQ.yaml`, con `scripts/medir_premisa_nasdaq.py`
+ajustado en el mismo commit. **Hasta que esa rama cierre no se abre ningún libro ni se corre el comando sobre
+nada real.**
+
+Esto corrige la propuesta de DU33, que dejaba el ajuste del guion y del sha a la rama de entrada.
+
+### El PASO 1, punto por punto
+
+- **Material del trader**: nada («Exposiciones»).
+- **1.1**: la orden, copiada aquí y al final del encargo; el run 51033061734, comprobado y apuntado en «La CI
+  de Linux».
+- **1.2**: arriba.
+- **1.3**: debajo de la tabla de las negativas, que no cambia; la de las 03:48, también en «Desviaciones».
+- **1.4**: las dos filas y «Exposiciones». No consta ningún día reservado ni ningún resultado, así que no hay
+  PARADA.
+- **1.5**: un solo commit sellado, sin código ni tests. Su sha y su hora van en el mensaje final.
+- **Lo que el PASO 2 da por cierto**, mirado ya: F de la Next Action trae «Lo siguiente, en este orden:» con
+  sus puntos (1) y (2); R4.11 está ABIERTA; la línea 120 de `docs/state/DEUDA.md` es la de los textos que
+  ADR-0102 deja viejos, y el fichero tiene 99 viñetas; los dos informes que cita la deuda nueva existen; y el
+  tag no existe todavía, ni aquí ni en origin. El PASO 2 no está hecho.
+
 ## Estado
+
+Revisada por el consultor; orden de cierre recibida el 2026-12-22 y su PASO 1, hecho. El cierre espera a
+que Aleks escriba `/cerrar-rama`.
 
 Rama lista para revisión, NO cerrada.

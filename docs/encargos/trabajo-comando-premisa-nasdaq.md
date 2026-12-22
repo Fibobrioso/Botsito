@@ -126,3 +126,52 @@ Dado por Aleks (consultor) el 2026-12-22, recibido hacia las 00:51 de Lima (`dat
 > ================ EN COLA, solo si lo anterior quedó entregado y sobra noche ================
 >
 > Diagnóstico SIN RAMA, de solo lectura, en la carpeta NOCHE-2026-12-22-ENTRADA del scratchpad: el terreno de la rama de entrada de julio de 2024 en NAS100. No escribe en el repo, no abre material y no descarga nada; tampoco abre tests/unit/test_guardia_claude.py, knowledge/cases/meses_reservados.yaml ni src/botsito/corpus/libro.py. Si ya existe un diagnóstico NOCHE-2026-12-21 en Desktop\diagnosticos o en el scratchpad, léelo primero y no lo repitas. Cinco terrenos, uno por agente, y otro que los contraste: (1) qué hay que cambiar para que el repo admita USATECHIDXUSD y su escala, con cada sitio y su test; (2) la guardia con 2024-07, 2024-04 y 2024-08, y enero, que hoy da por legible; (3) los pasos de la entrada, de ADR-0039, ADR-0100 §2 «Cómo entra», ADR-0072 y PREMISA-NASDAQ.yaml, en orden y con quién hace cada uno; (4) z1 a z5 de «El revisor del PASO 1», con una propuesta de una frase para que la firme Aleks; (5) cómo se contrasta el vídeo con el libro según cuando_vale, y qué herramienta falta. Un RESUMEN.md de una página al final.
+
+## Respuesta del consultor a la entrega
+
+Pegada por Aleks el 2026-12-22 y recibida a las 09:03 de Lima, con la rama entregada en 0d1e8627. Tal cual:
+
+> Modelo: Opus · Esfuerzo: medio, sin workflows
+>
+> ORDEN DE CIERRE de trabajo/comando-premisa-nasdaq (2026-12-22), revisada por el consultor y dada por Aleks al pegarla. Tag: stable/F40q-comando-premisa-nasdaq. Mensaje del merge: «merge trabajo/comando-premisa-nasdaq: el comando que mide el backtest del trader en NAS100 con PREMISA-NASDAQ.yaml, su oráculo y sus tests, con libros inventados».
+>
+> Haz solo el PASO 1 y para en «PASO 1 terminado». El cierre empieza cuando Aleks escriba /cerrar-rama en su línea.
+>
+> LECTURA: docs/runbooks/LECTURA.md, sin vetos levantados. Si ha llegado algo de NAS100 del trader (libro, vídeo o capturas que no sean de la configuración), PARADA sin abrirlo. Si algo de esta orden no cuadra con el repo, PARADA.
+>
+> ================ PASO 1 · en la rama, con el contrato puesto ================
+>
+> 1.1 Copia esta orden TAL CUAL al final del encargo y en el informe, en una sección «## Respuesta del consultor a la entrega». Comprueba el run 51033061734 (sobre 0d1e8627) y apúntalo en el informe como la CI de fix/ ACEPTADA de la entrega.
+>
+> 1.2 LAS DUDAS. El comando se cierra como está. DU1 a DU34 y z1 a z5 no se contestan aquí: las contesta el encargo de la rama siguiente, la enmienda única de PREMISA-NASDAQ.yaml, con el comando ajustado en el mismo commit. Hasta que esa rama cierre no se abre ningún libro ni se corre el comando sobre nada real. Dilo así en el informe, debajo de la orden.
+>
+> 1.3 LAS DOS NEGATIVAS. Apunta el juicio del consultor en el informe, sin cambiar la tabla:
+> - 01:17: no fue rodear; `git ls-files --eol` pasó por la guardia.
+> - 03:48: a la letra de a), sí es cambiar de herramienta por una que la guardia no mira. No tocó nada protegido; consta como desviación, y el consultor acepta el resultado. En adelante, los ficheros se editan con Edit desde el principio.
+>
+> 1.4 DOS LECTURAS INDEBIDAS, que se declaran hoy en docs/validation/HOLDOUT-EXPOSICIONES.md, cada una en su fila, y en «Exposiciones» del informe, que hoy dice «Ninguna». Se dice de qué tipo eran las líneas, quién las vio y a qué hora, sin copiarlas; no se vuelve a abrir el fichero para comprobarlo, y lo que no conste se dice.
+> - La de tu cola: un agente buscó en docs/state/HISTORIA.md de una forma que LECTURA.md no permite e imprimió unas 17 líneas de pendientes.
+> - La de otra sesión, la investigación sin rama NOCHE-2026-12-22-INVESTIGACION (sin escribir en el repo): un agente imprimió una línea de «Fechas fijas» de la hoja de ruta, no la copió y dejó de leer. Lo dice su mensaje final, que Aleks pasó al consultor; su RESUMEN.md está en C:\Users\USER\AppData\Local\Temp\claude\s\176776302473\scratchpad\NOCHE-2026-12-22-INVESTIGACION. Si no puedes leerlo, la fila dice que viene de ese mensaje.
+> Si consta que alguna línea nombraba un día reservado o un resultado, primero se declara como exposición y después es PARADA.
+>
+> 1.5 Un solo commit sellado. No cambia código ni tests, así que la orden no pide otro run. Termina con «PASO 1 terminado», su sha, su hora y el número de commits de la rama sobre main.
+>
+> ================ PASO 2 · el cierre (con /cerrar-rama) ================
+>
+> En el commit chore(cierre), con el registro de HISTORIA y la salida del contrato:
+>
+> A. HOJA DE RUTA, R4.11, Estado: «ABIERTA; el comando de la medida, HECHO (`trabajo/comando-premisa-nasdaq`); ahora, la enmienda única del criterio, antes de abrir ningún libro; después, la rama de entrada de julio, cuando estén la declaración del trader, su operativa y el libro».
+>
+> B. NEXT ACTION, F. De «Lo siguiente, en este orden:» solo cambian los puntos (1) y (2), que quedan así: «(1) la enmienda única de docs/plan/PREMISA-NASDAQ.yaml, con scripts/medir_premisa_nasdaq.py ajustado en el mismo commit, que contesta DU1 a DU34 (COMANDO-PREMISA-NASDAQ.md) y z1 a z5 (ADR-PREMISA-NASDAQ.md) antes de abrir ningún libro; (2) la rama de entrada de julio de 2024 en NAS100, cuando Aleks tenga por escrito la declaración y la operativa del trader y el libro, SIN ABRIR.» Lo demás de F no cambia. El comando pasa a HISTORIA con el texto literal del punto (1) que sale, bajo «# Next Action HECHA · F · …», diciendo que F sigue viva.
+>
+> C. DEUDA (docs/state/DEUDA.md, con el régimen de docs/state/README.md). Aceptadas tus propuestas 1 y 2 de «Para la orden de cierre», y entra una más:
+> - No hay ningún programa que saque de un vídeo la lista de sus operaciones ni que la case con el libro según cuando_vale de docs/plan/PREMISA-NASDAQ.yaml; en los libros anteriores se comparó operación por operación, sin programa (VIDEO-JULIO.md y VOZ-ENERO-2024.md). Dueño: la rama de entrada de NAS100 o la de su vídeo.
+>
+> D. Tu propuesta 5, «Para la rama de entrada», va al registro de HISTORIA y la hereda esa rama.
+>
+> E. ERRORES-RECURRENTES. Los del revisor, más estos del consultor, que el revisor no vio:
+> - importa: el criterio se fijó por sha256 sin el orden de los días en el sorteo, sin la conversión de una comisión y sin decir qué son dos filas iguales o una orden sin llenar; salieron al programarlo. Lección: antes de fijar un criterio, escribir o esbozar el programa que lo aplica.
+> - menor: el encargo pidió tres estados por mes (D2) y el yaml admite dos (DU7), y dejó la comisión para después de leer, cuando ya contaría como caso no previsto tardío (DU2).
+> De la sesión, menor: varias negativas sin hora ni letra, una edición por otra herramienta tras una negativa (03:48) y la lectura de HISTORIA de la cola.
+>
+> F. INFORME FINAL: el que pide RITUAL.md, con el sha de main, el tag, el run de la CI de main, las ramas que quedan, el tamaño de PROJECT_STATE.md y el número de deudas.
