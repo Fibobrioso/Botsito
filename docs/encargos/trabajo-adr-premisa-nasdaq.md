@@ -313,3 +313,137 @@ Pegada por Aleks el 2026-12-21, vista por la sesión a las 20:18 (`date`), con l
 > 5. El mensaje final: sha y hora del pre-registro enmendado, el sha256 del yaml, el run de la CI, los hallazgos del revisor y si ha llegado algo del trader.
 >
 > Rama lista para revisión, NO cerrada.
+
+## La orden de cierre
+
+Pegada por Aleks el 2026-12-21, con la rama entregada en 3ce451ad. Tal cual:
+
+> Modelo: Opus · Esfuerzo: alto
+>
+> ORDEN DE CIERRE de trabajo/adr-premisa-nasdaq (2026-12-21), revisada por el consultor y dada por Aleks al pegarla. Tag: stable/F40p-adr-premisa-nasdaq. Mensaje del merge: «merge trabajo/adr-premisa-nasdaq: ADR-0102, la salida C cambia de objetivo y la premisa se mide en NAS100, con PREMISA-NASDAQ.yaml pre-registrado».
+>
+> Haz solo el PASO 1 y para en «PASO 1 terminado». El cierre empieza cuando Aleks escriba /cerrar-rama en su línea.
+>
+> LECTURA: docs/runbooks/LECTURA.md y la del encargo. Ningún veto nuevo. Si ha llegado algo de NAS100 del trader (libro, vídeo o capturas que no sean de la configuración), PARADA sin abrirlo. Si algo de esta orden no cuadra con el repo, PARADA.
+>
+> ================ PASO 1 · en la rama, con el contrato puesto ================
+>
+> 1.1 Copia esta orden TAL CUAL al final del encargo y en el informe. Comprueba el run 50950645483 (sobre 3ce451ad) y apúntalo en el informe como la CI de fix/ ACEPTADA de la entrega.
+>
+> 1.2 LAS NUEVE DECISIONES. Tus propuestas, aceptadas, con estos matices:
+> - r1: aparte y sin anular, mientras no pasen del 10 % de las filas del mes. (Z8)
+> - r2: aceptada. (Z12)
+> - r3: el plazo es de 14 días naturales desde que Aleks lo pide por escrito, y vale también para el libro, el vídeo y otra exportación. (Z2 y Z11)
+> - r4: manda el aviso o el reloj; si no hay, contar velas; si no se puede, la voz que dice el minuto, con una vela de margen; y al final, la distancia entre marcas. El reparto, como propones. (Z4 y Z5)
+> - r5: entra d1. Que el exportador y el lector de F17 no admitan 2024 va a la deuda. (Z9)
+> - r6 y r7: aceptadas. (Z6 y Z7)
+> - r8: el primero, en el orden de la lista. (Z3)
+> - r9: entran pasar del máximo de filas fuera, las condiciones que no se ven ni se dicen y no entregar en plazo. El mes saltado se lista y no cuenta. (Z10)
+> - Y una del consultor, para no seguir enmendando: lo que las reglas no digan lo decide Aleks por escrito antes de que nadie lea ninguna cifra de R; si ya se leyó, un «gana» pasa a «no concluyente». (Z10)
+> Es la última enmienda de esta rama. Si el revisor encuentra otro caso sin salida, va al informe y lo cubre esa regla: no para el cierre.
+>
+> 1.3 docs/plan/PREMISA-NASDAQ.yaml. 12 sustituciones literales sobre el de 3dd0ff3a; cada texto viejo aparece una sola vez. Al consultor le da este sha256: a44f19540aa42ad3089283629ce642681ab60feccb4de2e8f7e801c3cb2d89a9. Si te da otro, PARADA.
+>
+> Z1 · SUSTITUYE
+> # la rama trabajo/adr-premisa-nasdaq y al pegar la respuesta del consultor a la revisión, que lo
+> # enmienda antes de que llegue ningún libro (la versión anterior es la de 731a3ddf). Lo ya pre-registrado no se
+> POR
+> # la rama trabajo/adr-premisa-nasdaq y al pegar las dos enmiendas del consultor, hechas antes de que
+> # llegue ningún libro (las versiones anteriores son las de 731a3ddf y 3dd0ff3a). Lo ya pre-registrado no se
+>
+> Z2 · SUSTITUYE
+>   sin_declaracion: en un sentido o en otro, no se abre el libro
+> POR
+>   sin_declaracion: en un sentido o en otro, no se abre el libro
+>   plazo: 14 días naturales desde que Aleks pide por escrito la declaración, el escrito de la operativa, que termine un mes a medias, el libro o el vídeo de un mes terminado, u otra exportación; si no llega en ese plazo, el mes es no válida y se repone
+>
+> Z3 · SUSTITUYE
+>   cambia_entre_un_mes_y_otro: manda la operativa del primer mes comprobado; un mes
+> POR
+>   cambia_entre_un_mes_y_otro: manda la operativa del primer mes comprobado; el primero, en el orden de meses.lista; un mes
+>
+> Z4 · SUSTITUYE
+>   una_a_una: cada operación del vídeo casa con una sola fila, la más cercana en hora de su día y su dirección, y cada fila con una sola operación
+> POR
+>   una_a_una: cada operación del vídeo casa con una sola fila de su día y su dirección, y cada fila con una sola operación; si caben varios repartos, el de menos distancia total en hora, decidido antes de mirar la entrada
+>
+> Z5 · SUSTITUYE
+>     con_la_hora_exacta: un minuto, si la da un aviso o el reloj de la plataforma o la dice la voz
+> POR
+>     manda: el aviso o el reloj; si no hay, contar velas; si no se puede, la voz; y al final, la distancia entre marcas
+>     con_la_hora_exacta: un minuto, si la da un aviso o el reloj de la plataforma
+>     por_la_voz: una vela, solo si dice el minuto; una hora redondeada no sitúa la operación
+>
+> Z6 · SUSTITUYE
+> una fila sin stop inicial o con D igual a 0 que pase de la tolerancia queda sin comprobar
+> POR
+> una fila sin stop inicial, o con D menor que la tolerancia, que se desvíe más que la tolerancia queda sin comprobar
+>
+> Z7 · SUSTITUYE
+>   dudosas: una APARECE dudosa va a sin comprobar; una NO APARECE dudosa cuenta como NO APARECE
+> POR
+>   dudosas: una APARECE o una CONTRADICE dudosa va a sin comprobar, y la segunda se cuenta además aparte; una NO APARECE dudosa cuenta como NO APARECE; una operación que no se sabe si se llenó se cuenta aparte
+>
+> Z8 · SUSTITUYE
+> una orden cancelada, rechazada o no llenada no es una operación y se cuenta aparte
+> POR
+> una orden cancelada, rechazada o no llenada no es una operación y se cuenta aparte; una llenada que no se puede situar por hora o por dirección se cuenta aparte y no anula, mientras no pasen del 10 % de las filas del mes
+>
+> Z9 · SUSTITUYE
+> cubre_si a_minutos_con_tick y b_huecos de docs/plan/F17-HISTORIAL.yaml
+> POR
+> cubre_si a_minutos_con_tick, b_huecos y d1_spread_variable de docs/plan/F17-HISTORIAL.yaml
+>
+> Z10 · SUSTITUYE
+> (solo estas causas, cambiar de temporalidades, no terminar el mes, un libro que cambia al volver a exportarlo, sesiones sin grabar o sin voz, y otro spread, comisión o deslizamiento), una lectura gana pasa a no_concluyente
+> POR
+> (solo estas causas, cambiar de temporalidades, no terminar el mes o no entregar en plazo lo pedido, un libro que cambia al volver a exportarlo o que no se puede volver a exportar, sesiones sin grabar o sin voz, pasar de fuera_maximo, y otro spread, comisión o deslizamiento, o que no se vean ni se digan), una lectura gana pasa a no_concluyente; un mes saltado por ya operado o recorrido también se lista, y no cuenta para eso
+>   caso_no_previsto: lo que estas reglas no digan lo decide Aleks por escrito antes de que nadie lea ninguna cifra de R; si ya se leyó, una lectura gana pasa a no_concluyente
+>
+> Z11 · SUSTITUYE
+> no se lee nada de él hasta que lo termine; si no lo termina, es no válida
+> POR
+> no se lee nada de él hasta que lo termine; si no lo termina en meses.plazo, es no válida
+>
+> Z12 · SUSTITUYE
+> si cambia algo más que lo que daba el error, o si el error sigue, el mes es no válida;
+> POR
+> si cambia algo más que lo que daba el error, si el comando vuelve a parar por el libro o si no se puede volver a exportar, el mes es no válida;
+>
+> 1.4 tests/unit/test_premisa_nasdaq.py: el SHA256 nuevo; d1_spread_variable, con los otros dos, en la comprobación de cubre_si; y un caso más en test_una_regla_cambiada_rompe, «plazo: 14 días» a «plazo: 30 días», con su comprobación en problemas(), visto en rojo antes. El docstring pasa a nueve mutaciones.
+>
+> 1.5 ADR-0102, detrás del recuadro que ya hay, literal:
+> > **RECUADRO (2026-12-21, segunda enmienda, antes de que llegue ningún libro; la «Decision» no se toca). Decisión de Aleks, a propuesta del consultor.** PREMISA-NASDAQ.yaml gana un plazo de 14 días para lo que se le pide al trader, el orden con que se lee la hora, la salida de las operaciones llenadas que no se pueden situar (se cuentan aparte y no anulan hasta el 10 % de las filas, lo que matiza el punto (1) del recuadro anterior), el control de que el spread de FTMO varía (d1 de F17-HISTORIAL.yaml) y una regla para lo no previsto: lo decide Aleks por escrito antes de que nadie lea ninguna cifra de R; si ya se leyó, un «gana» pasa a «no concluyente».
+>
+> 1.6 Un solo commit sellado con todo lo del PASO 1. Antes de commitear, el revisor hace una pasada corta sobre el diff estadiado, y su informe va pegado en el informe. Empújalo a fix/adr-premisa-nasdaq y espera su CI: esta orden pide el run porque cambia un test. Tiene que ser la CI de fix/ ACEPTADA. Si pasa la medianoche, antes va la fila de HOLDOUT del día nuevo, en su commit.
+>
+> 1.7 Termina con «PASO 1 terminado», el sha y la hora del commit, el sha256 del yaml, el run de la CI y el número de commits de la rama sobre main.
+>
+> ================ PASO 2 · el cierre (con /cerrar-rama) ================
+>
+> En el commit chore(cierre), con el registro de HISTORIA y la salida del contrato:
+>
+> A. HOJA DE RUTA. Aceptadas tus propuestas 7 a 17, con estos cambios:
+> - 9 (R4.10): «CERRADA SIN MEDIR» y no HECHA.
+> - 10: entra R4.11 con este contenido, en la forma de las demás:
+>   «### R4.11 · El backtest del trader en NAS100 (ADR-0102)». Refs: NA:F · ID:ADR-0102. Qué es: dos meses de 2024 en NAS100, julio y abril, con agosto y enero de reserva, operados por el trader en su plataforma con costes; se leen con docs/plan/PREMISA-NASDAQ.yaml. El trader va a trazar la caja en M3 (dato de Aleks, 2026-12-21). Entra SIN ABRIR y fuera del repo hasta su rama. Depende de: por escrito, que no operó ni recorrió antes el mes, y su operativa (temporalidades, horario y si cierra en el día); y que Aleks traiga el libro y el vídeo. Quién: el trader lo hace, Aleks lo trae sin abrir, la sesión lo mide con el encargo del consultor. Hecho cuando: su lectura, escrita. Estado: ABIERTA; antes del libro, la rama del comando de la medida, con datos sintéticos; después, la de entrada de julio.
+> - 12 (A.5): añade que una prueba gratuita se desactiva sola si no se abre ninguna operación en 7 días (correo de FTMO del 2026-12-03, leído por el consultor). En la próxima, Aleks abre a mano una operación mínima el primer día y lee en el panel la fecha de fin.
+> - 17 (A.2): cambia el «Respuesta pendiente» con que acaba el **Estado**, y no el de «Qué es», por el texto que sigue; y a su «Sin respuesta: P-D1…» se le antepone «Hasta el 2026-12-11,». El texto: «FTMO contestó el 2026-12-11 (ticket BVX-HTJKK-955; parafraseado, leído por el consultor): (1) en Swing se pueden mantener posiciones y pendientes en fin de semana, y una pendiente que se llena en un cierre de mercado no infringe ni hay que cancelarla; lo prohibido es buscar a propósito el beneficio del hueco; (2) las peticiones rechazadas cuentan para las 2.000, y al pasarse el servidor bloquea las siguientes ese día y la cuenta puede quedar pausada; (3) no hay tope de volumen sumado en EURUSD más allá de los 50 lotes por orden; (4) la asignación máxima es de 400.000 USD por trader o por estrategia entre todas las cuentas, antes de escalar; (5) las pendientes stop y limit no reservan margen hasta dispararse, en todas las fases en MT5. Falta llevarlo a A-54, A-55 y FTMO-REGLAS.md en la rama que las toque». La pregunta nueva sobre US100.cash no se manda: apalancamiento, comisión y horario se leen en la plataforma en la próxima prueba.
+> - 18 (A.3): no se toca. La agenda del NAS100 vive en R4.11.
+>
+> B. NEXT ACTION. Aceptadas tus propuestas 19 a 31. Cada letra congelada empieza por «CONGELADA por ADR-0102, punto 3 (EURUSD en M1).» y conserva su texto, salvo N, que empieza por «CONGELADA mientras no corra nada nuevo; si vale para US100.cash lo mira la rama que lo use.». «AHORA» pasa a 2026-12-21. F queda así:
+> «F. La salida C, resuelta por ADR-0102: EURUSD en M1 queda congelado y la premisa se mide en NAS100 con docs/plan/PREMISA-NASDAQ.yaml, pre-registrado antes de que llegue ningún libro (R4.11 de la hoja de ruta). Lo siguiente, en este orden: (1) la rama del comando de la medida, con datos sintéticos, sin esperar al libro; (2) la rama de entrada de julio de 2024 en NAS100, cuando Aleks tenga por escrito la declaración y la operativa del trader y el libro, SIN ABRIR. Si no hay lectura el 2027-01-31, decide Aleks. Se congela con esto la sesión 9 (PREPARACION-SESION-9.md), que no se graba sin otro ADR; la línea base sigue siendo anexos/RECORRIDA-CONSTRUCCION-3/cuenta-por-mes.txt, y A-35, A-43, A-48 y A-58 siguen respondidas en parte. El vídeo de mapeo (recibido el 2026-11-18): SIN ABRIR y fuera del repo, no se ingiere; octubre y noviembre de 2026, reservados. R6a, solo lo que sirva para cualquier instrumento.»
+> El heredado 27 gana «la primera, contestada el 2026-12-11 (A.2)».
+>
+> C. DEUDA (docs/state/DEUDA.md, con el régimen de docs/state/README.md). Aceptadas tus propuestas 32 a 39. En las líneas 106 y 112 el plazo pasa a «la próxima prueba gratuita». Entran además dos:
+> - USATECHIDXUSD tiene 13 caracteres y _SIMBOLO admite 12 (src/botsito/data/dataset.py:59 y ticks.py:67). Dueño: la rama de entrada de NAS100.
+> - El exportador y el lector de F17 no admiten meses fuera de construccion, así que hoy no hay vía para leer el historial de US100.cash de 2024 (PREMISA-NASDAQ.yaml, costes_reales). Dueño: la rama que lea ese historial.
+> Si quieres apuntar que instrumento, en parametros.yaml, cita un registro supersedido (6eceb844), júntalo con la línea de la propuesta 37.
+>
+> D. ERRORES-RECURRENTES. Los de tu propuesta y los del revisor, más estos del consultor, que el revisor no vio:
+> - importa: fijó por sha256 unas reglas sin recorrer sus casos, y el pre-registro necesitó tres versiones en una noche. Lección: antes de fijar un criterio, pasar cada regla por seis casos: falta, llega tarde, está a medias, es dudoso, se repite, y alguien conoce ya el resultado.
+> - importa: sabía desde las 17:27 que la caja va en M3 y no lo puso en el encargo, con una regla que exigía leer el minuto. Lección: un dato nuevo se contrasta con el criterio antes de entregarlo.
+> - menor: el encargo no extendía ADR-0039 §1 a los libros de NAS100; lo arregló el A8.
+> De la sesión, menor: lanzó el revisor a la vez que el make check y no después del push. Queda aceptado, porque el contenido era el mismo.
+>
+> E. INFORME FINAL: el que pide RITUAL.md, con el sha de main, el tag, el run de la CI de main, las ramas que quedan, el tamaño de PROJECT_STATE.md y el número de líneas de DEUDA.md.

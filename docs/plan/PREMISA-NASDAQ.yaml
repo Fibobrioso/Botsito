@@ -1,7 +1,7 @@
 # La premisa en el NAS100, PRE-REGISTRADA antes de que el libro del trader llegue a nadie del
 # proyecto (ADR-0102, punto 5). Reglas propuestas por el consultor y aprobadas por Aleks al ordenar
-# la rama trabajo/adr-premisa-nasdaq y al pegar la respuesta del consultor a la revisión, que lo
-# enmienda antes de que llegue ningún libro (la versión anterior es la de 731a3ddf). Lo ya pre-registrado no se
+# la rama trabajo/adr-premisa-nasdaq y al pegar las dos enmiendas del consultor, hechas antes de que
+# llegue ningún libro (las versiones anteriores son las de 731a3ddf y 3dd0ff3a). Lo ya pre-registrado no se
 # copia: se nombra su clave en docs/plan/PREMISA-COSTES.yaml (premisa), en
 # docs/plan/MEDIDA-COSTES-2024.yaml (medida_2024), en knowledge/cases/criterio_fidelidad.yaml, bloque
 # rentabilidad (rentabilidad), en docs/plan/META-TECHO-PAREJAS.yaml (meta), en
@@ -26,6 +26,7 @@ meses:
   la_declara: el trader, por escrito, antes de empezar cada mes; en julio, que ya está en marcha, en respuesta a la pregunta de Aleks y antes de terminar el mes y de entregar nada
   declaracion_tardia: la que llega con el mes ya empezado (en julio, ya terminado) no lo salta; el mes se mide y se dice, y si reconoce que lo operó o lo recorrió antes, una lectura gana que lo incluya pasa a no_concluyente
   sin_declaracion: en un sentido o en otro, no se abre el libro
+  plazo: 14 días naturales desde que Aleks pide por escrito la declaración, el escrito de la operativa, que termine un mes a medias, el libro o el vídeo de un mes terminado, u otra exportación; si no llega en ese plazo, el mes es no válida y se repone
   relaja: ADR-0100 §2, que pedía esa declaración antes de empezar, y solo para julio
   ya_operado_o_recorrido_en_nas100: se salta y entra el siguiente de la lista
   enero_de_2024: lo operó en EURUSD; se dice junto a cualquier cifra que lo incluya
@@ -53,7 +54,7 @@ operativa:
   cuando: antes de que se abra el libro; sin ese escrito no se abre
   si_llega_despues_de_empezar_a_operar: se acepta y se dice
   cambia_de_temporalidades_dentro_de_un_mes: ese mes es no válida
-  cambia_entre_un_mes_y_otro: manda la operativa del primer mes comprobado; un mes hecho con otras temporalidades es no válida en esta medida y se repone; medir la operativa nueva pide otra medida con su ADR, que nombra los meses de esta y su lectura, si la hay
+  cambia_entre_un_mes_y_otro: manda la operativa del primer mes comprobado; el primero, en el orden de meses.lista; un mes hecho con otras temporalidades es no válida en esta medida y se repone; medir la operativa nueva pide otra medida con su ADR, que nombra los meses de esta y su lectura, si la hay
   operacion_fuera_de_su_horario: entra igual, contada aparte
 
 # d)
@@ -62,19 +63,21 @@ cuando_vale:
   usa_solo: [la fecha, la dirección, la entrada, el stop inicial]
   se_buscan: todas las filas, no hasta llegar a un mínimo
   estados: los de VOZ-ENERO-2024.md (su §3.0), con la tolerancia de aquí en lugar de la de 3 puntos y margen_de_hora en lugar del mismo minuto y de «la hora a ojo»; CONTRADICE es la de aquí
-  una_a_una: cada operación del vídeo casa con una sola fila, la más cercana en hora de su día y su dirección, y cada fila con una sola operación
+  una_a_una: cada operación del vídeo casa con una sola fila de su día y su dirección, y cada fila con una sola operación; si caben varios repartos, el de menos distancia total en hora, decidido antes de mirar la entrada
   tolerancia_entrada_puntos_del_indice: "1.5"
   margen_de_hora:
     se_lee: en el gráfico donde traza la caja, nunca en el de la liquidez ni en el del sesgo; de la vela de la entrada a la vela que contiene dateStart
-    con_la_hora_exacta: un minuto, si la da un aviso o el reloj de la plataforma o la dice la voz
+    manda: el aviso o el reloj; si no hay, contar velas; si no se puede, la voz; y al final, la distancia entre marcas
+    con_la_hora_exacta: un minuto, si la da un aviso o el reloj de la plataforma
+    por_la_voz: una vela, solo si dice el minuto; una hora redondeada no sitúa la operación
     en_el_eje_contando_velas: una vela, si las velas se distinguen y se cuentan desde la marca más cercana
     en_el_eje_sin_contar_velas: la distancia entre dos marcas, si es de 15 minutos o menos; si es mayor, la hora no se lee y la fila queda sin comprobar
   contradice: aparece con otra dirección, a más de margen_de_hora, o con la entrada legible más allá de entrada_desviada
-  entrada_desviada: la dirección y la hora casan y la entrada legible está a más de tolerancia_entrada_puntos_del_indice, pero a no más de la D de esa fila; no es CONTRADICE, cuenta como encontrada y se cuenta además aparte; una fila sin stop inicial o con D igual a 0 que pase de la tolerancia queda sin comprobar
+  entrada_desviada: la dirección y la hora casan y la entrada legible está a más de tolerancia_entrada_puntos_del_indice, pero a no más de la D de esa fila; no es CONTRADICE, cuenta como encontrada y se cuenta además aparte; una fila sin stop inicial, o con D menor que la tolerancia, que se desvíe más que la tolerancia queda sin comprobar
   encontradas: COINCIDE, APARECE, con o sin entrada legible, y ENTRADA DESVIADA, también las débiles, que además se cuentan aparte
-  dudosas: una APARECE dudosa va a sin comprobar; una NO APARECE dudosa cuenta como NO APARECE
+  dudosas: una APARECE o una CONTRADICE dudosa va a sin comprobar, y la segunda se cuenta además aparte; una NO APARECE dudosa cuenta como NO APARECE; una operación que no se sabe si se llenó se cuenta aparte
   comprobado_si_se_cumplen_las_seis:
-    sin_fila: ninguna operación que la voz dé por llenada o que se vea llenada en el vídeo queda sin fila; una orden cancelada, rechazada o no llenada no es una operación y se cuenta aparte
+    sin_fila: ninguna operación que la voz dé por llenada o que se vea llenada en el vídeo queda sin fila; una orden cancelada, rechazada o no llenada no es una operación y se cuenta aparte; una llenada que no se puede situar por hora o por dirección se cuenta aparte y no anula, mientras no pasen del 10 % de las filas del mes
     contradice: ninguna fila en CONTRADICE
     entrada_desviada: {maximo_pct_de_las_filas_con_entrada_legible: 10, se_admite_siempre: una sola aunque pase de ese porcentaje}
     encontradas_minimo_pct_de_todas_las_filas_del_mes: 50
@@ -114,7 +117,7 @@ costes_reales:
   comision: si es distinta de 0, se pasa a puntos del índice en cada operación y se resta igual
   mes_que_el_historial_no_cubre: la mayor de las medianas mensuales que sí haya, aunque sean de meses que no se miden, y se dice
   mientras_no_este_leido: una lectura gana es «gana, PROVISIONAL»
-  cubrir: que el mes cumpla cubre_si a_minutos_con_tick y b_huecos de docs/plan/F17-HISTORIAL.yaml, con sus cifras, sobre los minutos del horario declarado en operativa, en los días de remuestreo.dia_de_mercado y solo en los minutos en que Dukascopy tenga vela
+  cubrir: que el mes cumpla cubre_si a_minutos_con_tick, b_huecos y d1_spread_variable de docs/plan/F17-HISTORIAL.yaml, con sus cifras, sobre los minutos del horario declarado en operativa, en los días de remuestreo.dia_de_mercado y solo en los minutos en que Dukascopy tenga vela
   sin_ningun_mes_cubierto: ni de los medidos ni de otros, o sin vía para leer el historial un mes después de una lectura gana; se queda en «gana, PROVISIONAL», no se migra y Aleks decide con un ADR
 
 # h) y k)
@@ -130,7 +133,8 @@ lectura:
   no_gana: esperanza menor que 0, o el percentil meta propios.percentil_alto por debajo de meta propios.techo_no_gana_si_percentil_alto_por_debajo_de_r
   no_concluyente: el resto
   un_mes_solo: nunca se da una cifra de un mes solo
-  meses_que_no_valieron: junto a toda lectura se listan, con su causa y los días que llevaban operados; si más de uno cayó por algo que depende del trader (solo estas causas, cambiar de temporalidades, no terminar el mes, un libro que cambia al volver a exportarlo, sesiones sin grabar o sin voz, y otro spread, comisión o deslizamiento), una lectura gana pasa a no_concluyente
+  meses_que_no_valieron: junto a toda lectura se listan, con su causa y los días que llevaban operados; si más de uno cayó por algo que depende del trader (solo estas causas, cambiar de temporalidades, no terminar el mes o no entregar en plazo lo pedido, un libro que cambia al volver a exportarlo o que no se puede volver a exportar, sesiones sin grabar o sin voz, pasar de fuera_maximo, y otro spread, comisión o deslizamiento, o que no se vean ni se digan), una lectura gana pasa a no_concluyente; un mes saltado por ya operado o recorrido también se lista, y no cuenta para eso
+  caso_no_previsto: lo que estas reglas no digan lo decide Aleks por escrito antes de que nadie lea ninguna cifra de R; si ya se leyó, una lectura gana pasa a no_concluyente
   que_se_hace_con_cada_una: ADR-0102, punto 6
 
 # i)
@@ -153,7 +157,7 @@ limites_de_cuenta:
 # j)
 remuestreo:
   por: días de mercado, con o sin operaciones, del primer al último día del mes que el trader diga que grabó o que tenga fila en el libro, lo que abarque más
-  mes_sin_terminar: si el trader no llega al último día de mercado del mes, no se lee nada de él hasta que lo termine; si no lo termina, es no válida
+  mes_sin_terminar: si el trader no llega al último día de mercado del mes, no se lee nada de él hasta que lo termine; si no lo termina en meses.plazo, es no válida
   con: rentabilidad replicas_remuestreo y semilla_remuestreo, y los percentiles rentabilidad percentil_remuestreo y meta propios.percentil_alto
   dia_de_mercado: de lunes a viernes, en registro huso_operativa, salvo los que no tengan ninguna vela en el dataset del mes
 
@@ -183,5 +187,5 @@ hereda_de_medida_2024:
     - {error: "lo que el lector no acepta", aplica: "sí", como: tal cual}
   si_el_comando_para:
     primero: se comprueban la declaración y la escala de los precios; lo que esté mal en ellas o en el código se corrige a la vista y se vuelve a lanzar, porque el comando no ha impreso ninguna cifra
-    si_sigue_es_del_libro: se pide una sola vez otra exportación completa de la misma sesión; si cambia algo más que lo que daba el error, o si el error sigue, el mes es no válida; con la nueva se repite cuando_vale
+    si_sigue_es_del_libro: se pide una sola vez otra exportación completa de la misma sesión; si cambia algo más que lo que daba el error, si el comando vuelve a parar por el libro o si no se puede volver a exportar, el mes es no válida; con la nueva se repite cuando_vale
   no_hereda: [unidades, regla_1_de_enero, con_la_excepcion, rotulo]

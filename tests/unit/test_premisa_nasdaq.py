@@ -4,13 +4,14 @@ proyecto (ADR-0102, punto 5; `docs/plan/PREMISA-NASDAQ.yaml`; rama `trabajo/adr-
 El modelo es `tests/unit/test_premisa_costes.py`: el yaml se fija por su sha256, escrito aqui, asi
 que cambiar un byte exige cambiar este test a la vista en el mismo commit. Ademas se lee con el
 lector estricto y se comprueban la decision, la lista de meses en su orden, las condiciones, la
-operativa que manda, las seis condiciones de «Cuando vale» con sus tres porcentajes, el margen de
-la hora al contar velas, los ordenes de la lectura, los limites de cuenta, lo que hereda de
-MEDIDA-COSTES-2024.yaml con un veredicto por error, que las claves a las que remite existen y que
-no copia ninguna cifra ya pre-registrada; y ocho mutaciones rompen a proposito.
+operativa que manda, el plazo de lo que se le pide al trader, las seis condiciones de «Cuando
+vale» con sus tres porcentajes, el margen de la hora al contar velas, los ordenes de la lectura,
+los limites de cuenta, lo que hereda de MEDIDA-COSTES-2024.yaml con un veredicto por error, que
+las claves a las que remite existen y que no copia ninguna cifra ya pre-registrada; y nueve
+mutaciones rompen a proposito.
 
-Enmendado el 2026-12-21 con la respuesta del consultor a la revision, antes de que llegue ningun
-libro; la version anterior es la de 731a3ddf.
+Enmendado dos veces el 2026-12-21, antes de que llegue ningun libro: con la respuesta del consultor
+a la revision y con su orden de cierre; las versiones anteriores son las de 731a3ddf y 3dd0ff3a.
 """
 
 from __future__ import annotations
@@ -39,7 +40,7 @@ F17 = RAIZ / "docs" / "plan" / "F17-HISTORIAL.yaml"
 CRITERIO = RAIZ / "knowledge" / "cases" / "criterio_fidelidad.yaml"
 PARAMETROS = RAIZ / "knowledge" / "spec" / "parametros.yaml"
 PERFIL = RAIZ / "knowledge" / "cuentas" / "ftmo-2step-swing-100k.yaml"
-SHA256 = "31929d85be36318e0ec0a9c793a1538dfafb12cc1db5e677b0995a9f63b8b331"
+SHA256 = "a44f19540aa42ad3089283629ce642681ab60feccb4de2e8f7e801c3cb2d89a9"
 
 CLAVES = [
     "decidido_el", "decision", "instrumento", "meses", "condiciones", "operativa", "cuando_vale",
@@ -67,6 +68,7 @@ ENTRADA_DESVIADA_MAXIMO_PCT = 10
 TOLERANCIA = "1.5"
 MANDA = "manda la operativa del primer mes comprobado;"
 CONTANDO_VELAS = "una vela, "
+PLAZO = "14 días naturales "
 ORDEN = ["insuficiente", "gana", "no_gana", "no_concluyente"]
 LIMITES = {
     "cuando", "cuales", "cuenta", "mueve", "dia", "saldo_de_corte", "saldos_por_operacion",
@@ -138,6 +140,8 @@ def problemas(doc: Any) -> list[str]:
         salida.append("no cita ADR-0102")
     if (doc.get("meses") or {}).get("lista") != MESES:
         salida.append(f"la lista de meses no es {MESES!r}")
+    if not str((doc.get("meses") or {}).get("plazo")).startswith(PLAZO):
+        salida.append("el plazo no es de 14 dias naturales")
     condiciones = doc.get("condiciones") or {}
     for clave, valor in CONDICIONES.items():
         if condiciones.get(clave) != valor:
@@ -221,8 +225,13 @@ def test_las_claves_a_las_que_remite_existen() -> None:
     for clave in ("huso_operativa", "firma_base_perdida_diaria"):
         assert f"registro {clave}" in texto, clave
         assert clave in registro, clave
-    assert "cubre_si a_minutos_con_tick y b_huecos de docs/plan/F17-HISTORIAL.yaml" in texto
-    assert {"a_minutos_con_tick", "b_huecos"} <= set(leer_yaml(F17)["cubre_si"])
+    assert (
+        "cubre_si a_minutos_con_tick, b_huecos y d1_spread_variable de docs/plan/F17-HISTORIAL.yaml"
+        in texto
+    )
+    assert {"a_minutos_con_tick", "b_huecos", "d1_spread_variable"} <= set(
+        leer_yaml(F17)["cubre_si"]
+    )
     assert "perfil firma_huso_corte" in texto
     assert "nombre: firma_huso_corte" in PERFIL.read_text(encoding="utf-8")
 
@@ -291,6 +300,11 @@ def test_el_yaml_y_el_adr_no_se_separan() -> None:
             "en_el_eje_contando_velas: dos velas",
             ["el margen al contar velas no es una vela"],
         ),
+        (
+            "plazo: 14 días",
+            "plazo: 30 días",
+            ["el plazo no es de 14 dias naturales"],
+        ),
     ],
     ids=[
         "porcentaje",
@@ -301,6 +315,7 @@ def test_el_yaml_y_el_adr_no_se_separan() -> None:
         "entrada_desviada",
         "operativa_que_manda",
         "margen_de_hora",
+        "plazo",
     ],
 )
 def test_una_regla_cambiada_rompe(
