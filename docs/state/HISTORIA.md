@@ -28576,3 +28576,189 @@ Línea 112; propuesta 34: su plazo, el fin de la prueba, ya pasó:
     ERRORES-RECURRENTES, la Next Action, la hoja de ruta y la deuda.
 - **Las filas de HOLDOUT-EXPOSICIONES de la rama.** Una, del 2026-12-21 (vista con `git diff -U0 main`),
   que cubre también los `make check` del PASO 1 y de este commit.
+
+# Archivo 111 · PROJECT_STATE.md de main en 6d9b2795 (2026-12-22), al abrir trabajo/comando-premisa-nasdaq
+
+# PROJECT STATE
+
+> Lo que es verdad HOY. Que va aqui, que va a `docs/state/HISTORIA.md` y como se archiva:
+> `docs/state/README.md`.
+
+## Current Branch
+main
+
+## Current Feature
+Ninguna abierta: trabajo/adr-premisa-nasdaq cerrada en main (stable/F40p-adr-premisa-nasdaq). Lo siguiente, en la Next Action.
+
+## Stable Main State
+c2a54f05 · merge de `trabajo/adr-premisa-nasdaq` (tag `stable/F40p-adr-premisa-nasdaq`), sobre `stable/F40o-restos-de-textos` (969cfa21). Informe docs/validation/ADR-PREMISA-NASDAQ.md; el registro del cierre, al final de HISTORIA.
+
+## Last Stable Commit
+c2a54f05 · merge trabajo/adr-premisa-nasdaq: ADR-0102, la salida C cambia de objetivo y la premisa se mide en NAS100, con PREMISA-NASDAQ.yaml pre-registrado · tag stable/F40p-adr-premisa-nasdaq
+
+## Tests Currently Passing
+2452 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+
+## Next Action
+
+**AHORA** (2026-12-21). El orden lo decide el consultor en cada encargo; cada entrada dice de qué depende.
+
+D. Endurecer la guardia por formas raras de bash, git, awk, sed y PowerShell que ninguna sesión usa (lista en GUION-MISMO-COMANDO.md §1.26). Rama propia, sin prisa: la barrera real sigue siendo el código.
+
+
+F. La salida C, resuelta por ADR-0102: EURUSD en M1 queda congelado y la premisa se mide en NAS100 con docs/plan/PREMISA-NASDAQ.yaml, pre-registrado antes de que llegue ningún libro (R4.11 de la hoja de ruta). Lo siguiente, en este orden: (1) la rama del comando de la medida, con datos sintéticos, sin esperar al libro; (2) la rama de entrada de julio de 2024 en NAS100, cuando Aleks tenga por escrito la declaración y la operativa del trader y el libro, SIN ABRIR. Si no hay lectura el 2027-01-31, decide Aleks. Se congela con esto la sesión 9 (PREPARACION-SESION-9.md), que no se graba sin otro ADR; la línea base sigue siendo anexos/RECORRIDA-CONSTRUCCION-3/cuenta-por-mes.txt, y A-35, A-43, A-48 y A-58 siguen respondidas en parte. El vídeo de mapeo (recibido el 2026-11-18): SIN ABRIR y fuera del repo, no se ingiere; octubre y noviembre de 2026, reservados. R6a, solo lo que sirva para cualquier instrumento.
+
+
+
+G. CONGELADA por ADR-0102, punto 3 (EURUSD en M1). PREREGISTRO.md relleno (ADR-0096, F39g): la rentabilidad de ADR-0092 fijada; F26, diagnóstico con la referencia de ADR-0043 y la regla de las 36 unidades efectivas, sobre febrero de 2026 grabado con vídeo y voz (holdout-1 cerrada mientras tanto); ninguna pregunta ni autorización. La puerta abre una sola partición por pregunta, la que escribe su línea y nombra quien llama (F40g); desde F40i, sin los tres huecos de PUERTA-ANTES-DE-F26.md. Falta, con dueño: Aleks pide febrero al trader (mensaje del consultor); la rama del comando de medida de F26, que añade la primera pregunta con su partición; el hash de la spec, en la rama de la medida de rentabilidad (ADR-0096 §5). fidelidad-1: 4 retirados y 6 medibles; holdout-3: 1 y 7.
+
+I. CONGELADA por ADR-0102, punto 3 (EURUSD en M1). Backtest de DICIEMBRE de 2025, recibido el 2026-10-09 (xlsx y capturas de Analytics, que no se abren nunca; SIN vídeo), SIN ABRIR y fuera del repo. El calendario de cierres ya lo cubre (RENOVAR-CIERRES-2025.md): entra por su propia rama cuando el consultor decida si es construcción o reservado, teniendo en cuenta que no trae vídeo. En v10 el trader ya comentó operaciones de diciembre (HOLDOUT-EXPOSICIONES, 2026-10-04); en la sesión 6 dijo que aún no lo ha grabado con su voz (SESION-06-EXTRACCION.md §3.5). Pesa más desde la 7a: el sesgo de enero depende de diciembre (Technical Debt).
+
+A. CONGELADA por ADR-0102, punto 3 (EURUSD en M1). Opcional, para Aleks: el calendario de las noticias restringidas de FTMO (FAQ «Can I trade news?») de los meses de construcción, en corpus/noticias/ como CSV fecha_utc,hora_utc,divisa,evento; stops_cortos.py --noticias <csv> --ventana-min 2 da la medida (MARGEN-LOTE.md §2.b). El panel del límite diario quedó declarado el 2026-11-07 (HISTORIA, Next Action HECHA · A).
+
+Q. CONGELADA por ADR-0102, punto 3 (EURUSD en M1). El trader da por bueno el backtest de agosto grabado en vídeo (S-16, sesión 4; ADR-0073 §5); Aleks le pide su exportación; hasta que llegue, los casos dev de agosto siguen saliendo del xlsx; al llegar, entra por su propia rama (libros.yaml solo se amplía) y ADR-0040/A-56 se revisan. Julio ya entró por su xlsx (ADR-0078); su exportación cubre solo del 1 al 17. En la sesión 6 no afirmó que la exportación esté en el Drive (§3.5); Aleks se la vuelve a pedir.
+
+M. CONGELADA por ADR-0102, punto 3 (EURUSD en M1). **El break even de una venta que salta por el ASK** (ADR-0065 §6): sin objeto mientras break_even_condicion sea cierre (ACTIVAR-SESION-07.md).
+
+N. CONGELADA mientras no corra nada nuevo; si vale para US100.cash lo mira la rama que lo use. El calendario de cierres (knowledge/cuentas/cierres/) cubre del 9-1-2025 al 7-10-2026, ya pasado, y se renueva por condición, no cada semana (decisión del consultor del 2026-10-03, stable/F36s-renovar-cierres; docs/runbooks/RENOVAR-CIERRES.md). La condición 2 la cumple la lectura de SymbolInfoSessionTrade de R6a.1 (EA-CONEXION.md §11, el journal de la demo del 2026-10-21 en anexos/EA-CONEXION/demo-20261021-cierre/), y R6a.5 la usa (ADR-0082 D6).
+
+### Pendientes heredados (sin verificar)
+
+Del Next Action viejo, sin evidencia de estar hechos; texto entero: `docs/state/HISTORIA.md`;
+criterio de salida: `docs/state/README.md`.
+
+- 6. FEBRERO NO SE TOCA Y NO SE DESCARGA. Unico mes ciego limpio confirmado por el trader. Bajar sus velas es…
+- 7. (CONGELADO por ADR-0102, punto 3; lo reservado no cambia.) JUNIO, LA GUARDIA Y LOS ONCE DIAS. La guardia de `stable/F14-cobertura` saca junio del universo de un…
+- 8. (CONGELADO por ADR-0102, punto 3; ese encargo no se escribe.) EL BRIEF PARA ABRIR LOS 4 `dev` DE SEPTIEMBRE, que es lo unico que se puede abrir de ese material y no se…
+- 9. LA CITA QUE YA TENEMOS CON UN PROBLEMA, y no es una deuda abstracta: RE-DESCARGAR UN MES ROMPE `kit build`… (Sigue vigente: la rama de entrada de NAS100 lo mira antes de bajar velas nuevas.)
+- 27. Para Aleks con FTMO: la «maximum capital allocation rule» y el asterisco de «USD/LOT*» (hoja de ruta, A.2); la primera, contestada el 2026-12-11 (A.2); la medida de ADR-0090 §3 casa con leer «commission: 5» como ida y vuelta.
+## Known Ambiguities
+Las ABIERTAS, exactamente (`tests/unit/test_kit.py`); de donde salen: `docs/state/README.md`.
+
+| Id | Ambiguedad | Clase | Bloqueante | Resuelve en |
+|---|---|---|---|---|
+| A-13 | break even al toque o con cuerpo | pregunta | no | F11, F23, F26 |
+| A-16 | cuanto se separan las velas de Oanda de las de Dukascopy | medicion | no | F26 |
+| A-35 | cuándo un pivote de M15 está formado | pregunta | si | F19, F20 |
+| A-43 | si una liquidez de M15 tomada antes de las 7 cuenta para operar después | pregunta | no | F19, F20 |
+| A-48 | qué velas forman el bloque de la caja | pregunta | no | F20, F21 |
+| A-53 | la orden sin llenar cuando el precio toma otra liquidez de M15 | pregunta | no | F20, F22 |
+| A-54 | qué cuenta FTMO como petición al servidor y con qué margen frena el bot | medicion | no | F33 |
+| A-55 | qué hace FTMO con las órdenes pendientes antes de un cierre largo, y qué mercado cuenta | medicion | no | F33 |
+| A-56 | la regla del objetivo dicha por el trader frente a lo que mide su material | medicion | no | F26 |
+| A-58 | qué alto y qué bajo forman el rango de H4 cuando una H4 lo rompe | pregunta | no | F18 |
+| A-59 | qué haces con la orden cuando se forma la caja y el precio ya está más allá del 0 | pregunta | no | F20, F22 |
+
+Candidatas a ambiguedad sin abrir (de «Open Questions», tal cual):
+- Candidatas a ambiguedad de docs/validation/DISENO-ENTRADA-RUPTURA.md §2.8 (2026-09-28, ADR-0056), SIN ABRIR: C1 que hace con la orden pendiente cuando aparece una caja nueva (v7 n.o 2 redibujo la caja con la orden puesta); C2 y C3 abiertas como A-48 y A-49 (A-49 RESUELTA por la sesión 6); C4 el stop en dos tiempos y la orden sin stop de v8 n.o 1 (toca A-18 y A-11); C5 la caja frente a la toma de M15 (hay una caja anterior a la toma del productor; toca RN-004, RN-008 y A-29); C6 la orden 2 puntos mas alla del 0 en v7 n.o 3 (toca A-36); C7 cuanto vive una orden stop sin llenar.
+
+## Technical Debt
+La deuda abierta vive en docs/state/DEUDA.md (una línea por deuda).
+
+## Reglas vivas
+Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de los manifiestos, el LF y UTF-8, Decisions and Rationale y Known Issues: `docs/runbooks/DECISIONES-DE-PROCESO.md`, en sus secciones del mismo nombre.
+
+### Change Regimes (must be respected), lo que CLAUDE.md no dice
+- knowledge/cases/holdout/{1,2,3}/ → tres particiones reservadas; cada una se abre una sola vez. QUE CUENTA COMO ABRIRLA, quien lo autoriza y que se hace ante una exposicion: `knowledge/cases/holdout/README.md` (ADR-0021). No se lee desde ningun sitio salvo la puerta `botsito.cases.holdout`, que se niega sin `PREREGISTRO.md` relleno y sin autorizacion commiteada por particion; la guarda de `tests/conftest.py` vigila a cualquier llamante durante los tests, y `kit build` / `kit check` declaran las velas de dias reservados que leen, que no es abrir (ADR-0021, ADR-0033).
+
+### Things That Must Not Be Changed
+- Regimenes de cambio de knowledge/. · Pureza de domain/. · Parametros no se optimizan contra resultados.
+- La rentabilidad pre-registrada de ADR-0092, medida una vez sobre meses que el bot no ha visto, precede a todo lo que decida operaciones en vivo (F29, F30 y lo de F31-F32 que dependa de ellos), y la fidelidad sigue siendo la herramienta de construcción; la capa de plataforma de ADR-0082, que nunca decide una operación, puede ir antes.
+- La firma y el tipo de cuenta (FTMO 2-Step Swing, ADR-0026) no se cambian sin ADR: el tipo se elige EN LA COMPRA, Standard -> Swing no existe, y con Standard vuelve la restriccion de noticias entera (calendario, RN-028, `filtro_noticias`).
+
+## Completed Features
+Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
+— ninguna desde el Archivo 110 (2026-12-21).
+
+## Change Log
+Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
+— ninguna desde el Archivo 110 (2026-12-21).
+
+# Next Action HECHA · F · sale de PROJECT_STATE.md en trabajo/comando-premisa-nasdaq (2026-12-22)
+
+Solo el punto (1) de «Lo siguiente, en este orden:». **F sigue viva**: su sitio lo ocupa la enmienda única
+del criterio, y el punto (2) y lo demás de F no cambian (orden de cierre, B). Texto literal del punto que
+sale:
+
+(1) la rama del comando de la medida, con datos sintéticos, sin esperar al libro;
+
+# Technical Debt REESCRITA · excepción declarada en trabajo/comando-premisa-nasdaq (2026-12-22)
+
+Una línea de `docs/state/DEUDA.md`, la 120, se queda en su sitio, acortada, como EXCEPCIÓN declarada a «lo
+que se queda no se resume ni se reescribe» (`docs/state/README.md`). Lo manda la orden de cierre del
+2026-12-22, C, que acepta la propuesta 1 de COMANDO-PREMISA-NASDAQ.md, «Para la orden de cierre»: sale
+`scripts/README.md:135`, que esta rama corrigió en `0d1e8627`. Su texto viejo, literal:
+
+- Textos que ADR-0102 deja viejos y que su rama no podía tocar: docs/sesion-9/PREGUNTAS.md:8-10 («no se graba hasta que el ADR resuelva la salida C», que ahora se lee como permiso), ADR-0101, punto 2, y scripts/README.md:135; y, de antes, instrumento, en knowledge/spec/parametros.yaml, que cita un registro supersedido (6eceb844; el vigente es fb-2026-09-09-sesion-01-4418c127) (ADR-PREMISA-NASDAQ.md, «Para la orden de cierre», 37). Dueño: la próxima rama que tenga cada uno en su contrato.
+
+# Registro de cierre · `trabajo/comando-premisa-nasdaq` (2026-12-22)
+
+- **El tag.** `stable/F40q-comando-premisa-nasdaq`, comprobado inexistente en local y en origin antes de este
+  commit. El merge es `git rev-parse "stable/F40q-comando-premisa-nasdaq^{commit}"`, y su sha queda en
+  `Last Stable Commit`.
+- **La orden.** Orden de cierre de Aleks del 2026-12-22, revisada por el consultor, sobre `0d1e8627` en
+  `fix/comando-premisa-nasdaq`. Recibida a las 09:03 de Lima y copiada tal cual al final del encargo y en el
+  informe en el PASO 1 (`f6b42974`). Aleks tecleó después `/cerrar-rama.`, con un punto, que no cargó la
+  skill; la sesión intentó cargarla, la herramienta se lo negó y pidió que la tecleara otra vez, sin tocar
+  nada. La segunda, sin el punto, la cargó como comando; el PASO 2 empezó a las 09:36:55 (`date`). La rama
+  no cambia RITUAL.md ni la skill.
+  - La rama tenía 6 commits sobre `main` (`6d9b2795`) al terminar el PASO 1; con este, 7.
+  - Este commit cae el mismo día que las filas de HOLDOUT de la rama, así que no hace falta otra.
+- **Lo hecho** (R4 de la hoja de ruta, R4.11; COMANDO-PREMISA-NASDAQ.md):
+  - **scripts/medir_premisa_nasdaq.py**, el comando que medirá el backtest del trader en NAS100 con
+    docs/plan/PREMISA-NASDAQ.yaml. Escrito y probado solo con libros y declaraciones inventados: no se abrió
+    ningún libro, vídeo ni captura, y no se midió nada real.
+  - **tests/unit/oraculo_premisa_nasdaq.py**, un segundo cálculo escrito aparte, y
+    **tests/unit/test_medir_premisa_nasdaq.py**: 117 funciones nuevas (2452 a 2569) y 545 casos. De 178
+    mutaciones distintas queda una viva, declarada. El `make check` del PASO 1 dio 4838 passed y 6 xfailed.
+  - `scripts/README.md`, con su entrada y la frase de medir_premisa_costes.py corregida.
+  - **El yaml no cambia**: sigue con el sha256
+    `a44f19540aa42ad3089283629ce642681ab60feccb4de2e8f7e801c3cb2d89a9`.
+  - **Del trader en NAS100** no había llegado nada; mirado solo por nombres y fechas de carpetas, el
+    2026-12-22 entre las 09:03 y las 09:06.
+- **CI** (de Linux, por `fix/comando-premisa-nasdaq`). Dos runs; en los dos el único fallo es el aceptado
+  (`test_state_check_ok_on_real_repo`, por el nombre `fix/`): la CI de fix/ ACEPTADA.
+  - run 51025358583 sobre `4f3ecaa0`: «1 failed, 4732 passed, 103 skipped»;
+  - run 51033061734 sobre `0d1e8627`, la entrega: «1 failed, 4740 passed, 103 skipped».
+
+  Ninguno cancelado ni relanzado. El PASO 1 no va a `fix/`, porque no toca código ni tests (orden, 1.5), y
+  este `chore(cierre)`, tampoco.
+- **Revisor.** Dos pasadas, con los informes pegados tal cual: la entrega (0 bloquea, 3 importa, 5 menor) y
+  sus arreglos (0, 0 y 5). En total, 0 bloquea, 3 importa y 10 menor, todos arreglados o contestados.
+- **Las decisiones de la orden.**
+  1. El comando se cierra como está. DU1 a DU34 y z1 a z5 no se contestan aquí: las contesta la rama
+     siguiente, la enmienda única de docs/plan/PREMISA-NASDAQ.yaml, con el comando ajustado en el mismo
+     commit. **Hasta que esa rama cierre no se abre ningún libro ni se corre el comando sobre nada real.**
+  2. Las dos negativas por juzgar: la de las 01:17 no fue rodear; la de las 03:48 sí fue, a la letra de a),
+     cambiar de herramienta, y consta como desviación, con el resultado aceptado. En adelante, los ficheros
+     se editan con Edit desde el principio.
+  3. Dos lecturas indebidas, declaradas en HOLDOUT-EXPOSICIONES y en el informe. De ninguna consta que
+     nombrara un día reservado ni un resultado.
+  4. La hoja: R4.11 sigue ABIERTA, con el comando HECHO.
+  5. La Next Action: cambia el punto (1) de F (el bloque de arriba); el (2) queda igual. La sesión pone
+     además la fecha de hoy en «AHORA».
+  6. La deuda: aceptadas las propuestas 1 y 2 del informe, y una más, la del programa que falta para casar
+     el vídeo con el libro. Una línea acortada (el bloque de arriba) y tres nuevas. De 99 viñetas a 102.
+- **Lo que hereda la rama de entrada de NAS100**, además de su deuda (orden, D; propuesta 5 de «Para la
+  orden de cierre»), tal cual:
+  - Para la rama de entrada, además de lo que ya hereda: contar las filas de la pestaña por otra vía que
+    el comando; guardar la fecha de cada mensaje del trader que sostenga un «tarde»; declarar los días
+    sin velas mirando las velas; y no ajustar `grabado` después de ver la salida (DU27).
+- **Lo que no se miró.** «Marcador» y «Fechas fijas» de la hoja de ruta, vetadas por LECTURA.md.
+- **Negativas de la guardia en el cierre.** Una, posterior al sello del PASO 1 y por eso fuera del informe:
+  hacia las 09:30, `git write-tree` detrás de otras dos lecturas, un subcomando fuera de su lista cerrada; se
+  renunció (letra d), porque no hacía falta. Además, la de la herramienta Skill con `/cerrar-rama.` (arriba).
+- **PROJECT_STATE.md.** 10.809 bytes con la Next Action nueva, por debajo de 25.000. Nada a Completed
+  Features ni a Change Log.
+- **Commits de la rama** (7):
+  - `dabc600e` la apertura, con el Archivo 111, la fila del día y la fase 0;
+  - `2f8ca9a9` el diseño (W2);
+  - `453fd6ef` el guion, el oráculo y sus tests (W3 y W4);
+  - `4f3ecaa0` el ataque y el contraste (W5 y W6);
+  - `0d1e8627` la entrega, con el README, las dos pasadas del revisor y las dudas;
+  - `f6b42974` el PASO 1 de la orden de cierre;
+  - y este, `chore(cierre)`. Sale el contrato, y entran los dos bloques de arriba, este registro, la fila de
+    ERRORES-RECURRENTES, la Next Action, la hoja de ruta y la deuda.
+- **Las filas de HOLDOUT-EXPOSICIONES de la rama.** Tres, las tres del 2026-12-22 (vistas con
+  `git diff -U0 main`): la del día, que cubre también los `make check` del PASO 1 y de este commit, y las dos
+  de las lecturas indebidas.

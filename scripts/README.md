@@ -131,7 +131,23 @@ Operaciones puntuales sin logica de negocio (llaman al paquete botsito o a git).
   mes, con julio o un mes de la extension «no válida» o con una fila no operada fuera de enero.
   Imprime por mes solo recuentos y del total lo de `imprime`; nunca un R, un precio ni una fecha por
   operacion. Ninguna cifra dentro. En su rama solo lo ejercen sus tests
-  (`tests/unit/test_medir_premisa_costes.py`, con libros y declaraciones sinteticos); se ejecuta por
-  primera vez en la rama de entrada de julio de 2024.
+  (`tests/unit/test_medir_premisa_costes.py`, con libros y declaraciones sinteticos). No se ha
+  ejecutado nunca con un libro real y ya no se va a ejecutar: su rama, la de julio de 2024 en EURUSD,
+  no se hace (ADR-0102, punto 3). La premisa se mide en NAS100, con `medir_premisa_nasdaq.py`.
+- `medir_premisa_nasdaq.py`: R4.11 (ADR-0102, punto 5; rama `trabajo/comando-premisa-nasdaq`): la
+  medida del backtest del trader en NAS100 y su lectura, con el criterio pre-registrado de
+  `docs/plan/PREMISA-NASDAQ.yaml`. Mide la R de cada operacion con P tal cual y con P menos el spread,
+  su esperanza y dos percentiles por dias, la lectura de cada forma y la final con sus rebajas y, si
+  las dos dan gana, los limites de cuenta d) y e). La raiz, la declaracion (un yaml que escribe la
+  rama de entrada antes de leer filas; su forma, en el docstring y en
+  `docs/validation/COMANDO-PREMISA-NASDAQ.md`) y cada `--libro MES=RUTA` llegan por argumento. Sale con
+  0 (un resultado), 2 (el primer error) o 3 (no calcula, y dice por que); nunca imprime un R, un
+  precio, una fecha ni un resultado por operacion o por dia, ni la esperanza de un mes solo. Ninguna
+  cifra del criterio dentro; y como las reglas del yaml son prosa y estan programadas, lleva su sha256
+  (`REGLAS`) y no corre con otro texto: si se enmienda, se relee el guion y se cambia ese sha. El libro
+  tiene que ser el que da la plataforma, sin volver a guardarlo en Excel. En su rama solo lo ejercen
+  sus tests (`tests/unit/test_medir_premisa_nasdaq.py`), con libros inventados y una segunda
+  implementacion que tiene que dar lo mismo (`tests/unit/oraculo_premisa_nasdaq.py`); se ejecuta por
+  primera vez en la rama de entrada de NAS100.
 - Futuro: exportacion de FXReplay (F26). La transcripcion de un video es un comando del
   paquete (`botsito corpus transcribe`, F04), no un script.
