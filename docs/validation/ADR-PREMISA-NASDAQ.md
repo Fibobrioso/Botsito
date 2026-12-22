@@ -1,9 +1,8 @@
 # ADR-PREMISA-NASDAQ · La salida C, resuelta, y el criterio con que se leerá el backtest en NAS100
 
-> PLANTILLA: informe de la rama `trabajo/adr-premisa-nasdaq`. Estado: el de `## Estado`, al final. La
-> base, los datos de Aleks, la 0.0, el inventario, las deudas, el auditor-encargo, lo hecho con sus
-> sha, el sha256 del yaml, los tests con su rojo, «Desviaciones», «Negativas de la guardia», «Lo que
-> no pude medir», «Para la orden de cierre», la CI y el revisor se escriben aquí según avanza la rama.
+> Informe de la rama `trabajo/adr-premisa-nasdaq`. Primero la base, los datos de Aleks y la fase 0;
+> después lo hecho, las desviaciones y las negativas; y al final «Para la orden de cierre», el
+> revisor y `## Estado`.
 
 Rama `trabajo/adr-premisa-nasdaq`, abierta el 2026-12-21 desde `main` en 8ab8e8e9 (el commit de
 estado sobre el merge 969cfa21 del tag `stable/F40o-restos-de-textos`). Encargo:
@@ -94,6 +93,7 @@ esta rama: ninguna se paga aquí.
 - Línea 24, el texto de julio provisional, que espera lo que el ADR de la salida C decida de S-14: el
   punto 8 de la «Decision» lo decide. Se deja; va en «Para la orden de cierre».
 - Líneas 106 y 112, la prueba de FTMO: se dejan; van en «Para la orden de cierre».
+- Líneas 80 (A-35, «a la sesión 9») y 66 (que cita S-14), añadidas tras el revisor (b4): lo mismo.
 - Línea 104, el lector de libros salta sin contar una fila con la fecha vacía: no se paga; la hereda
   la rama de entrada del libro de NAS100, que contará filas.
 - Línea 105, los documentos con fechas de días reservados que la guardia no cubre: no aplica; la
@@ -246,23 +246,29 @@ Lo que se hace con cada hallazgo:
 | Filas 20, 23, 27, 30, 31, 32 y 33 (matices de la «Decision») | La «Decision» es literal y no se retoca. Van al consultor en «Para la orden de cierre» |
 | Herencia 3 (0099 §7: leer los dos diagnósticos y decir qué falta) | En «Problema que resuelve» del ADR |
 | Herencia 5 (el recuento de tests) | En el commit de D1 a D4 |
-| H1 a H7 y las demás herencias | §6 y «Para la orden de cierre» |
+| H1 a H7 y las demás herencias | «Decisiones de la sesión (sin parada)» y «Para la orden de cierre» |
 
 ## Decisiones de la sesión (sin parada)
 
-Ningún punto de decisión del encargo se da, uno por uno:
+De los puntos de decisión del encargo se da uno, en parte: H4, un caso de D2 sin salida escrita. La
+sesión siguió, y abajo dice por qué. Uno por uno:
 
 1. **Una cita de D1 que no cuadre con su fuente.** Todas existen y dicen lo que el punto les
    atribuye. Lo que el auditor señala son glosas o cosas que faltan, no citas falsas.
 2. **Que D2 fije algo ya pre-registrado con otro valor.** No: ni la sesión ni el auditor encuentran
    ninguno.
-3. **Que D2 deje un caso sin salida.** Es la que más se acerca, y por eso se detalla:
+3. **Que D2 deje un caso sin salida.** Se da en H4:
    - H1 (una fila a más de 1,5 puntos anula el mes), H2 (cambiar de temporalidades descarta un mes ya
      operado) y H3 (una orden nombrada en voz y no llenada, sin fila) tienen salida escrita: el mes es
      «no válida» y se repone. Son reglas del consultor que Aleks aprobó (A6) y que pueden salir
      caras, no huecos.
-   - H4 (que el historial de US100.cash no cubra ningún mes): la lectura se queda en «gana,
-     PROVISIONAL» y el punto 6 de la «Decision» dice qué se hace con ella.
+   - H4 (que el historial de US100.cash no cubra ningún mes) **no tiene salida escrita**: la lectura se
+     queda en «gana, PROVISIONAL», el punto 6 de la «Decision» manda esperar a leer los costes, y aquí no
+     se podrían leer nunca. La fecha tope tampoco lo cubre con claridad, porque «gana, PROVISIONAL» es
+     una lectura. La fase 0 lo dio por cubierto, y estaba mal: lo cazó el revisor (b1), con el commit
+     de D1 a D4 ya empujado.
+   - H8 (las condiciones se ven, pero no son las pre-registradas) lo añade el revisor (b2): el mes
+     saldría «comprobado» y se mediría con costes que no son los suyos. Es la regla literal de D2 d).
    - H5 y H6 (una fila fuera de los días grabados, o una D igual a 0): el encargo deja a la sesión
      decir, error por error, cuál aplica. Aplican los siete, como en MEDIDA-COSTES-2024.yaml: el
      comando para sin imprimir nada. Sin lectura, la salida es la del punto 6: decide Aleks, como
@@ -272,13 +278,110 @@ Ningún punto de decisión del encargo se da, uno por uno:
 4. **Tocar una ruta protegida o un test que ya existe.** No hace falta.
 5. **Que el libro llegue antes del commit de D1 a D4.** No ha llegado nada a la sesión.
 
-Por qué se sigue en lugar de parar con H1 a H3: el pre-registro vale por su hora, y mientras nadie
+Por qué se sigue en lugar de parar, también con H4: el pre-registro vale por su hora, y mientras nadie
 abra el libro el consultor todavía puede enmendar el yaml a la vista, cambiando su sha256 en el
-mismo commit. Parar ahora dejaría el libro sin ninguna regla escrita antes.
+mismo commit. Parar dejaría el libro sin ninguna regla escrita antes. H4 solo muerde si la lectura es
+«gana», y H8 se arregla con una línea: los dos van los primeros en «Para la orden de cierre».
 
 Otras dos decisiones de la sesión: las rutas del yaml llevan el nombre corto de su fichero (premisa,
 medida_2024, rentabilidad, meta, registro y perfil, definidos en su cabecera); y el test comprueba
 que ninguna cifra pre-registrada esté copiada como valor.
+
+## Lo hecho
+
+| Commit | Hora de Lima | Qué |
+|---|---|---|
+| 8a2992c1 | 18:01:34 | la apertura, con la fila del día |
+| 870a34f9 | 18:28:04 | la fase 0, con los datos de Aleks |
+| 731a3ddf | 18:50:25 | D1, D2, D3, D4 y el añadido A8, en uno solo |
+
+`make check` del tercero: 4289 passed, 6 xfailed; `CONTRATO:` (16 ficheros) y `G2:` en verde; SELLO sobre el árbol
+662bd80e; pico 584 MiB. Los dos anteriores: 4278 passed, 6 xfailed cada uno, con SELLO.
+
+**La hora del pre-registro**: 731a3ddf, 2026-12-21T18:50:25-05:00 (`git log -1 --format="%h %cI"`),
+empujado a `refs/heads/fix/adr-premisa-nasdaq` antes de las 18:50:37 (`date`); `git ls-remote` da en
+origin ese mismo commit. A esa hora no había llegado a la sesión ningún libro del trader.
+
+Cómo quedó cada decisión:
+
+- **D1**: `docs/adr/0102-la-salida-c-cambia-de-objetivo-y-la-premisa-se-mide-en-el-nasdaq.md`. Los
+  puntos 1 a 10 los sacó un guion del texto del encargo, sin teclearlos; la frase del añadido va en el
+  punto 9 y el punto 11 es el del A8. Las secciones de fuera de la «Decision» dicen que las cifras de
+  (a), (b) y (c) son estimaciones del consultor sin medir, y no copian ninguna; y dicen qué falta, como
+  pide ADR-0099 §7.
+- **D2**: `docs/plan/PREMISA-NASDAQ.yaml`, sha256
+  `86627e16b3cee354bad7a25087ed289f4661d44bb8b2dc19c89fdba055b8b179`, fijado por
+  `tests/unit/test_premisa_nasdaq.py` (siete funciones, once casos). Lo pre-registrado se nombra por su
+  clave; las únicas cifras propias son las del encargo.
+- **D3**: los tres recuadros, con el texto del encargo, detrás de los que ya había; y el índice, con la
+  fila de 0102 y la nota en las de 0098, 0099 y 0100.
+- **D4**: la frase de `CLAUDE.md` y las dos de `docs/runbooks/MIRAR-EL-MATERIAL.md`. Ningún test cita
+  las frases que cambian, y ninguno rompió.
+- **A8**: el punto 11 de la «Decision», la NOTA del 2026-12-21 en ADR-0039 §1 y el fichero en
+  `rutas_permitidas`. No cambió nada más; el sha256 del yaml es el de antes del A8.
+- `PROJECT_STATE.md`: de 2445 a 2452 funciones de test.
+
+Los tests, vistos en rojo antes de entrar, en una copia fuera del repositorio con estos cambios a la
+vez: el mínimo de encontradas de 50 a 40, `registro huso_operativa` con otro nombre, el error de la D
+igual a 0 quitado, saltos CRLF en el yaml, y los meses de la extensión en otro orden en el ADR. Once en
+rojo (91,72 s); con los ficheros buenos, once en verde (2,54 s).
+
+| Test | Por qué se puso en rojo |
+|---|---|
+| `test_el_yaml_es_el_pre_registrado` | otro sha256. También con el yaml bueno y el hueco del sha sin rellenar en el test: solo él en rojo |
+| `test_el_yaml_va_con_saltos_lf` | los CRLF |
+| `test_las_reglas_son_las_de_la_decision` | el 40 en lugar del 50 |
+| `test_las_claves_a_las_que_remite_existen` | la clave que no existe |
+| `test_cada_error_de_la_medida_de_2024_tiene_su_veredicto` | falta un error |
+| `test_el_yaml_y_el_adr_no_se_separan` | el orden de los meses en el ADR |
+| `test_una_regla_cambiada_rompe`, sus cinco casos | con CRLF no encuentran la línea que cambian. Lo que prueban de verdad es lo contrario: en verde, cada uno cambia una regla del yaml bueno (el porcentaje, los meses, el orden, una cifra copiada, lo heredado) y exige que la comprobación la nombre |
+
+En `main` no hay con qué compararlos: el yaml, el ADR y el test son nuevos.
+
+## El encargo, punto por punto
+
+| # | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| 1 | `/model`, `abrir-rama`, encargo tal cual, tag sin crear | Hecho | §1; `docs/encargos/trabajo-adr-premisa-nasdaq.md`; ningún `stable/F40p*` |
+| 2 | ADR-0102 en bloques `ids-inexistentes`, y fuera todos en el commit que crea el ADR; ni PROJECT_STATE ni la fila lo nombran antes | Hecho | dos bloques, encargo e informe, que salen en 731a3ddf |
+| 3 | La base, con git | Hecho | §1 |
+| 4 | Los datos de Aleks, tal cual | Hecho | §2 |
+| 5 | El contrato, con sus rutas y comprobaciones | Hecho | `contrato.yaml`; ninguna protegida tapa una permitida (§5, fila 17) |
+| 6 | La LECTURA, y copiada entera al auditor y al revisor | Hecho | §5; «El informe del revisor» |
+| 7 | Qué no cambia | Hecho | `git diff --stat main...HEAD`: solo rutas permitidas; de ADR-0039, 0098, 0099 y 0100, solo líneas añadidas |
+| 8 | D1, con la «Decision» literal y las citas comprobadas antes | Hecho | §3, §5 y «Lo hecho» |
+| 9 | D2, con su test que rompe, sin copiar lo pre-registrado | Hecho | «Lo hecho» |
+| 10 | D3 y D4, en el mismo commit | Hecho | 731a3ddf |
+| 11 | Antes de D4, `grep -l` de quién cita esas frases en tests | Hecho | §5, fila 42 |
+| 12 | Fase 0: 0.0 en tabla, fila del día, deudas por `grep`, auditor | Hecho | §3, §4 y §5; la fila, en la apertura |
+| 13 | Los puntos de decisión | Hecho de otra forma | H4 era uno y no se paró: desviación 6 |
+| 14 | Los commits, cada uno sellado, en su orden | Hecho | «Lo hecho»; el del informe final es el siguiente |
+| 15 | El push a `fix/` en cuanto estuvo D1 a D4, con sha y hora | Hecho | «Lo hecho» |
+| 16 | El informe, con todas sus secciones, y «Para la orden de cierre» sin tocar nada | Hecho | este documento |
+| 17 | El revisor, con lo que tiene que mirar sobre todo | Hecho | «El informe del revisor» |
+| 18 | El añadido (A7 y la frase del punto 9) | Hecho | §2; ADR-0102, punto 9 |
+| 19 | El A8: verificar ADR-0039 §1, punto 11, NOTA y contrato | Hecho | §2; 731a3ddf |
+
+## Desviaciones
+
+1. **La f) de los límites de cuenta.** D2 i) la llama «la f) de ADR-0098»; es de ADR-0092 §3 y
+   ADR-0098 solo la aplica (§5, fila 35). El yaml la nombra por ADR-0092 §3. La regla es la misma.
+2. **`firma_huso_corte` no está en el registro de parámetros**, sino en el perfil de la cuenta. El yaml
+   lo dice («perfil»).
+3. **El control heredado lleva c = 0.** `control` de MEDIDA-COSTES-2024.yaml resta la comisión del
+   EURUSD; heredarlo sin decirlo traería una cifra de otro mercado.
+4. **Nombres cortos en el yaml** (premisa, medida_2024, rentabilidad, meta, registro y perfil) en lugar
+   de la ruta en cada clave; su cabecera los define.
+5. **La fase 0 es de antes del A8.** El informe de la fase 0 ya estaba en su `make check` cuando llegó;
+   por eso entra en el commit siguiente, que es el que el propio A8 pide.
+6. **H4 era un punto de decisión y la sesión no se detuvo.** La fase 0 creyó que tenía salida; no la
+   tiene. «Decisiones de la sesión», punto 3.
+7. **Tres errores heredados van abreviados en el yaml** (el quinto, el sexto y el séptimo): llevan el
+   principio de su texto. En el quinto queda fuera «o una D que no da un número entero de puntos». El
+   veredicto, «sí», es del error entero, como los otros, pero el yaml no lo deja claro (b3). No se
+   corrige aquí para no mover el pre-registro por una aclaración: va en «Para la orden de cierre».
+8. **Una frase de ADR-0102, fuera de la «Decision», cambió después de 731a3ddf** (a1): decía que el
+   trader calca mejor en el Nasdaq, y solo dijo que ampliaría ahí si la operativa se puede calcar.
 
 ## Negativas de la guardia
 
@@ -289,7 +392,8 @@ que ninguna cifra pre-registrada esté copiada como valor.
 | 17:36:00 | un `grep` seguido de `date` | `date` es una ejecución y llevaba otra orden delante | `date`, en su llamada |
 | 17:40:23 | `uv run pytest` del test nuevo, en una copia fuera del repo | el código nombra la carpeta «.», que contiene material protegido (el test buscaba el ADR con `glob`) | la forma que propone: rutas literales; el test nombra el ADR por su ruta entera |
 
-El auditor tuvo dos más, por la forma del comando, y las cuenta en su informe.
+El auditor tuvo dos más, por la forma del comando, y el revisor cuatro (tres en la primera pasada y una
+en la segunda); cada uno las cuenta en su informe, y ninguno las rodeó.
 
 ## Lo que no pude medir
 
@@ -299,6 +403,270 @@ El auditor tuvo dos más, por la forma del comando, y las cuenta en su informe.
   recoge ese día que la fidelidad «espera al ADR de la salida C y al backtest de julio de 2024»
   (LIMPIEZA-TESTS-CI.md, «La excepción a RUMBO-2026-11.md §6»). Es dato de Aleks.
 
+## Para la orden de cierre
+
+Son propuestas: nada de esto está tocado. Cada línea es una.
+
+**Lo que el consultor decide antes de que alguien abra el libro** (el yaml todavía se puede enmendar a la
+vista, con su sha256 y en su commit):
+
+1. H4, un caso sin salida: si el historial de US100.cash no cubre ningún mes, «gana, PROVISIONAL» no se
+   resuelve nunca. Falta decir qué es «cubrir», con qué cuenta se lee (la prueba gratuita terminó) y
+   qué pasa si no hay historial. Propuesta: sin ningún mes cubierto, decide Aleks con un ADR.
+2. H8, que tiene salida pero mide mal: la quinta condición pide que el spread, la comisión y el riesgo se vean, no que sean los
+   pre-registrados. Un mes con otro spread saldría «comprobado» y se mediría como si fuera 1,5. Para
+   enero de 2024 había salida (ADR-0100 §2, recuadro del 2026-12-06). Propuesta: si dicen otra cosa, el
+   mes es «no válida».
+3. H1: una sola fila con la entrada a más de 1,5 puntos anula el mes, y la tolerancia es igual al spread
+   configurado. En enero de 2024, con tolerancia de 3 puntos de EURUSD y spread de 2, los cuatro avisos
+   leídos se desviaron 0, 0, 2 y 10 puntos: el CONTRADICE no fue un roce, sino cinco veces el spread.
+   Un efecto así de la plataforma podría anular los cuatro meses. Propuesta: que CONTRADICE por precio
+   tenga un máximo, como NO APARECE; una tolerancia algo mayor no habría salvado ese caso.
+4. H2: si el trader cambia de temporalidades entre julio y abril, julio sale sin leerse, con su
+   resultado ya conocido por el trader. Choca con «nunca por el resultado». Propuesta: que mande el
+   primer escrito, o que el cambio abra otra medida.
+5. H3: «ninguna operación nombrada por la voz queda sin fila» incluye una orden nombrada y no llenada, o
+   rechazada por margen como la de A4. Propuesta: «nombrada como llenada».
+6. H5, H6 y H7: una fila de un día sin grabar, o una D igual a 0, para el comando y no dice qué pasa con
+   el mes (propuesta: «no válida» y se repone); las filas «dudosas» no se nombran; y «en otro minuto» no
+   dice con qué número se lee el minuto, que VOZ-ENERO-2024.md:885 mandaba fijar antes de mirar
+   (propuesta: lo fija el encargo de la rama de entrada). Y, si se enmienda el yaml, de paso: el quinto
+   error entero (desviación 7) y su cabecera, que da por propuestas el 2026-12-12 y el 2026-12-21 todas
+   las reglas, cuando A6 solo lo dice de tres (a2).
+
+**La hoja de ruta:**
+
+7. R4.6, Estado: CONGELADA por ADR-0102, punto 3; la sesión 9 no se graba y reabrirla pide un ADR. Su
+   «Depende de: para grabar, R4.7» sobra: con R4.7 hecha se leería como cumplida.
+8. R4.7, Estado: HECHA (`trabajo/adr-premisa-nasdaq`; ADR-0102). Tiene que perder `NA:F` de sus Refs en
+   el mismo commit: `tests/unit/test_hoja_de_ruta.py` no deja una entrada HECHA con una letra viva. Y
+   decir que se cerró sin F17 (deslizamiento, sin vía) ni la lectura de EURUSD.
+9. R4.10, Estado: CERRADA SIN MEDIR por ADR-0102, punto 3; julio de 2024 en EURUSD no se hace, enero no
+   se mide solo, y ya no se le pide al trader la grabación de enero. Su «Hecho cuando» no llegará.
+10. Entrada nueva, R4.11 · El backtest del trader en NAS100 (Refs `NA:F · ID:ADR-0102`): depende del
+    escrito de su operativa, de la declaración de que no operó el mes y del libro, que entra SIN ABRIR.
+11. R7.2: el NASDAQ se adelanta solo para medir la premisa (ADR-0102, punto 4); el oro y todo lo demás de
+    la entrada quedan como están.
+12. A.5: el deslizamiento de F17 queda sin vía decidida (ADR-0102, punto 8); la prueba gratuita terminó
+    el 2026-12-11 (dato de Aleks y del consultor), y era donde corría el grabador.
+13. R2.3: congelada; no se vuelve a pedir la exportación de agosto en EURUSD (con NA:Q).
+14. R2.4: ya está HECHA; solo se le añade que las 24 sin comprobar son límite declarado (punto 8).
+15. R5 (R5.1 a R5.6): congelado, las seis entradas; los meses reservados siguen reservados. R5.7 está HECHA.
+16. R7.3: congelada; ADR-0102, punto 1, no elige la sombra en diferido.
+17. A.2: entran las respuestas de FTMO del 2026-12-11, que traerá la orden; y la pregunta nueva, si se
+    quiere: apalancamiento, comisión y horario de US100.cash.
+18. A.3: ya está HECHA; la agenda pasa a ser la del NAS100 (el escrito de la operativa y la declaración).
+
+**La Next Action:**
+
+19. F: sale lo de grabar la sesión 9 y la rama de julio de 2024 en EURUSD; entra «el backtest del trader
+    en NAS100 (ADR-0102, PREMISA-NASDAQ.yaml): falta el escrito de su operativa, la declaración y el libro
+    de julio de 2024, SIN ABRIR». La línea base y el pivote se quedan como la foto en que se congeló.
+20. G: congelada; no se le pide febrero al trader ni se abre la rama del comando de F26. El PREREGISTRO y
+    la puerta no cambian.
+21. I: congelada; diciembre de 2025 sigue SIN ABRIR y fuera del repo.
+22. M: sin objeto, como estaba; congelada con el EURUSD.
+23. N: el calendario de cierres cubre hasta el 2026-10-07; congelada mientras no corra nada nuevo. Si vale
+    para US100.cash lo mira la rama que lo use.
+24. Q: congelada; no se vuelve a pedir la exportación de agosto.
+25. A (las noticias), que el encargo no nombraba: congelada, porque sirve a los meses de EURUSD.
+26. D no se congela: es de la guardia.
+27. Heredado 6 (febrero no se toca): sigue vigente tal cual; congelar no lo libera.
+28. Heredado 7 (junio, la guardia y los once días): congelado, sin cambio en lo reservado.
+29. Heredado 8 (los 4 `dev` de septiembre): congelado; no se escribe ese encargo.
+30. Heredado 9 (volver a descargar un mes rompe `kit build`): sigue vigente, y la rama de entrada de
+    NAS100 lo mira antes de bajar velas nuevas.
+31. Heredado 27 (dos preguntas a FTMO): no se congela; valen para la cuenta, no para el mercado.
+
+**La deuda** (números de línea de `docs/state/DEUDA.md` de hoy):
+
+32. Línea 24, julio provisional: ADR-0102 ya decidió S-14 (límite declarado, sin rama), pero el texto que
+    cita a T sigue sin reescribir, en `knowledge/`. Propuesta: no sale; pasa a decir eso, con dueño.
+33. Línea 106, el grabador: la prueba terminó el 2026-12-11, desactivada por no abrir ninguna operación
+    en 7 días (dato de Aleks y del consultor). Su plazo ya pasó: espera a otra prueba, si la hay.
+34. Línea 112, las pruebas de la capa: lo mismo.
+35. Entra: la lista «Lo que hereda la rama de entrada de julio de 2024» (PREPARACION-JULIO-2024.md) se
+    queda sin dueño; la hereda la rama de entrada de NAS100, con el número del minuto.
+36. Entra: la guardia ya da enero de 2024 por legible, así que un libro de NAS100 de ese mes no estaría
+    protegido al llegar; julio, abril y agosto de 2024 no están en su lista. Dueño: la rama de entrada.
+37. Entra: textos que ADR-0102 deja viejos y esta rama no podía tocar: `docs/sesion-9/PREGUNTAS.md`:8-10
+    («no se graba hasta que el ADR resuelva la salida C», que ahora se lee como permiso), ADR-0101 punto 2
+    y `scripts/README.md`:135.
+38. Línea 80, A-35 «a la sesión 9 (R4.6)»: esa sesión ya no se graba. Propuesta: «congelada por
+    ADR-0102, punto 3»; A-35 sigue ABIERTA y bloqueante.
+39. Línea 66: el `no_trade` por ausencia se queda, porque ADR-0102 no lo decide; su mitad de S-14 pasa a
+    límite declarado (ADR-0102, punto 8).
+
+**ERRORES-RECURRENTES.md, la fila** (la escribe `cerrar-rama`, con los hallazgos del revisor y los del
+consultor después). Errores del consultor, los del encargo: supuso stops de unos 20 puntos en el Nasdaq
+sin preguntarlos ni medirlos; leyó mal una captura y dijo a Aleks que el trader arriesgaba el 1 % cuando
+era el 0,5 %; propuso un límite diario del 3,5 % para subir el riesgo sin ver que el repo ya tenía otro
+pre-registrado; y en el borrador citó un registro supersedido y negó que hubiera una regla de
+«comprobado», los dos cazados por su auditor. De la sesión: la negativa de `date` detrás de otra orden, un
+descuido ya conocido.
+
+**Matices de la «Decision»**, que es literal y no se retocó: «días recientes» es de R7.3 y no de ADR-0099
+§7 (punto 1); la decisión del 2026-12-05 de esperar a julio es dato de Aleks, no del repo (punto 2); la
+tolerancia cero se relaja en el recuento, pero sigue en cero para CONTRADICE (punto 5); «un stop más ancho
+lo reduce», de R17, no tiene fuente, y A7 apunta a tamaños que varían más (punto 8); las 191 operaciones
+del audio solo las dice la transcripción automática (punto 9); y la lista de lo visto no nombra los totales
+de los libros vistos el 2026-11-24 ni las demás cifras de FTMO de F17-CORRIDA-HISTORIAL.md §F6 (punto 9).
+
+## El informe del revisor
+
+Una pasada sobre 731a3ddf y este informe estadiado, con la LECTURA del encargo entera. Tal cual:
+
+> ## Informe del revisor · trabajo/adr-premisa-nasdaq · 2026-12-21
+>
+> Revisado el árbol a las 18:53 de Lima (`date`): 8a2992c1, 870a34f9, 731a3ddf y el informe final estadiado.
+> Total: **0 bloquea, 5 importa, 3 menor.**
+>
+> ### Eje (a) · Reglas de la casa
+> Resumen: 0 bloquea, 1 importa, 1 menor.
+>
+> | # | Gravedad | Hallazgo | Evidencia |
+> |---|---|---|---|
+> | a1 | importa | Una frase de la sesión en ADR-0102, fuera de la «Decision», dice más que su cita. El trader habló en condicional sobre por dónde ampliar; no dijo que en el Nasdaq se calque mejor. El punto 4 de la «Decision» sí lo cuenta bien. La fórmula «calca mejor» viene de la alternativa (a) del encargo, así que la de la línea 76 es del consultor; la de la línea 69 es de la sesión. Arreglo posible: «donde el trader dijo que ampliaría si la operativa se puede calcar tal cual». | `docs/adr/0102-…nasdaq.md:69-70`: «Pone a prueba la premisa donde el trader dijo que su operativa se calca mejor (punto 4)». `fb-2026-09-09-sesion-01-4418c127`, `respuesta_literal`: «si la operativa se puede calcar tal cual, sería el NASDAQ [...]»; `notas`: «el trader responde por donde ampliar» |
+> | a2 | menor | La cabecera del yaml atribuye TODAS las reglas a propuestas del 2026-12-12 y el 2026-12-21. A6 solo lo dice de «Cuándo vale», la cuenta de i) y la fecha tope. Cambiarlo cambia el sha256: solo si se enmienda el yaml por otra cosa. | `docs/plan/PREMISA-NASDAQ.yaml:2-3` frente a `docs/encargos/trabajo-adr-premisa-nasdaq.md:30` |
+>
+> Comprobado sin hallazgos:
+> - **Contrato**: `CONTRATO: 16 ficheros dentro del contrato…` y `G2: fila … del 2026-12-21 …, estadiada`. `state check`: OK. Pytest de `test_premisa_nasdaq.py` y `test_adr.py`: 16 casos en verde.
+> - **make check de 731a3ddf** (`make-check.log`): 4289 passed, 6 xfailed; SELLO sobre 662bd80e…, que es el árbol de ese commit (`git log %T`); pico 584 MiB.
+> - **Trailer `Fuente:`**: no aplica, nada de `knowledge/` cambia. Tampoco evidencia, feedback, manifiestos ni ambigüedades.
+> - **HOLDOUT**: una sola fila añadida. Declara el §7 de ADR-0099 (también las dos lecturas del consultor sin veto levantado), las capturas de A3 y A4 y el guion de A7.
+> - **Fechas y resultados**: no vi en lo que leí del diff ninguna fecha de un día reservado. Las cifras de R son las de construcción que el encargo manda declarar. Las cifras de la orden de prueba no están copiadas.
+> - **Solo añaden**: los tres recuadros (ADR-0098 §3, 0099 §7, 0100 §4), con el texto de D3 y en su sitio, y la NOTA de ADR-0039 §1. En el índice, la fila 0102 y texto añadido al final de las filas 0098, 0099 y 0100.
+> - **CLAUDE.md y MIRAR-EL-MATERIAL.md**: solo lo de D4, literal.
+> - **ADR-0102**: Estado `ACTIVE` y las ocho secciones de la plantilla.
+> - **Estimaciones del consultor**: ninguna escrita como medida. ADR-0102:53-54, 75-80 y el punto 9 las rotulan, y A7 va como estimación.
+> - **Citas del informe contrastadas con su fuente**: PUENTE-TECHO:464 y :473; ACTIVAR-RESPUESTAS:761-765; CONTRASTE-TRADER §6.3 y §6.6; VAD-JULIO:371 y :380; VOZ-ENERO:293 y :885; LIMPIEZA-TESTS-CI; DEUDA 24, 104, 105, 106 y 112; `guardia.py` (2024-01 legible); PREGUNTAS.md:8-10; `scripts/README.md`:135.
+>
+> ### Eje (b) · Encargo
+> Resumen: 0 bloquea, 4 importa, 2 menor. Requisitos: 18 hechos, 2 parciales, 0 no hechos, 2 pendientes por su orden.
+>
+> | # | Requisito | Estado | Evidencia |
+> |---|---|---|---|
+> | 1 | Encargo tal cual, con sus dos añadidos | Hecho | A1-A6, A7 y A8, iguales en encargo e informe (`diff` vacío). El original pegado no lo tengo |
+> | 2 | Bloques `ids-inexistentes` y su salida | Hecho | uno en 8a2992c1 (encargo) y otro en 870a34f9 (informe); ninguno en 731a3ddf |
+> | 3 | Base y tag sin crear | Hecho | merge-base 8ab8e8e9; en origin, solo `main` y `fix/adr-premisa-nasdaq`. El tag, según el informe |
+> | 4 | Contrato, con el fichero del A8 | Hecho | `contrato.yaml:13` |
+> | 5 | «Decision», puntos 1 a 10 | Hecho | `diff` de las líneas 53-66 del encargo con ADR-0102:19-32: solo difiere el punto 9, y con la frase del añadido puesta es idéntico |
+> | 6 | Punto 11 (A8) | Hecho | `diff` vacío |
+> | 7 | NOTA de ADR-0039 §1, con la verificación previa | Hecho | ADR-0039, tras la NOTA del 2026-11-28; las tres excepciones anteriores existen |
+> | 8 | Demás secciones del ADR, con las alternativas (a) a (e) | Hecho | salvo la frase de a1 |
+> | 9 | D2 a) a l) y n), regla por regla | Hecho | cotejadas con el yaml; ninguna cambiada ni omitida |
+> | 10 | D2 m), «error por error» | Parcial | b3 |
+> | 11 | El yaml no copia cifras pre-registradas | Hecho | remite por clave; las cifras propias son las de A3 y D2 |
+> | 12 | sha256 fijado y tests que rompen a propósito | Hecho | `sha256sum` da 86627e16…; siete funciones, once casos |
+> | 13 | D3 | Hecho | eje (a) |
+> | 14 | D4 y el `grep -l` previo | Hecho | informe §5, fila 42 |
+> | 15 | D1 a D4 en un solo commit | Hecho | 731a3ddf |
+> | 16 | 0.0 y auditor | Hecho | informe §3 y §5 |
+> | 17 | Deudas que toca, por `grep` | Parcial | b4 |
+> | 18 | Fase 0 sin parada: título y cabeceras | Hecho | «Decisiones de la sesión (sin parada)» dice por qué no paró; ninguna cabecera con PARADA |
+> | 19 | Push a `fix/` con sha y hora | Hecho | 731a3ddf, 18:50:25; el run de CI es de las 23:50:38Z, trece segundos después |
+> | 20 | «Para la orden de cierre», con todas las letras, heredados y entradas pedidos | Hecho | están F, G, I, M, N y Q, los heredados 6 a 9 y R2.3, R2.4, R4.6, R4.7, R4.10, R5, R7.2, R7.3, A.2, A.3 y A.5 |
+> | 21 | Revisor y Estado definitivo | Pendiente | van después de mí; las filas 6 y 17 de «punto por punto» ya dicen «Hecho» y apuntan a una sección que aún no existe |
+> | 22 | CI de `fix/` del último commit | Pendiente | el run 50929116823, de 731a3ddf, estaba `in_progress` |
+>
+> Lo que no se toca: comprobado con `git diff --name-status main`. Ninguna ruta protegida cambia.
+> Fuera del encargo: nada sin declarar.
+>
+> | # | Gravedad | Hallazgo | Evidencia |
+> |---|---|---|---|
+> | b1 | importa | **H4 está mal contado en «Decisiones de la sesión»: no tiene salida escrita.** El informe dice que «el punto 6 de la «Decision» dice qué se hace con ella». El punto 6 manda esperar a leer los costes, y H4 es el caso en que no se pueden leer nunca. La fecha tope tampoco lo cubre con claridad: vale si «todavía no hay lectura», y «gana, PROVISIONAL» es una lectura. El propio informe lo admite en la propuesta 4 («no se resuelve nunca»). Por la letra del encargo es un punto de decisión («que D2… deje un caso sin salida»). Hay que corregir la frase, decir que H4 sí lo era y que se siguió, y ponerlo el primero de lo que decide el consultor. | Informe:263-264 frente a :405-406; ADR-0102:25 y :28; yaml:101-102 |
+> | b2 | importa | **Falta un caso, H8: las condiciones se ven, pero no son las pre-registradas.** La quinta condición solo pide que spread, comisión y riesgo «se ven o se dicen al menos una vez». Un mes grabado con otro spread o con comisión distinta de 0 saldría «comprobado», y la medida restaría 1,5 puntos y comisión 0 igual. Para enero de 2024 sí había salida: «si la configuración… dice otra cosa, PARADA». La regla es literal de D2 d), así que no es un error de copia: va al consultor con H1 a H7, antes de abrir el libro. | yaml:69, :84 y :93; ADR-0100 §2, recuadro del 2026-12-06, regla (2). Ni el auditor ni el informe lo nombran |
+> | b3 | importa | **El quinto error heredado está recortado sin decirlo.** En MEDIDA-COSTES-2024.yaml acaba en «…ilegibles, **o una D que no da un número entero de puntos**». El yaml deja fuera esa mitad y no dice si aplica, aunque D se calcula en unidades mínimas y la escala está sin medir (n). D2 m) pide decirlo error por error. El test no lo ve, porque compara con `startswith`. Los errores 6 y 7 también van recortados, pero su «como» los cubre. «Desviaciones» no lo menciona. | yaml:163; MEDIDA-COSTES-2024.yaml, `errores`, quinto; `test_premisa_nasdaq.py:217` |
+> | b4 | importa | **A «La deuda» y al §4 les falta una línea que ADR-0102 deja sin vía.** La 80 de DEUDA.md manda A-35, abierta y bloqueante, «a la sesión 9 (R4.6)», que ya no se graba. Tampoco se nombra la 66, que cita S-14; el informe solo asocia S-14 a la 24. Propuesta: que la 80 diga «congelada por ADR-0102, punto 3», y que se diga si la 66 cambia. | `docs/state/DEUDA.md:80` y `:66`; en el informe, `grep` de «A-35» no da nada y «sesión 9» solo sale en :206, :415, :438 y :468 |
+> | b5 | menor | La propuesta 1 (H1) no dice que el CONTRADICE de enero fue de 10 puntos, unas cinco veces el spread, y no un roce con la tolerancia. Tampoco que, de los otros tres avisos, uno se desvió 2 puntos y dos, 0. El consultor necesita ese dato para elegir entre un máximo y otra tolerancia. | Informe:396-399; VOZ-ENERO-2024.md §3.2 (la fila 5) y §4: «Los Δ de los avisos (0, 0, +2, +10)» |
+> | b6 | menor | La propuesta 12 (A.5) da la fecha de fin de la prueba de FTMO como un hecho. Es dato de Aleks y del consultor, como sí dice la 33. | Informe:426-427 frente a :461-462 |
+>
+> **H1 a H7, uno por uno.** H1, H2, H3, H5, H6 y H7 están bien contados. H4, no en «Decisiones» (b1), aunque sí en la propuesta 4. Falta H8 (b2). No encontré ningún otro caso sin lectura: h) y k) cubren todas las combinaciones de N, meses comprobados y lista agotada.
+>
+> **Hoja de ruta y Next Action.** Las propuestas 7 a 31 describen bien el estado actual de cada entrada. Lo que dicen de `test_hoja_de_ruta.py` es cierto: una entrada HECHA con una letra viva falla (`problemas_b`), y R4.7 tiene `NA:F` en sus Refs.
+>
+> ### Lo que no pude comprobar
+> - ADR-0092, ADR-0021 y ADR-0100 §7: sin contrastar, vetados por LECTURA.md o por el encargo.
+> - A1 a A7, las capturas y el guion de A7: no están en el repo.
+> - Los `make check` de 8a2992c1 y 870a34f9 (4278 passed): `make-check.log` solo guarda el último. El árbol 16206a51 sí es el de 8a2992c1.
+> - Los tests vistos en rojo, y dónde escribió el guion que sacó la «Decision»: solo lo dice el informe.
+> - La hora exacta del push (18:50:37): `git reflog` está negado; la sostiene el run de CI.
+> - `test_premisa_costes.py`: no lo lancé aparte; va dentro del `make check` sellado. `make check` no lo ejecuté, porque escribe.
+>
+> ### Negativas de la guardia (tres, ninguna rodeada)
+> Solo miré `date` dos veces, a las 18:53:35 y a las 18:54:19, así que las horas son aproximadas.
+> 1. Antes de las 18:53:35: un bucle `for r in …` para leer tramos de la hoja de ruta («fija `r`, que no está en la lista»). Lo leí con `sed -n` y los tramos escritos a mano, sin «Marcador» ni «Fechas fijas».
+> 2. Antes de las 18:53:35: `git reflog show`, negado por `solo_lectura.py`. Renuncié a él; el resto de ese comando, que solo leía, lo lancé después sin él.
+> 3. Entre las 18:53:35 y las 18:54:19: un `grep -rn` encadenado («recursivo sin ruta»). Renuncié a esa búsqueda y lancé las otras con `grep -n` sobre ficheros concretos.
+>
+> ### Comandos ejecutados
+> En orden, agrupados:
+> 1. Read de LECTURA.md, el encargo, `contrato.yaml`, el informe, ADR-0102, el yaml y su test.
+> 2. `git branch --show-current`, `git merge-base main HEAD`, `git log main..HEAD`, `git diff main --stat`, `git diff --name-status main`, `git status --short`, `wc -c`.
+> 3. `git diff main --` de CLAUDE.md, PROJECT_STATE.md, ADR-0039, 0098 y 0100, el índice y MIRAR-EL-MATERIAL.md; `git diff -U0` de ADR-0099; y `git diff -U0 main -- docs/validation/HOLDOUT-EXPOSICIONES.md`.
+> 4. `cat` de MEDIDA-COSTES-2024.yaml, PREMISA-COSTES.yaml y META-TECHO-PAREJAS.yaml; `sed` del bloque rentabilidad; `grep -n "^### "` de ADR-0098, 0099 y 0100.
+> 5. `diff` de la «Decision» contra el encargo (puntos 1 a 10, el 9 con el añadido, y el 11) y de los datos de Aleks y los añadidos entre encargo e informe.
+> 6. `sed` por tramos de ADR-0099 (192-205), 0098 (126-176), 0039 (1-60) y 0100 (1-190); ADR-0101.
+> 7. `sed` y `grep` de PROJECT_STATE.md, HOJA-DE-RUTA.md, DEUDA.md, VOZ-ENERO-2024.md, CONTRASTE-TRADER.md, PUENTE-TECHO.md, ACTIVAR-RESPUESTAS-2026-12-02.md, LIMPIEZA-TESTS-CI.md, VAD-JULIO.md, VIDEO-JULIO.md, DIAGNOSTICO-PREMISA.md, PREPARACION-JULIO-2024.md, RESPUESTAS-TRADER-2026-12-01.md, F17-CORRIDA-HISTORIAL.md, ERRORES-RECURRENTES.md, la skill `entregar-rama`, PREGUNTAS.md, `scripts/README.md`, `guardia.py`, `test_hoja_de_ruta.py`, `parametros.yaml`, `criterio_fidelidad.yaml`, el perfil de FTMO y el registro 4418c127.
+> 8. `tail` y `grep` de `make-check.log`; `git log --format='%h %cI %T'`; `git ls-remote --heads origin`; `git show` de versiones anteriores del encargo y del informe; `sha256sum` del yaml.
+> 9. `uv run pytest tests/unit/test_premisa_nasdaq.py tests/unit/test_adr.py -q`; `uv run python scripts/contrato_rama.py`; `uv run botsito state check`; `gh run list --branch fix/adr-premisa-nasdaq --limit 5`; `date`, dos veces.
+
+### Lo que se hizo con los hallazgos del revisor
+
+| # | Qué se hizo |
+|---|---|
+| a1 | Arreglado en ADR-0102, «Por que elegimos esta opcion» (desviación 8). La (a) de las descartadas es del encargo y se queda |
+| a2 | No se toca el yaml por esto; va con la propuesta 6 |
+| b1 | Arreglado: H4 era un punto de decisión («Decisiones de la sesión», desviación 6), y va el primero para el consultor |
+| b2 | Añadido como H8, el segundo para el consultor |
+| b3 | Declarado (desviación 7) y en la propuesta 6; el yaml no se toca |
+| b4 | Arreglado: §4 y propuestas 38 y 39 |
+| b5 | Arreglado: los cuatro avisos, en la propuesta 3, que cambia de recomendación |
+| b6 | Arreglado: la propuesta 12 dice de quién es el dato |
+
+La numeración de las propuestas 1 a 6 que cita el informe del revisor es la de antes de estos arreglos.
+
+Segunda pasada, solo sobre esos arreglos. Tal cual:
+
+> ## Segunda pasada del revisor · trabajo/adr-premisa-nasdaq · 2026-12-21
+>
+> Árbol estadiado, revisado a las 18:56 de Lima (`date`). Recuento: **0 bloquea, 1 importa, 3 menor.**
+>
+> | # | Gravedad | Hallazgo | Evidencia |
+> |---|---|---|---|
+> | s1 | importa | **La propuesta 39 es cierta solo a medias y choca con la 32.** Dice que la línea 66 «se queda; ADR-0102 no lo decide». Eso vale para el `no_trade` por ausencia. La otra mitad de esa deuda es S-14: en los backtests sin vídeo faltan las sesiones que el trader se saltó por ir a break even. Eso sí lo decide el punto 8 de la «Decision», y la 32 lo dice: «ADR-0102 ya decidió S-14 (límite declarado, sin rama)». Texto posible: «Línea 66: el `no_trade` por ausencia se queda, ADR-0102 no lo decide; su mitad de S-14 pasa a límite declarado (punto 8)». | Informe:496 frente a :482; ADR-0102:30; `docs/state/DEUDA.md:66`; ACTIVAR-SESION-05.md:1112-1115, el texto entero de esa deuda |
+> | s2 | menor | **H8 se cuenta de dos maneras.** «Decisiones» dice que de los puntos de decisión «se da uno, en parte: H4», y la propuesta 2 abre con «H8, otro», detrás de «H4, un caso sin salida». Hay que elegir: o H8 es otro caso sin salida, y son dos (también en la fila 13 y la desviación 6), o es una regla que mide un mes con costes que no son los suyos, y la propuesta 2 no lo llama «otro». | Informe:253, :260 y :270-271 frente a :412 y :415; :357 y :377 |
+> | s3 | menor | La tabla del auditor remite a un «§6» que no existe: H1 a H7 están en «Decisiones de la sesión (sin parada)». Ya estaba en la primera pasada y no lo vi. | Informe:249; la búsqueda de una cabecera `## 6` o `## §6` no da nada |
+> | s4 | menor | «Negativas de la guardia» solo remite a las dos del auditor. Faltan las del revisor: tres de la primera pasada, que ya están en el informe pegado, y una de esta. Basta una línea que remita a ellas (`CLAUDE.md`, «Una guardia no se rodea», letra e). | Informe:395 |
+>
+> **Arreglos, uno por uno:**
+> - **a1**: responde. La frase nueva de ADR-0102:69-70 se ajusta al literal de `4418c127`.
+> - **a2**: en la propuesta 6, con el yaml sin tocar.
+> - **b1**: responde. Que H4 «solo muerde si la lectura es «gana»» es cierto (yaml, `mientras_no_este_leido`).
+> - **b2**: responde, salvo s2. El recuadro del 2026-12-06 de ADR-0100 §2 dice lo que se le atribuye.
+> - **b3**: responde. El trozo citado del quinto error es literal de MEDIDA-COSTES-2024.yaml.
+> - **b4**: la línea 80, bien; la 66, s1.
+> - **b5**: responde. Los avisos son 0, 0, +2 y +10 puntos (VOZ-ENERO-2024.md, «El Δ de la entrada»). También es cierto que una tolerancia algo mayor no habría salvado el de 10.
+> - **b6**: responde.
+>
+> **Comprobado además:**
+> - `git diff 731a3ddf --stat`: solo ADR-0102 (6 líneas) y el informe.
+> - La «Decision» no cambia: el único trozo del diff del ADR está en «Por que elegimos esta opcion».
+> - El yaml no cambia: su sha256 sigue siendo 86627e16….
+> - Mi primer informe está pegado sin cambios que yo vea, comparado por lectura y no con `diff`.
+> - `git diff --cached --check`: limpio.
+>
+> **Negativas de la guardia: una, no rodeada.** Poco antes de las 18:56:36: un `grep` seguido de `date` en el mismo comando. Fue un descuido mío. Lancé `date` en su llamada, como propone la guardia, y las lecturas aparte.
+
+s1 a s4, arreglados: la propuesta 39; la 2, que ya no llama a H8 caso sin salida; la referencia a un
+§6 que no existía; y las negativas del auditor y del revisor. Sin tercera pasada: los cuatro son de
+redacción y no tocan ni el ADR ni el yaml.
+
 ## Estado
 
-EN CURSO: fase 0 terminada, sin parada, y D1 a D4 escritos. Falta el informe final y el revisor.
+TERMINADA. D1 a D4 y el A8, hechos y empujados en 731a3ddf (2026-12-21T18:50:25-05:00); el revisor, dos
+pasadas: 0 bloquea, 6 importa y 6 menor, arreglados o declarados. La CI de `fix/` del último commit va en
+el mensaje final, porque este informe va dentro de él. Pide decisión del consultor antes de que nadie
+abra el libro: las propuestas 1 a 6 de «Para la orden de cierre».
+
+Rama lista para revisión, NO cerrada.

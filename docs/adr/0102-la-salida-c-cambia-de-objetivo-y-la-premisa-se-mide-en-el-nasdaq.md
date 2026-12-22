@@ -66,9 +66,9 @@ en diferido, se descartan en el punto 1.
 
 ## Por que elegimos esta opcion
 
-Pone a prueba la premisa donde el trader dijo que su operativa se calca mejor (punto 4), con costes
-puestos en su plataforma y antes de tocar el motor. La lectura y lo que se hace con cada resultado
-quedan escritos antes de que llegue el libro.
+Pone a prueba la premisa donde el trader dijo que ampliaría si la operativa se puede calcar tal cual
+(punto 4), con costes puestos en su plataforma y antes de tocar el motor. La lectura y lo que se hace
+con cada resultado quedan escritos antes de que llegue el libro.
 
 ## Por que descartamos las demas
 
