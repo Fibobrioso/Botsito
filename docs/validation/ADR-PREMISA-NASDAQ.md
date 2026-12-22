@@ -44,6 +44,10 @@ El añadido del consultor, entero:
 El añadido llegó en el mismo mensaje que el encargo, antes de escribir el ADR: su frase va en el punto
 9 de la «Decision».
 
+Y un dato más de Aleks, del 2026-12-21 a las 17:27, que llegó con la respuesta del consultor a la
+revisión: el trader va a trazar la caja en M3. El consultor lo tenía desde esa hora y no lo puso en el
+encargo; lo dice el recuadro de ADR-0102. No es una medida de la sesión.
+
 El añadido A8, entero, a la vista de la sesión a las 18:17 (`date`), con la fase 0 ya escrita y su
 `make check` en marcha, y antes del commit de D1 a D4:
 
@@ -294,11 +298,18 @@ que ninguna cifra pre-registrada esté copiada como valor.
 | 8a2992c1 | 18:01:34 | la apertura, con la fila del día |
 | 870a34f9 | 18:28:04 | la fase 0, con los datos de Aleks |
 | 731a3ddf | 18:50:25 | D1, D2, D3, D4 y el añadido A8, en uno solo |
+| 062eabe6 | 19:20:49 | el informe final de la primera entrega |
+| 3dd0ff3a | 20:43:09 | la enmienda del pre-registro (E1, E2, E3) y la respuesta copiada al encargo |
 
 `make check` del tercero: 4289 passed, 6 xfailed; `CONTRATO:` (16 ficheros) y `G2:` en verde; SELLO sobre el árbol
 662bd80e; pico 584 MiB. Los dos anteriores: 4278 passed, 6 xfailed cada uno, con SELLO.
 
-**La hora del pre-registro**: 731a3ddf, 2026-12-21T18:50:25-05:00 (`git log -1 --format="%h %cI"`),
+**El pre-registro que vale es el enmendado**: 3dd0ff3a, 2026-12-21T20:43:09-05:00, empujado a
+`refs/heads/fix/adr-premisa-nasdaq` antes de las 20:43:13 (`date`), con el yaml en sha256
+`31929d85be36318e0ec0a9c793a1538dfafb12cc1db5e677b0995a9f63b8b331`. Lo que sigue en esta sección es de
+la primera versión.
+
+**La hora del primer pre-registro**: 731a3ddf, 2026-12-21T18:50:25-05:00 (`git log -1 --format="%h %cI"`),
 empujado a `refs/heads/fix/adr-premisa-nasdaq` antes de las 18:50:37 (`date`); `git ls-remote` da en
 origin ese mismo commit. A esa hora no había llegado a la sesión ningún libro del trader.
 
@@ -380,6 +391,7 @@ En `main` no hay con qué compararlos: el yaml, el ADR y el test son nuevos.
    principio de su texto. En el quinto queda fuera «o una D que no da un número entero de puntos». El
    veredicto, «sí», es del error entero, como los otros, pero el yaml no lo deja claro (b3). No se
    corrige aquí para no mover el pre-registro por una aclaración: va en «Para la orden de cierre».
+   (Corregido después: Y12 e Y13 de la respuesta del consultor.)
 8. **Una frase de ADR-0102, fuera de la «Decision», cambió después de 731a3ddf** (a1): decía que el
    trader calca mejor en el Nasdaq, y solo dijo que ampliaría ahí si la operativa se puede calcar.
 
@@ -393,7 +405,8 @@ En `main` no hay con qué compararlos: el yaml, el ADR y el test son nuevos.
 | 17:40:23 | `uv run pytest` del test nuevo, en una copia fuera del repo | el código nombra la carpeta «.», que contiene material protegido (el test buscaba el ADR con `glob`) | la forma que propone: rutas literales; el test nombra el ADR por su ruta entera |
 
 El auditor tuvo dos más, por la forma del comando, y el revisor cuatro (tres en la primera pasada y una
-en la segunda); cada uno las cuenta en su informe, y ninguno las rodeó.
+en la segunda); cada uno las cuenta en su informe, y ninguno las rodeó. En la enmienda, el revisor tuvo
+dos más, también de forma y contadas en el suyo; la sesión, ninguna.
 
 ## Lo que no pude medir
 
@@ -409,6 +422,9 @@ Son propuestas: nada de esto está tocado. Cada línea es una.
 
 **Lo que el consultor decide antes de que alguien abra el libro** (el yaml todavía se puede enmendar a la
 vista, con su sha256 y en su commit):
+
+> **DECIDIDAS las seis (1 a 6) por la respuesta del consultor del 2026-12-21**, aplicadas en
+> 3dd0ff3a: «Respuesta del consultor y cómo se aplicó». El texto de abajo es el de la primera entrega.
 
 1. H4, un caso sin salida: si el historial de US100.cash no cubre ningún mes, «gana, PROVISIONAL» no se
    resuelve nunca. Falta decir qué es «cubrir», con qué cuenta se lee (la prueba gratuita terminó) y
@@ -511,6 +527,314 @@ tolerancia cero se relaja en el recuento, pero sigue en cero para CONTRADICE (pu
 lo reduce», de R17, no tiene fuente, y A7 apunta a tamaños que varían más (punto 8); las 191 operaciones
 del audio solo las dice la transcripción automática (punto 9); y la lista de lo visto no nombra los totales
 de los libros vistos el 2026-11-24 ni las demás cifras de FTMO de F17-CORRIDA-HISTORIAL.md §F6 (punto 9).
+
+## Respuesta del consultor y cómo se aplicó
+
+Pegada por Aleks el 2026-12-21 y vista por la sesión a las 20:18 (`date`). Tal cual:
+
+> Modelo: Opus · Esfuerzo: alto
+>
+> RESPUESTA DEL CONSULTOR A LA REVISIÓN de trabajo/adr-premisa-nasdaq (2026-12-21), aprobada por Aleks al pegarla. La rama NO se cierra todavía: primero se enmienda el pre-registro, antes de que llegue ningún libro. Copia esta respuesta TAL CUAL al final del encargo y en el informe, antes de «## El informe del revisor».
+>
+> ANTES DE NADA: si a esta sesión o a la carpeta de Aleks ha llegado algo del backtest del trader en NAS100 (libro, vídeo o capturas nuevas que no sean de la configuración), PARADA: no lo abras y dilo. Si algo de esta respuesta no cuadra con el repo, PARADA.
+>
+> LECTURA: la de siempre (docs/runbooks/LECTURA.md) y la del encargo. No se levanta ningún veto nuevo.
+>
+> DECISIONES SOBRE LAS PROPUESTAS 1 A 6
+> 1. Costes reales sin historial (H4): aceptada. Sin ningún mes cubierto, o sin vía para leer el historial un mes después de un «gana», la lectura se queda en PROVISIONAL, no se migra y decide Aleks con un ADR. «Cubrir» queda definido ya, con las cifras de F17-HISTORIAL.yaml. (Y7)
+> 2. Condiciones distintas (H8): aceptada para el spread, la comisión y el deslizamiento, porque cambian la medida. Lo que se ve manda sobre lo que se dice, y un lapsus de voz no anula. El riesgo se anota y nunca anula, porque R sale de los precios. (Y6)
+> 3. Tolerancia de la entrada (H1): la tolerancia sigue en 1,5 puntos. Una fila que casa en dirección y hora, y cuya entrada se desvía más de eso pero no más de su propia D, es ENTRADA DESVIADA: cuenta como encontrada y se admite hasta el 10 % de las filas con entrada legible, y una siempre. Más allá de la D es CONTRADICE, que sigue en cero. (Y5)
+> 4. Cambio de temporalidades (H2): manda la operativa del primer mes comprobado, no la del último escrito. Eso protege el primer mes frente a un cambio posterior. No protege los siguientes: por eso junto a toda lectura se listan los meses que no valieron, y si más de uno cae por algo que depende del trader (lista cerrada en Y16), un «gana» pasa a «no concluyente». (Y4 e Y16)
+> 5. Órdenes no llenadas (H3): aceptada. (Y5)
+> 6. Definiciones (H5, H6 y H7):
+>    - Los días van del primero al último que el trader diga que grabó o que tenga fila, lo que abarque más. Un mes a medias no se lee hasta que se termine. (Y8 e Y9)
+>    - Una D igual a 0 sale contada, como las que no llevan stop inicial; si entre las dos pasan del 5 % del mes, no vale. (Y10 e Y11)
+>    - Si el comando para, primero se miran la declaración y la escala. Si es del libro, se pide una sola exportación más, y no puede cambiar nada salvo el error. (Y14)
+>    - APARECE dudosa va a sin comprobar; NO APARECE dudosa cuenta como NO APARECE. (Y5)
+>    - La hora se fija ahora y no en la rama de entrada, por un dato de Aleks del 2026-12-21, 17:27: el trader va a trazar la caja en M3. En M3 no se lee el minuto, y «en otro minuto» anularía meses buenos. (Y5)
+>    - El quinto error entero (Y12 e Y13) y la cabecera (Y15).
+> 7. Una del consultor, que no estaba en la lista: un mes que el trader recorrió para elegir la operativa se salta, como uno ya operado. Lo declara antes de empezar cada mes; en julio, antes de terminarlo. Una declaración tardía no lo salta, pero si reconoce que lo operó o lo recorrió antes, un «gana» que lo incluya pasa a «no concluyente». Sin declaración no se abre el libro. (Y1 a Y3)
+>
+> LO VISTO AL DECIDIRLO: los recuentos de julio de 2026 y de enero de 2024, y los cuatro avisos de enero (VOZ-ENERO-2024.md, «El Δ de la entrada»). De NAS100, lo que ya dice el punto 9 de la «Decision» y la caja en M3. Los porcentajes, los márgenes y los topes nuevos son propuestas del consultor, no medidas. Va al informe tal cual.
+>
+> E1 · docs/plan/PREMISA-NASDAQ.yaml. 16 sustituciones literales; cada texto viejo aparece una sola vez. Aplicadas todas sobre el yaml de 731a3ddf, al consultor le da este sha256: 31929d85be36318e0ec0a9c793a1538dfafb12cc1db5e677b0995a9f63b8b331. Compruébalo. Si te da otro, PARADA y dime en qué difiere.
+>
+> Y1 · SUSTITUYE
+>   condicion: ninguno operado antes por el trader en NAS100, declarado por él por escrito antes de que se abra el libro
+> POR
+>   condicion: ninguno operado antes por el trader en NAS100, ni recorrido en el replay, entero o en parte, para elegir la operativa o las temporalidades; la orden de prueba rechazada del 2026-12-21 no cuenta
+>   la_declara: el trader, por escrito, antes de empezar cada mes; en julio, que ya está en marcha, en respuesta a la pregunta de Aleks y antes de terminar el mes y de entregar nada
+>   declaracion_tardia: la que llega con el mes ya empezado (en julio, ya terminado) no lo salta; el mes se mide y se dice, y si reconoce que lo operó o lo recorrió antes, una lectura gana que lo incluya pasa a no_concluyente
+>   sin_declaracion: en un sentido o en otro, no se abre el libro
+>
+> Y2 · SUSTITUYE
+>   relaja: ADR-0100 §2, que pedía esa declaración antes de empezar; julio ya está en marcha
+> POR
+>   relaja: ADR-0100 §2, que pedía esa declaración antes de empezar, y solo para julio
+>
+> Y3 · SUSTITUYE
+>   ya_operado_en_nas100: se salta y entra el siguiente de la lista
+> POR
+>   ya_operado_o_recorrido_en_nas100: se salta y entra el siguiente de la lista
+>
+> Y4 · SUSTITUYE
+>   cambia_entre_un_mes_y_otro: lo dice en un escrito nuevo; cuentan juntos solo los meses hechos con la operativa del último escrito, y los demás se tratan como no válidos y se reponen
+> POR
+>   cambia_entre_un_mes_y_otro: manda la operativa del primer mes comprobado; un mes hecho con otras temporalidades es no válida en esta medida y se repone; medir la operativa nueva pide otra medida con su ADR, que nombra los meses de esta y su lectura, si la hay
+>
+> Y5 · SUSTITUYE
+>   estados: los de VOZ-ENERO-2024.md (su §3.0), con la tolerancia de aquí en lugar de la de 3 puntos en todos ellos
+>   tolerancia_entrada_puntos_del_indice: "1.5"
+>   contradice: aparece con otra dirección, en otro minuto o con la entrada a más de tolerancia_entrada_puntos_del_indice
+>   encontradas: COINCIDE y APARECE, con o sin entrada legible, también las débiles, que además se cuentan aparte
+>   comprobado_si_se_cumplen_las_cinco:
+>     sin_fila: ninguna operación nombrada por la voz o vista llenada en el vídeo queda sin fila
+>     contradice: ninguna fila en CONTRADICE
+> POR
+>   estados: los de VOZ-ENERO-2024.md (su §3.0), con la tolerancia de aquí en lugar de la de 3 puntos y margen_de_hora en lugar del mismo minuto y de «la hora a ojo»; CONTRADICE es la de aquí
+>   una_a_una: cada operación del vídeo casa con una sola fila, la más cercana en hora de su día y su dirección, y cada fila con una sola operación
+>   tolerancia_entrada_puntos_del_indice: "1.5"
+>   margen_de_hora:
+>     se_lee: en el gráfico donde traza la caja, nunca en el de la liquidez ni en el del sesgo; de la vela de la entrada a la vela que contiene dateStart
+>     con_la_hora_exacta: un minuto, si la da un aviso o el reloj de la plataforma o la dice la voz
+>     en_el_eje_contando_velas: una vela, si las velas se distinguen y se cuentan desde la marca más cercana
+>     en_el_eje_sin_contar_velas: la distancia entre dos marcas, si es de 15 minutos o menos; si es mayor, la hora no se lee y la fila queda sin comprobar
+>   contradice: aparece con otra dirección, a más de margen_de_hora, o con la entrada legible más allá de entrada_desviada
+>   entrada_desviada: la dirección y la hora casan y la entrada legible está a más de tolerancia_entrada_puntos_del_indice, pero a no más de la D de esa fila; no es CONTRADICE, cuenta como encontrada y se cuenta además aparte; una fila sin stop inicial o con D igual a 0 que pase de la tolerancia queda sin comprobar
+>   encontradas: COINCIDE, APARECE, con o sin entrada legible, y ENTRADA DESVIADA, también las débiles, que además se cuentan aparte
+>   dudosas: una APARECE dudosa va a sin comprobar; una NO APARECE dudosa cuenta como NO APARECE
+>   comprobado_si_se_cumplen_las_seis:
+>     sin_fila: ninguna operación que la voz dé por llenada o que se vea llenada en el vídeo queda sin fila; una orden cancelada, rechazada o no llenada no es una operación y se cuenta aparte
+>     contradice: ninguna fila en CONTRADICE
+>     entrada_desviada: {maximo_pct_de_las_filas_con_entrada_legible: 10, se_admite_siempre: una sola aunque pase de ese porcentaje}
+>
+> Y6 · SUSTITUYE
+>     condiciones: el spread, la comisión y el riesgo se ven o se dicen al menos una vez en el mes
+> POR
+>     condiciones: el spread y la comisión de la sesión se ven o se dicen al menos una vez en el mes, en el vídeo, en la voz o en la captura de su configuración, y son los de condiciones, también el deslizamiento si se ve; lo que se ve manda sobre lo que se dice, y una mención suelta o sin unidad se anota y no anula; el riesgo se anota, y ni otro riesgo ni que falte anulan, porque R sale de los precios
+>
+> Y7 · SUSTITUYE
+>   mientras_no_este_leido: una lectura gana es «gana, PROVISIONAL»
+> POR
+>   mientras_no_este_leido: una lectura gana es «gana, PROVISIONAL»
+>   cubrir: que el mes cumpla cubre_si a_minutos_con_tick y b_huecos de docs/plan/F17-HISTORIAL.yaml, con sus cifras, sobre los minutos del horario declarado en operativa, en los días de remuestreo.dia_de_mercado y solo en los minutos en que Dukascopy tenga vela
+>   sin_ningun_mes_cubierto: ni de los medidos ni de otros, o sin vía para leer el historial un mes después de una lectura gana; se queda en «gana, PROVISIONAL», no se migra y Aleks decide con un ADR
+>
+> Y8 · SUSTITUYE
+>   por: días de mercado, con o sin operaciones, del primer al último día que el trader diga que grabó
+> POR
+>   por: días de mercado, con o sin operaciones, del primer al último día del mes que el trader diga que grabó o que tenga fila en el libro, lo que abarque más
+>   mes_sin_terminar: si el trader no llega al último día de mercado del mes, no se lee nada de él hasta que lo termine; si no lo termina, es no válida
+>
+> Y9 · SUSTITUYE
+> como: "los días de mercado son los de remuestreo; una fila fuera de ellos para el comando"}
+> POR
+> como: "los días de mercado son los de remuestreo; queda una fila en fin de semana, en un día sin velas o de otro mes"}
+>
+> Y10 · SUSTITUYE
+>   d_igual_a_0: error
+> POR
+>   d_igual_a_0: fuera y contada
+>   fuera_maximo: si entre las de sin stop inicial y las de D igual a 0 pasan del 5 % de las filas del mes, el mes es no válida
+>
+> Y11 · SUSTITUYE
+>     - {error: "una D igual a 0", aplica: "sí", como: tal cual}
+> POR
+>     - {error: "una D igual a 0", aplica: "no", como: "sale contada, como dice medidas.d_igual_a_0"}
+>
+> Y12 · SUSTITUYE
+>     - {error: "una dirección, una entrada, un stop inicial, una salida o un resultado en USD ilegibles", aplica
+> POR
+>     - {error: "una dirección, una entrada, un stop inicial, una salida o un resultado en USD ilegibles, o una D que no da un número entero de puntos", aplica
+>
+> Y13 · SUSTITUYE
+> como: "la unidad es la de unidades.calculo, y también un dateEnd ilegible"}
+> POR
+> como: "la D, en un número entero de las unidades de unidades.calculo; y también un dateEnd ilegible"}
+>
+> Y14 · SUSTITUYE
+>   no_hereda: [unidades, regla_1_de_enero, con_la_excepcion, rotulo]
+> POR
+>   si_el_comando_para:
+>     primero: se comprueban la declaración y la escala de los precios; lo que esté mal en ellas o en el código se corrige a la vista y se vuelve a lanzar, porque el comando no ha impreso ninguna cifra
+>     si_sigue_es_del_libro: se pide una sola vez otra exportación completa de la misma sesión; si cambia algo más que lo que daba el error, o si el error sigue, el mes es no válida; con la nueva se repite cuando_vale
+>   no_hereda: [unidades, regla_1_de_enero, con_la_excepcion, rotulo]
+>
+> Y15 · SUSTITUYE
+> # proyecto (ADR-0102, punto 5). Reglas propuestas por el consultor el 2026-12-12 y el 2026-12-21 y
+> # aprobadas por Aleks al ordenar la rama trabajo/adr-premisa-nasdaq. Lo ya pre-registrado no se
+> POR
+> # proyecto (ADR-0102, punto 5). Reglas propuestas por el consultor y aprobadas por Aleks al ordenar
+> # la rama trabajo/adr-premisa-nasdaq y al pegar la respuesta del consultor a la revisión, que lo
+> # enmienda antes de que llegue ningún libro (la versión anterior es la de 731a3ddf). Lo ya pre-registrado no se
+>
+> Y16 · SUSTITUYE
+>   un_mes_solo: nunca se da una cifra de un mes solo
+> POR
+>   un_mes_solo: nunca se da una cifra de un mes solo
+>   meses_que_no_valieron: junto a toda lectura se listan, con su causa y los días que llevaban operados; si más de uno cayó por algo que depende del trader (solo estas causas, cambiar de temporalidades, no terminar el mes, un libro que cambia al volver a exportarlo, sesiones sin grabar o sin voz, y otro spread, comisión o deslizamiento), una lectura gana pasa a no_concluyente
+>
+> E2 · tests/unit/test_premisa_nasdaq.py, en el mismo commit:
+> - El SHA256 nuevo.
+> - CINCO pasa a SEIS, con la clave comprobado_si_se_cumplen_las_seis y sus seis condiciones. Comprueba el 10 de entrada_desviada.
+> - El docstring, que habla de cinco condiciones y de cinco mutaciones.
+> - El quinto error se compara entero y no con startswith.
+> - HEREDA gana si_el_comando_para.
+> - a_minutos_con_tick y b_huecos existen en cubre_si de F17-HISTORIAL.yaml.
+> - Tres casos nuevos en test_una_regla_cambiada_rompe: el 10 de entrada_desviada a 20; «la operativa del primer mes comprobado» a «la operativa del último escrito»; y «en_el_eje_contando_velas: una vela» a «dos velas». Para los dos últimos, problemas() tiene que comprobar esas reglas. Vistos en rojo antes de entrar.
+> - Si añades alguna función de test, su recuento en PROJECT_STATE.md va en ese mismo commit.
+>
+> E3 · ADR-0102, en el mismo commit. La «Decision» no se toca. Detrás del punto 11 entra este recuadro, literal:
+> > **RECUADRO (2026-12-21, antes de que llegue ningún libro; la «Decision» no se toca). Decisión de Aleks, a propuesta del consultor.** PREMISA-NASDAQ.yaml se enmienda tras la revisión de la rama; su sha256 lo fija su test. (1) Punto 5, «Cuándo vale»: la hora se compara con un margen, porque el trader traza la caja en M3, y una entrada que se desvía se admite hasta un máximo; siguen sin admitir ningún fallo la dirección, la hora fuera de margen, las operaciones llenadas sin fila y un spread, una comisión o un deslizamiento distintos de los fijados. (2) Punto 5, los meses: uno que el trader recorrió para elegir su operativa se salta, como uno ya operado; si cambia de temporalidades entre meses, manda la operativa del primero comprobado; un mes a medias no se lee; los meses que no valieron se listan junto a toda lectura; y un «gana» pasa a «no concluyente» si más de uno cayó por algo que depende del trader, o si incluye un mes que el trader reconoce tarde haber operado o recorrido antes. (3) Punto 6: sin ningún mes de US100.cash cubierto, o sin vía para leerlo, la lectura se queda en «gana, PROVISIONAL», no se migra y Aleks decide con un ADR. (4) Punto 8: «un stop más ancho lo reduce», sobre R17, no tiene fuente y no se usa. (5) Punto 9: a lo visto se añaden los totales de los libros del trader vistos el 2026-11-24, las demás cifras de FTMO de F17-CORRIDA-HISTORIAL.md §F6 y que el trader trazará la caja en M3, dato que el consultor tenía desde las 17:27 y no puso en el encargo; y la cifra de operaciones del audio es de la transcripción automática, sin comprobar.
+>
+> E4 · El informe. Una sección «Respuesta del consultor y cómo se aplicó», punto por punto, y las propuestas 1 a 6 marcadas como decididas sin reescribirlas. El dato de la caja en M3, en «Los datos de Aleks». El «## Estado», al día.
+>
+> LO DEMÁS
+> - La desviación 6 (no parar en H4) queda aceptada, porque el pre-registro valía por su hora. La próxima vez, empuja y para.
+> - Las propuestas 7 a 39 no se aplican ahora: las contesto en la orden de cierre.
+>
+> COMMITS Y ENTREGA
+> 1. Un commit sellado con E1, E2, E3 y la copia de esta respuesta en el encargo. Si pasa la medianoche, antes va la fila de HOLDOUT del día nuevo.
+> 2. Empújalo a fix/adr-premisa-nasdaq en cuanto esté y apunta su sha y su hora: es la hora del pre-registro enmendado. No esperes a la CI para empujar.
+> 3. El revisor, una pasada corta sobre ese diff. Que mire sobre todo dos cosas: que el yaml sea el de las 16 sustituciones y nada más, y que ningún caso quede sin salida con las reglas nuevas.
+> 4. El commit del informe, su push y la CI de fix/ ACEPTADA.
+> 5. El mensaje final: sha y hora del pre-registro enmendado, el sha256 del yaml, el run de la CI, los hallazgos del revisor y si ha llegado algo del trader.
+>
+> Rama lista para revisión, NO cerrada.
+
+### Punto por punto
+
+| Punto | Estado | Cómo quedó |
+|---|---|---|
+| Antes de nada: si ha llegado algo del trader | Comprobado, a las 20:18 | No. Mirados solo nombres y fechas de las carpetas del trader en el corpus, del Escritorio, de Descargas y de la raíz de D:. La única carpeta nueva, `nasdaq` en el Escritorio, trae el guion del consultor de A7, su salida y velas; no se abrió |
+| 1, H4 | Hecho | Y7 |
+| 2, H8 | Hecho | Y6 |
+| 3, H1 | Hecho | Y5 |
+| 4, H2 | Hecho | Y4 e Y16 |
+| 5, H3 | Hecho | Y5 |
+| 6, H5, H6 y H7 | Hecho | Y5, Y8 a Y15 |
+| 7, el mes recorrido | Hecho | Y1 a Y3 |
+| E1 | Hecho | un guion saca las 16 sustituciones del mensaje y las aplica; cada texto viejo aparece una vez, y el sha256 es el que da el consultor, `31929d85be36318e0ec0a9c793a1538dfafb12cc1db5e677b0995a9f63b8b331` |
+| E2 | Hecho | todos sus puntos. Ninguna función nueva: siguen siendo siete, con catorce casos, y `PROJECT_STATE.md` no cambia |
+| E3 | Hecho | el recuadro, literal, detrás del punto 11; la «Decision» no se toca |
+| E4 | Hecho | esta sección, el dato de la caja en M3 (§2), las propuestas 1 a 6 marcadas y el Estado |
+| Las propuestas 7 a 39 | Sin aplicar | las contesta la orden de cierre |
+| Commits y entrega | Hecho | 3dd0ff3a, 2026-12-21T20:43:09-05:00; make check, 4292 passed, 6 xfailed, SELLO sobre el árbol 169cc0ad, pico 582 MiB |
+
+Los tests, en rojo antes de entrar. Los tres casos nuevos, con las tres comprobaciones quitadas de
+`problemas()` en una copia fuera del repositorio: 3 failed, 11 passed, cada uno porque la regla cambiada
+no se nombraba. Y el test nuevo contra el yaml de 731a3ddf: doce de los catorce casos en rojo; los dos en
+verde son los que no miran ninguna regla cambiada (los saltos LF, y que el yaml y el ADR no se separen).
+
+Una desviación: el revisor se lanzó sobre la enmienda ya estadiada, a la vez que su `make check`, y no
+después del push. El árbol es el mismo que se commiteó.
+
+### El informe del revisor sobre la enmienda
+
+Una pasada corta, con la LECTURA del encargo entera. Tal cual:
+
+> ## Informe del revisor · trabajo/adr-premisa-nasdaq · 2026-12-21 (pasada corta: la enmienda estadiada sobre 062eabe6; de 20:22 a 20:24 en `date`, más la redacción)
+>
+> **Recuento: 0 bloquea, 5 importa, 4 menor.** E1, E2 y E3 están aplicadas. Los nueve hallazgos son de las reglas que dicta la orden, no de cómo se aplicaron. Corregirlos cambia el yaml y su sha256, así que son del consultor. Las líneas son de `C:\Users\USER\Desktop\Bot v3\docs\plan\PREMISA-NASDAQ.yaml`, salvo que se diga otra cosa.
+>
+> ### Casos sin salida escrita
+>
+> | # | Gravedad | Hallazgo | Evidencia |
+> |---|---|---|---|
+> | r1 | importa | **Una operación llenada que no se puede situar, por hora o por dirección.** La línea 71 deja «la fila» sin comprobar. Pero la operación del vídeo casa «con la más cercana en hora de su día y su dirección» (línea 65), y sin hora o sin dirección no casa con ninguna. No está escrito si eso es «queda sin fila» (línea 77, que anula el mes) o si se cuenta aparte. Ya pasó: en enero la voz nombró una «reentrada» que «la voz no sitúa en una hora». Entonces fue a una lista aparte. | Líneas 65, 71 y 77; `docs/validation/VOZ-ENERO-2024.md`:290 y §3.2, «Operaciones que el trader nombra en voz y no se ven» |
+> | r2 | importa | **La exportación nueva cura el error y aparece otro.** El comando se para en un error, y los errores van «en su orden», así que uno puede tapar a otro. La línea 186 solo prevé dos fallos: que cambie algo más, o que «el error» siga. Un segundo error distinto, que ya estaba en el primer libro, no es ninguno de los dos, y la única petición ya está gastada. Bastaría decir «si el comando vuelve a parar por el libro, no válida». Tampoco se dice qué pasa si el trader no puede volver a exportar. | Líneas 173, 176 y 184-186; `MEDIDA-COSTES-2024.yaml`, `en_un_error` |
+> | r3 | importa | **Tres esperas sin plazo:** el mes a medias («hasta que lo termine; si no lo termina, es no válida», sin decir cuándo se da por no terminado), el libro sin declaración y el libro sin el escrito de la operativa. Mientras duran, el mes no es «no válida» ni se salta. El siguiente no puede entrar «para reponer un mes que no vale», y la lista no se agota. La única salida es el 2027-01-31 del punto 6 de ADR-0102, que solo obliga a decidir. La primera espera pesa más, porque el trader ya conoce su resultado cuando deja el mes a medias. | Líneas 24, 28, 53, 125 y 156; ADR-0102:28 |
+>
+> ### Reglas con salida, pero discutibles
+>
+> | # | Gravedad | Hallazgo | Evidencia |
+> |---|---|---|---|
+> | r4 | importa | **El margen de hora y el emparejamiento pueden anular un mes bueno.** (a) «Un minuto, si (…) la dice la voz»: si el trader redondea («a las diez y media») y la fila es de las 10:33, sale CONTRADICE, que está en cero. Solo el nombre de la clave dice «exacta». (b) No hay orden entre las tres formas de leer la hora cuando dos dan resultados distintos. (c) Con dos operaciones cercanas de la misma dirección no hay regla de empate ni de reparto. Con el margen de hasta 15 minutos, las dos caben en las dos filas. Un cruce puede llevar la entrada más allá de la D y dar CONTRADICE, aunque el otro reparto case. | Líneas 65, 69-73 y 78 |
+> | r5 | importa | **«Cubrir» deja fuera el control del spread constante.** Y7 toma solo a y b. En `F17-HISTORIAL.yaml` un mes CUBRE con a, b, c, d1 y d2, y d1 mira que el spread varíe dentro de cada hora. Un historial con ticks generados y spread fijo cumpliría a y b. Su mediana quitaría el PROVISIONAL, y esa mediana es justo el dato que se usa. No es un choque de cifras. Si es a propósito, conviene decirlo. Además, el exportador y el lector de F17 se niegan a cualquier mes que no sea de construcción, así que la «vía» para 2024 no existe todavía. | Líneas 113 y 117; `F17-HISTORIAL.yaml`, `meses`, `d1_spread_variable` y `veredicto` |
+> | r6 | menor | **«Dudosa» solo está definida para APARECE y NO APARECE.** Una CONTRADICE dudosa, leída a la letra, anula el mes. Una caja que no se sabe si se llenó no es «llenada» ni «no llenada». A la letra no incumple `sin_fila`. | Líneas 75, 77 y 78 |
+> | r7 | menor | **Una D muy pequeña se trata peor que una D igual a 0.** Con D por debajo de 1,5 puntos, el tramo de ENTRADA DESVIADA queda vacío: una desviación de 2 puntos es CONTRADICE y anula el mes. Con D igual a 0, la misma desviación deja la fila sin comprobar. | Líneas 72-73 |
+> | r8 | menor | **«El primer mes comprobado»** no dice si es el primero de la lista o el primero en comprobarse. Importa si dos meses con operativas distintas se comprueban en la misma rama, o si abril se comprueba antes que julio. | Líneas 22 y 56 |
+> | r9 | menor | **La lista cerrada de causas del trader tiene bordes.** No entran el mes que cae por `fuera_maximo` (stops sin poner), ni el que cae porque el spread o la comisión no se ven ni se dicen («otro spread» no es «sin ver»). Tampoco se dice si un mes saltado por ya operado se lista entre los que «no valieron». | Líneas 30, 82, 101 y 133 |
+>
+> ### Los casos recorridos que sí tienen salida
+>
+> - **Filas**
+>   - Sin stop o con D igual a 0: fuera y contadas; si pasan del 5 %, el mes es no válida.
+>   - Dato ilegible en el libro: error, nueva exportación y, si sigue, no válida.
+>   - Entrada ilegible en el vídeo: APARECE, cuenta como encontrada.
+>   - Entrada desviada: se admite hasta el 10 %, y una siempre; más allá de la D, CONTRADICE.
+>   - Fuera de margen de hora: CONTRADICE. Hora ilegible de una fila: sin comprobar.
+>   - Otra dirección: acabe en CONTRADICE o en «sin fila», el mes es no válida.
+> - **Meses**
+>   - Ya operado o recorrido, y declarado a tiempo: se salta. Declarado tarde: se mide, y un «gana» pasa a no concluyente.
+>   - Otras temporalidades u otros costes: no válida y se repone. Si caen todos menos uno, la lista se agota y la lectura es «insuficiente».
+> - **Lectura**
+>   - `antes_de_leer`, `insuficiente` y las otras tres cubren todas las combinaciones de N, meses comprobados y lista agotada, sin solaparse.
+>   - Todo lo que rebaja un «gana» lleva a «no concluyente», así que el orden no cambia el resultado.
+> - **Historial de US100.cash**
+>   - Mes cubierto: su mediana. Mes sin cubrir con otro cubierto: la mayor de las medianas.
+>   - Ninguno cubierto, o sin vía al mes de un «gana»: PROVISIONAL, no se migra y decide Aleks.
+>
+> ### Comprobado sin hallazgos
+>
+> - **E1.** Apliqué las 16 sustituciones de la orden, leídas de la copia del encargo, sobre el yaml de 731a3ddf. Cada texto viejo aparece una sola vez. El resultado es idéntico byte a byte al estadiado, y su sha256 es `31929d85be36318e0ec0a9c793a1538dfafb12cc1db5e677b0995a9f63b8b331`, el del consultor.
+> - **E2, por lectura del código, sin ejecutar pytest.** Están todos sus puntos:
+>   - el SHA256 nuevo, las seis condiciones con su clave y el 10 de `entrada_desviada`;
+>   - el docstring (seis condiciones, ocho mutaciones), el quinto error entero y `si_el_comando_para` en HEREDA;
+>   - `a_minutos_con_tick` y `b_huecos`, que existen en `cubre_si`;
+>   - los tres casos nuevos, con sus comprobaciones en `problemas()`.
+>   - Hay 7 funciones de test, las mismas que en 062eabe6, así que el recuento de `PROJECT_STATE.md` no cambia por esto.
+> - **E3.** El recuadro es idéntico, línea entera, al de la orden y va detrás del punto 11. El diff del ADR son 2 líneas añadidas y ninguna quitada: la «Decision» no se toca.
+> - **Choques.** No veo contradicción del yaml con la «Decision» ni con el recuadro. Con `MEDIDA-COSTES-2024.yaml`, lo que cambia (la D igual a 0 y los días de mercado) está dicho en el yaml.
+> - **La copia en el encargo.** Solo añade líneas (175), sin cortes ni cambios a la vista.
+> - **Alcance.** Los cuatro ficheros están en `rutas_permitidas`, no hay nada sin estadiar y `git diff --cached --check` sale limpio.
+>
+> ### Lo que no pude comprobar
+>
+> - La copia de la respuesta contra el mensaje original entero: el que me llegó como contexto trae un tramo recortado en medio. Lo que se ve de él coincide, y el sha256 respalda las 16 sustituciones.
+> - Que los tres casos nuevos se vieran en rojo antes de entrar, y que `make check` acabe en verde: seguía corriendo. El informe de la rama tiene que decirlo (E4).
+>
+> ### Negativas de la guardia (dos, entre las 20:22 y poco antes; no apunté la hora exacta de cada una)
+>
+> 1. Python en línea que lanzaba `git show` con un argumento construido al ejecutarse. La guardia pidió rutas literales. Lo repetí con las rutas literales y pasó.
+> 2. `date` detrás de `ls` y `grep` en el mismo comando, un descuido mío. Lancé `date` en su propia llamada, como pide la guardia.
+>
+> No escribí nada ni abrí ningún fichero vetado. No necesité ADR-0099 §7, ADR-0098 ni la fila de HOLDOUT.
+
+## Lo que necesito que decidas
+
+El yaml no se ha tocado por estos hallazgos: son reglas del consultor, y cada cambio mueve su sha256.
+Las propuestas son de la sesión y ninguna cifra suya es una medida.
+
+**Tres casos sin salida escrita (importa):**
+
+1. r1, una operación llenada que el vídeo o la voz no dejan situar por hora o por dirección. ¿Es «sin
+   fila» y anula el mes, o se cuenta aparte? Propuesta: se cuenta aparte y no anula, como en enero.
+2. r2, la exportación nueva quita el error y el comando para en otro, o el trader no puede volver a
+   exportar. Propuesta: en los dos casos, el mes es «no válida».
+3. r3, tres esperas sin plazo: el mes a medias, la declaración y el escrito de la operativa. Mientras
+   duran, no entra el mes siguiente. Propuesta: un plazo desde que Aleks lo pide, y pasado ese plazo el
+   mes es «no válida» y se repone. El plazo lo ponéis Aleks y tú.
+
+**Dos reglas que pueden salir caras (importa):**
+
+4. r4, la hora: una hora dicha en voz y redondeada tiene un minuto de margen y puede dar CONTRADICE; no
+   hay orden entre las formas de leerla, ni reparto entre dos operaciones cercanas. Propuesta: manda el
+   aviso o el reloj, luego contar velas, y la voz solo si dice el minuto; y el reparto es el que deja
+   menos distancia total en hora, decidido antes de mirar la entrada.
+5. r5, «cubrir» pide a y b de F17-HISTORIAL.yaml y no d1, que es el que mira que el spread varíe. Un
+   historial con el spread fijo quitaría el PROVISIONAL. Propuesta: añadir d1. Y falta la vía: el
+   exportador y el lector de F17 se niegan a los meses de 2024.
+
+**Cuatro menores:**
+
+6. r6, una CONTRADICE dudosa anula el mes. Propuesta: a sin comprobar, contada aparte.
+7. r7, con una D menor que la tolerancia, una desviación pequeña es CONTRADICE, y con D igual a 0 no.
+   Propuesta: la misma salida para las dos, sin comprobar.
+8. r8, «el primer mes comprobado»: ¿el primero de la lista o el primero en comprobarse? Propuesta: el
+   primero de la lista.
+9. r9, la lista de causas del trader no nombra los stops sin poner, las condiciones que no se ven ni el
+   mes saltado. Propuesta: decir si entran.
 
 ## El informe del revisor
 
@@ -664,9 +988,10 @@ redacción y no tocan ni el ADR ni el yaml.
 
 ## Estado
 
-TERMINADA. D1 a D4 y el A8, hechos y empujados en 731a3ddf (2026-12-21T18:50:25-05:00); el revisor, dos
-pasadas: 0 bloquea, 6 importa y 6 menor, arreglados o declarados. La CI de `fix/` del último commit va en
-el mensaje final, porque este informe va dentro de él. Pide decisión del consultor antes de que nadie
-abra el libro: las propuestas 1 a 6 de «Para la orden de cierre».
+TERMINADA, con el pre-registro enmendado en 3dd0ff3a (2026-12-21T20:43:09-05:00) antes de que llegue ningún
+libro. La primera versión, 731a3ddf (2026-12-21T18:50:25-05:00), ya no es la que vale. El revisor: dos
+pasadas sobre la primera entrega (0 bloquea, 6 importa, 6 menor) y una sobre la enmienda (0 bloquea,
+5 importa, 4 menor), que van al consultor en «Lo que necesito que decidas», antes de que nadie abra el
+libro. La CI de `fix/` del último commit va en el mensaje final, porque este informe va dentro de él.
 
 Rama lista para revisión, NO cerrada.
