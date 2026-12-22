@@ -32,8 +32,8 @@ La base cuadra con la del encargo en todo.
 | Fase | Estado |
 |---|---|
 | W1 · leer y matriz de casos | hecha (8 agentes, solo lectura, antes de abrir la rama) |
-| Apertura de la rama y fase 0 | hecha (este commit) |
-| W2 · diseñar | pendiente |
+| Apertura de la rama y fase 0 | hecha (dabc600e) |
+| W2 · diseñar | hecha (7 agentes: tres diseños, un juez, dos críticos y un cierre) |
 | W3 · escribir y W4 · enfrentar | pendiente |
 | W5 · atacar | pendiente |
 | W6 · contrastar | pendiente |
@@ -122,6 +122,54 @@ herencias), uno que escribió la matriz, dos críticos que no se vieron entre s�
 Los críticos encontraron 36 huecos; ninguno cayó entero, y de catorce se rechazó una parte.
 La matriz tiene 193 filas y 25 dudas.
 
+## W2 · Diseñar
+
+Siete agentes, ninguno con error: tres diseños que no se vieron entre sí, un juez que los puntuó
+contra la matriz, dos críticos (uno, contra el yaml; otro, poniéndose en el lugar de los tres
+autores de W3) y uno que cerró. Los críticos trajeron 19 hallazgos: uno no era un fallo, dos pares
+estaban repetidos y de cuatro no se adoptó todo lo que pedían.
+
+| Diseño | Nota | Qué se hizo con él |
+|---|---|---|
+| el que mejor se prueba | 8,5 | **elegido**: los libros se leen en los bordes y el cálculo es una función sin disco, que se compara con el oráculo línea a línea |
+| el más simple | 7,5 | descartado: guarda la declaración sin tipos y deja pocas piezas que probar. De él entran cinco ideas (anexo, «Los otros diseños») |
+| el que más se parece al guion anterior | 7 | descartado: las declaraciones del trader van en una lista aparte y mezcla textos con tildes y sin ellas. De él entran cuatro |
+
+El elegido, entero, en «Anexo · El diseño», con la forma exacta de la declaración, un ejemplo
+completo y otro mínimo, los dos inventados. Lo que hay que saber de él:
+
+- El guion no importa `scripts/medir_premisa_costes.py`: repite unas veinte líneas. Las mutaciones
+  de W5 cargan una sola copia, y casi nada servía tal cual, porque aquí todo va en fracciones.
+- La cuenta va en puntos del índice con fracciones exactas, y no en unidades mínimas como dice
+  `unidades.calculo` (PN:92): la R es un cociente y sale la misma. Las unidades mínimas se usan
+  donde importan, al leer: la D tiene que ser un número entero de ellas.
+- El percentil sale de `remuestreo_por_dias`, como manda el criterio, pero con los R multiplicados
+  por un múltiplo común para que sean enteros: así un percentil que es 0 da 0 y no 0,000…1.
+- La lista de frases que D1 manda leer con un patrón estaba corta: son diez (§0.2 del diseño).
+
+Antes de escribir nada, la sesión midió con libros inventados, fuera del repo, qué hace el lector
+con los casos raros, sin abrir `libro.py`:
+
+| Libro | Qué da |
+|---|---|
+| solo la cabecera, 0 filas | `[]`, sin error |
+| una fila con `dateStart` vacía | la salta sin avisar |
+| `dateStart` con solo espacios, o con otro formato | `LibroError`, sin el valor ni la fila |
+| `2024/7/1 9:00:00`, sin ceros | la acepta |
+| ` buy ` o ` 20010.0 ` con espacios | los devuelve tal cual, sin recortar |
+| un número escrito como número (`<v>20000.5</v>`) | `"20000.5"`, texto |
+| una cabecera con un espacio de más (`dateEnd `) | `LibroError`, falta la columna |
+| dos columnas con la MISMA cabecera | gana la última, sin avisar |
+| una fila de otro mes | la descarta sin avisar |
+| las 22:30 UTC del 31 de julio, en un libro en UTC | la descarta: en Madrid es agosto |
+| la hora repetida del 2024-10-27 (02:30, Madrid) | la primera de las dos (00:30 UTC), sin avisar |
+| la hora que no existe del 2024-03-31 (02:30, Madrid) | 01:30 UTC, sin avisar |
+| dos filas idénticas | devuelve las dos |
+
+Dos de esas filas pesan: el lector salta sin avisar una fila de otro mes o con la fecha vacía,
+y por eso la declaración da el número de TODAS las filas de la pestaña; y no recorta los
+espacios de las celdas, así que lo hace el guion.
+
 ## Negativas de la guardia
 
 | Hora | Quién | Comando | Lo que dijo | Lo que se hizo |
@@ -133,6 +181,8 @@ La matriz tiene 193 filas y 25 dudas.
 | 01:16 | la sesión | `grep -c …` seguido, en el mismo comando, de `python …/montar.py` (el guion que monta este informe en la carpeta de trabajo) | delante de una ejecución solo va preparación | cada uno en su llamada, como dice CLAUDE.md. Fue un descuido |
 | 01:17 | la sesión | `sed -i -e ':a' -e '/^$/N'` sobre un borrador de la carpeta de trabajo | un programa de `sed` fuera de lo admitido | se renunció: no hacía falta |
 | 01:17 | la sesión | `git add` de los seis ficheros de la apertura y, al final, `grep -c` con `$'\r'` para buscar CR | un argumento que se construye al ejecutarse | `git add` en su llamada, y los finales de línea con `git ls-files --eol` |
+| 01:43 | W2, el diseño parecido | dos lecturas y, al final, `date` | delante de una ejecución solo va preparación | `date`, en su llamada; a las lecturas se renunció |
+| 01:45 | W2, el diseño simple | `ls -la …; date` | lo mismo | lo mismo |
 
 ## Lo que no pude medir
 
@@ -155,6 +205,7 @@ Lo que ninguna clave del yaml ni D1 a D9 resuelve. Las siglas, en el anexo.
 - **DU9 · `dateEnd` en la hora repetida o inexistente del cambio de hora.** Solo con una operación abierta semanas o meses. **El comando**: 2, «dateEnd ilegible». **Propuesta**: dejarlo así.
 - **DU10 · La base de la pérdida diaria no es `saldo_corte_diario`.** Hoy lo es (PA:1965). **El comando**: 2, porque PN:147 solo describe esa. **Propuesta**: dejarlo así.
 - **DU11 · El «capital inicial» no tiene clave.** **El comando**: `condiciones.cuenta_usd` (PN:38), y 2 si no es igual al `saldo_inicial_cuenta` del perfil (PF:60). **Propuesta**: confirmarlo.
+- **DU26 · Un percentil puede ser la media de R de un solo día (D9).** Con tres días con operaciones o menos entre todos los meses, el percentil 5 impreso es justo el peor día. Pide cien operaciones en tres días. **El comando** lo imprime: ninguna clave pone un mínimo de días y no se lo inventa. **Propuesta**: que el consultor fije un mínimo de días con operaciones, o que lo acepte como caso imposible.
 
 Las que el comando NO puede ver, y por eso no puede negarse:
 
@@ -175,6 +226,8 @@ Las que el comando NO puede ver, y por eso no puede negarse:
 - **DU23 · Los textos libres de la declaración.** Imprimirlos podría sacar una fecha, un precio o un R (D9). Propuesta: no se imprimen; solo la causa, y la clave donde está el texto.
 - **DU24 · Qué se dice cuando falla un límite.** Propuesta: la letra y la forma, sin mes ni día.
 - **DU25 · Qué citas hacen falta sin ningún mes comprobado.** Propuesta: la de cada saltado, y ninguna más; no se abre ningún libro.
+- **DU27 · Que el comando no corte también dice algo.** PN:159 manda mirar «lo que abarque más»: si lo grabado acaba antes del último día de mercado y el comando sigue, se sabe que hay una fila ese día. Propuesta: aceptarlo, y que la rama de entrada escriba en `grabado` lo que dijo el trader, sin ajustarlo después.
+- **DU28 · Qué rebajas se listan si solo una de las dos formas da gana.** La lectura ya es no_concluyente. Propuesta: las que no son de la cuenta (meses caídos, mes ya visto, caso no previsto), por el «todas a la vista» de D5.
 
 ### C. Estaban como dudas y las resuelve una clave
 
@@ -488,6 +541,826 @@ e) `lectura_de_4` de G no conoce «insuficiente» (G:531-541): su orden se le pa
 | Límites de cuenta (PN:141-155) | M145 | M171 | M162 | M158, M170 | M154, M155 | M189 |
 | Caso no previsto (PN:137) | M34 | M127 | — | M83 | M128 | M127 |
 | Apalancamiento (PN:167) | M34 | — | — | M178 | — | — |
+
+## Anexo · El diseño
+
+El elegido, tal como salió de W2. Lo que W4, W5 o W6 cambien de él se dice en su apartado, no aquí.
+
+Nada ejecutado: diseño sobre el papel. Lo único comprobado (con Grep, contra el yaml real) es que los patrones de §0.2 casan, uno por frase.
+
+Siglas: **PN** docs/plan/PREMISA-NASDAQ.yaml · **MC** docs/plan/MEDIDA-COSTES-2024.yaml · **PC** docs/plan/PREMISA-COSTES.yaml · **MT** docs/plan/META-TECHO-PAREJAS.yaml · **CF** knowledge/cases/criterio_fidelidad.yaml · **PA** knowledge/spec/parametros.yaml · **PF** knowledge/cuentas/ftmo-2step-swing-100k.yaml · **Mnn / DUn** las de W1/MATRIZ.md · **D1 a D9** las del encargo.
+
+**Todo es normativo**, salvo lo que diga «libre». Quién lee qué:
+
+| Quién | Secciones |
+|---|---|
+| A, el guion | todas |
+| B, el oráculo | §0, §1, §3.2, los puntos 6 a 10 de §3.3, §4, §5 (en §5.6 la DEFINICIÓN; el algoritmo de §5.7 es de A y B no lo usa) y §6 |
+| C, los tests | todas; las firmas que puede llamar, en §2.3 |
+
+Las cinco ideas:
+1. IO en los bordes y un núcleo puro, `resolver(crit, decl, filas)`. El oráculo se enfrenta a él sin libros.
+2. Todo número del núcleo es `Fraction`, en puntos del índice.
+3. El percentil sale SIEMPRE exacto: una sola vía, sin «si está cerca del borde».
+4. Cada regla es una función que devuelve su dato (la traza de saldos, los cortes, las rebajas), no solo el veredicto.
+5. Ningún mensaje lleva un valor recibido: nombra la clave, el mes y la regla.
+
+#### 0. EL CRITERIO (lo que sale de los siete yaml)
+
+##### 0.1 Valores
+
+Los siete: PN, PC, MC, MT, CF, PA y PF, bajo `raiz`. Todo número no entero pasa a `Fraction` al cargarlo, y ahí se convierte la unidad, una sola vez.
+
+| Nombre | De dónde | Hoy |
+|---|---|---|
+| lista | PN `meses.lista` | 2024-07, 2024-04, 2024-08, 2024-01 |
+| spread | PN `condiciones.spread_puntos_del_indice` | 1.5 puntos |
+| capital `K` | PN `condiciones.cuenta_usd`; tiene que ser igual a PF `saldo_inicial_cuenta` (DU11) | 100000 |
+| riesgo `U` | `K × PC backtest_del_trader.condiciones.riesgo_por_operacion_pct / 100` (**es por ciento**, M08) | 500 USD |
+| diaria, total | CF `rentabilidad.perdida_diaria_max`, `.perdida_total_max` (**ya son fracciones**, no se dividen, M08) | 0.03, 0.06 |
+| n_minimo, minima | CF `rentabilidad.n_minimo`, `.esperanza_minima_r` | 100, 0.10 |
+| replicas, semilla | CF `rentabilidad.replicas_remuestreo`, `.semilla_remuestreo` | 10000, 20261107 |
+| p_bajo, p_alto | CF `rentabilidad.percentil_remuestreo`; MT `propios.percentil_alto` | 5, 95 |
+| alto_minimo | MT `propios.techo_no_gana_si_percentil_alto_por_debajo_de_r` | 0.10 |
+| orden | PN `lectura.orden`: tienen que ser las cuatro claves, sin repetir; al comparar se usa SIN `insuficiente` | |
+| huso de los datos | PA `huso_operativa` (`.texto`) | Europe/Madrid |
+| huso de corte | PF `firma_huso_corte` | Europe/Prague |
+| base diaria | PA `firma_base_perdida_diaria` (`.opcion`); tiene que ser `saldo_corte_diario` (DU10) | |
+| columnas | MC `columnas`: fecha, direccion.{columna, compra, venta}, entrada, stop_inicial, salida | |
+| estados | `comprobado` y `no_valida`: MC `cuando_vale.comprobado`, `.no_valida`. `saltado`: §0.2 | |
+
+La comisión del criterio (PN `condiciones.comision`) es 0 y no entra en ninguna fórmula: si no es 0, el criterio no vale (§0.2).
+
+##### 0.2 Frases (D1; M03 a M06)
+
+`re.fullmatch` sobre la frase entera, salvo donde dice «una sola»: ahí, `re.findall` con exactamente una aparición. Palabras: `{"uno": 1, "dos": 2}`; otra palabra es no casar.
+
+| Clave de PN | Patrón | Da |
+|---|---|---|
+| `medidas.fuera_maximo` | `si entre las de sin stop inicial y las de D igual a 0 pasan del (\d+) % de las filas del mes, el mes es no válida` | tope_fuera (5) |
+| `lectura.meses_que_no_valieron` | `junto a toda lectura se listan, con su causa y los días que llevaban operados; si más de (\w+) cayó por algo que depende del trader \(solo estas causas, ([^()]+?), y ([^()]+)\), una lectura gana pasa a no_concluyente; un mes (\w+) por (.+?) también se lista, y no cuenta para eso` | tope_caidos (1); causas = grupo 2 partido por `", "` MÁS el grupo 3 ENTERO, sin partir (son seis; ocho es un fallo, M05); estado saltado; motivo del saltado |
+| `lectura.sobre` | `todos los meses comprobados juntos, y nunca con menos de (\w+)` | minimo_meses (2) |
+| `lectura.antes_de_leer.cuando` | una sola: `menos de (\w+) meses comprobados que aporten operaciones medidas` | el mismo número que la anterior |
+| `lectura.insuficiente` | la misma, una sola | el mismo número |
+| `medidas.comision` | `(\d+), salvo lo de costes_reales` | igual a `condiciones.comision`, y los dos 0 |
+| `costes_reales.mientras_no_este_leido` | `una lectura gana es «([^«»]+)»` | provisional («gana, PROVISIONAL») |
+| `formas_del_spread.lecturas_distintas` | `no_concluyente, .+` | se imprime la frase ENTERA |
+| `meses.enero_de_2024` | `([^;]+); se dice junto a cualquier cifra que lo incluya` | rótulo («lo operó en EURUSD») |
+| `hereda_de_medida_2024.columnas` | `las de medida_2024 columnas, y además (\w+), el instante de la salida` | columna de la salida («dateEnd») |
+
+Las seis causas, para el test de M05 (escritas a mano en el test): `cambiar de temporalidades` · `no terminar el mes o no entregar en plazo lo pedido` · `un libro que cambia al volver a exportarlo o que no se puede volver a exportar` · `sesiones sin grabar o sin voz` · `pasar de fuera_maximo` · `otro spread, comisión o deslizamiento, o que no se vean ni se digan`. Tienen que ser distintas entre sí y ninguna vacía.
+
+#### 1. LA DECLARACIÓN
+
+##### 1.1 Reglas generales
+
+- Yaml con el lector estricto (clave repetida, error; fecha sin comillas, texto).
+- **Claves exactas** en cada mapa: ni falta ni sobra ninguna. No hay opcionales ni valores por defecto: lo que no se sabe se escribe (M34).
+- Tipos. Todo patrón se casa entero (`fullmatch`) y con `re.ASCII`. En las tablas de este documento, `\|` dentro de un patrón es la barra `|` de alternativa, escapada solo por el Markdown:
+
+| Tipo | Qué vale |
+|---|---|
+| texto | `str` con algo más que espacios |
+| día | `str` que casa con `\d{4}-\d{2}-\d{2}` y existe |
+| mes | `str` que casa con `\d{4}-(0[1-9]\|1[0-2])` |
+| sí/no | `bool` de yaml |
+| entero | `int` que no es `bool`, 0 o más |
+| número | **texto entre comillas**, `\d+(\.\d+)?`. Un número suelto de yaml es error |
+| cita | texto. `fuente`: texto, ruta relativa a la raíz con `/` |
+
+- **Qué identificador sale**: si falla el CONJUNTO DE CLAVES de un mapa, o no es un mapa lo que solo puede serlo, `declaracion/forma`. Si falla el VALOR de una clave (su tipo o su contenido), el de la columna «id» de su fila.
+
+##### 1.2 Raíz: siete claves, siempre obligatorias
+
+| Clave | Valor | id |
+|---|---|---|
+| `declarado_el` | día | `declaracion/forma` |
+| `rama` | texto | `declaracion/forma` |
+| `operativa` | `{cita, fuente, tarde: sí/no}`, o el texto `sin escribir`, que solo vale sin ningún mes comprobado (DU25). `tarde`: se escribió después de empezar a operar (M21) | `declaracion/operativa` |
+| `meses` | mapa mes → bloque; puede ser `{}` (M55). Sus claves, en el orden escrito, son un PREFIJO de `lista` | `declaracion/meses` |
+| `caso_no_previsto_tarde` | `false` (no hubo), o un texto que dice cuál. `true` no vale | `declaracion/forma` |
+| `apalancamiento` | el de US100.cash: texto `1:N`, con N un número mayor que 0 (`1:(\d+(\.\d+)?)`), o `sin comprobar` | `declaracion/apalancamiento` |
+| `costes_reales` | el mapa de §1.6, o `sin leer` | `declaracion/costes` |
+
+En `operativa`, `cita` lleva el id `declaracion/cita`, `fuente` el `declaracion/fuente` y `tarde` el `declaracion/forma`. Lo mismo en todo mapa que lleve esas claves, y `lo_habia_visto`, como `tarde`. Los demás valores de un mapa de dentro llevan el id de la fila de ese mapa.
+
+##### 1.3 Mes `comprobado`: trece claves
+
+| Clave | Valor | id |
+|---|---|---|
+| `estado` | el literal de MC `cuando_vale.comprobado` | `declaracion/estado` |
+| `declaracion_del_trader` | `{cita, fuente, lo_habia_visto: sí/no, tarde: sí/no}`. `lo_habia_visto`: reconoce que lo operó o recorrió en NAS100. `tarde`: esa declaración llegó con el mes ya empezado (en julio, ya terminado). `true` con `tarde: false` no vale: ese mes va como saltado (M18). Las otras tres combinaciones valen | `declaracion/trader` |
+| `libro` | `{ruta, sha256}`: ruta absoluta (de Windows o de Unix: `PureWindowsPath(r).is_absolute() or PurePosixPath(r).is_absolute()`, para que dé lo mismo en la CI) y 64 hex en minúscula | `declaracion/libro` |
+| `pestana` | texto | `declaracion/libro` |
+| `cabeceras` | lista de 7 textos distintos: las cinco de MC `columnas` (fecha, dirección, entrada, stop inicial, salida), la columna de la salida de §0.2 y, la SÉPTIMA, la del control. En ese orden. En el guion, cuántas son sale de contar las del criterio y una más: el 7 no se escribe | `declaracion/cabeceras` |
+| `filas` | entero: TODAS las de la pestaña bajo la cabecera, sean del mes que sean | `declaracion/forma` |
+| `grabado` | `{primero: día, ultimo: día}`, los dos del mes y `primero <= ultimo`. Pueden caer en fin de semana (M38) | `declaracion/dias` |
+| `dias_sin_velas` | `{dataset: texto, dias: lista de días}`. La lista puede ir vacía; es la del mes ENTERO; cada día, del mes, de lunes a viernes y sin repetir; no pueden ser todos los de lunes a viernes (M42) | `declaracion/dias` |
+| `unidad_minima` | número > 0: el escalón del precio, en el precio del libro | `declaracion/unidad` |
+| `precio_por_punto` | número > 0: cuánto precio del libro es UN punto del índice (M44) | `declaracion/unidad` |
+| `horario` | `{huso, tramos}`: huso IANA canónico (`huso_canonico`); lista no vacía de `{desde, hasta}`, textos `HH:MM` (`([01]\d\|2[0-3]):[0-5]\d`), `hasta` admite además `24:00`, y `desde < hasta`. Un tramo que cruza la medianoche se escribe en dos (DU16) | `declaracion/horario` |
+| `temporalidades` | `{sesgo: texto, liquidez: texto, caja: texto}`; las tres idénticas, como texto exacto, a las del PRIMER comprobado de la lista (M22) | `declaracion/temporalidades` |
+| `filas_identicas` | `sin comprobar`, o `{cita, fuente}`: la cita dice que son órdenes distintas (DU3) | `declaracion/forma` |
+
+Regla entre dos claves (M39): con `filas: 0`, tiene que haber algún día de mercado entre `grabado.primero` y `grabado.ultimo`; si no, `declaracion/dias`.
+
+##### 1.4 Mes `no válida`: cuatro claves
+
+| Clave | Valor | id |
+|---|---|---|
+| `estado` | el literal de MC `cuando_vale.no_valida` | `declaracion/estado` |
+| `que_falto` | texto; nunca se imprime (DU23) | `declaracion/forma` |
+| `dias_operados` | entero, o `sin comprobar` (DU20) | `declaracion/forma` |
+| `causas` | lista no vacía y sin repetir; cada una, exactamente una de las seis de §0.2 u `otra` (DU8) | `declaracion/causa` |
+
+##### 1.5 Mes `saltado`: tres claves
+
+| Clave | Valor | id |
+|---|---|---|
+| `estado` | el texto que da §0.2 («saltado») | `declaracion/estado` |
+| `motivo` | exactamente el que da §0.2 («ya operado o recorrido», DU7) | `declaracion/motivo` |
+| `declaracion_del_trader` | como en §1.3, pero aquí solo vale `lo_habia_visto: true` con `tarde: false` (M32, M33) | `declaracion/trader` |
+
+##### 1.6 `costes_reales` leídos: cuatro claves
+
+| Clave | Valor | id |
+|---|---|---|
+| `cita`, `fuente` | | `declaracion/cita`, `declaracion/fuente` |
+| `comision` | texto `-?\d+(\.\d+)?`. Distinta de 0 no es error: es código 3 (M47) | `declaracion/costes` |
+| `meses` | mapa mes → número (el spread mediano, en puntos del índice; está cubierto) o el texto `no cubre`. Cualquier mes, también de fuera de la lista (M139). Tiene que traer TODOS los comprobados (M50) | `declaracion/costes` |
+
+##### 1.7 Las fuentes (M23 a M25)
+
+Para `operativa`, cada `declaracion_del_trader`, cada `filas_identicas` con cita y `costes_reales`:
+
+- `declaracion/fuente` si la fuente: es absoluta (de Windows o de Unix); resuelta (`(raiz / fuente).resolve()`) queda fuera de `raiz.resolve()`; su primera carpeta, en la ruta escrita o en la resuelta relativa a la raíz, es `corpus` o `data` (con `casefold()`); es la propia declaración o uno de los siete yaml del criterio (rutas resueltas iguales); no existe; o no es UTF-8.
+- `declaracion/cita` si la cita no está tal cual (`cita in texto`) en `read_text(encoding="utf-8")`.
+
+##### 1.8 `--libro MES=RUTA`
+
+Repetible. Uno por cada mes comprobado y ninguno más; cada RUTA, la misma que declara: `PureWindowsPath(a).as_posix() == PureWindowsPath(b).as_posix()`. Si no, `declaracion/argumento`. Se abre la ruta que vino por la línea de comandos.
+
+##### 1.9 Ejemplo COMPLETO (todo inventado)
+
+```yaml
+declarado_el: "2027-02-20"
+rama: trabajo/entrada-inventada
+operativa:
+  cita: "sesgo en H4, liquidez en M15 y caja en M1"
+  fuente: docs/validation/INVENTADO.md
+  tarde: false
+meses:
+  "2024-07":
+    estado: comprobado
+    declaracion_del_trader:
+      cita: "julio no lo he operado ni recorrido"
+      fuente: docs/validation/INVENTADO.md
+      lo_habia_visto: false
+      tarde: true
+    libro:
+      ruta: "C:/inventado/julio.xlsx"
+      sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    pestana: hoja-inventada
+    cabeceras: [dateStart, side, entryPrice, initialSL, avgClosePrice, dateEnd, rPnL]
+    filas: 71
+    grabado: {primero: "2024-07-01", ultimo: "2024-07-31"}
+    dias_sin_velas: {dataset: inventado-2024-07, dias: ["2024-07-04"]}
+    unidad_minima: "0.01"
+    precio_por_punto: "1"
+    horario:
+      huso: Europe/Madrid
+      tramos: [{desde: "09:30", hasta: "12:00"}, {desde: "15:30", hasta: "18:00"}]
+    temporalidades: {sesgo: H4, liquidez: M15, caja: M1}
+    filas_identicas:
+      cita: "son dos órdenes a la vez"
+      fuente: docs/validation/INVENTADO.md
+  "2024-04":
+    estado: no válida
+    que_falto: "texto libre, que no se imprime"
+    dias_operados: 12
+    causas:
+      - sesiones sin grabar o sin voz
+      - otra
+  "2024-08":
+    estado: saltado
+    motivo: ya operado o recorrido
+    declaracion_del_trader:
+      cita: "agosto ya lo recorrí entero"
+      fuente: docs/validation/INVENTADO.md
+      lo_habia_visto: true
+      tarde: false
+caso_no_previsto_tarde: false
+apalancamiento: "1:20"
+costes_reales:
+  cita: "mediana de julio, 1,9 puntos"
+  fuente: docs/validation/INVENTADO.md
+  comision: "0"
+  meses:
+    "2024-07": "1.9"
+    "2026-10": "2.1"
+    "2024-02": no cubre
+```
+
+Con ella y su `--libro` de julio sale antes_de_leer: `N …` y `toca pedir 2024-01`.
+
+##### 1.10 Ejemplo MÍNIMO (todo inventado; sin leer, sin comprobar)
+
+```yaml
+declarado_el: "2027-01-10"
+rama: trabajo/entrada-inventada
+operativa: sin escribir
+meses: {}
+caso_no_previsto_tarde: false
+apalancamiento: sin comprobar
+costes_reales: sin leer
+```
+
+Sin ningún `--libro`. Salen `N 0` y `toca pedir 2024-07`.
+
+##### 1.11 Lo que añade a D2
+
+`lo_habia_visto` y `tarde` (PN:27, 31), `operativa.tarde` (PN:55), `temporalidades` (PN:57), `precio_por_punto` (PN:92-94), `filas_identicas` (DU3), la cita de `costes_reales` (M49). D2 pide además «si el trader reconoció tarde»: es `lo_habia_visto: true` con `tarde: true`.
+
+#### 2. LA ESTRUCTURA DEL GUION
+
+##### 2.1 No importa scripts/medir_premisa_costes.py: repite lo que hace falta
+
+(a) Las mutaciones de W5 cargan UNA copia en `tmp_path`, donde no hay guion vecino; (b) habría dos clases de error vivas; (c) aquí todo va en `Fraction` y casi nada sirve tal cual: se repiten unas 20 líneas. Nada sale de `__file__`: los datos, de `--raiz`.
+
+De `src/` importa: `cargar_criterio`, `PosicionCerrada`, `remuestreo_por_dias`, `BASE_SALDO_CORTE` (cases.criterio_fidelidad); `cargar_yaml`, `leer_yaml` (comun.yaml_estricto); `huso_canonico` (comun.husos); `cargar_registro` (config.registro); `cargar_perfil` (engine.perfil_cuenta); `filas_de_los_dias` (corpus.libro, el lector); `declaracion_de`, `sha256_de`, `Lectura` (corpus.libros). NO `_instante`, que es privada.
+
+##### 2.2 Constantes a la vista
+
+`CALCULO, ERROR, NO_CALCULA = 0, 2, 3`; las rutas de los siete yaml, en una tupla `CRITERIO`; `POR_CIENTO = 100` y `CUARTILES = (25, 75)` (definiciones, no criterio); `PALABRAS`; `ENERO = "2024-01"` (DU22); `FRASES`, el dict con los patrones de §0.2; y los textos de la forma: `sin comprobar`, `sin leer`, `sin escribir`, `no cubre`, `otra`.
+
+**Test de literales** (C), sobre el árbol `ast`, fuera de docstrings, de índices `x["clave"]` y de las asignaciones a `ENERO` y `FRASES`:
+- enteros permitidos: 0, 1, 2, 3, 25, 75 y 100. Ningún `float`. El fin de semana sale de `calendar.SATURDAY`.
+- textos prohibidos como PALABRA entera (`\b…\b`: «sell» está dentro de «sello»): `1.5`, `0.10`, `0.03`, `0.06`, `100000`, `dateStart`, `dateEnd`, `side`, `entryPrice`, `initialSL`, `avgClosePrice`, `buy`, `sell`, `rPnL`, `US100`, `PROVISIONAL`, `EURUSD`, `Europe`, `comprobado`, `no válida`, los otros tres meses y las seis causas.
+- las claves de los yaml se leen SIEMPRE con el índice literal, `x["cuando_vale"]["comprobado"]`: pasada como argumento a un ayudante, la clave es un texto suelto y el test la ve.
+- `numero` se escribe con el formato de `Fraction`, `f"{x:+.4f}"` y `f"{x:.4f}"` (el repo pide Python 3.12), no con el 10000 de la definición de §4.1.
+- las claves `gana`, `no_gana`, `no_concluyente`, `insuficiente`, `tal_cual` y `menos_spread` sí van escritas: son claves del yaml.
+
+##### 2.3 Tipos y funciones
+
+Los campos escritos aquí son fijos (C y el enfrentamiento los usan). Los de `Criterio`, `Declaracion` y sus piezas son libres: nadie de fuera los construye.
+
+```python
+class Parada(ValueError):       # codigo 2:  Parada(ident: str, texto: str); atributos .ident y .texto
+class NoCalcula(ValueError):    # codigo 3:  NoCalcula(causas: Sequence[tuple[str, str]])
+                                #            atributo .causas: tuple[tuple[str, str], ...], pares (ident, texto)
+
+@dataclass(frozen=True)
+class Fila:                     # una fila del libro, ya validada
+    orden: int                  # posicion en el libro, desde 1
+    dia: str                    # AAAA-MM-DD de `inicio` en huso_operativa
+    inicio: datetime            # dateStart, en UTC y con huso
+    fin: datetime               # dateEnd, igual
+    direccion: int              # 1 compra, -1 venta
+    entrada: Decimal            # precio del libro
+    stop: Decimal | None        # None: sin stop inicial
+    salida: Decimal
+    usd: Decimal
+
+@dataclass(frozen=True)
+class Medida:                   # una operacion medida, en puntos del indice
+    mes: str; orden: int; dia: str; inicio: datetime; fin: datetime
+    d: Fraction; p: Fraction; entrada: Fraction; signo_usd: int      # signo: -1, 0 o 1
+
+@dataclass(frozen=True)
+class Saldo:
+    dia: date; clase: str; corte: Fraction; valor: Fraction   # clase: minimo, despues, medianoche
+```
+
+Con IO, en el orden en que corren:
+
+```python
+def cargar_el_criterio(raiz: Path) -> Criterio
+def leer_documento(ruta: Path) -> tuple[Any, str]          # los bytes UNA vez: (yaml, sha256 de esos bytes)
+def comprobar_citas(decl: Declaracion, raiz: Path, declaracion: Path) -> None               # §1.7
+def leer_libro(m: Comprobado, ruta: Path, crit: Criterio, raiz: Path) -> list[Fila]          # §2.5
+def medir(raiz: Path, declaracion: Path | None, libros: Sequence[str]) -> tuple[int, list[str]]
+def main(argv: Sequence[str]) -> int     # --raiz (obligatorio), --declaracion, --libro MES=RUTA
+```
+
+Puras, que C puede llamar:
+
+```python
+def interpretar(doc: Any, crit: Criterio) -> Declaracion                 # §1.1 a §1.6 enteros
+def emparejar_libros(pares: Sequence[str], decl: Declaracion) -> dict[str, Path]             # §1.8
+def instante(texto: str, lecturas: Sequence[Lectura]) -> datetime | None                     # §2.5
+def dias_de_mercado(mes: str, sin_velas: Collection[str]) -> list[str]                       # el mes entero
+def pasa_de_fuera_maximo(fuera: int, filas: int, tope: int) -> bool
+def basta(ns: Sequence[int], crit: Criterio) -> bool
+def meses_de_mas(ns: Sequence[tuple[str, int]], crit: Criterio) -> list[str]
+def percentil_exacto(rs: Sequence[Fraction], dias_op: Sequence[str], dias: Sequence[str], *,
+                     replicas: int, semilla: int, percentil: int) -> tuple[Fraction | None, int]
+def lectura_de_forma(n: int, esperanza: Fraction, bajo: Fraction | None, alto: Fraction | None,
+                     crit: Criterio) -> str
+def saldos_de_cuenta(ops: Sequence[Medida], rs: Sequence[Fraction], stops: Sequence[Fraction],
+                     capital: Fraction, riesgo: Fraction, huso: ZoneInfo) -> list[Saldo]
+def fallos(saldos: Sequence[Saldo], capital: Fraction, diaria: Fraction,
+           total: Fraction) -> tuple[str, ...]                           # parte de ("d", "e"), en ese orden
+def mediana(xs: Sequence[Fraction]) -> Fraction
+def cuartil(xs: Sequence[Fraction], q: int) -> Fraction
+def numero(x: Fraction | None, *, signo: bool) -> str                    # §4.1
+def resolver(crit: Criterio, decl: Declaracion,
+             filas: Mapping[str, Sequence[Fila]]) -> tuple[int, list[str], bool]
+```
+
+`resolver` no lanza por un corte: devuelve `(3, líneas, False)`. El tercer valor es «se calculó todo». Las demás funciones de dentro son libres.
+
+##### 2.4 `medir`
+
+```python
+if declaracion is None: return NO_CALCULA, [linea de sin-declaracion]
+try:
+    crit = cargar_el_criterio(raiz)
+    doc, sha = leer_documento(declaracion)
+    decl = interpretar(doc, crit)                       # la declaracion ENTERA antes de abrir nada (D3, M51)
+    comprobar_citas(decl, raiz, declaracion)
+    rutas = emparejar_libros(libros, decl)
+    si costes leidos y comision != 0: raise NoCalcula([("comision", ...)])
+    filas = {mes: leer_libro(...) por cada comprobado, en el orden de la lista}   # TODOS, y luego los cortes
+    codigo, lineas, calculado = resolver(crit, decl, filas)
+    if calculado: lineas += las ocho de sello (§4.5)
+    return codigo, lineas
+except NoCalcula: 3, una linea por causa
+except Parada: 2, una linea
+except Exception as exc: 2, ERROR [interno] con type(exc).__name__ y nada mas      # M91
+```
+
+`main` pone la salida en UTF-8 con `\n`, imprime las líneas y devuelve el código.
+
+##### 2.5 `leer_libro` y las celdas
+
+1. `sha256_de(ruta)` distinto del declarado: `libro/sha`. 2. `declaracion_de(raiz, ruta)` y `filas_de_los_dias(ruta, días naturales del mes, pestana, list(cabeceras), declaracion_del_libro, huso_de_los_dias=<huso_operativa, texto>)`. Cualquier excepción de 1 o 2, también si el libro no existe: `libro/lector`, solo con el nombre de su tipo. 3. Recuento. 4. El `_dia` de TODAS las filas, en `dias_de_mercado`. 5. Fila a fila, en el orden devuelto: todas las celdas, también en la fila que luego sale fuera (M82); después las horas; después la D.
+
+- Celda: `str(v or "").strip()` (el lector no recorta, medido). `""` es vacía. Se miran en este orden y con este nombre de papel: `la dirección`, `la entrada`, `el stop inicial`, `la salida`, `el instante de la salida`, `el resultado en USD`.
+- Dirección: igual a compra o a venta, exacta. Stop vacío: `None`, no es error. Las demás, vacías, sí.
+- Número: `[+-]?\d+(\.\d+)?([eE][+-]?\d{1,3})?`, entero y `re.ASCII`; después `Decimal(texto)`. Fuera NaN, Infinity, `1_000`, la coma; dentro `5.68e-14` (M70). Entrada, stop y salida, además, mayores que 0 (DU6).
+- `inicio` = `datetime.fromisoformat(_instante_utc)`, a UTC. `orden` = `int(str(_orden))`. `dia` = `_dia`.
+- `instante`: por cada lectura de libros.yaml, `strptime(texto.strip(), lectura.patron)`; si no casa, la siguiente, sin copiar el texto de la excepción. Con el huso de la lectura, si `utcoffset()` con `fold=0` y con `fold=1` difieren, es la hora repetida o la inexistente: `None` (DU9). Si no, a UTC. `None` es ilegible.
+- `fin < inicio`: `libro/horas` (iguales vale, M81).
+- Con stop: `(abs(entrada − stop) / unidad_minima).denominator != 1`, en `Fraction`: `libro/unidad`. A la P y al spread no se les pide (M76).
+
+#### 3. LOS MENSAJES
+
+##### 3.1 Código 2: UNA línea, el PRIMER error
+
+`ERROR [<id>]: <dónde>: <regla>. No se imprime ninguna fila ni ninguna cifra`
+
+`<dónde>` es la ruta de la clave esperada (`meses.2024-07.grabado`), o el mes, para los del libro. `<regla>` es prosa libre, salvo en `libro/celda`. Nunca un valor recibido, una clave de más, un recuento, un día, un número de fila ni el texto de una excepción: como mucho, el nombre de su tipo. Un mes solo se escribe si está en la lista: el que no lo está se nombra por el mapa que lo lleva, `meses` o `costes_reales.meses`.
+
+**Qué puede comprobar C en un código 2**, y nada más: que es UNA línea; que empieza por `ERROR [<id>]: `; que acaba en `. No se imprime ninguna fila ni ninguna cifra`; que no lleva ningún valor recibido; en `criterio/frase`, que contiene la clave de PN tal como está en §0.2 (o `lectura.orden`, o `condiciones.comision`); en `libro/*`, que contiene el mes; en `libro/celda`, la línea entera. Lo demás de `<dónde>` y `<regla>` (la profundidad de la ruta, qué se pone en la raíz, en un cruce, en `criterio/*` o en `interno`) es libre.
+
+**Una clave AUSENTE es siempre `declaracion/forma`** (§1.1), sea cual sea la fila M. Una fila que junta «falta» y «no vale» está en las dos filas de la tabla, cada una con su parte.
+
+| id | Situación | Filas M |
+|---|---|---|
+| `criterio/leer` | falta un yaml o una clave, un valor no se convierte, o el registro o el perfil no cargan | M02 |
+| `criterio/frase` | una frase no casa, `orden` no son las cuatro, o la comisión del criterio no es 0 | M03 a M06 |
+| `criterio/base-diaria` | la base no es `saldo_corte_diario` | M09 |
+| `criterio/capital` | cuenta_usd y el saldo del perfil no son iguales | M10 |
+| `declaracion/leer` | no existe, no es UTF-8, yaml roto o clave repetida | M12 |
+| `declaracion/forma` | claves de un mapa, o un valor que §1 manda aquí | M13, M16, M20 (falta la clave), M27, M31, M32 (falta el motivo o la declaración del trader), M34, M43 (falta la clave), M48 (falta la comisión), M49 (sin fuente) |
+| `declaracion/meses` | un mes de fuera de la lista, un hueco u otro orden | M52, M53, M54 |
+| `declaracion/estado` | estado no admitido | M14 |
+| `declaracion/trader` | la combinación no vale para ese estado | M18, M32 (saltado, y dice que no lo había visto), M33 |
+| `declaracion/motivo` | motivo de saltado no admitido | M32 (otro motivo) |
+| `declaracion/causa` | lista vacía, repetida o ajena | M27 (lista vacía), M28 |
+| `declaracion/operativa` | `sin escribir` con algún comprobado, u otro texto | M20 |
+| `declaracion/temporalidades` | vacías, o distintas de las del primer comprobado | M22 |
+| `declaracion/fuente` | §1.7 | M23, M24 |
+| `declaracion/cita` | en blanco, o no está en su fuente | M23, M25, M49 |
+| `declaracion/libro` | ruta, sha o pestaña | M35 |
+| `declaracion/cabeceras` | no son las del criterio más la del control | M35 |
+| `declaracion/dias` | `grabado` o `dias_sin_velas`; o 0 filas sin día de mercado | M37, M39, M40, M42 |
+| `declaracion/unidad` | unidad mínima o precio por punto | M43 (0, negativo o ilegible) |
+| `declaracion/horario` | huso o tramos | M45 |
+| `declaracion/apalancamiento` | ni `sin comprobar` ni `1:N` con N > 0 | M46 |
+| `declaracion/costes` | comisión, mes o mediana ilegibles, mediana negativa, o falta un comprobado | M48 (mediana negativa; «no cubre» con mediana y «cubre» sin ella no se pueden escribir en esta forma), M50 |
+| `declaracion/argumento` | los `--libro` (§1.8) | (sin fila) |
+| `libro/sha` | no es el declarado | M61 |
+| `libro/lector` | no existe, sin declarar en libros.yaml, o el lector no lo acepta: pestaña, cabeceras, columna del control, formato de fecha, zip roto | M61, M62, M187 |
+| `libro/recuento` | filas leídas distintas de las declaradas | M36, M63, M64, M66, M87 |
+| `libro/dia` | una fila en un día que no es de mercado | M65 |
+| `libro/celda` | una celda (§2.5) | M67 a M69, M72, M73, M78, M79, M82, M170, M188 |
+| `libro/horas` | sale antes de entrar | M80 |
+| `libro/unidad` | D no entera en unidades mínimas | M75 |
+| `interno` | cualquier otra excepción | M91 |
+
+`libro/celda`, con texto fijo: `ERROR [libro/celda]: {mes}: {papel}: {vacía|ilegible|no positivo}. No se imprime ninguna fila ni ninguna cifra`.
+`libro/sha`, `libro/lector`, `libro/recuento`, `libro/dia` y `libro/unidad` llevan en su regla `primero se comprueban la declaración y la escala de los precios` (PN:189).
+
+##### 3.2 Código 3: una línea POR CAUSA, con el texto EXACTO
+
+`NO CALCULA [<id>]: <texto>`
+
+| id | Texto | Filas M |
+|---|---|---|
+| `sin-declaracion` | `sin declaración no se lee ningún libro ni ninguna cifra` | M11 |
+| `comision` | `la comisión de costes_reales es distinta de 0 y cómo pasa a puntos lo decide la rama que lea ese historial` | M47 |
+| `fuera-maximo` | `{mes}: las filas sin stop inicial y las de D igual a 0 pasan de medidas.fuera_maximo; hay que declararlo «{no_valida}»` | M102, M104 |
+| `mes-sin-terminar` | `{mes}: no llega al último día de mercado del mes; no se lee nada de él hasta que termine` | M105 |
+| `filas-identicas` | `{mes}: hay filas idénticas en todo lo que se lee y filas_identicas está sin comprobar` | M83 |
+| `mes-de-mas` | `{mes}: los meses anteriores de la lista ya bastaban; este no tenía que entrar` | M59 |
+| `orden-de-dias` | `alguna lectura cambia según el orden en que se juntan los días de los meses, y ninguna clave lo fija` | M97, M192 |
+
+`{no_valida}` es el literal de MC. Los dos primeros los da `medir`; los otros cinco, `resolver` y el oráculo.
+
+##### 3.3 Orden de comprobación
+
+1. Sin declaración, antes incluso que el criterio.
+2. Criterio: `leer`; `frase` (orden de §0.2, y después `lectura.orden`); `base-diaria`; `capital`.
+3. Declaración, el primer error: `leer`; las claves de la raíz; cada valor en el orden de la tabla de §1.2. Dentro de `meses`: primero sus claves (`declaracion/meses`); después mes a mes: que sea un mapa con `estado` (si no, `forma`), el `estado`, sus claves, y cada valor en el orden de su tabla (en un mapa de dentro, sus claves y luego sus valores en el orden escrito en la tabla); la regla de M39, tras `dias_sin_velas`. Cuando ha pasado cada valor, los cruces: `operativa` sin escribir con comprobados; temporalidades; costes de todos los comprobados. Después, las fuentes: `operativa`, cada mes en su orden (`declaracion_del_trader`, luego `filas_identicas`), `costes_reales`; en cada una, la fuente y luego la cita. Al final, los `--libro`.
+4. `comision` (3).
+5. Los libros, en el orden de la lista, el primer error: por §2.5.
+6. Leídos todos (un error manda sobre un corte, M90, DU19), TODOS los cortes juntos: mes a mes en el orden de la lista y, en cada uno, `fuera-maximo`, `mes-sin-terminar`, `filas-identicas` (M107).
+7. Solo si no hubo ninguno: `mes-de-mas`, una línea por mes que sobra, en el orden de la lista (la N de un mes que se corta no sirve para decidirlo).
+8. Solo si no sobra ninguno: antes_de_leer (§4.2) o insuficiente (§4.3), código 0.
+9. Solo si `basta`: `orden-de-dias` (3), que sale sola.
+10. El cálculo (§4.4), código 0.
+
+#### 4. LA SALIDA DE CÓDIGO 0, AL BYTE
+
+Sin líneas en blanco ni espacios al final. Lo que va tras `<=` dice cuándo sale la línea y NO se imprime.
+
+##### 4.1 Reglas
+
+- Recuentos: `str(n)`, sin separador. Ninguna plantilla cambia con el singular o el plural.
+- `{±x}` y `{x}`: cuatro decimales y punto. Definición: `n = round(abs(x) × 10000)` sobre `Fraction` (la mitad, al par); parte entera `n // 10000`; decimales `n % 10000` con cuatro cifras. `{±x}` lleva delante `-` si x < 0 y `+` si no; `{x}`, nada (nunca es negativo). El signo es el del valor EXACTO: 0 es `+0.0000` y −0,00001 es `-0.0000`. Es lo que da `f"{x:+.4f}"` de una `Fraction` en Python 3.12, y así lo escribe el guion; la definición es para el oráculo y para los tests. Un percentil `None` es `sin definir`.
+- `{meses}`: en el orden de la lista, separados por `, `. Toda línea que se repite por mes va también en el orden de la lista, nunca en el cronológico.
+- `{F}`: `tal_cual` y después `menos_spread`.
+- `{p}`, `{q}`: los enteros p_bajo y p_alto.
+- **Enero (M133), una sola regla**: si 2024-01 está COMPROBADO, a TODA línea de §4.2, §4.3 y §4.4 que no empiece por `## ` se le añade al final ` [2024-01: {rótulo}]`, con un espacio delante: ` [2024-01: lo operó en EURUSD]`. Es siempre lo ÚLTIMO de la línea, detrás también de la frase del deslizamiento negativo. Las de sello no lo llevan. Las plantillas de abajo no lo muestran.
+
+##### 4.2 antes_de_leer: dos líneas y nada más (PN:129, DU15)
+
+Cuando no `basta` (§5.5) y quedan meses de la lista sin declarar.
+
+```
+N {n}
+toca pedir {el primer mes de la lista que no está en la declaración}
+```
+
+##### 4.3 insuficiente (PN:131, DU15)
+
+Cuando no `basta` y los cuatro están declarados.
+
+```
+N {n}
+LECTURA: insuficiente
+{líneas de meses}
+```
+
+**Líneas de meses**: primero las de «no válida» y después las de saltados, cada grupo en el orden de la lista; un grupo vacío da su línea de «ninguno»:
+
+```
+mes que no valió: {mes}; causa: {causas, en el orden declarado, unidas por " | "}; días operados: {entero o sin comprobar}; qué faltó, en la declaración, meses.{mes}.que_falto
+meses que no valieron: ninguno
+mes saltado: {mes}; motivo: {motivo}
+meses saltados: ninguno
+```
+
+##### 4.4 Cálculo completo, en este orden
+
+```
+## La medida
+N {n}; meses: {los comprobados}
+fuera de la medida: sin stop inicial {a}; D igual a 0 {b}
+control (signo de P tal cual frente al del resultado en USD): casan {c}; no casan {nc}; sin signo {ss}
+## Costes reales
+sin leer                                                            <= costes «sin leer»
+leídos, ningún mes cubierto                                         <= leídos y ninguna mediana, de ningún mes
+{mes}: spread mediano {x}; se resta además {x}                      <= si hay medianas: una línea por comprobado; esta, si está cubierto
+{mes}: spread mediano {x}, el mayor de los que hay, porque el historial no lo cubre; se resta además {x}   <= esta, si no
+## R por riesgo
+{F}: esperanza {±x}; percentil {p} {±x}; percentil {q} {±x}; réplicas descartadas {k}; lectura {l}         <= dos líneas
+la lectura usa los valores sin redondear
+## Límites de cuenta
+no se comprueban: las dos formas no dan gana                        <= si no dan gana las dos
+{F}: d) {falla|no falla}; e) {falla|no falla}                       <= si la dan, dos líneas
+operaciones que no entran en la cuenta (sin stop inicial o con D igual a 0): {a+b}                         <= si la dan
+## Meses y avisos
+{líneas de meses, §4.3}
+{mes}: la declaración del trader llegó tarde                        <= por comprobado: tarde, y no lo había visto
+{mes}: el trader reconoció tarde que ya lo había visto              <= por comprobado: tarde, y lo había visto
+la operativa se escribió después de empezar a operar                <= operativa.tarde
+hubo un caso no previsto decidido con cifras de R ya leídas; cuál, en la declaración, caso_no_previsto_tarde                           <= si hubo
+## Lectura
+las dos formas: {l}                                                 <= si dan la misma
+las dos formas: {frase entera de lecturas_distintas}                <= si difieren
+rebaja: falla {d|e}) en {F}                                         <= por cada F, d antes que e
+rebaja: más de un mes cayó por algo que depende del trader: {meses}
+rebaja: incluye un mes que el trader reconoció tarde haber visto: {meses}
+rebaja: hubo un caso no previsto decidido con cifras de R ya leídas
+LECTURA: {final}
+## Sin lectura
+D en puntos del índice: cuartil inferior {x}; mediana {x}; cuartil superior {x}
+no cabrían por margen con apalancamiento {texto declarado}: {n}
+no cabrían por margen: no se calcula, el apalancamiento está sin comprobar                                 <= en lugar de la anterior
+{F}: deslizamiento por operación hasta la esperanza mínima, en puntos del índice: {±x}                     <= dos líneas
+fuera del horario declarado de {primer comprobado}: {n}
+declaran otro horario: {meses}                                      <= si alguno declara otro huso u otros tramos
+{F} con lote fijo: esperanza {±x}; percentil {p} {±x}; percentil {q} {±x}; réplicas descartadas {k}; sin lectura   <= dos líneas
+```
+
+- Los dos avisos de tardanza van juntos, un mes por línea, en el orden de la lista.
+- Las líneas `rebaja:` (D5, «todas a la vista si coinciden varias»; M128, M130): las de d) y e), solo si las DOS formas dan gana, porque si no la cuenta no se comprueba; las otras tres, si ALGUNA de las dos formas da gana, también cuando la otra no la da. Si ninguna da gana, ninguna. Salen TODAS las que se den. «más de un mes» es texto fijo; decide el tope del yaml.
+- `## Costes reales` con medianas, ejemplo de dos líneas con julio cubierto (1,9), abril sin cubrir y otro mes, que no se mide, con 2,1:
+
+```
+2024-07: spread mediano 1.9000; se resta además 0.4000
+2024-04: spread mediano 2.1000, el mayor de los que hay, porque el historial no lo cubre; se resta además 0.6000
+```
+
+- «declaran otro horario»: un comprobado cuyo `huso` es otro texto que el del primer comprobado, o cuya lista `tramos` no es igual a la suya tal como está escrita, con su orden. Los mismos minutos partidos de otra forma cuentan como otro.
+- Deslizamiento: si el valor es menor que 0, la línea acaba además en `; la esperanza ya está por debajo del mínimo` (DU17).
+
+##### 4.5 El sello (DU13)
+
+Solo con el cálculo completo, y lo añade `medir` como OCHO ÚLTIMAS líneas: la declaración y los siete yaml de `CRITERIO`, en el orden de §0.1, porque los umbrales que deciden la lectura están repartidos entre ellos. `resolver` y el oráculo no las dan:
+
+```
+sha256 de la declaración: {64 hex}
+sha256 de PREMISA-NASDAQ.yaml: {64 hex}
+sha256 de PREMISA-COSTES.yaml: {64 hex}
+sha256 de MEDIDA-COSTES-2024.yaml: {64 hex}
+sha256 de META-TECHO-PAREJAS.yaml: {64 hex}
+sha256 de criterio_fidelidad.yaml: {64 hex}
+sha256 de parametros.yaml: {64 hex}
+sha256 de ftmo-2step-swing-100k.yaml: {64 hex}
+```
+
+Los siete se calculan al cargar el criterio, no al imprimir. Los tests que buscan valores del libro en la salida (M185) quitan antes estas ocho líneas: un precio puede aparecer por azar dentro de un sha.
+
+En antes_de_leer e insuficiente no sale: PN:129 y PN:131 dicen «solo N».
+
+##### 4.6 Ejemplo entero, hecho a mano (vale como primer test)
+
+Julio y abril de 2024 comprobados, declarados a tiempo, sin días sin velas y grabados enteros. Cada día de mercado (23 y 22), tres compras a las 10:00, 11:00 y 12:00 de Madrid que salen a los 5 minutos: entrada 20000, stop 19990, salida 20005, USD 1. Unidad `0.01`, precio por punto `1`, horario de 09:30 a 12:00, apalancamiento `1:20`, costes sin leer.
+
+Cuentas: N = 45 × 3 = 135 (julio solo da 69: abril no sobra). D = 10, P = 5. R = 5 ÷ 10 = 0,5 y (5 − 1,5) ÷ 10 = 0,35. Todas iguales: toda réplica da lo mismo. Margen: 500 ÷ 10 × 20000 ÷ 20 = 50.000, caben. Deslizamiento: (0,5 − 0,1) ÷ 0,1 = 4 y (0,35 − 0,1) ÷ 0,1 = 2,5. Fuera del horario, las de las 12:00: 45.
+
+```
+## La medida
+N 135; meses: 2024-07, 2024-04
+fuera de la medida: sin stop inicial 0; D igual a 0 0
+control (signo de P tal cual frente al del resultado en USD): casan 135; no casan 0; sin signo 0
+## Costes reales
+sin leer
+## R por riesgo
+tal_cual: esperanza +0.5000; percentil 5 +0.5000; percentil 95 +0.5000; réplicas descartadas 0; lectura gana
+menos_spread: esperanza +0.3500; percentil 5 +0.3500; percentil 95 +0.3500; réplicas descartadas 0; lectura gana
+la lectura usa los valores sin redondear
+## Límites de cuenta
+tal_cual: d) no falla; e) no falla
+menos_spread: d) no falla; e) no falla
+operaciones que no entran en la cuenta (sin stop inicial o con D igual a 0): 0
+## Meses y avisos
+meses que no valieron: ninguno
+meses saltados: ninguno
+## Lectura
+las dos formas: gana
+LECTURA: gana, PROVISIONAL
+## Sin lectura
+D en puntos del índice: cuartil inferior 10.0000; mediana 10.0000; cuartil superior 10.0000
+no cabrían por margen con apalancamiento 1:20: 0
+tal_cual: deslizamiento por operación hasta la esperanza mínima, en puntos del índice: +4.0000
+menos_spread: deslizamiento por operación hasta la esperanza mínima, en puntos del índice: +2.5000
+fuera del horario declarado de 2024-07: 45
+tal_cual con lote fijo: esperanza +0.5000; percentil 5 +0.5000; percentil 95 +0.5000; réplicas descartadas 0; sin lectura
+menos_spread con lote fijo: esperanza +0.3500; percentil 5 +0.3500; percentil 95 +0.3500; réplicas descartadas 0; sin lectura
+```
+
+Detrás, `medir` pone las ocho de sello.
+
+#### 5. EL CÁLCULO
+
+##### 5.1 Precio, unidad mínima y punto
+
+- `Fraction(Decimal)` es exacto. Unidades mínimas = precio ÷ `unidad_minima`; puntos = precio ÷ `precio_por_punto`. Un punto son `precio_por_punto ÷ unidad_minima` unidades, y no tiene por qué ser entero.
+- La unidad mínima solo se usa al leer: ahí la D tiene que ser entera (§2.5). Después todo va en PUNTOS, con el `precio_por_punto` del mes de cada fila: `D = |entrada − stop|`, `P = (salida − entrada) × direccion`, `entrada`. Es un cambio exacto por una constante y R es un cociente: da lo mismo que en unidades (PN:92), y ya deja juntar meses con unidades distintas (M176).
+- Un stop al otro lado de la entrada se mide igual (M77).
+
+##### 5.2 Filas, días y cortes de un mes
+
+- **Sin stop**: `stop is None`. **D igual a 0**: `stop == entrada`. Las demás son las medidas.
+- **fuera-maximo**: `(sin stop + D 0) × 100 > tope_fuera × filas del mes`, en enteros y estricto (M103). Con 0 filas no salta.
+- **días de mercado del mes**: de lunes a viernes, menos los declarados sin velas.
+- **días que abarca** (PN:159): los de mercado entre `min(grabado.primero, primer día con fila)` y `max(grabado.ultimo, último día con fila)`, ambos incluidos, mirando TODAS las filas, también las de fuera (M93).
+- **mes-sin-terminar**: el último de los que abarca no es el último de mercado del mes.
+- **filas-identicas**: con `filas_identicas: sin comprobar`, dos filas del mes, también de las de fuera, con igual `(inicio, direccion, entrada, stop, salida, fin, usd)`. Se compara por VALOR: 20000.0 es 20000.00.
+
+##### 5.3 Costes, R y esperanza
+
+- `exceso(mes)`: costes `sin leer` o sin ninguna mediana, 0. Si el mes está cubierto, `max(0, su mediana − spread)`. Si no, `max(0, la MAYOR de todas las medianas del mapa, también de meses que no se miden, − spread)`.
+- `resta(tal_cual) = exceso`; `resta(menos_spread) = spread + exceso`; a cada operación, la de su mes.
+- `R = (P − resta) ÷ D`, con D sin nada restado. `esperanza = ΣR ÷ N`, `Fraction`.
+- Lote fijo: `(P − resta) ÷ mediana(D)`, con la mediana de todas las medidas juntas.
+
+##### 5.4 El percentil, exacto (M117)
+
+**Definición** (la de `remuestreo_por_dias`, MC:64; es lo que el oráculo implementa a mano):
+
+```
+sumas = por cada día de `dias`, EN SU ORDEN: (ΣR de ese día, cuántas)
+azar = random.Random(semilla)
+por cada réplica: len(dias) veces, j = azar.randrange(len(dias)), y se acumula sumas[j]
+    si no hay ninguna operación: descartada; si no: media = total ÷ cuántas
+ordenar las medias; percentil = medias[(percentil × (len(medias) − 1)) // 100]
+sin ninguna media: None. Sin operaciones o sin días: (None, 0)
+```
+
+**En el guion**, por la función de `src/`, una llamada por percentil:
+
+```
+si no hay rs o no hay dias: (None, 0)
+m     = mcm de los denominadores de rs
+ent   = [int(r × m)]                                   # enteros exactos
+n_max = len(dias) × (máximo de operaciones en un día)
+cota  = len(dias) × Σ|ent| + 1
+con localcontext() y prec = cifras(cota) + 2 × cifras(n_max) + 3:     # cifras(x) = x.bit_length() // 3 + 1
+    pos = PosicionCerrada(dia, Decimal(e), Decimal(1), False, "", Decimal(0), Decimal(0))
+    valor, descartadas = remuestreo_por_dias(pos, dias, replicas=, semilla=, percentil=)
+si valor es None: (None, descartadas)
+si no: (Fraction(valor).limit_denominator(n_max) ÷ m, descartadas)
+```
+
+Por qué es exacto: las sumas son enteros que caben en `prec`. Solo redondea `total ÷ n`, con error menor que 1 ÷ (2 × n_max²); dos fracciones distintas de denominador ≤ n_max distan al menos 1 ÷ n_max²: `limit_denominator` devuelve la exacta y el orden no cambia. `bit_length`, y no `len(str(x))`, porque Python limita ese paso a 4.300 cifras.
+
+##### 5.5 N, meses que aportan y orden de los días
+
+- `N` = medidas de todos los comprobados. **`basta`**: N ≥ n_minimo Y al menos `minimo_meses` comprobados con alguna medida.
+- **mes-de-mas**: con los comprobados en el orden de la lista, sobra el i-ésimo si `basta` ya con los anteriores a él. Un «no válida» o un saltado no sobra nunca (M60).
+- **Orden (DU1)**: `dias` = los que abarca cada comprobado, también uno con 0 filas (M88), juntando los meses en orden CRONOLÓGICO. Los «no válida» y saltados no aportan días (M96). La operación va en el día de su `inicio` (campo `dia`). Todo lo que se imprime sale de aquí.
+- **Segunda cuenta**: los mismos días con los meses en el orden de `lista`. Si la LECTURA de alguna de las dos formas cambia, `orden-de-dias`, aunque la final fuera la misma. El lote fijo no entra, porque no tiene lectura. Si los dos órdenes son iguales, no se repite.
+
+##### 5.6 Límites de cuenta: DEFINICIÓN (para B y para C)
+
+Solo si las DOS formas dan gana. Una cuenta por forma y por mes comprobado, con las medidas de las filas de ese mes, cierren cuando cierren (M171). `K` capital, `U` riesgo en USD, `Z` huso de corte; `coste(o) = max(1, (D + resta) ÷ D)`. Un mes comprobado sin ninguna medida (M88) no da ningún saldo y no puede fallar.
+
+1. Las operaciones, ordenadas por (`fin`, `orden`): o₁ … oₙ (empates, por el orden del libro). `S₀ = K`; `Sₖ = Sₖ₋₁ + U × R(oₖ)`.
+2. `día(oₖ)` = fecha de `fin` en Z. Una que cierra a las 00:00:00 es del día que empieza (D7).
+3. `corte(H)` = Sⱼ, con j el número de operaciones con día anterior a H (K si no hay ninguna).
+4. Por cada oₖ, contra `corte(día(oₖ))`, dos saldos:
+   - **mínimo**: `Sₖ₋₁ − U × Σ coste(oᵢ)`, con i ≥ k e `inicio(oᵢ) ≤ fin(oₖ)`. Incluye a oₖ, a la que empata detrás y a la que abre en ese mismo instante.
+   - **después**: `Sₖ`.
+5. Por cada fecha H, todas las del calendario (también sábados, domingos y días sin cierres), desde la víspera del primer `inicio` hasta el día del último `fin`: `T` = las 00:00 de RELOJ de H + 1 en Z; j = cuántas tienen día ≤ H; abiertas = las i > j con `inicio(oᵢ) ≤ T`. Si hay alguna, un saldo **medianoche**: `Sⱼ − U × Σ coste(abiertas)`, contra `corte(H)`. No cambia el corte de H + 1, que es Sⱼ (M161).
+6. **Falla d)** si algún `corte − saldo ≥ diaria × K`. **Falla e)** si algún `saldo < K − total × K`. La forma falla si falla en algún mes. Se dice la letra y la forma, nunca el mes ni el día (DU24).
+
+##### 5.7 Límites de cuenta: ALGORITMO (solo para A)
+
+```
+saldos_de_cuenta(ops, rs, stops, K, U, Z):               # stops[i] = coste(ops[i])
+    si no hay ops: []
+    pendientes = índices por (fin, orden);  saldo = K;  traza = []
+    H = día en Z del menor inicio, menos un día;  ultimo = día en Z del mayor fin
+    mientras H <= ultimo:
+        corte = saldo                                    # nada de H se ha sumado todavía
+        mientras pendientes y día en Z de fin[pendientes[0]] == H:
+            o = pendientes[0]
+            abiertas = [x de pendientes si inicio[x] <= fin[o]]           # incluye a o
+            traza += Saldo(H, "minimo", corte, saldo − U × Σ stops[abiertas])
+            quitar o;  saldo += U × rs[o]
+            traza += Saldo(H, "despues", corte, saldo)
+        T = datetime.combine(H + 1 día, time(0), tzinfo=Z), pasado a UTC    # nunca «+24 horas»
+        abiertas = [x de pendientes si inicio[x] <= T]
+        si hay: traza += Saldo(H, "medianoche", corte, saldo − U × Σ stops[abiertas])
+        H += 1 día                                       # sobre date
+```
+
+Cada caso sin código aparte: medianoche, porque la que cierra a las 00:00 sigue en `pendientes`; empate y solape, porque la segunda sigue en `pendientes` al sumar la primera; día sin cierres, porque el bucle de dentro no corre y `saldo` es el de corte; mes siguiente, porque `ultimo` llega hasta su cierre.
+
+Ejemplo de traza (M157; K 100.000, U 500, tal_cual): cinco −1 R antes de las 16:00 y otra que abre a las 17:00 y cierra al día siguiente. Primer día: los cinco pares `minimo`/`despues`, hasta 97.500; `medianoche`, corte 100.000 y valor 97.000: falla d). Al día siguiente, corte 97.500.
+
+##### 5.8 Lecturas y rebajas
+
+- **De una forma**, la primera de `orden` (sin `insuficiente`) que cumpla: `gana`, N ≥ n_minimo, esperanza ≥ minima y bajo > 0; `no_gana`, esperanza < 0 o alto < alto_minimo; `no_concluyente`, siempre. Un percentil `None` no cumple nada. Todo, `Fraction` contra `Fraction`.
+- **Final**: si las formas difieren, `no_concluyente`. Si dan lo mismo y no es gana, esa. Si dan gana: con alguna rebaja, `no_concluyente`; sin ninguna, el texto provisional si los costes están `sin leer` o no hay ninguna mediana de ningún mes (M140, M141), y `gana` si la hay.
+- **Rebajas**: cada límite que falle en una forma; más de `tope_caidos` meses «no válida» con ALGUNA causa de las seis («otra» y los saltados no cuentan; se nombran los que cuentan); algún comprobado con `lo_habia_visto: true` y `tarde: true`; un caso no previsto tarde.
+
+##### 5.9 Lo que va sin lectura (todas, sobre las medidas de todos los comprobados)
+
+- **Control**: signo de P sin restar NADA, tampoco el exceso (M144). P igual a 0, sin signo, sea cual sea el USD. Si el signo es el del USD, casa; si no, también con USD 0, no casa.
+- **Mediana**: el central, o la media de los dos centrales. **Cuartiles**: `ordenados[(q × (n − 1)) // 100]`, con q 25 y 75.
+- **Margen**: cuántas con `U ÷ D × entrada ÷ N_apalancamiento > K`, estricto, D sin lo restado (M177).
+- **Deslizamiento**, por forma: `(esperanza − minima) ÷ (Σ(1 ÷ D) ÷ N)`.
+- **Fuera del horario**: `HH:MM` de `inicio` (truncando los segundos) en el huso del horario del PRIMER comprobado; dentro si `desde <= HH:MM < hasta` en algún tramo, comparando los textos (así vale `24:00`).
+- **Lote fijo**: esperanza y dos percentiles con los R de §5.3 y los días en orden cronológico.
+- **Réplicas descartadas**: las de la llamada del percentil bajo (las dos dan lo mismo).
+
+#### 6. EL ORÁCULO
+
+`tests/unit/oraculo_premisa_nasdaq.py`, sin funciones de test, bajo mypy estricto. No importa el guion.
+
+```python
+class Op(TypedDict):
+    orden: int             # posición en el libro, desde 1, sin repetir en el mes
+    dia: str               # AAAA-MM-DD de `inicio` en huso_operativa
+    inicio: datetime       # con huso, en UTC
+    fin: datetime          # igual; fin >= inicio
+    direccion: int         # 1 compra, -1 venta
+    entrada: Decimal       # precio del libro, > 0
+    stop: Decimal | None   # None: sin stop inicial
+    salida: Decimal
+    usd: Decimal
+
+def oraculo(
+    raiz: Path, declaracion: Mapping[str, Any], filas: Mapping[str, Sequence[Op]]
+) -> tuple[int, list[str]]: ...
+```
+
+- `raiz`: lee él mismo los siete yaml. Puede usar de `src/` los cargadores (`leer_yaml`, `cargar_criterio`, `cargar_registro`, `cargar_perfil`); NO `remuestreo_por_dias`: el sorteo lo hace con la definición de §5.4, en enteros sobre un denominador común, y un solo sorteo sirve para los dos percentiles.
+- `declaracion`: el dict que da `leer_yaml` de una declaración que YA pasa §1; no la valida.
+- `filas`: una clave por mes comprobado, `[]` si no tiene; TODAS las filas del libro, también las de fuera, ya legibles. El orden del libro es `orden`, no el de la lista. Cada `dia` es la fecha de `inicio` en huso_operativa y es un día de mercado del mes de su clave (de lunes a viernes y no declarado sin velas): lo garantiza el generador de C, y ni `resolver` ni el oráculo lo comprueban, porque es de `leer_libro` (M65).
+- Devuelve `(0, líneas)` de §4.2, §4.3 o §4.4, con el rótulo de enero y SIN el sello; o `(3, líneas)` con `fuera-maximo`, `mes-sin-terminar`, `filas-identicas`, `mes-de-mas` u `orden-de-dias`. Nunca `sin-declaracion`, `comision` ni un 2.
+- La cuenta la hace con la DEFINICIÓN de §5.6, recalculando cada saldo desde cero; no copia §5.7.
+
+El enfrentamiento de W4:
+
+```python
+crit = guion.cargar_el_criterio(raiz)
+suyas = {mes: [guion.Fila(**op) for op in ops] for mes, ops in filas.items()}
+codigo, lineas, _ = guion.resolver(crit, guion.interpretar(doc, crit), suyas)
+assert (codigo, lineas) == oraculo(raiz, doc, filas)
+```
+
+Y unos pocos casos de punta a punta, con xlsx inventado escrito desde las mismas `Op`: `medir(...)`, quitando las ocho últimas líneas (el sello) si la primera es `## La medida`, contra el oráculo.
+
+Coste: un cálculo hace 12 remuestreos (2 formas × 2 percentiles × 2 órdenes, y 4 del lote fijo). En las tandas se baja `replicas_remuestreo` en la COPIA del yaml; un caso va con las 10.000.
+
+#### 7. LO QUE QUEDA SIN CUBRIR
+
+| Fila | Por qué |
+|---|---|
+| M26 | que la cita diga lo que se afirma es un juicio de la rama |
+| M41 | sin velas no se ve si un día está mal declarado; solo si trae fila (M65) |
+| M135 | el comando no sabe que ya se corrió; deja a la vista el sha de la declaración y los de los siete yaml (DU13) |
+| M15 | un mes a medias no se declara: es el que toca pedir; el plazo es de la rama (DU14) |
+| M36, M64, M66, M87 | sin control propio: los caza `libro/recuento`, y solo si `filas` es el total de la pestaña |
+| M62 | sale como `libro/lector`, sin decir que falta la del control |
+| M79 | da `libro/celda` si le falta algo; con todas las celdas legibles no se distingue (DU4) |
+| M121 | no se da con los umbrales reales: se prueba sobre `lectura_de_forma` |
+| M169, M170 | ningún mes de la lista tiene cambio de hora: se prueban sobre `saldos_de_cuenta` e `instante` |
+
+Además: dos columnas con la misma cabecera (el lector da la última sin avisar) no se ven; el control lo delataría, sin cortar (DU12). PN:117 (la comisión a puntos) queda sin línea a propósito (D6, DU2). PN:155 (`la_f`) no se comprueba, que es lo que dice la clave; ADR-0092 §3, sin contrastar: vetado por LECTURA.md.
+
+M39 y M88 sí se pueden probar con libro: el lector da `[]` con solo la cabecera (medido).
+
+Dos cosas que D9 no llega a tapar, y que salen de cumplir el yaml (las dos van a las dudas para el consultor; W5 no las cuenta como hallazgo nuevo):
+
+- **No cortar también dice algo.** Si `grabado.ultimo` es anterior al último día de mercado y el comando no corta (M101), quien lee sabe que hay una fila ese último día; si corta por `mes-sin-terminar`, que no la hay. Lo impone PN:159 («lo que abarque más»). La rama de entrada escribe en `grabado` lo que dijo el trader, y no lo ajusta después de ver la salida.
+- **Un percentil puede coincidir con la media de R de un solo día.** Con tres días con operaciones o menos entre todos los meses, las réplicas que solo cogen el peor (o el mejor) pasan del 5 %, y el percentil impreso es justo la media de ese día; con un solo día en cada uno de dos meses, es la esperanza de un mes. La salida no lo rotula ni dice cuántos días hay, y ninguna clave pone un mínimo de días: el comando no se lo inventa. Pide 100 operaciones o más en tres días.
+
+#### 8. PARA LOS TESTS Y LAS MUTACIONES
+
+La raíz falsa copia los siete yaml, escribe la fuente inventada y un `knowledge/corpus/libros.yaml` con el sha de cada libro (`sha256_de`, nunca literal: el zip lleva la hora). No necesita `scripts/` ni git. El módulo se registra en `sys.modules` como `medir_premisa_nasdaq` antes de `exec_module` (lo pide `@dataclass`).
+
+| Función | Mutación | Dato que la mata |
+|---|---|---|
+| `pasa_de_fuera_maximo` | `>` por `>=` | 5 de 100 y 1 de 20 (M103) |
+| días que abarca | solo lo grabado; o solo las medidas | M101; M93 |
+| D y P | sin `abs`; dirección al revés | M77; una venta ganadora |
+| `basta`, `meses_de_mas` | sin exigir dos meses; mirar también el propio mes | M110; §4.6 |
+| exceso | sin `max(0, …)`; la mayor solo entre los medidos | M137; M139 |
+| `lectura_de_forma` | `>=` por `>`; `bajo > 0` por `>= 0` | M115; M116 |
+| `percentil_exacto` | sin precisión o sin `limit_denominator` | M117: −1/3, −1/3 y 2/3 en un día dan 0 exacto |
+| `saldos_de_cuenta` | `<=` por `<` en abiertas; en medianoche; sin `orden`; corte con stops; huso de los datos | M153; M158; M155; M161; M168 |
+| `fallos` | `>=` por `>`; `<` por `<=` | M147; M150 |
+| rebajas | quitar cada una; contar «otra» o los saltados | M124, M125, M127, M129; M126 |
+| final | PROVISIONAL sobre un gana rebajado | M132 |
+| `cuartil` | rango superior | D 1, 2, 3, 4: salen 1 y 3 |
+| criterio | dividir las pérdidas entre 100, o no dividir el riesgo | M08, M147 |
+
+Tres casos de `saldos_de_cuenta` y `fallos` hechos a mano, cada uno en el borde de d) (K 100.000, U 500, horas de Praga, días de un mes de la lista):
+
+1. **Medianoche**, tal_cual. El día 10 cierran cuatro de −1 R: 98.000. X abre a las 23:50 y cierra a las 00:00:00 del 11 con −1 R; Y abre a las 00:00:00 del 11. A las 00:00 están abiertas las dos: 98.000 − 1.000 = 97.000 contra 100.000, 3.000: falla d). Sin contar Y serían 2.500 y no fallaría. El corte del 11 es 98.000.
+2. **Empate**, tal_cual. Con 1.500 ya perdidos ese día, cierran a las 15:00, en este orden del libro, a (−1 R), b (+2 R) y c (−1 R). Al sumar a: 98.500 − 3 × 500 = 97.000, 3.000: falla d). Si las empatadas no contaran como abiertas, 2.000 y no fallaría.
+3. **Solape entre días**, D 7,5; todas pierden justo su stop (P = −D). L abre el 8 y cierra el 10 a las 12:00; el 8 cierran otras dos, el 9 ninguna, y el 10 cuatro antes que L. En menos_spread cada stop son 1,2 R, 600: corte del 10, 98.800; al sumar la cuarta, 97.000 − 2 × 600 = 95.800, 3.000: falla d) y no e). En tal_cual, 99.000 − 96.500 = 2.500: no falla. Si el corte restara el stop de L, 2.400 y no fallaría.
+
+Equivalentes, sin test posible: quitar `max(1, …)` (lo restado nunca es negativo); empezar en el día del primer `inicio` en vez de la víspera; quitar la medianoche en los días sin cierres, o para e).
+
+#### 9. ELECCIONES QUE NO SALEN DE UNA CLAVE (se declaran en el informe)
+
+1. Se calcula en puntos del índice, no en unidades mínimas: exacto y con la misma R (§5.1).
+2. El rótulo de enero va en toda línea que no es un título: de más, nunca de menos.
+3. El sello, solo con el cálculo completo.
+4. Un exponente de más de tres cifras es ilegible: colgaría la fracción.
+5. Filas idénticas y horas, por valor; temporalidades, por texto exacto («M15» y «15m» paran).
+6. `mes-de-mas` se mira cuando no hay otro corte.
+7. Sin comprobados, `operativa` puede ser `sin escribir` (DU25).
+8. La ruta absoluta y la comparación de rutas dan lo mismo en Windows y en Linux.
+9. `--libro MES=RUTA` es obligatorio aunque la declaración ya traiga la ruta: como en el guion anterior, abrir un libro se pide a la vista en la línea de comandos, y tiene que ser el declarado.
+10. El recuento de filas se comprueba antes que el día, al revés que en `errores_en_su_orden`: solo cambia qué error se nombra, y el guion anterior hace lo mismo.
+11. A `remuestreo_por_dias` se le pasa `R × m`, no el R (MC:64), y el resultado se divide entre `m`: es la misma cuenta, sin el redondeo de `Decimal` (§5.4).
+12. Si solo una de las formas da gana, se imprimen también las rebajas que no son de la cuenta, aunque la lectura ya es no_concluyente (D5).
+
+#### 10. LOS OTROS DISEÑOS, EN UNA LÍNEA
+
+- **Base**: «el que mejor se prueba» (núcleo puro, traza de saldos, percentil exacto, oráculo con las mismas filas).
+- **El más simple**, descartado: guarda la declaración como dict sin tipos y acumula para `mes-de-mas` la N de un mes que se corta. De él: una mediana es número o `no cubre`; `caso_no_previsto_tarde` es `false` o texto; el rótulo de enero en una sola regla; el horario comparado como texto; `filas_identicas` sin veredicto aparte.
+- **El que más se parece al anterior**, descartado: declaraciones del trader en una lista aparte que hay que cruzar con los meses, textos mitad con tildes y mitad sin ellas, y no dice cuánto se resta por los costes. De él: el sello solo con cálculo, el 2 cruzado en tres frases, el saltado sacado de su frase y la causa de cada celda.
 
 ## Estado
 
