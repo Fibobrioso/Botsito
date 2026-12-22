@@ -447,6 +447,20 @@ def oraculo(
         dias_de[mes] = [dia for dia in con_velas if primero <= dia <= ultimo]
     dias = [dia for mes in sorted(comprobados) for dia in dias_de[mes]]
     dias_como_la_lista = [dia for mes in comprobados for dia in dias_de[mes]]
+
+    # D9: de los n^n sorteos posibles, los que solo cogen un dia con operaciones y dias vacios.
+    cuantos = len(dias)
+    con_algo = len({op.dia for op in medidas})
+    sin_nada = (cuantos - con_algo) ** cuantos
+    de_uno_solo = con_algo * ((cuantos - con_algo + 1) ** cuantos - sin_nada)
+    if 100 * de_uno_solo >= min(p_bajo, 100 - p_alto) * (cuantos**cuantos - sin_nada):
+        return 3, [
+            _no_calcula(
+                "pocos-dias",
+                "las operaciones están en tan pocos días que un percentil podría ser el resultado"
+                " de un solo día, que no se imprime nunca",
+            )
+        ]
     sorteos = _sorteos(
         rentabilidad["semilla_remuestreo"], rentabilidad["replicas_remuestreo"], len(dias)
     )

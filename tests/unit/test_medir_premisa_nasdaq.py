@@ -2,7 +2,7 @@
 `docs/plan/PREMISA-NASDAQ.yaml`; rama `trabajo/comando-premisa-nasdaq`), sobre libros y
 declaraciones INVENTADOS en un repo temporal: ningun test lee un libro real.
 
-El id de cada caso es el de su fila en la matriz del informe (M01 a M193). Las cifras esperadas
+El id de cada caso es el de su fila en la matriz del informe (M01 a M194). Las cifras esperadas
 estan hechas a mano, con la cuenta al lado, y se escriben como texto o numero literal. Un precio
 inventado parte de 20000, y salvo que se diga otra cosa D son 10 puntos: con P puntos, R es P / 10
 tal cual y (P - 1,5) / 10 menos el spread. En la cuenta, 1 R son 500 USD: d) falla al perder 6 R
@@ -32,9 +32,9 @@ from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from fractions import Fraction
-from itertools import zip_longest
+from itertools import product, zip_longest
 from pathlib import Path
-from types import ModuleType
+from types import ModuleType, SimpleNamespace
 from typing import Any, TypedDict
 from zoneinfo import ZoneInfo
 
@@ -1935,6 +1935,48 @@ def test_una_operacion_que_cruza_la_medianoche_va_en_el_dia_en_que_abre(
 
 
 @pytest.mark.parametrize(
+    ("de_julio", "de_abril", "esperado"),
+    [pytest.param(3, 2, 3, id="M194-cinco-dias"), pytest.param(3, 3, 0, id="M194-seis-dias")],
+)
+def test_en_tan_pocos_dias_que_se_veria_uno_no_calcula(
+    comando: ModuleType, crit: Any, de_julio: int, de_abril: int, esperado: int
+) -> None:
+    """De 45 dias, k con operaciones: solo uno sale en k x ((46-k)^45 - (45-k)^45) de los 45^45
+    sorteos. Con 5 dias son el 5,09 % (5,11 % de los que cogen algo), y con 6, el 2,04 %."""
+
+    def en_pocos(dias: Sequence[str]) -> list[Op]:
+        return [op(dia, f"{10 + i // 6}:{i % 6}0", p="4") for dia in dias for i in range(25)]
+
+    c = caso({"2024-07": en_pocos(JULIO[:de_julio]), "2024-04": en_pocos(ABRIL[:de_abril])})
+    codigo, lineas = resolver(comando, crit, c)
+    assert codigo == esperado
+    if esperado == 3:
+        assert lineas == [
+            "NO CALCULA [pocos-dias]: las operaciones están en tan pocos días que un percentil "
+            "podría ser el resultado de un solo día, que no se imprime nunca"
+        ]
+
+
+@pytest.mark.parametrize("con_operaciones", [1, 2, 3, 4])
+def test_la_parte_de_un_dia_solo_se_cuenta_sorteo_a_sorteo(
+    comando: ModuleType, con_operaciones: int
+) -> None:
+    """Los 4^4 = 256 sorteos de cuatro dias, uno a uno, contra la formula y con todo percentil. El
+    alto cuenta lo que deja por encima: 95 es como 5. Con un dia, 175 sorteos cogen algo y los 175,
+    ese solo: el 100 %, y no el 68 % de los 256."""
+    dias = ["a", "b", "c", "d"]
+    con = dias[:con_operaciones]
+    sorteos = [set(s) & set(con) for s in product(dias, repeat=4)]
+    parte = Fraction(sum(len(s) == 1 for s in sorteos), sum(bool(s) for s in sorteos))
+    for p in range(1, 100):
+        for crit in (
+            SimpleNamespace(p_bajo=p, p_alto=0),
+            SimpleNamespace(p_bajo=100, p_alto=100 - p),
+        ):
+            assert comando.se_ve_un_dia(con * 3, dias, crit) is (parte >= Fraction(p, 100))
+
+
+@pytest.mark.parametrize(
     ("en_la_lista", "esperado"),
     [pytest.param("-0.1", 3, id="M97-M192"), pytest.param("0.2", 0, id="M97-no-cambia")],
 )
@@ -3252,7 +3294,7 @@ def test_el_guion_no_lleva_ninguna_cifra_ni_texto_del_criterio() -> None:
 
 # =========================================================================== 12. el oraculo
 
-SEMILLAS = 41  # una vuelta entera a PERFILES; la tanda larga se corre subiendola
+SEMILLAS = 42  # una vuelta entera a PERFILES; la tanda larga se corre subiendola
 REPLICAS = 200  # en la copia del yaml; un test va con las 10.000 del criterio
 SEMILLA_DEL_SORTEO = 20261107  # la de criterio_fidelidad.yaml, para poner un percentil en su borde
 
@@ -3625,11 +3667,12 @@ def orden_de_dias(azar: random.Random) -> Caso:
     return vestir(azar, armar(azar, filas), dias=False)
 
 
-def concentrado(azar: random.Random) -> Caso:
-    """Todas las operaciones de cada mes en uno o dos dias: replicas que no cogen ninguna."""
+def concentrado(azar: random.Random, por_mes: tuple[int, int] = (3, 3)) -> Caso:
+    """Todas las operaciones de cada mes en unos pocos dias: replicas que no cogen ninguna. Con uno
+    o dos por mes, el percentil seria el de un dia solo."""
     filas = {}
     for mes in dos_meses(azar):
-        dias = azar.sample(mercado(mes), azar.randint(1, 2))
+        dias = azar.sample(mercado(mes), azar.randint(*por_mes))
         rs = [Decimal(azar.choice(GANAN)) for _ in range(azar.randint(52, 60))]
         filas[mes] = repartidas(azar, dias, rs)
     return vestir(azar, armar(azar, filas))
@@ -3857,6 +3900,7 @@ PERFILES: dict[str, Perfil] = {
     "identicas-declaradas": lambda a: identicas(a, declarada=True),
     "de-mas": de_mas,
     "orden-de-dias": orden_de_dias,
+    "pocos-dias": lambda a: concentrado(a, (1, 2)),
 }
 
 
@@ -3921,13 +3965,20 @@ def test_el_guion_y_el_oraculo_dan_lo_mismo(
     assert not distinta, f"semilla {semilla}, perfil {perfil_de(semilla)}: {distinta}"
 
 
-def test_una_semilla_con_las_replicas_del_criterio(comando: ModuleType, tmp_path: Path) -> None:
-    """Las 10.000, con un caso que se calcula entero."""
+@pytest.mark.parametrize("perfil", ["costes-a-medias", "concentrado"])
+def test_una_semilla_con_las_replicas_del_criterio(
+    comando: ModuleType, tmp_path: Path, perfil: str
+) -> None:
+    """Las 10.000, con un caso que se calcula entero; en el concentrado, unas pocas no cogen
+    ninguna operacion y se descartan."""
     repo = Repo(tmp_path / "repo", replicas=10_000)
-    semilla = list(PERFILES).index("costes-a-medias")
+    semilla = list(PERFILES).index(perfil)
     c = inventar(semilla)
     guion = del_guion(comando, repo, semilla, c)
     assert guion[0] == 0 and guion[1][0] == "## La medida"
+    descartadas = re.search(r"descartadas (\d+)", linea(guion[1], "tal_cual: esperanza"))
+    assert descartadas is not None
+    assert (int(descartadas[1]) > 0) is (perfil == "concentrado")
     distinta = primera_distinta(guion, del_oraculo(repo, c))
     assert not distinta, f"semilla {semilla}, perfil {perfil_de(semilla)}: {distinta}"
 
@@ -4015,7 +4066,6 @@ MOLDES = (
         for forma in DOS_FORMAS
         for lectura in ("gana", "no_gana", "no_concluyente")
     ),
-    rf"\w+: {TRES_CIFRAS} [1-9]\d*; lectura \w+",
     *(rf"{forma}: d\) {falla}; e\) .+" for forma in DOS_FORMAS for falla in ("falla", "no falla")),
     *(rf"{forma}: d\) .+; e\) {falla}" for forma in DOS_FORMAS for falla in ("falla", "no falla")),
     r"operaciones que no entran en la cuenta \(sin stop inicial o con D igual a 0\): \d+",
@@ -4045,6 +4095,7 @@ MOLDES = (
             "filas-identicas",
             "mes-de-mas",
             "orden-de-dias",
+            "pocos-dias",
         )
     ),
 )
@@ -4053,7 +4104,7 @@ MOLDES = (
 def test_las_semillas_llegan_a_todo_lo_que_se_puede_imprimir(
     comando: ModuleType, enfrentado: Repo, vistas: dict[int, Salida]
 ) -> None:
-    """Las tres lecturas en cada forma, las cinco finales, los cinco codigos 3 de `resolver`, todas
+    """Las tres lecturas en cada forma, las cinco finales, los seis codigos 3 de `resolver`, todas
     las rebajas y cada linea de la salida; y ninguna linea que no este en la lista."""
     for semilla in range(SEMILLAS):
         if semilla not in vistas:

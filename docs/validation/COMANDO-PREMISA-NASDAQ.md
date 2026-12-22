@@ -35,10 +35,10 @@ La base cuadra con la del encargo en todo.
 | Apertura de la rama y fase 0 | hecha (dabc600e) |
 | W2 · diseñar | hecha en 2f8ca9a9 (7 agentes: tres diseños, un juez, dos críticos y un cierre) |
 | W3 · escribir y W4 · enfrentar | hechas, en 453fd6ef (4 agentes; dos rondas; 1.640 libros al azar sin ninguna diferencia) |
-| W5 · atacar | hecha (19 agentes; tres rondas; 178 mutaciones distintas, una viva, declarada) |
+| W5 · atacar | hecha en 4f3ecaa0 (19 agentes; tres rondas; 178 mutaciones distintas, una viva, declarada) |
 | W6 · contrastar | hecha, en el commit de W5 (4 agentes; 235 filas, ninguna incumplida) |
-| Entrega (README, revisor, CI de `fix/`) | pendiente |
-| Cola (diagnóstico sin rama) | pendiente |
+| Entrega (README, revisor, CI de `fix/`) | hecha, en el último commit |
+| Cola (diagnóstico sin rama) | va después de la entrega y fuera del repo: lo dice el mensaje final |
 
 ## 3. 0.0 · Afirmaciones del consultor
 
@@ -82,7 +82,7 @@ De W1, con otro agente intentando tumbar cada punto. Ninguno obliga a parar; el 
 2. **Las frases con algo dentro son más que las tres de D1.** También `dateEnd`, los «dos» meses,
    «gana, PROVISIONAL», la frase de enero y el motivo del salto. Todas se extraen igual, con patrón
    estricto.
-3. **Comisión.** El yaml manda pasarla a puntos; D6 manda negarse. Se sigue D6 (DU2). En W6 quedará
+3. **Comisión.** El yaml manda pasarla a puntos; D6 manda negarse. Se sigue D6 (DU2). Queda
    como clave sin línea, a propósito.
 4. **El orden de los días en el sorteo** no lo fija ninguna clave y mueve los percentiles (DU1).
 5. **Un mes comprobado de más.** `meses.los_demas` dice que los meses entran «mirando solo N» y
@@ -102,7 +102,7 @@ ninguna decisión, y el yaml se puede cumplir. Para seguir, la sesión decide:
 
 1. La matriz de casos (anexo) manda sobre el diseño, con las salidas que propone para cada duda.
 2. Con cada duda que puede cambiar la lectura, el comando se niega; con las que solo cambian algo que
-   se imprime, se elige lo simple. Las dos listas, en «Dudas para el consultor».
+   se imprime, se elige lo simple. Las dos listas, en «Lo que necesito que decidas».
 3. La apertura y la fase 0 van en un solo commit, para ahorrar un `make check` de más de veinte
    minutos (desviación 1).
 4. W1 hace de auditor del encargo: su primer agente contrastó la 0.0 y D1 a D9 con el repo, y no se
@@ -116,6 +116,9 @@ ninguna decisión, y el yaml se puede cumplir. Para seguir, la sesión decide:
    escriben o deciden, con Opus: es la preferencia de Aleks sobre el coste, guardada en la memoria.
 4. W5 y W6 van en un solo commit: W6 solo cambió cuatro comentarios del docstring y acabó antes del
    `make check` de W5, que tarda veinte minutos.
+5. D2 pide cada cita «con su fuente en el repo», y el comando solo admite los `.md` de `docs/validation` y
+   `docs/encargos` (W5, punto 6). Deja fuera `knowledge/feedback/`: si la cita del trader acaba ahí, la rama
+   de entrada la copia en su informe o amplía la lista, que está en `CARPETAS_DE_FUENTES`.
 
 ## W1 · Leer
 
@@ -238,8 +241,9 @@ Lo que podía dar una lectura que no era:
    columna repetida coge una de las dos sin avisar; coge la hoja por su orden y no por su relación; de
    un texto compartido da el índice; de VERDADERO, un 1; de una fórmula sin valor, nada; y de una
    celda sin su referencia, nada. El comando mira el fichero por dentro antes de llamar al lector y
-   para en todos (`libro/lector`). Un libro guardado otra vez con Excel lleva textos compartidos, así
-   que para siempre: hay que usar el que da la plataforma.
+   para en todos (`libro/lector`). Un libro guardado otra vez con Excel lleva textos compartidos, y el
+   comando se niega a leerlo: hay que usar el que da la plataforma. Que ese no los lleve se supone por
+   un solo libro, el de mayo de 2026 (`docs/validation/MAYO-DEV.md:189-190`): DU34.
 4. **El mismo libro, con la misma pestaña, en dos meses**: el lector aparta las filas del otro mes sin
    decirlo. Para (`declaracion/libro`).
 5. **Una mediana de un mes futuro o a medias quitaba el PROVISIONAL.** El yaml pide que el mes entero
@@ -281,8 +285,9 @@ copia y comprueba que la misma prueba da otra cosa.
 
 - El guion y el oráculo: 2.050 semillas tras la primera ronda y otras 2.050 con todos los arreglos
   puestos, sin ninguna diferencia. Las dos líneas nuevas del oráculo las escribió la sesión, que ya
-  había leído el guion; el cálculo del oráculo no se tocó.
-- El fichero de tests: 115 funciones y 537 casos, en unos 28 segundos.
+  había leído el guion; el cálculo del oráculo no se tocó. Y lo mismo la regla de `pocos-dias`, que en el
+  oráculo se cuenta con enteros: con ella puesta, otras 2.100 semillas sin ninguna diferencia.
+- El fichero de tests: 115 funciones y 537 casos, en unos 28 segundos; tras el revisor, 117 y 545, en unos 29 segundos.
 - El peor bucle: una salida en el año 9998 hace que la cuenta recorra casi tres millones de días. Tarda
   54 segundos y acaba. Se deja así.
 - 2.070 operaciones en un mes: menos de un segundo.
@@ -309,7 +314,8 @@ otros dos que intentan tumbar lo que marcaron. Sin errores y sin negativas de la
 | `docs/plan/PREMISA-NASDAQ.yaml`, clave por clave | 157 | 100 | 51 | 4 | 2 | 0 |
 | D1 a D9, W3 y W4, frase por frase | 78 | 68 | — | 2 | 8 | 3 |
 
-Ninguna clave ni ninguna letra incumplida. De las diez marcadas, siete no pedían nada: seis eran de
+Ninguna clave ni ninguna letra incumplida, según W6; el revisor encontró después un borde de D9 (DU26),
+ya arreglado. De las diez marcadas, siete no pedían nada: seis eran de
 proceso o ya las vigila el contrato, y la otra es el «nunca menos de 1» del coste del stop (PN:149),
 que con un spread positivo se cumple solo. Las tres que se sostienen: el docstring callaba cuatro
 reglas de W5 (escritas), y faltaban el tiempo del fichero de tests y el recuento de la última tanda
@@ -339,14 +345,49 @@ con el vídeo, los plazos, el instrumento o lo que se le pide al trader.
 | hacia las 04:01 | la sesión | `export CARGA_MUTACIONES=…; uv run pytest …` | ese nombre de entorno no está en la lista | sin la variable, como propone: la ruta, escrita en el test temporal |
 | 04:02 | la sesión | tres lecturas y, al final, `date` | delante de una ejecución solo va preparación | en su llamada. Es el descuido más repetido de la noche |
 | 04:24 | la sesión | `uv run ruff check … \| tail -3; uv run botsito state check` | delante de una ejecución solo va preparación | cada uno en su llamada |
+| 04:49 | la sesión | `cat > …/b1.py <<'EOF' …` y, en el mismo comando, `python …/b1.py .` | delante de una ejecución solo va preparación | el guion, con Write, y lanzado en otra llamada: la forma que propone |
+
+Con qué letra de «Una guardia no se rodea» (CLAUDE.md) se siguió cada una:
+
+- **b)**, la forma que dan la guardia o CLAUDE.md: 00:54, 01:16, 01:43 y 01:45 (`date`), 03:27, 03:47, 04:01,
+  04:02, 04:24, 04:49 y la de `T=1`.
+- **c)**, lo que dice el encargo: 02:56 (la constante de semillas) y 03:28 (una copia en `tmp_path`).
+- **d)**, se renunció: las tres de W1 y las lecturas de W2, la de 01:17 con `sed` y la del `ls` de W5. Las
+  que eran una medida van abajo; la de `sed` solo quitaba líneas en blanco de un borrador, y la del primer
+  crítico buscaba el fichero de ADR-0102, que leyó otro agente.
+- **Dos que el consultor tiene que juzgar**, porque el resultado se consiguió con otra herramienta que
+  el mensaje no nombraba: a las 01:17, los finales de línea, con `git ls-files --eol` en lugar de `grep` con
+  `$'\r'`; y a las 03:48, una edición del fichero de tests, con la herramienta de edición en lugar de
+  `sed -i`. La sesión lo leyó como usar la herramienta que toca; ninguna de las dos abre nada protegido.
+- «Sin hora»: el agente no la dio y la sesión no la sabe. Es un fallo de la letra e).
 
 ## Lo que no pude medir
 
 - ADR-0092 §3 (`limites_de_cuenta.la_f`): sin contrastar, ADR vetado por LECTURA.md.
+- Cómo escribe FX Replay un libro de NAS100: no ha llegado ninguno (DU4, DU6 y DU34).
+- W1: que los patrones del lector del yaml casan, con `grep` (los prueban los tests), y la mitad de los tests
+  que iba a mirar el lector del guion anterior.
+- W2: las lecturas que dos diseñadores encadenaron con `date`. No las repitieron.
+- W5: lanzar las mutaciones en un clon, y cómo escribe `argparse` sus errores (lo prueba un test).
+- Las tandas largas, partidas en trozos con un guion propio: se corrieron de una vez.
 
-## Dudas para el consultor
+## Lo que necesito que decidas
 
-Lo que ninguna clave del yaml ni D1 a D9 resuelve. Las siglas, en el anexo.
+Lo que ninguna clave del yaml ni D1 a D9 resuelve: 34 dudas, cada una con lo que hace hoy el comando y
+una propuesta. Las siglas, en el anexo. **Urgen las que hay que contestar antes de que alguien abra un
+libro**, porque después cuentan como caso no previsto tardío (PN:137):
+
+1. **DU1**: que los días se junten en orden cronológico. **DU2**: cómo pasa a puntos una comisión.
+2. **DU3 y DU4**: qué son dos filas iguales, dos que solo cambian en la salida, una orden sin llenar y
+   una operación abierta al acabar el mes.
+3. **DU32**: pedirle al trader una sesión y un libro por mes. **DU14**: qué es un mes pedido que no
+   empieza (z3).
+4. **DU30, DU31 y DU34**: cómo comprueba la rama de entrada que los precios vienen en la escala
+   declarada, y qué se hace si el libro trae textos compartidos.
+5. **DU13**: no volver a lanzar el comando con otra declaración sin una decisión escrita.
+6. **DU33**: todo lo que cambie el yaml, en una sola enmienda antes de la rama de entrada.
+
+Con las demás, basta con decir si vale la propuesta.
 
 ### A. Pueden cambiar la LECTURA
 
@@ -361,7 +402,7 @@ Lo que ninguna clave del yaml ni D1 a D9 resuelve. Las siglas, en el anexo.
 - **DU9 · `dateEnd` en la hora repetida o inexistente del cambio de hora.** Solo con una operación abierta semanas o meses. **El comando**: 2, «dateEnd ilegible». **Propuesta**: dejarlo así.
 - **DU10 · La base de la pérdida diaria no es `saldo_corte_diario`.** Hoy lo es (PA:1965). **El comando**: 2, porque PN:147 solo describe esa. **Propuesta**: dejarlo así.
 - **DU11 · El «capital inicial» no tiene clave.** **El comando**: `condiciones.cuenta_usd` (PN:38), y 2 si no es igual al `saldo_inicial_cuenta` del perfil (PF:60). **Propuesta**: confirmarlo.
-- **DU26 · Un percentil puede ser la media de R de un solo día (D9).** Con tres días con operaciones o menos entre todos los meses, el percentil 5 impreso es justo el peor día. Pide cien operaciones en tres días. **El comando** lo imprime: ninguna clave pone un mínimo de días y no se lo inventa. **Propuesta**: que el consultor fije un mínimo de días con operaciones, o que lo acepte como caso imposible.
+- **DU26 · Cuando las operaciones caen en muy pocos días, un percentil puede ser la media de R de uno solo (D9).** Con tres días o menos de los 45 de dos meses lo es siempre; con cuatro o cinco, a veces. **El comando**, desde el revisor: 3 (`pocos-dias`) con cinco o menos, porque D9 dice «NUNCA»; el umbral no es una cifra nueva, sale del propio percentil. La consecuencia: un libro así no tiene lectura nunca, aunque PN:130-134 se la daría. No va a pasar con uno normal: pide cien operaciones en cinco días. Con seis o más, un percentil solo puede coincidir con el R de un día por casualidad o porque varios días tengan el mismo, y entonces no señala a ninguno. **Propuesta**: dejarlo así.
 - **DU29 · Un mes que sobra y que no vale o se saltó.** Los anteriores de la lista ya bastaban y aun así se declara uno más, «no válida» o saltado. PN:24 dice cuándo entra un mes, no qué se hace con uno que entró sin tener que entrar; y contarlo puede tumbar un «gana» (PN:136). **El comando**: 3. **Propuesta**: que no se declare, y que el informe de la rama de entrada lo diga: ese mes no había que pedirlo.
 
 Las que el comando NO puede ver, y por eso no puede negarse:
@@ -374,6 +415,7 @@ Las que el comando NO puede ver, y por eso no puede negarse:
 - **DU31 · La misma escala mal puesta en todos los meses, o en el único medido.** Nada con que compararla. **Propuesta**: que la rama de entrada pegue la medida (un precio del libro junto al de las velas a esa hora) y mire si los cuartiles de D que se imprimen son creíbles.
 - **DU32 · Un libro con dos meses.** Si el trader hace dos en una misma sesión de FX Replay, el libro los trae juntos y PN:181 lo hace error: caerían los dos. **Propuesta**: pedirle una sesión y un libro por mes. Y confirmar que `filas` son todas las de la pestaña, porque PN:182 dice «del mes» y es lo que permite ver una fila de más.
 - **DU33 · Qué pasa si se enmienda el yaml.** El comando solo corre con el texto de hoy. **Propuesta**: que lo que el consultor decida sobre z1 a z5, DU1 y DU2 entre en una sola enmienda ANTES de la rama de entrada, y que esa rama relea el guion y cambie el sha en él y en `tests/unit/test_premisa_nasdaq.py`.
+- **DU34 · Que el libro de NAS100 no traiga textos compartidos.** El comando para con uno solo en las columnas que lee, porque el lector daría su índice en lugar del texto. Que FX Replay no los escribe solo consta del libro de mayo de 2026 (`docs/validation/MAYO-DEV.md:189-190`). Si los trajera, la segunda exportación también, y PN:190 haría «no válida» el mes por el formato y no por el trader. **Propuesta**: que la rama de entrada mire la estructura del fichero, sin abrir ninguna celda, antes de nada; si los trae, se arregla primero el lector, y no se cuenta como fallo del mes.
 
 ### B. Solo cambian lo que se imprime o el código de salida: se elige lo simple y se declara
 
@@ -400,6 +442,262 @@ Las que el comando NO puede ver, y por eso no puede negarse:
 - PN:117 (pasar la comisión a puntos) queda sin línea que la cumpla, a propósito, por D6 (DU2).
 - La lista de frases de D1 está corta: ver M06.
 - `la_f` (PN:155) remite a ADR-0092 §3: sin contrastar, ADR vetado por LECTURA.md. El comando no la comprueba, que es lo que dice la clave.
+
+## El encargo, punto por punto
+
+| # | Qué pide | Estado | Evidencia |
+|---|---|---|---|
+| 1 | Comprobar la BASE y lanzar W1 antes de abrir | Hecho | §1; W1 |
+| 2 | No cambian el yaml, ADR-0102, `src/`, `knowledge/`, `config/`, `.claude/` ni el guion anterior con sus tests | Hecho | `git diff --stat main` solo trae las rutas del contrato |
+| 3 | Ningún libro, vídeo ni captura abiertos, nada bajado y nada real medido | Hecho | todos los libros los escribe el fichero de tests |
+| 4 | LECTURA.md, sin levantar vetos, mandada a cada agente | Hecho | los guiones de los workflows abren con esa orden |
+| 5 | Contrato: riesgo medio, tramo R4, esas rutas | Hecho | `contrato.yaml` |
+| 6 | Reglas 1 a 4: solo la sesión escribe, 4 agentes como mucho, la guardia no se rodea, los agentes no ejecutan | Hecho | lo afirma la sesión: los guiones de los workflows, fuera del repo, llevan el tope de 4 y la orden de no ejecutar; y «Negativas de la guardia», con dos por juzgar |
+| 7 | Regla 5: un commit sellado por fase | Hecho de otra forma | W1 y la fase 0 van en el de apertura (desviación 1), y W6, en el de W5 (desviación 4) |
+| 8 | Regla 6: tres rondas como mucho | Hecho | W4, dos; W5, tres |
+| 9 | Regla 7: nada se adopta sin que otro intente tumbarlo | Hecho | W5 y W6 |
+| 10 | Regla 8: con una duda que cambie la lectura, el comando se niega | Hecho, salvo lo que no puede ver | DU12 a DU14 y DU30 a DU32, y la segunda mitad de DU3 |
+| 11 | Regla 9: el título de las dudas | Hecho | cambia en este commit |
+| 12 | La 0.0 | Hecho | §3 |
+| 13 | D1 a D9 | Hecho | W6, y D9 en su borde, tras el revisor (DU26) |
+| 14 | W1 a W6 | Hecho | sus apartados |
+| 15 | `scripts/README.md` | Hecho | la entrada nueva y la frase corregida |
+| 16 | El recuento de tests, en el commit que los añade | Hecho | `PROJECT_STATE.md`, en 453fd6ef, en 4f3ecaa0 y en el de la entrega |
+| 17 | `DEUDA.md` no se toca | Hecho | sin diff; «Para la orden de cierre», 1 y 2 |
+| 18 | Revisor, `make check`, `fix/` y CI | Hecho | «El revisor»; el run del último commit va en el mensaje final |
+| 19 | Fila de HOLDOUT si pasa la medianoche | No hizo falta | todo, el 2026-12-22 |
+
+## Exposiciones
+
+Ninguna. La fila del día de `docs/validation/HOLDOUT-EXPOSICIONES.md` declara lo que leen los
+`make check`. No llegó nada del trader durante la noche, que la sesión sepa: no se miró su carpeta.
+
+## La CI de Linux
+
+Run 51025358583, de 4f3ecaa0 (W5 y W6): la CI de `fix/` ACEPTADA. 4.732 tests en verde y un solo fallo,
+el que causa el nombre `fix/` (`tests/unit/test_cli.py::test_state_check_ok_on_real_repo`), contado en
+`gh run view 51025358583 --log-failed`. El del último commit no puede ir aquí: va en el mensaje final.
+
+## Para la orden de cierre
+
+Son propuestas: nada de esto está tocado.
+
+1. `docs/state/DEUDA.md`, la línea 120 («Textos que ADR-0102 deja viejos…»): se acorta, sin
+   `scripts/README.md:135`, que paga esta rama. Quedan `docs/sesion-9/PREGUNTAS.md:8-10`, ADR-0101,
+   punto 2, e `instrumento` en `knowledge/spec/parametros.yaml`.
+2. `docs/state/DEUDA.md`, dos líneas nuevas:
+   - El lector único de los libros (src/botsito/corpus/libro.py) da por buenos, sin decirlo, un libro con la pestaña o una columna repetida, la hoja por su orden y no por su relación, un texto compartido (da su índice), un booleano (1), una fórmula sin valor y una celda sin su referencia (nada); medido con libros inventados (COMANDO-PREMISA-NASDAQ.md, «W5 · Atacar»). scripts/medir_premisa_nasdaq.py lo mira por su cuenta (comprobar_por_dentro); lo demás que lee libros, no. Dueño: la próxima rama que toque el lector, que después puede quitar esa función.
+   - scripts/medir_premisa_nasdaq.py no ve una celda de precio en otra escala dentro de un mes, ni la misma escala mal puesta en todos (COMANDO-PREMISA-NASDAQ.md, DU30 y DU31). Dueño: la rama de entrada de NAS100.
+3. Next Action, F: la (1), hecha. Queda la (2), la rama de entrada, y delante de ella las decisiones de
+   «Lo que necesito que decidas» que cambien el yaml, en una sola enmienda.
+4. Hoja de ruta, R4.11, Estado: «ABIERTA; el comando de la medida, HECHO
+   (`trabajo/comando-premisa-nasdaq`); falta la rama de entrada de julio, cuando estén la declaración,
+   la operativa y el libro».
+5. Para la rama de entrada, además de lo que ya hereda: contar las filas de la pestaña por otra vía que
+   el comando; guardar la fecha de cada mensaje del trader que sostenga un «tarde»; declarar los días
+   sin velas mirando las velas; y no ajustar `grabado` después de ver la salida (DU27).
+
+## El revisor
+
+Subagente `revisor`, con el alcance del encargo, sobre 4f3ecaa0 y lo estadiado: 0 bloquea, 3 importa,
+5 menores. Su informe, tal cual; sus números de línea son los de antes de los arreglos.
+
+> ## Informe del revisor · trabajo/comando-premisa-nasdaq · 2026-12-22
+>
+> Base `6d9b2795`. Revisado: dabc600e, 2f8ca9a9, 453fd6ef, 4f3ecaa0 y lo estadiado (`scripts/README.md` y el informe). «PN» es `docs/plan/PREMISA-NASDAQ.yaml`; «el informe», `docs/validation/COMANDO-PREMISA-NASDAQ.md`.
+>
+> ### Eje (a) · Reglas de la casa
+> Resumen: 0 bloquea, 2 importa, 3 menor.
+>
+> | # | Gravedad | Hallazgo | Evidencia |
+> |---|---|---|---|
+> | a1 | importa | **El comando supone que el libro de la plataforma no lleva textos compartidos. El informe no cita de dónde sale ni lo pone entre las dudas.** Una sola celda `t="s"` en una columna declarada para el comando. El informe dice «hay que usar el que da la plataforma», pero no dice que se sepa cómo escribe la plataforma. Lo único que encontré en el repo es de un solo libro, el de mayo de 2026: «el libro no usa `sharedStrings`». Si la exportación de NAS100 los trajera, la segunda exportación traería lo mismo. PN:190 haría entonces «no válida» el mes por el formato, no por el trader. Es el mismo riesgo que DU4 sí recoge para las órdenes sin llenar. Falta citar la evidencia y añadirlo a las dudas, o a «Para la rama de entrada» | `scripts/medir_premisa_nasdaq.py:1156-1163`; informe:237-242 y 451-468 (no lo nombra); `docs/validation/MAYO-DEV.md:189-190`; PN:190 |
+> | a2 | importa | **La sección «Negativas de la guardia» no cumple del todo las letras d) y e) de CLAUDE.md, «Una guardia no se rodea».** (1) Varias filas dicen que se renunció o que algo «quedó sin mirar», y «Lo que no pude medir» solo trae ADR-0092 §3. La letra d) manda apuntarlo ahí, y el encargo pide «lo que no se pudo». (2) Cuatro filas van «sin hora», y la letra e) pide la hora. (3) En dos filas se hizo lo mismo con otra herramienta (`git ls-files --eol`; la de edición en lugar de `sed -i`) sin decir qué letra lo ampara. El mensaje de `sed` solo enumera los programas admitidos. No veo un rodeo probado. No lo pongo como «bloquea» porque los hechos están escritos en la tabla: falta llevarlos a su sitio y nombrar la letra | informe:325, 330, 331 y 336 (renuncias); 325, 326, 335 y 336 (sin hora); 329 y 338 (otra herramienta); 343-345; `.claude/hooks/guardia.py:3403-3410` |
+> | a3 | menor | Frase ambigua: «Un libro guardado otra vez con Excel lleva textos compartidos, así que para siempre» se lee como «eternamente». Quiere decir «así que el comando se detiene siempre» | informe:241-242 |
+> | a4 | menor | Tiempo verbal viejo: «En W6 quedará como clave sin línea». W6 ya está hecho | informe:85-86 |
+> | a5 | menor | M124 y M131 llevan «sí» en la columna T, pero ningún test lleva esos ids, y el docstring dice que el id de cada caso es el de su fila. Los casos sí están cubiertos: M124 por los de `PATRONES` y M150, y M131 por `EJEMPLO`. Falta la etiqueta | informe, filas M124 y M131; `tests/unit/test_medir_premisa_nasdaq.py:5` |
+>
+> Comprobado sin hallazgos:
+> - **Contrato.** Salida de `contrato_rama.py`: «CONTRATO: 10 ficheros dentro del contrato de trabajo/comando-premisa-nasdaq (riesgo medio, artefacto docs/validation/COMANDO-PREMISA-NASDAQ.md, tramo 'R4', 3 comprobaciones para el revisor)» y «G2: fila de HOLDOUT-EXPOSICIONES del 2026-12-22 para trabajo/comando-premisa-nasdaq, estadiada».
+> - **Comprobaciones del contrato.** `state check`, OK. Los tres ficheros de tests, en verde: 537 casos en el de la rama, y los otros dos aparte.
+> - **Sello.** `make-check.log`: «4830 passed, 6 xfailed», sello sobre el árbol `59753f08…`, que es el de HEAD (`git rev-parse "HEAD^{tree}"`). «PICO DE MEMORIA»: 601 MiB.
+> - **Trailers.** Ningún commit toca `knowledge/spec` ni `knowledge/cases`, así que no hace falta `Fuente:`.
+> - **Holdout.** Una sola fila nueva, la del día, que nombra la rama. Ningún fichero de la rama está en `knowledge/`, `data/` ni `src/`.
+> - **Regímenes, ambigüedades, ADR, `cita` y evidencia nueva.** Nada que mirar: la rama no toca esos ficheros. Tampoco cambia ningún informe cerrado.
+> - **Ensayos.** El único clon declarado fue de `git worktree` y no queda ninguno. No hay copias sueltas en el diff.
+> - **Citas contrastadas.** PN:24, 103, 120, 136, 149, 181, 185 y 190; `medir_premisa_costes.py:82-84`, 469, 478 y 669; `criterio_fidelidad.py:611-646`; `viabilidad_trader.py:259` y 309; `ADR-PREMISA-NASDAQ.md:1021`. Todas sostienen lo que se dice.
+> - **Recuentos.** 115 funciones de test (2.567 − 2.452); 1.754, 668 y 4.014 líneas en 453fd6ef; las sumas de las tablas de W5 y W6 cuadran.
+>
+> ### Eje (b) · Encargo
+> Resumen: 0 bloquea, 1 importa, 2 menor. Requisitos: 25; 22 hechos, 1 hecho de otra forma (declarado), 2 parciales, 0 no hechos.
+>
+> | # | Requisito | Estado | Evidencia |
+> |---|---|---|---|
+> | 1 | BASE comprobada y W1 antes de abrir | Hecho | informe §1 y «W1 · Leer». El merge-base es 6d9b2795 |
+> | 2 | Lo que no cambia | Hecho | `git diff --name-status main...HEAD` y `git status --short`: solo rutas del contrato |
+> | 3 | Contrato: riesgo, tramo y rutas | Hecho | `contrato.yaml:1-32` |
+> | 4 | 0.0, las ocho, con veredicto y evidencia | Hecho | informe:47-59. La FALSA (mitad de la 7) no cambia ninguna decisión, y se dice por qué |
+> | 5 | Fase 0 «Decisiones de la sesión (sin parada)» | Hecho | informe:98-109, con el motivo de no parar |
+> | 6 | D1: guion nuevo, cifras de los yaml, frases con patrón estricto | Hecho | `medir_premisa_nasdaq.py:130-154` y 276-292; tests en `:822` y `:3224` |
+> | 7 | D2: la declaración | Hecho | `:182-208` y 529-945; ejemplo en el docstring y en el informe §1.9. Ver b2 |
+> | 8 | D3: orden, y un error sin cifras | Hecho | `:1851-1862` y 1880-1881; tests `:1247` y `:1777` |
+> | 9 | D4: lo que corta, con código 3 | Hecho | `:1667-1702` y 1840-1842 |
+> | 10 | D5: lectura y rebajas | Hecho | `:1340-1349`, 1551-1594 y 1733-1739 |
+> | 11 | D6: costes y comisión | Hecho | `:1376-1392` y 1855-1860 |
+> | 12 | D7: límites de cuenta | Hecho | `:1398-1473`; tests de `PATRONES` y de la traza |
+> | 13 | D8: lo que va sin lectura | Hecho | `:1602-1644` |
+> | 14 | D9: nunca el R de una operación o de un día, ni los percentiles de un mes solo | Parcial | ver b1 |
+> | 15 | W1: matriz, seis casos, huecos | Hecho | informe:470-771 |
+> | 16 | W2: tres diseños y un juez | Hecho | informe:127-141 y 1594-1598 |
+> | 17 | W3: guion, oráculo y tests por separado | Hecho | informe:175-189. El oráculo no importa el guion |
+> | 18 | W4: enfrentar | Hecho | informe:191-208; tests `:3913` y `:3946` |
+> | 19 | W5: ataques, 30 mutaciones o más, diez en la suite, tres rondas | Hecho | informe:210-300; `MUTACIONES`, `:4788`, con diez. Declara que la tercera ronda aún encontró dos cosas y que se paró por el tope |
+> | 20 | W6: contrastar | Hecho | informe:302-317 |
+> | 21 | Regla 5: un commit sellado por fase | Hecho de otra forma, declarado | desviaciones 1 y 4 |
+> | 22 | Regla 9: el título de las dudas | Hecho | «Dudas para el consultor» en los cuatro commits; el nuevo, solo en lo estadiado |
+> | 23 | `scripts/README.md` y el recuento de tests | Hecho | diff estadiado; `PROJECT_STATE.md`, 2.567 |
+> | 24 | `DEUDA.md` no se toca y se propone | Hecho | sin diff; «Para la orden de cierre», 1 y 2 |
+> | 25 | Contenido del informe | Parcial | están todas las secciones; «lo que no se pudo» está incompleto (a2) |
+>
+> | # | Gravedad | Hallazgo | Evidencia |
+> |---|---|---|---|
+> | b1 | importa | **D9 tiene un caso que el comando no cumple, y el informe dice que no hay ninguno.** El propio informe explica que, con tres días con operaciones o menos, el percentil impreso «es justo la media de ese día», y que con un solo día en cada uno de dos meses «es la esperanza de un mes». D9 dice «NUNCA». El caso es muy improbable (100 operaciones en tres días) y está bien llevado a DU26. Pero la tabla dice «D1 a D9: Hecho … ninguna incumplida», y el docstring dice «NUNCA IMPRIME» sin salvedad. Hay dos arreglos: que el comando se niegue en ese caso (código 3) hasta que el consultor decida DU26, o que la fila 13, W6 y el docstring digan «salvo DU26» | informe:377, 433, 312 y 1549; `medir_premisa_nasdaq.py:72-75`; las cifras se imprimen en 1799-1803 y en 1643 (lote fijo) |
+> | b2 | menor | **Las fuentes admitidas son menos de las que pide D2.** D2 dice «cada una con su fuente en el repo»; el guion solo admite `.md` de `docs/validation` y `docs/encargos`. Rechaza `knowledge/feedback/`, donde se registra lo que dice el trader. Está contado en W5, punto 6, pero no en «Desviaciones» ni en las dudas. Conviene decirlo a la rama de entrada, que puede ajustar la forma | `medir_premisa_nasdaq.py:176-178` y 948-968; test `:4141-4167`; informe:247-248 |
+> | b3 | menor | La evidencia de la fila 6 («4 agentes como mucho», «los agentes no ejecutan») es la tabla de negativas, que no demuestra ninguna de las dos cosas. Mejor decir que lo afirma la sesión | informe:426 |
+>
+> **Alcance pedido:**
+> - **El guion contra el yaml.** Recorrí PN clave por clave. Las fórmulas de R, las dos formas, los costes, las rebajas, los límites de cuenta, los días y el remuestreo hacen lo que dice el texto. Los bordes también: «pasan del», «al menos», «mayor que», «llega a» y «baja de». Sin línea, a propósito y declarado: PN:117 (comisión a puntos, por D6) y PN:155.
+> - **Los tests pueden fallar.** No encontré ninguno siempre cierto. Los de criterio roto exigen la clave en el mensaje, así que no los salva la comprobación del sha. El buscador de fugas tiene su propio test positivo (`:3156`). Hay un test que comprueba que las semillas llegan a cada línea de la salida (`:4053`) y otro que traen los casos raros (`:4071`). Las diez mutaciones se comparan con la salida del guion bueno.
+> - **Fugas.** Aparte de b1, ninguna. Los mensajes nombran la clave, el mes de la lista y la regla. De una excepción sale solo su tipo, y `argparse` no repite lo recibido.
+> - **Fuera del encargo.** Lo que añade el comando (sha del yaml, escala entre meses, mirada al libro por dentro, `mes-de-mas`, `filas-identicas`, `orden-de-dias`) está declarado y justificado en W4, W5 o las dudas.
+>
+> ### Lo que no pude comprobar
+> - El `make check` de la entrega y la CI de `fix/`: van después de esta revisión.
+> - Lo que solo consta porque lo dice el informe: número de agentes y rondas, qué leyó cada uno, el texto de sus prompts, las 178 mutaciones, las tandas de 1.640 y 2.050 semillas y las medidas del lector.
+> - Cómo escribe FX Replay un libro de NAS100 (a1): no ha llegado ninguno.
+> - `limites_de_cuenta.la_f` contra ADR-0092 §3: ADR vetado por LECTURA.md.
+> - El lector por dentro: `src/botsito/corpus/libro.py`, vetado.
+> - Las líneas 3290 a 3799 del fichero de tests (los generadores de casos al azar): no las leí enteras. Las cubren, por su efecto, los tests de `:4053` y `:4071`.
+>
+> La guardia no me negó ningún comando.
+>
+> ### Comandos ejecutados
+> Todos desde la raíz del repo; en los `sed -n` y `grep` resumo los tramos.
+> 1. `git merge-base main HEAD`, `git log --format='%h %s' main..HEAD`, `git diff --stat main...HEAD`, `git status --short`, `git diff --name-status main...HEAD`
+> 2. `git diff --cached -- scripts/README.md`; `git diff main...HEAD -- PROJECT_STATE.md`; `git diff -U0 main -- docs/validation/HOLDOUT-EXPOSICIONES.md`; `grep -nE "SELLO|PICO DE MEMORIA|passed|failed" make-check.log`
+> 3. `grep` de funciones y constantes en `tests/unit/test_medir_premisa_nasdaq.py`
+> 4. `uv run python scripts/contrato_rama.py`
+> 5. `uv run botsito state check`
+> 6. `uv run pytest tests/unit/test_medir_premisa_nasdaq.py -q --tb=line`
+> 7. `git worktree list`; `git show 4f3ecaa0:<informe> | grep` de encabezados; `git show 453fd6ef:<los tres ficheros> | wc -l`; `grep -c "^def test_"`; `git log --format='%h%n%B' main..HEAD`
+> 8. `grep` y `sed -n` por tramos sobre `.claude/hooks/guardia.py`
+> 9. `wc -l` y `sed -n` por tramos de `scripts/medir_premisa_costes.py`; `sed -n '570,650p' src/botsito/cases/criterio_fidelidad.py`
+> 10. `grep` y `sed -n` por tramos de `scripts/README.md`, `scripts/viabilidad_trader.py`, `docs/state/DEUDA.md` (línea 120), el perfil de cuenta y `parametros.yaml`; `git show main:scripts/README.md | sed -n '130,137p'`
+> 11. `git rev-parse "HEAD^{tree}"`; `git grep -lE "inlineStr|sharedStrings|textos? compartido"` (solo nombres); `git grep -c "ERRORES"` sobre el informe; `sed -n` por tramos de `test_medir_premisa_costes.py`, `ADR-PREMISA-NASDAQ.md`, `criterio_fidelidad.yaml`, el perfil y `premisa.py`
+> 12. `grep -oE "\bM[0-9]{2,3}\b"` sobre los tests y `grep` de las filas «no» de la matriz
+> 13. `git show` de 2f8ca9a9, 453fd6ef y dabc600e para el título de las dudas; `git diff --check main`; `git diff --cached -- <informe>`
+> 14. `uv run pytest tests/unit/test_premisa_nasdaq.py tests/unit/test_medir_premisa_costes.py -q --tb=line`
+> 15. `grep` de `sharedStrings` en `ENTRADA-ENERO-2024.md`, su anexo, su encargo y `MAYO-DEV.md`; `sed -n '185,193p' docs/validation/MAYO-DEV.md`; `grep` sobre el informe y sobre las skills `entregar-rama`, `fase-cero` y `cerrar-rama`; `sed -n '60,100p'` de la primera
+> 16. `wc -l` de los tres ficheros nuevos y `uv run pytest tests/unit/test_medir_premisa_nasdaq.py --collect-only -q --tb=line | tail -3`
+>
+> Con Read: `LECTURA.md`, el encargo, `contrato.yaml`, `PREMISA-NASDAQ.yaml`, `MEDIDA-COSTES-2024.yaml`, el guion, el oráculo y el informe enteros, y los tests salvo el tramo dicho. `CLAUDE.md` lo tenía ya cargado entero en el contexto.
+
+### Lo que se hizo con los hallazgos del revisor
+
+| Hallazgo | Gravedad | Qué se hizo |
+|---|---|---|
+| a1 | importa | Citado de dónde sale (W5, punto 3) y en las dudas: DU34, entre las que urgen |
+| a2 | importa | Lo no hecho, en «Lo que no pude medir»; la letra de cada negativa, debajo de su tabla; y las dos hechas con otra herramienta, señaladas para que las juzgue el consultor. Las horas que faltan no se pueden recuperar: se dice |
+| a3 | menor | Frase corregida |
+| a4 | menor | Tiempo corregido |
+| a5 | menor | Las dos filas dicen que su test no lleva el id |
+| b1 | importa | El comando se niega: código 3, `pocos-dias` (M194, DU26), en el guion y en el oráculo, con dos tests nuevos y 2.100 semillas sin diferencias |
+| b2 | menor | Desviación 5 |
+| b3 | menor | La fila 6 dice que lo afirma la sesión |
+
+### La segunda pasada
+
+Sobre los arreglos, ya estadiados: 0 bloquea, 0 importa, 5 menores. Tal cual:
+
+> ## Informe del revisor (segunda pasada) · trabajo/comando-premisa-nasdaq · 2026-12-22
+>
+> Alcance: lo estadiado desde 4f3ecaa0. «El informe» es `docs/validation/COMANDO-PREMISA-NASDAQ.md`, con sus líneas de ahora. «PN» es `docs/plan/PREMISA-NASDAQ.yaml`.
+>
+> ### Eje (a) · Reglas de la casa
+> Resumen: 0 bloquea, 0 importa, 2 menor.
+>
+> | # | Gravedad | Hallazgo | Evidencia |
+> |---|---|---|---|
+> | a1 | menor | La fila de las 04:49 queda fuera de la tabla de negativas: hay una línea en blanco delante, y no se pinta como fila. | informe:347-349 |
+> | a2 | menor | «Van abajo» no es cierto para dos de las renuncias. Ni la del primer crítico de W1 (`ls docs/adr …`) ni la de las 01:17 con `sed` están en «Lo que no pude medir». La segunda no era una medida: basta con decirlo. | informe:356-357 y 364-374, frente a 332 y 334 |
+>
+> Comprobado sin hallazgos:
+> - **Contrato y estado.** `contrato_rama.py`: 10 ficheros dentro, y G2 con la fila del 2026-12-22 estadiada. `state check`: OK.
+> - **Lo estadiado.** Seis ficheros, todos del contrato. `git diff --cached --check`, limpio.
+> - **Tests.** El fichero de la rama, en verde: 545 casos y 117 funciones. Cuadra con 2.569 (2.567 + 2).
+> - **CI de 4f3ecaa0** (run 51025358583): «1 failed, 4732 passed», y el fallo es `test_state_check_ok_on_real_repo`. Es lo que dice el informe.
+> - **`scripts/README.md`.** La entrada nueva y la frase corregida dicen lo que hace el guion y lo que dice ADR-0102 según CLAUDE.md.
+> - **«Para la orden de cierre».** La línea 120 de `DEUDA.md` es la que se cita, con esos cuatro textos.
+> - **DU34.** `MAYO-DEV.md:189-190` sostiene la cita, y solo para ese libro.
+>
+> ### Eje (b) · Encargo
+> Resumen: 0 bloquea, 0 importa, 3 menor. Requisitos de este alcance: 4 hechos, 0 parciales, 0 no hechos.
+>
+> | # | Requisito | Estado | Evidencia |
+> |---|---|---|---|
+> | 1 | D9 en su borde (b1 de la primera pasada) | Hecho | `scripts/medir_premisa_nasdaq.py:1714-1723` y 1760-1765; ver b1 |
+> | 2 | Regla 8: negarse y llevarlo a las dudas con propuesta | Hecho | código 3, sin cifras, y DU26 (informe:405) |
+> | 3 | README y recuento de tests en el commit que los añade | Hecho | diff estadiado |
+> | 4 | Título «Lo que necesito que decidas» solo en la entrega | Hecho | cambia en lo estadiado |
+>
+> | # | Gravedad | Hallazgo | Evidencia |
+> |---|---|---|---|
+> | b1 | menor | **DU26 dice dos cosas que no son exactas.** (1) «Un percentil **es** la media de R de uno solo» vale hasta tres días. Con cuatro o cinco solo **puede** serlo. En 25 casos al azar por cada número de días (45 de mercado, 10.000 réplicas), el percentil 5 o el 95 fue el de un solo día en 25 con tres días, en 0 con cuatro y en 3 con cinco. La regla es prudente, y el mensaje del comando («podría ser») sí es correcto. (2) «Con seis o más … sería casualidad» falla si varios días tienen el mismo R, y un día de solo stops da justo -1. Con seis días, cuatro de ellos a -1, el percentil 5 sale -1,0000, el resultado de cada uno de esos cuatro. No señala a ningún día y pide un libro muy raro, así que no hace falta cambiar el código. Falta además decir la consecuencia: en ese caso el comando no da lectura nunca, aunque PN:130-134 la daría. Basta con corregir el texto. | informe:405; `scripts/medir_premisa_nasdaq.py:1717-1718`; simulación del comando 5 |
+> | b2 | menor | **El test sorteo a sorteo no distingue si la cuenta descarta las réplicas vacías.** Quitar `* (1 - ninguno)` da el mismo resultado en sus cuatro casos con `p` de 1 a 49. Tampoco lo ven los dos casos de M194 (5,08 % y 5,11 %; 2,04 % y 2,04 %). Con el percentil 5 y hasta 92 días, solo cambia con 40 días y 5 con operaciones, así que no afecta a un resultado real. Se arregla con `p` de 1 a 99 y el otro extremo en 100 o en 0: con un día con operaciones, de 69 en adelante ya difiere. | `tests/unit/test_medir_premisa_nasdaq.py:1961-1975`, el rango en 1970; `scripts/medir_premisa_nasdaq.py:1723`; cuenta del comando 6 |
+> | b3 | menor | Dos restos sin poner al día. La fila 16 cita 453fd6ef y 4f3ecaa0, y no este commit, que añade dos tests. La lista de códigos 3 del oráculo, en el diseño, no trae `pocos-dias`, aunque las otras dos sí. | informe:465 y 1662, frente a 1351 y 1366 |
+>
+> **La regla `pocos-dias`:**
+> - **La cuenta es correcta.** La fórmula es la probabilidad exacta de que un sorteo coja un solo día con operaciones, entre los que cogen alguno. El test la enumera entera (256 sorteos).
+> - **Cumple D9** en el caso que la motivó, también en el lote fijo, que usa los mismos días.
+> - **No se niega con un libro normal.** Con seis días o más con operaciones, la parte no pasa del 2,4 % en ningún mes de hasta 119 días. Con los 45 de dos meses solo corta con cinco o menos.
+> - **Los tests pueden fallar.** M194 fija el corte entre cinco y seis días, y el otro prueba por separado el percentil bajo y el alto. La salvedad es b2.
+> - **El oráculo** hace la misma cuenta con enteros. Lo escribió la misma sesión, y el informe lo dice; la prueba independiente es la enumeración.
+> - **El yaml.** No cambia ninguna lectura calculada: la niega. Ninguna clave lo pide, y está declarado en DU26, como manda la regla 8. No lleva ninguna cifra nueva.
+>
+> **Los hallazgos de la primera pasada:**
+>
+> | Hallazgo | Cómo queda |
+> |---|---|
+> | a1 | Resuelto: cita en W5, punto 3, y DU34, entre las que urgen |
+> | a2 | Contestado: letra de cada negativa, dos señaladas para el consultor y las horas perdidas admitidas. Queda el resto de a2 de arriba |
+> | a3, a4, a5 | Resueltos |
+> | b1 | Resuelto en el código; el texto de DU26, con b1 de arriba |
+> | b2 | Resuelto: desviación 5 |
+> | b3 | Resuelto: la fila 6 dice que lo afirma la sesión |
+>
+> ### Lo que no pude comprobar
+> - Las 2.100 semillas con `pocos-dias` puesto: solo constan en el informe. Vi pasar las 42 de la suite.
+> - El `make check` y la CI de este último árbol: van después de esta revisión.
+> - Que «lo demás que lee libros» no mira el fichero por dentro (línea propuesta para `DEUDA.md`): no lo recorrí.
+> - Cómo escribe FX Replay un libro de NAS100: no ha llegado ninguno.
+>
+> La guardia no me negó ningún comando.
+>
+> ### Comandos ejecutados
+> 1. `git status --short`; `git diff --cached --stat`; `git diff --cached -- <cada fichero>`; `git diff --cached --check`; `git diff --name-status --cached` y `main...HEAD`; `git log -1`
+> 2. `sed -n` y `grep -n` por tramos del guion, los tests, el oráculo, el informe, `criterio_fidelidad.py` (565-655), `MAYO-DEV.md` (185-193) y `DEUDA.md` (120); `git show main:scripts/README.md | sed -n '130,137p'`; `git grep` de «2.100» en el informe
+> 3. `git diff -U0 main -- docs/validation/HOLDOUT-EXPOSICIONES.md`
+> 4. `uv run pytest tests/unit/test_medir_premisa_nasdaq.py -q --tb=line`, y con `--collect-only | tail -3`
+> 5. `uv run python -c …`: la fórmula por número de días y la simulación, sin tocar el repo
+> 6. `uv run python -c …`: la fórmula con y sin el descarte de réplicas vacías
+> 7. `gh run view 51025358583 --json …` y `--log-failed | grep`
+> 8. `uv run botsito state check`; `uv run python scripts/contrato_rama.py`; `date` (05:00)
+>
+> Con Read: `LECTURA.md`, el encargo y `PREMISA-NASDAQ.yaml` enteros, y las 20 primeras líneas de `CLAUDE.md`, que ya tenía entero en el contexto.
+
+Los cinco, arreglados: la fila de las 04:49, en su tabla (a1); qué renuncias eran medidas (a2); el texto de
+DU26, con su consecuencia (b1); el test recorre todos los percentiles y distingue si se descartan los
+sorteos vacíos (b2); y las dos menciones que faltaban (b3). El comando no cambió, y no hubo tercera pasada.
 
 ## Anexo · La matriz de casos
 
@@ -526,7 +824,7 @@ Todo mensaje de código 2 lleva su clase, porque PN:189 y PN:190 mandan cosas op
 | M82 | Una fila de fuera (sin stop o D 0) con otra celda ilegible, o con `dateEnd` malo | PN:185, sin excepción | 2: se comprueban todas las columnas y después se aparta (G no lo hacía, G:481) | sí |
 | M83 | Dos filas iguales en las siete columnas que se leen, y el campo dice «sin comprobar» | PN:137 | 3, nombra el mes, sin decir cuántas (DU3) | sí |
 | M84 | Las mismas, declaradas «órdenes distintas» con su cita | PN:137 | se miden las dos | sí |
-| M85 | Dos filas con el mismo `dateStart` y algo distinto | PN:145 | valen las dos | sí |
+| M85 | Dos filas con el mismo `dateStart` y algo distinto | sin clave; ver DU3 | valen las dos | sí |
 | M86 | Libro en UTC: 22:30 UTC de un día de julio que no es el último | PN:162, 175 | vale; el día es el siguiente, el de Madrid | sí |
 | M87 | Libro en UTC: 22:30 UTC del 31 de julio, que en Madrid es agosto | PN:181, 162 | 2, por M63 (DU5) | sí |
 | M88 | Comprobado con 0 filas: es el ÚNICO modo de no aportar ninguna medida (si todas quedan fuera son el 100 % y corta M102) | PN:128, 131, 159 | vale: aporta sus días y no cuenta como mes que aporta | sí, si el lector acepta solo la cabecera (medirlo) |
@@ -580,14 +878,14 @@ Todo mensaje de código 2 lleva su clase, porque PN:189 y PN:190 mandan cosas op
 | M121 | Cumple gana y no_gana a la vez | PN:130 | gana, por el orden | sí, sobre la función |
 | M122 | Las dos formas dan lo mismo | PN:109-111 | esa, con las dos a la vista | sí |
 | M123 | Las dos formas difieren (los tres pares) | PN:111; D5 | no_concluyente, por el spread sin determinar, con las dos a la vista | sí |
-| M124 | Gana, y d) o e) falla en una forma | PN:152-154; D5 | no_concluyente, con su motivo | sí |
+| M124 | Gana, y d) o e) falla en una forma | PN:152-154; D5 | no_concluyente, con su motivo | sí, en tests sin su id |
 | M125 | Gana, y dos meses caídos por causas del trader | PN:136; D5 | no_concluyente | sí |
 | M126 | Gana, y uno del trader más uno por «otra», o más un saltado | PN:136 | sigue gana | sí |
 | M127 | Gana, con `caso_no_previsto_tarde` | PN:137; D5 | no_concluyente; el texto del caso no se imprime (M193) | sí |
 | M128 | Coinciden varias rebajas | D5 | todas a la vista | sí |
 | M129 | Gana, con un comprobado que el trader reconoció tarde | PN:27; D5 | no_concluyente | sí |
 | M130 | Las mismas rebajas con no_gana o no_concluyente | D5 (solo tocan un «gana») | la lectura no cambia; los avisos y los meses sí se listan | sí |
-| M131 | Gana que sobrevive y `costes_reales` «sin leer» | PN:119; D5 | «gana, PROVISIONAL» | sí |
+| M131 | Gana que sobrevive y `costes_reales` «sin leer» | PN:119; D5 | «gana, PROVISIONAL» | sí, en tests sin su id |
 | M132 | Gana rebajada y costes «sin leer» | D5 | no_concluyente, sin PROVISIONAL | sí |
 | M133 | Enero comprobado | PN:32 | su frase junto a toda cifra que lo incluya, también N. Es el último de la lista: antes_de_leer no puede darse | sí |
 | M134 | Junto a una lectura calculada | PN:136; D5 | los que no valieron (causa y días operados) y los saltados (motivo) | sí |
@@ -672,6 +970,7 @@ Números de mano (capital 100.000): 1 R = 500 USD; d) falla con 3.000 o más; e)
 | M191 | El rango efectivo de un mes, o cuántos días de mercado entran en el sorteo | D9; PN:159 | no se imprimen: restando lo declarado sale la fecha de la fila que estira | sí |
 | M192 | La lectura de un orden de días distinta de la del otro (M97) | D9; DU1 | 3, sin decir qué lecturas ni qué forma | sí |
 | M193 | Los textos libres de la declaración (qué faltó, el caso no previsto) | D9; PN:136 pide la causa, no el texto | no se imprimen: solo la causa de la lista u «otra», y la clave donde está el texto (DU23) | sí |
+| M194 | Tan pocos días con operaciones que un percentil puede ser el de uno solo | D9; DU26 | 3, sin decir cuántos días (desde el revisor) | sí |
 
 ### Notas para W2, W4 y W5 (deducidas, no ejecutadas)
 
@@ -1133,9 +1432,10 @@ except Exception as exc: 2, ERROR [interno] con type(exc).__name__ y nada mas   
 | `mes-sin-terminar` | `{mes}: no llega al último día de mercado del mes; no se lee nada de él hasta que termine` | M105 |
 | `filas-identicas` | `{mes}: hay filas idénticas en todo lo que se lee y filas_identicas está sin comprobar` | M83 |
 | `mes-de-mas` | `{mes}: los meses anteriores de la lista ya bastaban; este no tenía que entrar` | M59 |
+| `pocos-dias` | `las operaciones están en tan pocos días que un percentil podría ser el resultado de un solo día, que no se imprime nunca` | M194 (desde el revisor) |
 | `orden-de-dias` | `alguna lectura cambia según el orden en que se juntan los días de los meses, y ninguna clave lo fija` | M97, M192 |
 
-`{no_valida}` es el literal de MC. Los dos primeros los da `medir`; los otros cinco, `resolver` y el oráculo.
+`{no_valida}` es el literal de MC. Los dos primeros los da `medir`; los demás, `resolver` y el oráculo.
 
 ##### 3.3 Orden de comprobación
 
@@ -1147,7 +1447,7 @@ except Exception as exc: 2, ERROR [interno] con type(exc).__name__ y nada mas   
 6. Leídos todos (un error manda sobre un corte, M90, DU19), TODOS los cortes juntos: mes a mes en el orden de la lista y, en cada uno, `fuera-maximo`, `mes-sin-terminar`, `filas-identicas` (M107).
 7. Solo si no hubo ninguno: `mes-de-mas`, una línea por mes que sobra, en el orden de la lista (la N de un mes que se corta no sirve para decidirlo).
 8. Solo si no sobra ninguno: antes_de_leer (§4.2) o insuficiente (§4.3), código 0.
-9. Solo si `basta`: `orden-de-dias` (3), que sale sola.
+9. Solo si `basta`: `pocos-dias` (3) y, si no, `orden-de-dias` (3); cada una sale sola.
 10. El cálculo (§4.4), código 0.
 
 #### 4. LA SALIDA DE CÓDIGO 0, AL BYTE
@@ -1443,7 +1743,7 @@ def oraculo(
 - `raiz`: lee él mismo los siete yaml. Puede usar de `src/` los cargadores (`leer_yaml`, `cargar_criterio`, `cargar_registro`, `cargar_perfil`); NO `remuestreo_por_dias`: el sorteo lo hace con la definición de §5.4, en enteros sobre un denominador común, y un solo sorteo sirve para los dos percentiles.
 - `declaracion`: el dict que da `leer_yaml` de una declaración que YA pasa §1; no la valida.
 - `filas`: una clave por mes comprobado, `[]` si no tiene; TODAS las filas del libro, también las de fuera, ya legibles. El orden del libro es `orden`, no el de la lista. Cada `dia` es la fecha de `inicio` en huso_operativa y es un día de mercado del mes de su clave (de lunes a viernes y no declarado sin velas): lo garantiza el generador de C, y ni `resolver` ni el oráculo lo comprueban, porque es de `leer_libro` (M65).
-- Devuelve `(0, líneas)` de §4.2, §4.3 o §4.4, con el rótulo de enero y SIN el sello; o `(3, líneas)` con `fuera-maximo`, `mes-sin-terminar`, `filas-identicas`, `mes-de-mas` u `orden-de-dias`. Nunca `sin-declaracion`, `comision` ni un 2.
+- Devuelve `(0, líneas)` de §4.2, §4.3 o §4.4, con el rótulo de enero y SIN el sello; o `(3, líneas)` con `fuera-maximo`, `mes-sin-terminar`, `filas-identicas`, `mes-de-mas`, `pocos-dias` u `orden-de-dias`. Nunca `sin-declaracion`, `comision` ni un 2.
 - La cuenta la hace con la DEFINICIÓN de §5.6, recalculando cada saldo desde cero; no copia §5.7.
 
 El enfrentamiento de W4:
@@ -1533,4 +1833,4 @@ Equivalentes, sin test posible: quitar `max(1, …)` (lo restado nunca es negati
 
 ## Estado
 
-EN CURSO.
+Rama lista para revisión, NO cerrada.

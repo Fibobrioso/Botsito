@@ -1711,6 +1711,18 @@ def _cambia_con_el_orden(
     )
 
 
+def se_ve_un_dia(dias_op: Sequence[str], dias: Sequence[str], crit: Criterio) -> bool:
+    """Si un percentil impreso puede ser la media de R de un solo día, que no se imprime nunca.
+
+    De las réplicas que traen alguna operación, qué parte trae las de un día solo; si llega a la que
+    el percentil más extremo deja a su lado, ese percentil puede ser justo el R de ese día."""
+    n, con_ops = len(dias), len(set(dias_op))
+    ninguno = Fraction(n - con_ops, n) ** n
+    uno_solo = con_ops * (Fraction(n - con_ops + 1, n) ** n - ninguno)
+    extremo = min(crit.p_bajo, 100 - crit.p_alto)
+    return uno_solo * 100 >= extremo * (1 - ninguno)
+
+
 def resolver(
     crit: Criterio, decl: Declaracion, filas: Mapping[str, Sequence[Fila]]
 ) -> tuple[int, list[str], bool]:
@@ -1745,6 +1757,12 @@ def resolver(
     dias = [dia for mes in sorted(abarca) for dia in abarca[mes]]
     en_el_de_la_lista = [dia for m in comprobados for dia in abarca[m.mes]]
     dias_op = [o.dia for o in ops]
+    if se_ve_un_dia(dias_op, dias, crit):
+        texto = (
+            "las operaciones están en tan pocos días que un percentil podría ser el resultado de "
+            "un solo día, que no se imprime nunca"
+        )
+        return NO_CALCULA, [_linea_no_calcula("pocos-dias", texto)], False
     formas = {
         nombre: _medir_forma(
             [(o.p - restas[o.mes][nombre]) / o.d for o in ops], dias_op, dias, crit
