@@ -439,6 +439,11 @@ def test_lo_indecidible_que_no_puede_leer_nada_pasa(g: ModuleType, repo: Path) -
             "R_CAPTURA",
         ),
         (f"{MATERIAL}/Backtest julio 2024/backtesting-analytics_JULIO_2024.xlsx", "R_SIN_ABRIR"),
+        # `trabajo/guardia-bloquea`: los de NAS100, por su propia lista.
+        (
+            f"{MATERIAL}/Backtest NAS100 enero 2024/backtesting-analytics_ENERO_2024.xlsx",
+            "R_NAS100",
+        ),
     ],
 )
 def test_cada_bloqueo_cita_su_regla_en_el_repo_real(g: ModuleType, rel: str, regla: str) -> None:
@@ -561,13 +566,20 @@ def test_la_guardia_frente_a_la_de_main_caso_a_caso(g: ModuleType, tmp_path: Pat
         print(f"{rel} | main {r_main} | rama {r_rama}")  # la tabla del informe, con -s
         if r_rama != r_main:
             cambios.append((mes, rel, r_main, r_rama))
-    esperados = [
+    esperados: list[tuple[str, str, str | None, str | None]] = [
         (mes, rel, "R_SIN_ABRIR", None)
         for mes, rel in _matriz_de_material()
         if mes == "2024-01" and not rel.endswith((".jpeg", ".png"))
     ]
     if g.MESES_DE_DESARROLLO == de_main.MESES_DE_DESARROLLO:
         esperados = []  # ya en main: las dos guardias son la misma
+    if not hasattr(de_main, "R_NAS100"):
+        # `trabajo/guardia-bloquea`: enero de 2024 se lee solo en `Backtest enero 2024`, y estas
+        # tres son las rutas de la matriz que estan fuera. En `main` ya, no cambia ninguna.
+        nombre = "backtesting-analytics ENERO 2024.xlsx"
+        sueltos = [f"{MATERIAL}/operaciones enero 2024.csv", f"{MATERIAL}/{nombre}"]
+        sueltos.append(f"para-revisar/{nombre}")
+        esperados = [("2024-01", rel, None, "R_NAS100") for rel in sueltos]
     assert cambios == esperados
 
 

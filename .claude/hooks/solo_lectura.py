@@ -14,6 +14,8 @@ todo, tambien para estos agentes.
 Es una lista de lo que escribe, no de lo que lee: lo que no esta aqui pasa. No ve lo que escribe un
 guion de Python por dentro; por eso `python` solo pasa con `-c` sin `open(..., "w")` o con un guion
 seguido del repositorio. Contrato con Claude Code: 0 deja pasar, 2 bloquea con el motivo por stderr.
+Falla CERRADO (`trabajo/guardia-bloquea`): un fallo propio, o un evento que no se entiende, sale con
+2; y lo que ni siquiera llega a salir con 2 lo bloquea el `onFailure` de su bloque `hooks`.
 """
 
 from __future__ import annotations
@@ -26,7 +28,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import guardia  # noqa: E402  # el tokenizador de bash, el mismo de la guardia
+try:
+    import guardia  # el tokenizador de bash, el mismo de la guardia
+except Exception as exc:  # noqa: BLE001  # con la guardia rota, tampoco se decide
+    print(f"solo_lectura: no se puede cargar la guardia ({exc!r}); se bloquea", file=sys.stderr)
+    sys.exit(2)
 
 ESCRIBEN = {
     "rm", "rmdir", "mv", "cp", "mkdir", "touch", "tee", "dd", "truncate", "ln", "chmod",
@@ -136,20 +142,29 @@ def motivo(comando: str) -> str | None:
     return None
 
 
+def _decidir(crudo: bytes) -> str | None:
+    """El motivo del bloqueo, o None si pasa."""
+    evento = json.loads(crudo.decode("utf-8"))
+    if not isinstance(evento, dict):
+        return "el evento no es un objeto JSON, y no se puede decidir"
+    if evento.get("tool_name") != "Bash":
+        return None
+    entrada = evento.get("tool_input") or {}
+    if not isinstance(entrada, dict):
+        return "la entrada de Bash no es un objeto JSON, y no se puede decidir"
+    return motivo(str(entrada.get("command", "")))
+
+
 def main() -> int:
     for flujo in (sys.stdout, sys.stderr):
         reconfigurar = getattr(flujo, "reconfigure", None)
         if reconfigurar:
-            reconfigurar(encoding="utf-8")
+            # `backslashreplace`: un motivo que no se pueda escribir no puede cambiar el 2 por un 1.
+            reconfigurar(encoding="utf-8", errors="backslashreplace")
     try:
-        evento = json.loads(sys.stdin.buffer.read().decode("utf-8") or "{}")
-    except ValueError:
-        print("solo_lectura: el evento no es JSON; se bloquea", file=sys.stderr)
-        return 2
-    entrada = evento.get("tool_input") or {}
-    if evento.get("tool_name") != "Bash" or not isinstance(entrada, dict):
-        return 0
-    razon = motivo(str(entrada.get("command", "")))
+        razon = _decidir(sys.stdin.buffer.read())
+    except Exception as exc:  # noqa: BLE001  # un fallo propio bloquea (trabajo/guardia-bloquea)
+        razon = f"solo_lectura fallo ({type(exc).__name__}: {exc}) y no puede decidir"
     if razon:
         print(f"SOLO LECTURA bloquea: {razon}.\nRegla: {R_SOLO_LECTURA}.", file=sys.stderr)
         return 2

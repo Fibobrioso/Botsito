@@ -157,6 +157,24 @@ def test_cobertura_y_libros_se_cruzan(tmp_path: Path) -> None:
     assert len(problemas) == 1 and sha256_de(b)[:12] in problemas[0]
 
 
+def _mes_del_libro(ruta: str) -> str:
+    """«MES AÑO», y « NAS100» detras si la carpeta o el nombre llevan la marca (ADR-0102): los
+    libros de los dos mercados se pueden llamar igual (`trabajo/guardia-bloquea`)."""
+    m = re.search(r"([A-Za-z]{4,})\D{0,3}(\d{4})", Path(ruta).name)
+    assert m is not None, ruta
+    marca = re.search(r"(?:nas|us)[\s_.-]{0,3}100(?!\d)|nasdaq|ustec|usatech|ndx", ruta.lower())
+    return f"{m.group(1).upper()} {m.group(2)}" + (" NAS100" if marca else "")
+
+
+@pytest.mark.contract
+def test_enero_de_2024_no_se_confunde_entre_eurusd_y_nas100() -> None:
+    nombre = "backtesting-analytics_ENERO_2024.xlsx"
+    assert _mes_del_libro(f"M/Backtest enero 2024/{nombre}") == "ENERO 2024"
+    assert _mes_del_libro(f"M/Backtest NAS100 enero 2024/{nombre}") == "ENERO 2024 NAS100"
+    renombrado = "M/Backtest NAS100 julio 2024/backtesting-analytics NAS100 julio 2024.xlsx"
+    assert _mes_del_libro(renombrado) == "JULIO 2024 NAS100"
+
+
 @pytest.mark.contract
 def test_el_registro_real_declara_enero_mayo_julio_agosto_y_abril_y_nada_mas() -> None:
     """Septiembre fuera, y es lo correcto: nadie ha medido como se lee (ADR-0039). Enero entra el
@@ -174,10 +192,9 @@ def test_el_registro_real_declara_enero_mayo_julio_agosto_y_abril_y_nada_mas() -
     por_sha = {f["sha256"]: f["ruta"] for f in manifiesto["ficheros"]}
 
     def mes(sha: str) -> str:
-        m = re.search(r"([A-Z]{4,})\D{0,3}(\d{4})", Path(por_sha[sha]).name)
-        assert m is not None, por_sha[sha]
-        return f"{m.group(1)} {m.group(2)}"
+        return _mes_del_libro(por_sha[sha])
 
+    assert len({mes(s) for s in libros}) == len(libros), "dos libros con el mismo nombre"
     assert sorted(mes(s) for s in libros) == [
         "ABRIL 2026",
         "AGOSTO 2026",
