@@ -28673,3 +28673,92 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 110 (2026-12-21).
+
+# Next Action HECHA · F · sale de PROJECT_STATE.md en trabajo/comando-premisa-nasdaq (2026-12-22)
+
+Solo el punto (1) de «Lo siguiente, en este orden:». **F sigue viva**: su sitio lo ocupa la enmienda única
+del criterio, y el punto (2) y lo demás de F no cambian (orden de cierre, B). Texto literal del punto que
+sale:
+
+(1) la rama del comando de la medida, con datos sintéticos, sin esperar al libro;
+
+# Technical Debt REESCRITA · excepción declarada en trabajo/comando-premisa-nasdaq (2026-12-22)
+
+Una línea de `docs/state/DEUDA.md`, la 120, se queda en su sitio, acortada, como EXCEPCIÓN declarada a «lo
+que se queda no se resume ni se reescribe» (`docs/state/README.md`). Lo manda la orden de cierre del
+2026-12-22, C, que acepta la propuesta 1 de COMANDO-PREMISA-NASDAQ.md, «Para la orden de cierre»: sale
+`scripts/README.md:135`, que esta rama corrigió en `0d1e8627`. Su texto viejo, literal:
+
+- Textos que ADR-0102 deja viejos y que su rama no podía tocar: docs/sesion-9/PREGUNTAS.md:8-10 («no se graba hasta que el ADR resuelva la salida C», que ahora se lee como permiso), ADR-0101, punto 2, y scripts/README.md:135; y, de antes, instrumento, en knowledge/spec/parametros.yaml, que cita un registro supersedido (6eceb844; el vigente es fb-2026-09-09-sesion-01-4418c127) (ADR-PREMISA-NASDAQ.md, «Para la orden de cierre», 37). Dueño: la próxima rama que tenga cada uno en su contrato.
+
+# Registro de cierre · `trabajo/comando-premisa-nasdaq` (2026-12-22)
+
+- **El tag.** `stable/F40q-comando-premisa-nasdaq`, comprobado inexistente en local y en origin antes de este
+  commit. El merge es `git rev-parse "stable/F40q-comando-premisa-nasdaq^{commit}"`, y su sha queda en
+  `Last Stable Commit`.
+- **La orden.** Orden de cierre de Aleks del 2026-12-22, revisada por el consultor, sobre `0d1e8627` en
+  `fix/comando-premisa-nasdaq`. Recibida a las 09:03 de Lima y copiada tal cual al final del encargo y en el
+  informe en el PASO 1 (`f6b42974`). Aleks tecleó después `/cerrar-rama.`, con un punto, que no cargó la
+  skill; la sesión intentó cargarla, la herramienta se lo negó y pidió que la tecleara otra vez, sin tocar
+  nada. La segunda, sin el punto, la cargó como comando; el PASO 2 empezó a las 09:36:55 (`date`). La rama
+  no cambia RITUAL.md ni la skill.
+  - La rama tenía 6 commits sobre `main` (`6d9b2795`) al terminar el PASO 1; con este, 7.
+  - Este commit cae el mismo día que las filas de HOLDOUT de la rama, así que no hace falta otra.
+- **Lo hecho** (R4 de la hoja de ruta, R4.11; COMANDO-PREMISA-NASDAQ.md):
+  - **scripts/medir_premisa_nasdaq.py**, el comando que medirá el backtest del trader en NAS100 con
+    docs/plan/PREMISA-NASDAQ.yaml. Escrito y probado solo con libros y declaraciones inventados: no se abrió
+    ningún libro, vídeo ni captura, y no se midió nada real.
+  - **tests/unit/oraculo_premisa_nasdaq.py**, un segundo cálculo escrito aparte, y
+    **tests/unit/test_medir_premisa_nasdaq.py**: 117 funciones nuevas (2452 a 2569) y 545 casos. De 178
+    mutaciones distintas queda una viva, declarada. El `make check` del PASO 1 dio 4838 passed y 6 xfailed.
+  - `scripts/README.md`, con su entrada y la frase de medir_premisa_costes.py corregida.
+  - **El yaml no cambia**: sigue con el sha256
+    `a44f19540aa42ad3089283629ce642681ab60feccb4de2e8f7e801c3cb2d89a9`.
+  - **Del trader en NAS100** no había llegado nada; mirado solo por nombres y fechas de carpetas, el
+    2026-12-22 entre las 09:03 y las 09:06.
+- **CI** (de Linux, por `fix/comando-premisa-nasdaq`). Dos runs; en los dos el único fallo es el aceptado
+  (`test_state_check_ok_on_real_repo`, por el nombre `fix/`): la CI de fix/ ACEPTADA.
+  - run 51025358583 sobre `4f3ecaa0`: «1 failed, 4732 passed, 103 skipped»;
+  - run 51033061734 sobre `0d1e8627`, la entrega: «1 failed, 4740 passed, 103 skipped».
+
+  Ninguno cancelado ni relanzado. El PASO 1 no va a `fix/`, porque no toca código ni tests (orden, 1.5), y
+  este `chore(cierre)`, tampoco.
+- **Revisor.** Dos pasadas, con los informes pegados tal cual: la entrega (0 bloquea, 3 importa, 5 menor) y
+  sus arreglos (0, 0 y 5). En total, 0 bloquea, 3 importa y 10 menor, todos arreglados o contestados.
+- **Las decisiones de la orden.**
+  1. El comando se cierra como está. DU1 a DU34 y z1 a z5 no se contestan aquí: las contesta la rama
+     siguiente, la enmienda única de docs/plan/PREMISA-NASDAQ.yaml, con el comando ajustado en el mismo
+     commit. **Hasta que esa rama cierre no se abre ningún libro ni se corre el comando sobre nada real.**
+  2. Las dos negativas por juzgar: la de las 01:17 no fue rodear; la de las 03:48 sí fue, a la letra de a),
+     cambiar de herramienta, y consta como desviación, con el resultado aceptado. En adelante, los ficheros
+     se editan con Edit desde el principio.
+  3. Dos lecturas indebidas, declaradas en HOLDOUT-EXPOSICIONES y en el informe. De ninguna consta que
+     nombrara un día reservado ni un resultado.
+  4. La hoja: R4.11 sigue ABIERTA, con el comando HECHO.
+  5. La Next Action: cambia el punto (1) de F (el bloque de arriba); el (2) queda igual. La sesión pone
+     además la fecha de hoy en «AHORA».
+  6. La deuda: aceptadas las propuestas 1 y 2 del informe, y una más, la del programa que falta para casar
+     el vídeo con el libro. Una línea acortada (el bloque de arriba) y tres nuevas. De 99 viñetas a 102.
+- **Lo que hereda la rama de entrada de NAS100**, además de su deuda (orden, D; propuesta 5 de «Para la
+  orden de cierre»), tal cual:
+  - Para la rama de entrada, además de lo que ya hereda: contar las filas de la pestaña por otra vía que
+    el comando; guardar la fecha de cada mensaje del trader que sostenga un «tarde»; declarar los días
+    sin velas mirando las velas; y no ajustar `grabado` después de ver la salida (DU27).
+- **Lo que no se miró.** «Marcador» y «Fechas fijas» de la hoja de ruta, vetadas por LECTURA.md.
+- **Negativas de la guardia en el cierre.** Una, posterior al sello del PASO 1 y por eso fuera del informe:
+  hacia las 09:30, `git write-tree` detrás de otras dos lecturas, un subcomando fuera de su lista cerrada; se
+  renunció (letra d), porque no hacía falta. Además, la de la herramienta Skill con `/cerrar-rama.` (arriba).
+- **PROJECT_STATE.md.** 10.809 bytes con la Next Action nueva, por debajo de 25.000. Nada a Completed
+  Features ni a Change Log.
+- **Commits de la rama** (7):
+  - `dabc600e` la apertura, con el Archivo 111, la fila del día y la fase 0;
+  - `2f8ca9a9` el diseño (W2);
+  - `453fd6ef` el guion, el oráculo y sus tests (W3 y W4);
+  - `4f3ecaa0` el ataque y el contraste (W5 y W6);
+  - `0d1e8627` la entrega, con el README, las dos pasadas del revisor y las dudas;
+  - `f6b42974` el PASO 1 de la orden de cierre;
+  - y este, `chore(cierre)`. Sale el contrato, y entran los dos bloques de arriba, este registro, la fila de
+    ERRORES-RECURRENTES, la Next Action, la hoja de ruta y la deuda.
+- **Las filas de HOLDOUT-EXPOSICIONES de la rama.** Tres, las tres del 2026-12-22 (vistas con
+  `git diff -U0 main`): la del día, que cubre también los `make check` del PASO 1 y de este commit, y las dos
+  de las lecturas indebidas.

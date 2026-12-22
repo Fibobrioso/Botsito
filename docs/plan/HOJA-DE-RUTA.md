@@ -479,7 +479,7 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
 - **Depende de:** por escrito, que no operó ni recorrió antes el mes, y su operativa (temporalidades, horario y si cierra en el día); y que Aleks traiga el libro y el vídeo.
 - **Quién:** el trader lo hace, Aleks lo trae sin abrir, la sesión lo mide con el encargo del consultor.
 - **Hecho cuando:** su lectura, escrita.
-- **Estado:** ABIERTA; antes del libro, la rama del comando de la medida, con datos sintéticos; después, la de entrada de julio.
+- **Estado:** ABIERTA; el comando de la medida, HECHO (`trabajo/comando-premisa-nasdaq`); ahora, la enmienda única del criterio, antes de abrir ningún libro; después, la rama de entrada de julio, cuando estén la declaración del trader, su operativa y el libro.
 
 ## R5 · Fidelidad
 
