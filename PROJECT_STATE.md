@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/guardia-bloquea
 
 ## Current Feature
-Ninguna abierta: trabajo/comando-premisa-nasdaq cerrada en main (stable/F40q-comando-premisa-nasdaq). Lo siguiente, en la Next Action.
+trabajo/guardia-bloquea, EN CURSO: la guardia de Claude Code falla cerrada y distingue los libros de NAS100 (carril guardias y deuda). Encargo docs/encargos/trabajo-guardia-bloquea.md; informe docs/validation/GUARDIA-BLOQUEA.md.
 
 ## Stable Main State
 5fd4e855 · merge de `trabajo/comando-premisa-nasdaq` (tag `stable/F40q-comando-premisa-nasdaq`), sobre `stable/F40p-adr-premisa-nasdaq` (c2a54f05). Informe docs/validation/COMANDO-PREMISA-NASDAQ.md; el registro del cierre, al final de HISTORIA.
@@ -87,8 +87,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 111 (2026-12-22).
+— ninguna desde el Archivo 112 (2026-12-22).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 111 (2026-12-22).
+— ninguna desde el Archivo 112 (2026-12-22).
