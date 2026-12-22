@@ -123,6 +123,7 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
 - **Quién:** Aleks la pide; la rama, la sesión con encargo del consultor.
 - **Hecho cuando:** la exportación está declarada en libros.yaml y los casos dev de agosto dicen de
   qué libro salen.
+- **Estado:** CONGELADA por ADR-0102, punto 3 (EURUSD en M1): no se le vuelve a pedir al trader la exportación de agosto (NA:Q).
 
 ### R2.4 · Julio en vídeo
 - **Refs:** NA:T · NA:U · ID:ADR-0078
@@ -141,6 +142,7 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
   (las ventas de la tarde del 10, que no se grabó) y 24 no se pudieron comprobar (huecos del ASR o
   sin ver). Julio sigue provisional en `material_sin_video`. De los días 20 a 31 (v14, sin libro)
   no se sacan casos del vídeo (decisión del consultor del 2026-11-09). Los huecos del ASR, en R2.5.
+  Las 24 sin comprobar son un límite declarado (ADR-0102, punto 8).
 
 ### R2.5 · La voz que el ASR se salta (v12 a v14)
 - **Refs:** NA:C · ID:ADR-0078 · ID:ADR-0007
@@ -434,18 +436,18 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
 ### R4.6 · El ciclo de afinado por días
 - **Refs:** NA:F · ID:ADR-0093 · ID:ADR-0098
 - **Qué es:** acuerdo de Aleks y el consultor (2026-11-19) para las sesiones siguientes a la 7b. Cada vuelta: (1) correr julio y clasificar las diferencias; (2) elegir de seis a ocho sesiones para el bloque de días por la compuerta de ADR-0093 §3 y por la pregunta a la que sirven, nunca por cómo le fue al bot, con dos o tres preguntas técnicas como mucho; (3) el trader opera la sesión entera, ve las láminas y corrige, y a cada corrección se le pregunta «¿siempre, solo aquí o de qué depende?»; (4) la extracción clasifica cada corrección en regla general, ejemplo o contradicción con lo fijado; (5) solo se activan las reglas generales, cada una con su test que rompe y su efecto medido en julio; (6) una fila en el Marcador. El material de construcción no es el límite: casi todos sus días dev pasan la compuerta (PREPARACION-SESION-7.md, la compuerta contada). Una sesión del bloque de días solo cuenta como vuelta si Aleks está presente de principio a fin y hace la pregunta de cada corrección; si no puede estar, se cambia el día. Las láminas las enseña Aleks desde su pantalla; nunca se le pasa al trader la carpeta ni el ZIP (SESION-08-EXTRACCION.md §13). Las preguntas técnicas que dejó la 7b: A-53, A-43, la reentrada de ADR-0083 D1 (con RN-019), B-10 y A-59 (ACTIVAR-SESION-08.md, "Para la sesión siguiente"); y, como adición, A-48 y A-58 (vienen de R4.3). A-35, A-43, A-48 y A-58, activadas en lo que contestó el trader el 2026-12-01 y el 2026-12-02 (ACTIVAR-RESPUESTAS-2026-12-02.md): toma_antes_de_la_ventana pasó a no_cuenta por sus palabras, y ninguna sale de la lista. A-43, solo por la retoma, junto con A-35 (hipótesis del consultor: lo de antes de las 7 fue una mecha y no una toma, así que pueden ser la misma duda), sobre las sesiones 2026-07-07 y 2026-07-13 de 07 a 11, que con no_cuenta pierden su pareja (contradicción entre lo dicho y lo hecho); en la preparación se mira en el vídeo de julio, por instantes localizados por la voz, qué hizo el precio antes de las 7 y qué tomó él. A-58, sobre una H4 real, con 07:28 del vídeo como «Lo que nos has dicho». A-48, reformulada sobre una lámina con la zona de control completamente validada.
-- **Depende de:** R4.3 (la 7b activada y el pivote leído); para grabar, R4.7.
+- **Depende de:** R4.3 (la 7b activada y el pivote leído); para grabar, un ADR que reabra el EURUSD (ADR-0102, punto 3).
 - **Quién:** el consultor prepara cada sesión; Aleks la dirige; la sesión ingiere y activa.
 - **Hecho cuando:** julio cumple los dos mínimos del pivote (ADR-0093 §6), o la lectura del pivote cambia el objetivo, o la lectura de ADR-0098 cambia el objetivo.
-- **Estado:** método acordado; la sesión 9, preparada en `trabajo/preparacion-sesion-9` (PREPARACION-SESION-9.md; docs/sesion-9/PREGUNTAS.md), con la lista para clasificar sin R (anexos/PREPARACION-SESION-9/lista-para-clasificar-9.txt) y sus láminas, fuera del repo; no se graba hasta que cierre R4.7 (salida C de ADR-0098 §3).
+- **Estado:** CONGELADA por ADR-0102, punto 3 (EURUSD en M1): la sesión 9 no se graba, y reabrirla pide un ADR. Hasta el 2026-12-21: método acordado; la sesión 9, preparada en `trabajo/preparacion-sesion-9` (PREPARACION-SESION-9.md; docs/sesion-9/PREGUNTAS.md), con la lista para clasificar sin R (anexos/PREPARACION-SESION-9/lista-para-clasificar-9.txt) y sus láminas, fuera del repo; no se graba hasta que cierre R4.7 (salida C de ADR-0098 §3).
 
 ### R4.7 · La salida C de ADR-0098: los costes y la premisa, antes de seguir
-- **Refs:** NA:F · ID:ADR-0098 · ID:ADR-0099 · ID:ADR-0100 · ID:A-16 · F:F17
+- **Refs:** ID:ADR-0098 · ID:ADR-0099 · ID:ADR-0100 · ID:ADR-0102 · ID:A-16 · F:F17
 - **Qué es:** lo que ADR-0098 §3 C pide antes de seguir, porque el techo del trader no gana con nuestros costes (RECORRIDA-CONSTRUCCION-3.md §4): F17 en una prueba gratuita nueva de FTMO (deslizamiento y spread reales; A.5); revisar el sesgo del material sin vídeo (S-14; la parte de julio no la resuelve el ASR, VAD-JULIO.md, y la decide este ADR) y la otra serie de precios (A-16); y que Aleks contraste la premisa con el trader, con sus resultados reales, sin enseñarle ninguna cifra de la medida. La auditoría profunda (solo lectura, sin rama; AUDITORIA-PROFUNDA-2026-11.md, que partió de AUDITORIA-2026-11-21.md) se centró en la premisa: de dónde sale la diferencia entre el techo y lo que el trader dice ganar. ADR-0099 decide medir primero tres cosas: el puente del techo pieza a pieza (R4.8, HECHA), F17 rediseñado (ADR-0099 §5; A.5) y el contraste de la premisa con el trader (ADR-0099 §6) (hecho, CONTRASTE-TRADER.md: lo dicho y lo pedido entran sin `fb-`; lo que se le enseñó, sin determinar). ADR-0100: la premisa se mide con el backtest del trader con costes y dos diagnósticos, con la lectura escrita antes (R4.9, HECHA; R4.10). Hasta el ADR no se graba ninguna sesión de fidelidad.
 - **Depende de:** una prueba gratuita de FTMO viva para F17 (A.5).
 - **Quién:** Aleks (la prueba, el contraste con el trader y el ADR); el consultor (la auditoría y la propuesta del ADR); la sesión (F17, con el encargo del consultor).
 - **Hecho cuando:** el ADR de Aleks que acota ADR-0099 §7 decide, con lo que salga, si se sigue y cómo (ADR-0098 §3 C).
-- **Estado:** ABIERTA; F17: el historial, corrido (F17-CORRIDA-HISTORIAL.md: los cuatro meses CUBREN; la regla del puente, por mes, en su PARADA final); el grabador, en marcha (la 1.1, sin el bucle del 2026-12-07, desde el 2026-12-08: GRABADOR-SIN-BUCLE.md).
+- **Estado:** HECHA (`trabajo/adr-premisa-nasdaq`, `stable/F40p-adr-premisa-nasdaq`; ADR-PREMISA-NASDAQ.md): ADR-0102 elige cambiar de objetivo y poner a prueba la premisa en NAS100 (R4.11). Se cierra sin el deslizamiento de F17, que queda sin vía decidida (ADR-0102, punto 8), y sin la lectura del backtest en EURUSD, que no llegará (punto 3). Hasta el 2026-12-11, F17: el historial, corrido (F17-CORRIDA-HISTORIAL.md: los cuatro meses CUBREN; la regla del puente, por mes, en su PARADA final); el grabador, en marcha (la 1.1, sin el bucle del 2026-12-07, desde el 2026-12-08: GRABADOR-SIN-BUCLE.md).
 
 ### R4.8 · El puente del techo pieza a pieza (ADR-0099)
 - **Refs:** ID:ADR-0099 · ID:ADR-0098
@@ -469,7 +471,15 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
 - **Depende de:** que el trader lo haga y Aleks lo traiga.
 - **Quién:** el trader lo hace, Aleks lo trae SIN ABRIR y la sesión lo mide en su propia rama, con el encargo del consultor.
 - **Hecho cuando:** su lectura de ADR-0100 §4, escrita.
-- **Estado:** ABIERTA. Enero de 2024 entrado sin medir (`trabajo/entrada-enero-2024`, ENTRADA-ENERO-2024.md: guardia, velas, huso Europe/Madrid, declaración en libros.yaml y vistos.yaml, y lo de «Cuándo vale» que sale del libro); julio de 2024, pendiente, y con él §3 y §4 sobre los dos meses (ADR-0100 §2, recuadro del 2026-11-28), que tiene que pasar la pestaña de cada libro desde lo declarado. Enero cuenta del 2 al 29 (el trader paró el 29; no se le piden el 30 ni el 31), y la rama del vídeo de enero y la de julio excluyen las siete capturas de Analytics que mandó el trader. El vídeo de enero (v22) está registrado sin voz (`trabajo/video-enero-2024`, VIDEO-ENERO-2024.md); los días, las operaciones y las condiciones de enero se comprueban con el vídeo de voz del trader, de alrededor de una hora sobre la grabación original, que entra por `trabajo/voz-enero-2024` (ADR-0100 §2, recuadro del 2026-11-30); julio de 2024 se graba con voz en directo. Con v23 (`trabajo/voz-enero-2024`, VOZ-ENERO-2024.md): v22 va del 3 al 26 de enero, hasta las 11:57; de las 93 filas del libro, 26 aparecen, 8 fallan y 59 quedan sin comprobar. «Cuándo vale» de enero, no comprobado: Aleks pide al trader la grabación del 2, de la tarde del 26 y del 29 si existe, un segundo vídeo de voz sobre lo que v23 no comenta, la configuración de la sesión y qué marca el aspa; la lectura definitiva, en la rama de julio, antes de §3. El 2026-12-01 (`trabajo/respuestas-trader-2026-12-01`, RESPUESTAS-TRADER-2026-12-01.md) el trader contestó lo pedido: confirmó por escrito que nunca operó enero ni julio de 2024; dio por hechas las 7 filas preguntadas; mandó la configuración (OANDA, 0,2 y 5, sin el riesgo) y contestó qué marca el aspa. El segundo vídeo de voz, retirado (Aleks, 2026-11-30); una grabación nueva de enero entra sin abrir, no es evidencia ni cambia el libro ni el «Cuándo vale», y si es una sesión nueva sobre días ya operados no se mide; julio de 2024, con voz en directo. El recuadro de enero, escrito (`trabajo/preparacion-julio-2024`, PREPARACION-JULIO-2024.md): enero se mide entero con sus dos reglas y su «Cuándo vale» queda NO COMPROBADO por el recuadro del 2026-12-06 de ADR-0100 §2, que sustituye a «la lectura definitiva, en la rama de julio»; el spread que no se ve, de las dos formas (ADR-0101); el criterio, MEDIDA-COSTES-2024.yaml, y el comando, scripts/medir_premisa_costes.py, sin ejecutar sobre ningún libro. Falta la rama de entrada de julio.
+- **Estado:** CERRADA SIN MEDIR por ADR-0102, punto 3: julio de 2024 en EURUSD no se hace, enero de 2024 no se mide solo y ya no se le pide al trader la grabación de enero; su «Hecho cuando» no llegará. Hasta el 2026-12-21: enero de 2024 entrado sin medir (`trabajo/entrada-enero-2024`, ENTRADA-ENERO-2024.md: guardia, velas, huso Europe/Madrid, declaración en libros.yaml y vistos.yaml, y lo de «Cuándo vale» que sale del libro); julio de 2024, pendiente, y con él §3 y §4 sobre los dos meses (ADR-0100 §2, recuadro del 2026-11-28), que tiene que pasar la pestaña de cada libro desde lo declarado. Enero cuenta del 2 al 29 (el trader paró el 29; no se le piden el 30 ni el 31), y la rama del vídeo de enero y la de julio excluyen las siete capturas de Analytics que mandó el trader. El vídeo de enero (v22) está registrado sin voz (`trabajo/video-enero-2024`, VIDEO-ENERO-2024.md); los días, las operaciones y las condiciones de enero se comprueban con el vídeo de voz del trader, de alrededor de una hora sobre la grabación original, que entra por `trabajo/voz-enero-2024` (ADR-0100 §2, recuadro del 2026-11-30); julio de 2024 se graba con voz en directo. Con v23 (`trabajo/voz-enero-2024`, VOZ-ENERO-2024.md): v22 va del 3 al 26 de enero, hasta las 11:57; de las 93 filas del libro, 26 aparecen, 8 fallan y 59 quedan sin comprobar. «Cuándo vale» de enero, no comprobado: Aleks pide al trader la grabación del 2, de la tarde del 26 y del 29 si existe, un segundo vídeo de voz sobre lo que v23 no comenta, la configuración de la sesión y qué marca el aspa; la lectura definitiva, en la rama de julio, antes de §3. El 2026-12-01 (`trabajo/respuestas-trader-2026-12-01`, RESPUESTAS-TRADER-2026-12-01.md) el trader contestó lo pedido: confirmó por escrito que nunca operó enero ni julio de 2024; dio por hechas las 7 filas preguntadas; mandó la configuración (OANDA, 0,2 y 5, sin el riesgo) y contestó qué marca el aspa. El segundo vídeo de voz, retirado (Aleks, 2026-11-30); una grabación nueva de enero entra sin abrir, no es evidencia ni cambia el libro ni el «Cuándo vale», y si es una sesión nueva sobre días ya operados no se mide; julio de 2024, con voz en directo. El recuadro de enero, escrito (`trabajo/preparacion-julio-2024`, PREPARACION-JULIO-2024.md): enero se mide entero con sus dos reglas y su «Cuándo vale» queda NO COMPROBADO por el recuadro del 2026-12-06 de ADR-0100 §2, que sustituye a «la lectura definitiva, en la rama de julio»; el spread que no se ve, de las dos formas (ADR-0101); el criterio, MEDIDA-COSTES-2024.yaml, y el comando, scripts/medir_premisa_costes.py, sin ejecutar sobre ningún libro. Falta la rama de entrada de julio.
+
+### R4.11 · El backtest del trader en NAS100 (ADR-0102)
+- **Refs:** NA:F · ID:ADR-0102
+- **Qué es:** dos meses de 2024 en NAS100, julio y abril, con agosto y enero de reserva, operados por el trader en su plataforma con costes; se leen con docs/plan/PREMISA-NASDAQ.yaml. El trader va a trazar la caja en M3 (dato de Aleks, 2026-12-21). Entra SIN ABRIR y fuera del repo hasta su rama.
+- **Depende de:** por escrito, que no operó ni recorrió antes el mes, y su operativa (temporalidades, horario y si cierra en el día); y que Aleks traiga el libro y el vídeo.
+- **Quién:** el trader lo hace, Aleks lo trae sin abrir, la sesión lo mide con el encargo del consultor.
+- **Hecho cuando:** su lectura, escrita.
+- **Estado:** ABIERTA; antes del libro, la rama del comando de la medida, con datos sintéticos; después, la de entrada de julio.
 
 ## R5 · Fidelidad
 
@@ -487,6 +497,7 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
 - **Quién:** el consultor decide; Aleks pide febrero y autoriza la apertura (ADR-0021 §3); la
   sesión ejecuta.
 - **Hecho cuando:** febrero de 2026, con vídeo y voz, pedido al trader.
+- **Estado:** CONGELADA por ADR-0102, punto 3 (EURUSD en M1); los meses reservados siguen reservados.
 
 ### R5.2 · Mayo
 - **Refs:** ID:ADR-0070 · ID:ADR-0043
@@ -497,6 +508,7 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
   y la cuenta por mes (R3.8) están HECHOS.
 - **Quién:** la sesión, con el encargo del consultor.
 - **Hecho cuando:** la medida de mayo está en su informe.
+- **Estado:** CONGELADA por ADR-0102, punto 3 (EURUSD en M1); los meses reservados siguen reservados.
 
 ### R5.3 · Marzo
 - **Refs:** ID:ADR-0046 · ID:ADR-0072
@@ -507,6 +519,7 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
 - **Depende de:** la lectura de Aleks (la confirmación del trader ya está: A.3, HECHA).
 - **Quién:** Aleks (fechas, confirmación); la sesión (cada paso, con sus PARADAS).
 - **Hecho cuando:** marzo está sorteado, declarado e ingerido en sus días `dev`.
+- **Estado:** CONGELADA por ADR-0102, punto 3 (EURUSD en M1); los meses reservados siguen reservados.
 
 ### R5.4 · Diciembre de 2025
 - **Refs:** NA:I · NA:N
@@ -518,6 +531,7 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
 - **Depende de:** R2.2 (HECHA) y R2.1 (HECHA) y R1.1.
 - **Quién:** el consultor decide; Aleks lee la columna de fechas (ADR-0072); la sesión ejecuta.
 - **Hecho cuando:** diciembre está ingerido o declarado reservado.
+- **Estado:** CONGELADA por ADR-0102, punto 3 (EURUSD en M1); los meses reservados siguen reservados.
 
 ### R5.5 · Medir fidelidad, y la ventaja
 - **Refs:** F:F26 · F:F27
@@ -525,6 +539,7 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
 - **Depende de:** R5.1, R5.2 y R5.3.
 - **Quién:** la sesión; la autorización de abrir, Aleks.
 - **Hecho cuando:** F26 y F27 tienen informe con su cifra contra el umbral pre-registrado.
+- **Estado:** CONGELADA por ADR-0102, punto 3 (EURUSD en M1); los meses reservados siguen reservados.
 
 ### R5.6 · La rentabilidad, la puerta para operar en vivo
 - **Refs:** NA:G · NA:N · HER:7 · HER:9 · F:F17 · ID:ADR-0092 · F:F27
@@ -541,6 +556,7 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
 - **Depende de:** R5.1 (G) y la re-corrida que cuenta, con su línea «habilita medir» en sí (ADR-0070 punto 5; ADR-0092 §5).
 - **Quién:** la sesión, con el encargo del consultor; la decisión de operar, Aleks (F35).
 - **Hecho cuando:** la medida está en su informe con el veredicto de ADR-0092 §3 y §4.
+- **Estado:** CONGELADA por ADR-0102, punto 3 (EURUSD en M1); los meses reservados siguen reservados.
 
 ### R5.7 · El techo del trader y el R de las parejas (ADR-0098)
 - **Refs:** ID:ADR-0092 · ID:ADR-0098
@@ -719,7 +735,8 @@ porta código de Python se prueba contra los mismos casos que sus tests.
 - **Depende de:** R7.1 (F35).
 - **Quién:** el consultor la planifica cuando F35 esté decidida; Claude Code, por ramas.
 - **Hecho cuando:** el primer activo nuevo pasa su propia puerta de rentabilidad.
-- **Estado:** idea, sin rama.
+- **Estado:** idea, sin rama. El NASDAQ se adelanta solo para medir la premisa (ADR-0102, punto 4; R4.11); el oro y todo
+  lo demás de esta entrada quedan como están.
 
 ### R7.3 · Sombra en diferido (idea, con condición de entrada)
 - **Refs:** F:F34 · ID:ADR-0093
@@ -727,7 +744,7 @@ porta código de Python se prueba contra los mismos casos que sus tests.
 - **Depende de:** que julio cumpla los dos mínimos del pivote (ADR-0093 §6); antes, R4.6 sobre construcción.
 - **Quién:** el consultor la planifica cuando se cumpla la condición; Claude Code, por su rama.
 - **Hecho cuando:** existe la vía, con su ADR, y se ha hecho la primera vuelta con el trader.
-- **Estado:** idea, sin rama.
+- **Estado:** idea, sin rama; CONGELADA por ADR-0102, punto 3 (EURUSD en M1), y su punto 1 no elige la sombra en diferido.
 
 ## Carril: lo de Aleks
 
@@ -768,7 +785,7 @@ porta código de Python se prueba contra los mismos casos que sus tests.
 - **Depende de:** la respuesta de FTMO.
 - **Quién:** Aleks pregunta; la sesión registra la respuesta parafraseada (RESPUESTAS-FTMO).
 - **Hecho cuando:** las respuestas están registradas.
-- **Estado:** Registrada la respuesta del 2026-11-20 (ticket MVT-CQNXT-065), parafraseada (ACTIVAR-SESION-08.md, FTMO-REGLAS.md): las lecturas no cuentan para las 2.000 peticiones; se permite un programa propio en Python que decide; los límites valen para Swing. Sin respuesta: P-D1, lo del heredado 27 y la pregunta 6 de A-55; de A-54, las rechazadas, las cancelaciones por separado y qué hace el servidor al pasarse. No paga lo que R6a.7 espera sobre el modo de margen. Reabrir ADR-0082 §4 es un ADR nuevo de Aleks. Enviado el 2026-11-26 (hilo nuevo): si la prueba gratuita ejecuta como el Challenge y la cuenta real (P4-08), y si medir con un guion propio, con dos tamaños de lote, es práctica prohibida, hiperactividad o afecta a un Challenge futuro (R13, R16 y R17); FTMO contestó el 2026-11-27 y el 2026-12-02 (ticket MBL-WDWQW-823; parafraseado en ACTIVAR-RESPUESTAS-2026-12-02.md, «Correos de FTMO del 26-nov al 2-dic»): la medida de las órdenes stop no se corre (decisión del 2026-11-27), F17 de solo lectura sigue y R17 queda como riesgo para el ADR de C. Enviado el 2026-12-10 (hilo nuevo, de Aleks a soporte): la pregunta 6 del ticket VDW-DPMWR-965 (A-55); si una petición rechazada cuenta para las 2.000 y qué hace el servidor al pasarse (A-54); el tope de volumen sumado en EURUSD (P-D1, punto 3); qué es la «maximum capital allocation rule» (heredado 27); y si una pendiente stop tampoco reserva margen en el Challenge y en la FTMO Account (ADR-0090 §4). Respuesta pendiente.
+- **Estado:** Registrada la respuesta del 2026-11-20 (ticket MVT-CQNXT-065), parafraseada (ACTIVAR-SESION-08.md, FTMO-REGLAS.md): las lecturas no cuentan para las 2.000 peticiones; se permite un programa propio en Python que decide; los límites valen para Swing. Hasta el 2026-12-11, sin respuesta: P-D1, lo del heredado 27 y la pregunta 6 de A-55; de A-54, las rechazadas, las cancelaciones por separado y qué hace el servidor al pasarse. No paga lo que R6a.7 espera sobre el modo de margen. Reabrir ADR-0082 §4 es un ADR nuevo de Aleks. Enviado el 2026-11-26 (hilo nuevo): si la prueba gratuita ejecuta como el Challenge y la cuenta real (P4-08), y si medir con un guion propio, con dos tamaños de lote, es práctica prohibida, hiperactividad o afecta a un Challenge futuro (R13, R16 y R17); FTMO contestó el 2026-11-27 y el 2026-12-02 (ticket MBL-WDWQW-823; parafraseado en ACTIVAR-RESPUESTAS-2026-12-02.md, «Correos de FTMO del 26-nov al 2-dic»): la medida de las órdenes stop no se corre (decisión del 2026-11-27), F17 de solo lectura sigue y R17 queda como riesgo para el ADR de C. Enviado el 2026-12-10 (hilo nuevo, de Aleks a soporte): la pregunta 6 del ticket VDW-DPMWR-965 (A-55); si una petición rechazada cuenta para las 2.000 y qué hace el servidor al pasarse (A-54); el tope de volumen sumado en EURUSD (P-D1, punto 3); qué es la «maximum capital allocation rule» (heredado 27); y si una pendiente stop tampoco reserva margen en el Challenge y en la FTMO Account (ADR-0090 §4). FTMO contestó el 2026-12-11 (ticket BVX-HTJKK-955; parafraseado, leído por el consultor): (1) en Swing se pueden mantener posiciones y pendientes en fin de semana, y una pendiente que se llena en un cierre de mercado no infringe ni hay que cancelarla; lo prohibido es buscar a propósito el beneficio del hueco; (2) las peticiones rechazadas cuentan para las 2.000, y al pasarse el servidor bloquea las siguientes ese día y la cuenta puede quedar pausada; (3) no hay tope de volumen sumado en EURUSD más allá de los 50 lotes por orden; (4) la asignación máxima es de 400.000 USD por trader o por estrategia entre todas las cuentas, antes de escalar; (5) las pendientes stop y limit no reservan margen hasta dispararse, en todas las fases en MT5. Falta llevarlo a A-54, A-55 y FTMO-REGLAS.md en la rama que las toque.
 
 ### A.3 · La agenda con el trader
 - **Refs:** (la confirmación escrita del paso 0 de `docs/runbooks/ENTRADA-MARZO.md`; lo que queda del paso 0 vive en R5.3)
@@ -802,6 +819,7 @@ porta código de Python se prueba contra los mismos casos que sus tests.
 - **Depende de:** una prueba gratuita de FTMO viva. Se puede repetir cuantas veces haga falta, con una sola activa a la vez (ftmo.com/es/ftmo-free-trial, leído por el consultor el 2026-11-09).
 - **Quién:** Aleks mira el panel; la sesión, con el encargo del consultor, lo demás.
 - **Hecho cuando:** el panel declarado (HECHO el 2026-11-07) y las tres partes de F17 de ADR-0099 §5 hechas (el historial, corrido y leído; el grabador, para lo que no cubra; y la medida de las órdenes stop); M, sin objeto mientras break_even_condicion sea cierre (NA:M).
+- **Estado:** ABIERTA. La prueba gratuita en la que corría el grabador terminó el 2026-12-11 (dato de Aleks y del consultor), así que el grabador ya no está en marcha. El deslizamiento de F17 queda sin vía decidida (ADR-0102, punto 8). Una prueba gratuita se desactiva sola si no se abre ninguna operación en 7 días (correo de FTMO del 2026-12-03, leído por el consultor): en la próxima, Aleks abre a mano una operación mínima el primer día y lee en el panel la fecha de fin. En esa prueba se leen también, en la plataforma, el apalancamiento, la comisión y el horario de US100.cash; a FTMO no se le preguntan. NA:A y NA:M, CONGELADAS por ADR-0102, punto 3.
 
 ### G.1 · La guardia de Claude Code
 - **Refs:** NA:D
