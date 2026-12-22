@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/comando-premisa-nasdaq
 
 ## Current Feature
-Ninguna abierta: trabajo/adr-premisa-nasdaq cerrada en main (stable/F40p-adr-premisa-nasdaq). Lo siguiente, en la Next Action.
+EN CURSO: trabajo/comando-premisa-nasdaq, F (1) de la Next Action (R4.11): el comando que medirá el backtest del trader en NAS100 con docs/plan/PREMISA-NASDAQ.yaml, escrito y probado con datos inventados. Encargo: docs/encargos/trabajo-comando-premisa-nasdaq.md; informe: docs/validation/COMANDO-PREMISA-NASDAQ.md.
 
 ## Stable Main State
 c2a54f05 · merge de `trabajo/adr-premisa-nasdaq` (tag `stable/F40p-adr-premisa-nasdaq`), sobre `stable/F40o-restos-de-textos` (969cfa21). Informe docs/validation/ADR-PREMISA-NASDAQ.md; el registro del cierre, al final de HISTORIA.
@@ -87,8 +87,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 110 (2026-12-21).
+— ninguna desde el Archivo 111 (2026-12-22).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 110 (2026-12-21).
+— ninguna desde el Archivo 111 (2026-12-22).

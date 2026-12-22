@@ -1,0 +1,36 @@
+rama: trabajo/comando-premisa-nasdaq
+riesgo: medio  # un guion de medida nuevo y sus tests, con datos inventados; no toca spec, motor ni datos, y no abre material
+artefacto: docs/validation/COMANDO-PREMISA-NASDAQ.md
+tramo: R4
+rutas_permitidas:
+  - scripts/medir_premisa_nasdaq.py  # nuevo
+  - tests/unit/test_medir_premisa_nasdaq.py  # nuevo
+  - tests/unit/oraculo_premisa_nasdaq.py  # nuevo
+  - scripts/README.md
+  - docs/encargos/trabajo-comando-premisa-nasdaq.md
+  - docs/validation/COMANDO-PREMISA-NASDAQ.md
+  - docs/validation/HOLDOUT-EXPOSICIONES.md  # la fila del dia (G2)
+  - PROJECT_STATE.md
+  - docs/state/HISTORIA.md  # el Archivo N de abrir-rama
+rutas_protegidas:
+  - src/
+  - knowledge/
+  - config/
+  - data/
+  - mql5/
+  - tools/
+  - .claude/
+  - .github/
+  - Makefile
+  - CLAUDE.md
+  - docs/adr/
+  - docs/plan/
+  - docs/runbooks/
+  - docs/state/DEUDA.md
+  - scripts/medir_premisa_costes.py
+  - tests/unit/test_medir_premisa_costes.py
+  - tests/unit/test_premisa_nasdaq.py
+comprobaciones:
+  - uv run botsito state check
+  - uv run pytest tests/unit/test_medir_premisa_nasdaq.py tests/unit/test_premisa_nasdaq.py tests/unit/test_medir_premisa_costes.py -q --tb=line
+  - make check > make-check.log 2>&1
