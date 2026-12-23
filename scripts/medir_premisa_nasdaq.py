@@ -15,6 +15,12 @@ que aportan operaciones medidas, y solo dice N y «para» o «sigue». `lectura`
 pedir mientras falten meses por declarar; con todos declarados, o en cuanto los que faltan ya no
 dejan que salga gana, da la única lectura, o insuficiente.
 
+LO QUE EL COMANDO NO SABE: que un mes que ya no se pide estaba entregado (ese se termina de
+comprobar y se declara antes de lanzar la lectura), ni que el freno se está relanzando. Para ver
+que el freno sale igual byte a byte se lanza con su misma declaración y con `--raiz` en un árbol
+del commit de entonces: la salida lleva el sha256 de los ficheros del criterio enteros, y otra
+rama puede haber tocado alguno.
+
 QUÉ ES UNA OPERACIÓN: las filas de una misma apuesta son una sola, salvo para el control del signo y
 para la suma en dólares, que van fila a fila. Una orden sin llenar y una fila de otro mes quedan
 fuera y contadas; una D que no pasa del spread, también. Si una sin llenar repite otra llenada y no

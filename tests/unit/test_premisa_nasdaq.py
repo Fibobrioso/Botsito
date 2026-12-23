@@ -244,6 +244,7 @@ REGLAS_NUEVAS = [
     ("medidas.misma_apuesta", "salvo medidas.control y medidas.en_dolares"),
     ("medidas.misma_apuesta", "dos sin stop inicial cuentan como el mismo"),
     ("lectura.despues_de_leer", "o por si_el_comando_para, y solo si el freno"),
+    ("imprime_sin_lectura", "por margen con condiciones.riesgo_por_operacion"),
 ]
 HEREDA = {
     "columnas", "control", "al_lector", "remuestreo", "en_un_error", "no_imprime", "no_decide",

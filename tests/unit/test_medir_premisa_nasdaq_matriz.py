@@ -2,7 +2,8 @@
 
 Rama `trabajo/enmienda-premisa-nasdaq`; el criterio es `docs/plan/PREMISA-NASDAQ.yaml`. Todo es
 INVENTADO: ningún test lee un libro real. El nombre o el id de cada test lleva el de su fila en la
-matriz (C1 a C27, E, R, N, P, Z, K, T, F, L, D, M, Y), y lo esperado está escrito a mano.
+matriz (C1 a C27, E, R, N, P, Z, K, T, F, L, D, M, Y), que está en el anexo de
+docs/validation/ENMIENDA-PREMISA-NASDAQ.md, y lo esperado está escrito a mano.
 
 Los estados de un mes, en el orden de la lista (J 2024-07, A 2024-04, G 2024-08, E 2024-01): V
 comprobado con operaciones, Z comprobado sin ninguna, C no válida, S saltado, U sin declarar.

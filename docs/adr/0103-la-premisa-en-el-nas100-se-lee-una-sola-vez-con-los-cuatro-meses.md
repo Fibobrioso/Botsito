@@ -102,11 +102,16 @@ pre-registro (ADR-0098, sobre su alternativa 3).
   ventajas reales: con 0,3 R y meses iguales, un 32-40 % de «gana» contra un 51-63 % (la tabla de arriba).
 - **La 2** usa menos meses, pero la primera lectura, que es un resultado, decide si entran agosto y
   enero, y supone que julio y abril son meses normales, algo que nadie puede comprobar. Si son los
-  buenos, sale mucho más «gana» falso: con los límites de cuenta puestos, un 26 % contra un 0,7 % con
-  siempre cuatro meses (T3.md del diagnóstico, con datos inventados).
-- **La 3** es la 2 con un seguro: en ese mismo caso baja al 15 %, y sigue lejos de lo elegido.
-- **La 4** da unos 5 puntos menos de «gana» verdadero que la 2 y aguanta peor unos meses distintos
-  según cuál sea el malo (el mismo T3.md).
+  buenos, sale mucho más «gana» falso: un 31 % contra un 4 % con siempre cuatro meses, sin los límites
+  de cuenta, que es como queda la regla elegida; con ellos puestos, un 26 % contra un 0,7 % (T3.md del
+  diagnóstico, con datos inventados; de ahí salen también las cifras de la 3 y la 4).
+- **La 3** es la 2 con un seguro: en ese mismo caso, y con los límites puestos, baja al 15 %, que sigue
+  lejos del 0,7 %.
+- **La 4** se deja engañar menos que la 2 y la 3 si julio y abril son los buenos, pero más que los
+  cuatro meses: un 13 % contra un 4 % sin los límites, y un 4,8 % contra un 0,7 % con ellos. Y si el
+  malo es enero, el mes que no miraría, da un 7,8 % contra un 1,3 % con los límites puestos. Además ve
+  menos ventajas reales: con 0,3 R y meses iguales, y sin los límites, un 42-52 % de «gana» contra un
+  51-63 % (`ensayo/t3/salida/tabla.md` del diagnóstico). Con los límites puestos no era así.
 - **La 5** hace que cada mes añadido sea otra ocasión de tocar un límite y de perder un «gana» de
   verdad, y mezcla las dos preguntas. Que se descartó después de ver las simulaciones está declarado en
   el punto 6 de la «Decision».
@@ -122,8 +127,9 @@ De lo que ADR-0100 descartó: su alternativa 3, repetir meses ya operados, no se
 
 - `docs/plan/PREMISA-NASDAQ.yaml`, tercera enmienda, con su sha256 en
   `tests/unit/test_premisa_nasdaq.py` y en `scripts/medir_premisa_nasdaq.py`.
-- `scripts/medir_premisa_nasdaq.py`, `tests/unit/oraculo_premisa_nasdaq.py` y
-  `tests/unit/test_medir_premisa_nasdaq.py`, en el mismo commit: el comando se niega a correr con un
+- `scripts/medir_premisa_nasdaq.py`, `tests/unit/oraculo_premisa_nasdaq.py`,
+  `tests/unit/test_medir_premisa_nasdaq.py` y `tests/unit/test_medir_premisa_nasdaq_matriz.py`, con la
+  entrada del comando en `scripts/README.md`, en el mismo commit: el comando se niega a correr con un
   yaml que no es el suyo. Tiene dos modos, el freno y la lectura.
 - El tercer recuadro de ADR-0102, que cuenta además las otras reglas que cambia la enmienda; los
   recuadros de ADR-0100 §2 y §4; las notas de ADR-0005 §1 y ADR-0024 §4; y las filas del índice.

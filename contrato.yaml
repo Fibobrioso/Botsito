@@ -47,5 +47,5 @@ rutas_protegidas:
   - docs/adr/0101-*
 comprobaciones:
   - uv run botsito state check
-  - uv run pytest tests/unit/test_premisa_nasdaq.py tests/unit/test_medir_premisa_nasdaq.py -q --tb=line
+  - uv run pytest tests/unit/test_premisa_nasdaq.py tests/unit/test_medir_premisa_nasdaq.py tests/unit/test_medir_premisa_nasdaq_matriz.py -q --tb=line
   - make check > make-check.log 2>&1

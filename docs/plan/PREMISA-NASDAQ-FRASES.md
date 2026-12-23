@@ -134,6 +134,10 @@ respuesta del trader: la firma Aleks en la rama de julio, antes de abrir el libr
 > con él, con comprobado y con no válida, un mes de la lista está declarado. Los días operados de un mes
 > que cae son los que tienen fila en su libro; sin libro, los que diga el trader.
 
+La pausa de F9 («no se pide otro hasta que Aleks decida») y el aviso de F16 retrasan el mes siguiente,
+pero no lo quitan: según `meses.los_demas`, un mes solo deja de pedirse por el freno, por
+`lectura.dos_que_faltan` o por la fecha. PROVISIONAL, lo contesta el consultor en la revisión.
+
 **F10. Un libro por mes, y una sola exportación más.**
 
 > Cada mes va en su sesión y en su libro. Vale el primero que entrega; otro que nadie pidió no se abre y
@@ -156,6 +160,9 @@ respuesta del trader: la firma Aleks en la rama de julio, antes de abrir el libr
 > para la misma idea, y se le dice cómo grabar; y se le pide después que las tome todas. Más tarde, solo
 > lo que piden el yaml y estas frases, y qué pasó con una sesión que falte por grabar. Cualquier otra duda
 > se guarda hasta la lectura.
+
+Si el freno para no hay lectura, y las dudas guardadas se le preguntan entonces, igual que en F15.
+PROVISIONAL, lo contesta el consultor en la revisión.
 
 **F16. La grabación de julio, antes de abril.**
 
