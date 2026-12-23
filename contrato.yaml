@@ -19,6 +19,7 @@ rutas_permitidas:
   - tests/unit/test_ticks.py
   - tests/unit/test_huso_nas100.py  # nuevo
   - tests/unit/test_velas_nas100.py  # nuevo
+  - tests/unit/test_huso_sin_cifras.py  # nuevo; anadido a mitad de rama, lo dice el informe
   - data/manifests/README.md  # una linea
   - docs/plan/PREMISA-NASDAQ-FRASES.md  # solo una nota debajo de F8
   - docs/state/DEUDA.md
