@@ -20,6 +20,8 @@ rutas_permitidas:
   - docs/adr/README.md  # la fila de la 0103 y una frase en 0005, 0024, 0100, 0101 y 0102
   - docs/validation/COMANDO-PREMISA-NASDAQ.md  # solo un recuadro
   - docs/validation/FTMO-REGLAS.md  # solo un recuadro
+  - docs/validation/ADR-PREMISA-NASDAQ.md  # solo un recuadro; orden de cierre, 1.5
+  - CLAUDE.md  # solo la frase de los meses de NAS100; orden de cierre, 1.5
   - docs/state/DEUDA.md
   - docs/validation/HOLDOUT-EXPOSICIONES.md  # las filas del dia
   - docs/encargos/trabajo-enmienda-premisa-nasdaq.md
@@ -36,7 +38,6 @@ rutas_protegidas:
   - .claude/
   - .github/
   - Makefile
-  - CLAUDE.md
   - docs/plan/META-TECHO-PAREJAS.yaml
   - docs/plan/PREMISA-COSTES.yaml
   - docs/plan/MEDIDA-COSTES-2024.yaml

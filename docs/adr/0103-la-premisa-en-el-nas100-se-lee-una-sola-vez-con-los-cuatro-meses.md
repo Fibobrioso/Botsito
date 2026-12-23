@@ -10,16 +10,17 @@ phase: post-F14 (rama `trabajo/enmienda-premisa-nasdaq`, R4 de la hoja de ruta; 
 > `trabajo/enmienda-premisa-nasdaq`). Enmienda ADR-0102, puntos 5 a 7, y, solo para el spread de
 > US100.cash, ADR-0005 §1 y ADR-0024 §4. En NAS100, fija lo que ADR-0100 §2 y §4 decían de los meses y
 > de los límites. La «Decision» es literal del encargo; sus puntos 5 y 7 salen, como pide él, del
-> borrador del diagnóstico del 2026-12-22, y la frase del punto 6 sobre el día del commit la pone la
-> sesión. Las demás secciones las redacta la sesión, sin añadir ninguna regla. Entra en el mismo commit
-> que la tercera enmienda de `docs/plan/PREMISA-NASDAQ.yaml`, su test, el comando con su oráculo y sus
-> tests, el tercer recuadro de ADR-0102 y las notas de ADR-0100, ADR-0005 y ADR-0024.
+> borrador del diagnóstico del 2026-12-22, la frase del punto 6 sobre el día del commit la pone la
+> sesión, y el final del punto 3 sale de la orden de cierre del 2026-12-23. Las demás secciones las
+> redacta la sesión, sin añadir ninguna regla. Entra en el mismo commit que la tercera enmienda de
+> `docs/plan/PREMISA-NASDAQ.yaml`, su test, el comando con su oráculo y sus tests, el tercer recuadro de
+> ADR-0102 y las notas de ADR-0100, ADR-0005 y ADR-0024.
 
 ## Decision
 
 1. **Cuatro meses y una sola lectura.** Julio, abril, agosto y enero de 2024 se piden siempre, en ese orden, y se leen juntos una vez, con el percentil de siempre. Ninguna cifra decide que entre un mes. Si falta uno, porque cae o porque el trader ya lo había operado, se lee con tres. Si faltan dos, ya no puede salir «gana».
 2. **El freno.** Con los dos primeros meses comprobados que aporten operaciones, y sus vídeos ya revisados, el comando dice una sola palabra. «Para», si hay muestra suficiente (el N mínimo, y no en muy pocos días) y las dos formas del spread dan «no gana»: no se piden más meses y la medida termina como «no gana». «Sigue», en cualquier otro caso, y no quiere decir nada bueno ni malo. No enseña ninguna cifra, salvo N, ni puede dar «gana». Tampoco dice qué da cada forma: es una excepción a cómo ADR-0102, punto 5, aplica al NAS100 el punto 1 de ADR-0101, que no cambia. Esa palabra no es una cifra de R para `lectura.caso_no_previsto`.
-3. **Los límites de cuenta se contestan aparte.** Que la estrategia gane y que quepa en la cuenta son dos preguntas. Los límites de `criterio_fidelidad.yaml` (3 % en un día y 6 % en total) no cambian, pero dejan de convertir un «gana» en «no concluyente»: junto a la lectura se dice si cabe con el 0,5 % y con el 0,25 % de riesgo. Si no cabe con ninguno, no se migra, y Aleks decide con un ADR, sin releer estos meses. Si solo cabe con el 0,25 %, el riesgo no baja por esta cifra: hace falta un ADR que cite cómo dimensiona el trader (ADR-0100 §4). La puerta para operar en vivo es otra y no cambia.
+3. **Los límites de cuenta se contestan aparte.** Que la estrategia gane y que quepa en la cuenta son dos preguntas. Los límites de `criterio_fidelidad.yaml` (3 % en un día y 6 % en total) no cambian, pero dejan de convertir un «gana» en «no concluyente»: junto a la lectura se dice si cabe con el 0,5 % y con el 0,25 % de riesgo. Si no cabe con ninguno, no se migra, y Aleks decide con un ADR, sin releer estos meses. Si solo cabe con el 0,25 %, el riesgo no baja por esta cifra: hace falta un ADR que cite cómo dimensiona el trader (ADR-0100 §4), y va antes que el que planea el paso del punto 4. La puerta para operar en vivo es otra y no cambia.
 4. **Qué se hace con cada resultado.** Precisa ADR-0102, punto 6.
    - *gana*: con los costes de US100.cash leídos y si cabe en la cuenta, un ADR planea el paso al Nasdaq. No se opera ni se sube el riesgo por esta lectura. Sin costes leídos es «gana, PROVISIONAL», y no se migra.
    - *no gana*, también si lo dice el freno: esta operativa se descarta en el NAS100. Queda como mucho un intento más, con otra temporalidad u otro mercado que el trader ya opere o haya practicado, o parar. Lo eligen Aleks y el trader con un ADR, y nadie mira dentro de los libros del NAS100 para elegirlo. Si es el EURUSD, ese ADR lo reabre (ADR-0102, punto 3).
@@ -137,8 +138,9 @@ De lo que ADR-0100 descartó: su alternativa 3, repetir meses ya operados, no se
 - `docs/plan/PREMISA-NASDAQ-FRASES.md`, con las frases F1 a F16, que son de Aleks por la vía de
   `lectura.caso_no_previsto`; si una y el yaml chocan, manda el yaml.
 - Siete huecos del yaml, que salieron al escribir la matriz de casos antes que el comando, se
-  cerraron con la frase más corta y quedan PROVISIONALES: los contesta el consultor en la revisión
-  (`docs/validation/ENMIENDA-PREMISA-NASDAQ.md`, al principio).
+  cerraron con la frase más corta; el consultor los aceptó el 2026-12-23
+  (`docs/validation/ENMIENDA-PREMISA-NASDAQ.md`, al principio y en «Respuesta del consultor a la
+  entrega»).
 - Lo visto, además de lo que nombra el punto 6: el diagnóstico del 2026-12-22 bajó velas públicas de
   NAS100 de marzo y julio de 2023, sin ninguna operación del trader, para la tolerancia del huso y la
   escala de los precios. Lo añade la sesión.

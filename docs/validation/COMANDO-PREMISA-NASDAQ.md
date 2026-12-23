@@ -34,7 +34,8 @@ Tramo: R4.
 > - DU30 y DU31, F8, y el ADR del huso. DU32, F10 y `errores_en_su_orden`. DU33: el yaml, su sha256, el
 >   comando, el oráculo y los tests cambian juntos en esta rama. DU34, F9.
 >
-> Siete frases del yaml de esa rama quedan PROVISIONALES hasta la revisión del consultor.
+> Siete frases del yaml las puso la sesión de esa rama para cerrar huecos; el consultor las aceptó el
+> 2026-12-23.
 
 ## 1. La base
 

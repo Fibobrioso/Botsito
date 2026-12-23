@@ -474,6 +474,7 @@ renunció.
 | 02:32 | el revisor | `grep` y `pytest --collect-only` juntos | una ejecución detrás de otra orden | `pytest` en su llamada; renunció al `grep` |
 | 02:32 | el revisor | una variable `for_=` | nombre fuera de la lista de entorno | renunció |
 | 02:38 | el revisor | `uv run --project …` | cambia el entorno de lo que se ejecuta | la misma orden sin `--project`, desde el repo |
+| 09:49 | la sesión, en el PASO 1 | `sed` con una dirección que no distingue mayúsculas (`/…/I`) | programa fuera de lo admitido | se leyó con otra forma de `sed -n` ya admitida |
 
 ## Exposiciones
 
@@ -1140,6 +1141,103 @@ Resumen: 0 bloquea, 0 importa, 1 menor. Requisitos: 4 hechos, 0 parciales, 0 no 
 6. `uv run pytest` sobre los tres ficheros de la premisa; `uv run python scripts/contrato_rama.py`; `uv run botsito knowledge validate`; `uv run botsito state check`; `uv run python …/cmp/recuento.py`
 7. `date`, dos veces, cada una en su llamada
 
+## Respuesta del consultor a la entrega
+
+Pegada por Aleks el 2026-12-23 y recibida a las 09:48 de Lima, con la rama entregada en a0e24c66. Tal cual:
+
+> Modelo: Opus · Esfuerzo: medio, sin workflows
+>
+> ORDEN DE CIERRE de trabajo/enmienda-premisa-nasdaq (2026-12-23), revisada por el consultor y dada por Aleks al pegarla. Tag: stable/F40s-enmienda-premisa-nasdaq. Mensaje del merge: «merge trabajo/enmienda-premisa-nasdaq: el backtest en NAS100 se lee una sola vez con los cuatro meses, con un freno a los dos y los límites de cuenta aparte (ADR-0103)».
+>
+> Haz solo el PASO 1 y para en «PASO 1 terminado». El cierre empieza cuando Aleks escriba /cerrar-rama en su línea.
+>
+> LECTURA: docs/runbooks/LECTURA.md, sin vetos levantados. Si ha llegado algo de NAS100 del trader, PARADA sin abrirlo ni listarlo. Si algo de esta orden no cuadra con el repo, PARADA.
+>
+> EL YAML NO CAMBIA: su sha256 sigue siendo f2eb169c89cfe331d02702afcce7c31a756d627ecba718be33bd7b1d9b270bc3. Tampoco el comando, el oráculo ni los tests.
+>
+> ================ PASO 1 · en la rama, con el contrato puesto ================
+>
+> 1.1 Copia esta orden TAL CUAL al final del encargo y en el informe, en una sección «## Respuesta del consultor a la entrega», justo antes de «## Estado». Comprueba que el último run de fix/enmienda-premisa-nasdaq es de a0e24c66 y ha terminado, cuenta sus fallos en el log y apúntalo en el informe como la CI de fix/ ACEPTADA de la entrega. Si no ha terminado, espera; si trae otro fallo que el conocido, PARADA.
+>
+> 1.2 LOS SIETE HUECOS: aceptados los siete, H1 a H7, con la frase que pusiste. Dejan de ser PROVISIONALES. H3 y H7 conservan un «gana» solo si lo anterior sale igual byte a byte, y eso basta; H5 no cuenta dos veces la misma apuesta.
+>
+> 1.3 LO DEMÁS QUE PEDÍAS DECIDIR, por tu número:
+> - 2, un «gana» que solo cabe con el 0,25 %: el ADR del riesgo va antes que el que planea el paso. En ADR-0103, punto 3, «hace falta un ADR que cite cómo dimensiona el trader (ADR-0100 §4)» pasa a «hace falta un ADR que cite cómo dimensiona el trader (ADR-0100 §4), y va antes que el que planea el paso del punto 4». Es literal de Aleks al pegar esta orden.
+> - 3, los costes que llegan más de un mes después de un «gana, PROVISIONAL»: el plazo es de un mes. Pasado, la lectura no se vuelve a sacar si no lo dice el ADR de Aleks que pide `sin_ningun_mes_cubierto`. Se añade al final de F13: «Tras un «gana, PROVISIONAL», los costes valen para volver a sacar la lectura durante un mes desde ella; después, solo si lo dice el ADR que pide `sin_ningun_mes_cubierto`.»
+> - 4, «insuficiente» con meses nuevos: sí, ese ADR enmienda también el yaml.
+> - 5, F14: su última frase pasa a «Si no es 0, la fórmula de `costes_reales.comision` se programa entonces, antes de la lectura o, si los costes llegan después de un «gana, PROVISIONAL», como dice `mientras_no_este_leido`.»
+> - 6, las velas de 2023: se queda como está, en «Impacto».
+> - 7, un dato mal declarado que se descubre tras el freno: se queda lo estricto. La rama de entrada de cada mes hace F8 antes de lanzar nada.
+> - 8, F9 y F12: valen tus dos notas. Se quita de ellas «PROVISIONAL, lo contesta el consultor en la revisión.»
+> - a4 del revisor: el trozo que ya no usa nadie se quita la próxima vez que se toque el yaml, no ahora.
+> - En la cabecera de ADR-0103, «y la frase del punto 6 sobre el día del commit la pone la sesión» pasa a «la frase del punto 6 sobre el día del commit la pone la sesión, y el final del punto 3 sale de la orden de cierre del 2026-12-23».
+> - En PREMISA-NASDAQ-FRASES.md, «(D9 y ANEXO E)» pasa a «(D9 y ANEXO E); el final de F13 y el de F14, el 2026-12-23, al pegar la orden de cierre».
+> Quita también la palabra PROVISIONALES, y di que el consultor los aceptó el 2026-12-23, en «Impacto» de ADR-0103 y en la última línea del recuadro de COMANDO-PREMISA-NASDAQ.md. En el informe no se toca la primera página: lo dice esta sección.
+>
+> 1.4 DESVIACIONES: aceptadas las cuatro. NEGATIVAS: ninguna rodeó un control sobre material protegido. Dos ediciones negadas con sed (23:19 y 00:48) se hicieron por otra vía; la segunda, con Edit, es la que toca; la primera, dentro de un guion, no está entre las cuatro y queda aceptada aquí como quinta desviación. El grep del auditor sobre tests/unit/, sin -l ni -c, ya está declarado.
+>
+> 1.5 DOS TEXTOS VIEJOS. El contrato se amplía en este mismo commit: CLAUDE.md sale de `rutas_protegidas`, que manda sobre las permitidas, y entra en `rutas_permitidas`, junto con docs/validation/ADR-PREMISA-NASDAQ.md; los dos, solo para esto:
+> - CLAUDE.md, en la frase de los meses de 2024 del backtest en NAS100: «(julio y abril; si hacen falta, agosto y enero)» pasa a «(julio, abril, agosto y enero, que se piden siempre: ADR-0103)».
+> - ADR-PREMISA-NASDAQ.md: un recuadro debajo del inicial, «informe cerrado: el cuerpo no se toca; la regla de los meses, qué se hace con cada lectura y los límites de cuenta los cambia ADR-0103 (trabajo/enmienda-premisa-nasdaq, 2026-12-23)».
+>
+> 1.6 Un solo commit sellado. No cambia código ni tests, así que la orden no pide otro run. Termina con «PASO 1 terminado», su sha, su hora y el número de commits de la rama sobre main.
+>
+> ================ PASO 2 · el cierre (con /cerrar-rama) ================
+>
+> En el commit chore(cierre), con el registro de HISTORIA y la salida del contrato:
+>
+> A. HOJA DE RUTA, R4.11.
+> - «Refs»: añade ID:ADR-0103.
+> - «Qué es»: su primera frase pasa a «cuatro meses de 2024 en NAS100, julio, abril, agosto y enero, que se piden siempre y en ese orden (ADR-0103), operados por el trader en su plataforma con costes; se leen juntos, una sola vez, con docs/plan/PREMISA-NASDAQ.yaml, y a los dos meses un freno dice solo «para» o «sigue».» Lo demás no cambia.
+> - «Estado»: «ABIERTA; HECHOS el comando de la medida (`trabajo/comando-premisa-nasdaq`), la guardia, que bloquea si falla y distingue los libros de NAS100 (`trabajo/guardia-bloquea`), y la enmienda del criterio (`trabajo/enmienda-premisa-nasdaq`). Ahora, el huso con que se lee el libro, con su ADR: sin él no se abre ninguno. Después, la rama de entrada de julio, cuando estén la declaración del trader, su operativa y el libro. Esa rama añade 2024-07 a `MESES_LEGIBLES_NAS100`, no a `MESES_DE_DESARROLLO`, y cambia en el mismo commit `test_la_lista_empieza_vacia_y_solo_admite_meses_de_la_premisa`.»
+>
+> B. NEXT ACTION, F. De «Lo siguiente, en este orden:» cambian los puntos (1) y (2), que quedan así: «(1) el huso con que se lee el libro de NAS100, con su ADR y su programa probado con datos inventados, sin el que no se abre ningún libro (PREMISA-NASDAQ-FRASES.md, F8); (2) la rama de entrada de julio de 2024 en NAS100, cuando Aleks tenga por escrito la declaración y la operativa del trader y el libro, SIN ABRIR; su primer commit abre solo julio en `MESES_LEGIBLES_NAS100`. Aparte: el programa que compara el vídeo con el libro, antes de declarar comprobado el primer mes, y la vía para leer los costes de US100.cash, antes de la lectura (docs/state/DEUDA.md).» Lo demás de F no cambia. La enmienda pasa a HISTORIA con el texto literal del punto (1) que sale, bajo «# Next Action HECHA · F · …», diciendo que F sigue viva.
+>
+> C. DEUDA. Además de lo que la rama ya hizo, dos líneas nuevas: (1) lo que el comando de la premisa no ve y tiene que hacer quien lo lance está en ENMIENDA-PREMISA-NASDAQ.md, anexo, M10; sobre todo X4 (un mes ya entregado se comprueba antes de lanzar la lectura), X7 (si no se miró el freno, lo dice el informe) y X9 (cómo se relanza el freno). Dueño: la rama de entrada de cada mes de NAS100. (2) En docs/plan/PREMISA-NASDAQ.yaml, medidas.misma_apuesta, «su resultado en USD la suma» no lo usa ninguna regla (a4 del revisor). Dueño: la próxima rama que enmiende ese yaml.
+>
+> D. El registro de HISTORIA dice que lo que hereda la rama de entrada está en DEUDA (C y las filas de §7 de tu informe que son suyas).
+>
+> E. ERRORES-RECURRENTES. Los del revisor y los dos tuyos de «Para la orden de cierre», más estos, que son errores del consultor; los vieron la sesión, su auditor o el revisor, salvo el orden entre los dos ADR:
+> - importa: el ANEXO A cerró una lista con «solo cambian para…» en `lectura.despues_de_leer` mientras `si_el_comando_para` mandaba otra cosa, y dejó sin prever una comisión que llega tarde (H7 y H3); por ahí se perdía un «gana» honesto. Lección: antes de escribir «solo» en una regla, buscar todas las claves que tocan lo mismo.
+> - menor: dos frases de Aleks redactadas por el consultor chocaban con el yaml de la misma rama (F9 y F12), y ADR-0103 no decía si el ADR del riesgo va antes que el del paso. Lección: las frases se leen contra el yaml terminado, no contra su borrador.
+>
+> F. INFORME FINAL: el que pide RITUAL.md, con el sha de main, el tag, el run de la CI de main, las ramas que quedan, el tamaño de PROJECT_STATE.md y el número de deudas.
+
+### La CI de la entrega
+
+Run 51354604856, de `fix/enmienda-premisa-nasdaq` sobre `a0e24c66`, el último de esa rama: es la CI de fix/
+ACEPTADA de la entrega. Contado en su log: `1 failed, 5363 passed, 103 skipped`, y el único fallo es el
+conocido, `tests/unit/test_cli.py::test_state_check_ok_on_real_repo`. Termina en `failure`.
+
+### Lo que contesta la orden
+
+- **Los siete huecos (1.2)**: aceptados, H1 a H7, con la frase que está en el yaml. Donde la primera
+  página dice PROVISIONAL, ya no lo es.
+- **Lo demás que se preguntaba (1.3)**, por el número de la primera página: el 2, el 3 y el 5 cambian un
+  texto (ADR-0103, punto 3; el final de F13; el final de F14). El 4: el ADR de los meses nuevos enmienda
+  también el yaml. El 6 y el 7 se quedan como estaban, y la rama de entrada de cada mes hace F8 antes de
+  lanzar nada. El 8: valen las dos notas, ya sin la marca de provisional.
+- **a4 de la primera pasada del revisor**: ese trozo se quita la próxima vez que se toque el yaml.
+- **Desviaciones (1.4)**: aceptadas las cuatro, y una **quinta** que la primera página no lista: la edición
+  que la guardia negó con `sed` a las 23:19 se hizo dentro de un guion, y no con Edit.
+
+### El PASO 1, punto por punto
+
+- **Material del trader**: a esta sesión no le ha llegado nada; no se ha buscado ni listado.
+- **1.1**: la orden, copiada aquí y al final del encargo; el run, contado en su log.
+- **1.2 y 1.3**: ADR-0103 (cabecera, punto 3 e «Impacto»), PREMISA-NASDAQ-FRASES.md (principio, F9, F12, F13
+  y F14) y el recuadro de COMANDO-PREMISA-NASDAQ.md. La primera página de este informe no se toca.
+- **1.4**: arriba. La negativa de este PASO 1 va en la tabla de «Negativas de la guardia».
+- **1.5**: el contrato, ampliado; la frase de CLAUDE.md y el recuadro de ADR-PREMISA-NASDAQ.md. De lo que
+  «Para la orden de cierre» daba por viejo queda solo R4.11, que es del PASO 2.
+- **1.6**: un solo commit sellado, sin código ni tests. Su sha y su hora van en el mensaje final. El sha256
+  del yaml sigue siendo el de la primera página.
+- **Lo que el PASO 2 da por cierto**, mirado ya: F de la Next Action trae «Lo siguiente, en este orden:» con
+  sus puntos (1) y (2); R4.11 trae «Refs», «Qué es» y «Estado»; existen `MESES_LEGIBLES_NAS100`, vacía,
+  `MESES_DE_DESARROLLO` y el test que nombra; X4, X7 y X9 están en M10 del anexo; y el tag no existe todavía,
+  ni aquí ni en origin. El PASO 2 no está hecho.
+
 ## Estado
 
-Rama lista para revisión, NO cerrada.
+Rama lista para revisión, NO cerrada. La orden de cierre ha llegado y su PASO 1 está hecho; el PASO 2
+empieza cuando Aleks escriba /cerrar-rama.

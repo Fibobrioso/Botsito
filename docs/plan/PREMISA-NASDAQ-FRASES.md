@@ -3,8 +3,8 @@
 **Qué son.** Decisiones pequeñas de Aleks sobre cosas que `docs/plan/PREMISA-NASDAQ.yaml` no dice, por
 la vía que el propio yaml prevé: `lectura.caso_no_previsto` deja que Aleks decida por escrito lo que
 falte, si lo hace antes de que nadie lea ninguna cifra de R. Las aprobó el 2026-12-22, al pegar el
-encargo de `trabajo/enmienda-premisa-nasdaq` (D9 y ANEXO E). Los nombres en letra de código son claves
-del yaml.
+encargo de `trabajo/enmienda-premisa-nasdaq` (D9 y ANEXO E); el final de F13 y el de F14, el 2026-12-23,
+al pegar la orden de cierre. Los nombres en letra de código son claves del yaml.
 
 **Qué no pueden hacer.** Ninguna cambia el yaml: si una frase y el yaml dicen cosas distintas, manda el
 yaml. No las fija ningún sha256.
@@ -136,7 +136,7 @@ respuesta del trader: la firma Aleks en la rama de julio, antes de abrir el libr
 
 La pausa de F9 («no se pide otro hasta que Aleks decida») y el aviso de F16 retrasan el mes siguiente,
 pero no lo quitan: según `meses.los_demas`, un mes solo deja de pedirse por el freno, por
-`lectura.dos_que_faltan` o por la fecha. PROVISIONAL, lo contesta el consultor en la revisión.
+`lectura.dos_que_faltan` o por la fecha.
 
 **F10. Un libro por mes, y una sola exportación más.**
 
@@ -162,7 +162,6 @@ pero no lo quitan: según `meses.los_demas`, un mes solo deja de pedirse por el 
 > se guarda hasta la lectura.
 
 Si el freno para no hay lectura, y las dudas guardadas se le preguntan entonces, igual que en F15.
-PROVISIONAL, lo contesta el consultor en la revisión.
 
 **F16. La grabación de julio, antes de abril.**
 
@@ -198,10 +197,13 @@ admite ADR-0103, punto 7, que dice además que la espera acaba también si el fr
 > tres últimos meses completos antes de leer el historial que el programa dé por no reservados, nombrados
 > por escrito antes de pedir el primer tick; ninguno más. El horario es el del primer mes comprobado, para
 > todos. Los costes se leen antes de la lectura, y el freno no espera por ellos; si no se puede, Aleks
-> escribe que no hay vía antes de lanzarla.
+> escribe que no hay vía antes de lanzarla. Tras un «gana, PROVISIONAL», los costes valen para volver a
+> sacar la lectura durante un mes desde ella; después, solo si lo dice el ADR que pide
+> `sin_ningun_mes_cubierto`.
 
 **F14. La comisión.**
 
 > La comisión de US100.cash es la que enseñe la plataforma el día en que se lean los costes, para todos
 > los meses, y se dice. Si no es 0, la fórmula de `costes_reales.comision` se programa entonces, antes de
-> la lectura.
+> la lectura o, si los costes llegan después de un «gana, PROVISIONAL», como dice
+> `mientras_no_este_leido`.
