@@ -28872,3 +28872,68 @@ literal en `docs/state/DEUDA.md`, con su evidencia:
   `MESES_LEGIBLES_NAS100`, que empieza vacía, y enero de 2024 sin la marca se lee solo en
   `Backtest enero 2024`; lo fija `tests/unit/test_guardia_nas100.py`, visto en rojo contra la guardia
   de `main`. Lo que queda abierto entra en `docs/state/DEUDA.md` en la misma rama.
+
+# Registro de cierre · `trabajo/guardia-bloquea` (2026-12-22)
+
+- **El tag.** `stable/F40r-guardia-bloquea`, comprobado inexistente en local y en origin antes de este
+  commit. El merge es `git rev-parse "stable/F40r-guardia-bloquea^{commit}"`, y su sha queda en
+  `Last Stable Commit`.
+- **La orden.** Orden de cierre de Aleks del 2026-12-22, revisada por el consultor, sobre `e86857fa` en
+  `fix/guardia-bloquea`. Recibida a las 21:08 de Lima y copiada tal cual al final del encargo y en el
+  informe en el PASO 1 (`c9adf090`). Aleks escribió después `/cerrar-rama`, que cargó la skill como
+  comando; el PASO 2 empezó a las 21:49:03 (`date`). La rama no cambia RITUAL.md ni la skill.
+  - La rama tenía 5 commits sobre `main` (`8766f8d7`) al terminar el PASO 1; con este, 6.
+  - Este commit cae el mismo día que la fila de HOLDOUT de la rama, así que no hace falta otra.
+- **Lo hecho** (carril «guardias y deuda» de la hoja de ruta; GUARDIA-BLOQUEA.md):
+  - **La guardia falla cerrada.** `"onFailure": "block"` en `.claude/settings.json` y en los dos agentes, y
+    un fallo propio de `guardia.py` o de `solo_lectura.py` bloquea siempre. Los cuatro casos se probaron en
+    vivo con un hook aparte; el del agente, sin comprobar en vivo.
+  - **La guardia distingue NAS100.** Sus libros tienen su propia lista de meses, `MESES_LEGIBLES_NAS100`,
+    que está vacía, también fuera del repo y sueltos con la marca; y enero de 2024 sin la marca se lee solo
+    en `Backtest enero 2024`. No se abrió ningún mes de NAS100.
+  - **Tests:** `tests/unit/test_guardia_nas100.py` y `tests/unit/test_guardia_falla_cerrada.py`, nuevos; de
+    2569 funciones a 2609. El `make check` del PASO 1 dio 4961 passed y 6 xfailed.
+  - Los textos de D8: el recuadro de ADR-0100 §2 y su fila, el de GUARDIAS-CLAUDE.md, CLAUDE.md y
+    MIRAR-EL-MATERIAL.md.
+- **CI** (de Linux, por `fix/guardia-bloquea`). Dos runs; en los dos el único fallo es el aceptado
+  (`test_state_check_ok_on_real_repo`, por el nombre `fix/`): la CI de fix/ ACEPTADA.
+  - run 51212966332 sobre `365e1a4c`: «1 failed, 4858 passed, 103 skipped»;
+  - run 51220008588 sobre `e86857fa`, la entrega: «1 failed, 4863 passed, 103 skipped».
+
+  Ninguno cancelado ni relanzado. El PASO 1 no va a `fix/`, porque no toca código ni tests (orden, 1.6), y
+  este `chore(cierre)`, tampoco.
+- **Revisor.** Una pasada, sobre `365e1a4c`: 0 bloquea, 4 importa y 3 menor, todos arreglados o declarados
+  en `e86857fa`. Esos arreglos los miraron después el consultor y un auditor suyo (orden, 1.4).
+- **Las decisiones de la orden.**
+  1. Los huecos 9 y 10 (formas de Bash y de PowerShell que la guardia no sigue) van a la próxima rama de
+     guardias. **Hasta entonces, ninguna sesión usa esas formas sobre material protegido**, y la rama de
+     entrada de julio lo lleva escrito en su encargo.
+  2. Las negativas de más del hueco 4 se quedan, y la de una carpeta `julio 24` dentro del material, también.
+  3. La carpeta `nasdaq` del Escritorio es de Aleks y no lleva operaciones del trader. No se abre ni se
+     renombra, y lo del trader no se guarda ahí.
+  4. Lo hecho de más en D6 y la carpeta entera de la premisa: aceptado.
+  5. Las negativas: la de las 17:41 consta como desviación, con el resultado aceptado; ninguna otra rodeó un
+     control sobre material protegido.
+  6. La hoja: G.1 gana los huecos 3 y 5 a 13, y R4.11 sigue ABIERTA, con la guardia HECHA.
+  7. La Next Action: cambian los puntos (1) y (2) de F; siguen los dos vivos, así que nada sale a HISTORIA.
+  8. La deuda: nada más que lo que hizo la rama, de 102 viñetas a 114.
+- **Lo que hereda la rama de entrada de julio de 2024 en NAS100** (orden, 1.2 y D), además de su deuda:
+  - añade `2024-07` a `MESES_LEGIBLES_NAS100`, no a `MESES_DE_DESARROLLO`, y cambia en el mismo commit la
+    igualdad de `test_la_lista_empieza_vacia_y_solo_admite_meses_de_la_premisa`;
+  - su encargo lleva escrito que ninguna sesión usa las formas de los huecos 9 y 10 sobre material protegido;
+  - la sesión del trader se llama en su plataforma «CFD FUTUROS JULIO 2024», sin la marca: fuera del
+    material, la guardia no ve una carpeta con ese nombre. Aleks la guarda como `Backtest NAS100 julio 2024`.
+- **Lo que no se miró.** «Marcador» y «Fechas fijas» de la hoja de ruta, vetadas por LECTURA.md.
+- **Negativas de la guardia en el cierre.** Ninguna hasta este commit; las del PASO 1 están en el informe.
+- **PROJECT_STATE.md.** 10.956 bytes con la Next Action nueva, por debajo de 25.000. Nada a Completed
+  Features ni a Change Log.
+- **Commits de la rama** (6):
+  - `83e8d98d` la apertura, con el Archivo 112 y la fila del día;
+  - `153ba102` un fallo interno bloquea siempre, y la lista propia de NAS100, con sus tests;
+  - `365e1a4c` `onFailure` en los tres sitios con su test, lo que encontró el ataque, los textos y la deuda;
+  - `e86857fa` lo que encontró el revisor, y el informe completo: la entrega;
+  - `c9adf090` el PASO 1 de la orden de cierre;
+  - y este, `chore(cierre)`. Sale el contrato, y entran este registro, la fila de ERRORES-RECURRENTES, la
+    Next Action y la hoja de ruta.
+- **Las filas de HOLDOUT-EXPOSICIONES de la rama.** Una, del 2026-12-22 (vista con `git diff -U0 main`), que
+  cubre también los `make check` del PASO 1 y de este commit.

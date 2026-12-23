@@ -479,7 +479,7 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
 - **Depende de:** por escrito, que no operó ni recorrió antes el mes, y su operativa (temporalidades, horario y si cierra en el día); y que Aleks traiga el libro y el vídeo.
 - **Quién:** el trader lo hace, Aleks lo trae sin abrir, la sesión lo mide con el encargo del consultor.
 - **Hecho cuando:** su lectura, escrita.
-- **Estado:** ABIERTA; el comando de la medida, HECHO (`trabajo/comando-premisa-nasdaq`); ahora, la enmienda única del criterio, antes de abrir ningún libro; después, la rama de entrada de julio, cuando estén la declaración del trader, su operativa y el libro.
+- **Estado:** ABIERTA; el comando de la medida, HECHO (`trabajo/comando-premisa-nasdaq`), y la guardia, que bloquea si falla y distingue los libros de NAS100, también (`trabajo/guardia-bloquea`); ahora, la enmienda única del criterio, antes de abrir ningún libro; después, la rama de entrada de julio, cuando estén la declaración del trader, su operativa y el libro. Esa rama añade 2024-07 a `MESES_LEGIBLES_NAS100`, no a `MESES_DE_DESARROLLO`, y cambia en el mismo commit `test_la_lista_empieza_vacia_y_solo_admite_meses_de_la_premisa`.
 
 ## R5 · Fidelidad
 
@@ -834,7 +834,8 @@ porta código de Python se prueba contra los mismos casos que sus tests.
   fuera del repo; residuo aceptado por ahora (GUARDIA-ENLACES.md §8 y §10). Y, desde
   `trabajo/xdist-make-check` (XDIST-MAKE-CHECK.md): añadir `--dist` a `PYTEST_CON_VALOR`; que la
   negativa de un valor suelto proponga la forma con «=»; y que `pico_memoria.py ejecutar --` no deja a
-  la guardia analizar los argumentos de pytest.
+  la guardia analizar los argumentos de pytest. Y, desde `trabajo/guardia-bloquea`
+  (GUARDIA-BLOQUEA.md §8), los huecos 3 y 5 a 13.
 - **Depende de:** nada.
 - **Quién:** la sesión, en ramas propias.
 - **Hecho cuando:** cada una con su test que la rompe a propósito.
