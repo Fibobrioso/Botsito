@@ -1,17 +1,20 @@
 """La premisa en el NAS100, pre-registrada antes de que el libro del trader llegue a nadie del
-proyecto (ADR-0102, punto 5; `docs/plan/PREMISA-NASDAQ.yaml`; rama `trabajo/adr-premisa-nasdaq`).
+proyecto (ADR-0102, punto 5, enmendado por ADR-0103; `docs/plan/PREMISA-NASDAQ.yaml`; ramas
+`trabajo/adr-premisa-nasdaq` y `trabajo/enmienda-premisa-nasdaq`).
 
 El modelo es `tests/unit/test_premisa_costes.py`: el yaml se fija por su sha256, escrito aqui, asi
 que cambiar un byte exige cambiar este test a la vista en el mismo commit. Ademas se lee con el
 lector estricto y se comprueban la decision, la lista de meses en su orden, las condiciones, la
-operativa que manda, el plazo de lo que se le pide al trader, las seis condiciones de «Cuando
-vale» con sus tres porcentajes, el margen de la hora al contar velas, los ordenes de la lectura,
-los limites de cuenta, lo que hereda de MEDIDA-COSTES-2024.yaml con un veredicto por error, que
-las claves a las que remite existen y que no copia ninguna cifra ya pre-registrada; y nueve
+operativa que manda, el plazo de lo que se le pide al trader, las siete condiciones de «Cuando
+vale» con sus porcentajes, el margen de la hora al contar velas, las claves y los ordenes de la
+lectura y del freno, los limites de cuenta y sus dos riesgos, lo que hereda de
+MEDIDA-COSTES-2024.yaml con un veredicto por error, que las claves a las que remite existen y que no
+copia ninguna cifra ya pre-registrada; lo que cambia la tercera enmienda, por su frase; y varias
 mutaciones rompen a proposito.
 
-Enmendado dos veces el 2026-12-21, antes de que llegue ningun libro: con la respuesta del consultor
-a la revision y con su orden de cierre; las versiones anteriores son las de 731a3ddf y 3dd0ff3a.
+Enmendado tres veces antes de que llegue ningun libro: dos el 2026-12-21, con la respuesta del
+consultor a la revision y con su orden de cierre, y la tercera con ADR-0103; las versiones
+anteriores son las de 731a3ddf, 3dd0ff3a y 6556d0e6.
 """
 
 from __future__ import annotations
@@ -33,6 +36,12 @@ ADR = (
     / "adr"
     / "0102-la-salida-c-cambia-de-objetivo-y-la-premisa-se-mide-en-el-nasdaq.md"
 )
+ADR_103 = (
+    RAIZ
+    / "docs"
+    / "adr"
+    / "0103-la-premisa-en-el-nas100-se-lee-una-sola-vez-con-los-cuatro-meses.md"
+)
 PREMISA = RAIZ / "docs" / "plan" / "PREMISA-COSTES.yaml"
 MEDIDA = RAIZ / "docs" / "plan" / "MEDIDA-COSTES-2024.yaml"
 META = RAIZ / "docs" / "plan" / "META-TECHO-PAREJAS.yaml"
@@ -40,7 +49,7 @@ F17 = RAIZ / "docs" / "plan" / "F17-HISTORIAL.yaml"
 CRITERIO = RAIZ / "knowledge" / "cases" / "criterio_fidelidad.yaml"
 PARAMETROS = RAIZ / "knowledge" / "spec" / "parametros.yaml"
 PERFIL = RAIZ / "knowledge" / "cuentas" / "ftmo-2step-swing-100k.yaml"
-SHA256 = "a44f19540aa42ad3089283629ce642681ab60feccb4de2e8f7e801c3cb2d89a9"
+SHA256 = "f2eb169c89cfe331d02702afcce7c31a756d627ecba718be33bd7b1d9b270bc3"
 
 CLAVES = [
     "decidido_el", "decision", "instrumento", "meses", "condiciones", "operativa", "cuando_vale",
@@ -54,26 +63,189 @@ CONDICIONES = {
     "comision": 0,
     "apalancamiento": "1:10",
 }
-SEIS = {
+SIETE = {
     "sin_fila",
     "contradice",
     "entrada_desviada",
     "encontradas_minimo_pct_de_todas_las_filas_del_mes",
     "no_aparece_maximo_pct_de_las_filas_cuya_hora_ensena_el_video",
+    "sin_grabar_o_sin_voz",
     "condiciones",
 }
 ENCONTRADAS_MINIMO_PCT = 50
 NO_APARECE_MAXIMO_PCT = 10
 ENTRADA_DESVIADA_MAXIMO_PCT = 10
+SIN_GRABAR = {
+    "maximo_pct_de_todas_las_filas_del_mes": 10,
+    "maximo_pct_de_los_dias_de_mercado_sin_video_con_filas_o_sin_ellas": "5 %",
+}
 TOLERANCIA = "1.5"
 MANDA = "manda la operativa del primer mes comprobado;"
 CONTANDO_VELAS = "una vela, "
 PLAZO = "14 días naturales "
 ORDEN = ["insuficiente", "gana", "no_gana", "no_concluyente"]
+LECTURA = [
+    "sobre", "de", "cuando", "antes_de_leer", "freno", "dos_que_faltan", "fecha", "pocos_dias",
+    "despues_de_leer", "orden", *ORDEN, "un_mes_solo", "meses_que_no_valieron",
+    "caso_no_previsto", "que_se_hace_con_cada_una",
+]  # fmt: skip
+FRENO = {"cuando", "para", "da", "si_para", "si_sigue", "nunca"}
+MENOR_RIESGO = "0.25"
 LIMITES = {
-    "cuando", "cuales", "cuenta", "mueve", "dia", "saldo_de_corte", "saldos_por_operacion",
-    "abiertas_a_las_00_00", "falla_d", "falla_e", "basta", "la_f",
+    "cuando", "no_cambian_la_lectura", "riesgos_que_se_prueban_pct", "contesta",
+    "si_no_cabe_en_ninguno", "si_solo_cabe_con_el_menor", "cuales", "cuenta", "mueve", "dia",
+    "saldo_de_corte", "saldos_por_operacion", "abiertas_a_las_00_00", "falla_d", "falla_e", "la_f",
 }  # fmt: skip
+# Lo que la tercera enmienda cambia y no es una cifra: clave y un trozo de su texto.
+REGLAS_NUEVAS = [
+    ("meses.los_demas", "se piden siempre los cuatro"),
+    ("meses.los_demas", "ninguna cifra ni ninguna lectura decide que entre un mes"),
+    ("meses.condicion", "para lo que sea, fuera de la única pasada"),
+    (
+        "meses.ya_operado_o_recorrido_en_nas100",
+        "no se sustituye por otro y cuenta para lectura.dos_que_faltan",
+    ),
+    ("operativa.escrito_del_trader", "si alguna vez cierra por partes o abre más de una orden"),
+    ("operativa.deja_entradas_sin_tomar", "más de una entrada"),
+    (
+        "cuando_vale.comprobado_si_se_cumplen_las_siete.sin_fila",
+        "faltan filas y el mes es no válida",
+    ),
+    ("cuando_vale.comprobado_si_se_cumplen_las_siete.condiciones", "aunque no lleve unidad"),
+    ("cuando_vale.comprobado_si_se_cumplen_las_siete.condiciones", "y no lo tumba"),
+    ("cuando_vale.si_algo_falla", "no se repone"),
+    ("medidas.d_minima", "menor o igual que condiciones.spread_puntos_del_indice"),
+    ("medidas.sin_llenar", "si pasan del 10 % de las filas del mes"),
+    ("medidas.sin_llenar", "el libro da por llenada una fila sin salida si"),
+    ("medidas.misma_apuesta", "su salida es la peor de las de sus filas"),
+    ("medidas.misma_apuesta", "no difieren entre sí en más de"),
+    ("medidas.control", "se mira fila a fila"),
+    ("medidas.en_dolares", "solo quita un gana, nunca lo da"),
+    ("medidas.en_dolares", "más lo que costes_reales reste en ese mes"),
+    ("costes_reales.cuando_se_leen", "antes de la lectura"),
+    ("costes_reales.comision", "los USD que vale un punto del índice por lote"),
+    ("costes_reales.mientras_no_este_leido", "se vuelve a sacar una sola vez"),
+    ("lectura.cuando", "una sola vez, cuando los cuatro meses de la lista están declarados"),
+    ("lectura.antes_de_leer", "ni esperanza, ni percentiles, ni lectura, ni límites"),
+    ("lectura.freno.cuando", "antes de declarar comprobado o no válida un mes posterior"),
+    ("lectura.freno.para", "las dos formas dan no_gana"),
+    ("lectura.freno.da", "ninguna cifra de R"),
+    ("lectura.freno.nunca", "da gana, ni hace que entre un mes"),
+    ("lectura.dos_que_faltan", "ya no puede salir gana y no se piden más"),
+    ("lectura.gana", "al menos tres meses comprobados que aporten operaciones medidas"),
+    ("lectura.pocos_dias", "es como si N no llegara"),
+    ("lectura.despues_de_leer", "sale igual byte a byte"),
+    ("lectura.que_se_hace_con_cada_una", "ADR-0103, punto 4"),
+    ("limites_de_cuenta.cuando", "en toda lectura que no sea insuficiente, y nunca en el freno"),
+    ("limites_de_cuenta.no_cambian_la_lectura", "que fallen no convierte un gana en otra cosa"),
+    ("remuestreo.orden_de_los_dias", "el cronológico"),
+    # Las que pidieron las mutaciones: muchas las cumple una persona y no el comando.
+    (
+        "condiciones.orden_que_no_cabe_por_margen",
+        "la abre con el tamaño máximo que le deje la plataforma",
+    ),
+    ("condiciones.orden_que_no_cabe_por_margen", "solo cuenta en medidas.en_dolares"),
+    ("meses.condicion", "ni recorrido en el replay de NAS100"),
+    ("meses.condicion", "se trata como una declaracion_tardia que lo reconoce"),
+    ("operativa.escrito_del_trader", "y con qué riesgo cada una"),
+    ("operativa.deja_entradas_sin_tomar", "según él o según el vídeo"),
+    (
+        "operativa.deja_entradas_sin_tomar",
+        "o no sabe cuántas, es no válida; una sola se dice y no anula",
+    ),
+    (
+        "cuando_vale.comprobado_si_se_cumplen_las_siete.sin_fila",
+        "con seguridad más operaciones distintas y llenadas",
+    ),
+    (
+        "cuando_vale.comprobado_si_se_cumplen_las_siete.sin_fila",
+        "aunque no se lea la hora de las que faltan",
+    ),
+    ("cuando_vale.comprobado_si_se_cumplen_las_siete.sin_fila", "antes se pide otra exportación"),
+    (
+        "cuando_vale.comprobado_si_se_cumplen_las_siete.condiciones",
+        "todo lo que se vea de ellos y del deslizamiento tiene que serlo",
+    ),
+    (
+        "cuando_vale.comprobado_si_se_cumplen_las_siete.condiciones",
+        "lo que se dice, con su unidad, salvo un 0",
+    ),
+    ("medidas.sin_llenar", "salvo que el vídeo, la voz o el propio libro la den por llenada"),
+    ("medidas.sin_llenar", "se cuentan además como sin comprobar"),
+    ("medidas.sin_llenar", "contando las sin llenar"),
+    ("medidas.sin_llenar", "hasta que el trader la cierra y vuelve a exportar"),
+    ("medidas.sin_llenar", "salvo que se vea o se diga que esa orden se canceló o se rechazó"),
+    ("medidas.fila_de_otro_mes", "o que no trae dateStart, queda fuera de todo"),
+    ("medidas.fila_de_otro_mes", "de ella solo se mira el día"),
+    ("medidas.misma_apuesta", "hasta tantas operaciones de su lado como filas tiene"),
+    ("medidas.misma_apuesta", "todas dentro de cuando_vale margen_de_hora"),
+    (
+        "medidas.misma_apuesta",
+        "no difieren entre sí en más de cuando_vale tolerancia_entrada_puntos_del_indice",
+    ),
+    ("medidas.misma_apuesta", "manda la más segura"),
+    ("costes_reales.comision", "se resta igual, en las dos formas"),
+    (
+        "costes_reales.comision",
+        "la de abrir y cerrar entre los USD que vale un punto del índice por lote",
+    ),
+    ("costes_reales.comision", "el de abrir y cerrar por la entrada"),
+    ("costes_reales.comision", "si se cobra de otra forma, es un caso no previsto"),
+    ("costes_reales.cuando_se_leen", "Aleks lo escribe antes de lanzarla, y solo entonces"),
+    ("costes_reales.mientras_no_este_leido", "con ellos y con nada más cambiado"),
+    ("costes_reales.mientras_no_este_leido", "una que no es gana no se vuelve a sacar"),
+    (
+        "costes_reales.mientras_no_este_leido",
+        "relanzada con su misma declaración, sale igual byte a byte",
+    ),
+    ("lectura.cuando", "o antes si se cumple dos_que_faltan"),
+    ("lectura.freno.cuando", "una sola vez, con los dos primeros meses comprobados"),
+    ("lectura.freno.cuando", "después de comprobar el vídeo de los dos"),
+    ("lectura.freno.cuando", "uno posterior que se salta no lo impide"),
+    ("lectura.freno.para", "si N es al menos rentabilidad n_minimo, los días no son pocos"),
+    ("lectura.freno.para", "con los costes reales que se conozcan"),
+    ("lectura.freno.da", "ni la de cada forma, ni los límites, ni la causa"),
+    ("lectura.freno.si_para", "no se piden más meses, los ya empezados o entregados no se abren"),
+    ("lectura.freno.si_para", "la medida termina ahí como no_gana, sin imprimir nunca sus cifras"),
+    ("lectura.dos_que_faltan", "se termina de comprobar, y se lee con los que haya comprobados"),
+    ("lectura.dos_que_faltan", "si son menos de dos, es insuficiente"),
+    ("lectura.fecha", "la de ADR-0103, punto 4"),
+    (
+        "lectura.fecha",
+        "se declara no válida, por no entregar en plazo, aunque no hayan pasado los días",
+    ),
+    ("lectura.pocos_dias", "las traiga todas de un mismo día llega al menor de los dos extremos"),
+    (
+        "lectura.despues_de_leer",
+        "no sale de ella, aunque lo pida cuando_vale, ni cambian sus datos",
+    ),
+    ("lectura.despues_de_leer", "para leer el formato de un libro nuevo"),
+    (
+        "lectura.despues_de_leer",
+        "un caso no previsto tardío y una lectura gana pasa a no_concluyente",
+    ),
+    ("lectura.insuficiente", "hay menos de dos comprobados que aporten"),
+    ("lectura.insuficiente", "solo se da N"),
+    ("lectura.meses_que_no_valieron", "los dos cuentan igual para dos_que_faltan"),
+    (
+        "lectura.caso_no_previsto",
+        "lo decide Aleks por escrito antes de que nadie lea ninguna cifra de R",
+    ),
+    ("limites_de_cuenta.si_no_cabe_en_ninguno", "no se migra, aunque la lectura sea gana"),
+    (
+        "limites_de_cuenta.si_solo_cabe_con_el_menor",
+        "el riesgo no baja por esta cifra; lo decide un ADR propio",
+    ),
+    ("remuestreo.orden_de_los_dias", "con todos los meses medidos juntos"),
+    # Las siete que cierran un hueco, PROVISIONALES hasta la revisión del consultor.
+    ("lectura.freno.cuando", "o no queda ninguno por declarar, no se mira"),
+    ("costes_reales.cuando_se_leen", "una insuficiente no los necesita"),
+    ("costes_reales.mientras_no_este_leido", "no es cambiar el comando, si la de antes"),
+    ("medidas.misma_apuesta", "salvo medidas.control y medidas.en_dolares"),
+    ("medidas.misma_apuesta", "dos sin stop inicial cuentan como el mismo"),
+    ("lectura.despues_de_leer", "o por si_el_comando_para, y solo si el freno"),
+    ("imprime_sin_lectura", "por margen con condiciones.riesgo_por_operacion"),
+]
 HEREDA = {
     "columnas", "control", "al_lector", "remuestreo", "en_un_error", "no_imprime", "no_decide",
     "errores_en_su_orden", "si_el_comando_para", "no_hereda",
@@ -130,7 +302,7 @@ def _pre_registradas() -> set[str]:
 
 
 def problemas(doc: Any) -> list[str]:
-    """Lo que no casa con D2 del encargo de `trabajo/adr-premisa-nasdaq`."""
+    """Lo que no casa con D2 de `trabajo/adr-premisa-nasdaq` ni con ADR-0103."""
     if not isinstance(doc, dict):
         return ["el yaml no es un mapa"]
     salida: list[str] = [f"valor nulo en {r}" for r in _nulos(doc)]
@@ -153,29 +325,38 @@ def problemas(doc: Any) -> list[str]:
     margen = vale.get("margen_de_hora") or {}
     if not str(margen.get("en_el_eje_contando_velas")).startswith(CONTANDO_VELAS):
         salida.append("el margen al contar velas no es una vela")
-    seis = vale.get("comprobado_si_se_cumplen_las_seis") or {}
-    if set(seis) != SEIS:
-        salida.append("las condiciones de «Cuando vale» no son las seis")
-    desviada = seis.get("entrada_desviada") or {}
+    siete = vale.get("comprobado_si_se_cumplen_las_siete") or {}
+    if set(siete) != SIETE:
+        salida.append("las condiciones de «Cuando vale» no son las siete")
+    if siete.get("sin_grabar_o_sin_voz") != SIN_GRABAR:
+        salida.append(f"los topes de sin_grabar_o_sin_voz no son {SIN_GRABAR!r}")
+    desviada = siete.get("entrada_desviada") or {}
     if desviada.get("maximo_pct_de_las_filas_con_entrada_legible") != ENTRADA_DESVIADA_MAXIMO_PCT:
         salida.append(f"el maximo de ENTRADA DESVIADA no es {ENTRADA_DESVIADA_MAXIMO_PCT}")
-    if seis.get("encontradas_minimo_pct_de_todas_las_filas_del_mes") != ENCONTRADAS_MINIMO_PCT:
+    if siete.get("encontradas_minimo_pct_de_todas_las_filas_del_mes") != ENCONTRADAS_MINIMO_PCT:
         salida.append(f"el minimo de encontradas no es {ENCONTRADAS_MINIMO_PCT}")
     if (
-        seis.get("no_aparece_maximo_pct_de_las_filas_cuya_hora_ensena_el_video")
+        siete.get("no_aparece_maximo_pct_de_las_filas_cuya_hora_ensena_el_video")
         != NO_APARECE_MAXIMO_PCT
     ):
         salida.append(f"el maximo de NO APARECE no es {NO_APARECE_MAXIMO_PCT}")
     if vale.get("tolerancia_entrada_puntos_del_indice") != TOLERANCIA:
         salida.append(f"la tolerancia de la entrada no es {TOLERANCIA!r}")
     lectura = doc.get("lectura") or {}
+    if list(lectura) != LECTURA:
+        salida.append("la lectura no lleva sus claves, en su orden")
+    if set(lectura.get("freno") or {}) != FRENO:
+        salida.append("el freno no lleva sus claves")
     if lectura.get("orden") != ORDEN:
         salida.append(f"el orden de la lectura no es {ORDEN!r}")
-    for clave in ("antes_de_leer", *ORDEN):
-        if not lectura.get(clave):
-            salida.append(f"falta la lectura {clave}")
-    if set(doc.get("limites_de_cuenta") or {}) != LIMITES:
+    limites = doc.get("limites_de_cuenta") or {}
+    if set(limites) != LIMITES:
         salida.append("los limites de cuenta no llevan sus claves")
+    if limites.get("riesgos_que_se_prueban_pct") != [
+        "premisa backtest_del_trader.condiciones.riesgo_por_operacion_pct",
+        MENOR_RIESGO,
+    ]:
+        salida.append(f"los riesgos que se prueban no son el de la premisa y {MENOR_RIESGO!r}")
     hereda = doc.get("hereda_de_medida_2024") or {}
     if set(hereda) != HEREDA or hereda.get("no_hereda") != NO_HEREDA:
         salida.append("lo heredado de MEDIDA-COSTES-2024 no es lo decidido")
@@ -236,6 +417,33 @@ def test_las_claves_a_las_que_remite_existen() -> None:
     assert "nombre: firma_huso_corte" in PERFIL.read_text(encoding="utf-8")
 
 
+def test_no_queda_nada_de_reponer_ni_de_dos_lecturas() -> None:
+    """D1: una sola lectura, sin percentil propio, y un mes caido no se repone. La cabecera puede
+    nombrar los commits de las versiones anteriores, y por eso se mira el arbol y no el texto."""
+    textos = [str(h) for h in _hojas(leer_yaml(RUTA))]
+    for prohibido in (
+        "segunda lectura", "primera lectura", "última lectura", "dos lecturas", "percentil 3",
+        "percentil_de_gana", "filas_identicas", "solo por N",
+    ):  # fmt: skip
+        assert [t for t in textos if prohibido in t] == [], prohibido
+    assert [t for t in textos if "repone" in t] == [leer_yaml(RUTA)["cuando_vale"]["si_algo_falla"]]
+
+
+def test_lo_que_dice_la_tercera_enmienda() -> None:
+    """Cada regla nueva, por la frase que la lleva; las que ve el comando, ademas, en sus tests."""
+    doc = leer_yaml(RUTA)
+    for clave, frase in REGLAS_NUEVAS:
+        nodo: Any = doc
+        for paso in clave.split("."):
+            nodo = nodo[paso]
+        assert frase in str(nodo), (clave, frase)
+    assert "percentil_remuestreo" in doc["remuestreo"]["con"]
+    admitidos = doc["hereda_de_medida_2024"]["errores_en_su_orden"][5]["como"]
+    assert (
+        "comprobado, no válida y, por meses.ya_operado_o_recorrido_en_nas100, saltado" in admitidos
+    )
+
+
 def test_cada_error_de_la_medida_de_2024_tiene_su_veredicto() -> None:
     """«Di en el yaml, error por error, cual aplica»: uno por cada error, en su orden."""
     errores = leer_yaml(MEDIDA)["errores"]
@@ -248,12 +456,16 @@ def test_cada_error_de_la_medida_de_2024_tiene_su_veredicto() -> None:
 
 
 def test_el_yaml_y_el_adr_no_se_separan() -> None:
-    """ADR-0102 nombra el yaml y los cuatro meses, y el yaml nombra el ADR."""
+    """ADR-0102 nombra el yaml y los cuatro meses, ADR-0103 lo enmienda, y el yaml los nombra."""
     adr = ADR.read_text(encoding="utf-8")
     assert "docs/plan/PREMISA-NASDAQ.yaml" in adr
     assert "julio y abril de 2024, y la extensión, agosto y enero de 2024, en ese orden" in adr
+    adr_103 = ADR_103.read_text(encoding="utf-8")
+    assert "docs/plan/PREMISA-NASDAQ.yaml" in adr_103
     for lectura in ("*gana*", "*no concluyente*", "*no gana*", "*insuficiente*"):
         assert lectura in adr, lectura
+        assert lectura in adr_103, lectura
+    assert "ENMENDADO POR ADR-0103" in adr
 
 
 @pytest.mark.parametrize(
@@ -305,6 +517,26 @@ def test_el_yaml_y_el_adr_no_se_separan() -> None:
             "plazo: 30 días",
             ["el plazo no es de 14 dias naturales"],
         ),
+        (
+            'riesgo_por_operacion_pct, "0.25"]',
+            'riesgo_por_operacion_pct, "0.3"]',
+            ["los riesgos que se prueban no son el de la premisa y '0.25'"],
+        ),
+        (
+            'sin_ellas: "5 %"',
+            'sin_ellas: "10 %"',
+            [f"los topes de sin_grabar_o_sin_voz no son {SIN_GRABAR!r}"],
+        ),
+        (
+            "    nunca: da gana, ni hace que entre un mes\n",
+            "",
+            ["el freno no lleva sus claves"],
+        ),
+        (
+            "  no_cambian_la_lectura:",
+            "  cambian_la_lectura:",
+            ["los limites de cuenta no llevan sus claves"],
+        ),
     ],
     ids=[
         "porcentaje",
@@ -316,6 +548,10 @@ def test_el_yaml_y_el_adr_no_se_separan() -> None:
         "operativa_que_manda",
         "margen_de_hora",
         "plazo",
+        "riesgos_que_se_prueban",
+        "dias_sin_video",
+        "freno",
+        "limites_aparte",
     ],
 )
 def test_una_regla_cambiada_rompe(

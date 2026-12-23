@@ -11,6 +11,10 @@ phase: F15
    fichero por dia y simbolo, LZMA, 24 bytes por vela, precios como enteros con escala declarada,
    volumen en float). No requiere cuenta y es reproducible por hash. El adaptador de MetaTrader 5
    (terminal + cuenta) se anade en F17/F33, donde el terminal es imprescindible de todos modos.
+   > **NOTA del 2026-12-23 (ADR-0103, punto 5; no reescribe el cuerpo). Enmienda acotada a este
+   > §1:** los ticks de US100.cash del servidor de FTMO, leídos con MetaTrader 5, se usan en la
+   > medida de `docs/plan/PREMISA-NASDAQ.yaml` solo para sacar su spread; la comisión es la que
+   > enseñe la plataforma. Las velas, los precios y los días de mercado siguen saliendo de Dukascopy.
 2. **Formato interno**: la vela vive en el dominio (`domain/velas.py`), sin `datetime`, `float`
    ni `Decimal`: `inicio` es un `MinutoUtc` (minutos enteros desde la epoca UTC; MQL5 usa
    segundos, `* 60`), los precios son `Puntos` (enteros) con la `escala` de la serie (EURUSD:

@@ -10,6 +10,33 @@ estado sobre el merge c2a54f05 del tag `stable/F40p-adr-premisa-nasdaq`). Encarg
 `docs/encargos/trabajo-comando-premisa-nasdaq.md`, recibido hacia las 00:51 de Lima (`date`).
 Tramo: R4.
 
+> **RECUADRO (2026-12-23, `trabajo/enmienda-premisa-nasdaq`; informe cerrado: el cuerpo no se toca).**
+> El comando que describe este informe cambió con la tercera enmienda de
+> `docs/plan/PREMISA-NASDAQ.yaml` (ADR-0103), junto con su oráculo y sus tests: tiene dos modos, el
+> freno y la lectura; los límites de cuenta no cambian la lectura; ya no existe el corte `mes-de-mas`; y
+> la declaración tiene otra forma, así que el ejemplo y la matriz de aquí ya no valen. Lo de hoy está en
+> `docs/validation/ENMIENDA-PREMISA-NASDAQ.md` y en la cabecera del comando. **Dónde se contestó cada
+> duda** (la clave es del yaml; las F, de `docs/plan/PREMISA-NASDAQ-FRASES.md`; «vale», que se queda la
+> propuesta que traía la duda):
+>
+> - DU1, `remuestreo.orden_de_los_dias`. DU2, `costes_reales.comision`, F13 y F14. DU3,
+>   `medidas.misma_apuesta`. DU4, `medidas.sin_llenar`. DU5, `medidas.fila_de_otro_mes`. DU6, vale, y
+>   una salida a 0 sin dinero es una orden sin llenar.
+> - DU7, F9: «saltado» vale, con un solo motivo. DU8, `lectura.meses_que_no_valieron`: la lista de
+>   causas vale, y cuenta todo mes caído, sea cual sea la causa. DU9, DU10 y DU11, valen.
+> - DU12, `medidas.control`. DU13, `lectura.despues_de_leer` y F11. DU14, F2. DU15, vale: antes de
+>   leer, solo N, los meses declarados con su causa y qué mes toca (`lectura.antes_de_leer`).
+> - DU16 a DU19, DU21 a DU23 y DU25, valen. DU20, vale, y F9. DU24, vale, y ahora para cada riesgo de
+>   `limites_de_cuenta.riesgos_que_se_prueban_pct`.
+> - DU26, `lectura.pocos_dias`. DU27, vale. DU28, vale, sin las de la cuenta, que ya no rebajan
+>   (`limites_de_cuenta.no_cambian_la_lectura`). DU29 no hace falta: con los cuatro meses siempre,
+>   ninguno es de más.
+> - DU30 y DU31, F8, y el ADR del huso. DU32, F10 y `errores_en_su_orden`. DU33: el yaml, su sha256, el
+>   comando, el oráculo y los tests cambian juntos en esta rama. DU34, F9.
+>
+> Siete frases del yaml las puso la sesión de esa rama para cerrar huecos; el consultor las aceptó el
+> 2026-12-23.
+
 ## 1. La base
 
 Comprobada antes de abrir la rama (skill `abrir-rama`, paso 1), desde las 00:51 de Lima:

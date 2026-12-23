@@ -4,6 +4,10 @@
 > después lo hecho, las desviaciones y las negativas; y al final «Para la orden de cierre», el
 > revisor y `## Estado`.
 
+> **RECUADRO (2026-12-23, `trabajo/enmienda-premisa-nasdaq`).** Informe cerrado: el cuerpo no se toca; la
+> regla de los meses, qué se hace con cada lectura y los límites de cuenta los cambia ADR-0103
+> (`trabajo/enmienda-premisa-nasdaq`, 2026-12-23).
+
 Rama `trabajo/adr-premisa-nasdaq`, abierta el 2026-12-21 desde `main` en 8ab8e8e9 (el commit de
 estado sobre el merge 969cfa21 del tag `stable/F40o-restos-de-textos`). Encargo:
 `docs/encargos/trabajo-adr-premisa-nasdaq.md`, recibido a las 17:30 de Lima (`date`). Tramo: R4.

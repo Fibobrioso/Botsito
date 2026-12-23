@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/enmienda-premisa-nasdaq
 
 ## Current Feature
-Ninguna abierta: trabajo/guardia-bloquea cerrada en main (stable/F40r-guardia-bloquea). Lo siguiente, en la Next Action.
+trabajo/enmienda-premisa-nasdaq, EN CURSO: la enmienda única de docs/plan/PREMISA-NASDAQ.yaml antes de abrir ningún libro, con su comando, su oráculo, sus tests y su ADR (R4.11). Encargo docs/encargos/trabajo-enmienda-premisa-nasdaq.md; informe docs/validation/ENMIENDA-PREMISA-NASDAQ.md.
 
 ## Stable Main State
 0a3be7af · merge de `trabajo/guardia-bloquea` (tag `stable/F40r-guardia-bloquea`), sobre `stable/F40q-comando-premisa-nasdaq` (5fd4e855). Informe docs/validation/GUARDIA-BLOQUEA.md; el registro del cierre, al final de HISTORIA.
@@ -16,16 +16,16 @@ Ninguna abierta: trabajo/guardia-bloquea cerrada en main (stable/F40r-guardia-bl
 0a3be7af · merge trabajo/guardia-bloquea: la guardia bloquea si falla y los libros de NAS100 tienen su propia lista de meses, que empieza vacía · tag stable/F40r-guardia-bloquea
 
 ## Tests Currently Passing
-2609 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2669 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 
-**AHORA** (2026-12-22). El orden lo decide el consultor en cada encargo; cada entrada dice de qué depende.
+**AHORA** (2026-12-23). El orden lo decide el consultor en cada encargo; cada entrada dice de qué depende.
 
 D. Endurecer la guardia por formas raras de bash, git, awk, sed y PowerShell que ninguna sesión usa (lista en GUION-MISMO-COMANDO.md §1.26). Rama propia, sin prisa: la barrera real sigue siendo el código.
 
 
-F. La salida C, resuelta por ADR-0102: EURUSD en M1 queda congelado y la premisa se mide en NAS100 con docs/plan/PREMISA-NASDAQ.yaml, pre-registrado antes de que llegue ningún libro (R4.11 de la hoja de ruta). Lo siguiente, en este orden: (1) la enmienda única de docs/plan/PREMISA-NASDAQ.yaml, con scripts/medir_premisa_nasdaq.py ajustado en el mismo commit y su ADR, que contesta DU1 a DU34 (COMANDO-PREMISA-NASDAQ.md) y z1 a z5 (ADR-PREMISA-NASDAQ.md) antes de abrir ningún libro, con la ruta que Aleks aprobó el 2026-12-22: cuatro meses y una sola lectura, los límites de cuenta aparte y un freno a los dos meses; (2) la rama de entrada de julio de 2024 en NAS100, cuando Aleks tenga por escrito la declaración y la operativa del trader y el libro, SIN ABRIR; su primer commit abre solo julio en `MESES_LEGIBLES_NAS100`. Si no hay lectura el 2027-01-31, decide Aleks. Se congela con esto la sesión 9 (PREPARACION-SESION-9.md), que no se graba sin otro ADR; la línea base sigue siendo anexos/RECORRIDA-CONSTRUCCION-3/cuenta-por-mes.txt, y A-35, A-43, A-48 y A-58 siguen respondidas en parte. El vídeo de mapeo (recibido el 2026-11-18): SIN ABRIR y fuera del repo, no se ingiere; octubre y noviembre de 2026, reservados. R6a, solo lo que sirva para cualquier instrumento.
+F. La salida C, resuelta por ADR-0102: EURUSD en M1 queda congelado y la premisa se mide en NAS100 con docs/plan/PREMISA-NASDAQ.yaml, pre-registrado antes de que llegue ningún libro (R4.11 de la hoja de ruta). Lo siguiente, en este orden: (1) el huso con que se lee el libro de NAS100, con su ADR y su programa probado con datos inventados, sin el que no se abre ningún libro (PREMISA-NASDAQ-FRASES.md, F8); (2) la rama de entrada de julio de 2024 en NAS100, cuando Aleks tenga por escrito la declaración y la operativa del trader y el libro, SIN ABRIR; su primer commit abre solo julio en `MESES_LEGIBLES_NAS100`. Aparte: el programa que compara el vídeo con el libro, antes de declarar comprobado el primer mes, y la vía para leer los costes de US100.cash, antes de la lectura (docs/state/DEUDA.md). Si no hay lectura el 2027-01-31, manda ADR-0103, punto 4. Se congela con esto la sesión 9 (PREPARACION-SESION-9.md), que no se graba sin otro ADR; la línea base sigue siendo anexos/RECORRIDA-CONSTRUCCION-3/cuenta-por-mes.txt, y A-35, A-43, A-48 y A-58 siguen respondidas en parte. El vídeo de mapeo (recibido el 2026-11-18): SIN ABRIR y fuera del repo, no se ingiere; octubre y noviembre de 2026, reservados. R6a, solo lo que sirva para cualquier instrumento.
 
 
 
@@ -87,8 +87,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 112 (2026-12-22).
+— ninguna desde el Archivo 113 (2026-12-22).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 112 (2026-12-22).
+— ninguna desde el Archivo 113 (2026-12-22).

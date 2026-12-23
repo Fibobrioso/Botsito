@@ -1,12 +1,14 @@
 """El comando de la premisa en NAS100 (`scripts/medir_premisa_nasdaq.py`; ADR-0102, punto 5;
-`docs/plan/PREMISA-NASDAQ.yaml`; rama `trabajo/comando-premisa-nasdaq`), sobre libros y
-declaraciones INVENTADOS en un repo temporal: ningun test lee un libro real.
+ADR-0103; `docs/plan/PREMISA-NASDAQ.yaml`; ramas `trabajo/comando-premisa-nasdaq` y
+`trabajo/enmienda-premisa-nasdaq`), sobre libros y declaraciones INVENTADOS en un repo temporal:
+ningun test lee un libro real.
 
-El id de cada caso es el de su fila en la matriz del informe (M01 a M194). Las cifras esperadas
+El id de cada caso es el de su fila en la matriz de COMANDO-PREMISA-NASDAQ.md (M01 a M194); los
+casos de la matriz de la enmienda van en test_medir_premisa_nasdaq_matriz.py. Las cifras esperadas
 estan hechas a mano, con la cuenta al lado, y se escriben como texto o numero literal. Un precio
 inventado parte de 20000, y salvo que se diga otra cosa D son 10 puntos: con P puntos, R es P / 10
-tal cual y (P - 1,5) / 10 menos el spread. En la cuenta, 1 R son 500 USD: d) falla al perder 6 R
-en un dia (3.000 USD) y e) al bajar de -12 R (94.000 USD).
+tal cual y (P - 1,5) / 10 menos el spread. En la cuenta, con el riesgo del 0,5 %, 1 R son 500 USD:
+d) falla al perder 6 R en un dia (3.000 USD) y e) al bajar de -12 R (94.000 USD).
 
 El repo temporal lleva los siete yaml del criterio, con `replicas_remuestreo` en 50 (solo en la
 copia) y con parametros.yaml recortado a los dos parametros que se leen, para no tardar.
@@ -80,13 +82,18 @@ FUENTE = "docs/validation/FUENTE-INVENTADA.md"
 CITA_OPERATIVA = "sesgo en H4, liquidez en M15 y caja en M1"
 CITA_NO_VISTO = "ese mes no lo he operado ni recorrido"
 CITA_VISTO = "ese mes ya lo recorrí entero"
-CITA_IDENTICAS = "son dos órdenes a la vez"
+CITA_FRENO = "la palabra del freno, inventada"
 CITA_COSTES = "las medianas inventadas del historial"
-CITAS = (CITA_OPERATIVA, CITA_NO_VISTO, CITA_VISTO, CITA_IDENTICAS, CITA_COSTES)
+CITA_SIN_VIA = "no hay vía para leer ese historial"
+CITAS = (CITA_OPERATIVA, CITA_NO_VISTO, CITA_VISTO, CITA_FRENO, CITA_COSTES, CITA_SIN_VIA)
+SIN_VIA = {"sin_via": {"cita": CITA_SIN_VIA, "fuente": FUENTE}}
 
 CAPITAL = Fraction(100000)
 RIESGO = Fraction(500)
 FIN_DE_ERROR = ". No se imprime ninguna fila ni ninguna cifra"
+SIGUE_ABIERTA = (
+    "la salida: vacía o a 0; puede ser una posición que sigue abierta (remuestreo.mes_sin_terminar)"
+)
 LINEAS_DE_SELLO = 8
 
 Doc = dict[str, Any]
@@ -128,7 +135,8 @@ def op(
     usd: str | None = None,
 ) -> Op:
     """Una operacion con su D y su P en precio. `fin`: «HH:MM», «AAAA-MM-DD HH:MM», o 5 minutos
-    despues. El USD, si no se dice, lleva el signo de P. El orden lo pone `numerar`."""
+    despues. El USD, si no se dice, son 500 por R, o el signo de P si D es 0. El orden lo pone
+    `numerar`."""
     inicio = madrid(dia, hora)
     if fin is None:
         cierre = inicio + timedelta(minutes=5)
@@ -138,6 +146,7 @@ def op(
     else:
         cierre = madrid(dia, fin)
     precio, avance = Decimal(entrada), Decimal(p)
+    dinero = avance * 500 / abs(Decimal(d)) if Decimal(d) else avance.compare(Decimal(0))
     return {
         "orden": 0,
         "dia": dia,
@@ -147,7 +156,7 @@ def op(
         "entrada": precio,
         "stop": precio - lado * Decimal(d),
         "salida": precio + lado * avance,
-        "usd": avance.compare(Decimal(0)) if usd is None else Decimal(usd),
+        "usd": dinero if usd is None else Decimal(usd),
     }
 
 
@@ -179,6 +188,7 @@ def mercado(mes: str) -> list[str]:
 
 
 JULIO, ABRIL, AGOSTO, ENERO = (mercado(m) for m in LISTA)  # 23, 22, 22 y 23 dias
+X, Y = "2024-07-10", "2024-07-11"  # miercoles y jueves
 
 
 def repartir(dias: Sequence[str], n: int, **kw: Any) -> list[Op]:
@@ -313,13 +323,15 @@ def comprobado(mes: str, filas: int) -> Doc:
         "pestana": PESTANA,
         "cabeceras": list(CABECERAS),
         "filas": filas,
+        "filas_de_otro_mes": 0,
+        "filas_sin_llenar": 0,
+        "filas_sin_llenar_repetidas": 0,
         "grabado": {"primero": f"{mes}-01", "ultimo": f"{mes}-{ultimo_dia(mes)}"},
         "dias_sin_velas": {"dataset": "dataset-inventado", "dias": []},
         "unidad_minima": "0.01",
         "precio_por_punto": "1",
         "horario": {"huso": "Europe/Madrid", "tramos": [{"desde": "09:30", "hasta": "12:00"}]},
         "temporalidades": {"sesgo": "H4", "liquidez": "M15", "caja": "M1"},
-        "filas_identicas": "sin comprobar",
     }
 
 
@@ -342,8 +354,15 @@ def saltado() -> Doc:
 
 
 def costes(meses: Mapping[str, str], comision: str = "0") -> Doc:
-    """`costes_reales` leidos: por mes, su mediana o «no cubre»."""
-    return {"cita": CITA_COSTES, "fuente": FUENTE, "comision": comision, "meses": dict(meses)}
+    """`costes_reales` leidos: por mes, su mediana o «no cubre». Los de la lista que no se dan,
+    «no cubre»: tienen que ir todos, y ese no cuenta para la mayor."""
+    todos_ellos = dict.fromkeys(LISTA, "no cubre") | dict(meses)
+    return {"cita": CITA_COSTES, "fuente": FUENTE, "comision": comision, "meses": todos_ellos}
+
+
+def del_freno(salida: str) -> Doc:
+    """La clave `freno` cuando ya se miro."""
+    return {"salida": salida, "cita": CITA_FRENO, "fuente": FUENTE}
 
 
 @dataclass
@@ -356,7 +375,7 @@ class Caso:
 
 def caso(meses: Mapping[str, Sequence[Op] | Doc], **raiz: Any) -> Caso:
     """Un caso: por mes, sus operaciones (queda comprobado) o su bloque ya hecho. `raiz` cambia
-    claves de la raiz de la declaracion."""
+    claves de la raiz de la declaracion; si no, el freno sin mirar y los costes sin via."""
     bloques: Doc = {}
     filas: dict[str, list[Op]] = {}
     for mes, que in meses.items():
@@ -370,15 +389,22 @@ def caso(meses: Mapping[str, Sequence[Op] | Doc], **raiz: Any) -> Caso:
         "rama": "trabajo/entrada-inventada",
         "operativa": {"cita": CITA_OPERATIVA, "fuente": FUENTE, "tarde": False},
         "meses": bloques,
+        "freno": "sin mirar",
         "caso_no_previsto_tarde": False,
         "apalancamiento": "1:20",
-        "costes_reales": "sin leer",
+        "costes_reales": SIN_VIA,
     }
     return Caso(copy.deepcopy(doc | raiz), filas)
 
 
+def cerrado(meses: Mapping[str, Sequence[Op] | Doc], **raiz: Any) -> Caso:
+    """Un caso con los cuatro meses declarados: los que no se dan, saltados."""
+    return caso({m: meses[m] if m in meses else saltado() for m in LISTA}, **raiz)
+
+
 def con_dos_que_no_valen(julio: Doc, abril: Doc, p: str = "5", **raiz: Any) -> Caso:
-    """Julio y abril, sin medir; agosto (66) y enero (69), tres compras iguales por dia."""
+    """Julio y abril, sin medir; agosto (66) y enero (69), tres compras iguales por dia. Con dos
+    meses no puede salir gana."""
     return caso(
         {
             "2024-07": julio,
@@ -391,8 +417,10 @@ def con_dos_que_no_valen(julio: Doc, abril: Doc, p: str = "5", **raiz: Any) -> C
 
 
 def base(p: str = "5", **raiz: Any) -> Caso:
-    """El caso de siempre: julio (69) y abril (66), tres compras iguales por dia de mercado."""
-    return caso({"2024-07": repartir(JULIO, 69, p=p), "2024-04": repartir(ABRIL, 66, p=p)}, **raiz)
+    """El caso de siempre: julio (69), abril (66) y agosto (66), tres compras iguales por dia de
+    mercado, y enero saltado."""
+    meses = {mes: repartir(mercado(mes), 3 * len(mercado(mes)), p=p) for mes in LISTA[:3]}
+    return cerrado(meses, **raiz)
 
 
 def _hasta(doc: Doc, ruta: str) -> tuple[Any, str]:
@@ -439,9 +467,13 @@ def con_meses(*meses: str) -> Cambio:
 
 
 def medir(
-    comando: ModuleType, repo: Repo, declaracion: Path | None, libros: Sequence[str]
+    comando: ModuleType,
+    repo: Repo,
+    declaracion: Path | None,
+    libros: Sequence[str],
+    modo: str = "lectura",
 ) -> tuple[int, list[str]]:
-    codigo, lineas = comando.medir(repo.raiz, declaracion, list(libros))
+    codigo, lineas = comando.medir(repo.raiz, declaracion, list(libros), modo)
     return int(codigo), list(lineas)
 
 
@@ -465,17 +497,26 @@ def preparar(
     return libros
 
 
-def lanzar(comando: ModuleType, repo: Repo, c: Caso, **kw: Any) -> tuple[int, list[str]]:
+def lanzar(
+    comando: ModuleType, repo: Repo, c: Caso, modo: str = "lectura", **kw: Any
+) -> tuple[int, list[str]]:
     """De punta a punta: escribe los libros y la declaracion, y llama a `medir`."""
     libros = preparar(repo, c, **kw)
-    return medir(comando, repo, repo.declarar(c.doc), libros)
+    return medir(comando, repo, repo.declarar(c.doc), libros, modo)
 
 
-def resolver(comando: ModuleType, crit: Any, c: Caso) -> tuple[int, list[str]]:
-    """El nucleo, sin libros ni disco: la misma salida que `medir`, sin el sello."""
+def resolver(
+    comando: ModuleType, crit: Any, c: Caso, modo: str = "lectura"
+) -> tuple[int, list[str]]:
+    """El nucleo, sin libros ni disco: la misma salida que `medir`, sin el sello y sin el control
+    del signo, que van aparte."""
+    decl = comando.interpretar(c.doc, crit)
+    negativa = comando.no_toca(crit, decl, modo)
+    if negativa is not None:
+        return 3, [f"NO CALCULA [{negativa[0]}]: {negativa[1]}"]
     suyas = {mes: [comando.Fila(**o) for o in ops] for mes, ops in c.filas.items()}
-    codigo, lineas, calculado = comando.resolver(crit, comando.interpretar(c.doc, crit), suyas)
-    assert calculado == (codigo == 0 and lineas[0] == "## La medida")
+    codigo, lineas, con_sello = comando.resolver(crit, decl, suyas, modo)
+    assert con_sello == (codigo == 0 and (modo == "freno" or lineas[0] == "## La medida"))
     return int(codigo), list(lineas)
 
 
@@ -554,7 +595,30 @@ def con_r(forma: str, r: str, fin: str) -> str:
     )
 
 
-AMBIGUOS = ("libro/sha", "libro/lector", "libro/recuento", "libro/dia", "libro/unidad")
+NINGUNO_CAIDO = "meses que no valieron: ninguno"
+NINGUN_SALTADO = "meses saltados: ninguno"
+
+
+def antes_de_leer(
+    n: int,
+    comprobados: str,
+    toca: str,
+    caidos: Sequence[str] = (NINGUNO_CAIDO,),
+    saltados: Sequence[str] = (NINGUN_SALTADO,),
+) -> tuple[int, list[str]]:
+    """Todo lo que se imprime mientras queden meses por pedir."""
+    cabeza = [f"N {n}", f"meses comprobados: {comprobados}"]
+    return 0, [*cabeza, *caidos, *saltados, f"toca pedir {toca}"]
+
+
+AMBIGUOS = (
+    "libro/sha",
+    "libro/lector",
+    "libro/recuento",
+    "libro/dia",
+    "libro/unidad",
+    "libro/control",
+)
 
 
 def comprobar_error(salida: tuple[int, list[str]], ident: str, contiene: str = "") -> None:
@@ -578,14 +642,16 @@ def comprobar_error(salida: tuple[int, list[str]], ident: str, contiene: str = "
 
 EJEMPLO = [
     "## La medida",
-    "N 135; meses: 2024-07, 2024-04",
-    "fuera de la medida: sin stop inicial 0; D igual a 0 0",
-    "control (signo de P tal cual frente al del resultado en USD): "
-    "casan 135; no casan 0; sin signo 0",
+    "N 201; meses: 2024-07, 2024-04, 2024-08",
+    "fuera de la medida: sin stop inicial 0; D que no pasa del spread 0; "
+    "filas de órdenes sin llenar 0; filas de otro mes 0",
+    "control, fila a fila (signo de P tal cual frente al del resultado en USD): "
+    "casan 201; no casan 0; sin signo 0",
     "2024-07: precio por punto 1; unidad mínima 0.01; días declarados sin velas 0",
     "2024-04: precio por punto 1; unidad mínima 0.01; días declarados sin velas 0",
+    "2024-08: precio por punto 1; unidad mínima 0.01; días declarados sin velas 0",
     "## Costes reales",
-    "sin leer",
+    "sin vía para leerlos",
     "## R por riesgo",
     "tal_cual: esperanza +0.5000; percentil 5 +0.5000; percentil 95 +0.5000; "
     "réplicas descartadas 0; lectura gana",
@@ -593,12 +659,12 @@ EJEMPLO = [
     "réplicas descartadas 0; lectura gana",
     "la lectura usa los valores sin redondear",
     "## Límites de cuenta",
-    "tal_cual: d) no falla; e) no falla",
-    "menos_spread: d) no falla; e) no falla",
-    "operaciones que no entran en la cuenta (sin stop inicial o con D igual a 0): 0",
+    "riesgo 0.5 %: cabe",
+    "riesgo 0.25 %: cabe",
+    "operaciones que no entran en la cuenta (sin stop inicial o con D que no pasa del spread): 0",
     "## Meses y avisos",
     "meses que no valieron: ninguno",
-    "meses saltados: ninguno",
+    "mes saltado: 2024-01; motivo: ya operado o recorrido",
     "## Lectura",
     "las dos formas: gana",
     "LECTURA: gana, PROVISIONAL",
@@ -609,7 +675,7 @@ EJEMPLO = [
     "en puntos del índice: +4.0000",
     "menos_spread: deslizamiento por operación hasta la esperanza mínima, "
     "en puntos del índice: +2.5000",
-    "fuera del horario declarado de 2024-07: 45",
+    "fuera del horario declarado de 2024-07: 67",
     "tal_cual con lote fijo: esperanza +0.5000; percentil 5 +0.5000; percentil 95 +0.5000; "
     "réplicas descartadas 0; sin lectura",
     "menos_spread con lote fijo: esperanza +0.3500; percentil 5 +0.3500; percentil 95 +0.3500; "
@@ -618,10 +684,10 @@ EJEMPLO = [
 
 
 def test_el_ejemplo_entero_hecho_a_mano(comando: ModuleType, repo: Repo) -> None:
-    """45 dias de mercado (23 y 22) x 3 = 135. D = 10 y P = 5: R = 0,5 y (5 - 1,5) / 10 = 0,35, y
-    como todas son iguales toda replica da lo mismo. Margen: 500 / 10 x 20000 / 20 = 50.000, caben.
-    Deslizamiento: (0,5 - 0,1) / (1 / 10) = 4 y (0,35 - 0,1) x 10 = 2,5. Fuera de 09:30 a 12:00,
-    las 45 de las 12:00. Detras, los ocho sha256."""
+    """67 dias de mercado (23, 22 y 22) x 3 = 201. D = 10 y P = 5: R = 0,5 y (5 - 1,5) / 10 = 0,35,
+    y como todas son iguales toda replica da lo mismo. Margen: 500 / 10 x 20000 / 20 = 50.000,
+    caben. Deslizamiento: (0,5 - 0,1) / (1 / 10) = 4 y (0,35 - 0,1) x 10 = 2,5. Fuera de 09:30 a
+    12:00, las 67 de las 12:00. Detras, los ocho sha256."""
     codigo, lineas = lanzar(comando, repo, base())
     assert codigo == 0
     assert lineas[:-LINEAS_DE_SELLO] == EJEMPLO
@@ -686,7 +752,10 @@ def test_lo_que_no_cambia_ni_una_letra_del_ejemplo(
 def test_el_criterio_del_repo_se_lee(comando: ModuleType) -> None:
     """M01: los siete yaml de verdad, con el parametros.yaml entero."""
     crit = comando.cargar_el_criterio(RAIZ)
-    assert comando.basta([50, 50], crit) and not comando.basta([50, 49], crit)
+    assert crit.lista == LISTA and crit.causas == CAUSAS and crit.n_minimo == 100
+    assert (crit.minimo_meses, crit.meses_para_gana, crit.tope_faltan) == (2, 3, 2)
+    assert (crit.tope_fuera, crit.tope_sin_casar) == (5, 1)
+    assert crit.riesgos == (("0.5", 500), ("0.25", 250))
     assert (comando.CALCULO, comando.ERROR, comando.NO_CALCULA) == (0, 2, 3)
 
 
@@ -695,6 +764,7 @@ declarado_el: "2027-01-10"
 rama: trabajo/entrada-inventada
 operativa: sin escribir
 meses: {}
+freno: sin mirar
 caso_no_previsto_tarde: false
 apalancamiento: sin comprobar
 costes_reales: sin leer
@@ -712,17 +782,17 @@ CRITERIOS_ROTOS: list[tuple[str, str, str, str, str, tuple[str, ...]]] = [
         ("medidas.fuera_maximo",),
     ),
     (
-        "M04-cuantos",
+        "control-cuantos",
         PREMISA_NASDAQ,
-        "si más de uno cayó por algo",
-        "si más de varios cayó por algo",
+        "si no casan más de una y son",
+        "si no casan más de varias y son",
         "criterio/frase",
-        ("lectura.meses_que_no_valieron",),
+        ("medidas.control",),
     ),
     (
         "M04-lista",
         PREMISA_NASDAQ,
-        "(solo estas causas, ",
+        "(se nombran así, ",
         "(entre otras, ",
         "criterio/frase",
         ("lectura.meses_que_no_valieron",),
@@ -736,20 +806,52 @@ CRITERIOS_ROTOS: list[tuple[str, str, str, str, str, tuple[str, ...]]] = [
         ("lectura.sobre",),
     ),
     (
-        "M06-antes",
+        "cuando-cuantos",
         PREMISA_NASDAQ,
-        "n_minimo o hay menos de dos meses",
-        "n_minimo o hay menos de varios meses",
+        "cuando los cuatro meses de la lista",
+        "cuando los tres meses de la lista",
         "criterio/frase",
-        ("lectura.antes_de_leer.cuando",),
+        ("lectura.cuando",),
+    ),
+    (
+        "cuando-estados",
+        PREMISA_NASDAQ,
+        "están declarados (comprobado, no válida o saltado)",
+        "están declarados (comprobado, caído o saltado)",
+        "criterio/frase",
+        ("lectura.cuando",),
     ),
     (
         "M06-insuficiente",
         PREMISA_NASDAQ,
-        "además, o hay menos de dos meses",
-        "además, o hay menos de varios meses",
+        "además, o hay menos de dos comprobados",
+        "además, o hay menos de varios comprobados",
         "criterio/frase",
         ("lectura.insuficiente",),
+    ),
+    (
+        "gana-cuantos",
+        PREMISA_NASDAQ,
+        "gana: al menos tres meses comprobados",
+        "gana: al menos varios meses comprobados",
+        "criterio/frase",
+        ("lectura.gana",),
+    ),
+    (
+        "freno-cuantos",
+        PREMISA_NASDAQ,
+        "con los dos primeros meses comprobados",
+        "con los tres primeros meses comprobados",
+        "criterio/frase",
+        ("lectura.freno.cuando",),
+    ),
+    (
+        "freno-sigue",
+        PREMISA_NASDAQ,
+        "no quiere decir nada bueno ni malo, y se dice así",
+        "no quiere decir nada malo, y se dice así",
+        "criterio/frase",
+        ("lectura.freno.si_sigue",),
     ),
     (
         "M06-comision",
@@ -860,16 +962,51 @@ def test_las_causas_son_seis_y_la_ultima_lleva_comas(comando: ModuleType, crit: 
 def _uno_sin_stop() -> Caso:
     """Julio con 70 filas y una sin stop: 1 de 70 es el 1,4 %."""
     julio = [*repartir(JULIO, 69), sin_stop(op("2024-07-01", "15:00"))]
-    return caso({"2024-07": julio, "2024-04": repartir(ABRIL, 66)})
+    return cerrado({"2024-07": julio, "2024-04": repartir(ABRIL, 66)})
 
 
-def _dos_caidos() -> Caso:
-    """Julio y abril, caidos los dos por algo que depende del trader."""
-    return con_dos_que_no_valen(no_valida(CAUSAS[3]), no_valida(CAUSAS[4]))
+def _uno_con_d_de_1_51() -> Caso:
+    """Lo mismo, y la que hace 70 lleva una D de 1,51 puntos."""
+    julio = [*repartir(JULIO, 69), op("2024-07-01", "15:00", d="1.51")]
+    return cerrado({"2024-07": julio, "2024-04": repartir(ABRIL, 66)})
 
 
 CRITERIOS_CAMBIADOS: list[tuple[str, str, str, str, Callable[[], Caso], str]] = [
-    ("n", FIDELIDAD, "n_minimo: 100", "n_minimo: 136", base, "toca pedir 2024-08"),
+    ("n", FIDELIDAD, "n_minimo: 100", "n_minimo: 202", base, "LECTURA: insuficiente"),
+    (
+        "tres-meses",
+        PREMISA_NASDAQ,
+        "gana: al menos tres meses comprobados",
+        "gana: al menos cuatro meses comprobados",
+        base,
+        "no puede salir gana: menos de cuatro meses comprobados que aporten operaciones medidas",
+    ),
+    (
+        "riesgos",
+        PREMISA_NASDAQ,
+        'riesgo_por_operacion_pct, "0.25"]',
+        'riesgo_por_operacion_pct, "0.1"]',
+        base,
+        "riesgo 0.1 %: cabe",
+    ),
+    (
+        "d-minima",  # con 2 puntos de spread, la de 1,51 no pasa
+        PREMISA_NASDAQ,
+        '  spread_puntos_del_indice: "1.5"',
+        '  spread_puntos_del_indice: "2"',
+        _uno_con_d_de_1_51,
+        "fuera de la medida: sin stop inicial 0; D que no pasa del spread 1; "
+        "filas de órdenes sin llenar 0; filas de otro mes 0",
+    ),
+    (
+        "bajo",
+        FIDELIDAD,
+        "percentil_remuestreo: 5\n",
+        "percentil_remuestreo: 10\n",
+        base,
+        "tal_cual: esperanza +0.5000; percentil 10 +0.5000; percentil 95 +0.5000; "
+        "réplicas descartadas 0; lectura gana",
+    ),
     (
         "spread",  # (5 - 2,5) / 10 = 0,25
         PREMISA_NASDAQ,
@@ -901,7 +1038,7 @@ CRITERIOS_CAMBIADOS: list[tuple[str, str, str, str, Callable[[], Caso], str]] = 
         'perdida_diaria_max: "0.03"',
         'perdida_diaria_max: "0.005"',
         base,
-        "tal_cual: d) falla; e) no falla",
+        "riesgo 0.5 %: no cabe; falla d) en tal_cual; falla d) en menos_spread",
     ),
     (
         "total",  # la primera del mes baja a 99.500, menos de 99.600
@@ -909,7 +1046,7 @@ CRITERIOS_CAMBIADOS: list[tuple[str, str, str, str, Callable[[], Caso], str]] = 
         'perdida_total_max: "0.06"',
         'perdida_total_max: "0.004"',
         base,
-        "tal_cual: d) no falla; e) falla",
+        "riesgo 0.5 %: no cabe; falla e) en tal_cual; falla e) en menos_spread",
     ),
     (
         "riesgo",  # el 1,2 % son 1.200 USD: 1.200 / 10 x 20000 / 20 = 120.000
@@ -917,7 +1054,7 @@ CRITERIOS_CAMBIADOS: list[tuple[str, str, str, str, Callable[[], Caso], str]] = 
         'riesgo_por_operacion_pct: "0.5"',
         'riesgo_por_operacion_pct: "1.2"',
         base,
-        "no cabrían por margen con apalancamiento 1:20: 135",
+        "no cabrían por margen con apalancamiento 1:20: 201",
     ),
     (
         "fuera",  # 1 de 70 pasa del 1 %
@@ -925,16 +1062,8 @@ CRITERIOS_CAMBIADOS: list[tuple[str, str, str, str, Callable[[], Caso], str]] = 
         "pasan del 5 % de las filas",
         "pasan del 1 % de las filas",
         _uno_sin_stop,
-        "NO CALCULA [fuera-maximo]: 2024-07: las filas sin stop inicial y las de D igual a 0 "
-        "pasan de medidas.fuera_maximo; hay que declararlo «no válida»",
-    ),
-    (
-        "caidos",
-        PREMISA_NASDAQ,
-        "si más de uno cayó",
-        "si más de dos cayó",
-        _dos_caidos,
-        "LECTURA: gana, PROVISIONAL [2024-01: lo operó en EURUSD]",
+        "NO CALCULA [fuera-maximo]: 2024-07: las filas sin stop inicial y las de D que no pasa del "
+        "spread pasan de medidas.fuera_maximo; hay que declararlo «no válida»",
     ),
 ]
 
@@ -967,7 +1096,7 @@ def test_una_cifra_cambiada_en_el_yaml_cambia_la_salida(
 
 def test_sin_declaracion_no_calcula(comando: ModuleType, tmp_path: Path) -> None:
     """M11: antes incluso que el criterio, que en una raiz vacia no esta."""
-    assert comando.medir(tmp_path, None, []) == (
+    assert comando.medir(tmp_path, None, [], "lectura") == (
         3,
         ["NO CALCULA [sin-declaracion]: sin declaración no se lee ningún libro ni ninguna cifra"],
     )
@@ -977,12 +1106,15 @@ def test_la_declaracion_minima_y_main(
     comando: ModuleType, repo: Repo, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """M15 y M55, por la linea de comandos: sin ningun mes, N 0 y el primero de la lista. Un mes a
-    medias no se declara, asi que es el que toca pedir."""
+    medias no se declara, asi que es el que toca pedir. En el otro modo, no toca."""
     ruta = repo.escribir("declaracion.yaml", MINIMO)
     argumentos = ["--raiz", str(repo.raiz), "--declaracion", str(ruta)]
-    assert comando.main(argumentos) == 0
-    assert capsys.readouterr().out == "N 0\ntoca pedir 2024-07\n"
-    assert comando.main(["--raiz", str(repo.raiz)]) == 3
+    assert comando.main(["--modo", "lectura", *argumentos]) == 0
+    esperadas = antes_de_leer(0, "ninguno", "2024-07")[1]
+    assert capsys.readouterr().out == "\n".join(esperadas) + "\n"
+    assert comando.main(["--modo", "freno", *argumentos]) == 3
+    assert capsys.readouterr().out.startswith("NO CALCULA [freno-no-toca]: ")
+    assert comando.main(["--modo", "lectura", "--raiz", str(repo.raiz)]) == 3
 
 
 def test_main_con_sus_libros(
@@ -990,7 +1122,8 @@ def test_main_con_sus_libros(
 ) -> None:
     c = base()
     libros = preparar(repo, c)
-    argumentos = ["--raiz", str(repo.raiz), "--declaracion", str(repo.declarar(c.doc))]
+    argumentos = ["--modo", "lectura", "--raiz", str(repo.raiz)]
+    argumentos += ["--declaracion", str(repo.declarar(c.doc))]
     capsys.readouterr()
     assert comando.main([*argumentos, *(x for libro in libros for x in ("--libro", libro))]) == 0
     assert capsys.readouterr().out.splitlines()[:-LINEAS_DE_SELLO] == EJEMPLO
@@ -1003,7 +1136,8 @@ def test_el_guion_sale_con_su_codigo_y_en_utf_8(
     cruda = io.BytesIO()
     consola = io.TextIOWrapper(cruda, encoding="cp1252", newline="\r\n")
     monkeypatch.setattr(sys, "stdout", consola)
-    monkeypatch.setattr(sys, "argv", [str(COMANDO), "--raiz", str(repo.raiz)])
+    argumentos = ["--modo", "lectura", "--raiz", str(repo.raiz)]
+    monkeypatch.setattr(sys, "argv", [str(COMANDO), *argumentos])
     with pytest.raises(SystemExit) as fin:
         runpy.run_path(str(COMANDO), run_name="__main__")
     consola.flush()
@@ -1012,88 +1146,60 @@ def test_el_guion_sale_con_su_codigo_y_en_utf_8(
     assert "sin declaración".encode() in escrito and b"\r" not in escrito
 
 
-COMPLETA = """\
-declarado_el: "2027-02-20"
-rama: trabajo/entrada-inventada
-operativa:
-  cita: "sesgo en H4, liquidez en M15 y caja en M1"
-  fuente: docs/validation/INVENTADO.md
-  tarde: false
-meses:
-  "2024-07":
-    estado: comprobado
-    declaracion_del_trader:
-      cita: "julio no lo he operado ni recorrido"
-      fuente: docs/validation/INVENTADO.md
-      lo_habia_visto: false
-      tarde: true
-    libro:
-      ruta: "C:/inventado/julio.xlsx"
-      sha256: "0000000000000000000000000000000000000000000000000000000000000000"
-    pestana: hoja-inventada
-    cabeceras: [dateStart, side, entryPrice, initialSL, avgClosePrice, dateEnd, rPnL]
-    filas: 71
-    grabado: {primero: "2024-07-01", ultimo: "2024-07-31"}
-    dias_sin_velas: {dataset: inventado-2024-07, dias: ["2024-07-04"]}
-    unidad_minima: "0.01"
-    precio_por_punto: "1"
-    horario:
-      huso: Europe/Madrid
-      tramos: [{desde: "09:30", hasta: "12:00"}, {desde: "15:30", hasta: "18:00"}]
-    temporalidades: {sesgo: H4, liquidez: M15, caja: M1}
-    filas_identicas:
-      cita: "son dos órdenes a la vez"
-      fuente: docs/validation/INVENTADO.md
-  "2024-04":
-    estado: no válida
-    que_falto: "texto libre, que no se imprime"
-    dias_operados: 12
-    causas:
-      - sesiones sin grabar o sin voz
-      - otra
-  "2024-08":
-    estado: saltado
-    motivo: ya operado o recorrido
-    declaracion_del_trader:
-      cita: "agosto ya lo recorrí entero"
-      fuente: docs/validation/INVENTADO.md
-      lo_habia_visto: true
-      tarde: false
-caso_no_previsto_tarde: false
-apalancamiento: "1:20"
-costes_reales:
-  cita: "mediana de julio, 1,9 puntos"
-  fuente: docs/validation/INVENTADO.md
-  comision: "0"
-  meses:
-    "2024-07": "1.9"
-    "2026-10": "2.1"
-    "2024-02": no cubre
-"""
+INFORME = "docs/validation/ENMIENDA-PREMISA-NASDAQ.md"
+TITULO_DEL_EJEMPLO = "## Un ejemplo completo de la declaración"
+
+
+def ejemplo_del_informe() -> str:
+    """El primer bloque ```yaml que hay detras de ese titulo en el informe de la rama."""
+    texto = (RAIZ / INFORME).read_text(encoding="utf-8")
+    _, _, detras = texto.partition(f"\n{TITULO_DEL_EJEMPLO}\n")
+    _, _, bloque = detras.partition("\n```yaml\n")
+    assert bloque, f"no hay un bloque yaml detras de «{TITULO_DEL_EJEMPLO}»"
+    return bloque.partition("\n```")[0]
+
+
+def con_filas_inventadas(doc: Doc) -> Caso:
+    """Esa declaracion, con tantas filas llenadas por mes como dice, en sus dias con velas."""
+    filas = {}
+    for mes, bloque in doc["meses"].items():
+        if bloque["estado"] == "comprobado":
+            dias = [d for d in mercado(mes) if d not in bloque["dias_sin_velas"]["dias"]]
+            n = bloque["filas"] - bloque["filas_de_otro_mes"] - bloque["filas_sin_llenar"]
+            filas[mes] = numerar(repartir(dias, n))
+    return Caso(doc, filas)
 
 
 def test_la_declaracion_completa_del_informe(comando: ModuleType, crit: Any) -> None:
-    """El ejemplo de la forma, tal cual: sus 71 filas en los 22 dias de julio con velas."""
-    dias = [d for d in JULIO if d != "2024-07-04"]
-    c = Caso(cargar_yaml(COMPLETA), {"2024-07": numerar(repartir(dias, 71))})
-    assert resolver(comando, crit, c) == (0, ["N 71", "toca pedir 2024-01"])
+    """El ejemplo del informe, tal cual: tres meses comprobados y uno que no vale, el freno ya
+    mirado y los costes leidos; vale entera, y con filas que ganan da la lectura."""
+    c = con_filas_inventadas(cargar_yaml(ejemplo_del_informe()))
+    estados = [bloque["estado"] for bloque in c.doc["meses"].values()]
+    assert sorted(estados) == ["comprobado"] * 3 + ["no válida"]
+    assert c.doc["freno"]["salida"] == "sigue" and "comision" in c.doc["costes_reales"]
+    codigo, rotuladas = resolver(comando, crit, c)
+    lineas = [x.removesuffix(ROTULO) for x in rotuladas]
+    n = sum(len(ops) for ops in c.filas.values())
+    assert codigo == 0 and lineas[1] == f"N {n}; meses: {', '.join(c.filas)}"
+    assert lineas[lineas.index("## Sin lectura") - 1] == "LECTURA: gana"
+    [negativa] = resolver(comando, crit, c, "freno")[1]
+    assert negativa.startswith("NO CALCULA [freno-ya-mirado]: ")
 
 
 def rica() -> Doc:
     """Una declaracion valida con los cuatro meses y de todo: dos comprobados, uno caido y uno
-    saltado, filas identicas declaradas y costes leidos. Sus libros NO existen: si el comando los
-    abriera antes de acabar con la declaracion, el error seria `libro/lector`."""
-    c = caso(
+    saltado, el freno ya mirado y costes leidos. Sus libros NO existen: si el comando los abriera
+    antes de acabar con la declaracion, el error seria `libro/lector`."""
+    return caso(
         {
             "2024-07": repartir(JULIO, 3),
             "2024-04": no_valida(CAUSAS[3], "otra"),
             "2024-08": saltado(),
             "2024-01": repartir(ENERO, 3),
         },
-        costes_reales=costes({"2024-07": "1.9", "2024-01": "no cubre", "2026-10": "2.1"}),
-    )
-    c.doc["meses"]["2024-07"]["filas_identicas"] = {"cita": CITA_IDENTICAS, "fuente": FUENTE}
-    return c.doc
+        freno=del_freno("sigue"),
+        costes_reales=costes({"2024-07": "1.9", "2026-10": "2.1"}),
+    ).doc
 
 
 LIBROS_RICA = ["2024-07=C:/inventado/2024-07.xlsx", "2024-01=C:/inventado/2024-01.xlsx"]
@@ -1118,7 +1224,26 @@ MALAS: list[tuple[str, Cambio, str]] = [
     ("M13-filas-texto", pon(f"{J}.filas", "3"), FORMA),
     ("M13-filas-bool", pon(f"{J}.filas", True), FORMA),
     ("M13-filas-negativas", pon(f"{J}.filas", -3), FORMA),
-    ("M13-identicas", pon(f"{J}.filas_identicas", "zzz"), FORMA),
+    ("otro-mes-falta", quita(f"{J}.filas_de_otro_mes"), FORMA),
+    ("otro-mes-negativas", pon(f"{J}.filas_de_otro_mes", -1), FORMA),
+    ("otro-mes-texto", pon(f"{J}.filas_de_otro_mes", "0"), FORMA),
+    ("sin-llenar-falta", quita(f"{J}.filas_sin_llenar"), FORMA),
+    ("sin-llenar-texto", pon(f"{J}.filas_sin_llenar", "0"), FORMA),
+    ("repetidas-falta", quita(f"{J}.filas_sin_llenar_repetidas"), FORMA),
+    ("repetidas-texto", pon(f"{J}.filas_sin_llenar_repetidas", "0"), FORMA),
+    ("repetidas-de-mas", pon(f"{J}.filas_sin_llenar_repetidas", 1), FORMA),
+    (
+        "filas-de-menos",  # de 3, dos de otro mes y dos sin llenar
+        todos(pon(f"{J}.filas_de_otro_mes", 2), pon(f"{J}.filas_sin_llenar", 2)),
+        FORMA,
+    ),
+    ("identicas-ya-no-esta", pon(f"{J}.filas_identicas", "sin comprobar"), FORMA),
+    ("freno-falta", quita("freno"), FORMA),
+    ("freno-otro-texto", pon("freno", "zzz"), "declaracion/freno"),
+    ("freno-otra-palabra", pon("freno.salida", "zzz"), "declaracion/freno"),
+    ("freno-sin-cita", quita("freno.cita"), FORMA),
+    ("freno-cita", pon("freno.cita", "zzz no esta"), "declaracion/cita"),
+    ("freno-con-un-comprobado", pon(E, no_valida("otra")), "declaracion/freno"),
     ("M14", pon(f"{J}.estado", "zzz a medias"), "declaracion/estado"),
     ("M14-falta", quita(f"{J}.estado"), FORMA),
     ("M16", quita(f"{J}.declaracion_del_trader"), FORMA),
@@ -1135,7 +1260,6 @@ MALAS: list[tuple[str, Cambio, str]] = [
     ("M22-vacia", pon(f"{J}.temporalidades.caja", ""), "declaracion/temporalidades"),
     ("M23-operativa", pon("operativa.cita", "zzz no esta"), "declaracion/cita"),
     ("M23-trader", pon(f"{G}.declaracion_del_trader.cita", "zzz no esta"), "declaracion/cita"),
-    ("M23-identicas", pon(f"{J}.filas_identicas.cita", "zzz no esta"), "declaracion/cita"),
     ("M25-vacia", pon("operativa.cita", ""), "declaracion/cita"),
     ("M25-espacios", pon(f"{J}.declaracion_del_trader.cita", "   "), "declaracion/cita"),
     ("M27-que-falto", quita(f"{A}.que_falto"), FORMA),
@@ -1191,6 +1315,15 @@ MALAS: list[tuple[str, Cambio, str]] = [
         "declaracion/dias",
     ),
     (
+        "M39-ninguna-llenada",  # las tres son de otro mes o no se llenaron
+        todos(
+            pon(f"{J}.filas_de_otro_mes", 2),
+            pon(f"{J}.filas_sin_llenar", 1),
+            pon(f"{J}.grabado", {"primero": "2024-07-06", "ultimo": "2024-07-07"}),
+        ),
+        "declaracion/dias",
+    ),
+    (
         "M40-repetido",
         pon(f"{J}.dias_sin_velas.dias", ["2024-07-04", "2024-07-04"]),
         "declaracion/dias",
@@ -1234,6 +1367,16 @@ MALAS: list[tuple[str, Cambio, str]] = [
     ("M49-sin-fuente", quita("costes_reales.fuente"), FORMA),
     ("M49-cita", pon("costes_reales.cita", "zzz no esta"), "declaracion/cita"),
     ("M50", quita("costes_reales.meses.2024-01"), "declaracion/costes"),
+    ("M50-uno-que-no-se-mide", quita("costes_reales.meses.2024-08"), "declaracion/costes"),
+    ("costes-otro-texto", pon("costes_reales", "zzz"), "declaracion/costes"),
+    ("sin-via-no-es-un-mapa", pon("costes_reales", {"sin_via": "zzz"}), FORMA),
+    ("sin-via-sin-fuente", pon("costes_reales", {"sin_via": {"cita": CITA_SIN_VIA}}), FORMA),
+    ("sin-via-y-algo-mas", pon("costes_reales", SIN_VIA | {"comision": "0"}), FORMA),
+    (
+        "sin-via-cita",
+        pon("costes_reales", {"sin_via": {"cita": "zzz no esta", "fuente": FUENTE}}),
+        "declaracion/cita",
+    ),
     ("M51", pon(f"{E}.unidad_minima", "0"), "declaracion/unidad"),
     ("M52", con_meses(*LISTA, "2024-02"), "declaracion/meses"),
     ("M53", con_meses("2024-07", "2024-08", "2024-01"), "declaracion/meses"),
@@ -1354,16 +1497,22 @@ def test_la_ruta_del_argumento_vale_con_barras_de_windows(comando: ModuleType, r
 def test_una_comision_distinta_de_0_no_calcula(
     comando: ModuleType, repo: Repo, comision: str
 ) -> None:
-    """M47: sin abrir ningun libro, que aqui no existen."""
-    doc = rica()
-    doc["costes_reales"]["comision"] = comision
-    assert medir(comando, repo, repo.declarar(doc), LIBROS_RICA) == (
+    """M47: en el freno, sin abrir ningun libro, que ahi no existen; en la lectura, cuando ya se
+    sabe que no es insuficiente. Y ninguna cifra, tampoco la suya."""
+    leidos = costes({"2024-07": "1.2"}, comision)
+    dos = caso({"2024-07": repartir(JULIO, 3), "2024-04": repartir(ABRIL, 3)}, costes_reales=leidos)
+    libros = [f"{mes}=C:/inventado/{mes}.xlsx" for mes in dos.filas]
+    esperada = (
         3,
         [
-            "NO CALCULA [comision]: la comisión de costes_reales es distinta de 0 y cómo pasa a "
-            "puntos lo decide la rama que lea ese historial"
+            "NO CALCULA [comision]: la comisión de costes_reales es distinta de 0, y este comando "
+            "no lleva programada la fórmula de costes_reales.comision"
         ],
     )
+    assert medir(comando, repo, repo.declarar(dos.doc), libros, "freno") == esperada
+    for freno in ("sin mirar", del_freno("sigue")):
+        c = base(costes_reales=leidos, freno=freno)
+        assert lanzar(comando, repo, c) == esperada
 
 
 # =========================================================================== 3. los meses, y N
@@ -1373,10 +1522,15 @@ NO_VALIO = (
     "qué faltó, en la declaración, meses.{mes}.que_falto"
 )
 SALTADO = "mes saltado: {mes}; motivo: ya operado o recorrido"
+CAIDO = "mes que no valió: {mes}; causa: {causa}"  # mientras queden meses por pedir
 RESUELTOS = [NO_VALIO.format(mes="2024-08", causa="otra", dias=3), SALTADO.format(mes="2024-01")]
 
 SOLO_N: list[tuple[str, Callable[[], Caso], list[str]]] = [
-    ("M55", lambda: caso({"2024-07": no_valida("otra")}), ["N 0", "toca pedir 2024-04"]),
+    (
+        "M55",
+        lambda: caso({"2024-07": no_valida("otra")}),
+        antes_de_leer(0, "ninguno", "2024-04", [CAIDO.format(mes="2024-07", causa="otra")])[1],
+    ),
     (
         "M56",
         lambda: caso(
@@ -1400,22 +1554,27 @@ SOLO_N: list[tuple[str, Callable[[], Caso], list[str]]] = [
     (
         "M57",
         lambda: caso({"2024-07": no_valida("otra"), "2024-04": repartir(ABRIL, 66)}),
-        ["N 66", "toca pedir 2024-08"],
+        antes_de_leer(66, "2024-04", "2024-08", [CAIDO.format(mes="2024-07", causa="otra")])[1],
     ),
     (
         "M109",
         lambda: caso({"2024-07": repartir(JULIO, 60), "2024-04": repartir(ABRIL, 39)}),
-        ["N 99", "toca pedir 2024-08"],
+        antes_de_leer(99, "2024-07, 2024-04", "2024-08")[1],
     ),
     (
         "M110-M190",
         lambda: caso({"2024-07": repartir(JULIO, 150)}),
-        ["N 150", "toca pedir 2024-04"],
+        antes_de_leer(150, "2024-07", "2024-04")[1],
     ),
     (
         "M88-M186",  # abril, comprobado y sin ninguna fila, no aporta: seria la cifra de julio solo
         lambda: caso({"2024-07": repartir(JULIO, 120), "2024-04": []}),
-        ["N 120", "toca pedir 2024-08"],
+        antes_de_leer(120, "2024-07, 2024-04", "2024-08")[1],
+    ),
+    (
+        "tres-que-ganan",  # con 201 y tres meses, ninguna cifra hasta que enero se declare
+        lambda: caso(base().filas),
+        antes_de_leer(201, "2024-07, 2024-04, 2024-08", "2024-01")[1],
     ),
     (
         "M112",
@@ -1469,7 +1628,7 @@ SOLO_N: list[tuple[str, Callable[[], Caso], list[str]]] = [
                 "2024-04": [*repartir(ABRIL, 38), *(op(d, "15:00", d="0") for d in ABRIL[:2])],
             }
         ),
-        ["N 99", "toca pedir 2024-08"],
+        antes_de_leer(99, "2024-07, 2024-04", "2024-08")[1],
     ),
 ]
 
@@ -1480,31 +1639,31 @@ SOLO_N: list[tuple[str, Callable[[], Caso], list[str]]] = [
 def test_solo_n(
     comando: ModuleType, crit: Any, hacer: Callable[[], Caso], esperadas: list[str]
 ) -> None:
-    """Sin 100 operaciones o sin dos meses que aporten: ni esperanza, ni percentiles, ni nada."""
+    """Mientras quede algun mes por pedir, y despues sin 100 operaciones o sin dos meses que
+    aporten: ni esperanza, ni percentiles, ni nada."""
     assert resolver(comando, crit, hacer()) == (0, esperadas)
 
 
+NO_PUEDE = "no puede salir gana: menos de tres meses comprobados que aporten operaciones medidas"
+
+
 @pytest.mark.parametrize(
-    ("hacer", "cabecera"),
+    ("hacer", "cabecera", "final"),
     [
         pytest.param(
-            lambda: caso({"2024-07": repartir(JULIO, 60), "2024-04": repartir(ABRIL, 40)}),
+            lambda: cerrado({"2024-07": repartir(JULIO, 60), "2024-04": repartir(ABRIL, 40)}),
             "N 100; meses: 2024-07, 2024-04",
+            [NO_PUEDE, "las dos formas: no_concluyente", "LECTURA: no_concluyente"],
             id="M111",
         ),
         pytest.param(
-            lambda: caso(
-                {
-                    "2024-07": saltado(),
-                    "2024-04": repartir(ABRIL, 60),
-                    "2024-08": repartir(AGOSTO, 60),
-                }
-            ),
+            lambda: cerrado({"2024-04": repartir(ABRIL, 60), "2024-08": repartir(AGOSTO, 60)}),
             "N 120; meses: 2024-04, 2024-08",
+            [NO_PUEDE, "las dos formas: no_concluyente", "LECTURA: no_concluyente"],
             id="M58-M38",
         ),
         pytest.param(
-            lambda: caso(
+            lambda: cerrado(
                 {
                     "2024-07": repartir(JULIO, 50),
                     "2024-04": repartir(ABRIL, 30),
@@ -1512,49 +1671,33 @@ def test_solo_n(
                 }
             ),
             "N 100; meses: 2024-07, 2024-04, 2024-08",
+            ["las dos formas: gana", "LECTURA: gana, PROVISIONAL"],
             id="M113",
         ),
     ],
 )
-def test_con_cien_y_dos_meses_se_calcula(
-    comando: ModuleType, crit: Any, hacer: Callable[[], Caso], cabecera: str
+def test_con_cien_y_dos_meses_se_calcula_y_con_tres_puede_ganar(
+    comando: ModuleType, crit: Any, hacer: Callable[[], Caso], cabecera: str, final: list[str]
 ) -> None:
     codigo, lineas = resolver(comando, crit, hacer())
     assert codigo == 0 and lineas[:2] == ["## La medida", cabecera]
-    assert "LECTURA: gana, PROVISIONAL" in lineas
+    assert seccion(lineas, "## Lectura") == final
 
 
-@pytest.mark.parametrize(
-    ("agosto", "enero"),
-    [
-        pytest.param(repartir(AGOSTO, 66), repartir(ENERO, 66), id="M59"),
-        pytest.param(no_valida("otra"), saltado(), id="M60"),
-    ],
-)
-def test_un_mes_de_mas_no_calcula(comando: ModuleType, crit: Any, agosto: Any, enero: Any) -> None:
-    """Con julio y abril ya habia 135 y dos meses: agosto y enero no tenian que entrar, se midan
-    o no."""
-    c = base()
-    c = caso({**c.filas, "2024-08": agosto, "2024-01": enero})
-    texto = "los meses anteriores de la lista ya bastaban; este no tenía que entrar"
-    assert resolver(comando, crit, c) == (
-        3,
-        [
-            f"NO CALCULA [mes-de-mas]: 2024-08: {texto}",
-            f"NO CALCULA [mes-de-mas]: 2024-01: {texto}",
-        ],
-    )
+def test_lo_que_hace_insuficiente_una_lectura(comando: ModuleType, crit: Any) -> None:
+    """El segundo mes hace falta por muchas que traiga el primero, y basta con que aporte una."""
+    dias = [*JULIO, *ABRIL]
 
+    def falta(de_julio: int, de_abril: int) -> Any:
+        ops = [
+            SimpleNamespace(mes=mes, dia=suyos[i % len(suyos)])
+            for mes, suyos, n in (("2024-07", JULIO, de_julio), ("2024-04", ABRIL, de_abril))
+            for i in range(n)
+        ]
+        return comando.falta_muestra(ops, dias, crit)
 
-def test_basta_y_meses_de_mas(comando: ModuleType, crit: Any) -> None:
-    """El segundo mes no sobra nunca, por muchas que traiga el primero: hacen falta dos."""
-    for ns, si in [([50, 50], True), ([100, 1], True), ([99], False), ([150], False)]:
-        assert comando.basta(ns, crit) is si
-    assert not comando.basta([150, 0], crit) and not comando.basta([98, 1], crit)
-    de_mas = comando.meses_de_mas
-    assert de_mas([("2024-07", 150), ("2024-04", 10)], crit) == []
-    assert de_mas([("2024-07", 150), ("2024-04", 0), ("2024-08", 5)], crit) == []
-    assert de_mas([("2024-07", 60), ("2024-04", 40), ("2024-08", 5)], crit) == ["2024-08"]
+    assert not falta(50, 50) and not falta(100, 1)
+    assert falta(50, 49) and falta(98, 1) and falta(150, 0) and falta(0, 0)
 
 
 # =========================================================================== 4. el libro
@@ -1580,8 +1723,8 @@ CELDAS = [
     ("M72", 3, "n/a", "el stop inicial: ilegible"),
     ("M73-stop", 3, "0", "el stop inicial: no positivo"),
     ("M73-entrada", 2, "-20000", "la entrada: no positivo"),
-    ("M73-salida", 4, "0.0", "la salida: no positivo"),
-    ("M79-abierta", 4, "", "la salida: vacía"),
+    ("M73-salida", 4, "0.0", SIGUE_ABIERTA),
+    ("M79-abierta", 4, "", SIGUE_ABIERTA),
     ("M78-vacia", 5, "", "el instante de la salida: vacía"),
     ("M78-formato", 5, "02/07/2024 10:05", "el instante de la salida: ilegible"),
     ("M78-otro-formato", 5, "2024-07-02 10:05:00", "el instante de la salida: ilegible"),
@@ -1610,7 +1753,7 @@ def test_una_celda_mala_para_y_no_se_ensena(
 @pytest.mark.parametrize(
     ("stop", "columna", "valor", "que"),
     [
-        pytest.param("", 4, "", "la salida: vacía", id="M82-sin-stop"),
+        pytest.param("", 4, "", SIGUE_ABIERTA, id="M82-sin-stop"),
         pytest.param("20000", 5, "zzz", "el instante de la salida: ilegible", id="M82-d-0"),
     ],
 )
@@ -1644,10 +1787,8 @@ def test_una_celda_rara_que_vale(
     c = caso({"2024-07": repartir(JULIO, 40)})
     filas = [fila_de(o) for o in c.filas["2024-07"]]
     filas[2][columna] = valor
-    assert lanzar(comando, repo, c, crudas={"2024-07": filas}) == (
-        0,
-        [f"N {n}", "toca pedir 2024-04"],
-    )
+    salida = lanzar(comando, repo, c, crudas={"2024-07": filas})
+    assert salida == antes_de_leer(n, "2024-07", "2024-04")
 
 
 @pytest.mark.parametrize(
@@ -1735,7 +1876,7 @@ def test_un_libro_en_utc_y_el_dia_de_madrid(comando: ModuleType, repo: Repo) -> 
 
     del_once = op("2024-07-11", "00:30")
     assert fila_de(del_once, "UTC")[0] == "2024/07/10 22:30:00"
-    assert con(del_once, ["2024-07-10"]) == (0, ["N 4", "toca pedir 2024-04"])
+    assert con(del_once, ["2024-07-10"]) == antes_de_leer(4, "2024-07", "2024-04")
     comprobar_error(con(del_once, ["2024-07-11"]), "libro/dia", "2024-07")
     comprobar_error(con(op("2024-08-01", "00:30"), []), "libro/recuento", "2024-07")
 
@@ -1743,35 +1884,348 @@ def test_un_libro_en_utc_y_el_dia_de_madrid(comando: ModuleType, repo: Repo) -> 
 def test_un_libro_con_solo_la_cabecera(comando: ModuleType, repo: Repo) -> None:
     """M88, de punta a punta."""
     c = caso({"2024-07": []})
-    assert lanzar(comando, repo, c) == (0, ["N 0", "toca pedir 2024-04"])
-
-
-IDENTICAS = (
-    "NO CALCULA [filas-identicas]: 2024-07: hay filas idénticas en todo lo que se lee y "
-    "filas_identicas está sin comprobar"
-)
+    assert lanzar(comando, repo, c) == antes_de_leer(0, "2024-07", "2024-04")
 
 
 @pytest.mark.parametrize("fuera", [False, True], ids=["M83", "M83-de-las-de-fuera"])
-def test_dos_filas_identicas(comando: ModuleType, crit: Any, fuera: bool) -> None:
-    """M83 y M84: 20000.00 es 20000. Sin comprobar no calcula; declaradas ordenes distintas, se
-    miden las dos (69 + 2 + 66 = 137), salvo que sean de las de fuera (135)."""
+def test_dos_filas_identicas_son_una_operacion(comando: ModuleType, crit: Any, fuera: bool) -> None:
+    """M83 y M84: 20000.00 es 20000. Entre las dos suman una (69 + 1 + 66 = 136), y si no llevan
+    stop inicial, una de las de fuera; en el control, que va fila a fila, son dos."""
     una, otra = op("2024-07-05", "16:00"), op("2024-07-05", "16:00", entrada="20000.00")
     par = [sin_stop(una), sin_stop(otra)] if fuera else [una, otra]
-    c = caso({"2024-07": [*repartir(JULIO, 69), *par], "2024-04": repartir(ABRIL, 66)})
-    assert resolver(comando, crit, c) == (3, [IDENTICAS])
-    c.doc["meses"]["2024-07"]["filas_identicas"] = {"cita": CITA_IDENTICAS, "fuente": FUENTE}
+    c = cerrado({"2024-07": [*repartir(JULIO, 69), *par], "2024-04": repartir(ABRIL, 66)})
     codigo, lineas = resolver(comando, crit, c)
     assert codigo == 0
-    assert lineas[1] == ("N 135" if fuera else "N 137") + "; meses: 2024-07, 2024-04"
+    assert lineas[1] == ("N 135" if fuera else "N 136") + "; meses: 2024-07, 2024-04"
+    assert lineas[2].startswith(f"fuera de la medida: sin stop inicial {int(fuera)}; ")
+    casan = 135 if fuera else 137
+    assert linea(lineas, "control, ").endswith(f"casan {casan}; no casan 0; sin signo 0")
 
 
-def test_dos_filas_que_se_distinguen_en_una_celda(comando: ModuleType, crit: Any) -> None:
-    """M85."""
-    par = [op("2024-07-05", "16:00"), op("2024-07-05", "16:00", usd="2")]
-    c = caso({"2024-07": [*repartir(JULIO, 69), *par], "2024-04": repartir(ABRIL, 66)})
+@pytest.mark.parametrize(
+    ("otra", "n"),
+    [
+        pytest.param(op(X, "16:00", usd="2"), 136, id="M85-otro-resultado"),
+        pytest.param(op(X, "16:00", "17:00", p="-3"), 136, id="otra-salida"),
+        pytest.param(op(X, "16:00:01"), 137, id="un-segundo-despues"),
+        pytest.param(op(X, "16:00", d="-10"), 137, id="el-stop-al-otro-lado"),
+        pytest.param(op(X, "16:00", entrada="20000.01"), 137, id="otra-entrada"),
+        # el mismo stop, 19990
+        pytest.param(op(X, "16:00", entrada="20005", d="15"), 137, id="solo-otra-entrada"),
+        pytest.param(op(X, "16:00", lado=-1), 137, id="otra-direccion"),
+        # la misma entrada y el mismo stop, 19990, y al reves la direccion
+        pytest.param(op(X, "16:00", lado=-1, d="-10"), 137, id="solo-otra-direccion"),
+        pytest.param(sin_stop(op(X, "16:00")), 136, id="sin-stop-y-la-otra-con-el"),
+    ],
+)
+def test_que_hace_que_dos_filas_sean_la_misma_apuesta(
+    comando: ModuleType, crit: Any, otra: Op, n: int
+) -> None:
+    """Con una de las 16:00 que compra a 20000 con stop en 19990. La que no lleva stop inicial es
+    otra operacion, que sale fuera."""
+    julio = [*repartir(JULIO, 69), op(X, "16:00"), otra]
+    c = cerrado({"2024-07": julio, "2024-04": repartir(ABRIL, 66)})
     codigo, lineas = resolver(comando, crit, c)
-    assert codigo == 0 and lineas[1].startswith("N 137;")
+    assert codigo == 0 and lineas[1].startswith(f"N {n};")
+
+
+def test_dos_sin_stop_con_otra_entrada_son_dos(comando: ModuleType, crit: Any) -> None:
+    par = [sin_stop(op(X, "16:00", entrada=precio)) for precio in ("20000", "20005")]
+    c = cerrado({"2024-07": [*repartir(JULIO, 69), *par], "2024-04": repartir(ABRIL, 66)})
+    codigo, lineas = resolver(comando, crit, c)
+    assert codigo == 0
+    assert lineas[2].startswith("fuera de la medida: sin stop inicial 2; ")
+
+
+def filas_de_lista(comando: ModuleType, ops: Sequence[Op]) -> list[Any]:
+    return [comando.Fila(**o) for o in ops]
+
+
+@pytest.mark.parametrize("lado", [1, -1], ids=["compra", "venta"])
+def test_como_queda_una_apuesta_en_varias_filas(comando: ModuleType, lado: int) -> None:
+    """La salida, la peor: la de +10, aunque sea la primera, la ultima o la de en medio, y en una
+    venta es la mas alta; el instante, el ultimo; el dinero, la suma; y el sitio, el primero. Otra
+    apuesta en medio no las separa."""
+    trozos = [
+        op(X, "09:00", "11:30", p="12", usd="100", lado=lado),
+        op(X, "09:30", lado=lado),
+        op(X, "09:00", "10:00", p="10", usd="-40.5", lado=lado),
+        op(X, "09:00", "09:15", p="11", usd="1", lado=lado),
+    ]
+    for ops in (trozos, trozos[::-1], trozos[2:] + trozos[:2]):
+        numeradas = numerar([op(X, "08:00"), *ops])
+        juntas = comando.juntar_apuestas(filas_de_lista(comando, numeradas))
+        assert len(juntas) == 3
+        [una] = [f for f in juntas if f.inicio == madrid(X, "09:00")]
+        assert una.salida == 20000 + lado * 10 and una.usd == Fraction("60.5")
+        suyas = [o["orden"] for o in numeradas if o["inicio"] == madrid(X, "09:00")]
+        assert una.fin == madrid(X, "11:30") and una.orden == min(suyas)
+        assert (una.dia, una.direccion, una.stop) == (X, lado, 20000 - lado * 10)
+
+
+def test_sesenta_apuestas_en_ciento_veinte_filas_no_llegan(comando: ModuleType, crit: Any) -> None:
+    """N son 60, y con los cuatro meses declarados es insuficiente."""
+    julio, abril = repartir(JULIO, 40), repartir(ABRIL, 20)
+    c = cerrado({"2024-07": julio * 2, "2024-04": abril * 2})
+    assert resolver(comando, crit, c)[1][:2] == ["N 60", "LECTURA: insuficiente"]
+
+
+@pytest.mark.parametrize(("sin", "corta"), [(3, False), (4, True)])
+def test_fuera_maximo_cuenta_operaciones_y_no_filas(
+    comando: ModuleType, crit: Any, sin: int, corta: bool
+) -> None:
+    """60 apuestas en 100 filas, 40 partidas en dos. Tres sin stop son el 5 % justo de 60; cuatro
+    pasan, aunque de 100 filas serian el 4 %."""
+    partidas, enteras = repartir(JULIO, 40), repartir(JULIO, 20, lado=-1)
+    enteras = [sin_stop(o) if i < sin else o for i, o in enumerate(enteras)]
+    c = cerrado({"2024-07": [*partidas, *partidas, *enteras], "2024-04": repartir(ABRIL, 66)})
+    codigo, lineas = resolver(comando, crit, c)
+    assert lineas == [FUERA_MAXIMO] if corta else codigo == 0
+
+
+# --------------------------------------------------------------------------- las cuentas de filas
+
+VACIA_O_0 = ["", "0", "0.0", "-0", "0E+2"]
+
+
+def con_cuentas(otro_mes: int = 0, sin_llenar: int = 0, repetidas: int = 0) -> Cambio:
+    """Las tres cuentas de julio. La de todas las filas se pone aparte."""
+    return todos(
+        pon("meses.2024-07.filas_de_otro_mes", otro_mes),
+        pon("meses.2024-07.filas_sin_llenar", sin_llenar),
+        pon("meses.2024-07.filas_sin_llenar_repetidas", repetidas),
+    )
+
+
+def julio_con(
+    comando: ModuleType, repo: Repo, de_mas: Sequence[Sequence[str]], cuentas: Cambio
+) -> Salida:
+    """Julio con tres filas llenadas y otras escritas a mano detras, que se cuentan en `filas`."""
+    c = caso({"2024-07": repartir(JULIO, 3)})
+    crudas = [*(fila_de(o) for o in c.filas["2024-07"]), *de_mas]
+    c.doc["meses"]["2024-07"]["filas"] = len(crudas)
+    cuentas(c.doc)
+    return lanzar(comando, repo, c, crudas={"2024-07": crudas})
+
+
+def sin_llenar(
+    cuando: str = "2024/07/05 15:00:00", salida: str = "", usd: str = "", stop: str = "19990"
+) -> list[str]:
+    return [cuando, "buy", "20000", stop, salida, "", usd]
+
+
+@pytest.mark.parametrize("salida", VACIA_O_0)
+@pytest.mark.parametrize("usd", VACIA_O_0)
+def test_una_orden_sin_llenar_queda_fuera(
+    comando: ModuleType, repo: Repo, salida: str, usd: str
+) -> None:
+    """Sin salida ni resultado, vacios o a 0: fuera de todo, si la rama la declara."""
+    fila = sin_llenar(salida=salida, usd=usd)
+    assert julio_con(comando, repo, [fila], con_cuentas(sin_llenar=1)) == antes_de_leer(
+        3, "2024-07", "2024-04"
+    )
+
+
+@pytest.mark.parametrize(
+    ("fila", "declaradas", "ident", "contiene"),
+    [
+        pytest.param(sin_llenar(), 0, "libro/recuento", "sin llenar", id="sin-declarar"),
+        pytest.param(sin_llenar(usd="-70"), 1, "libro/recuento", "sin llenar", id="con-dinero"),
+        pytest.param(sin_llenar(usd="-70"), 0, "libro/celda", "la salida: vacía", id="abierta"),
+        pytest.param(
+            sin_llenar(salida="20005"), 0, "libro/celda", "de la salida: vacía", id="sin-su-hora"
+        ),
+        pytest.param(sin_llenar(salida="#N/A"), 0, "libro/celda", "la salida: ileg", id="n-a"),
+        pytest.param(sin_llenar(usd="zzz"), 1, "libro/recuento", "sin llenar", id="usd-ilegible"),
+    ],
+)
+def test_lo_que_no_es_una_orden_sin_llenar(
+    comando: ModuleType, repo: Repo, fila: list[str], declaradas: int, ident: str, contiene: str
+) -> None:
+    salida = julio_con(comando, repo, [fila], con_cuentas(sin_llenar=declaradas))
+    comprobar_error(salida, ident, contiene)
+
+
+def test_ninguna_sin_llenar_y_una_declarada(comando: ModuleType, repo: Repo) -> None:
+    salida = julio_con(comando, repo, [], con_cuentas(sin_llenar=1))
+    comprobar_error(salida, "libro/recuento", "sin llenar")
+
+
+def test_de_una_fila_que_queda_fuera_no_se_mira_nada_mas(comando: ModuleType, repo: Repo) -> None:
+    """Sin llenar: en sabado, en un dia sin velas o con lo demas ilegible. De otro mes, lo mismo,
+    y tambien la que no trae su hora: el lector solo las aparta."""
+    rotas = [
+        sin_llenar("2024/07/06 10:00:00"),
+        sin_llenar("2024/07/08 10:00:00"),
+        ["2024/07/05 15:00:00", "zzz", "zzz", "zzz", "", "zzz", "0"],
+        ["2024/08/02 10:00:00", "zzz", "zzz", "zzz", "zzz", "zzz", "zzz"],
+        ["2024/08/02 10:00:00", "buy", "20000", "", "", "", ""],
+        ["", "buy", "20000", "19990", "20005", "2024/07/05 15:05:00", "250"],
+    ]
+    cuentas = todos(
+        con_cuentas(otro_mes=3, sin_llenar=3),
+        pon("meses.2024-07.dias_sin_velas.dias", ["2024-07-08"]),
+    )
+    dadas = julio_con(comando, repo, rotas, cuentas)
+    assert dadas == antes_de_leer(3, "2024-07", "2024-04")
+
+
+def test_una_llenada_en_sabado_no_es_de_otro_mes(comando: ModuleType, repo: Repo) -> None:
+    """El lector la da, asi que declararla como de otro mes no cuadra."""
+    sabado = fila_de(op("2024-07-06"))
+    comprobar_error(julio_con(comando, repo, [sabado], con_cuentas(otro_mes=1)), "libro/recuento")
+    comprobar_error(julio_con(comando, repo, [sabado], con_cuentas()), "libro/dia")
+
+
+@pytest.mark.parametrize(
+    ("fila", "repite"),
+    [
+        pytest.param(["2024/07/02 10:00:00", "buy", "20000", "19990"], True, id="igual"),
+        pytest.param(["2024/07/02 10:00:00", "buy", "20000.0", "19990.00"], True, id="con-ceros"),
+        pytest.param(["2024/07/02 10:00:01", "buy", "20000", "19990"], False, id="otra-hora"),
+        pytest.param(["2024/07/02 10:00:00", "sell", "20000", "19990"], False, id="otro-lado"),
+        pytest.param(["2024/07/02 10:00:00", "buy", "20001", "19990"], False, id="otra-entrada"),
+        pytest.param(["2024/07/02 10:00:00", "buy", "20000", "19991"], False, id="otro-stop"),
+        pytest.param(["2024/07/02 10:00:00", "buy", "20000", ""], False, id="sin-stop"),
+    ],
+)
+def test_una_sin_llenar_que_repite_otra_llenada(
+    comando: ModuleType, repo: Repo, fila: list[str], repite: bool
+) -> None:
+    """Puede ser una posicion que sigue abierta: si no se declara, o si se declara y no hay
+    ninguna, para."""
+    entera = [[*fila, "", "", ""]]
+    for declaradas in (0, 1):
+        cuentas = con_cuentas(sin_llenar=1, repetidas=declaradas)
+        salida = julio_con(comando, repo, entera, cuentas)
+        if declaradas == int(repite):
+            assert salida == antes_de_leer(3, "2024-07", "2024-04")
+        else:
+            comprobar_error(salida, "libro/recuento", "puede ser una posición que sigue abierta")
+
+
+def test_las_sin_llenar_no_cuentan_en_el_5_por_ciento(comando: ModuleType, repo: Repo) -> None:
+    """Cinco sin stop de 100 llenadas, el 5 % justo, y 20 sin llenar: con seis sin stop, de 120
+    filas seguirian siendo el 5 %, y corta."""
+    for sin in (5, 6):
+        ops = [*repartir(JULIO, 100 - sin), *(sin_stop(op(d, "16:00")) for d in JULIO[:sin])]
+        c = caso({"2024-07": ops})
+        horas = [f"2024/07/05 15:{n:02d}:00" for n in range(20)]
+        crudas = [*(fila_de(o) for o in ops), *(sin_llenar(hora) for hora in horas)]
+        con_cuentas(sin_llenar=20)(c.doc)
+        c.doc["meses"]["2024-07"]["filas"] = len(crudas)
+        salida = lanzar(comando, repo, c, crudas={"2024-07": crudas})
+        assert salida == (
+            antes_de_leer(95, "2024-07", "2024-04") if sin == 5 else (3, [FUERA_MAXIMO])
+        )
+
+
+def test_las_de_otro_mes_no_cuentan_en_el_5_por_ciento(comando: ModuleType, repo: Repo) -> None:
+    """Seis sin stop de las 100 de julio cortan, aunque con las 20 de junio serian el 5 %."""
+    for sin in (5, 6):
+        ops = [*repartir(JULIO, 100 - sin), *(sin_stop(op(d, "16:00")) for d in JULIO[:sin])]
+        c = caso({"2024-07": ops})
+        de_junio = [fila_de(op("2024-06-28", f"15:{n:02d}")) for n in range(20)]
+        crudas = [*(fila_de(o) for o in ops), *de_junio]
+        con_cuentas(otro_mes=20)(c.doc)
+        c.doc["meses"]["2024-07"]["filas"] = len(crudas)
+        salida = lanzar(comando, repo, c, crudas={"2024-07": crudas})
+        assert salida == (
+            antes_de_leer(95, "2024-07", "2024-04") if sin == 5 else (3, [FUERA_MAXIMO])
+        )
+
+
+def test_una_sin_llenar_no_estira_el_mes(comando: ModuleType, repo: Repo) -> None:
+    """La unica fila del 31 esta sin llenar, y se grabo hasta el 30."""
+    cuentas = todos(con_cuentas(sin_llenar=1), pon("meses.2024-07.grabado.ultimo", "2024-07-30"))
+    salida = julio_con(comando, repo, [sin_llenar("2024/07/31 10:00:00")], cuentas)
+    assert salida == (3, [SIN_TERMINAR])
+
+
+# --------------------------------------------------------------------------- el control que para
+
+
+def con_control_malo(ops: Sequence[Op], malas: int) -> list[Op]:
+    """Las `malas` primeras, con el dinero del otro signo."""
+    salida = [o.copy() for o in ops]
+    for o in salida[:malas]:
+        o["usd"] = -o["usd"]
+    return salida
+
+
+@pytest.mark.parametrize(
+    ("n", "p", "malas", "para"),
+    [
+        pytest.param(100, "5", 5, False, id="el-5-justo"),
+        pytest.param(100, "5", 6, True, id="el-6"),
+        pytest.param(100, "1.5", 6, False, id="el-spread-justo"),
+        pytest.param(100, "1.51", 6, True, id="una-pizca-mas"),
+        pytest.param(100, "-1.51", 6, True, id="y-perdiendo"),
+        pytest.param(100, "5", 100, True, id="la-columna-entera-al-reves"),
+        pytest.param(3, "5", 2, True, id="dos-de-tres"),
+    ],
+)
+@pytest.mark.parametrize("modo", ["freno", "lectura"])
+def test_el_control_para_si_no_casan_mas_de_las_que_caben(
+    comando: ModuleType, repo: Repo, modo: str, n: int, p: str, malas: int, para: bool
+) -> None:
+    """Es de cada mes, y no del total: julio va limpio con 200. El error no dice cuantas son."""
+    abril = con_control_malo(repartir(ABRIL, n, p=p), malas)
+    c = caso({"2024-07": repartir(JULIO, 200), "2024-04": abril})
+    salida = lanzar(comando, repo, c, modo)
+    if para:
+        comprobar_error(salida, "libro/control", "2024-04")
+        assert not re.search(r"\d", salida[1][0].replace("2024-04", ""))
+    else:
+        assert salida[0] == 0
+
+
+@pytest.mark.parametrize("fuera", ["sin-stop", "d-corta"])
+@pytest.mark.parametrize("modo", ["freno", "lectura"])
+def test_el_control_no_cuenta_las_que_salen_fuera(
+    comando: ModuleType, repo: Repo, modo: str, fuera: str
+) -> None:
+    """2 de 39 pasa del 5 %; con la que sale fuera serian 2 de 40, el 5 % justo."""
+    otra = op(JULIO[0], "16:00", d="1.5")
+    julio = [
+        *con_control_malo(repartir(JULIO, 39), 2),
+        sin_stop(otra) if fuera == "sin-stop" else otra,
+    ]
+    c = caso({"2024-07": julio, "2024-04": repartir(ABRIL, 66)})
+    comprobar_error(lanzar(comando, repo, c, modo), "libro/control", "2024-07")
+
+
+@pytest.mark.parametrize(
+    ("pequena", "grande", "al_reves", "para"),
+    [
+        # la peor salida es la de -10, con el dinero de las dos: casan las 106
+        pytest.param(("30", "900"), ("-10", "-1200"), 0, False, id="grande-pierde"),
+        # la peor salida pierde y el dinero junto gana: juntas no casarian 6 de 100
+        pytest.param(("-10", "-200"), ("30", "2700"), 0, False, id="grande-gana"),
+        pytest.param(("30", "900"), ("-10", "-1200"), 5, False, id="5-de-106"),
+        pytest.param(("30", "900"), ("-10", "-1200"), 6, True, id="6-de-106"),
+    ],
+)
+def test_el_control_va_fila_a_fila(
+    comando: ModuleType,
+    repo: Repo,
+    pequena: tuple[str, str],
+    grande: tuple[str, str],
+    al_reves: int,
+    para: bool,
+) -> None:
+    """100 apuestas en julio, seis de ellas en dos cierres de distinto tamano: 106 filas. El 5 %
+    son 5,3."""
+    partidas = [op(dia, "16:00", p=p, usd=usd) for p, usd in (grande, pequena) for dia in JULIO[:6]]
+    julio = [*repartir(JULIO, 94), *con_control_malo(partidas, al_reves)]
+    c = cerrado({"2024-07": julio, "2024-04": repartir(ABRIL, 66)})
+    codigo, lineas = lanzar(comando, repo, c)
+    if para:
+        comprobar_error((codigo, lineas), "libro/control", "2024-07")
+        return
+    assert codigo == 0 and lineas[1].startswith("N 166;")
+    cuenta_ = f"casan {172 - al_reves}; no casan {al_reves}; sin signo 0"
+    assert linea(lineas, "control, ").endswith(cuenta_)
 
 
 def test_un_error_en_el_segundo_libro_manda_y_no_dice_nada_del_primero(
@@ -1895,7 +2349,7 @@ def test_los_dias_del_sorteo(
     cambios: Doc,
     esperados: list[str],
 ) -> None:
-    c = caso({"2024-07": ops, "2024-04": repartir(ABRIL, 66)})
+    c = cerrado({"2024-07": ops, "2024-04": repartir(ABRIL, 66)})
     c.doc["meses"]["2024-07"] |= cambios
     assert resolver(comando, crit, c)[0] == 0
     assert llamadas and all(sorted(dias) == [*ABRIL, *esperados] for _, dias in llamadas)
@@ -1905,7 +2359,7 @@ def test_el_orden_en_que_se_juntan_los_meses(
     comando: ModuleType, crit: Any, llamadas: list[Llamada]
 ) -> None:
     """M88, M96 y M97: agosto no tiene filas y aporta sus dias; julio, saltado, no aporta ninguno.
-    Se sortea en orden cronologico y, para ver si la lectura cambia, en el de la lista."""
+    Se sortea siempre en orden cronologico, con enero delante, y no en el de la lista."""
     c = caso(
         {
             "2024-07": saltado(),
@@ -1917,10 +2371,7 @@ def test_el_orden_en_que_se_juntan_los_meses(
     codigo, lineas = resolver(comando, crit, c)
     assert codigo == 0
     assert sin_rotulo(lineas)[1] == "N 120; meses: 2024-04, 2024-08, 2024-01"
-    assert {tuple(dias) for _, dias in llamadas} == {
-        (*ENERO, *ABRIL, *AGOSTO),
-        (*ABRIL, *AGOSTO, *ENERO),
-    }
+    assert {tuple(dias) for _, dias in llamadas} == {(*ENERO, *ABRIL, *AGOSTO)}
 
 
 def test_una_operacion_que_cruza_la_medianoche_va_en_el_dia_en_que_abre(
@@ -1928,18 +2379,21 @@ def test_una_operacion_que_cruza_la_medianoche_va_en_el_dia_en_que_abre(
 ) -> None:
     """M99: en el sorteo, el dia de su dateStart: cuatro el 10 y tres el 11."""
     cruza = op("2024-07-10", "23:50", "2024-07-11 00:20")
-    c = caso({"2024-07": [*repartir(JULIO, 69), cruza], "2024-04": repartir(ABRIL, 66)})
+    c = cerrado({"2024-07": [*repartir(JULIO, 69), cruza], "2024-04": repartir(ABRIL, 66)})
     assert resolver(comando, crit, c)[0] == 0
     por_dia = Counter(llamadas[0][0])
     assert (por_dia["2024-07-10"], por_dia["2024-07-11"]) == (4, 3)
 
 
 @pytest.mark.parametrize(
-    ("de_julio", "de_abril", "esperado"),
-    [pytest.param(3, 2, 3, id="M194-cinco-dias"), pytest.param(3, 3, 0, id="M194-seis-dias")],
+    ("de_julio", "de_abril", "primeras"),
+    [
+        pytest.param(3, 2, ["N 125", "LECTURA: insuficiente"], id="M194-cinco-dias"),
+        pytest.param(3, 3, ["## La medida", "N 150; meses: 2024-07, 2024-04"], id="M194-seis-dias"),
+    ],
 )
-def test_en_tan_pocos_dias_que_se_veria_uno_no_calcula(
-    comando: ModuleType, crit: Any, de_julio: int, de_abril: int, esperado: int
+def test_en_tan_pocos_dias_que_se_veria_uno_es_insuficiente(
+    comando: ModuleType, crit: Any, de_julio: int, de_abril: int, primeras: list[str]
 ) -> None:
     """De 45 dias, k con operaciones: solo uno sale en k x ((46-k)^45 - (45-k)^45) de los 45^45
     sorteos. Con 5 dias son el 5,09 % (5,11 % de los que cogen algo), y con 6, el 2,04 %."""
@@ -1947,14 +2401,9 @@ def test_en_tan_pocos_dias_que_se_veria_uno_no_calcula(
     def en_pocos(dias: Sequence[str]) -> list[Op]:
         return [op(dia, f"{10 + i // 6}:{i % 6}0", p="4") for dia in dias for i in range(25)]
 
-    c = caso({"2024-07": en_pocos(JULIO[:de_julio]), "2024-04": en_pocos(ABRIL[:de_abril])})
+    c = cerrado({"2024-07": en_pocos(JULIO[:de_julio]), "2024-04": en_pocos(ABRIL[:de_abril])})
     codigo, lineas = resolver(comando, crit, c)
-    assert codigo == esperado
-    if esperado == 3:
-        assert lineas == [
-            "NO CALCULA [pocos-dias]: las operaciones están en tan pocos días que un percentil "
-            "podría ser el resultado de un solo día, que no se imprime nunca"
-        ]
+    assert (codigo, lineas[:2]) == (0, primeras)
 
 
 @pytest.mark.parametrize("con_operaciones", [1, 2, 3, 4])
@@ -1974,40 +2423,6 @@ def test_la_parte_de_un_dia_solo_se_cuenta_sorteo_a_sorteo(
             SimpleNamespace(p_bajo=100, p_alto=100 - p),
         ):
             assert comando.se_ve_un_dia(con * 3, dias, crit) is (parte >= Fraction(p, 100))
-
-
-@pytest.mark.parametrize(
-    ("en_la_lista", "esperado"),
-    [pytest.param("-0.1", 3, id="M97-M192"), pytest.param("0.2", 0, id="M97-no-cambia")],
-)
-def test_si_el_orden_de_los_dias_cambia_la_lectura_no_calcula(
-    comando: ModuleType,
-    crit: Any,
-    monkeypatch: pytest.MonkeyPatch,
-    en_la_lista: str,
-    esperado: int,
-) -> None:
-    """El percentil 5 se finge: 0,1 en orden cronologico y otro en el de la lista. Con -0,1 un
-    gana pasa a no_concluyente; con 0,2 sigue en gana, y lo impreso es lo cronologico."""
-
-    def fingido(
-        rs: Any, dias_op: Any, dias: Sequence[str], *, replicas: int, semilla: int, percentil: int
-    ) -> tuple[Fraction, int]:
-        bajo = Fraction("0.1") if dias[0] == "2024-04-01" else Fraction(en_la_lista)
-        return (bajo if percentil == 5 else Fraction("0.9")), 0
-
-    monkeypatch.setattr(comando, "percentil_exacto", fingido)
-    codigo, lineas = resolver(comando, crit, base())
-    assert codigo == esperado
-    if esperado == 3:
-        assert lineas == [
-            "NO CALCULA [orden-de-dias]: alguna lectura cambia según el orden en que se juntan "
-            "los días de los meses, y ninguna clave lo fija"
-        ]
-    else:
-        assert "tal_cual: esperanza +0.5000; percentil 5 +0.1000; " in linea(
-            lineas, "tal_cual: esperanza"
-        )
 
 
 def test_el_percentil_es_exacto(comando: ModuleType) -> None:
@@ -2073,8 +2488,8 @@ def test_pasar_de_fuera_maximo(comando: ModuleType) -> None:
 
 
 FUERA_MAXIMO = (
-    "NO CALCULA [fuera-maximo]: 2024-07: las filas sin stop inicial y las de D igual a 0 pasan de "
-    "medidas.fuera_maximo; hay que declararlo «no válida»"
+    "NO CALCULA [fuera-maximo]: 2024-07: las filas sin stop inicial y las de D que no pasa del "
+    "spread pasan de medidas.fuera_maximo; hay que declararlo «no válida»"
 )
 SIN_TERMINAR = (
     "NO CALCULA [mes-sin-terminar]: 2024-07: no llega al último día de mercado del mes; "
@@ -2083,24 +2498,27 @@ SIN_TERMINAR = (
 
 
 @pytest.mark.parametrize(
-    ("sin", "con_0", "corta"),
+    ("sin", "corta_d", "d", "corta"),
     [
-        pytest.param(6, 0, True, id="M102"),
-        pytest.param(5, 0, False, id="M103"),
-        pytest.param(3, 3, True, id="M104"),
-        pytest.param(2, 3, False, id="M103-M184"),
+        pytest.param(6, 0, "0", True, id="M102"),
+        pytest.param(5, 0, "0", False, id="M103"),
+        pytest.param(3, 3, "0", True, id="M104"),
+        pytest.param(2, 3, "0", False, id="M103-M184"),
+        pytest.param(3, 3, "1.5", True, id="el-spread-justo"),
+        pytest.param(2, 3, "0.7", False, id="menos-que-el-spread"),
     ],
 )
 def test_el_5_por_ciento_de_las_filas(
-    comando: ModuleType, crit: Any, sin: int, con_0: int, corta: bool
+    comando: ModuleType, crit: Any, sin: int, corta_d: int, d: str, corta: bool
 ) -> None:
-    """Julio con 100 filas, de las que `sin` van sin stop y `con_0` con D igual a 0."""
+    """Julio con 100 filas, de las que `sin` van sin stop y `corta_d` con esa D, que no pasa del
+    spread."""
     julio = [
-        *repartir(JULIO, 100 - sin - con_0),
-        *(sin_stop(op(d, "16:00")) for d in JULIO[:sin]),
-        *(op(d, "17:00", d="0") for d in JULIO[:con_0]),
+        *repartir(JULIO, 100 - sin - corta_d),
+        *(sin_stop(op(dia, "16:00")) for dia in JULIO[:sin]),
+        *(op(dia, "17:00", d=d) for dia in JULIO[:corta_d]),
     ]
-    c = caso({"2024-07": julio, "2024-04": repartir(ABRIL, 66)})
+    c = cerrado({"2024-07": julio, "2024-04": repartir(ABRIL, 66)})
     codigo, lineas = resolver(comando, crit, c)
     if corta:
         assert (codigo, lineas) == (3, [FUERA_MAXIMO])
@@ -2108,9 +2526,28 @@ def test_el_5_por_ciento_de_las_filas(
     assert codigo == 0  # 100 - 5 de julio y 66 de abril
     assert lineas[1:3] == [
         "N 161; meses: 2024-07, 2024-04",
-        f"fuera de la medida: sin stop inicial {sin}; D igual a 0 {con_0}",
+        f"fuera de la medida: sin stop inicial {sin}; D que no pasa del spread {corta_d}; "
+        "filas de órdenes sin llenar 0; filas de otro mes 0",
     ]
     assert linea(lineas, "operaciones que no entran").endswith(": 5")
+
+
+@pytest.mark.parametrize(("d", "n"), [("15", 201), ("15.1", 202)])
+def test_la_d_se_compara_con_el_spread_en_puntos(
+    comando: ModuleType, crit: Any, d: str, n: int
+) -> None:
+    """Con 10 de precio por punto, una D de 15 en el precio del libro son 1,5 puntos."""
+    c = base()
+    c.filas["2024-04"] = numerar(
+        [
+            *repartir(ABRIL, 66, d="100", p="50", entrada="200000"),
+            op(ABRIL[0], "16:00", d=d, entrada="200000"),
+        ]
+    )
+    c.doc["meses"]["2024-04"] |= {"precio_por_punto": "10", "unidad_minima": "0.1", "filas": 67}
+    codigo, lineas = resolver(comando, crit, c)
+    assert codigo == 0 and lineas[1].startswith(f"N {n};")
+    assert f"; D que no pasa del spread {202 - n}; " in lineas[2]
 
 
 def test_un_mes_sin_terminar(comando: ModuleType, crit: Any) -> None:
@@ -2123,13 +2560,7 @@ def test_un_mes_sin_terminar(comando: ModuleType, crit: Any) -> None:
 
 def test_agosto_hasta_el_viernes_30_esta_terminado(comando: ModuleType, crit: Any) -> None:
     """M106."""
-    c = caso(
-        {
-            "2024-07": saltado(),
-            "2024-04": repartir(ABRIL, 60),
-            "2024-08": repartir(AGOSTO[:-1], 60),
-        }
-    )
+    c = cerrado({"2024-04": repartir(ABRIL, 60), "2024-08": repartir(AGOSTO[:-1], 60)})
     c.doc["meses"]["2024-08"]["grabado"]["ultimo"] = "2024-08-30"
     assert resolver(comando, crit, c)[0] == 0
 
@@ -2139,14 +2570,13 @@ def test_todos_los_cortes_juntos(comando: ModuleType, crit: Any) -> None:
     c = caso(
         {
             "2024-07": [*repartir(JULIO[:-1], 10), sin_stop(op("2024-07-02", "16:00"))],
-            "2024-04": [*repartir(ABRIL, 5), op("2024-04-01")],
+            "2024-04": [*repartir(ABRIL, 5), op("2024-04-01", "16:00", d="1")],
         }
     )
     c.doc["meses"]["2024-07"]["grabado"]["ultimo"] = "2024-07-30"
-    assert resolver(comando, crit, c) == (
-        3,
-        [FUERA_MAXIMO, SIN_TERMINAR, IDENTICAS.replace("2024-07", "2024-04")],
-    )
+    cortes = [FUERA_MAXIMO, SIN_TERMINAR, FUERA_MAXIMO.replace("2024-07", "2024-04")]
+    for modo in ("lectura", "freno"):
+        assert resolver(comando, crit, c, modo) == (3, cortes)
 
 
 # =========================================================================== 7. la lectura
@@ -2155,28 +2585,42 @@ INFIMO = Fraction("1e-30")
 
 
 @pytest.mark.parametrize(
-    ("n", "esperanza", "bajo", "alto", "lectura"),
+    ("n", "aportan", "esperanza", "bajo", "alto", "lectura"),
     [
-        pytest.param(100, "0.1", INFIMO, "0.5", "gana", id="M115"),
-        pytest.param(100, Fraction("0.1") - INFIMO, "0.01", "0.5", "no_concluyente", id="M115-no"),
-        pytest.param(99, "0.5", "0.4", "0.6", "no_concluyente", id="sin-n"),
-        pytest.param(100, "0.5", "0", "0.6", "no_concluyente", id="M116-M117"),
-        pytest.param(100, -INFIMO, "-0.3", "0.5", "no_gana", id="M118"),
-        pytest.param(100, "0", "-0.1", "0.1", "no_concluyente", id="M119"),
-        pytest.param(100, "0.05", "-0.1", Fraction("0.1") - INFIMO, "no_gana", id="M120"),
-        pytest.param(100, "0.05", "-0.1", "0.1", "no_concluyente", id="M120-justo"),
-        pytest.param(100, "0.2", "0.05", "0.09", "gana", id="M121"),
-        pytest.param(100, "0.2", None, None, "no_concluyente", id="sin-percentil"),
-        pytest.param(100, "-0.2", None, None, "no_gana", id="sin-percentil-y-pierde"),
+        pytest.param(100, 3, "0.1", INFIMO, "0.5", "gana", id="M115"),
+        pytest.param(
+            100, 3, Fraction("0.1") - INFIMO, "0.01", "0.5", "no_concluyente", id="M115-no"
+        ),
+        pytest.param(99, 3, "0.5", "0.4", "0.6", "no_concluyente", id="sin-n"),
+        pytest.param(100, 3, "0.5", "0", "0.6", "no_concluyente", id="M116-M117"),
+        pytest.param(100, 3, -INFIMO, "-0.3", "0.5", "no_gana", id="M118"),
+        pytest.param(100, 3, "0", "-0.1", "0.1", "no_concluyente", id="M119"),
+        pytest.param(100, 3, "0.05", "-0.1", Fraction("0.1") - INFIMO, "no_gana", id="M120"),
+        pytest.param(100, 3, "0.05", "-0.1", "0.1", "no_concluyente", id="M120-justo"),
+        pytest.param(100, 3, "0.2", "0.05", "0.09", "gana", id="M121"),
+        pytest.param(100, 3, "0.2", None, None, "no_concluyente", id="sin-percentil"),
+        pytest.param(100, 3, "-0.2", None, None, "no_gana", id="sin-percentil-y-pierde"),
+        pytest.param(100, 4, "0.1", INFIMO, "0.5", "gana", id="cuatro-meses"),
+        pytest.param(900, 2, "0.5", "0.4", "0.6", "no_concluyente", id="dos-meses"),
+        pytest.param(900, 2, "0.2", "0.05", "0.09", "no_gana", id="dos-meses-y-alto-corto"),
+        pytest.param(100, 2, "-0.2", "-0.3", "0.5", "no_gana", id="dos-meses-y-pierde"),
     ],
 )
 def test_la_lectura_de_una_forma(
-    comando: ModuleType, crit: Any, n: int, esperanza: Any, bajo: Any, alto: Any, lectura: str
+    comando: ModuleType,
+    crit: Any,
+    n: int,
+    aportan: int,
+    esperanza: Any,
+    bajo: Any,
+    alto: Any,
+    lectura: str,
 ) -> None:
     def f(x: Any) -> Fraction | None:
         return None if x is None else Fraction(x)
 
-    assert comando.lectura_de_forma(n, f(esperanza), f(bajo), f(alto), crit) == lectura
+    dada = comando.lectura_de_forma(n, aportan, f(esperanza), f(bajo), f(alto), crit)
+    assert dada == lectura
 
 
 def test_la_esperanza_justa_no_se_pierde_en_el_redondeo(comando: ModuleType, crit: Any) -> None:
@@ -2188,7 +2632,8 @@ def test_la_esperanza_justa_no_se_pierde_en_el_redondeo(comando: ModuleType, cri
         horas = (("10:00", "11.5"), ("11:00", "11.5"), ("12:00", "-9.5"))
         return [op(d, h, d="30", p=p) for d in dias for h, p in horas]
 
-    codigo, lineas = resolver(comando, crit, caso({"2024-07": tres(JULIO), "2024-04": tres(ABRIL)}))
+    meses = {"2024-07": tres(JULIO), "2024-04": tres(ABRIL), "2024-08": tres(AGOSTO)}
+    codigo, lineas = resolver(comando, crit, cerrado(meses))
     assert codigo == 0
     assert con_r("tal_cual", "+0.1500", "lectura gana") in lineas
     assert con_r("menos_spread", "+0.1000", "lectura gana") in lineas
@@ -2196,25 +2641,46 @@ def test_la_esperanza_justa_no_se_pierde_en_el_redondeo(comando: ModuleType, cri
 
 
 @pytest.mark.parametrize(
-    ("kw", "tal_cual", "menos_spread"),
+    ("kw", "tal_cual", "menos_spread", "limites"),
     [
-        pytest.param({"p": "-5"}, "-0.5000", "-0.6500", id="M118"),
+        # 66 de -0,5 R en un mes son 33 R: 16.500 USD con el 0,5 % y 8.250 con el 0,25 %
+        pytest.param(
+            {"p": "-5"},
+            "-0.5000",
+            "-0.6500",
+            [
+                "riesgo 0.5 %: no cabe; falla e) en tal_cual; falla e) en menos_spread",
+                "riesgo 0.25 %: no cabe; falla e) en tal_cual; falla e) en menos_spread",
+                "no cabe con ninguno: no se migra, aunque la lectura sea gana",
+            ],
+            id="M118",
+        ),
         # D = 1000: 50 / 1000 = 0,05 y 48,5 / 1000: positiva, pero el percentil 95 no llega a 0,10
-        pytest.param({"p": "50", "d": "1000"}, "+0.0500", "+0.0485", id="M120"),
+        pytest.param(
+            {"p": "50", "d": "1000"},
+            "+0.0500",
+            "+0.0485",
+            ["riesgo 0.5 %: cabe", "riesgo 0.25 %: cabe"],
+            id="M120",
+        ),
     ],
 )
 def test_no_gana_en_las_dos_formas(
-    comando: ModuleType, crit: Any, kw: Doc, tal_cual: str, menos_spread: str
+    comando: ModuleType,
+    crit: Any,
+    kw: Doc,
+    tal_cual: str,
+    menos_spread: str,
+    limites: list[str],
 ) -> None:
-    """M122 y M145: la misma en las dos, y los limites de cuenta no se comprueban."""
-    c = caso({"2024-07": repartir(JULIO, 69, **kw), "2024-04": repartir(ABRIL, 66, **kw)})
+    """M122 y M145: la misma en las dos, y los limites de cuenta se contestan igual."""
+    dias = {"2024-07": JULIO, "2024-04": ABRIL, "2024-08": AGOSTO}
+    c = cerrado({mes: repartir(suyos, 66, **kw) for mes, suyos in dias.items()})
     codigo, lineas = resolver(comando, crit, c)
     assert codigo == 0
     assert con_r("tal_cual", tal_cual, "lectura no_gana") in lineas
     assert con_r("menos_spread", menos_spread, "lectura no_gana") in lineas
-    assert seccion(lineas, "## Límites de cuenta") == [
-        "no se comprueban: las dos formas no dan gana"
-    ]
+    assert seccion(lineas, "## Límites de cuenta")[:-1] == limites
     assert seccion(lineas, "## Lectura") == ["las dos formas: no_gana", "LECTURA: no_gana"]
 
 
@@ -2223,20 +2689,20 @@ def test_no_gana_en_las_dos_formas(
     [
         # todas de P = 1: 0,1 justo, y -0,05
         pytest.param("1", "1", ("+0.1000", "gana"), ("-0.0500", "no_gana"), id="M123-gana-no_gana"),
-        # 23 dias a 0,7 y 22 a -0,3: 9,5 / 45 = 0,2111; y 0,15 menos, 0,0611
+        # 34 dias a 0,7 y 33 a -0,3: 13,9 / 67 = 0,2075; y 0,15 menos, 0,0575
         pytest.param(
             "7",
             "-3",
-            ("+0.2111", "gana"),
-            ("+0.0611", "no_concluyente"),
+            ("+0.2075", "gana"),
+            ("+0.0575", "no_concluyente"),
             id="M123-gana-no_concluyente",
         ),
-        # 23 dias a 0,55 y 22 a -0,45: 2,75 / 45 = 0,0611; y 0,15 menos, -0,0889
+        # 34 dias a 0,55 y 33 a -0,45: 3,85 / 67 = 0,0575; y 0,15 menos, -0,0925
         pytest.param(
             "5.5",
             "-4.5",
-            ("+0.0611", "no_concluyente"),
-            ("-0.0889", "no_gana"),
+            ("+0.0575", "no_concluyente"),
+            ("-0.0925", "no_gana"),
             id="M123-no_concluyente-no_gana",
         ),
     ],
@@ -2250,7 +2716,7 @@ def test_las_dos_formas_que_no_dan_lo_mismo(
     menos_spread: tuple[str, str],
 ) -> None:
     """M123 y M145: tres operaciones iguales al dia, y los dias alternan `pares` e `impares`. Los
-    percentiles, con 45 dias que se apartan 0,5 de la media, caen a unos 0,12 de ella."""
+    percentiles, con 67 dias que se apartan 0,5 de la media, caen a unos 0,1 de ella."""
 
     def alternos(dias: list[str]) -> list[Op]:
         return [
@@ -2259,15 +2725,15 @@ def test_las_dos_formas_que_no_dan_lo_mismo(
             for h in range(3)
         ]
 
-    c = caso({"2024-07": alternos(JULIO), "2024-04": alternos(ABRIL)}, caso_no_previsto_tarde="zzz")
+    meses = {"2024-07": alternos(JULIO), "2024-04": alternos(ABRIL), "2024-08": alternos(AGOSTO)}
+    c = cerrado(meses, caso_no_previsto_tarde="zzz")
     codigo, lineas = resolver(comando, crit, c)
     assert codigo == 0
     for forma, (esperanza, lectura) in (("tal_cual", tal_cual), ("menos_spread", menos_spread)):
         suya = linea(lineas, f"{forma}: esperanza")
         assert suya.startswith(f"{forma}: esperanza {esperanza};")
         assert suya.endswith(f"; lectura {lectura}")
-    assert "no se comprueban: las dos formas no dan gana" in lineas
-    # la rebaja que no es de la cuenta se ve si ALGUNA forma da gana (D5)
+    # la rebaja se ve si ALGUNA forma da gana (D5)
     con_gana = "gana" in (tal_cual[1], menos_spread[1])
     una = "rebaja: hubo un caso no previsto decidido con cifras de R ya leídas"
     assert seccion(lineas, "## Lectura") == [
@@ -2277,28 +2743,30 @@ def test_las_dos_formas_que_no_dan_lo_mismo(
     ]
 
 
-TRADER = "rebaja: más de un mes cayó por algo que depende del trader: 2024-07, 2024-04"
-
-
 @pytest.mark.parametrize(
-    ("julio", "abril", "esperadas"),
+    "falta",
     [
-        pytest.param(no_valida(CAUSAS[3]), no_valida(CAUSAS[5]), [TRADER], id="M125"),
-        pytest.param(no_valida("otra", CAUSAS[4]), no_valida(CAUSAS[1]), [TRADER], id="M30"),
-        pytest.param(no_valida(CAUSAS[3]), no_valida("otra"), [], id="M126-M29"),
-        pytest.param(no_valida(CAUSAS[3]), saltado(), [], id="M126-saltado"),
-        pytest.param(no_valida("otra"), no_valida("otra"), [], id="M29-dos-otra"),
+        *(pytest.param(no_valida(causa), id=f"causa-{n}") for n, causa in enumerate(CAUSAS, 1)),
+        pytest.param(no_valida("otra"), id="M29-otra"),
+        pytest.param(no_valida("otra", *CAUSAS), id="M30-todas"),
+        pytest.param(saltado(), id="M126-saltado"),
     ],
 )
-def test_los_meses_caidos_por_el_trader(
-    comando: ModuleType, crit: Any, julio: Doc, abril: Doc, esperadas: list[str]
+def test_un_mes_que_falta_no_rebaja_y_dos_si_quitan_el_gana(
+    comando: ModuleType, crit: Any, falta: Doc
 ) -> None:
-    codigo, rotuladas = resolver(comando, crit, con_dos_que_no_valen(julio, abril))
-    lineas = sin_rotulo(rotuladas)
-    assert codigo == 0 and "las dos formas: gana" in lineas
-    assert rebajas(lineas) == esperadas
-    final = "no_concluyente" if esperadas else "gana, PROVISIONAL"
-    assert linea(lineas, "LECTURA: ") == f"LECTURA: {final}"
+    """Da igual por que falte: con tres que ganan, gana; con dos ya no puede, y no es una rebaja."""
+    c = base()
+    codigo, lineas = resolver(comando, crit, cerrado({**c.filas, "2024-01": falta}))
+    assert codigo == 0
+    assert seccion(lineas, "## Lectura") == ["las dos formas: gana", "LECTURA: gana, PROVISIONAL"]
+    codigo, lineas = resolver(comando, crit, cerrado({**c.filas, "2024-08": falta}))
+    assert codigo == 0
+    assert seccion(lineas, "## Lectura") == [
+        NO_PUEDE,
+        "las dos formas: no_concluyente",
+        "LECTURA: no_concluyente",
+    ]
 
 
 @pytest.mark.parametrize(
@@ -2338,7 +2806,7 @@ def test_los_meses_caidos_por_el_trader(
 def test_lo_que_llega_tarde_se_dice_y_a_veces_rebaja(
     comando: ModuleType, crit: Any, ruta: str, valor: Any, esperada: str, aviso: str
 ) -> None:
-    """Con los costes sin leer, un gana rebajado no es PROVISIONAL."""
+    """Sin via para leer los costes, un gana rebajado no es PROVISIONAL."""
     c = base()
     pon(ruta, valor)(c.doc)
     codigo, lineas = resolver(comando, crit, c)
@@ -2376,7 +2844,12 @@ def test_con_no_gana_no_hay_rebajas_pero_si_avisos(comando: ModuleType, crit: An
         "hubo un caso no previsto decidido con cifras de R ya leídas; cuál, en la declaración, "
         "caso_no_previsto_tarde",
     ]
-    assert seccion(lineas, "## Lectura") == ["las dos formas: no_gana", "LECTURA: no_gana"]
+    assert rebajas(lineas) == []
+    assert seccion(lineas, "## Lectura") == [
+        NO_PUEDE,
+        "las dos formas: no_gana",
+        "LECTURA: no_gana",
+    ]
     assert "zzz" not in "\n".join(lineas) and "20123" not in "\n".join(lineas)
 
 
@@ -2409,37 +2882,40 @@ def test_enero_lleva_su_rotulo_en_toda_linea(comando: ModuleType, crit: Any) -> 
 @pytest.mark.parametrize(
     ("meses", "seccion_de_costes", "tal_cual", "menos_spread", "final"),
     [
-        pytest.param(  # (69 x 0,45 + 66 x 0,5) / 135 = 64,05 / 135; el otro, 0,15 menos
-            {"2024-07": "2.0", "2024-04": "1.5"},
+        pytest.param(  # (69 x 0,45 + 132 x 0,5) / 201 = 97,05 / 201; el otro, 0,15 menos
+            {"2024-07": "2.0", "2024-04": "1.5", "2024-08": "1.4"},
             [
                 "2024-07: spread mediano 2.0000; se resta además 0.5000",
                 "2024-04: spread mediano 1.5000; se resta además 0.0000",
+                "2024-08: spread mediano 1.4000; se resta además 0.0000",
             ],
-            "+0.4744",
-            "+0.3244",
+            "+0.4828",
+            "+0.3328",
             "gana",
             id="M136-M143",
         ),
-        pytest.param(
-            {"2024-07": "1.2", "2024-04": "0"},
+        pytest.param(  # enero, que no se mide, no tiene linea ni pesa en los demas
+            {"2024-07": "1.2", "2024-04": "0", "2024-08": "1.5", "2024-01": "9"},
             [
                 "2024-07: spread mediano 1.2000; se resta además 0.0000",
                 "2024-04: spread mediano 0.0000; se resta además 0.0000",
+                "2024-08: spread mediano 1.5000; se resta además 0.0000",
             ],
             "+0.5000",
             "+0.3500",
             "gana",
             id="M137",
         ),
-        pytest.param(  # julio (5 - 0,4) / 10 = 0,46 y abril 0,44: 60,78 / 135
-            {"2024-07": "1.9", "2024-04": "no cubre", "2026-10": "2.1"},
+        pytest.param(  # julio (5 - 0,4) / 10 = 0,46, abril 0,44 y agosto 0,5: 93,78 / 201
+            {"2024-07": "1.9", "2024-04": "no cubre", "2024-08": "1", "2026-10": "2.1"},
             [
                 "2024-07: spread mediano 1.9000; se resta además 0.4000",
                 "2024-04: spread mediano 2.1000, el mayor de los que hay, porque el historial no "
                 "lo cubre; se resta además 0.6000",
+                "2024-08: spread mediano 1.0000; se resta además 0.0000",
             ],
-            "+0.4502",
-            "+0.3002",
+            "+0.4666",
+            "+0.3166",
             "gana",
             id="M138-M139",
         ),
@@ -2448,7 +2924,7 @@ def test_enero_lleva_su_rotulo_en_toda_linea(comando: ModuleType, crit: Any) -> 
             [
                 f"{mes}: spread mediano 2.0000, el mayor de los que hay, porque el historial no "
                 "lo cubre; se resta además 0.5000"
-                for mes in ("2024-07", "2024-04")
+                for mes in LISTA[:3]
             ],
             "+0.4500",
             "+0.3000",
@@ -2463,12 +2939,9 @@ def test_enero_lleva_su_rotulo_en_toda_linea(comando: ModuleType, crit: Any) -> 
             "gana, PROVISIONAL",
             id="M141",
         ),
-        pytest.param(  # 5,5 mas: (5 - 5,5) / 10 = -0,05 y -0,2; las 135 siguen casando
-            {"2024-07": "7", "2024-04": "7.0"},
-            [
-                "2024-07: spread mediano 7.0000; se resta además 5.5000",
-                "2024-04: spread mediano 7.0000; se resta además 5.5000",
-            ],
+        pytest.param(  # 5,5 mas: (5 - 5,5) / 10 = -0,05 y -0,2; las 201 siguen casando
+            {"2024-07": "7", "2024-04": "7.0", "2024-08": "7.00"},
+            [f"{mes}: spread mediano 7.0000; se resta además 5.5000" for mes in LISTA[:3]],
             "-0.0500",
             "-0.2000",
             "no_gana",
@@ -2492,8 +2965,45 @@ def test_los_costes_reales(
     assert linea(lineas, "menos_spread: esperanza").startswith(
         f"menos_spread: esperanza {menos_spread};"
     )
-    assert linea(lineas, "control ").endswith("casan 135; no casan 0; sin signo 0")
+    assert linea(lineas, "control, ").endswith("casan 201; no casan 0; sin signo 0")
     assert linea(lineas, "LECTURA: ") == f"LECTURA: {final}"
+
+
+SIN_DINERO = "rebaja: la suma de los resultados en USD, menos el spread, no es mayor que 0"
+
+
+@pytest.mark.parametrize("punto", ["1", "10"])
+@pytest.mark.parametrize(
+    ("usd", "rebaja"), [pytest.param("286", True, id="0-menos"), pytest.param("287", False)]
+)
+def test_el_spread_se_quita_del_dinero_en_puntos(
+    comando: ModuleType, crit: Any, punto: str, usd: str, rebaja: bool
+) -> None:
+    """Cada dia ganan dos, +20 puntos, y pierde una, -10. Con 1,5 puntos de spread, la que gana deja
+    0,925 de su dinero (1 - 1,5 / 20) y la que pierde 460,1 quita 1,15 veces eso, 529,115. Dos de
+    286 dejan 529,1, que no llega; dos de 287, 530,95. Da igual la escala del precio."""
+    veces = Decimal(punto)
+    horas = (("10:00", "20", usd), ("11:00", "20", usd), ("12:00", "-10", "-460.1"))
+    c = base()
+    for mes in c.filas:
+        c.filas[mes] = numerar(
+            [
+                op(
+                    dia,
+                    hora,
+                    d=str(10 * veces),
+                    p=str(Decimal(p) * veces),
+                    entrada=str(20000 * veces),
+                    usd=dinero,
+                )
+                for dia in mercado(mes)
+                for hora, p, dinero in horas
+            ]
+        )
+        c.doc["meses"][mes]["precio_por_punto"] = punto
+    codigo, lineas = resolver(comando, crit, c)
+    assert codigo == 0 and "las dos formas: gana" in lineas
+    assert rebajas(lineas) == ([SIN_DINERO] if rebaja else [])
 
 
 # =========================================================================== 9. la cuenta
@@ -2525,12 +3035,12 @@ def que_gana(mes: str, patron: Patron | None = None, por_dia: int = 3) -> list[O
     return salida
 
 
-D_EN_LAS_DOS = ["rebaja: falla d) en tal_cual", "rebaja: falla d) en menos_spread"]
-X, Y = "2024-07-10", "2024-07-11"  # miercoles y jueves
+D_EN_LAS_DOS = ["falla d) en tal_cual", "falla d) en menos_spread"]
 
-# Cada dia normal suma 4,5 R, asi que sin los limites los dos meses ganan en las dos formas. Las
-# cuentas van en R contra el corte del dia: tal cual, -1 R y un stop que cuesta 1; menos el spread,
-# con D = 10, -1,15 R y un stop de 1,15. Cinco seguidas son 5 y 5,75: ninguna llega a 6.
+# Cada dia normal suma 4,5 R, asi que los tres meses juntos ganan en las dos formas. Las cuentas,
+# con el riesgo del 0,5 %, van en R contra el corte del dia: tal cual, -1 R y un stop que cuesta 1;
+# menos el spread, con D = 10, -1,15 R y un stop de 1,15. Cinco seguidas son 5 y 5,75: ninguna
+# llega a 6.
 PATRONES: dict[str, tuple[Patron, list[str]]] = {
     # con D = 7,5 el spread son 0,2 R: 5 x 1,2 = 6 justos; tal cual, 5
     "M147": ({X: racha(X, 5, d="7.5")}, D_EN_LAS_DOS[1:]),
@@ -2542,10 +3052,10 @@ PATRONES: dict[str, tuple[Patron, list[str]]] = {
     "M151-d-y-e": (
         {JULIO[0]: racha(JULIO[0], 13)},
         [
-            "rebaja: falla d) en tal_cual",
-            "rebaja: falla e) en tal_cual",
-            "rebaja: falla d) en menos_spread",
-            "rebaja: falla e) en menos_spread",
+            "falla d) en tal_cual",
+            "falla e) en tal_cual",
+            "falla d) en menos_spread",
+            "falla e) en menos_spread",
         ],
     ),
     # seis abiertas a la vez, que ganan las seis: al cerrar la primera, 6 stops
@@ -2635,29 +3145,49 @@ PATRONES: dict[str, tuple[Patron, list[str]]] = {
 }
 
 
-def comprobar_cuenta(lineas: list[str], esperadas: list[str]) -> None:
-    """Las dos formas ganan, asi que sin los limites la lectura seria gana; con las rebajas de la
-    cuenta, y solo con ellas, pasa a no_concluyente."""
-    assert "las dos formas: gana" in lineas
-    assert rebajas(lineas) == esperadas
-    final = "no_concluyente" if esperadas else "gana, PROVISIONAL"
-    assert linea(lineas, "LECTURA: ") == f"LECTURA: {final}"
-    for forma in ("tal_cual", "menos_spread"):
-        d, e = (
-            "falla" if f"rebaja: falla {letra}) en {forma}" in esperadas else "no falla"
-            for letra in "de"
-        )
-        assert f"{forma}: d) {d}; e) {e}" in lineas
+NO_CABE_NINGUNO = "no cabe con ninguno: no se migra, aunque la lectura sea gana"
+SOLO_EL_MENOR = "solo cabe con el menor: el riesgo no baja por esta cifra; lo decide un ADR propio"
+
+
+def cabe(fallan: Sequence[str]) -> str:
+    return "; ".join(["no cabe", *fallan]) if fallan else "cabe"
+
+
+def comprobar_cuenta(
+    lineas: list[str], esperadas: list[str], con_el_menor: Sequence[str] = ()
+) -> None:
+    """Los limites se contestan aparte: con el 0,5 % fallan `esperadas`, con el 0,25 %, la mitad de
+    dinero, casi nunca nada; y la lectura es el mismo gana, sin ninguna rebaja."""
+    cola = [NO_CABE_NINGUNO] if con_el_menor else [SOLO_EL_MENOR] if esperadas else []
+    assert seccion(lineas, "## Límites de cuenta")[:-1] == [
+        f"riesgo 0.5 %: {cabe(esperadas)}",
+        f"riesgo 0.25 %: {cabe(con_el_menor)}",
+        *cola,
+    ]
+    assert seccion(lineas, "## Lectura") == ["las dos formas: gana", "LECTURA: gana, PROVISIONAL"]
+
+
+def con_patron(patron: Patron) -> Caso:
+    """El patron va en julio; abril y agosto ganan enteros."""
+    return cerrado(
+        {
+            "2024-07": que_gana("2024-07", patron),
+            "2024-04": que_gana("2024-04"),
+            "2024-08": que_gana("2024-08"),
+        }
+    )
+
+
+# trece de 250 USD son 3.250 en un dia, y 3.737,5 menos el spread
+CON_EL_MENOR = {"M151-d-y-e": D_EN_LAS_DOS}
 
 
 @pytest.mark.parametrize("nombre", PATRONES)
 def test_los_limites_de_cuenta(comando: ModuleType, crit: Any, nombre: str) -> None:
-    """El patron va en julio; abril gana entero."""
     patron, esperadas = PATRONES[nombre]
-    c = caso({"2024-07": que_gana("2024-07", patron), "2024-04": que_gana("2024-04")})
-    codigo, lineas = resolver(comando, crit, c)
+    codigo, lineas = resolver(comando, crit, con_patron(patron))
     assert codigo == 0
-    comprobar_cuenta(lineas, esperadas)
+    comprobar_cuenta(lineas, esperadas, CON_EL_MENOR.get(nombre, ()))
     fuera = 2 if nombre == "M172" else 0
     assert linea(lineas, "operaciones que no entran").endswith(f": {fuera}")
 
@@ -2668,10 +3198,10 @@ def test_los_limites_de_cuenta_de_punta_a_punta(
 ) -> None:
     """Lo mismo, por `medir` y con sus libros."""
     patron, esperadas = PATRONES[nombre]
-    c = caso({"2024-07": que_gana("2024-07", patron), "2024-04": que_gana("2024-04")})
-    codigo, lineas = lanzar(comando, repo, c)
+    codigo, lineas = lanzar(comando, repo, con_patron(patron))
     assert codigo == 0
-    comprobar_cuenta(lineas, esperadas)
+    del lineas[-LINEAS_DE_SELLO:]
+    comprobar_cuenta(lineas, esperadas, CON_EL_MENOR.get(nombre, ()))
 
 
 ABRE_EL_31 = "2024-07-31"
@@ -2688,6 +3218,7 @@ CIERRA_EL_1 = "2024-08-01"
                     "2024-04",
                     {"2024-04-10": [mov("2024-04-10", f"10:0{i}", "11:00", "1") for i in range(6)]},
                 ),
+                "2024-08": que_gana("2024-08"),
             },
             D_EN_LAS_DOS,
             id="M151-abril",
@@ -2699,14 +3230,16 @@ CIERRA_EL_1 = "2024-08-01"
             {
                 "2024-07": [o for dia in JULIO[:3] for o in racha(dia, 4, d="15")],
                 "2024-04": que_gana("2024-04", por_dia=5),
+                "2024-08": que_gana("2024-08", por_dia=5),
             },
-            ["rebaja: falla e) en menos_spread"],
+            ["falla e) en menos_spread"],
             id="M150",
         ),
         pytest.param(  # -8 R al empezar cada mes: 96.000 en cada cuenta; en una sola, 92.000
             {
                 "2024-07": que_gana("2024-07", {d: racha(d, 4) for d in JULIO[:2]}, por_dia=5),
                 "2024-04": [*racha(ABRIL[0], 4), *racha(ABRIL[1], 4)],
+                "2024-08": que_gana("2024-08", por_dia=5),
             },
             [],
             id="M146",
@@ -2722,7 +3255,7 @@ CIERRA_EL_1 = "2024-08-01"
                         ]
                     },
                 ),
-                "2024-04": saltado(),
+                "2024-04": que_gana("2024-04"),
                 "2024-08": que_gana("2024-08", {CIERRA_EL_1: racha(CIERRA_EL_1, 5)}),
             },
             [],
@@ -2739,7 +3272,7 @@ CIERRA_EL_1 = "2024-08-01"
                         ]
                     },
                 ),
-                "2024-04": saltado(),
+                "2024-04": que_gana("2024-04"),
                 "2024-08": que_gana("2024-08"),
             },
             D_EN_LAS_DOS,
@@ -2750,7 +3283,7 @@ CIERRA_EL_1 = "2024-08-01"
 def test_una_cuenta_por_mes(
     comando: ModuleType, crit: Any, meses: dict[str, Any], esperadas: list[str]
 ) -> None:
-    codigo, lineas = resolver(comando, crit, caso(meses))
+    codigo, lineas = resolver(comando, crit, cerrado(meses))
     assert codigo == 0
     comprobar_cuenta(lineas, esperadas)
 
@@ -2762,32 +3295,32 @@ def test_el_dia_de_la_cuenta_es_el_de_la_firma(
     cierra a las 00:30 de Praga es del dia 10, y el 11 se queda en cinco."""
     otro = Repo(tmp_path / "repo")
     otro.cambiar(PERFIL, 'valor: "Europe/Prague"', 'valor: "America/New_York"')
-    patron, _ = PATRONES["M167"]
-    c = caso({"2024-07": que_gana("2024-07", patron), "2024-04": que_gana("2024-04")})
+    c = con_patron(PATRONES["M167"][0])
     comprobar_cuenta(resolver(comando, crit, c)[1], D_EN_LAS_DOS)
     nueva_york = comando.cargar_el_criterio(otro.raiz)
     comprobar_cuenta(resolver(comando, nueva_york, c)[1], [])
 
 
-def test_todas_las_rebajas_a_la_vez(comando: ModuleType, crit: Any) -> None:
-    """M128: todas a la vista, y la lectura es una."""
+def test_un_limite_que_falla_no_esta_entre_las_rebajas(comando: ModuleType, crit: Any) -> None:
+    """M128: las rebajas, todas a la vista y la lectura es una; el dia malo, solo en los limites, y
+    el mes caido, solo en su linea."""
     patron = {AGOSTO[7]: racha(AGOSTO[7], 5, d="7.5")}  # el de M147
     c = caso(
         {
             "2024-07": no_valida("otra", CAUSAS[4]),
-            "2024-04": no_valida(CAUSAS[1]),
+            "2024-04": que_gana("2024-04"),
             "2024-08": que_gana("2024-08", patron),
             "2024-01": que_gana("2024-01"),
         },
         caso_no_previsto_tarde="zzz",
     )
     c.doc["meses"]["2024-01"]["declaracion_del_trader"] = del_trader(visto=True, tarde=True)
-    codigo, lineas = resolver(comando, crit, c)
+    codigo, rotuladas = resolver(comando, crit, c)
+    lineas = sin_rotulo(rotuladas)
     assert codigo == 0
-    assert seccion(sin_rotulo(lineas), "## Lectura") == [
+    assert "riesgo 0.5 %: no cabe; falla d) en menos_spread" in lineas
+    assert seccion(lineas, "## Lectura") == [
         "las dos formas: gana",
-        "rebaja: falla d) en menos_spread",
-        TRADER,
         "rebaja: incluye un mes que el trader reconoció tarde haber visto: 2024-01",
         "rebaja: hubo un caso no previsto decidido con cifras de R ya leídas",
         "LECTURA: no_concluyente",
@@ -3021,13 +3554,14 @@ def con_20001() -> Caso:
 
 def con_dos_d() -> Caso:
     """Julio con D = 10 (69) y abril con D = 20 (66), P = 5 en todas."""
-    return caso({"2024-07": repartir(JULIO, 69), "2024-04": repartir(ABRIL, 66, d="20")})
+    return cerrado({"2024-07": repartir(JULIO, 69), "2024-04": repartir(ABRIL, 66, d="20")})
 
 
 def con_horario(julio: Doc, abril: Doc) -> Caso:
+    """Agosto, con el de julio."""
     c = base()
-    c.doc["meses"]["2024-07"]["horario"] = julio
-    c.doc["meses"]["2024-04"]["horario"] = abril
+    for mes, suyo in zip(LISTA, (julio, abril, julio), strict=False):
+        c.doc["meses"][mes]["horario"] = suyo
     return c
 
 
@@ -3042,7 +3576,8 @@ def con_control() -> Caso:
         op("2024-07-05", "17:00", usd="0"),
         op("2024-07-05", "18:00", p="0", usd="7"),
     ]
-    return caso({"2024-07": [*repartir(JULIO, 69), *raras], "2024-04": repartir(ABRIL, 66)})
+    c = base()
+    return cerrado(c.filas | {"2024-07": [*repartir(JULIO, 69), *raras]})
 
 
 DESLIZAMIENTO = "deslizamiento por operación hasta la esperanza mínima, en puntos del índice:"
@@ -3071,7 +3606,7 @@ DESLIZAMIENTO = "deslizamiento por operación hasta la esperanza mínima, en pun
         ),
         pytest.param(
             lambda: base(apalancamiento="1:9.5"),
-            ["no cabrían por margen con apalancamiento 1:9.5: 135"],
+            ["no cabrían por margen con apalancamiento 1:9.5: 201"],
             id="M177-todas",
         ),
         pytest.param(
@@ -3082,26 +3617,26 @@ DESLIZAMIENTO = "deslizamiento por operación hasta la esperanza mínima, en pun
         # las de las 10:00 entran y las de las 12:00 no; manda julio, aunque abril diga otro
         pytest.param(
             lambda: con_horario(horario("10:00", "12:00"), horario("00:00", "24:00")),
-            ["fuera del horario declarado de 2024-07: 45", "declaran otro horario: 2024-04"],
+            ["fuera del horario declarado de 2024-07: 67", "declaran otro horario: 2024-04"],
             id="M181",
         ),
         # las 10:00 de Madrid son las 04:00 de Nueva York
         pytest.param(
             lambda: con_horario(*[horario("04:00", "06:00", "America/New_York")] * 2),
-            ["fuera del horario declarado de 2024-07: 45"],
+            ["fuera del horario declarado de 2024-07: 67"],
             id="M181-huso",
         ),
         pytest.param(
             lambda: con_horario(*[horario("12:00", "24:00")] * 2),
-            ["fuera del horario declarado de 2024-07: 90"],
+            ["fuera del horario declarado de 2024-07: 134"],
             id="M181-24:00",
         ),
         pytest.param(
             con_control,
             [
-                "N 138; meses: 2024-07, 2024-04",
-                "control (signo de P tal cual frente al del resultado en USD): "
-                "casan 135; no casan 2; sin signo 1",
+                "N 204; meses: 2024-07, 2024-04, 2024-08",
+                "control, fila a fila (signo de P tal cual frente al del resultado en USD): "
+                "casan 201; no casan 2; sin signo 1",
             ],
             id="M183",
         ),
@@ -3155,14 +3690,15 @@ def test_los_cuatro_decimales(
 
 def reconocibles(dias: Sequence[str], n: int, desde: int) -> list[Op]:
     """Operaciones distintas, con precios de cinco cifras y dos decimales, R de las que ganan entre
-    5,1 y 5,2, R de las que pierden entre -1 y -1,15 y USD de tres cifras: ningun agregado de la
-    salida (medias de unas y otras, hacia 2) puede coincidir con uno de esos valores."""
+    5 y 5,2, R de las que pierden entre -1 y -1,15 y USD de tres cifras, los de las que ganan
+    mayores: ningun agregado de la salida (medias de unas y otras, hacia 2) puede coincidir con uno
+    de esos valores."""
     salida = []
     for k in range(n):
         i = desde + k
         d = Decimal(100) + i * Decimal("0.17")
         p = Decimal(520) + i * Decimal("0.83") if i % 2 == 0 else -d - i * Decimal("0.11")
-        usd = Decimal("777.01") + i
+        usd = Decimal("777.01") + i if i % 2 == 0 else -Decimal("111.01") - i
         salida.append(
             op(
                 dias[k % len(dias)],
@@ -3170,7 +3706,7 @@ def reconocibles(dias: Sequence[str], n: int, desde: int) -> list[Op]:
                 d=str(d),
                 p=str(p),
                 entrada=str(Decimal("20100.03") + i * Decimal("7.31")),
-                usd=str(usd if p > 0 else -usd),
+                usd=str(usd),
             )
         )
     return salida
@@ -3202,25 +3738,55 @@ def test_el_buscador_de_fugas_encuentra() -> None:
     assert fugas(texto, [una]) == ["20100.03", "2024/07/05", "5.2000", "777.01"]
 
 
-@pytest.mark.parametrize("que", ["calcula", "solo-n", "no-calcula", "celda", "horas", "recuento"])
+# lo que se ensena, el codigo y cuantas lineas (None: las del ejemplo)
+QUE_SALE: dict[str, tuple[int, int | None]] = {
+    "calcula": (0, None),
+    "insuficiente": (0, 6),
+    "solo-n": (0, 5),
+    "freno": (0, 3 + LINEAS_DE_SELLO),
+    "no-calcula": (3, 1),
+    "celda": (2, 1),
+    "horas": (2, 1),
+    "recuento": (2, 1),
+    "sin-llenar": (2, 1),
+    "repetida": (2, 1),
+    "control": (2, 1),
+}
+
+
+@pytest.mark.parametrize("que", QUE_SALE)
 def test_no_sale_nada_de_una_operacion(comando: ModuleType, repo: Repo, que: str) -> None:
-    """M185, M186, M188, M189 y M191, en los tres codigos: ni precio, ni fecha, ni R, ni USD, ni
-    una fecha cualquiera; y con el calculo completo, las mismas lineas que en el ejemplo, sin que
-    ninguna mezcle un mes con una esperanza."""
+    """M185, M186, M188, M189 y M191, en los tres codigos y los dos modos: ni precio, ni fecha, ni
+    R, ni USD, ni una fecha cualquiera; y con el calculo completo, las mismas lineas que en el
+    ejemplo, sin que ninguna mezcle un mes con una esperanza."""
     julio, abril = reconocibles(JULIO, 69, 0), reconocibles(ABRIL, 66, 69)
-    c = caso({"2024-07": julio} if que == "solo-n" else {"2024-07": julio, "2024-04": abril})
-    if que == "no-calcula":
-        c = caso({"2024-07": julio, "2024-04": [*abril, abril[5]]})
+    agosto = reconocibles(AGOSTO, 66, 135)
+    c = cerrado({"2024-07": julio, "2024-04": abril, "2024-08": agosto})
+    if que == "insuficiente":
+        c = cerrado({"2024-07": julio})
+    elif que in ("solo-n", "freno"):
+        c = caso({"2024-07": julio, "2024-04": abril})
+    elif que == "no-calcula":
+        c = cerrado(c.filas | {"2024-04": [*map(sin_stop, abril[:4]), *abril[4:]]})
     crudas = {mes: [fila_de(o) for o in ops] for mes, ops in c.filas.items()}
+    ultima = crudas["2024-04"][-1] if "2024-04" in crudas else []
     if que == "celda":
-        crudas["2024-04"][-1][6] += ",5"
+        ultima[6] += ",5"
     elif que == "horas":
-        crudas["2024-04"][-1][5] = "2024/04/01 00:00:01"
+        ultima[5] = "2024/04/01 00:00:01"
     elif que == "recuento":
         crudas["2024-04"].pop()
-    codigo, lineas = lanzar(comando, repo, c, crudas=crudas)
-    codigos = {"calcula": 0, "solo-n": 0, "no-calcula": 3}
-    assert codigo == codigos.get(que, 2)
+    elif que in ("sin-llenar", "repetida"):
+        crudas["2024-04"].append([*ultima[:4], "", "", ""])
+        c.doc["meses"]["2024-04"]["filas"] += 1
+        c.doc["meses"]["2024-04"]["filas_sin_llenar"] = int(que == "repetida")
+    elif que == "control":
+        for celdas in crudas["2024-04"]:
+            celdas[6] = celdas[6][1:] if celdas[6].startswith("-") else f"-{celdas[6]}"
+    modo = "freno" if que == "freno" else "lectura"
+    codigo, lineas = lanzar(comando, repo, c, modo, crudas=crudas)
+    esperado, cuantas = QUE_SALE[que]
+    assert codigo == esperado
     if que == "calcula":
         lineas = lineas[:-LINEAS_DE_SELLO]
         assert [x.split(":")[0].split(" ")[0] for x in lineas] == [
@@ -3228,8 +3794,9 @@ def test_no_sale_nada_de_una_operacion(comando: ModuleType, repo: Repo, que: str
         ]
         assert not [x for x in lineas if "esperanza" in x and re.search(r"\d{4}-\d{2}", x)]
     else:
-        assert len(lineas) == (2 if que == "solo-n" else 1)
-    assert fugas(lineas, [*julio, *abril]) == []
+        assert len(lineas) == cuantas
+        lineas = [x for x in lineas if not x.startswith("sha256 ")]
+    assert fugas(lineas, [*julio, *abril, *agosto]) == []
     assert not re.search(r"\d{4}[-/]\d{2}[-/]\d{2}", "\n".join(lineas))
 
 
@@ -3265,8 +3832,9 @@ PROHIBIDOS = (
 
 def test_el_guion_no_lleva_ninguna_cifra_ni_texto_del_criterio() -> None:
     """D1: fuera de los docstrings, de las claves con que se leen los yaml (`x["comprobado"]`) y de
-    `ENERO` y `FRASES`, ningun decimal, ningun entero mas que los codigos, las mitades, el tanto
-    por ciento y los dos cuartiles, y ningun literal del criterio."""
+    lo que es texto fijo del yaml o suyo (`ENERO`, `FRASES`, `PALABRAS` y la linea de los costes sin
+    leer), ningun decimal, ningun entero mas que los codigos, las mitades, el tanto por ciento y
+    los dos cuartiles, y ningun literal del criterio."""
     arbol = ast.parse(COMANDO.read_text(encoding="utf-8"))
     aparte: set[int] = set()
     for nodo in ast.walk(arbol):
@@ -3278,7 +3846,8 @@ def test_el_guion_no_lleva_ninguna_cifra_ni_texto_del_criterio() -> None:
                 aparte.add(id(primero.value))
         elif isinstance(nodo, ast.Assign | ast.AnnAssign) and nodo.value is not None:
             destinos = nodo.targets if isinstance(nodo, ast.Assign) else [nodo.target]
-            if any(isinstance(d, ast.Name) and d.id in ("ENERO", "FRASES") for d in destinos):
+            fijos = ("ENERO", "FRASES", "PALABRAS")
+            if any(isinstance(d, ast.Name) and d.id in fijos for d in destinos):
                 aparte |= {id(n) for n in ast.walk(nodo.value)}
     constantes = [
         n.value for n in ast.walk(arbol) if isinstance(n, ast.Constant) and id(n) not in aparte
@@ -3286,7 +3855,8 @@ def test_el_guion_no_lleva_ninguna_cifra_ni_texto_del_criterio() -> None:
     assert not [x for x in constantes if isinstance(x, float)]
     enteros = {x for x in constantes if isinstance(x, int) and not isinstance(x, bool)}
     assert enteros <= {0, 1, 2, 3, 25, 75, 100}, enteros
-    textos = [x for x in constantes if isinstance(x, str)]
+    sin_leer = "los costes de US100.cash están sin leer"  # el texto es del yaml, con su simbolo
+    textos = [x for x in constantes if isinstance(x, str) and not x.startswith(sin_leer)]
     for prohibido in PROHIBIDOS:
         patron = re.compile(rf"\b{re.escape(prohibido)}\b")
         assert not [t for t in textos if patron.search(t)], prohibido
@@ -3294,9 +3864,8 @@ def test_el_guion_no_lleva_ninguna_cifra_ni_texto_del_criterio() -> None:
 
 # =========================================================================== 12. el oraculo
 
-SEMILLAS = 42  # una vuelta entera a PERFILES; la tanda larga se corre subiendola
 REPLICAS = 200  # en la copia del yaml; un test va con las 10.000 del criterio
-SEMILLA_DEL_SORTEO = 20261107  # la de criterio_fidelidad.yaml, para poner un percentil en su borde
+MODOS = ("lectura", "freno")
 
 CERO, SPREAD = Decimal(0), Decimal("1.5")
 APENAS = Decimal("1e-9")  # en puntos: lo justo para cruzar un umbral sin que se vea impreso
@@ -3315,7 +3884,6 @@ HORARIOS: tuple[Doc, ...] = (
 )
 
 Perfil = Callable[[random.Random], Caso]
-Relleno = Callable[[random.Random], Doc]
 Salida = tuple[int, list[str]]
 
 
@@ -3373,13 +3941,31 @@ def un_mes(azar: random.Random, mes: str, n: int, rs: Sequence[str]) -> list[Op]
 
 
 def de_fuera(azar: random.Random, mes: str, n: int) -> list[Op]:
-    """`n` filas que no se miden: sin stop inicial o con D igual a 0."""
+    """`n` filas que no se miden: sin stop inicial o con una D que no pasa del spread."""
     salida = []
     for _ in range(n):
         dia, p = azar.choice(mercado(mes)), Decimal(azar.choice((5, -400)))
-        salida.append(
-            una(azar, dia, "0", p) if azar.random() < 0.5 else sin_stop(una(azar, dia, "10", p))
-        )
+        corta = una(azar, dia, azar.choice(("0", "1", "1.5")), p)
+        salida.append(corta if azar.random() < 0.5 else sin_stop(una(azar, dia, "10", p)))
+    return salida
+
+
+def partir(azar: random.Random, ops: Sequence[Op], parte: float) -> list[Op]:
+    """Esa parte de las apuestas, en dos o tres filas sueltas: la misma entrada, en el mismo
+    instante y con el mismo stop. Una de las filas lleva la peor salida y otra, que puede ser la
+    misma, la ultima hora: juntas dan lo que daba la entera. El dinero se reparte."""
+    salida = []
+    for o in ops:
+        n = azar.choice((2, 2, 3)) if azar.random() < parte else 1
+        peor, ultima = azar.randrange(n), azar.randrange(n)
+        for k in range(n):
+            trozo = o.copy()
+            trozo["usd"] = o["usd"] / n
+            if k != peor:
+                trozo["salida"] += o["direccion"] * Decimal(azar.choice(("0", "0.5", "4", "30")))
+            if k != ultima:
+                trozo["fin"] -= (o["fin"] - o["inicio"]) * azar.choice((0, 0.5, 1))
+            salida.append(trozo)
     return salida
 
 
@@ -3417,63 +4003,70 @@ def las_que_cruzan(azar: random.Random, mes: str) -> list[Op]:
 # --------------------------------------------------------------------------- la declaracion
 
 
-def inocente(azar: random.Random) -> Doc:
-    """Un mes que no entro, y que no cuenta para «mas de uno»."""
-    dias: int | str = azar.choice((0, 7, "sin comprobar"))
-    return azar.choice((saltado(), no_valida("otra", dias=dias)))
-
-
 def caido(azar: random.Random) -> Doc:
-    """Un mes caido por algo que depende del trader: una causa o dos, y a veces tambien «otra»."""
-    causas = azar.sample(CAUSAS, azar.randint(1, 2))
-    if azar.random() < 0.5:
+    """Un mes que no vale, con «otra», con una causa o dos de la lista, o con todo."""
+    causas = azar.sample(CAUSAS, azar.randint(0, 2))
+    if not causas or azar.random() < 0.5:
         causas.append("otra")
     dias: int | str = azar.choice((0, 12, "sin comprobar"))
     return no_valida(*causas, dias=dias)
 
 
-def cualquiera(azar: random.Random) -> Doc:
-    return azar.choice((inocente, caido))(azar)
+def relleno(azar: random.Random) -> Doc:
+    """Un mes que falta."""
+    return caido(azar) if azar.random() < 0.5 else saltado()
 
 
-def dos_meses(azar: random.Random) -> tuple[str, str]:
-    """Los dos comprobados, en el orden de la lista; una de cada tres veces, los dos primeros."""
-    julio, abril, agosto, enero = LISTA
-    return azar.choice(
-        (
-            (julio, abril),
-            (julio, abril),
-            (julio, agosto),
-            (abril, agosto),
-            (abril, enero),
-            (agosto, enero),
-        )
-    )
+def tres_meses(azar: random.Random) -> tuple[str, ...]:
+    """Los tres comprobados, en el orden de la lista; la mitad de las veces, los tres primeros."""
+    fuera = azar.choice((LISTA[3], LISTA[3], LISTA[3], *LISTA[:3]))
+    return tuple(mes for mes in LISTA if mes != fuera)
 
 
 def armar(
     azar: random.Random,
     comprobados: Mapping[str, Sequence[Op]],
-    relleno: Relleno = inocente,
     *,
-    abierta: bool | None = None,
+    abierta: bool = False,
+    parte: float = 0.05,
 ) -> Caso:
-    """El caso: los comprobados, con sus filas barajadas; los que se saltan entre medias, con
-    `relleno`; y detras, si los comprobados no bastan, los que toquen: `abierta` deja alguno de la
-    lista sin declarar."""
+    """El caso: los comprobados, con sus filas barajadas y esa `parte` de las apuestas en varias, y
+    los demas, que faltan. `abierta` deja sin declarar alguno de detras del ultimo comprobado, y
+    entonces enero puede estar ya saltado."""
     primero = max((LISTA.index(m) + 1 for m in comprobados), default=0)
-    ns = [sum(o["stop"] not in (None, o["entrada"]) for o in ops) for ops in comprobados.values()]
-    if sum(ns) >= 100 and sum(n > 0 for n in ns) >= 2:
-        hasta = primero
-    elif abierta is False:
-        hasta = len(LISTA)
-    else:
-        hasta = azar.randint(primero, len(LISTA) - (1 if abierta else 0))
+    hasta = azar.randint(primero, len(LISTA) - 1) if abierta else len(LISTA)
     meses: dict[str, Sequence[Op] | Doc] = {}
     for mes in LISTA[:hasta]:
-        ops = comprobados.get(mes)
-        meses[mes] = relleno(azar) if ops is None else azar.sample(ops, len(ops))
+        if mes in comprobados:
+            sueltas = partir(azar, comprobados[mes], parte)
+            meses[mes] = azar.sample(sueltas, len(sueltas))
+        else:
+            meses[mes] = relleno(azar)
+    if hasta < len(LISTA) - 1 and azar.random() < 0.3:
+        meses[LISTA[-1]] = saltado()
     return caso(meses)
+
+
+def de_estado(azar: random.Random, estado: str, rs: Sequence[str] = GANAN, **kw: Any) -> Caso:
+    """Un caso por su estado, una letra por mes de la lista: V, comprobado con 52 a 60 medidas y
+    como mucho el 5 % de fuera; 0, comprobado sin ninguna fila; X, no valida; S, saltado; y U, sin
+    declarar."""
+    filas: dict[str, list[Op]] = {}
+    for mes, letra in zip(LISTA, estado, strict=True):
+        if letra == "V":
+            n = azar.randint(52, 60)
+            filas[mes] = [*un_mes(azar, mes, n, rs), *de_fuera(azar, mes, azar.randint(0, n // 19))]
+        elif letra == "0":
+            filas[mes] = []
+    c = armar(azar, filas, **kw)
+    otros = {"X": caido(azar), "S": saltado()}
+    bloques = c.doc["meses"]
+    c.doc["meses"] = {
+        mes: bloques[mes] if letra in "V0" else copy.deepcopy(otros[letra])
+        for mes, letra in zip(LISTA, estado, strict=True)
+        if letra != "U"
+    }
+    return c
 
 
 def poner_fechas(azar: random.Random, c: Caso, mes: str) -> None:
@@ -3489,10 +4082,13 @@ def poner_fechas(azar: random.Random, c: Caso, mes: str) -> None:
     bloque["grabado"] = {"primero": primero, "ultimo": azar.choice(finales)}
 
 
-def vestir(azar: random.Random, c: Caso, *, dias: bool = True, rebajan: bool = False) -> Caso:
-    """Todo lo que varia sin decidir la lectura: la escala del precio de cada mes, algun USD que no
-    casa, los avisos, el horario, el apalancamiento y, con `dias`, el rango grabado y los dias sin
-    velas. Con `rebajan`, ademas, lo que rebaja un gana."""
+def vestir(
+    azar: random.Random, c: Caso, *, dias: bool = True, rebajan: bool = False, usd: bool = True
+) -> Caso:
+    """Todo lo que varia sin decidir la lectura: la escala del precio de cada mes, las cuentas de
+    las filas que quedan fuera, los avisos, el horario, el apalancamiento, si el freno ya se miro,
+    con `usd`, algun USD que no casa, y con `dias`, el rango grabado y los dias sin velas. Con
+    `rebajan`, ademas, lo que rebaja un gana."""
     comun = azar.choice(HORARIOS)
     for mes, ops in c.filas.items():
         bloque = c.doc["meses"][mes]
@@ -3503,16 +4099,20 @@ def vestir(azar: random.Random, c: Caso, *, dias: bool = True, rebajan: bool = F
             o["entrada"] *= punto
             o["salida"] *= punto
             o["stop"] = None if o["stop"] is None else o["stop"] * punto
-            if azar.random() < 0.05:
+            if usd and azar.random() < 0.05:
                 o["usd"] = Decimal(azar.choice(("0", "-3.5", "41.2")))
+        if azar.random() < 0.3:
+            sin_llenarse, de_otro_mes = azar.randint(0, 4), azar.randint(0, 3)
+            bloque["filas_sin_llenar"] = sin_llenarse
+            bloque["filas_sin_llenar_repetidas"] = azar.randint(0, sin_llenarse)
+            bloque["filas_de_otro_mes"] = de_otro_mes
+            bloque["filas"] += sin_llenarse + de_otro_mes
         trader = [del_trader(), del_trader(tarde=True)]
         if rebajan:
             trader.append(del_trader(visto=True, tarde=True))
         bloque["declaracion_del_trader"] = azar.choice(trader)
         suyo = azar.choice(HORARIOS) if azar.random() < 0.4 else comun
         bloque["horario"] = copy.deepcopy(suyo)
-        if azar.random() < 0.3:
-            bloque["filas_identicas"] = {"cita": CITA_IDENTICAS, "fuente": FUENTE}
         if dias:
             poner_fechas(azar, c, mes)
     c.doc["operativa"]["tarde"] = azar.random() < 0.3
@@ -3521,45 +4121,49 @@ def vestir(azar: random.Random, c: Caso, *, dias: bool = True, rebajan: bool = F
     )
     if rebajan and azar.random() < 0.3:
         c.doc["caso_no_previsto_tarde"] = "zzz un caso inventado"
+    if len(c.filas) >= 2 and len(c.doc["meses"]) == len(LISTA) and azar.random() < 0.2:
+        c.doc["freno"] = del_freno("sigue")
     return c
 
 
 def con_costes(azar: random.Random, c: Caso, modo: str) -> Caso:
-    """Los costes, leidos: `cubiertos`, todos; `a medias`, todos menos el primero, y otro mes que
-    no se mide; `otro mes`, solo ese; `ninguno`. Con otro modo, se quedan sin leer."""
+    """Los costes: `sin leer`; `sin via`, como estan; `cubiertos`, todos los que se miden; `a
+    medias`, todos menos el primero, y otro mes que no se mide; `otro mes`, solo ese; `ninguno`; y
+    `comision`, como cubiertos y con una comision distinta de 0."""
     if modo == "sin leer":
+        c.doc["costes_reales"] = "sin leer"
+    if modo in ("sin leer", "sin via"):
         return c
     meses = dict.fromkeys(c.filas, "no cubre")
-    if modo in ("cubiertos", "a medias"):
+    if modo in ("cubiertos", "comision", "a medias"):
         for mes in list(meses)[1 if modo == "a medias" else 0 :]:
             meses[mes] = azar.choice(MEDIANAS)
     meses["2026-10"] = azar.choice(MEDIANAS) if modo in ("a medias", "otro mes") else "no cubre"
-    c.doc["costes_reales"] = costes(meses)
+    c.doc["costes_reales"] = costes(meses, "0.02" if modo == "comision" else "0")
     return c
 
 
 def con_los_costes_que_salgan(azar: random.Random, c: Caso) -> Caso:
-    modos = ("sin leer", "cubiertos", "a medias", "otro mes", "ninguno")
+    modos = ("sin via", "cubiertos", "a medias", "otro mes", "ninguno")
     return con_costes(azar, c, azar.choice(modos))
 
 
 # --------------------------------------------------------------------------- los perfiles
 
 
-def dos_de(azar: random.Random, rs: Sequence[str], relleno: Relleno = inocente) -> Caso:
-    """Dos meses de 52 a 60 medidas, tres al dia como mucho, y como mucho el 5 % de fuera."""
-    filas = {}
-    for mes in dos_meses(azar):
-        n = azar.randint(52, 60)
-        filas[mes] = [*un_mes(azar, mes, n, rs), *de_fuera(azar, mes, azar.randint(0, n // 19))]
-    return armar(azar, filas, relleno)
+CON_TRES = ("VVVS", "VVVX", "VVSV", "VXVV", "SVVV", "VVVV")
+
+
+def tres_de(azar: random.Random, rs: Sequence[str] = GANAN, **kw: Any) -> Caso:
+    """Tres meses comprobados, o los cuatro."""
+    return de_estado(azar, azar.choice(CON_TRES), rs, **kw)
 
 
 def a_dos_aguas(azar: random.Random, media: str, salto: str, ds: Sequence[str]) -> Caso:
     """Tres al dia; los dias alternan `media` mas y menos `salto`, y la esperanza tal cual se queda
-    en `media`. Con 45 dias, los percentiles se apartan de ella 1,6 x `salto` / 6,7."""
+    en `media`. Con 67 dias, los percentiles se apartan de ella 1,6 x `salto` / 8,2."""
     filas = {}
-    for mes in dos_meses(azar):
+    for mes in tres_meses(azar):
         dias = mercado(mes)
         rs = [
             Decimal(media)
@@ -3568,7 +4172,7 @@ def a_dos_aguas(azar: random.Random, media: str, salto: str, ds: Sequence[str]) 
             for i in range(3 * len(dias))
         ]
         filas[mes] = repartidas(azar, dias, rs, ds)
-    return armar(azar, filas, cualquiera)
+    return armar(azar, filas)
 
 
 def borroso(azar: random.Random) -> Caso:
@@ -3585,15 +4189,17 @@ def esperanza_justa(azar: random.Random, resta: Decimal, apenas: Decimal) -> Cas
     ds = ("5", "8", "10", "12.5", "20", "40")
     filas: dict[str, list[Op]] = {}
     falta = Decimal(12)
-    for mes in dos_meses(azar):
-        rs = [Decimal(azar.randint(-20, 40)) / 100 for _ in range(59)]
+    for mes in tres_meses(azar):
+        rs = [Decimal(azar.randint(-20, 40)) / 100 for _ in range(39)]
         falta -= sum(rs, CERO)
         filas[mes] = repartidas(azar, mercado(mes), rs, ds, resta)
         ultimo = mercado(mes)[-1]
-    otra = Decimal(azar.randint(-20, 40)) / 100
-    filas[mes].append(una(azar, ultimo, "10", otra * 10 + resta))
+    for _ in range(2):
+        otra = Decimal(azar.randint(-20, 40)) / 100
+        falta -= otra
+        filas[mes].append(una(azar, ultimo, "10", otra * 10 + resta))
     d = azar.choice(ds)
-    filas[mes].append(una(azar, ultimo, d, (falta - otra) * Decimal(d) + resta + apenas))
+    filas[mes].append(una(azar, ultimo, d, falta * Decimal(d) + resta + apenas))
     return vestir(azar, armar(azar, filas))
 
 
@@ -3601,7 +4207,7 @@ def percentil_cero(azar: random.Random, resta: Decimal, apenas: Decimal) -> Caso
     """Cada dia, R de -1/3, -1/3 y 2/3 al quitar `resta`, que suman 0, salvo un dia de tres de 8 R:
     la esperanza pasa de 0,1 y una de cada tres replicas no coge ese dia y da 0 justo, asi que el
     percentil 5 es 0. `apenas` se suma a la primera P de cada dia."""
-    meses = dos_meses(azar)
+    meses = tres_meses(azar)
     bueno = azar.choice([d for m in meses for d in mercado(m)])
     filas: dict[str, list[Op]] = {m: [] for m in meses}
     for mes in meses:
@@ -3614,10 +4220,10 @@ def percentil_cero(azar: random.Random, resta: Decimal, apenas: Decimal) -> Caso
 
 
 def alto_justo(azar: random.Random, resta: Decimal, apenas: Decimal) -> Caso:
-    """Cada dia suma 0,3 R en tres operaciones, salvo uno de -3 R: la esperanza son unos 0,075, y
+    """Cada dia suma 0,3 R en tres operaciones, salvo uno de -3 R: la esperanza son unos 0,083, y
     una de cada tres replicas no coge ese dia y da 0,1 justo, que es la mas alta: el percentil 95.
     `apenas` se suma a todas las P."""
-    meses = dos_meses(azar)
+    meses = tres_meses(azar)
     malo = azar.choice([d for m in meses for d in mercado(m)])
     decimo, menos_una = Decimal("0.1"), Decimal(-1)
     filas: dict[str, list[Op]] = {m: [] for m in meses}
@@ -3630,70 +4236,28 @@ def alto_justo(azar: random.Random, resta: Decimal, apenas: Decimal) -> Caso:
     return vestir(azar, armar(azar, filas), dias=False)
 
 
-def orden_de_dias(azar: random.Random) -> Caso:
-    """Una lectura que cambia con el orden de los meses. Con D = 10 en todas, sumar lo mismo a cada
-    R mueve igual el percentil: se corre todo hasta dejar el 0 entre el percentil 5 de los dos
-    ordenes, que da `remuestreo_por_dias`, y se repite si estan demasiado cerca."""
-    julio, abril = LISTA[:2]
-    tres_vueltas = {mes: (mercado(mes) * 3)[:66] for mes in (julio, abril)}
-    while True:
-        rs = {
-            mes: [(dia, Decimal(azar.choice(("-1", "-1", "1.5", "2")))) for dia in dias]
-            for mes, dias in tres_vueltas.items()
-        }
-        quintos = []
-        for orden in ((abril, julio), (julio, abril)):
-            valor, _ = remuestreo_por_dias(
-                [
-                    PosicionCerrada(dia, r, Decimal(1), False, "", CERO, CERO)
-                    for mes in orden
-                    for dia, r in rs[mes]
-                ],
-                [dia for mes in orden for dia in mercado(mes)],
-                replicas=REPLICAS,
-                semilla=SEMILLA_DEL_SORTEO,
-                percentil=5,
-            )
-            assert valor is not None
-            quintos.append(valor)
-        corre = -(sum(quintos, CERO) / 2).quantize(Decimal("0.001"))
-        esperanza = sum((r for suyas in rs.values() for _, r in suyas), CERO) / 132 + corre
-        if abs(quintos[0] - quintos[1]) > Decimal("0.004") and esperanza > Decimal("0.11"):
-            break
-    filas = {
-        mes: [una(azar, dia, "10", (r + corre) * 10) for dia, r in suyas]
-        for mes, suyas in rs.items()
-    }
-    return vestir(azar, armar(azar, filas), dias=False)
-
-
-def concentrado(azar: random.Random, por_mes: tuple[int, int] = (3, 3)) -> Caso:
-    """Todas las operaciones de cada mes en unos pocos dias: replicas que no cogen ninguna. Con uno
-    o dos por mes, el percentil seria el de un dia solo."""
+def concentrado(azar: random.Random, *por_mes: int) -> Caso:
+    """Todas las operaciones de los tres meses en esos dias de cada uno: con seis, replicas que no
+    cogen ninguna; con cinco o menos, el percentil seria el de un dia solo."""
     filas = {}
-    for mes in dos_meses(azar):
-        dias = azar.sample(mercado(mes), azar.randint(*por_mes))
+    for mes, cuantos in zip(tres_meses(azar), por_mes, strict=True):
         rs = [Decimal(azar.choice(GANAN)) for _ in range(azar.randint(52, 60))]
-        filas[mes] = repartidas(azar, dias, rs)
+        filas[mes] = repartidas(azar, azar.sample(mercado(mes), cuantos), rs)
     return vestir(azar, armar(azar, filas))
 
 
 def con_enero(azar: random.Random) -> Caso:
-    """Enero comprobado, con otro mes o el ultimo de los cuatro, que entonces hacen falta."""
-    if azar.random() < 0.5:
-        filas = {m: un_mes(azar, m, 55, GANAN) for m in (azar.choice(LISTA[1:3]), LISTA[3])}
-    else:
-        rs = azar.choice((GANAN, PIERDEN))
-        filas = {m: un_mes(azar, m, azar.randint(28, 33), rs) for m in LISTA}
-    c = vestir(azar, armar(azar, filas, cualquiera), rebajan=True)
+    """Enero comprobado: con otro mes, con dos, o el ultimo de los cuatro."""
+    estado = azar.choice(("SVXV", "XSVV", "VVSV", "SVVV", "VVVV"))
+    c = vestir(azar, de_estado(azar, estado, azar.choice((GANAN, GANAN, PIERDEN))), rebajan=True)
     return con_los_costes_que_salgan(azar, c)
 
 
 def cuenta(azar: random.Random) -> Caso:
-    """Dos meses que ganan de sobra, con uno o dos dias en el borde de los limites, las que cruzan
+    """Tres meses que ganan de sobra, con uno o dos dias en el borde de los limites, las que cruzan
     dias y a veces una mala racha al empezar."""
     filas = {}
-    for mes in dos_meses(azar):
+    for mes in tres_meses(azar):
         dias = mercado(mes)
         patron = {d: al_borde_del_limite(azar, d) for d in azar.sample(dias, azar.randint(1, 2))}
         if azar.random() < 0.3:
@@ -3703,14 +4267,14 @@ def cuenta(azar: random.Random) -> Caso:
             *las_que_cruzan(azar, mes),
             *de_fuera(azar, mes, azar.randint(0, 2)),
         ]
-    return con_los_costes_que_salgan(azar, vestir(azar, armar(azar, filas, cualquiera)))
+    return con_los_costes_que_salgan(azar, vestir(azar, armar(azar, filas)))
 
 
 def borde_d(azar: random.Random, apenas: str) -> Caso:
     """Un dia de seis de -1 R con D = 10 (3.000 USD tal cual) o de cinco con D = 7,5 (de 1,2 R menos
     el spread: 3.000 tambien). `apenas` se suma a la salida de la primera."""
     d, n = azar.choice((("10", 6), ("7.5", 5)))
-    meses = dos_meses(azar)
+    meses = tres_meses(azar)
     malo = azar.choice(meses)
     dia = azar.choice(mercado(malo))
     mala = racha(dia, n, d=d)
@@ -3722,9 +4286,9 @@ def borde_d(azar: random.Random, apenas: str) -> Caso:
 def borde_e(azar: random.Random, apenas: str) -> Caso:
     """Un mes que acaba en -12 R justas, 94.000 USD, a cuatro perdidas por dia: con D = 10, tal
     cual; con D = 7,5, menos el spread, donde una de +1 R deja 0,8 y una de -1 R quita 1,2. Despues
-    no hay ninguna mas, que ya bajaria con su stop. El otro mes gana de sobra."""
+    no hay ninguna mas, que ya bajaria con su stop. Los otros dos ganan de sobra."""
     d, buenas, malas = azar.choice((("10", 0, 12), ("10", 2, 14), ("7.5", 0, 10), ("7.5", 3, 12)))
-    meses = dos_meses(azar)
+    meses = tres_meses(azar)
     malo = azar.choice(meses)
     dias = mercado(malo)
     perdidas = [
@@ -3737,35 +4301,80 @@ def borde_e(azar: random.Random, apenas: str) -> Caso:
 
 
 def con_todas_las_rebajas(azar: random.Random) -> Caso:
-    """Agosto empieza con trece de -1 R en un dia: d) y e) en las dos formas; y los dos primeros
-    meses, caidos por el trader, un mes que ya habia visto y un caso no previsto."""
-    agosto, enero = LISTA[2:]
-    filas = {
-        agosto: que_gana(agosto, {AGOSTO[0]: racha(AGOSTO[0], 13)}),
-        enero: un_mes(azar, enero, 60, GANAN),
-    }
-    c = vestir(azar, armar(azar, filas, caido))
-    visto = c.doc["meses"][azar.choice((agosto, enero))]
+    """Un mes que ya habia visto, un caso no previsto y, con lo que gana pagado a 1 USD, la suma del
+    dinero por debajo de 0; y un dia de trece de -1 R y otro mes que empieza con seis de cuatro, que
+    no caben con ninguno de los dos riesgos."""
+    meses = tres_meses(azar)
+    primer_dia = mercado(meses[0])[0]
+    hundido = mercado(meses[1])[:6]  # 24 de -1 R: 88.000 con el 0,5 % y 94.000 con el 0,25 %
+    malos = {primer_dia: racha(primer_dia, 13)} | {dia: racha(dia, 4) for dia in hundido}
+    filas = {m: que_gana(m, malos) for m in meses}
+    for ops in filas.values():
+        for o in ops:
+            o["usd"] = min(o["usd"], Decimal(1))
+    c = vestir(azar, armar(azar, filas))
+    visto = c.doc["meses"][azar.choice(meses)]
     visto["declaracion_del_trader"] = del_trader(visto=True, tarde=True)
     c.doc["caso_no_previsto_tarde"] = "zzz un caso inventado"
     return c
 
 
-def n_justo(azar: random.Random, n: int, abierta: bool | None = None) -> Caso:
-    """`n` medidas entre los dos primeros meses, y alguna fila de fuera, que no cuenta."""
-    julio, abril = LISTA[:2]
-    de_julio = azar.randint(45, 55)
+def dinero_justo(azar: random.Random, apenas: Decimal) -> Caso:
+    """Cada dia, dos de +15 puntos que cobran 110 USD y una de -15 que pierde 180: menos el spread
+    son 2 x 110 x 0,9 = 198 y 180 x 1,1 = 198, asi que la suma es 0 justo. `apenas` se suma a uno de
+    los resultados."""
+    filas: dict[str, list[Op]] = {mes: [] for mes in tres_meses(azar)}
+    for mes, ops in filas.items():
+        for dia, (p, usd) in product(mercado(mes), (("15", "110"), ("15", "110"), ("-15", "-180"))):
+            ops.append(una(azar, dia, "10", Decimal(p)))
+            ops[-1]["usd"] = Decimal(usd)
+    ops[0]["usd"] += apenas
+    return vestir(azar, armar(azar, filas, parte=0), usd=False)
+
+
+def con_d_corta(azar: random.Random) -> Caso:
+    """Con D de 1,51 y 1,6 puntos, el spread se lleva casi 1 R de cada una."""
+    ds = ("1.51", "1.6", "3")
+    rs = azar.choice((("3", "2", "-1"), ("1.5", "1", "-1", "0.5")))
     filas = {
-        julio: [*un_mes(azar, julio, de_julio, GANAN), *de_fuera(azar, julio, 2)],
-        abril: un_mes(azar, abril, n - de_julio, GANAN),
+        mes: repartidas(azar, mercado(mes), [Decimal(azar.choice(rs)) for _ in range(60)], ds)
+        for mes in tres_meses(azar)
     }
-    return vestir(azar, armar(azar, filas, cualquiera, abierta=abierta), rebajan=True)
+    return con_los_costes_que_salgan(azar, vestir(azar, armar(azar, filas), rebajan=True))
+
+
+def el_freno(azar: random.Random, estados: Sequence[str], rs: Sequence[str] = GANAN) -> Caso:
+    """Uno de esos estados, con el freno sin mirar y los costes que salgan, tambien sin leer."""
+    c = vestir(azar, de_estado(azar, azar.choice(estados), rs), rebajan=True)
+    c.doc["freno"] = "sin mirar"
+    return con_costes(azar, c, azar.choice(("sin leer", "sin via", "cubiertos", "a medias")))
+
+
+TOCA_EL_FRENO = ("VVUU", "VVUU", "VVSU", "VSVU", "XVVU", "V0VU", "0VVU")
+
+
+def con_el_freno_mirado(azar: random.Random, salida: str) -> Caso:
+    c = el_freno(azar, ("VVUU", "VVVU", "VXVU"))
+    c.doc["freno"] = del_freno(salida)
+    return c
+
+
+def n_justo(azar: random.Random, n: int, abierta: bool = False) -> Caso:
+    """`n` medidas entre los tres primeros meses, y alguna fila de fuera, que no cuenta."""
+    julio, abril, agosto = LISTA[:3]
+    de_julio, de_abril = azar.randint(30, 36), azar.randint(30, 36)
+    filas = {
+        julio: [*un_mes(azar, julio, de_julio, GANAN), *de_fuera(azar, julio, 1)],
+        abril: un_mes(azar, abril, de_abril, GANAN),
+        agosto: un_mes(azar, agosto, n - de_julio - de_abril, GANAN),
+    }
+    return vestir(azar, armar(azar, filas, abierta=abierta), rebajan=True)
 
 
 def un_mes_solo(azar: random.Random, abierta: bool) -> Caso:
     """120 en julio y abril comprobado sin ninguna fila."""
     filas = {LISTA[0]: un_mes(azar, LISTA[0], 120, GANAN), LISTA[1]: list[Op]()}
-    return vestir(azar, armar(azar, filas, cualquiera, abierta=abierta), rebajan=True)
+    return vestir(azar, armar(azar, filas, abierta=abierta), rebajan=True)
 
 
 def pocas(azar: random.Random, abierta: bool) -> Caso:
@@ -3773,7 +4382,7 @@ def pocas(azar: random.Random, abierta: bool) -> Caso:
     posibles = LISTA[:3] if abierta else LISTA
     elegidos = azar.sample(posibles, azar.randint(0, len(posibles)))
     filas = {m: un_mes(azar, m, azar.choice((0, 1, 7, 24)), GANAN) for m in elegidos}
-    c = vestir(azar, armar(azar, filas, cualquiera, abierta=abierta), rebajan=True)
+    c = vestir(azar, armar(azar, filas, abierta=abierta), rebajan=True)
     if not elegidos and azar.random() < 0.5:
         c.doc["operativa"] = "sin escribir"
     return c
@@ -3781,7 +4390,7 @@ def pocas(azar: random.Random, abierta: bool) -> Caso:
 
 def el_5_por_ciento(azar: random.Random, de_mas: int) -> Caso:
     """Un mes de 60, 80 o 100 filas con el 5 % justo de fuera, o `de_mas` por encima."""
-    meses = dos_meses(azar)
+    meses = tres_meses(azar)
     justo = azar.choice(meses)
     filas = {}
     for mes in meses:
@@ -3792,30 +4401,10 @@ def el_5_por_ciento(azar: random.Random, de_mas: int) -> Caso:
     return vestir(azar, armar(azar, filas))
 
 
-def repetir_una(azar: random.Random, c: Caso, mes: str, declarada: bool) -> None:
-    """Repite una fila de las que se miden, con la entrada escrita con mas ceros."""
-    ops = c.filas[mes]
-    otra = azar.choice([o for o in ops if o["stop"] not in (None, o["entrada"])]).copy()
-    otra["entrada"] += Decimal("0.000000")
-    otra["orden"] = len(ops) + 1
-    ops.append(otra)
-    bloque = c.doc["meses"][mes]
-    bloque["filas"] = len(ops)
-    bloque["filas_identicas"] = (
-        {"cita": CITA_IDENTICAS, "fuente": FUENTE} if declarada else "sin comprobar"
-    )
-
-
-def identicas(azar: random.Random, declarada: bool) -> Caso:
-    c = vestir(azar, dos_de(azar, GANAN))
-    repetir_una(azar, c, azar.choice(list(c.filas)), declarada)
-    return c
-
-
 def sin_terminar(azar: random.Random, varios: bool) -> Caso:
-    """Un mes que se queda antes de su ultimo dia de mercado. Con `varios`, ese mes repite ademas
-    una fila y el otro pasa del 5 %."""
-    meses = dos_meses(azar)
+    """Un mes que se queda antes de su ultimo dia de mercado. Con `varios`, los otros dos pasan del
+    5 %."""
+    meses = tres_meses(azar)
     corto = azar.choice(meses)
     dias = mercado(corto)[: -azar.randint(1, 4)]
     filas = {}
@@ -3829,20 +4418,19 @@ def sin_terminar(azar: random.Random, varios: bool) -> Caso:
             ]
     c = vestir(azar, armar(azar, filas), dias=False)
     c.doc["meses"][corto]["grabado"]["ultimo"] = dias[-1]
-    if varios:
-        repetir_una(azar, c, corto, declarada=False)
     return c
 
 
-def de_mas(azar: random.Random) -> Caso:
-    """Tres meses o los cuatro, cuando ya bastaban los dos primeros; los de mas, medidos o no."""
-    meses: dict[str, Sequence[Op] | Doc] = {
-        m: un_mes(azar, m, azar.randint(52, 60), GANAN) for m in LISTA[:2]
+def pasa_del_5_en_el_freno(azar: random.Random) -> Caso:
+    """Los cortes son los mismos en el freno: abril, con tres de mas."""
+    julio, abril = LISTA[:2]
+    filas = {
+        julio: un_mes(azar, julio, 60, GANAN),
+        abril: [*un_mes(azar, abril, 54, GANAN), *de_fuera(azar, abril, 6)],
     }
-    for m in LISTA[2 : azar.choice((3, 4))]:
-        medido = azar.random() < 0.5
-        meses[m] = un_mes(azar, m, azar.randint(0, 60), GANAN) if medido else cualquiera(azar)
-    return vestir(azar, caso(meses))
+    c = vestir(azar, armar(azar, filas, abierta=True))
+    c.doc["freno"] = "sin mirar"
+    return c
 
 
 def un_poco(azar: random.Random) -> Decimal:
@@ -3851,11 +4439,16 @@ def un_poco(azar: random.Random) -> Decimal:
 
 PERFILES: dict[str, Perfil] = {
     # las lecturas
-    "gana": lambda a: vestir(a, dos_de(a, GANAN)),
-    "costes-cubiertos": lambda a: con_costes(a, vestir(a, dos_de(a, GANAN)), "cubiertos"),
-    "costes-a-medias": lambda a: con_costes(a, vestir(a, dos_de(a, GANAN)), "a medias"),
-    "costes-ninguno": lambda a: con_costes(a, vestir(a, dos_de(a, GANAN)), "ninguno"),
-    "pierde": lambda a: vestir(a, dos_de(a, PIERDEN, cualquiera), rebajan=True),
+    "gana": lambda a: vestir(a, tres_de(a)),
+    "cuatro-meses": lambda a: vestir(a, de_estado(a, "VVVV"), rebajan=True),
+    "dos-meses": lambda a: vestir(a, de_estado(a, a.choice(("VVXS", "VSVX", "XXVV", "VV0S")))),
+    "costes-cubiertos": lambda a: con_costes(a, vestir(a, tres_de(a)), "cubiertos"),
+    "costes-a-medias": lambda a: con_costes(a, vestir(a, tres_de(a)), "a medias"),
+    "costes-otro-mes": lambda a: con_costes(a, vestir(a, tres_de(a)), "otro mes"),
+    "costes-ninguno": lambda a: con_costes(a, vestir(a, tres_de(a)), "ninguno"),
+    "costes-sin-leer": lambda a: con_costes(a, vestir(a, tres_de(a)), "sin leer"),
+    "comision": lambda a: con_costes(a, vestir(a, tres_de(a)), "comision"),
+    "pierde": lambda a: vestir(a, tres_de(a, PIERDEN), rebajan=True),
     "ni-gana-ni-pierde": lambda a: vestir(
         a, a_dos_aguas(a, "0.1", "1", ("40", "50", "100")), rebajan=True
     ),
@@ -3865,7 +4458,11 @@ PERFILES: dict[str, Perfil] = {
     "borroso-a": borroso,
     "borroso-b": borroso,
     "enero": con_enero,
-    "concentrado": concentrado,
+    "concentrado": lambda a: concentrado(a, 2, 2, 2),
+    # las filas de una misma apuesta, y la D que no pasa del spread
+    "partidas": lambda a: vestir(a, tres_de(a, parte=0.5)),
+    "partidas-y-pierde": lambda a: vestir(a, tres_de(a, PIERDEN, parte=0.7)),
+    "d-corta": con_d_corta,
     # los umbrales de la lectura
     "esperanza-justa": lambda a: esperanza_justa(a, SPREAD, CERO),
     "esperanza-casi": lambda a: esperanza_justa(a, a.choice((CERO, SPREAD)), un_poco(a)),
@@ -3884,7 +4481,23 @@ PERFILES: dict[str, Perfil] = {
     "e-justo": lambda a: borde_e(a, "0"),
     "e-por-poco": lambda a: borde_e(a, a.choice(("0.01", "-0.01"))),
     "rebajas": con_todas_las_rebajas,
+    "dinero-0": lambda a: dinero_justo(a, CERO),
+    "dinero-casi-0": lambda a: dinero_justo(a, un_poco(a)),
+    # el freno
+    "freno-gana": lambda a: el_freno(a, TOCA_EL_FRENO),
+    "freno-pierde": lambda a: el_freno(a, TOCA_EL_FRENO, PIERDEN),
+    "freno-ni-uno-ni-otro": lambda a: el_freno(a, TOCA_EL_FRENO, ("-1", "1", "0.5", "-0.3")),
+    "freno-no-aporta": lambda a: el_freno(a, ("V0UU", "0V0U", "V00U")),
+    "freno-tarde": lambda a: el_freno(a, ("VVVU", "VVXU")),
+    "freno-un-mes": lambda a: el_freno(a, ("VUUU", "XVUU", "SUUU")),
+    "freno-comision": lambda a: con_costes(a, el_freno(a, TOCA_EL_FRENO), "comision"),
+    "freno-ya-mirado": lambda a: con_el_freno_mirado(a, "sigue"),
+    "medida-terminada": lambda a: con_el_freno_mirado(a, "para"),
     # solo N
+    "nada-todavia": lambda a: vestir(a, de_estado(a, "UUUS")),
+    "faltan-dos-abierta": lambda a: vestir(
+        a, de_estado(a, a.choice(("VXSU", "XSUU", "XXUU", "SXUS")))
+    ),
     "n-99-abierta": lambda a: n_justo(a, 99, abierta=True),
     "n-99-agotada": lambda a: n_justo(a, 99, abierta=False),
     "un-mes-abierta": lambda a: un_mes_solo(a, abierta=True),
@@ -3896,12 +4509,10 @@ PERFILES: dict[str, Perfil] = {
     "fuera-maximo": lambda a: el_5_por_ciento(a, 1),
     "sin-terminar": lambda a: sin_terminar(a, varios=False),
     "varios-cortes": lambda a: sin_terminar(a, varios=True),
-    "identicas": lambda a: identicas(a, declarada=False),
-    "identicas-declaradas": lambda a: identicas(a, declarada=True),
-    "de-mas": de_mas,
-    "orden-de-dias": orden_de_dias,
-    "pocos-dias": lambda a: concentrado(a, (1, 2)),
+    "freno-fuera-maximo": pasa_del_5_en_el_freno,
+    "pocos-dias": lambda a: concentrado(a, *a.choice(((1, 2, 2), (1, 1, 1), (3, 1, 1)))),
 }
+SEMILLAS = len(PERFILES)  # una vuelta entera; la tanda larga se corre subiendola
 
 
 def perfil_de(semilla: int) -> str:
@@ -3923,8 +4534,8 @@ def enfrentado(tmp_path_factory: pytest.TempPathFactory) -> Repo:
 
 
 @pytest.fixture(scope="module")
-def vistas() -> dict[int, Salida]:
-    """Lo que ha dado el guion con cada semilla, para no calcularlo dos veces."""
+def vistas() -> dict[tuple[int, str], Salida]:
+    """Lo que ha dado el guion con cada semilla y modo, para no calcularlo dos veces."""
     return {}
 
 
@@ -3939,29 +4550,36 @@ def primera_distinta(guion: Salida, oraculo_: Salida) -> str:
     return "" if guion[0] == oraculo_[0] else f"mismas lineas, codigos {guion[0]} y {oraculo_[0]}"
 
 
-def del_guion(comando: ModuleType, repo: Repo, semilla: int, c: Caso) -> Salida:
+def del_guion(
+    comando: ModuleType, repo: Repo, semilla: int, c: Caso, modo: str = "lectura"
+) -> Salida:
     """El guion, con las filas en una lista desordenada: el orden del libro es su campo `orden`."""
     azar = random.Random(f"lista {semilla}")
     filas = {mes: azar.sample(ops, len(ops)) for mes, ops in c.filas.items()}
-    return resolver(comando, comando.cargar_el_criterio(repo.raiz), Caso(c.doc, filas))
+    return resolver(comando, comando.cargar_el_criterio(repo.raiz), Caso(c.doc, filas), modo)
 
 
-def del_oraculo(repo: Repo, c: Caso) -> Salida:
-    codigo, lineas = oraculo(repo.raiz, c.doc, c.filas)
+def del_oraculo(repo: Repo, c: Caso, modo: str = "lectura") -> Salida:
+    codigo, lineas = oraculo(repo.raiz, c.doc, c.filas, modo)
     return codigo, list(lineas)
 
 
+@pytest.mark.parametrize("modo", MODOS)
 @pytest.mark.parametrize(
     "semilla", [pytest.param(s, id=f"{s}-{perfil_de(s)}") for s in range(SEMILLAS)]
 )
 def test_el_guion_y_el_oraculo_dan_lo_mismo(
-    comando: ModuleType, enfrentado: Repo, vistas: dict[int, Salida], semilla: int
+    comando: ModuleType,
+    enfrentado: Repo,
+    vistas: dict[tuple[int, str], Salida],
+    semilla: int,
+    modo: str,
 ) -> None:
     """Dos implementaciones escritas por separado, linea a linea. Una diferencia la resuelve el
     texto del yaml, con su clave; nunca se copia la respuesta de la otra."""
     c = inventar(semilla)
-    vistas[semilla] = del_guion(comando, enfrentado, semilla, c)
-    distinta = primera_distinta(vistas[semilla], del_oraculo(enfrentado, c))
+    vistas[semilla, modo] = del_guion(comando, enfrentado, semilla, c, modo)
+    distinta = primera_distinta(vistas[semilla, modo], del_oraculo(enfrentado, c, modo))
     assert not distinta, f"semilla {semilla}, perfil {perfil_de(semilla)}: {distinta}"
 
 
@@ -3983,27 +4601,61 @@ def test_una_semilla_con_las_replicas_del_criterio(
     assert not distinta, f"semilla {semilla}, perfil {perfil_de(semilla)}: {distinta}"
 
 
+def con_las_que_no_entran(c: Caso, huso: str) -> dict[str, list[list[str]]]:
+    """Las filas de cada libro como texto, con otras tres a mano y sus cuentas declaradas: una sin
+    llenar, otra tambien, igual a una llenada, y una del mes siguiente. El dinero de todas casa con
+    su P, que si no para el control."""
+    crudas = {}
+    for mes, ops in c.filas.items():
+        for o in ops:
+            p = (o["salida"] - o["entrada"]) * o["direccion"]
+            o["usd"] = abs(o["usd"]) if p > 0 else -abs(o["usd"])
+        if not ops:
+            continue
+        una_de_ellas = fila_de(ops[0], huso)
+        sin_llenarse = [f"{mes[:4]}/{mes[5:]}/15 03:33:33", "buy", "20000", "", "", "", "0"]
+        repetida = [*una_de_ellas[:4], "0", "", ""]
+        ano, siguiente = int(mes[:4]), int(mes[5:]) + 1
+        de_otro_mes = [f"{ano}/{siguiente:02d}/15 10:00:00", *una_de_ellas[1:]]
+        crudas[mes] = [
+            sin_llenarse,
+            *(fila_de(o, huso) for o in ops),
+            repetida,
+            de_otro_mes,
+        ]
+        c.doc["meses"][mes] |= {
+            "filas": len(ops) + 3,
+            "filas_de_otro_mes": 1,
+            "filas_sin_llenar": 2,
+            "filas_sin_llenar_repetidas": 1,
+        }
+    return crudas
+
+
 @pytest.mark.parametrize(
-    ("perfil", "huso"),
+    ("perfil", "modo", "huso"),
     [
-        ("costes-a-medias", "Europe/Madrid"),
-        ("cuenta-a", "UTC"),
-        ("enero", "UTC"),
-        ("fuera-justo", "Europe/Madrid"),
-        ("identicas", "Europe/Madrid"),
-        ("n-99-agotada", "UTC"),
+        ("costes-a-medias", "lectura", "Europe/Madrid"),
+        ("cuenta-a", "lectura", "UTC"),
+        ("enero", "lectura", "UTC"),
+        ("fuera-justo", "lectura", "Europe/Madrid"),
+        ("partidas", "lectura", "Europe/Madrid"),
+        ("n-99-agotada", "lectura", "UTC"),
+        ("freno-pierde", "freno", "UTC"),
     ],
 )
 def test_el_guion_y_el_oraculo_de_punta_a_punta(
-    comando: ModuleType, enfrentado: Repo, perfil: str, huso: str
+    comando: ModuleType, enfrentado: Repo, perfil: str, modo: str, huso: str
 ) -> None:
     """Por `medir`, con el libro escrito desde las mismas operaciones. El sello se quita."""
     semilla = list(PERFILES).index(perfil)
     c = inventar(semilla)
-    codigo, lineas = lanzar(comando, enfrentado, c, huso=huso)
-    if lineas[0] == "## La medida":
+    crudas = con_las_que_no_entran(c, huso)
+    codigo, lineas = lanzar(comando, enfrentado, c, modo, crudas=crudas, huso=huso)
+    assert codigo == 0
+    if modo == "freno" or lineas[0] == "## La medida":
         lineas = lineas[:-LINEAS_DE_SELLO]
-    distinta = primera_distinta((codigo, lineas), del_oraculo(enfrentado, c))
+    distinta = primera_distinta((codigo, lineas), del_oraculo(enfrentado, c, modo))
     assert not distinta, f"semilla {semilla}, perfil {perfil}: {distinta}"
 
 
@@ -4022,25 +4674,30 @@ TRES_CIFRAS = (
 FIJAS = (
     "## La medida",
     "## Costes reales",
-    "sin leer",
+    "sin vía para leerlos",
     "leídos, ningún mes cubierto",
     "## R por riesgo",
     "la lectura usa los valores sin redondear",
     "## Límites de cuenta",
-    "no se comprueban: las dos formas no dan gana",
+    "riesgo 0.5 %: cabe",
+    "riesgo 0.25 %: cabe",
+    NO_CABE_NINGUNO,
+    SOLO_EL_MENOR,
     "## Meses y avisos",
-    "meses que no valieron: ninguno",
-    "meses saltados: ninguno",
+    NINGUNO_CAIDO,
+    NINGUN_SALTADO,
+    "meses comprobados: ninguno",
     "la operativa se escribió después de empezar a operar",
     "hubo un caso no previsto decidido con cifras de R ya leídas; cuál, en la declaración, "
     "caso_no_previsto_tarde",
     "## Lectura",
+    NO_PUEDE,
     "las dos formas: gana",
     "las dos formas: no_gana",
     "las dos formas: no_concluyente",
     "las dos formas: no_concluyente, por el spread sin determinar",
-    *(f"rebaja: falla {letra}) en {forma}" for forma in DOS_FORMAS for letra in "de"),
     "rebaja: hubo un caso no previsto decidido con cifras de R ya leídas",
+    SIN_DINERO,
     "LECTURA: insuficiente",
     "LECTURA: gana",
     "LECTURA: gana, PROVISIONAL",
@@ -4048,15 +4705,42 @@ FIJAS = (
     "LECTURA: no_concluyente",
     "## Sin lectura",
     "no cabrían por margen: no se calcula, el apalancamiento está sin comprobar",
+    "FRENO: para",
+    "FRENO: sigue",
+    "sigue no quiere decir nada bueno ni malo; el mes siguiente se pide igual, y el trader no "
+    "espera a esta palabra para empezarlo",
+    "NO CALCULA [medida-terminada]: el freno dijo para: la medida terminó como no_gana y no se lee "
+    "ni se declara nada más",
+    "NO CALCULA [freno-ya-mirado]: el freno ya se miró, y se mira una sola vez",
+    "NO CALCULA [freno-no-toca]: faltan dos meses de la lista: el freno ya no se mira, toca la "
+    "lectura",
+    "NO CALCULA [freno-no-toca]: los cuatro meses están declarados: el freno ya no se mira, toca "
+    "la lectura",
+    "NO CALCULA [freno-no-toca]: todavía no hay dos meses comprobados",
+    "NO CALCULA [freno-no-toca]: todavía no hay dos meses comprobados que aporten operaciones "
+    "medidas",
+    "NO CALCULA [freno-tarde]: ya hay un mes posterior declarado: el freno ya no se mira",
+    "NO CALCULA [costes-sin-leer]: los costes de US100.cash están sin leer y no hay escrito de "
+    "Aleks de que no hay vía: la lectura no se lanza",
 )
 MOLDES = (
     r"N \d+",
+    rf"meses comprobados: {MESES}",
+    rf"meses que ya no se piden: {MESES}",
+    rf"mes que no valió: {UN_MES}; causa: [^;]+",
     rf"toca pedir {UN_MES}",
     rf"N \d+; meses: {MESES}",
-    r"fuera de la medida: sin stop inicial \d+; D igual a 0 \d+",
-    r"control \(signo de P tal cual frente al del resultado en USD\): "
+    r"fuera de la medida: sin stop inicial \d+; D que no pasa del spread \d+; "
+    r"filas de órdenes sin llenar \d+; filas de otro mes \d+",
+    r"control, fila a fila \(signo de P tal cual frente al del resultado en USD\): "
     r"casan \d+; no casan \d+; sin signo \d+",
-    r"filas idénticas a otra de su mes, declaradas órdenes distintas: [1-9]\d*",
+    *(
+        rf"riesgo {riesgo} %: no cabe(; falla [de]\) en \w+)*; falla {letra}\) en {forma}"
+        r"(; falla [de]\) en \w+)*"
+        for riesgo in (r"0\.5", r"0\.25")
+        for letra in "de"
+        for forma in DOS_FORMAS
+    ),
     rf"{UN_MES}: precio por punto [\d.]+; unidad mínima [\d.]+; días declarados sin velas \d+",
     rf"{UN_MES}: spread mediano {CIFRA}; se resta además {CIFRA}",
     rf"{UN_MES}: spread mediano {CIFRA}, el mayor de los que hay, porque el historial no lo cubre; "
@@ -4066,15 +4750,13 @@ MOLDES = (
         for forma in DOS_FORMAS
         for lectura in ("gana", "no_gana", "no_concluyente")
     ),
-    *(rf"{forma}: d\) {falla}; e\) .+" for forma in DOS_FORMAS for falla in ("falla", "no falla")),
-    *(rf"{forma}: d\) .+; e\) {falla}" for forma in DOS_FORMAS for falla in ("falla", "no falla")),
-    r"operaciones que no entran en la cuenta \(sin stop inicial o con D igual a 0\): \d+",
+    r"operaciones que no entran en la cuenta "
+    r"\(sin stop inicial o con D que no pasa del spread\): \d+",
     rf"mes que no valió: {UN_MES}; causa: .+; días operados: (\d+|sin comprobar); "
     rf"qué faltó, en la declaración, meses\.{UN_MES}\.que_falto",
     rf"mes saltado: {UN_MES}; motivo: ya operado o recorrido",
     rf"{UN_MES}: la declaración del trader llegó tarde",
     rf"{UN_MES}: el trader reconoció tarde que ya lo había visto",
-    rf"rebaja: más de un mes cayó por algo que depende del trader: {MESES}",
     rf"rebaja: incluye un mes que el trader reconoció tarde haber visto: {MESES}",
     rf"D en puntos del índice: cuartil inferior {CIFRA}; mediana {CIFRA}; "
     rf"cuartil superior {CIFRA}",
@@ -4087,28 +4769,23 @@ MOLDES = (
     rf"fuera del horario declarado de {UN_MES}: \d+",
     rf"declaran otro horario: {MESES}",
     *(rf"{forma} con lote fijo: {TRES_CIFRAS} \d+; sin lectura" for forma in DOS_FORMAS),
-    *(
-        rf"NO CALCULA \[{ident}\]: .+"
-        for ident in (
-            "fuera-maximo",
-            "mes-sin-terminar",
-            "filas-identicas",
-            "mes-de-mas",
-            "orden-de-dias",
-            "pocos-dias",
-        )
-    ),
+    *(rf"NO CALCULA \[{ident}\]: .+" for ident in ("fuera-maximo", "mes-sin-terminar", "comision")),
 )
 
 
 def test_las_semillas_llegan_a_todo_lo_que_se_puede_imprimir(
-    comando: ModuleType, enfrentado: Repo, vistas: dict[int, Salida]
+    comando: ModuleType, enfrentado: Repo, vistas: dict[tuple[int, str], Salida]
 ) -> None:
-    """Las tres lecturas en cada forma, las cinco finales, los seis codigos 3 de `resolver`, todas
-    las rebajas y cada linea de la salida; y ninguna linea que no este en la lista."""
-    for semilla in range(SEMILLAS):
-        if semilla not in vistas:
-            vistas[semilla] = del_guion(comando, enfrentado, semilla, inventar(semilla))
+    """Las tres lecturas en cada forma, las cinco finales, las dos palabras del freno, todos los
+    codigos 3, todas las rebajas, lo que falla con cada riesgo y cada linea de la salida; y ninguna
+    linea que no este en la lista. Una comision y el 5 % paran en los dos modos."""
+    for semilla, modo in product(range(SEMILLAS), MODOS):
+        if (semilla, modo) not in vistas:
+            c = inventar(semilla)
+            vistas[semilla, modo] = del_guion(comando, enfrentado, semilla, c, modo)
+    for ident, modo in product(("comision", "fuera-maximo"), MODOS):
+        suyas = [x for (_, m), (_, lineas) in vistas.items() if m == modo for x in lineas]
+        assert any(x.startswith(f"NO CALCULA [{ident}]") for x in suyas), (ident, modo)
     assert {codigo for codigo, _ in vistas.values()} == {0, 3}
     con_rotulo = [x for _, lineas in vistas.values() for x in lineas]
     lineas = {x.removesuffix(ROTULO) for x in con_rotulo}
@@ -4122,12 +4799,38 @@ def test_las_semillas_llegan_a_todo_lo_que_se_puede_imprimir(
 def test_las_semillas_traen_los_casos_raros() -> None:
     """Lo que la salida no ensena: que los libros inventados traen de verdad cada situacion."""
     praga = ZoneInfo("Europe/Prague")
-    hay: Counter[str] = Counter()
+    estados = ("comprobado", "no válida", "saltado", "sin declarar")
+    hay = Counter({f"{estado} en el puesto {n}": 0 for estado in estados for n in range(1, 5)})
     for semilla in range(SEMILLAS):
         c = inventar(semilla)
         escalas = {c.doc["meses"][mes]["precio_por_punto"] for mes in c.filas}
         hay["escalas distintas"] += len(escalas) > 1
+        bloques = c.doc["meses"]
+        for n, mes in enumerate(LISTA, start=1):
+            estado = bloques[mes]["estado"] if mes in bloques else "sin declarar"
+            hay[f"{estado} en el puesto {n}"] += 1
+        hay["saltado antes de tiempo"] += list(bloques) != list(LISTA)[: len(bloques)]
+        leidos = c.doc["costes_reales"]
+        hay["costes sin leer"] += leidos == "sin leer"
+        hay["costes sin via"] += "sin_via" in leidos
+        hay["costes leidos"] += "comision" in leidos
+        hay["los cuatro comprobados"] += len(c.filas) == len(LISTA)
         for mes, ops in c.filas.items():
+            bloque = bloques[mes]
+            hay["ordenes sin llenar"] += bloque["filas_sin_llenar"] > 0
+            hay["filas de otro mes"] += bloque["filas_de_otro_mes"] > 0
+            punto = Decimal(bloque["precio_por_punto"])
+            apuestas: dict[Any, set[Any]] = {}
+            for o in ops:
+                clave = (o["inicio"], o["direccion"], o["entrada"], o["stop"])
+                apuestas.setdefault(clave, set()).add((o["salida"], o["fin"]))
+                d = CERO if o["stop"] is None else abs(o["entrada"] - o["stop"]) / punto
+                hay["D de 1,5 justo"] += d == SPREAD
+                hay["D por encima de 1,5 por poco"] += SPREAD < d < 2
+            cuantas = Counter((o["inicio"], o["direccion"], o["entrada"], o["stop"]) for o in ops)
+            hay["apuesta en dos filas"] += 2 in cuantas.values()
+            hay["apuesta en tres filas"] += 3 in cuantas.values()
+            hay["apuesta con salidas distintas"] += any(len(x) > 1 for x in apuestas.values())
             assert all(o["fin"] >= o["inicio"] for o in ops)
             assert [o["orden"] for o in ops] == list(range(1, len(ops) + 1))
             assert {o["dia"] for o in ops} <= set(mercado(mes))
@@ -4161,15 +4864,23 @@ def test_las_semillas_traen_los_casos_raros() -> None:
         pytest.param(["--zzz", "20123.45"], id="otra-opcion"),
         pytest.param(["--libro"], id="sin-valor"),
         pytest.param(None, id="sin-raiz"),
+        pytest.param(["--modo", "zzz"], id="otro-modo"),
+        pytest.param(["--modo"], id="modo-sin-valor"),
+        pytest.param(["--sin-modo"], id="sin-modo"),
     ],
 )
 def test_los_argumentos_malos_no_se_repiten(
     comando: ModuleType, repo: Repo, capsys: pytest.CaptureFixture[str], sueltos: list[str] | None
 ) -> None:
+    """El modo es obligatorio, y sin el no se supone ninguno."""
     ruta = repo.escribir("declaracion.yaml", MINIMO)
-    raiz = [] if sueltos is None else ["--raiz", str(repo.raiz)]
+    argumentos = ["--declaracion", str(ruta), "--modo", "lectura", *(sueltos or [])]
+    if sueltos is not None:
+        argumentos = ["--raiz", str(repo.raiz), *argumentos]
+    if sueltos == ["--sin-modo"]:
+        argumentos = argumentos[:4]
     capsys.readouterr()
-    codigo = comando.main([*raiz, "--declaracion", str(ruta), *(sueltos or [])])
+    codigo = comando.main(argumentos)
     visto = capsys.readouterr()
     comprobar_error((codigo, visto.out.splitlines()), "declaracion/argumento")
     assert visto.err == "" and "zzz" not in visto.out and "20123" not in visto.out
@@ -4179,12 +4890,12 @@ def test_los_argumentos_malos_no_se_repiten(
 def test_los_dias_operados_caben_en_su_mes(
     comando: ModuleType, repo: Repo, dias: int, vale: bool
 ) -> None:
-    """Es el unico numero de un mes caido que se imprime. Abril tiene 30 dias."""
-    meses = {"2024-07": saltado(), "2024-04": no_valida("otra", dias=dias)}
-    c = caso(meses, operativa="sin escribir")
+    """Es el unico numero de un mes caido que se imprime, y solo al acabar. Abril tiene 30 dias."""
+    c = cerrado({"2024-04": no_valida("otra", dias=dias)}, operativa="sin escribir")
     salida = medir(comando, repo, repo.declarar(c.doc), [])
     if vale:
-        assert salida == (0, ["N 0", "toca pedir 2024-08"])
+        assert salida[0] == 0 and salida[1][:2] == ["N 0", "LECTURA: insuficiente"]
+        assert NO_VALIO.format(mes="2024-04", causa="otra", dias=dias) in salida[1]
     else:
         comprobar_error(salida, FORMA, "dias_operados")
 
@@ -4213,7 +4924,7 @@ def test_solo_valen_de_fuente_los_informes_y_los_encargos(
         c.doc["operativa"]["fuente"] = donde
         salida = medir(comando, repo, repo.declarar(c.doc), [])
         if vale:
-            assert salida == (0, ["N 0", "toca pedir 2024-07"])
+            assert salida == antes_de_leer(0, "ninguno", "2024-07")
         else:
             comprobar_error(salida, "declaracion/fuente", "operativa")
 
@@ -4224,7 +4935,7 @@ def test_un_solo_libro_con_las_filas_de_dos_meses(
 ) -> None:
     """Una pestana con las 69 de julio y las 66 de abril, y cada mes declara las suyas: el lector
     aparta las del otro sin decirlo y el recuento cuadraria. Copiarlo con otro nombre es igual."""
-    c = base()
+    c = cerrado({"2024-07": repartir(JULIO, 69), "2024-04": repartir(ABRIL, 66)})
     ruta = repo.libro("2024-07", [fila_de(o) for ops in c.filas.values() for o in ops])
     rutas = {"2024-07": ruta, "2024-04": ruta.with_name("otra.xlsx") if copiado else ruta}
     if copiado:
@@ -4249,13 +4960,9 @@ def test_un_solo_libro_con_las_filas_de_dos_meses(
 def test_la_mediana_de_un_mes_que_no_ha_terminado(
     comando: ModuleType, repo: Repo, mes: str, dia: str, vale: bool
 ) -> None:
-    """Con «no cubre» en los dos medidos, manda la de fuera y quita el PROVISIONAL. Que un mes que
+    """Con «no cubre» en todos los medidos, manda la de fuera y quita el PROVISIONAL. Que un mes que
     no ha llegado «no cubre» es verdad."""
-    c = base(
-        costes_reales=costes(
-            {"2024-07": "no cubre", "2024-04": "no cubre", mes: "1.2", "2027-03": "no cubre"}
-        )
-    )
+    c = base(costes_reales=costes({mes: "1.2", "2027-03": "no cubre"}))
     c.doc["declarado_el"] = dia
     codigo, lineas = lanzar(comando, repo, c)
     if vale:
@@ -4267,8 +4974,14 @@ def test_la_mediana_de_un_mes_que_no_ha_terminado(
 @pytest.mark.parametrize(
     ("viejo", "nuevo"),
     [
-        pytest.param("n_minimo o hay menos", "n_minimo y hay menos", id="antes-de-leer"),
-        pytest.param("remuestreo mayor que 0", "remuestreo mayor que 0.05", id="gana"),
+        pytest.param("solo N, los meses", "N, la esperanza, los meses", id="antes-de-leer"),
+        pytest.param("y las dos formas dan no_gana", "y una forma da no_gana", id="freno-para"),
+        pytest.param("solo la palabra para o", "la esperanza y la palabra para o", id="freno-da"),
+        pytest.param("llega al menor de los dos", "llega al mayor de los dos", id="pocos-dias"),
+        pytest.param("el cronológico, con todos", "el de la lista, con todos", id="orden-de-dias"),
+        pytest.param("su salida es la peor de", "su salida es la mejor de", id="misma-apuesta"),
+        pytest.param("una D menor o igual que", "una D menor que", id="d-minima"),
+        pytest.param("no es mayor que 0, la lectura", "es menor que 0, la lectura", id="dolares"),
         pytest.param("de esos saldos llega a", "de esos saldos pasa de", id="falla-d"),
         pytest.param("viernes, en registro", "sábado, en registro", id="dia-de-mercado"),
         pytest.param("la mayor de las medianas", "la menor de las medianas", id="medianas"),
@@ -4311,7 +5024,7 @@ def test_otra_escala_en_un_mes_tiene_que_juntar_los_precios(
     if vale:
         assert codigo == 0 and "LECTURA: gana, PROVISIONAL" in lineas
     else:
-        comprobar_error((codigo, lineas), "libro/unidad", "2024-07, 2024-04")
+        comprobar_error((codigo, lineas), "libro/unidad", "2024-07, 2024-04, 2024-08")
 
 
 @pytest.mark.parametrize(
@@ -4333,19 +5046,19 @@ def test_con_tres_meses_basta_uno_en_otra_escala(
 def test_un_mes_sin_filas_no_tiene_escala_que_comparar(comando: ModuleType, repo: Repo) -> None:
     c = caso({"2024-07": repartir(JULIO, 120), "2024-04": []})
     c.doc["meses"]["2024-04"]["precio_por_punto"] = "10"
-    assert lanzar(comando, repo, c) == (0, ["N 120", "toca pedir 2024-08"])
+    assert lanzar(comando, repo, c) == antes_de_leer(120, "2024-07, 2024-04", "2024-08")
 
 
-def test_las_identicas_declaradas_se_cuentan(comando: ModuleType, crit: Any) -> None:
-    """Tres veces la misma en julio y dos en abril: sobran 2 + 1. Sin repetidas no hay linea."""
-    julio, abril = repartir(JULIO, 69), repartir(ABRIL, 66)
-    c = caso({"2024-07": [*julio, julio[0], julio[0]], "2024-04": [*abril, abril[5]]})
-    for bloque in c.doc["meses"].values():
-        bloque["filas_identicas"] = {"cita": CITA_IDENTICAS, "fuente": FUENTE}
-    codigo, lineas = resolver(comando, crit, c)
+def test_repetir_filas_no_sube_la_n(comando: ModuleType, repo: Repo) -> None:
+    """Tres veces la misma en julio y dos en abril, por sus libros: sale el ejemplo, salvo el
+    control, que cuenta las 204 filas."""
+    c = base()
+    julio, abril = c.filas["2024-07"], c.filas["2024-04"]
+    repetidas = {"2024-07": [*julio, julio[0], julio[0]], "2024-04": [abril[5], *abril]}
+    codigo, lineas = lanzar(comando, repo, cerrado(c.filas | repetidas))
     assert codigo == 0
-    assert lineas[1] == "N 138; meses: 2024-07, 2024-04"
-    assert lineas[3] == "filas idénticas a otra de su mes, declaradas órdenes distintas: 3"
+    distintas = [(a, b) for a, b in zip(lineas, EJEMPLO, strict=False) if a != b]
+    assert distintas == [(EJEMPLO[3].replace("201", "204"), EJEMPLO[3])]
 
 
 @pytest.mark.parametrize("fin", ["9999/12/31 23:59:59", "9999/12/30 23:30:00"])
@@ -4576,17 +5289,17 @@ def test_la_cabecera_se_encuentra_como_la_encuentra_el_lector(
 
 
 def test_un_libro_con_un_mes_en_cada_pestana(comando: ModuleType, repo: Repo) -> None:
-    """El mismo libro en los dos meses, con otra pestana: ninguna fila es de otro mes."""
+    """El mismo libro en los tres meses, con otra pestana: ninguna fila es de otro mes."""
     c = base()
     preparar(repo, c)
     entrada = dict(next(iter(repo.libros.values())))
     ruta = Path(c.doc["meses"]["2024-07"]["libro"]["ruta"])
-    pestanas = {"2024-07": "de julio", "2024-04": "de abril"}
+    pestanas = {"2024-07": "de julio", "2024-04": "de abril", "2024-08": "de agosto"}
     partes = {
         HOJA.format(n): hoja([fila_de(o) for o in c.filas[mes]])
         for n, mes in enumerate(pestanas, start=1)
     }
-    paquete(ruta, [("de julio", 1), ("de abril", 2)], partes)
+    paquete(ruta, [(nombre, n) for n, nombre in enumerate(pestanas.values(), start=1)], partes)
     repo.libros[sha256_de(ruta)] = entrada
     repo.escribir_libros()
     for mes, pestana in pestanas.items():
@@ -4645,10 +5358,16 @@ def test_un_fichero_roto_para(
             id="comision-del-criterio-no-nula",
         ),
         pytest.param(
-            [("n_minimo o hay menos de dos meses", "n_minimo o hay menos de uno meses")],
+            [("además, o hay menos de dos comprobados", "además, o hay menos de uno comprobados")],
             "criterio/frase",
-            "lectura.antes_de_leer.cuando",
+            "lectura.insuficiente",
             id="minimos-de-meses-sin-cruzar",
+        ),
+        pytest.param(  # cuatro menos dos que faltan son dos, y aun podria salir gana
+            [("al menos tres meses comprobados que", "al menos dos meses comprobados que")],
+            "criterio/frase",
+            "lectura.dos_que_faltan",
+            id="gana-aunque-falten-dos",
         ),
         pytest.param(
             [
@@ -4730,13 +5449,28 @@ def test_mas_declaraciones_malas(
     comprobar_error(medir(comando, repo, repo.declarar(doc), LIBROS_RICA), ident)
 
 
+def test_sin_el_escrito_de_la_operativa_no_se_abre_ni_el_primer_libro(
+    comando: ModuleType, repo: Repo
+) -> None:
+    julio = repartir(JULIO, 3)
+    solo = caso({"2024-07": julio}, operativa="sin escribir")
+    con_abril = caso({"2024-07": julio, "2024-04": no_valida("otra")}, operativa="sin escribir")
+    for c in (solo, con_abril):
+        comprobar_error(lanzar(comando, repo, c), "declaracion/operativa")
+
+
+def test_los_saltados_van_tambien_en_el_orden_de_la_lista(comando: ModuleType, repo: Repo) -> None:
+    c = caso({"2024-01": saltado(), "2024-08": saltado()}, operativa="sin escribir")
+    comprobar_error(lanzar(comando, repo, c), "declaracion/meses")
+
+
 def test_el_dia_de_una_fila_no_es_el_del_huso_del_horario(comando: ModuleType, repo: Repo) -> None:
     """dias-en-el-huso-del-horario: las 00:30 del 11 en Madrid son las 18:30 del 10 en Nueva York,
     y el 10 se declara sin velas. El dia es el 11, y no es ningun error."""
     c = caso({"2024-07": [op("2024-07-11", "00:30")]})
     c.doc["meses"]["2024-07"]["horario"] = horario("04:00", "06:00", "America/New_York")
     c.doc["meses"]["2024-07"]["dias_sin_velas"]["dias"] = ["2024-07-10"]
-    assert lanzar(comando, repo, c) == (0, ["N 1", "toca pedir 2024-04"])
+    assert lanzar(comando, repo, c) == antes_de_leer(1, "2024-07", "2024-04")
 
 
 def test_un_libro_que_no_existe_no_ensena_su_ruta(comando: ModuleType, repo: Repo) -> None:
@@ -4758,12 +5492,12 @@ def test_un_percentil_0_con_denominadores_enormes(comando: ModuleType) -> None:
 
 
 def test_las_medianas_a_0_estan_leidas(comando: ModuleType, crit: Any) -> None:
-    """medianas-0-no-son-leidas: los dos meses, cubiertos, asi que el gana no es PROVISIONAL."""
-    c = base(costes_reales=costes({"2024-07": "0", "2024-04": "0"}))
+    """medianas-0-no-son-leidas: los tres, cubiertos, asi que el gana no es PROVISIONAL."""
+    c = base(costes_reales=costes(dict.fromkeys(LISTA[:3], "0")))
     codigo, lineas = resolver(comando, crit, c)
     assert codigo == 0
     assert seccion(lineas, "## Costes reales") == [
-        f"{mes}: spread mediano 0.0000; se resta además 0.0000" for mes in ("2024-07", "2024-04")
+        f"{mes}: spread mediano 0.0000; se resta además 0.0000" for mes in LISTA[:3]
     ]
     assert linea(lineas, "LECTURA: ") == "LECTURA: gana"
 
@@ -4772,8 +5506,7 @@ def test_el_stop_de_la_que_gana_lleva_el_spread(comando: ModuleType, crit: Any) 
     """el-stop-siempre-1R: con D = 7,5 el spread son 0,2 R. Cuatro de -1 R y una que gana: antes de
     sumarla, menos el spread, 4 x 1,2 + 1,2 = 6 justos (con un stop de 1, 5,8); tal cual, 5."""
     patron = {X: [*racha(X, 4, d="7.5"), mov(X, "14:00", "14:05", "1.5", "7.5")]}
-    c = caso({"2024-07": que_gana("2024-07", patron), "2024-04": que_gana("2024-04")})
-    codigo, lineas = resolver(comando, crit, c)
+    codigo, lineas = resolver(comando, crit, con_patron(patron))
     assert codigo == 0
     comprobar_cuenta(lineas, D_EN_LAS_DOS[1:])
 
@@ -4781,11 +5514,9 @@ def test_el_stop_de_la_que_gana_lleva_el_spread(comando: ModuleType, crit: Any) 
 def test_una_p_de_0_con_usd_0_no_tiene_signo(comando: ModuleType, crit: Any) -> None:
     """control-cuenta-las-de-p-0: no casa ni deja de casar; contada dos veces, «no casan -1»."""
     julio = [*repartir(JULIO, 69), op("2024-07-05", "18:00", p="0", usd="0")]
-    codigo, lineas = resolver(
-        comando, crit, caso({"2024-07": julio, "2024-04": repartir(ABRIL, 66)})
-    )
+    codigo, lineas = resolver(comando, crit, cerrado(base().filas | {"2024-07": julio}))
     assert codigo == 0
-    assert linea(lineas, "control ").endswith("casan 135; no casan 0; sin signo 1")
+    assert linea(lineas, "control, ").endswith("casan 201; no casan 0; sin signo 1")
 
 
 # =========================================================================== 15. las mutaciones
@@ -4804,13 +5535,58 @@ def con_declaracion(cambio: Cambio) -> Prueba:
     return prueba
 
 
-def con_filas(hacer: Callable[[], Caso]) -> Prueba:
+def con_filas(hacer: Callable[[], Caso], modo: str = "lectura") -> Prueba:
     """Lo que da `resolver` con ese caso."""
 
     def prueba(guion: ModuleType, repo: Repo) -> Any:
-        return resolver(guion, guion.cargar_el_criterio(repo.raiz), hacer())
+        return resolver(guion, guion.cargar_el_criterio(repo.raiz), hacer(), modo)
 
     return prueba
+
+
+def con_libros(hacer: Callable[[], Caso]) -> Prueba:
+    """Lo que da `medir` con ese caso y sus libros."""
+    return lambda guion, repo: lanzar(guion, repo, hacer())
+
+
+def _seis_partidas() -> Caso:
+    """Seis de 100 apuestas en dos cierres: juntas, la peor salida pierde y el dinero gana."""
+    partidas = [
+        op(dia, "16:00", p=p, usd=usd)
+        for p, usd in (("-10", "-200"), ("30", "2700"))
+        for dia in JULIO[:6]
+    ]
+    return cerrado({"2024-07": [*repartir(JULIO, 94), *partidas], "2024-04": repartir(ABRIL, 66)})
+
+
+def _una_de_mas(hora: str = "16:00", **kw: Any) -> Caso:
+    """El de siempre, con otra en julio."""
+    c = base()
+    return cerrado(c.filas | {"2024-07": [*c.filas["2024-07"], op(X, hora, **kw)]})
+
+
+def _en_cinco_dias() -> Caso:
+    """125, 25 al dia."""
+    dias = {"2024-07": JULIO[:3], "2024-04": ABRIL[:2]}
+    return cerrado(
+        {m: [op(d, f"10:{i}") for d in ds for i in range(10, 35)] for m, ds in dias.items()}
+    )
+
+
+def _dinero_a_0(usd: str = "110") -> Caso:
+    """Cada dia, 2 x 110 x 0,9 = 198 y 180 x 1,1 = 198; sin quitar el spread, sobran 40."""
+    horas = (("10:00", "15", usd), ("11:00", "15", usd), ("12:00", "-15", "-180"))
+    return cerrado(
+        {
+            mes: [op(dia, hora, p=p, usd=suyo) for dia in mercado(mes) for hora, p, suyo in horas]
+            for mes in LISTA[:3]
+        }
+    )
+
+
+def _repetida_sin_declarar(guion: ModuleType, repo: Repo) -> Any:
+    fila = ["2024/07/02 10:00:00", "buy", "20000", "19990", "", "", ""]
+    return julio_con(guion, repo, [fila], con_cuentas(sin_llenar=1))
 
 
 def _suma_cero(guion: ModuleType, _: Repo) -> Any:
@@ -4831,11 +5607,7 @@ def _revienta(guion: ModuleType, repo: Repo) -> Any:
         guion.__dict__["resolver"] = bueno
 
 
-def _en_julio(patron: Mapping[str, Sequence[Op]]) -> Caso:
-    return caso({"2024-07": que_gana("2024-07", patron), "2024-04": que_gana("2024-04")})
-
-
-# Las diez que mas protegen, de las 112 de W5: el texto, su cambio y con que se nota
+# Las que mas protegen, de las 112 de W5 y de la enmienda: el texto, su cambio y con que se nota
 MUTACIONES: dict[str, tuple[str, str, Prueba]] = {
     # la entrada por la salida: lo que pierde gana
     "cabeceras-sin-orden": (
@@ -4859,15 +5631,82 @@ MUTACIONES: dict[str, tuple[str, str, Prueba]] = {
     ),
     # con un mes vacio al lado, saldria la cifra de un mes solo
     "basta-con-meses-vacios": (
-        "sum(n > 0 for n in ns) >= crit.minimo_meses",
-        "len(ns) >= crit.minimo_meses",
-        con_filas(lambda: caso({"2024-07": repartir(JULIO, 115), "2024-04": []})),
+        "len({o.mes for o in ops}) < crit.minimo_meses",
+        "len({dia[:7] for dia in dias}) < crit.minimo_meses",
+        con_filas(lambda: cerrado({"2024-07": repartir(JULIO, 115), "2024-04": []})),
+    ),
+    "con-dos-meses-gana": (
+        '"gana": aportan >= crit.meses_para_gana',
+        '"gana": aportan >= crit.minimo_meses',
+        con_filas(
+            lambda: cerrado({"2024-07": repartir(JULIO, 60), "2024-04": repartir(ABRIL, 60)})
+        ),
+    ),
+    # una cifra con agosto a medio pedir
+    "leer-en-cuanto-hay-muestra": (
+        "if pendientes and decl.faltan() < crit.tope_faltan:",
+        "if pendientes and len(ops) < crit.n_minimo:",
+        con_filas(lambda: caso(base().filas)),
+    ),
+    "el-freno-con-un-mes-posterior": (
+        "if any(mes in decl.meses and not isinstance(decl.meses[mes], Saltado) for mes in "
+        "posteriores):",
+        "if not posteriores:",
+        con_filas(lambda: caso(base("-5").filas), "freno"),
+    ),
+    "pocos-dias-sin-mirar": (
+        "        or se_ve_un_dia([o.dia for o in ops], dias, crit)\n",
+        "",
+        con_filas(_en_cinco_dias),
+    ),
+    "leer-sin-costes": (
+        "    if decl.costes is None:\n        texto",
+        "    if False:\n        texto",
+        con_filas(lambda: base(costes_reales="sin leer")),
+    ),
+    "la-d-del-spread-justo-se-mide": (
+        "/ m.punto <= crit.spread",
+        "/ m.punto < crit.spread",
+        con_filas(lambda: _una_de_mas(d="1.5")),
+    ),
+    "la-mejor-salida": (
+        "salida=min(grupo",
+        "salida=max(grupo",
+        con_filas(lambda: _una_de_mas("10:00", p="-10")),
+    ),
+    "el-control-con-una-sola": (
+        "if no_casan > crit.tope_sin_casar and",
+        "if no_casan >= crit.tope_sin_casar and",
+        con_libros(lambda: caso({"2024-07": con_control_malo(repartir(JULIO, 3), 1)})),
+    ),
+    "el-control-con-las-juntas": (
+        "comprobar_control(decl.comprobados(), filas, crit)",
+        "comprobar_control("
+        "decl.comprobados(), {k: juntar_apuestas(v) for k, v in filas.items()}, crit)",
+        con_libros(_seis_partidas),
+    ),
+    "la-posicion-abierta-sin-mirar": (
+        "if repetidas != m.repetidas:",
+        "if False:",
+        _repetida_sin_declarar,
+    ),
+    "la-suma-a-0-gana": ("dinero <= 0:", "dinero < 0:", con_filas(_dinero_a_0)),
+    "la-suma-sin-quitar-el-spread": (
+        'total -= abs(usd) / p * restas[m.mes]["menos_spread"]',
+        "total -= 0",
+        con_filas(_dinero_a_0),
+    ),
+    # 5.000 USD en una décima de punto: el spread se llevaria 75.000
+    "el-spread-de-la-que-no-se-mueve": (
+        "            if p > crit.spread:\n",
+        "            if p:\n",
+        con_filas(lambda: _una_de_mas(p="0.1", usd="5000")),
     ),
     "dias-solo-con-operaciones": (
         "dias = [dia for mes in sorted(abarca) for dia in abarca[mes]]",
         "dias = sorted({o.dia for o in ops})",
         con_filas(
-            lambda: caso(
+            lambda: cerrado(
                 {"2024-07": repartir(JULIO[:6], 60), "2024-04": repartir(ABRIL[:4], 40, p="4")}
             )
         ),
@@ -4882,21 +5721,19 @@ MUTACIONES: dict[str, tuple[str, str, Prueba]] = {
         "[max(Fraction(1), (o.d + resta[nombre]) / o.d) for o, _ in suyas],",
         "[Fraction(1) for _ in suyas],",
         con_filas(
-            lambda: _en_julio({X: [*racha(X, 4, d="7.5"), mov(X, "14:00", "14:05", "1.5", "7.5")]})
+            lambda: con_patron({X: [*racha(X, 4, d="7.5"), mov(X, "14:00", "14:05", "1.5", "7.5")]})
         ),
     ),
     # seis de -1 R son 3.000 justos, y el saldo de corte ya va por encima del capital
     "diaria-sobre-el-corte": (
         "s.corte - s.valor >= diaria * capital",
         "s.corte - s.valor >= diaria * s.corte",
-        con_filas(lambda: _en_julio({X: racha(X, 6)})),
+        con_filas(lambda: con_patron({X: racha(X, 6)})),
     ),
-    "provisional-solo-sin-leer": (
-        'return "gana" if _medianas_leidas(decl.costes) else crit.provisional',
-        'return "gana" if decl.costes is not None else crit.provisional',
-        con_filas(
-            lambda: base(costes_reales=costes({"2024-07": "no cubre", "2024-04": "no cubre"}))
-        ),
+    "provisional-solo-sin-via": (
+        "sin_costes = _spread_del_mes(crit.lista[0], decl) is None",
+        "sin_costes = isinstance(decl.costes, CostesSinVia)",
+        con_filas(lambda: base(costes_reales=costes({}))),
     ),
     "excepcion-con-su-texto": (
         'f"un error no previsto ({type(exc).__name__})"',

@@ -10,6 +10,13 @@ extrajo el texto; **las citas son literales de ese texto**, no de un resumen. Co
 **2026-09-25 entre las 19:32 y las 19:36 UTC**. Las copias descargadas no se versionan. No se ha usado
 ningún foro ni blog. Lo que no aparece en fuente oficial dice **NO ENCONTRADA**.
 
+> **RECUADRO del 2026-12-23 (`trabajo/enmienda-premisa-nasdaq`; informe cerrado: el cuerpo no se toca).
+> El límite de pérdida diaria, en el formulario de compra.** Lo miró Aleks el 2026-12-22, y aquí va
+> parafraseado: para un 2-Step con cuenta Swing de 100.000 USD, el formulario enseña un 5 % de pérdida
+> diaria y un 10 % total. La web de FTMO anuncia un 3 % diario para lo que compren desde el 2026-12-17
+> los traders de unos países que no nombra, y el formulario no se lo aplica a Aleks. Se vuelve a mirar
+> el día de la compra. No cambia ningún parámetro ni ninguna cifra pre-registrada.
+
 ## 1. Lo que preguntan A-27 y A-28, y lo que el repositorio da por supuesto
 
 **A-27 y A-28 no son reglas: son MEDICIONES** en la plataforma. Las dos están ABIERTAS y no son

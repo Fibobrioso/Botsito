@@ -144,6 +144,8 @@ C (ADR-0099 §7); ese ADR lo decide Aleks.
 > `Backtest enero 2024`: fuera de ella la guardia lo niega, porque un libro de NAS100 del mismo mes se
 > llama igual. Lo demás de «Cómo entra» no cambia.
 
+> **RECUADRO de ADR-0103 (2026-12-23, `trabajo/enmienda-premisa-nasdaq`; el cuerpo y los recuadros anteriores no se tocan).** En NAS100, los meses que se piden y se leen los fija ADR-0103, puntos 1, 2 y 4.
+
 ### 3. El backtest del trader: las dos medidas
 
 Por operación, con la entrada, el stop inicial y el precio de salida del libro:
@@ -195,6 +197,8 @@ fijo, y «no concluyente» por riesgo con «no gana» con lote fijo) se leen com
 concluyente».
 
 > **RECUADRO de ADR-0102 (2026-12-21, `trabajo/adr-premisa-nasdaq`; el cuerpo no se toca).** Esta medida no se completa: julio de 2024 en EURUSD no se hace y enero no se mide solo. La premisa se mide en el NAS100 con docs/plan/PREMISA-NASDAQ.yaml.
+
+> **RECUADRO de ADR-0103 (2026-12-23, `trabajo/enmienda-premisa-nasdaq`; el cuerpo y el recuadro anterior no se tocan).** En NAS100, los límites de cuenta los fija ADR-0103, punto 3; lo que este §4 pide para cambiar el riesgo sigue en pie.
 
 ### 5. Diagnóstico: su registro frente a nuestra réplica, mes por mes
 
