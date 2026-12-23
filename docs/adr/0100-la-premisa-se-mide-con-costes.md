@@ -136,6 +136,14 @@ C (ADR-0099 §7); ese ADR lo decide Aleks.
 > de ello saca ni mete ninguna fila ni mueve ninguna cifra de PREMISA-COSTES.yaml, que sigue fijado por
 > su sha256. Julio de 2024 no tiene esta excepción (ADR-0101, punto 2).
 
+> **RECUADRO (2026-12-22, `trabajo/guardia-bloquea`; el cuerpo y los recuadros anteriores no se
+> tocan). Decisión del consultor.** Para los libros de NAS100, la lista que amplía cada rama de
+> entrada no es `MESES_DE_DESARROLLO`, que no distingue el mercado, sino `MESES_LEGIBLES_NAS100`, que
+> empieza vacía. Cada rama añade solo su mes, con sus tests. La carpeta de esos libros lleva NAS100 en
+> el nombre, y así la guardia los distingue. Enero de 2024 en EURUSD se lee solo en su carpeta,
+> `Backtest enero 2024`: fuera de ella la guardia lo niega, porque un libro de NAS100 del mismo mes se
+> llama igual. Lo demás de «Cómo entra» no cambia.
+
 ### 3. El backtest del trader: las dos medidas
 
 Por operación, con la entrada, el stop inicial y el precio de salida del libro:

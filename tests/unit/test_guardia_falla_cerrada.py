@@ -59,6 +59,14 @@ def _sitios() -> dict[str, dict[str, Any]]:
     return sitios
 
 
+def test_todo_hook_pretooluse_bloquea_si_falla() -> None:
+    sitios = _sitios()
+    con_hook = {n for n, doc in sitios.items() if list(_hooks_pretooluse(doc))}
+    assert con_hook >= {"settings.json", "revisor.md", "auditor-encargo.md"}
+    faltan = {n: f for n, doc in sitios.items() if (f := _sin_ajuste(doc))}
+    assert faltan == {}, 'sin `"onFailure": "block"`: un fallo suyo deja pasar la herramienta'
+
+
 def test_un_hook_nuevo_sin_el_ajuste_se_ve() -> None:
     """Que el test de arriba puede fallar: un hook mas, sin el ajuste o con `continue`."""
     bueno = {"type": "command", "command": "a", "onFailure": "block"}
@@ -142,6 +150,30 @@ def test_un_fallo_interno_de_solo_lectura_bloquea(
     assert "RuntimeError: fallo provocado" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize(("clave", "pieza"), [("guardia", "analizar_bash"), ("solo", "tokenizar")])
+def test_un_bloqueo_sin_motivo_o_que_no_se_puede_decir_bloquea_igual(
+    modulos: dict[str, ModuleType], monkeypatch: pytest.MonkeyPatch, clave: str, pieza: str
+) -> None:
+    """Del ataque: los dos preguntaban `if motivo`, y uno vacio era «pasa»."""
+    modulo = modulos[clave]
+    guardia = modulo if clave == "guardia" else modulo.guardia
+
+    def bloquea(*_: Any, **__: Any) -> Any:
+        raise guardia.BloqueoError("")
+
+    evento = {"tool_name": "Bash", "tool_input": {"command": "git status"}, "cwd": str(RAIZ)}
+    with monkeypatch.context() as m:
+        m.setattr(guardia, pieza, bloquea)
+        assert _main(modulo, evento, m) == 2
+        m.setattr(sys, "stderr", SimpleNamespace(write=_sin_sitio, flush=_sin_sitio))
+        assert _main(modulo, evento, m) == 2
+    assert _main(modulo, evento, monkeypatch) == 0
+
+
+def _sin_sitio(*_: Any) -> Any:
+    raise OSError("no queda sitio")
+
+
 # -------------------------------------------------------------- lo que no es un evento, por stdin
 def _proceso(guion: str, entrada: bytes) -> subprocess.CompletedProcess[bytes]:
     return subprocess.run(
@@ -169,6 +201,12 @@ def _proceso(guion: str, entrada: bytes) -> subprocess.CompletedProcess[bytes]:
         b"[" * 100_000,
         b'{"tool_name": "Bash", "tool_input": ["git status"]}',
         b'{"tool_name": "Bash", "tool_input": "git status"}',
+        b'{"tool_name": "Bash", "tool_input": {"command": ["git", "status"]}}',
+        b'{"tool_name": ["Bash"], "tool_input": {"command": "git status"}}',
+        b'{"tool_input": {"command": "git status"}}',
+        b'{"tool_name": "Bash", "tool_input": {"cmd": "git status"}}',
+        b'{"tool_name": "Bash", "tool_input": null}',
+        b"{}",
     ],
     ids=lambda e: e[:24].decode("latin-1") or "vacio",
 )
@@ -176,6 +214,19 @@ def test_lo_que_no_es_un_evento_sale_con_2(guion: str, entrada: bytes) -> None:
     r = _proceso(guion, entrada)
     assert r.returncode == 2, r.stderr[-300:]
     assert r.stderr.strip(), "bloquea sin decir por que"
+
+
+@pytest.mark.parametrize(
+    ("herramienta", "campo"),
+    [("Read", "file_path"), ("Grep", "path"), ("Glob", "pattern"), ("PowerShell", "command")],
+)
+def test_un_campo_que_no_es_texto_se_bloquea(
+    modulos: dict[str, ModuleType], herramienta: str, campo: str
+) -> None:
+    """`str()` de una lista daba una ruta que no existe, y pasaba."""
+    g = modulos["guardia"]
+    evento = {"tool_name": herramienta, "tool_input": {campo: ["docs"]}, "cwd": str(RAIZ)}
+    assert "no es texto" in str(g.decidir(evento, g.Politica(RAIZ)))
 
 
 @pytest.mark.parametrize(

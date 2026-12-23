@@ -20,6 +20,7 @@ Falla CERRADO (`trabajo/guardia-bloquea`): un fallo propio, o un evento que no s
 
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import re
@@ -30,7 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 try:
     import guardia  # el tokenizador de bash, el mismo de la guardia
-except Exception as exc:  # noqa: BLE001  # con la guardia rota, tampoco se decide
+except BaseException as exc:  # noqa: BLE001  # con la guardia rota, tampoco se decide
     print(f"solo_lectura: no se puede cargar la guardia ({exc!r}); se bloquea", file=sys.stderr)
     sys.exit(2)
 
@@ -94,7 +95,7 @@ def motivo(comando: str) -> str | None:
     try:
         lex = guardia.tokenizar(comando)
     except guardia.BloqueoError as exc:
-        return str(exc)
+        return str(exc) or "bloqueado sin motivo"
     for cmd in guardia.comandos(lex):
         for op, destino in cmd.salidas:
             if op == ">&" or destino.texto.lower() in {"/dev/null", "nul", "&1", "&2", "1", "2"}:
@@ -147,12 +148,15 @@ def _decidir(crudo: bytes) -> str | None:
     evento = json.loads(crudo.decode("utf-8"))
     if not isinstance(evento, dict):
         return "el evento no es un objeto JSON, y no se puede decidir"
-    if evento.get("tool_name") != "Bash":
+    herramienta, entrada = evento.get("tool_name"), evento.get("tool_input")
+    if not isinstance(herramienta, str) or not herramienta:
+        return "el evento no dice que herramienta es, y no se puede decidir"
+    if herramienta != "Bash":
         return None
-    entrada = evento.get("tool_input") or {}
-    if not isinstance(entrada, dict):
-        return "la entrada de Bash no es un objeto JSON, y no se puede decidir"
-    return motivo(str(entrada.get("command", "")))
+    comando = entrada.get("command") if isinstance(entrada, dict) else None
+    if not isinstance(comando, str):
+        return "la entrada de Bash no trae un `command` de texto, y no se puede decidir"
+    return motivo(comando)
 
 
 def main() -> int:
@@ -165,10 +169,11 @@ def main() -> int:
         razon = _decidir(sys.stdin.buffer.read())
     except Exception as exc:  # noqa: BLE001  # un fallo propio bloquea (trabajo/guardia-bloquea)
         razon = f"solo_lectura fallo ({type(exc).__name__}: {exc}) y no puede decidir"
-    if razon:
+    if razon is None:
+        return 0
+    with contextlib.suppress(OSError, ValueError):  # sin poder decirlo, se bloquea igual
         print(f"SOLO LECTURA bloquea: {razon}.\nRegla: {R_SOLO_LECTURA}.", file=sys.stderr)
-        return 2
-    return 0
+    return 2
 
 
 if __name__ == "__main__":

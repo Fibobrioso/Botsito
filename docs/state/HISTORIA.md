@@ -28859,3 +28859,16 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 111 (2026-12-22).
+
+# Technical Debt PAGADA · sale de docs/state/DEUDA.md en trabajo/guardia-bloquea (2026-12-22)
+
+Condición (a), PAGADA (decisión del consultor, D8d del encargo de trabajo/guardia-bloquea). Su texto
+literal en `docs/state/DEUDA.md`, con su evidencia:
+
+- La guardia de Claude Code da enero de 2024 por legible, así que un libro de NAS100 de ese mes no estaría protegido al llegar; julio, abril y agosto de 2024 no están en su lista (ADR-PREMISA-NASDAQ.md, «Para la orden de cierre», 36). Dueño: la rama de entrada de NAS100.
+
+  (`docs/state/DEUDA.md:119`.) Condición (a): la entrada de NAS100 en la guardia de
+  trabajo/guardia-bloquea (commit 153ba102). Los libros con la marca tienen su propia lista,
+  `MESES_LEGIBLES_NAS100`, que empieza vacía, y enero de 2024 sin la marca se lee solo en
+  `Backtest enero 2024`; lo fija `tests/unit/test_guardia_nas100.py`, visto en rojo contra la guardia
+  de `main`. Lo que queda abierto entra en `docs/state/DEUDA.md` en la misma rama.

@@ -47,6 +47,16 @@ VARIANTES = (
     "Backtest NDX julio 2024",
     "Backtest USTEC julio 2024",
     "Backtest US Tech 100 julio 2024",
+    # Las del ataque (GUARDIA-BLOQUEA.md): el guion largo lo ponen solos Word y el movil.
+    "NAS\u2013100 julio 2024",
+    "NAS(100) julio 2024",
+    "NAS\u200b100 julio 2024",
+    "NASD100 julio 2024",
+    "NQ julio 2024",
+    "Backte\u0301st NAS100 julio 2024",
+    "Back test NAS100 julio 2024",
+    "Bactest NAS100 julio 2024",
+    "Copia de Backtest NAS100 julio 2024",
 )
 
 
@@ -109,14 +119,24 @@ def test_las_variantes_de_la_marca(
     g: ModuleType, repo: Path, fuera: Path, monkeypatch: pytest.MonkeyPatch, carpeta: str
 ) -> None:
     """3. Cada una se reconoce (R_NAS100 y no otra regla), dentro y fuera, y se abre con su mes."""
-    sitios = [repo / MAT / carpeta / "video.mp4", fuera / carpeta / "video.mp4"]
+    sitios = [base / carpeta / n for base in (repo / MAT, fuera) for n in ("video.mp4", "a.txt")]
     _comprobar(g, repo, [(p, "R_NAS100") for p in sitios])
     _abrir(g, monkeypatch, "2024-07")
     _comprobar(g, repo, [(p, "pasa") for p in sitios])
 
 
 @pytest.mark.parametrize(
-    "nombre", ["index.csv", "ventanas 100.csv", "columnas-100.csv", "menus 100.csv", "nas.csv"]
+    "nombre",
+    [
+        "index.csv",
+        "ventanas 100.csv",
+        "columnas-100.csv",
+        "menus 100.csv",
+        "nas.csv",
+        "AjusteCostes.csv",
+        "status-tech.csv",
+        "campus techo.mp4",
+    ],
 )
 def test_lo_que_no_es_la_marca(g: ModuleType, repo: Path, fuera: Path, nombre: str) -> None:
     """3 bis. Un plural en «-nas» seguido de 100, o «index», no es NAS100."""
@@ -366,10 +386,177 @@ def test_una_carpeta_con_la_marca_se_recorre_y_vale_para_sus_subcarpetas(
         assert _decide(g, repo, "Grep", {"pattern": "x", "path": str(notas)}) is None
 
 
+def test_una_carpeta_de_la_premisa_se_llame_como_se_llame(
+    g: ModuleType, repo: Path, fuera: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Del ataque: la carpeta solo contaba si EMPEZABA por «backtest», y con la marca y su mes pero
+    sin «Backtest» se leian las notas, el audio y las capturas."""
+    for base in (fuera, repo / "para-revisar"):
+        con_marca = base / "NAS100 julio 2024"
+        copia = base / "Copia de Backtest julio 2024"
+        _comprobar(
+            g,
+            repo,
+            [(con_marca / n, "R_NAS100") for n in ("notas.txt", "voz.m4a", "v.srt", "libro.pdf")]
+            + [(copia / n, "R_SIN_ABRIR") for n in ("video.mp4", "notas.txt", "voz.m4a")]
+            + [(con_marca / "foto.png", "R_CAPTURA"), (copia / "foto.png", "R_CAPTURA")]
+            + [
+                (base / "Copia de Backtest enero 2024" / "video.mp4", "R_NAS100"),
+                (base / "Backtest julio 24" / "video.mp4", "R_SIN_ABRIR"),
+                (base / "Backtest 2026-12-24" / "video.mp4", "pasa"),
+                (base / "Backtest agosto 2026" / "24" / "video.mp4", "pasa"),
+            ],
+        )
+    _comprobar(
+        g,
+        repo,
+        [
+            (repo / MAT / "Copia de Backtest julio 2024" / "video.mp4", "R_SIN_ABRIR"),
+            (repo / MAT / "Copia de Backtest enero 2024" / "notas.txt", "R_NAS100"),
+            (repo / MAT / "Backtest enero 2024" / "Backtest julio 2024" / "v.mp4", "R_SIN_ABRIR"),
+        ],
+    )
+    _abrir(g, monkeypatch, "2024-07")
+    _comprobar(g, repo, [(fuera / "NAS100 julio 2024" / "notas.txt", "pasa")])
+
+
+def test_una_busqueda_desde_la_carpeta_de_encima_dentro_del_repo(
+    g: ModuleType, repo: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Del ataque, segunda ronda: fuera del repo la carpeta de encima se recorria; dentro, no."""
+    for carpeta, dentro in (
+        ("para-revisar", "NAS100 julio 2024/notas.txt"),
+        ("nuevo/entrada", "Backtest NAS100 julio 2024/notas.txt"),
+        ("sueltos", "nas100 julio 2024.csv"),
+        ("mercados", "nasdaq/operaciones.csv"),
+        ("data/nuevo", "Backtest NAS100 julio 2024/notas.txt"),
+    ):
+        encima = repo / carpeta
+        _escribir(encima, "docs.md")
+        ordenes = (
+            ("Grep", {"pattern": "x", "path": str(encima)}),
+            ("Bash", {"command": f"grep -r x {carpeta}"}),
+            ("Bash", {"command": f"cd {carpeta} && grep -r x"}),
+        )
+        for herramienta, entrada in ordenes:
+            assert _decide(g, repo, herramienta, entrada) is None, entrada
+        _escribir(encima, dentro)
+        for herramienta, entrada in ordenes:
+            assert _regla(g, _decide(g, repo, herramienta, entrada)) == "R_NAS100", entrada
+    # Desde la raiz, el repo inventado ya se niega por su holdout: se mira la pieza.
+    raiz = g._canonica(str(repo))
+    assert g.Politica(repo)._premisa_debajo(raiz, respeta_ignore=True) == g.R_NAS100
+    _escribir(repo, "data/ohlc/NAS100/velas julio 2024.csv")
+    assert _decide(g, repo, "Grep", {"pattern": "x", "path": str(repo / "data" / "ohlc")}) is None
+
+
+def test_abierto_julio_ningun_otro_mes_se_diga_como_se_diga(
+    g: ModuleType, repo: Path, fuera: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Del ataque, segunda ronda: solo contaba el primer mes, y solo con su año detras."""
+    _abrir(g, monkeypatch, "2024-07")
+    julio = "Backtest NAS100 julio 2024"
+    for base in (repo / MAT, fuera, repo / "para-revisar"):
+        otros = [
+            base / julio / dentro
+            for dentro in (
+                "abril/video.mp4",
+                "abril/notas.txt",
+                "abril 24.mp4",
+                "2024-04-10 09-00.mp4",
+                "20240410.mp4",
+                "04-2024/video.mp4",
+                "09-04-2024/video.mp4",
+                "April 2024/video.mp4",
+                "abril de 2024/video.mp4",
+                "ago/video.mp4",
+                "julio 2024 y abril 2024.mp4",
+                "backtesting-analytics_ABRIL_2024.xlsx",
+            )
+        ]
+        otros += [
+            base / f"{julio} y abril 2024" / "video.mp4",
+            base / f"{julio} - abril" / "video.mp4",
+            base / "Backtest NAS100 abril 2024" / julio / "video.mp4",
+            base / "NAS100 abril" / "NAS100 julio 2024" / "notas.txt",
+            base / "NAS100 julio 2024 vs abril.xlsx",
+        ]
+        suyos = [
+            base / julio / dentro
+            for dentro in (
+                "2026-12-22 16-14-37.mkv",
+                "julio 2026-12-22 16-14-37.mkv",
+                "julio 0930.mkv",
+                "dia 1/video.mp4",
+                "semana 2 de julio/video.mp4",
+                "09-07-2024/video.mp4",
+                "NAS100 semana 2 julio/video.mp4",
+                "NAS100 09-07-2024/video.mp4",
+                "Backtest NAS100 dia 2/video.mp4",
+                "Backtest semana 1 2024/video.mp4",
+                "semana 1/backtesting-analytics_JULIO_2024.xlsx",
+            )
+        ]
+        _comprobar(g, repo, [(p, "R_NAS100") for p in otros] + [(p, "pasa") for p in suyos])
+
+
+def test_un_24_o_un_2024_por_casualidad_no_es_un_mes_de_la_premisa(
+    g: ModuleType, repo: Path, fuera: Path
+) -> None:
+    """Del ataque, segunda ronda: un dia 24 cerraba material de desarrollo que `main` lee."""
+    _comprobar(
+        g,
+        repo,
+        [
+            (repo / MAT / "Backtest agosto 2026" / "Backtest dia 24" / "v.mp4", "pasa"),
+            (repo / MAT / "Backtest agosto 2026" / "Backtest 24 agosto" / "v.mp4", "pasa"),
+            (repo / MAT / "Backtest enero 2024" / "Backtest semana 1 2024" / "v.mp4", "pasa"),
+            (fuera / "Backtest 24 horas" / "a.py", "pasa"),
+            (fuera / "backtest-v24" / "a.py", "pasa"),
+            (fuera / "backtest_20261222024512" / "log.txt", "pasa"),
+            (fuera / "Backtest 20240709" / "log.txt", "R_SIN_ABRIR"),
+            (fuera / "Backtest 09072024" / "log.txt", "R_SIN_ABRIR"),
+        ],
+    )
+
+
+def test_el_libro_de_enero_y_las_velas_como_argumento_con_igual(
+    g: ModuleType, repo: Path, fuera: Path
+) -> None:
+    """Del ataque, segunda ronda: `2024-01=<ruta>`, la forma de `scripts/medir_premisa_costes.py`,
+    se tomaba entero por una ruta y se negaba. `main` la deja."""
+    _escribir(repo, "scripts/guion.py", "x = 1\n")
+    enero = "Backtest enero 2024/backtesting-analytics_ENERO_2024.xlsx"
+    _escribir(repo / MAT, enero)
+    _escribir(fuera, enero)
+    velas = "data/ohlc/nas100_2024-07.csv"
+    _escribir(repo, velas)
+    for argumento, regla in (
+        (f"--libro '2024-01={(repo / MAT / enero).as_posix()}'", "pasa"),
+        (f"--libro '2024-01={MAT}/{enero}'", "pasa"),
+        (f"--libro='{MAT}/{enero}'", "pasa"),
+        (f"--velas={velas}", "pasa"),
+        (f"--libro '2024-01={(fuera / enero).as_posix()}'", "R_NAS100"),
+        (f"--libro='{(fuera / enero).as_posix()}'", "R_NAS100"),
+    ):
+        orden = {"command": f"python scripts/guion.py {argumento}"}
+        assert _regla(g, _decide(g, repo, "Bash", orden)) == regla, argumento
+
+
 def test_las_velas_del_repo_no_son_un_libro(g: ModuleType, repo: Path, fuera: Path) -> None:
-    """D6 deja fuera `data/` del repo. Fuera de el, un CSV de velas se niega: es el precio."""
+    """D6 deja fuera `data/` del repo. Fuera de el, un CSV de velas se niega: es el precio. Y bajo
+    `data/`, una carpeta `Backtest...` de la premisa se niega igual: no son velas."""
     velas = "data/ohlc/NAS100/velas julio 2024.csv"
-    _comprobar(g, repo, [(repo / velas, "pasa"), (fuera / velas, "R_NAS100")])
+    _comprobar(
+        g,
+        repo,
+        [
+            (repo / velas, "pasa"),
+            (fuera / velas, "R_NAS100"),
+            (repo / "data/ohlc/nas100-julio-2024/velas.parquet", "pasa"),
+            (repo / "data/Backtest NAS100 julio 2024/libro.csv", "R_NAS100"),
+        ],
+    )
 
 
 # ----------------------------------------------------------------------- lo que sigue igual
@@ -425,10 +612,12 @@ def test_un_enlace_no_quita_ni_esconde_la_marca(g: ModuleType, repo: Path, fuera
     _union(repo / MAT / "Backtest NAS100 julio 2024", sin_marca)
     _union(repo / "para-revisar" / "enlace", con_marca)
     _union(repo / MAT / "Backtest enero 2024", con_marca)
+    _union(fuera / "Backtest NAS100 abril 2024", sin_marca)  # los dos extremos, fuera del repo
     _comprobar(
         g,
         repo,
         [
+            (fuera / "Backtest NAS100 abril 2024" / "video.mp4", "R_NAS100"),
             (repo / MAT / "Backtest NAS100 julio 2024" / "video.mp4", "R_NAS100"),
             (repo / "para-revisar" / "enlace" / "video.mp4", "R_NAS100"),
             (repo / MAT / "Backtest enero 2024" / "video.mp4", "R_NAS100"),

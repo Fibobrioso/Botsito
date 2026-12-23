@@ -184,7 +184,9 @@ sin medidas, y la de julio de 2024, con las de los dos meses; y recuadro del 202
 vídeo de enero de 2024, sin medidas; y recuadro del 2026-11-30: y la de la voz de enero de 2024,
 que solo localiza y comprueba). Desde ADR-0102, la rama de julio de 2024 en EURUSD no se hace;
 los meses de 2024 del backtest en NAS100 (julio y abril; si hacen falta, agosto y enero) son de
-construcción solo para la premisa y se leen solo desde su rama de entrada.
+construcción solo para la premisa y se leen solo desde su rama de entrada. Sus carpetas llevan NAS100
+en el nombre, y la guardia los abre mes a mes con `MESES_LEGIBLES_NAS100` (ADR-0100 §2, recuadro del
+2026-12-22).
 
 **Lo minimo para fijar el universo SI se lee, y no es abrir.** De un backtest del trader se puede
 leer QUE DIAS CUBRE EL MATERIAL -la columna de fechas- porque eso no es leer una etiqueta ni medir
@@ -375,5 +377,9 @@ Lo que cuenta para la sesion:
   (0:41:00-0:50:11 y 1:53:30-1:57:31), en sus ficheros, en las propuestas que copian sus segmentos y
   en la CLI; su cruda se lee por trozos (Read con `offset` y `limit`) que no los toquen. Decisiones
   del consultor del 2026-10-01.
+- **Si la guardia falla, bloquea** (`"onFailure": "block"`, `trabajo/guardia-bloquea`). El rescate, si
+  lo bloquea todo: Aleks quita esa linea de `.claude/settings.json` a mano, fuera de la sesion, y la
+  repone al arreglarla. Lo que Aleks escribe con `@` delante de una ruta no pasa por este hook: con un
+  libro no se hace.
 - Es defensa en profundidad: la barrera sigue siendo el codigo (`casos_reservados`, la compuerta del
   arnes).

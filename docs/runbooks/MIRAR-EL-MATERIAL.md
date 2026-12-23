@@ -136,3 +136,11 @@ SESION-05-EXTRACCION.md §11, a4. La regla nombra la condición -material recibi
 un mes a mano cada vez que alguien se da cuenta. Los meses de construcción, por sus ADR: abril y
 agosto (ADR-0043), julio (ADR-0078) y enero (ADR-0079); para la premisa, los meses de 2024 del
 backtest con costes (ADR-0100) y los de su backtest en NAS100 (ADR-0102).
+
+Los libros y los vídeos del backtest en NAS100 (`trabajo/guardia-bloquea`, 2026-12-22): sus carpetas
+llevan NAS100 en el nombre (`Backtest NAS100 julio 2024`), también mientras esperan fuera del repo, y
+la guardia los abre mes a mes con `MESES_LEGIBLES_NAS100`. Nunca van dentro de `Backtest enero 2024`,
+que es la de EURUSD y se lee.
+El rescate, si la guardia lo bloquea todo: Aleks quita la línea `"onFailure": "block"` de
+`.claude/settings.json` a mano, fuera de la sesión, y la repone al arreglarla.
+Lo que Aleks escribe con `@` delante de una ruta no pasa por este hook: con un libro no se hace.

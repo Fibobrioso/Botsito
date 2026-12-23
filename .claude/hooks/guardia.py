@@ -84,6 +84,7 @@ dejar pasar y con 2, y el motivo por stderr, para bloquear.
 from __future__ import annotations
 
 import ast
+import contextlib
 import glob as globmod
 import io
 import json
@@ -93,6 +94,7 @@ import socket
 import subprocess
 import sys
 import tokenize
+import unicodedata
 import urllib.parse
 from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass, field
@@ -374,12 +376,83 @@ MESES_DE_DESARROLLO = ("2026-01", "2026-04", "2026-07", "2026-08", "2024-01")
 # Los libros de NAS100 (ADR-0102) no usan la lista de arriba, que no distingue el mercado: la suya
 # empieza VACIA y cada rama de entrada anade SOLO su mes (ADR-0100 §2, recuadro de
 # `trabajo/guardia-bloquea`). La marca, con separador, solo si no es la cola de una palabra
-# (`ventanas 100` no lo es); pegada, siempre: negar de mas no abre nada.
+# (`ventanas 100` no lo es); pegada, siempre: negar de mas no abre nada. `ustec`, solo si empieza o
+# acaba palabra (`AjusteCostes` no lo es).
 MESES_LEGIBLES_NAS100: tuple[str, ...] = ()
 _NAS100 = re.compile(
-    r"(?:(?<![a-z])|(?<=backtest))(?:nas|us)[\s_.-]{1,3}100(?!\d)"
-    r"|nas100|us100(?!\d)|nasdaq|ustec|us[\s_.-]{1,3}tech|usatech|ndx"
+    r"(?:(?<![a-z])|(?<=backtest))(?:nasd?|us)[^a-z0-9/]{1,3}100(?!\d)"
+    r"|(?:(?<![a-z])|(?<=backtest))us[^a-z0-9/]{1,3}tech(?![a-z])"
+    r"|nasd?100|us100(?!\d)|nasdaq|(?<![a-z])ustec|ustec(?![a-z])|usatech|ndx"
+    r"|(?<![a-z0-9])m?nq(?:100|\d{4})?(?![a-z0-9])"
 )
+_BACKTEST = re.compile(r"back[\s_.-]?test")
+# Los meses como los puede decir un nombre: en letras, tambien abreviados o en ingles los de la
+# premisa, y en cifras solo si son de 2024. Sin año, cuentan como de 2024.
+_MESES_DICHOS = {
+    "enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6, "julio": 7,
+    "agosto": 8, "septiembre": 9, "setiembre": 9, "octubre": 10, "noviembre": 11, "diciembre": 12,
+    "ene": 1, "jan": 1, "january": 1, "abr": 4, "apr": 4, "april": 4, "jul": 7, "july": 7,
+    "ago": 8, "aug": 8, "august": 8,
+}  # fmt: skip
+_MES_EN_LETRAS = r"(?<![a-z])(" + "|".join(_MESES_DICHOS) + r")(?![a-z])"
+_MES_DICHO = re.compile(_MES_EN_LETRAS + r"(?:\D{0,6}(20\d\d)(?!\d))?")
+_MES_EN_CIFRAS = re.compile(
+    r"(?<!\d)2024[-_.]?(0[1-9]|1[0-2])(?:[-_.]?[0-3]\d)?(?!\d)"
+    r"|(?<!\d)(?:[0-3]?\d[-_.])?(0?[1-9]|1[0-2])[-_.]2024(?!\d)"
+    r"|(?<!\d)[0-3]\d(0[1-9]|1[0-2])2024(?!\d)"
+)
+# Una fecha entera de otro año no dice de que mes es el libro: es la de grabacion (OBS).
+_FECHA_DE_OTRO_ANO = re.compile(
+    r"(?<!\d)20(?!24)\d\d[-_. ]?[01]\d[-_. ]?[0-3]\d(?!\d)"
+    r"|(?<!\d)[0-3]?\d[-_.][01]?\d[-_.]20(?!24)\d\d(?!\d)"
+)
+# 2024 en el nombre de una carpeta, o `24` detras de un mes si no hay otro año de 4 cifras. Dentro
+# de un sello de fecha y hora (`20261222024512`) no es un año.
+_DE_2024 = re.compile(
+    r"(?<!\d)2024|(?<!\d)\d{4}2024(?!\d)"
+    r"|^(?!.*\d{4}).*" + _MES_EN_LETRAS + r"[^a-z0-9]{0,3}24(?![a-z0-9])"
+)
+
+
+def _llano(texto: str) -> str:
+    """En minusculas, sin acentos ni caracteres invisibles, y con las formas anchas como las
+    corrientes: `Backtést` (tambien en dos caracteres) o `NAS<ancho cero>100` se leen igual."""
+    if texto.isascii():
+        return texto.lower()
+    partes = unicodedata.normalize("NFKD", texto)
+    return "".join(c for c in partes if unicodedata.category(c) not in {"Mn", "Cf"}).lower()
+
+
+def _con_marca(texto: str) -> bool:
+    return _NAS100.search(_llano(texto)) is not None
+
+
+def _carpeta_de_la_premisa(tramo: str) -> bool:
+    """Si una carpeta dice ser de un mes de la premisa: `backtest` en su nombre con 2024 o con la
+    marca de NAS100 (tambien `Copia de Backtest julio 2024`), o la marca con un mes o con 2024."""
+    llano = _llano(tramo)
+    de_2024 = _DE_2024.search(llano) is not None
+    if _BACKTEST.search(llano):
+        return de_2024 or _con_marca(llano)
+    return _con_marca(llano) and (de_2024 or _MES_DICHO.search(llano) is not None)
+
+
+def _meses_dichos(texto: str) -> set[str]:
+    """TODOS los meses que dice un nombre, no solo el primero ni solo los que llevan año: cada uno
+    tiene que estar abierto para que lo de NAS100 se lea."""
+    llano = _FECHA_DE_OTRO_ANO.sub(" ", _llano(texto))
+    dichos = {f"{m[2] or 2024}-{_MESES_DICHOS[m[1]]:02d}" for m in _MES_DICHO.finditer(llano)}
+    cifras = (m[1] or m[2] or m[3] for m in _MES_EN_CIFRAS.finditer(llano))
+    return dichos | {f"2024-{int(c):02d}" for c in cifras}
+
+
+# Lo que un recorrido del repo por los nombres no mira.
+_SIN_RECORRER = frozenset({
+    ".git", ".venv", "node_modules", "__pycache__", ".mypy_cache", ".ruff_cache",
+    ".pytest_cache", ".hypothesis", ".import_linter_cache",
+})  # fmt: skip
+
+
 # Enero de 2024 se lee solo en la carpeta de EURUSD que ya entro. Un libro de NAS100 del mismo mes
 # guardado sin la marca se llama igual: fuera de esta carpeta se niega.
 ENERO_2024 = "2024-01"
@@ -409,8 +482,13 @@ ANCLAJES_POR_FICHERO = ("knowledge/cases/", "data/visor/", "knowledge/feedback/"
 
 EXT_LIBRO = (".xlsx", ".xls", ".xlsm", ".xlsb", ".csv", ".ods", ".tsv")
 # D6 de `trabajo/guardia-bloquea`: lo que puede llegar suelto. Los comprimidos, porque Drive y
-# WhatsApp entregan asi una carpeta.
-EXT_SUELTO = (*EXT_LIBRO, ".mp4", ".mkv", ".mov", ".webm", ".avi", ".m4v", ".zip", ".rar", ".7z")
+# WhatsApp entregan asi una carpeta; el audio y los subtitulos, porque son la voz del video.
+EXT_SUELTO = (
+    *EXT_LIBRO, ".parquet",
+    ".mp4", ".mkv", ".mov", ".webm", ".avi", ".m4v", ".wmv", ".mpg", ".mpeg", ".flv", ".3gp",
+    ".m4a", ".mp3", ".wav", ".ogg", ".opus", ".aac", ".flac", ".srt", ".vtt",
+    ".zip", ".rar", ".7z", ".tar", ".gz", ".tgz",
+)  # fmt: skip
 EXT_IMAGEN = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".tif", ".tiff", ".heic")
 MESES = {
     "enero": 1,
@@ -674,8 +752,8 @@ class Politica:
         cualquier otro mes que diga un tramo (uno de abril dentro de la carpeta de julio)."""
         mes = self.mes_de(nombre)
         tramos = [t for r in (nombre, *del_material, *otros) for t in r.split("/")]
-        if any(_NAS100.search(t) for t in tramos):
-            dichos = {m for t in tramos if (m := self.mes_de(t))}
+        if any(_con_marca(t) for t in tramos):
+            dichos = {m for t in tramos for m in _meses_dichos(t)}
             abierto = mes in self.meses_legibles_nas100 and dichos <= self.meses_legibles_nas100
             return None if abierto else R_NAS100
         if mes not in self.meses_legibles:
@@ -684,6 +762,18 @@ class Politica:
             r.split("/", 1)[0] == CARPETA_DE_ENERO_2024 for r in del_material
         )
         return R_NAS100 if mes == ENERO_2024 and not en_su_carpeta else None
+
+    def _la_que_dice_su_mes(self, carpetas: Sequence[str]) -> str:
+        """De unas carpetas de la premisa, la mas interior que diga su mes entero; si ninguna lo
+        dice, la mas interior: `NAS100 dia 2` dentro de la de julio es de julio."""
+        return next((c for c in reversed(carpetas) if self.mes_de(c)), carpetas[-1])
+
+    def _desde_la_premisa(self, forma: str) -> str:
+        """Los tramos de `forma` que cuentan para un libro: desde la primera carpeta de la premisa
+        o con la marca; sin ninguna, la carpeta y el nombre."""
+        tramos = (self.relativa(forma) or _normcase(forma)).split("/")
+        suyos = (i for i, t in enumerate(tramos) if _carpeta_de_la_premisa(t) or _con_marca(t))
+        return "/".join(tramos[next(suyos, -2) :])
 
     def _tramos_de_fuera(self, forma: str) -> list[str] | None:
         """Los tramos de UNA forma de una ruta que no esta en el material adicional, ni en el del
@@ -696,31 +786,32 @@ class Politica:
         return (rel if rel is not None else _normcase(forma)).split("/")
 
     def _motivo_fuera_del_material(self, ruta: str, es_carpeta: bool = False) -> str | None:
-        """Lo recibido espera fuera del repo hasta su rama (ADR-0100 §2): una carpeta `Backtest...`
-        de 2024 o de NAS100 que NO esta en el material adicional, ella misma (`es_carpeta`) y todo
-        lo de dentro; decide la mas interior. Y, donde no decide ninguna, un libro o un video con
-        la marca de NAS100 en su nombre o en una de sus carpetas, salvo bajo `data/` del repo (las
-        velas): D5 y D6 de `trabajo/guardia-bloquea`. Se mira forma a forma: un enlace del material
+        """Lo recibido espera fuera del repo hasta su rama (ADR-0100 §2): una carpeta de la premisa
+        (`_carpeta_de_la_premisa`: `Backtest...` de 2024 o de NAS100, o la marca con su mes) que NO
+        esta en el material adicional, ella misma (`es_carpeta`) y todo lo de dentro; decide la mas
+        interior que diga su mes, y ningun tramo puede decir otro sin abrir. Y, donde no decide
+        ninguna, un libro o un video con la marca de NAS100 en su nombre o en una de sus carpetas,
+        salvo bajo `data/` del repo (las velas): D5 y D6 de `trabajo/guardia-bloquea`. Bajo `data/`
+        cuenta solo la que se llama `Backtest...`. Se mira forma a forma: un enlace del material
         puede llevar a una carpeta de fuera."""
         for forma in dict.fromkeys((ruta, _textual(ruta))):
-            n = _normcase(forma)
-            if "backtest" not in n and not _NAS100.search(n):
+            n = _llano(_normcase(forma))
+            if not _BACKTEST.search(n) and not _NAS100.search(n):
                 continue  # lo corriente: un lector recursivo pregunta por miles de ficheros
             tramos = self._tramos_de_fuera(forma)
             if tramos is None:
                 continue
             nombre = "" if es_carpeta else tramos[-1]
             carpetas = tramos if es_carpeta else tramos[:-1]
-            suyas = [
-                c
-                for c in carpetas
-                if c.startswith("backtest") and ("2024" in c or _NAS100.search(c))
-            ]
+            suyas = [c for c in carpetas if _carpeta_de_la_premisa(c)]
+            if self._es_dato_del_repo(forma):
+                suyas = [c for c in suyas if _BACKTEST.search(_llano(c))]
             motivo = None
             if suyas:
                 if nombre.endswith(EXT_IMAGEN):
                     return R_CAPTURA
-                motivo = self._motivo_del_mes(suyas[-1], [], [nombre])
+                desde = tramos.index(suyas[0])
+                motivo = self._motivo_del_mes(self._la_que_dice_su_mes(suyas), [], tramos[desde:])
             elif nombre.endswith(EXT_SUELTO) and not self._es_dato_del_repo(forma):
                 motivo = self._motivo_suelto(tramos)
             if motivo:
@@ -734,18 +825,20 @@ class Politica:
         """D6: un libro o un video con la marca en su nombre o en una carpeta suya. Su mes es el
         que digan su nombre y sus carpetas desde la marcada (OBS nombra los videos por la fecha,
         sin el mes en letras); si no lo dice ninguno, no se sabe cual es y se niega."""
-        marcados = [i for i, t in enumerate(tramos) if _NAS100.search(t)]
+        marcados = [i for i, t in enumerate(tramos) if _con_marca(t)]
         if not marcados:
             return None
-        dichos = {m for t in tramos[marcados[0] :] if (m := self.mes_de(t))}
-        return None if dichos and dichos <= self.meses_legibles_nas100 else R_NAS100
+        suyos = tramos[marcados[0] :]
+        dichos = {m for t in suyos for m in _meses_dichos(t)}
+        abierto = any(map(self.mes_de, suyos)) and dichos <= self.meses_legibles_nas100
+        return None if abierto else R_NAS100
 
     def _con_marca_fuera(self, ruta: str) -> bool:
         """Si `ruta`, una carpeta de dentro del repo y de fuera del material, lleva la marca: su
         contenido se mira fichero a fichero, porque ninguna zona la recorre."""
         for forma in dict.fromkeys((ruta, _textual(ruta))):
             tramos = self._tramos_de_fuera(forma)
-            if tramos and not self._es_dato_del_repo(forma) and any(map(_NAS100.search, tramos)):
+            if tramos and not self._es_dato_del_repo(forma) and any(map(_con_marca, tramos)):
                 return True
         return False
 
@@ -758,7 +851,7 @@ class Politica:
             return R_CUARENTENA
         relativas = self.relativas(ruta)
         del_material = [r[len(MATERIAL) + 1 :] for r in relativas if r.startswith(MATERIAL + "/")]
-        ultimos = ["/".join(_normcase(f).split("/")[-2:]) for f in formas]  # la carpeta y el nombre
+        ultimos = [self._desde_la_premisa(f) for f in formas]
         for nombre in dict.fromkeys(os.path.basename(f).lower() for f in formas):
             if nombre.endswith(EXT_LIBRO) and "backtesting-analytics" in nombre:
                 motivo = self._motivo_del_mes(nombre, del_material, ultimos)
@@ -808,6 +901,15 @@ class Politica:
         motivo = self._motivo_backtest(rel)
         if motivo:
             return motivo
+        # Una de la premisa que no es la primera, o que no empieza por «Backtest» (`Copia de ...`).
+        suyas = [c for c in resto.split("/")[:-1] if _carpeta_de_la_premisa(c)]
+        if suyas:
+            suya = self._la_que_dice_su_mes(suyas)
+            # Sin mes propio, dentro de una `Backtest <mes>`, es de ella, que ya ha decidido.
+            if self.mes_de(suya) or not resto.startswith("backtest"):
+                motivo = self._motivo_del_mes(suya, [resto])
+                if motivo:
+                    return motivo
         if nombre.endswith(EXT_LIBRO):
             return self._motivo_del_mes(nombre, [resto])
         if nombre.endswith(EXT_SUELTO) and not resto.startswith("backtest"):
@@ -825,7 +927,7 @@ class Politica:
         # `backtest` como palabra (`Backtest marzo 2026`): un libro suelto `backtesting-analytics
         # ...` lo decide su propia regla.
         es_carpeta = "/" in resto or re.match(r"backtest(?![a-z])", carpeta)
-        if es_carpeta and (carpeta.startswith("backtest") or _NAS100.search(carpeta)):
+        if es_carpeta and (carpeta.startswith("backtest") or _con_marca(carpeta)):
             return self._motivo_del_mes(carpeta, [resto])
         return None
 
@@ -877,7 +979,33 @@ class Politica:
             motivo = self._motivo_directorio_en(ruta, rel, respeta_ignore)
             if motivo:
                 return motivo
-        return self.lo_que_alcanza_fuera(ruta) if self._con_marca_fuera(ruta) else None
+        return self._premisa_debajo(ruta, respeta_ignore)
+
+    def _premisa_debajo(self, ruta: str, respeta_ignore: bool) -> str | None:
+        """Lo de la premisa que hay DEBAJO de una carpeta del repo, lo diga ella en su nombre o no
+        (`para-revisar` con `Backtest NAS100 julio 2024` dentro): ninguna zona lo recorre. Por los
+        nombres, sin abrir nada; bajo `data/`, solo las carpetas (`_motivo_fuera_del_material`)."""
+        en_la_raiz = self.relativa(ruta) == ""
+        vistas = 0
+        for actual, carpetas, ficheros in os.walk(ruta):
+            fuera = set(_SIN_RECORRER)
+            if en_la_raiz and respeta_ignore and actual == ruta:
+                fuera |= set(RAICES_IGNORADAS)  # ripgrep no entra en lo ignorado
+            carpetas[:] = [c for c in carpetas if c.lower() not in fuera]
+            vistas += len(carpetas) + len(ficheros)
+            if vistas > 10 * LIMITE_DEL_RECORRIDO:
+                return R_RECORRIDO
+            marcada = self._con_marca_fuera(actual)
+            for nombres, es_carpeta in ((carpetas, True), (ficheros, False)):
+                for nombre in nombres:
+                    llano = _llano(nombre)
+                    if marcada or _BACKTEST.search(llano) or _NAS100.search(llano):
+                        motivo = self._motivo_fuera_del_material(
+                            os.path.join(actual, nombre), es_carpeta
+                        )
+                        if motivo:
+                            return motivo
+        return None
 
     def alguna_forma_en_la_raiz(self, ruta: str) -> bool:
         """Si la canonica o la textual de `ruta` cae en la raiz (D1, `trabajo/guardia-enlaces`)."""
@@ -2246,6 +2374,11 @@ def _exigir_args_legibles(
                 if os.path.exists(ruta) or ctx.politica.motivo_fichero(ruta):
                     alguna = alguna or os.path.exists(ruta)
                     motivo = ctx.politica.motivo_ruta(ruta, recursivo, respeta_ignore)
+                    # `2024-01=<ruta>` y `--velas=<ruta>` enteros no son una ruta: decide la de
+                    # detras del `=`, que es el candidato siguiente.
+                    entero = cand == v and bool(v.partition("=")[2].strip())
+                    if motivo == R_NAS100 and entero and not os.path.exists(ruta):
+                        continue
                     if motivo:
                         raise BloqueoError(f"leer el contenido de {cand}.\nRegla: {motivo}.")
     return alguna
@@ -6049,12 +6182,36 @@ R_MONITOR = (
 )
 
 
-def decidir(evento: dict[str, object], politica: Politica) -> str | None:
-    """El motivo del bloqueo, o None si pasa."""
-    herramienta = str(evento.get("tool_name", ""))
-    entrada = evento.get("tool_input") or {}
+# Los que deciden: si uno no es texto, `str()` haria con el una ruta que no existe, y pasaria.
+CAMPOS_DE_TEXTO = ("file_path", "path", "pattern", "glob", "command")
+CAMPO_OBLIGATORIO = {"Read": "file_path", "Bash": "command", "PowerShell": "command"}
+
+
+def _evento_que_no_se_entiende(evento: dict[str, object]) -> str | None:
+    """Lo que no se entiende se bloquea (`trabajo/guardia-bloquea`, D1): un evento sin el nombre de
+    la herramienta, una entrada que no es un objeto o un campo que no es texto."""
+    herramienta, entrada = evento.get("tool_name"), evento.get("tool_input")
+    if not isinstance(herramienta, str) or not herramienta:
+        return "el evento no dice que herramienta es, y no se puede decidir"
+    if entrada is None:
+        entrada = {}
     if not isinstance(entrada, dict):
         return f"la entrada de {herramienta} no es un objeto JSON, y no se puede decidir"
+    for campo in CAMPOS_DE_TEXTO if herramienta != "Monitor" else ():  # tiene su regla, R_MONITOR
+        if not isinstance(entrada.get(campo), str | None):
+            return f"`{campo}` de {herramienta} no es texto, y no se puede decidir"
+    if (falta := CAMPO_OBLIGATORIO.get(herramienta)) and entrada.get(falta) is None:
+        return f"{herramienta} no trae `{falta}`, y no se puede decidir"
+    return None
+
+
+def decidir(evento: dict[str, object], politica: Politica) -> str | None:
+    """El motivo del bloqueo, o None si pasa."""
+    if razon := _evento_que_no_se_entiende(evento):
+        return razon
+    herramienta = str(evento["tool_name"])
+    entrada = evento.get("tool_input") or {}
+    assert isinstance(entrada, dict)
     cwd = str(evento.get("cwd") or politica.raiz)
     try:
         cwd = _absoluta(cwd, str(politica.raiz))  # canonico, como todo lo que cuelga de el
@@ -6118,7 +6275,7 @@ def decidir(evento: dict[str, object], politica: Politica) -> str | None:
                     analizar_bash(lectura, ctx if i == 0 else Contexto(politica, cwd))
             return None
     except BloqueoError as exc:
-        return str(exc)
+        return str(exc) or "bloqueado sin motivo"
     return None
 
 
@@ -6142,10 +6299,11 @@ def main() -> int:
             "(`trabajo/guardia-bloquea`, D1). Si lo bloquea todo, el rescate esta en CLAUDE.md, "
             "«Las guardias de Claude Code»"
         )
-    if motivo:
+    if motivo is None:
+        return 0
+    with contextlib.suppress(OSError, ValueError):  # sin poder decirlo, se bloquea igual
         print(f"GUARDIA (.claude/hooks/guardia.py) bloquea: {motivo}", file=sys.stderr)
-        return 2
-    return 0
+    return 2
 
 
 if __name__ == "__main__":
