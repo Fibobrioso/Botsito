@@ -1,12 +1,24 @@
-"""La medida del backtest del trader en NAS100, con su lectura (ADR-0102, punto 5; R4.11).
+"""La medida del backtest del trader en NAS100, con su lectura (ADR-0102, punto 5; ADR-0103; R4.11).
 
-Rama `trabajo/comando-premisa-nasdaq` (docs/validation/COMANDO-PREMISA-NASDAQ.md). Escrito y probado
-con libros inventados, antes de que llegue ningún libro del trader.
+Ramas `trabajo/comando-premisa-nasdaq` (docs/validation/COMANDO-PREMISA-NASDAQ.md) y
+`trabajo/enmienda-premisa-nasdaq`. Escrito y probado con libros inventados, antes de que llegue
+ningún libro del trader.
 
 QUÉ MIDE: sobre todos los meses comprobados juntos, la R de cada operación (P entre D) en dos formas
 del spread, tal cual y restándolo; su esperanza y dos percentiles por remuestreo por días de
-mercado; la lectura de cada forma y la final, con sus rebajas; y, si las dos formas dan gana, los
-límites de cuenta d) y e). Lo que va sin lectura se imprime aparte.
+mercado; la lectura de cada forma y la final, con sus rebajas; y, aparte y sin tocar la lectura, si
+los límites de cuenta d) y e) caben con cada riesgo que se prueba. Lo que va sin lectura se imprime
+aparte.
+
+LOS DOS MODOS se piden por su nombre. `freno` mira, una sola vez, los dos primeros meses comprobados
+que aportan operaciones medidas, y solo dice N y «para» o «sigue». `lectura` da N y qué mes toca
+pedir mientras falten meses por declarar; con todos declarados, o en cuanto los que faltan ya no
+dejan que salga gana, da la única lectura, o insuficiente.
+
+QUÉ ES UNA OPERACIÓN: las filas de una misma apuesta son una sola, salvo para el control del signo y
+para la suma en dólares, que van fila a fila. Una orden sin llenar y una fila de otro mes quedan
+fuera y contadas; una D que no pasa del spread, también. Si una sin llenar repite otra llenada y no
+se declara así, para: puede ser una posición que sigue abierta.
 
 EL CRITERIO no vive aquí: ninguna cifra suya está en este guion. Sale, bajo la raíz que llega por
 argumento, de `docs/plan/PREMISA-NASDAQ.yaml` y de lo que ese fichero nombra en
@@ -25,10 +37,14 @@ docs/encargos. El ejemplo mínimo, inventado, que da N 0 y el primer mes que toc
     declarado_el: "2027-01-10"       # el día de ESTA versión de la declaración
     rama: trabajo/entrada-inventada
     operativa: sin escribir          # o {cita, fuente, tarde: true o false}; obligatoria con libros
-    meses: {}                        # los de la lista, en su orden y sin saltarse ninguno
+    meses: {}                        # los de la lista, en su orden; solo un saltado puede ir con
+                                     # alguno anterior sin declarar
+    freno: sin mirar                 # o {salida: sigue o para, cita, fuente}, lo que dijo
     caso_no_previsto_tarde: false    # o un texto que dice cuál
     apalancamiento: sin comprobar    # o "1:N", el de la plataforma en la cuenta
-    costes_reales: sin leer          # o {cita, fuente, comision: "0", meses: {mes: "1.9"}};
+    costes_reales: sin leer          # o {sin_via: {cita, fuente}}, el escrito de Aleks;
+                                     # o {cita, fuente, comision: "0", meses: {mes: "1.9"}}, con
+                                     # todos los de la lista y los de fuera que hagan falta;
                                      # cada mes, su mediana en puntos del índice o `no cubre`;
                                      # la mediana, de un mes terminado antes de declarado_el
 
@@ -41,14 +57,17 @@ Cada mes es uno de estos tres bloques (el ejemplo completo está en el informe d
                                      # la plataforma, y no en otro mes con la misma pestaña
       pestana: hoja-inventada
       cabeceras: [dateStart, side, entryPrice, initialSL, avgClosePrice, dateEnd, rPnL]
-      filas: 71                      # todas las de la pestaña bajo la cabecera
+      filas: 71                      # todas las de la pestaña bajo la cabecera, y de ellas:
+      filas_de_otro_mes: 0           # las de un día que no es de este mes, o sin dateStart
+      filas_sin_llenar: 0            # las de este mes sin salida ni resultado, vacíos o a 0
+      filas_sin_llenar_repetidas: 0  # de esas, las que repiten otra llenada (inicio, dirección,
+                                     # entrada y stop) y se vio o se dijo que se cancelaron
       grabado: {primero: "2024-07-01", ultimo: "2024-07-31"}
       dias_sin_velas: {dataset: inventado-2024-07, dias: ["2024-07-04"]}
       unidad_minima: "0.01"          # el escalón del precio, en el precio del libro
       precio_por_punto: "1"          # cuánto precio del libro es un punto: 1, 10, 0.1...
       horario: {huso: Europe/Madrid, tramos: [{desde: "09:30", hasta: "12:00"}]}
       temporalidades: {sesgo: H4, liquidez: M15, caja: M1}
-      filas_identicas: sin comprobar # o {cita, fuente}: son órdenes distintas
     "2024-04":
       estado: no válida
       que_falto: "texto libre, que no se imprime"
@@ -62,12 +81,14 @@ Cada mes es uno de estos tres bloques (el ejemplo completo está en el informe d
 USO (nada sale de `__file__` ni del directorio de trabajo; un `--libro` por cada mes comprobado, con
 la misma ruta absoluta que declara):
 
-    uv run python scripts/medir_premisa_nasdaq.py --raiz <repo> --declaracion <yaml> \\
-        --libro 2024-07=<ruta> --libro 2024-04=<ruta>
+    uv run python scripts/medir_premisa_nasdaq.py --modo <freno o lectura> --raiz <repo> \\
+        --declaracion <yaml> --libro 2024-07=<ruta> --libro 2024-04=<ruta>
 
-SALE con 0 si da un resultado (el cálculo entero; solo N y qué mes toca pedir; o insuficiente), con
-2 ante el primer error y con 3 si no calcula, y dice por qué. Ningún libro se abre antes de que la
-declaración entera pase, y ni el 2 ni el 3 llevan filas, cifras ni recuentos.
+SALE con 0 si da un resultado (la palabra del freno; el cálculo entero; solo N y qué mes toca pedir;
+o insuficiente), con 2 ante el primer error y con 3 si no calcula, y dice por qué: el freno ya dijo
+para, no toca ese modo, los costes están sin leer, la comisión no es 0, o un mes no se puede medir.
+Ningún libro se abre antes de que la declaración entera pase, y ni el 2 ni el 3 llevan filas, cifras
+ni recuentos.
 
 NUNCA IMPRIME el R, el precio, la fecha ni el resultado de una operación o de un día, ni la
 esperanza o los percentiles de un mes solo; tampoco dentro de un error: un mensaje nombra la clave,
@@ -86,7 +107,7 @@ import re
 import sys
 import zipfile
 from collections.abc import Collection, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal, localcontext
 from fractions import Fraction
@@ -120,48 +141,82 @@ CRITERIO = (NASDAQ, COSTES, MEDIDA, META, FIDELIDAD, PARAMETROS, PERFIL)
 CALCULO, ERROR, NO_CALCULA = 0, 2, 3
 POR_CIENTO = 100
 CUARTILES = (25, 75)
-PALABRAS = {"uno": 1, "dos": 2}
+PALABRAS = {"una": 1, "uno": 1, "dos": 2, "tres": 3, "cuatro": 4}
+EN_LETRA = {numero: palabra for palabra, numero in PALABRAS.items()}
 ENERO = "2024-01"  # el mes del que habla meses.enero_de_2024: ninguna clave lo dice en AAAA-MM
 FORMAS = ("tal_cual", "menos_spread")
 LETRAS = ("d", "e")
 
-# Cada frase del criterio de la que sale algo, por su clave en PREMISA-NASDAQ.yaml. Casan enteras,
-# salvo las de UNA_SOLA, que tienen que aparecer exactamente una vez dentro de la suya.
+# Cada frase del criterio de la que sale algo, por su clave en PREMISA-NASDAQ.yaml. Casan enteras.
 FRASES = {
     "medidas.fuera_maximo": (
         r"si entre las de sin stop inicial y las de D igual a 0 pasan del (\d+) % de las filas del "
         r"mes, el mes es no válida"
     ),
+    "medidas.control": (
+        r"en cada mes, una fila llenada, con stop inicial y con D mayor que "
+        r"condiciones\.spread_puntos_del_indice no casa si su P pasa de ese spread en valor "
+        r"absoluto y su signo no es el de su resultado en USD; se mira fila a fila, antes de "
+        r"medidas\.misma_apuesta; si no casan más de (\w+) y son más que el porcentaje de "
+        r"medidas\.fuera_maximo sobre esas filas, el comando para antes de imprimir nada y se "
+        r"sigue si_el_comando_para"
+    ),
     "lectura.meses_que_no_valieron": (
-        r"junto a toda lectura se listan, con su causa y los días que llevaban operados; si más de "
-        r"(\w+) cayó por algo que depende del trader \(solo estas causas, ([^()]+?), y ([^()]+)\), "
-        r"una lectura gana pasa a no_concluyente; un mes (\w+) por (.+?) también se lista, y no "
-        r"cuenta para eso"
+        r"junto a la lectura se listan los que cayeron, con su causa y los días que llevaban "
+        r"operados \(se nombran así, ([^()]+?), y ([^()]+); cualquier otra se declara como otra\), "
+        r"y los saltados por ya operados o recorridos; los dos cuentan igual para dos_que_faltan"
     ),
     "lectura.sobre": r"todos los meses comprobados juntos, y nunca con menos de (\w+)",
-    "lectura.antes_de_leer.cuando": (
-        r"menos de (\w+) meses comprobados que aporten operaciones medidas"
+    "lectura.cuando": (
+        r"una sola vez, cuando los (\w+) meses de la lista están declarados \((.+?), (.+?) o "
+        r"(.+?)\), o antes si se cumple dos_que_faltan"
     ),
-    "lectura.insuficiente": r"menos de (\w+) meses comprobados que aporten operaciones medidas",
+    "lectura.freno.cuando": (
+        r"una sola vez, con los (\w+) primeros meses comprobados de la lista que aporten "
+        r"operaciones medidas, .+"
+    ),
+    "lectura.freno.si_sigue": r"(no quiere decir nada bueno ni malo), y se dice así(; .+)",
+    "lectura.dos_que_faltan": (
+        r"en cuanto (\w+) meses de la lista han caído o se han saltado ya no puede salir gana y no "
+        r"se piden más; .+"
+    ),
+    "lectura.insuficiente": (
+        r"no quedan meses por pedir y, además, o hay menos de (\w+) comprobados que aporten "
+        r"operaciones medidas o N es menor que rentabilidad n_minimo; solo se da N"
+    ),
+    "lectura.gana": (
+        r"al menos (\w+) meses comprobados que aporten operaciones medidas, N al menos "
+        r"rentabilidad n_minimo, esperanza al menos rentabilidad esperanza_minima_r y percentil "
+        r"rentabilidad percentil_remuestreo mayor que 0"
+    ),
     "medidas.comision": r"(\d+), salvo lo de costes_reales",
-    "costes_reales.mientras_no_este_leido": r"una lectura gana es «([^«»]+)»",
+    "costes_reales.mientras_no_este_leido": r"una lectura gana es «([^«»]+)»; .+",
     "formas_del_spread.lecturas_distintas": r"no_concluyente, .+",
     "meses.enero_de_2024": r"([^;]+); se dice junto a cualquier cifra que lo incluya",
     "hereda_de_medida_2024.columnas": (
         r"las de medida_2024 columnas, y además (\w+), el instante de la salida"
     ),
 }
-UNA_SOLA = ("lectura.antes_de_leer.cuando", "lectura.insuficiente")
+# Las que dicen el mismo número de meses que lectura.sobre.
+COMO_SOBRE = ("lectura.insuficiente", "lectura.freno.cuando")
+REMITE = "premisa "  # así empieza un valor que está en PREMISA-COSTES.yaml
 
 # El PREMISA-NASDAQ.yaml del que se escribieron las reglas en prosa de este guion. Si el yaml se
 # enmienda, se relee el guion entero con él y solo entonces se cambia.
-REGLAS = "a44f19540aa42ad3089283629ce642681ab60feccb4de2e8f7e801c3cb2d89a9"
+REGLAS = "f2eb169c89cfe331d02702afcce7c31a756d627ecba718be33bd7b1d9b270bc3"
+
+FRENO, LECTURA = "freno", "lectura"
+MODOS = (FRENO, LECTURA)
+PARA, SIGUE = "para", "sigue"
 
 SIN_COMPROBAR = "sin comprobar"
 SIN_LEER = "sin leer"
+SIN_VIA = "sin_via"
 SIN_ESCRIBIR = "sin escribir"
+SIN_MIRAR = "sin mirar"
 NO_CUBRE = "no cubre"
 OTRA = "otra"
+MOTIVO_SALTADO = "ya operado o recorrido"  # el único de lectura.meses_que_no_valieron
 FIN_DEL_DIA = "24:00"
 
 DIA = re.compile(r"\d{4}-\d{2}-\d{2}", re.ASCII)
@@ -178,12 +233,14 @@ CELDA = re.compile(r"[+-]?\d+(\.\d+)?([eE][+-]?\d{1,3})?", re.ASCII)
 CARPETAS_DE_FUENTES = (("docs", "validation"), ("docs", "encargos"))
 EXPOSICIONES = Path("docs") / "validation" / "HOLDOUT-EXPOSICIONES.md"
 PRIMERO = "primero se comprueban la declaración y la escala de los precios"
+ABIERTA = "puede ser una posición que sigue abierta (remuestreo.mes_sin_terminar)"
 
 CLAVES_RAIZ = (
     "declarado_el",
     "rama",
     "operativa",
     "meses",
+    "freno",
     "caso_no_previsto_tarde",
     "apalancamiento",
     "costes_reales",
@@ -195,14 +252,17 @@ CLAVES_COMPROBADO = (
     "pestana",
     "cabeceras",
     "filas",
+    "filas_de_otro_mes",
+    "filas_sin_llenar",
+    "filas_sin_llenar_repetidas",
     "grabado",
     "dias_sin_velas",
     "unidad_minima",
     "precio_por_punto",
     "horario",
     "temporalidades",
-    "filas_identicas",
 )
+CLAVES_DE_FILAS = tuple(clave for clave in CLAVES_COMPROBADO if clave.startswith("filas"))
 CLAVES_NO_VALIDA = ("estado", "que_falto", "dias_operados", "causas")
 CLAVES_SALTADO = ("estado", "motivo", "declaracion_del_trader")
 CLAVES_TRADER = ("cita", "fuente", "lo_habia_visto", "tarde")
@@ -215,14 +275,6 @@ class Parada(ValueError):  # noqa: N818  # el nombre es el del diseño
         super().__init__(texto)
         self.ident = ident
         self.texto = texto
-
-
-class NoCalcula(ValueError):  # noqa: N818  # el nombre es el del diseño
-    """Código 3: no se calcula nada, con todas las causas, en pares (ident, texto)."""
-
-    def __init__(self, causas: Sequence[tuple[str, str]]) -> None:
-        super().__init__("; ".join(texto for _, texto in causas))
-        self.causas = tuple(causas)
 
 
 def _parada(ident: str, donde: str, regla: str) -> Parada:
@@ -243,7 +295,8 @@ class Criterio:
     lista: tuple[str, ...]
     spread: Fraction  # puntos del índice
     capital: Fraction  # USD
-    riesgo: Fraction  # USD por operación
+    riesgo: Fraction  # USD por operación, el de las condiciones
+    riesgos: tuple[tuple[str, Fraction], ...]  # los que se prueban: su texto, en %, y los USD
     diaria: Fraction  # fracción del capital
     total: Fraction  # fracción del capital
     n_minimo: int
@@ -262,11 +315,13 @@ class Criterio:
     comprobado: str
     no_valida: str
     saltado: str
-    motivo_saltado: str
     causas: tuple[str, ...]
     tope_fuera: int  # por ciento
-    tope_caidos: int
-    minimo_meses: int
+    tope_sin_casar: int  # filas de un mes
+    minimo_meses: int  # que aportan, para leer y para mirar el freno
+    meses_para_gana: int  # que aportan
+    tope_faltan: int  # con tantos caídos o saltados no se piden más
+    si_sigue: str
     provisional: str
     lecturas_distintas: str
     rotulo_enero: str
@@ -274,15 +329,9 @@ class Criterio:
 
 
 def _casar(clave: str, frase: Any) -> tuple[str, ...]:
-    if isinstance(frase, str):
-        if clave in UNA_SOLA:
-            halladas = re.findall(FRASES[clave], frase)
-            if len(halladas) == 1:
-                return (str(halladas[0]),)
-        else:
-            casa = re.fullmatch(FRASES[clave], frase)
-            if casa is not None:
-                return casa.groups()
+    casa = re.fullmatch(FRASES[clave], frase) if isinstance(frase, str) else None
+    if casa is not None:
+        return casa.groups()
     raise _parada("criterio/frase", clave, "la frase no casa con su patrón")
 
 
@@ -298,6 +347,17 @@ def _fraccion_de(valor: Any) -> Fraction:
 
 def _entero_de(valor: Any) -> int:
     return int(str(valor))
+
+
+def _porcentaje(valor: Any, premisa: Any) -> str:
+    """Con el texto que trae su yaml: el de PREMISA-NASDAQ, o el de la clave de la premisa a la que
+    remite."""
+    texto = str(valor)
+    if not texto.startswith(REMITE):
+        return texto
+    for clave in texto.removeprefix(REMITE).split("."):
+        premisa = premisa[clave]
+    return str(premisa)
 
 
 def cargar_el_criterio(raiz: Path) -> Criterio:
@@ -318,10 +378,15 @@ def cargar_el_criterio(raiz: Path) -> Criterio:
             raise ValueError("lista")
         frases = {
             "medidas.fuera_maximo": nq["medidas"]["fuera_maximo"],
+            "medidas.control": nq["medidas"]["control"],
             "lectura.meses_que_no_valieron": nq["lectura"]["meses_que_no_valieron"],
             "lectura.sobre": nq["lectura"]["sobre"],
-            "lectura.antes_de_leer.cuando": nq["lectura"]["antes_de_leer"]["cuando"],
+            "lectura.cuando": nq["lectura"]["cuando"],
+            "lectura.freno.cuando": nq["lectura"]["freno"]["cuando"],
+            "lectura.freno.si_sigue": nq["lectura"]["freno"]["si_sigue"],
+            "lectura.dos_que_faltan": nq["lectura"]["dos_que_faltan"],
             "lectura.insuficiente": nq["lectura"]["insuficiente"],
+            "lectura.gana": nq["lectura"]["gana"],
             "medidas.comision": nq["medidas"]["comision"],
             "costes_reales.mientras_no_este_leido": nq["costes_reales"]["mientras_no_este_leido"],
             "formas_del_spread.lecturas_distintas": nq["formas_del_spread"]["lecturas_distintas"],
@@ -332,9 +397,11 @@ def cargar_el_criterio(raiz: Path) -> Criterio:
         comision = _fraccion_de(nq["condiciones"]["comision"])
         spread = _fraccion_de(nq["condiciones"]["spread_puntos_del_indice"])
         capital = _fraccion_de(nq["condiciones"]["cuenta_usd"])
-        pct = _fraccion_de(
-            premisa["backtest_del_trader"]["condiciones"]["riesgo_por_operacion_pct"]
-        )
+        riesgo = _fraccion_de(_porcentaje(nq["condiciones"]["riesgo_por_operacion"], premisa))
+        a_prueba = nq["limites_de_cuenta"]["riesgos_que_se_prueban_pct"]
+        porcentajes = {
+            texto: _fraccion_de(texto) for texto in (_porcentaje(x, premisa) for x in a_prueba)
+        }
         columnas = medida["columnas"]
         del_lector = (
             str(columnas["fecha"]),
@@ -361,16 +428,31 @@ def cargar_el_criterio(raiz: Path) -> Criterio:
         ) from None
 
     casadas = {clave: _casar(clave, frases[clave]) for clave in FRASES}
-    tope, primeras, ultima, saltado, motivo = casadas["lectura.meses_que_no_valieron"]
+    primeras, ultima = casadas["lectura.meses_que_no_valieron"]
     causas = (*primeras.split(", "), ultima)
     if len(set(causas)) != len(causas) or not all(causa.strip() for causa in causas):
         raise _parada(
             "criterio/frase", "lectura.meses_que_no_valieron", "una causa va vacía o repetida"
         )
     minimo_meses = _cuantos("lectura.sobre", *casadas["lectura.sobre"])
-    for clave in UNA_SOLA:
+    for clave in COMO_SOBRE:
         if _cuantos(clave, *casadas[clave]) != minimo_meses:
             raise _parada("criterio/frase", clave, "no dice el mismo número que lectura.sobre")
+    todos, *estados = casadas["lectura.cuando"]
+    if _cuantos("lectura.cuando", todos) != len(lista) or estados[:2] != [comprobado, no_valida]:
+        raise _parada(
+            "criterio/frase",
+            "lectura.cuando",
+            "no dice cuántos meses tiene meses.lista, o no nombra los estados de medida_2024",
+        )
+    meses_para_gana = _cuantos("lectura.gana", *casadas["lectura.gana"])
+    tope_faltan = _cuantos("lectura.dos_que_faltan", *casadas["lectura.dos_que_faltan"])
+    if len(lista) - tope_faltan >= meses_para_gana:
+        raise _parada(
+            "criterio/frase",
+            "lectura.dos_que_faltan",
+            "con esos meses de menos todavía puede salir gana",
+        )
     if _fraccion_de(casadas["medidas.comision"][0]) != comision or comision != 0:
         raise _parada(
             "criterio/frase",
@@ -395,7 +477,8 @@ def cargar_el_criterio(raiz: Path) -> Criterio:
         lista=lista,
         spread=spread,
         capital=capital,
-        riesgo=capital * pct / POR_CIENTO,
+        riesgo=capital * riesgo / POR_CIENTO,
+        riesgos=tuple((texto, capital * pct / POR_CIENTO) for texto, pct in porcentajes.items()),
         diaria=Fraction(rentabilidad.perdida_diaria_max),
         total=Fraction(rentabilidad.perdida_total_max),
         n_minimo=rentabilidad.n_minimo,
@@ -413,12 +496,14 @@ def cargar_el_criterio(raiz: Path) -> Criterio:
         venta=venta,
         comprobado=comprobado,
         no_valida=no_valida,
-        saltado=saltado,
-        motivo_saltado=motivo,
+        saltado=estados[-1],
         causas=causas,
         tope_fuera=int(casadas["medidas.fuera_maximo"][0]),
-        tope_caidos=_cuantos("lectura.meses_que_no_valieron", tope),
+        tope_sin_casar=_cuantos("medidas.control", *casadas["medidas.control"]),
         minimo_meses=minimo_meses,
+        meses_para_gana=meses_para_gana,
+        tope_faltan=tope_faltan,
+        si_sigue="".join(casadas["lectura.freno.si_sigue"]),
         provisional=casadas["costes_reales.mientras_no_este_leido"][0],
         lecturas_distintas=str(frases["formas_del_spread.lecturas_distintas"]),
         rotulo_enero=casadas["meses.enero_de_2024"][0],
@@ -458,6 +543,9 @@ class Comprobado:
     pestana: str
     cabeceras: tuple[str, ...]
     filas: int
+    de_otro_mes: int  # de esas filas
+    sin_llenar: int  # de esas filas
+    repetidas: int  # de las sin llenar
     primero: str
     ultimo: str
     sin_velas: tuple[str, ...]
@@ -467,7 +555,6 @@ class Comprobado:
     huso: str
     tramos: tuple[tuple[str, str], ...]
     temporalidades: tuple[str, ...]
-    identicas: Cita | None  # None: sin comprobar
 
 
 @dataclass(frozen=True)
@@ -480,8 +567,15 @@ class NoValida:
 @dataclass(frozen=True)
 class Saltado:
     mes: str
-    motivo: str
     trader: DelTrader
+
+
+@dataclass(frozen=True)
+class Freno:
+    """Lo que dijo el freno cuando se miró."""
+
+    salida: str
+    cita: Cita
 
 
 @dataclass(frozen=True)
@@ -492,15 +586,27 @@ class CostesLeidos:
 
 
 @dataclass(frozen=True)
+class CostesSinVia:
+    """El escrito de Aleks: no hay vía para leerlos."""
+
+    cita: Cita
+
+
+@dataclass(frozen=True)
 class Declaracion:
     operativa: Operativa | None
     meses: Mapping[str, Comprobado | NoValida | Saltado]
+    freno: Freno | None  # None: sin mirar
     caso_tarde: bool
     apalancamiento: str | None  # tal como se declara; None: sin comprobar
-    costes: CostesLeidos | None  # None: sin leer
+    costes: CostesLeidos | CostesSinVia | None  # None: sin leer
 
     def comprobados(self) -> list[Comprobado]:
         return [m for m in self.meses.values() if isinstance(m, Comprobado)]
+
+    def faltan(self) -> int:
+        """Los que han caído o se han saltado."""
+        return len(self.meses) - len(self.comprobados())
 
     def citas(self) -> list[Cita]:
         """Todas, en el orden en que se comprueban."""
@@ -508,8 +614,8 @@ class Declaracion:
         for m in self.meses.values():
             if isinstance(m, Comprobado | Saltado):
                 salida.append(m.trader.cita)
-            if isinstance(m, Comprobado) and m.identicas is not None:
-                salida.append(m.identicas)
+        if self.freno is not None:
+            salida.append(self.freno.cita)
         if self.costes is not None:
             salida.append(self.costes.cita)
         return salida
@@ -718,14 +824,6 @@ def _temporalidades(valor: Any, donde: str) -> tuple[str, ...]:
     )
 
 
-def _identicas(valor: Any, donde: str) -> Cita | None:
-    if isinstance(valor, dict):
-        return _cita(_mapa(valor, ("cita", "fuente"), donde), donde)
-    if valor != SIN_COMPROBAR:
-        raise _parada("declaracion/forma", donde, f"es un mapa o el texto «{SIN_COMPROBAR}»")
-    return None
-
-
 def _mes_comprobado(mes: str, valor: Any, crit: Criterio) -> Comprobado:
     en = f"meses.{mes}"
     bloque = _mapa(valor, CLAVES_COMPROBADO, en)
@@ -739,15 +837,31 @@ def _mes_comprobado(mes: str, valor: Any, crit: Criterio) -> Comprobado:
     ruta, sha = _libro(bloque["libro"], f"{en}.libro")
     pestana = _texto(bloque["pestana"], "declaracion/libro", f"{en}.pestana")
     cabeceras = _cabeceras(bloque["cabeceras"], f"{en}.cabeceras", crit)
-    if not _es_entero(bloque["filas"]):
-        raise _parada("declaracion/forma", f"{en}.filas", "es un entero, cero o más")
+    for clave in CLAVES_DE_FILAS:
+        if not _es_entero(bloque[clave]):
+            raise _parada("declaracion/forma", f"{en}.{clave}", "es un entero, cero o más")
+    llenadas = bloque["filas"] - bloque["filas_de_otro_mes"] - bloque["filas_sin_llenar"]
+    if llenadas < 0:
+        raise _parada(
+            "declaracion/forma",
+            f"{en}.filas",
+            "son todas, y las de otro mes y las que no se llenaron no pueden ser más",
+        )
+    if bloque["filas_sin_llenar_repetidas"] > bloque["filas_sin_llenar"]:
+        raise _parada(
+            "declaracion/forma",
+            f"{en}.filas_sin_llenar_repetidas",
+            "son de las que no se llenaron, y no pueden ser más",
+        )
     primero, ultimo = _grabado(bloque["grabado"], f"{en}.grabado", mes)
     sin_velas = _sin_velas(bloque["dias_sin_velas"], f"{en}.dias_sin_velas", mes)
-    if bloque["filas"] == 0 and not any(
+    if llenadas == 0 and not any(
         primero <= dia <= ultimo for dia in dias_de_mercado(mes, sin_velas)
     ):
         raise _parada(
-            "declaracion/dias", f"{en}.grabado", "sin filas, no abarca ningún día de mercado"
+            "declaracion/dias",
+            f"{en}.grabado",
+            "sin filas llenadas, no abarca ningún día de mercado",
         )
     unidad = _positivo(bloque["unidad_minima"], f"{en}.unidad_minima")
     punto = _positivo(bloque["precio_por_punto"], f"{en}.precio_por_punto")
@@ -762,6 +876,9 @@ def _mes_comprobado(mes: str, valor: Any, crit: Criterio) -> Comprobado:
         pestana=pestana,
         cabeceras=cabeceras,
         filas=bloque["filas"],
+        de_otro_mes=bloque["filas_de_otro_mes"],
+        sin_llenar=bloque["filas_sin_llenar"],
+        repetidas=bloque["filas_sin_llenar_repetidas"],
         primero=primero,
         ultimo=ultimo,
         sin_velas=sin_velas,
@@ -774,7 +891,6 @@ def _mes_comprobado(mes: str, valor: Any, crit: Criterio) -> Comprobado:
         huso=huso,
         tramos=tramos,
         temporalidades=_temporalidades(bloque["temporalidades"], f"{en}.temporalidades"),
-        identicas=_identicas(bloque["filas_identicas"], f"{en}.filas_identicas"),
     )
 
 
@@ -805,10 +921,10 @@ def _mes_no_valida(mes: str, valor: Any, crit: Criterio) -> NoValida:
     return NoValida(mes, str(dias), tuple(causas))
 
 
-def _mes_saltado(mes: str, valor: Any, crit: Criterio) -> Saltado:
+def _mes_saltado(mes: str, valor: Any) -> Saltado:
     en = f"meses.{mes}"
     bloque = _mapa(valor, CLAVES_SALTADO, en)
-    if bloque["motivo"] != crit.motivo_saltado:
+    if bloque["motivo"] != MOTIVO_SALTADO:
         raise _parada("declaracion/motivo", f"{en}.motivo", "no es el único motivo admitido")
     trader = _del_trader(bloque["declaracion_del_trader"], f"{en}.declaracion_del_trader")
     if not trader.lo_habia_visto or trader.tarde:
@@ -817,32 +933,45 @@ def _mes_saltado(mes: str, valor: Any, crit: Criterio) -> Saltado:
             f"{en}.declaracion_del_trader",
             "un mes solo se salta si dijo a tiempo que ya lo había visto",
         )
-    return Saltado(mes, crit.motivo_saltado, trader)
+    return Saltado(mes, trader)
 
 
 def _meses(valor: Any, crit: Criterio) -> dict[str, Comprobado | NoValida | Saltado]:
     if not isinstance(valor, dict):
         raise _parada("declaracion/forma", "meses", "es un mapa de mes a bloque")
-    if tuple(valor) != crit.lista[: len(valor)]:
-        raise _parada(
-            "declaracion/meses",
-            "meses",
-            "son los primeros de meses.lista, en su orden y sin saltarse ninguno",
-        )
+    if list(valor) != [mes for mes in crit.lista if mes in valor]:
+        raise _parada("declaracion/meses", "meses", "son de meses.lista, y en su orden")
     salida: dict[str, Comprobado | NoValida | Saltado] = {}
     for mes, bloque in valor.items():
         if not isinstance(bloque, dict) or "estado" not in bloque:
             raise _parada("declaracion/forma", f"meses.{mes}", "es un mapa con su estado")
         estado = bloque["estado"]
-        if estado == crit.comprobado:
-            salida[mes] = _mes_comprobado(mes, bloque, crit)
-        elif estado == crit.no_valida:
-            salida[mes] = _mes_no_valida(mes, bloque, crit)
-        elif estado == crit.saltado:
-            salida[mes] = _mes_saltado(mes, bloque, crit)
-        else:
+        if estado not in (crit.comprobado, crit.no_valida, crit.saltado):
             raise _parada("declaracion/estado", f"meses.{mes}.estado", "no es de los admitidos")
+        if estado == crit.saltado:
+            salida[mes] = _mes_saltado(mes, bloque)
+            continue
+        if len(salida) != crit.lista.index(mes):
+            raise _parada(
+                "declaracion/meses",
+                f"meses.{mes}",
+                "queda sin declarar uno anterior de meses.lista, y solo un saltado puede ir así",
+            )
+        de = _mes_comprobado if estado == crit.comprobado else _mes_no_valida
+        salida[mes] = de(mes, bloque, crit)
     return salida
+
+
+def _freno(valor: Any) -> Freno | None:
+    ident, donde = "declaracion/freno", "freno"
+    if not isinstance(valor, dict):
+        if valor != SIN_MIRAR:
+            raise _parada(ident, donde, f"es un mapa o el texto «{SIN_MIRAR}»")
+        return None
+    bloque = _mapa(valor, ("salida", "cita", "fuente"), donde)
+    if bloque["salida"] not in (PARA, SIGUE):
+        raise _parada(ident, f"{donde}.salida", f"es «{PARA}» o «{SIGUE}»")
+    return Freno(bloque["salida"], _cita(bloque, donde))
 
 
 def _apalancamiento(valor: Any) -> str | None:
@@ -859,12 +988,16 @@ def _apalancamiento(valor: Any) -> str | None:
     )
 
 
-def _costes(valor: Any, crit: Criterio, declarado_el: str) -> CostesLeidos | None:
+def _costes(valor: Any, crit: Criterio, declarado_el: str) -> CostesLeidos | CostesSinVia | None:
     ident, donde = "declaracion/costes", "costes_reales"
     if not isinstance(valor, dict):
         if valor != SIN_LEER:
             raise _parada(ident, donde, f"es un mapa o el texto «{SIN_LEER}»")
         return None
+    if SIN_VIA in valor:
+        escrito = _mapa(valor, (SIN_VIA,), donde)[SIN_VIA]
+        en = f"{donde}.{SIN_VIA}"
+        return CostesSinVia(_cita(_mapa(escrito, ("cita", "fuente"), en), en))
     bloque = _mapa(valor, ("cita", "fuente", "comision", "meses"), donde)
     cita = _cita(bloque, donde)
     comision = bloque["comision"]
@@ -891,6 +1024,13 @@ def _costes(valor: Any, crit: Criterio, declarado_el: str) -> CostesLeidos | Non
             raise _parada(
                 ident, en, f"cada mes lleva un número, cero o más y entre comillas, o «{NO_CUBRE}»"
             )
+    for mes in crit.lista:
+        if mes not in medianas:
+            raise _parada(
+                ident,
+                f"{donde}.meses",
+                f"falta {mes}: van todos los de meses.lista, se midan o no",
+            )
     return CostesLeidos(cita, Fraction(Decimal(comision)), medianas)
 
 
@@ -902,6 +1042,7 @@ def interpretar(doc: Any, crit: Criterio) -> Declaracion:
     _texto(raiz["rama"], "declaracion/forma", "rama")
     operativa = _operativa(raiz["operativa"])
     meses = _meses(raiz["meses"], crit)
+    freno = _freno(raiz["freno"])
     caso = raiz["caso_no_previsto_tarde"]
     if caso is not False and not _es_texto(caso):
         raise _parada(
@@ -910,11 +1051,18 @@ def interpretar(doc: Any, crit: Criterio) -> Declaracion:
     decl = Declaracion(
         operativa=operativa,
         meses=meses,
+        freno=freno,
         caso_tarde=caso is not False,
         apalancamiento=_apalancamiento(raiz["apalancamiento"]),
         costes=_costes(raiz["costes_reales"], crit, raiz["declarado_el"]),
     )
     comprobados = decl.comprobados()
+    if freno is not None and len(comprobados) < crit.minimo_meses:
+        raise _parada(
+            "declaracion/freno",
+            "freno",
+            f"solo se mira con {EN_LETRA[crit.minimo_meses]} meses comprobados",
+        )
     if comprobados and operativa is None:
         raise _parada(
             "declaracion/operativa", "operativa", "sin ese escrito no se abre ningún libro"
@@ -932,16 +1080,9 @@ def interpretar(doc: Any, crit: Criterio) -> Declaracion:
             raise _parada(
                 "declaracion/libro",
                 f"meses.{m.mes}.libro",
-                "es la misma pestaña del mismo libro que la de otro mes, y una fila de otro mes es "
-                "un error",
+                "es la misma pestaña del mismo libro que la de otro mes",
             )
         pestanas.add((m.sha256, m.pestana))
-    if decl.costes is not None:
-        for m in comprobados:
-            if m.mes not in decl.costes.medianas:
-                raise _parada(
-                    "declaracion/costes", "costes_reales.meses", f"falta {m.mes}, que se mide"
-                )
     return decl
 
 
@@ -999,7 +1140,7 @@ def emparejar_libros(pares: Sequence[str], decl: Declaracion) -> dict[str, Path]
 
 @dataclass(frozen=True)
 class Fila:
-    """Una fila del libro, ya validada. Nada de esto se imprime."""
+    """Una fila del libro, ya validada, o las de una misma apuesta juntas. Nada se imprime."""
 
     orden: int  # posición en el libro, desde 1
     dia: str  # AAAA-MM-DD de `inicio` en huso_operativa
@@ -1009,7 +1150,7 @@ class Fila:
     entrada: Decimal  # precio del libro
     stop: Decimal | None  # None: sin stop inicial
     salida: Decimal
-    usd: Decimal
+    usd: Decimal | Fraction  # la suma de una apuesta es exacta
 
 
 def instante(texto: str, lecturas: Sequence[Lectura]) -> datetime | None:
@@ -1059,6 +1200,29 @@ def _numero_de(texto: str, mes: str, papel: str, *, positivo: bool) -> Decimal:
     return x
 
 
+def _vacia_o_a_0(texto: str) -> bool:
+    return not texto or (CELDA.fullmatch(texto) is not None and Decimal(texto) == 0)
+
+
+def _es_sin_llenar(cruda: Mapping[str, Any], m: Comprobado) -> bool:
+    """Una fila sin salida ni resultado en USD, vacíos o iguales a 0. Con resultado, el libro la da
+    por llenada, y `_fila` para en su salida."""
+    _, _, _, _, c_salida, _, c_usd = m.cabeceras
+    return _vacia_o_a_0(_celda(cruda, c_salida)) and _vacia_o_a_0(_celda(cruda, c_usd))
+
+
+def _apuesta_de(cruda: Mapping[str, Any], m: Comprobado) -> tuple[object, ...]:
+    """Lo que hace que dos filas sean de la misma apuesta. No valida nada: de una fila sin llenar
+    no se valida ninguna celda."""
+    _, c_lado, c_entrada, c_stop, _, _, _ = m.cabeceras
+    precios = (_celda(cruda, columna) for columna in (c_entrada, c_stop))
+    return (
+        str(cruda["_instante_utc"]),
+        _celda(cruda, c_lado),
+        *(Decimal(x) if CELDA.fullmatch(x) else x for x in precios),
+    )
+
+
 def _fila(
     cruda: Mapping[str, Any], m: Comprobado, lecturas: Sequence[Lectura], crit: Criterio
 ) -> Fila:
@@ -1072,7 +1236,10 @@ def _fila(
     entrada = _numero_de(_celda(cruda, c_entrada), m.mes, "la entrada", positivo=True)
     del_stop = _celda(cruda, c_stop)
     stop = _numero_de(del_stop, m.mes, "el stop inicial", positivo=True) if del_stop else None
-    salida = _numero_de(_celda(cruda, c_salida), m.mes, "la salida", positivo=True)
+    de_la_salida = _celda(cruda, c_salida)
+    if _vacia_o_a_0(de_la_salida):
+        raise _mala(m.mes, "la salida", f"vacía o a 0; {ABIERTA}")
+    salida = _numero_de(de_la_salida, m.mes, "la salida", positivo=True)
     del_fin = _celda(cruda, c_fin)
     if not del_fin:
         raise _mala(m.mes, "el instante de la salida", "vacía")
@@ -1102,6 +1269,25 @@ def _fila(
         salida=salida,
         usd=usd,
     )
+
+
+def juntar_apuestas(filas: Sequence[Fila]) -> list[Fila]:
+    """Las filas con el mismo inicio, dirección, entrada y stop inicial, en una sola operación: su
+    salida es la peor de las suyas, porque no se lee cuánto cerró cada una; su instante, el último;
+    su resultado en USD, la suma; y su sitio en el libro, el de la primera."""
+    grupos: dict[tuple[datetime, int, Decimal, Decimal | None], list[Fila]] = {}
+    for f in filas:
+        grupos.setdefault((f.inicio, f.direccion, f.entrada, f.stop), []).append(f)
+    return [
+        replace(
+            grupo[0],
+            orden=min(f.orden for f in grupo),
+            fin=max(f.fin for f in grupo),
+            salida=min(grupo, key=lambda f: f.direccion * Fraction(f.salida)).salida,
+            usd=sum((Fraction(f.usd) for f in grupo), Fraction(0)),
+        )
+        for grupo in grupos.values()
+    ]
 
 
 def comprobar_por_dentro(ruta: Path, m: Comprobado) -> None:
@@ -1164,7 +1350,10 @@ def comprobar_por_dentro(ruta: Path, m: Comprobado) -> None:
 
 
 def leer_libro(m: Comprobado, ruta: Path, crit: Criterio, raiz: Path) -> list[Fila]:
-    """Las filas del mes por el lector único, con todos los días naturales del mes pedidos."""
+    """Las filas llenadas del mes, sin juntar, por el lector único, con todos sus días pedidos.
+
+    El lector aparta las filas de otro mes sin decir cuántas: por eso se declaran, y las tres
+    cuentas (todas, las de otro mes y las que no se llenaron) tienen que cuadrar."""
     try:
         if sha256_de(ruta) != m.sha256:
             raise _parada("libro/sha", m.mes, f"{PRIMERO}; el sha del libro no es el declarado")
@@ -1184,11 +1373,27 @@ def leer_libro(m: Comprobado, ruta: Path, crit: Criterio, raiz: Path) -> list[Fi
         raise _parada(
             "libro/lector", m.mes, f"{PRIMERO}; el lector no lo acepta ({type(exc).__name__})"
         ) from None
-    if len(crudas) != m.filas:
+    if len(crudas) + m.de_otro_mes != m.filas:
         raise _parada("libro/recuento", m.mes, f"{PRIMERO}; no trae las filas declaradas")
-    if not {str(cruda["_dia"]) for cruda in crudas} <= set(dias_de_mercado(m.mes, m.sin_velas)):
+    llenadas = [cruda for cruda in crudas if not _es_sin_llenar(cruda, m)]
+    if len(crudas) - len(llenadas) != m.sin_llenar:
+        raise _parada(
+            "libro/recuento", m.mes, f"{PRIMERO}; las filas sin llenar no son las declaradas"
+        )
+    con_salida = {_apuesta_de(cruda, m) for cruda in llenadas}
+    repetidas = sum(
+        _es_sin_llenar(cruda, m) and _apuesta_de(cruda, m) in con_salida for cruda in crudas
+    )
+    if repetidas != m.repetidas:
+        raise _parada(
+            "libro/recuento",
+            m.mes,
+            f"{PRIMERO}; las filas sin llenar que repiten otra llenada no son las declaradas: "
+            f"{ABIERTA}",
+        )
+    if not {str(cruda["_dia"]) for cruda in llenadas} <= set(dias_de_mercado(m.mes, m.sin_velas)):
         raise _parada("libro/dia", m.mes, f"{PRIMERO}; una fila cae en un día que no es de mercado")
-    return [_fila(cruda, m, del_libro.lecturas, crit) for cruda in crudas]
+    return [_fila(cruda, m, del_libro.lecturas, crit) for cruda in llenadas]
 
 
 def comprobar_escalas(comprobados: Sequence[Comprobado], filas: Mapping[str, list[Fila]]) -> None:
@@ -1250,7 +1455,14 @@ def _signo(x: Fraction | Decimal) -> int:
     return (x > 0) - (x < 0)
 
 
-def _medidas(m: Comprobado, filas: Sequence[Fila]) -> list[Medida]:
+def _d_no_pasa(f: Fila, m: Comprobado, crit: Criterio) -> bool:
+    """Con stop inicial y una D que no pasa del spread de las condiciones: también la igual a 0."""
+    if f.stop is None:
+        return False
+    return abs(Fraction(f.entrada) - Fraction(f.stop)) / m.punto <= crit.spread
+
+
+def _medidas(m: Comprobado, filas: Sequence[Fila], crit: Criterio) -> list[Medida]:
     return [
         Medida(
             mes=m.mes,
@@ -1264,7 +1476,7 @@ def _medidas(m: Comprobado, filas: Sequence[Fila]) -> list[Medida]:
             signo_usd=_signo(f.usd),
         )
         for f in filas
-        if f.stop is not None and f.stop != f.entrada
+        if f.stop is not None and not _d_no_pasa(f, m, crit)
     ]
 
 
@@ -1272,27 +1484,31 @@ def pasa_de_fuera_maximo(fuera: int, filas: int, tope: int) -> bool:
     return fuera * POR_CIENTO > tope * filas
 
 
+def comprobar_control(
+    comprobados: Sequence[Comprobado], filas: Mapping[str, Sequence[Fila]], crit: Criterio
+) -> None:
+    """En cada mes, el signo de P contra el del resultado en USD, en las filas que se mueven más
+    que el spread y antes de juntarlas: una apuesta cerrada en trozos puede tener la peor salida
+    de un signo y el dinero del otro. Si no casan más de las admitidas, no se imprime nada."""
+    for m in comprobados:
+        sueltas = _medidas(m, filas[m.mes], crit)
+        no_casan = sum(abs(o.p) > crit.spread and _signo(o.p) != o.signo_usd for o in sueltas)
+        if no_casan > crit.tope_sin_casar and pasa_de_fuera_maximo(
+            no_casan, len(sueltas), crit.tope_fuera
+        ):
+            raise _parada(
+                "libro/control",
+                m.mes,
+                f"{PRIMERO}; el signo de P no casa con el del resultado en USD en más filas de "
+                "las que admite medidas.control",
+            )
+
+
 def _dias_que_abarca(m: Comprobado, filas: Sequence[Fila]) -> list[str]:
     """Los de mercado del primero al último que grabó o que tiene fila, lo que abarque más."""
     con_fila = [f.dia for f in filas]
     desde, hasta = min([m.primero, *con_fila]), max([m.ultimo, *con_fila])
     return [dia for dia in dias_de_mercado(m.mes, m.sin_velas) if desde <= dia <= hasta]
-
-
-def _identicas_a_otra(filas: Sequence[Fila]) -> int:
-    """Cuántas sobran si de cada grupo de filas iguales se deja una."""
-    claves = {(f.inicio, f.direccion, f.entrada, f.stop, f.salida, f.fin, f.usd) for f in filas}
-    return len(filas) - len(claves)
-
-
-def basta(ns: Sequence[int], crit: Criterio) -> bool:
-    """N llega al mínimo y aportan operaciones medidas al menos los meses que pide el criterio."""
-    return sum(ns) >= crit.n_minimo and sum(n > 0 for n in ns) >= crit.minimo_meses
-
-
-def meses_de_mas(ns: Sequence[tuple[str, int]], crit: Criterio) -> list[str]:
-    """Los que entraron cuando los anteriores de la lista ya bastaban."""
-    return [mes for i, (mes, _) in enumerate(ns) if basta([n for _, n in ns[:i]], crit)]
 
 
 def _cifras(x: int) -> int:
@@ -1338,11 +1554,20 @@ def percentil_exacto(
 
 
 def lectura_de_forma(
-    n: int, esperanza: Fraction, bajo: Fraction | None, alto: Fraction | None, crit: Criterio
+    n: int,
+    aportan: int,
+    esperanza: Fraction,
+    bajo: Fraction | None,
+    alto: Fraction | None,
+    crit: Criterio,
 ) -> str:
     """La primera del orden del criterio que se cumple; un percentil sin definir no cumple nada."""
     cumple = {
-        "gana": n >= crit.n_minimo and esperanza >= crit.minima and bajo is not None and bajo > 0,
+        "gana": aportan >= crit.meses_para_gana
+        and n >= crit.n_minimo
+        and esperanza >= crit.minima
+        and bajo is not None
+        and bajo > 0,
         "no_gana": esperanza < 0 or (alto is not None and alto < crit.alto_minimo),
         "no_concluyente": True,
     }
@@ -1350,8 +1575,9 @@ def lectura_de_forma(
 
 
 def _medir_forma(
-    rs: Sequence[Fraction], dias_op: Sequence[str], dias: Sequence[str], crit: Criterio
+    rs: Sequence[Fraction], ops: Sequence[Medida], dias: Sequence[str], crit: Criterio
 ) -> Forma:
+    dias_op = [o.dia for o in ops]
     bajo, descartadas = percentil_exacto(
         rs,
         dias_op,
@@ -1369,27 +1595,40 @@ def _medir_forma(
         percentil=crit.p_alto,
     )
     esperanza = sum(rs, Fraction(0)) / len(rs)
-    lectura = lectura_de_forma(len(rs), esperanza, bajo, alto, crit)
+    lectura = lectura_de_forma(len(rs), len({o.mes for o in ops}), esperanza, bajo, alto, crit)
     return Forma(tuple(rs), esperanza, bajo, alto, descartadas, lectura)
 
 
-def _medianas_leidas(costes: CostesLeidos | None) -> list[Fraction]:
-    return [x for x in costes.medianas.values() if x is not None] if costes is not None else []
-
-
-def _spread_del_mes(mes: str, costes: CostesLeidos | None) -> tuple[Fraction, bool] | None:
+def _spread_del_mes(mes: str, decl: Declaracion) -> tuple[Fraction, bool] | None:
     """(spread mediano que se le aplica, si el historial lo cubre); None si no hay ninguno."""
-    leidas = _medianas_leidas(costes)
-    if costes is None or not leidas:
+    if not isinstance(decl.costes, CostesLeidos):
         return None
-    suya = costes.medianas[mes]
+    leidas = [x for x in decl.costes.medianas.values() if x is not None]
+    if not leidas:
+        return None
+    suya = decl.costes.medianas[mes]
     return (max(leidas), False) if suya is None else (suya, True)
 
 
-def _exceso(mes: str, costes: CostesLeidos | None, crit: Criterio) -> Fraction:
+def _exceso(mes: str, decl: Declaracion, crit: Criterio) -> Fraction:
     """Lo que el spread real pasa del de las condiciones; nunca se devuelve nada."""
-    spread = _spread_del_mes(mes, costes)
+    spread = _spread_del_mes(mes, decl)
     return Fraction(0) if spread is None else max(Fraction(0), spread[0] - crit.spread)
+
+
+def medir_formas(
+    ops: Sequence[Medida], dias: Sequence[str], decl: Declaracion, crit: Criterio
+) -> tuple[dict[str, Forma], dict[str, dict[str, Fraction]]]:
+    """Las dos formas del spread y, por mes, lo que resta cada una, con los costes que haya."""
+    restas: dict[str, dict[str, Fraction]] = {}
+    for m in decl.comprobados():
+        exceso = _exceso(m.mes, decl, crit)
+        restas[m.mes] = {"tal_cual": exceso, "menos_spread": crit.spread + exceso}
+    formas = {
+        nombre: _medir_forma([(o.p - restas[o.mes][nombre]) / o.d for o in ops], ops, dias, crit)
+        for nombre in FORMAS
+    }
+    return formas, restas
 
 
 # --------------------------------------------------------------------------- los límites de cuenta
@@ -1452,9 +1691,10 @@ def _fallos_por_forma(
     ops: Sequence[Medida],
     formas: Mapping[str, Forma],
     restas: Mapping[str, Mapping[str, Fraction]],
+    riesgo: Fraction,
     crit: Criterio,
 ) -> dict[str, tuple[str, ...]]:
-    """Una cuenta por forma y por mes; la forma falla si falla en algún mes."""
+    """Con ese riesgo, una cuenta por forma y por mes; la forma falla si falla en algún mes."""
     salida: dict[str, tuple[str, ...]] = {}
     for nombre, forma in formas.items():
         letras: set[str] = set()
@@ -1465,7 +1705,7 @@ def _fallos_por_forma(
                 [r for _, r in suyas],
                 [max(Fraction(1), (o.d + resta[nombre]) / o.d) for o, _ in suyas],
                 crit.capital,
-                crit.riesgo,
+                riesgo,
                 crit.huso_corte,
             )
             letras.update(fallos(saldos, crit.capital, crit.diaria, crit.total))
@@ -1494,15 +1734,21 @@ def numero(x: Fraction | None, *, signo: bool) -> str:
     return f"{x:+.4f}" if signo else f"{x:.4f}"
 
 
-def _lineas_de_meses(decl: Declaracion) -> list[str]:
+def _lineas_de_meses(decl: Declaracion, *, antes_de_leer: bool = False) -> list[str]:
+    """Los que no valieron y los saltados; antes de leer, de los primeros solo la causa."""
     caidos = [
-        f"mes que no valió: {m.mes}; causa: {' | '.join(m.causas)}; días operados: "
-        f"{m.dias_operados}; qué faltó, en la declaración, meses.{m.mes}.que_falto"
+        f"mes que no valió: {m.mes}; causa: {' | '.join(m.causas)}"
+        + (
+            ""
+            if antes_de_leer
+            else f"; días operados: {m.dias_operados}; qué faltó, en la declaración, "
+            f"meses.{m.mes}.que_falto"
+        )
         for m in decl.meses.values()
         if isinstance(m, NoValida)
     ]
     saltados = [
-        f"mes saltado: {m.mes}; motivo: {m.motivo}"
+        f"mes saltado: {m.mes}; motivo: {MOTIVO_SALTADO}"
         for m in decl.meses.values()
         if isinstance(m, Saltado)
     ]
@@ -1515,16 +1761,16 @@ def _lineas_de_meses(decl: Declaracion) -> list[str]:
 def _lineas_de_costes(
     comprobados: Sequence[Comprobado], decl: Declaracion, crit: Criterio
 ) -> list[str]:
-    if decl.costes is None:
-        return ["sin leer"]
+    if isinstance(decl.costes, CostesSinVia):
+        return ["sin vía para leerlos"]
     lineas: list[str] = []
     for m in comprobados:
-        spread = _spread_del_mes(m.mes, decl.costes)
+        spread = _spread_del_mes(m.mes, decl)
         if spread is None:
             return ["leídos, ningún mes cubierto"]
         valor, cubierto = spread
         porque = "" if cubierto else ", el mayor de los que hay, porque el historial no lo cubre"
-        resta = numero(_exceso(m.mes, decl.costes, crit), signo=False)
+        resta = numero(_exceso(m.mes, decl, crit), signo=False)
         lineas.append(
             f"{m.mes}: spread mediano {numero(valor, signo=False)}{porque}; se resta además {resta}"
         )
@@ -1548,30 +1794,65 @@ def _lineas_de_avisos(comprobados: Sequence[Comprobado], decl: Declaracion) -> l
     return lineas
 
 
+def _lineas_de_limites(
+    ops: Sequence[Medida],
+    formas: Mapping[str, Forma],
+    restas: Mapping[str, Mapping[str, Fraction]],
+    crit: Criterio,
+) -> list[str]:
+    """Si cabe cada riesgo que se prueba. No tocan la lectura."""
+    lineas: list[str] = []
+    caben: list[Fraction] = []
+    for texto, riesgo in crit.riesgos:
+        fallan = [
+            f"falla {letra}) en {nombre}"
+            for nombre, letras in _fallos_por_forma(ops, formas, restas, riesgo, crit).items()
+            for letra in letras
+        ]
+        lineas.append(
+            f"riesgo {texto} %: " + ("; ".join(["no cabe", *fallan]) if fallan else "cabe")
+        )
+        if not fallan:
+            caben.append(riesgo)
+    if not caben:
+        lineas.append("no cabe con ninguno: no se migra, aunque la lectura sea gana")
+    elif len(caben) < len(crit.riesgos) and caben == [min(riesgo for _, riesgo in crit.riesgos)]:
+        lineas.append(
+            "solo cabe con el menor: el riesgo no baja por esta cifra; lo decide un ADR propio"
+        )
+    return lineas
+
+
+def _dinero_sin_el_spread(
+    sueltas: Mapping[str, Sequence[Fila]],
+    restas: Mapping[str, Mapping[str, Fraction]],
+    decl: Declaracion,
+    crit: Criterio,
+) -> Fraction:
+    """La suma en USD de todas las filas llenadas, antes de juntarlas, menos el spread de cada una,
+    con lo que resten los costes reales de su mes. Lo que vale un punto sale de la propia fila; en
+    la que no se mueve más que el spread no se resta, porque ahí esa división no dice nada."""
+    total = Fraction(0)
+    for m in decl.comprobados():
+        for f in sueltas[m.mes]:
+            usd = Fraction(f.usd)
+            p = abs(Fraction(f.salida) - Fraction(f.entrada)) / m.punto
+            total += usd
+            if p > crit.spread:
+                total -= abs(usd) / p * restas[m.mes]["menos_spread"]
+    return total
+
+
 def _rebajas(
     comprobados: Sequence[Comprobado],
     decl: Declaracion,
     lecturas: Collection[str],
-    fallan: Mapping[str, Sequence[str]],
-    crit: Criterio,
+    dinero: Fraction,
 ) -> list[str]:
-    """Todas las que se dan. Las de la cuenta vienen en `fallan`, vacío si no se comprobó."""
+    """Todas las que se dan. La del dinero, solo si las dos formas dan gana."""
     if "gana" not in lecturas:
         return []
-    lineas = [
-        f"rebaja: falla {letra}) en {nombre}"
-        for nombre, letras in fallan.items()
-        for letra in letras
-    ]
-    del_trader = [
-        m.mes
-        for m in decl.meses.values()
-        if isinstance(m, NoValida) and any(causa in crit.causas for causa in m.causas)
-    ]
-    if len(del_trader) > crit.tope_caidos:
-        lineas.append(
-            "rebaja: más de un mes cayó por algo que depende del trader: " + _juntos(del_trader)
-        )
+    lineas: list[str] = []
     vistos = [m.mes for m in comprobados if m.trader.lo_habia_visto and m.trader.tarde]
     if vistos:
         lineas.append(
@@ -1579,6 +1860,10 @@ def _rebajas(
         )
     if decl.caso_tarde:
         lineas.append("rebaja: hubo un caso no previsto decidido con cifras de R ya leídas")
+    if set(lecturas) == {"gana"} and dinero <= 0:
+        lineas.append(
+            "rebaja: la suma de los resultados en USD, menos el spread, no es mayor que 0"
+        )
     return lineas
 
 
@@ -1591,7 +1876,8 @@ def _lectura_final(
         return lecturas[0]
     if rebajas:
         return "no_concluyente"
-    return "gana" if _medianas_leidas(decl.costes) else crit.provisional
+    sin_costes = _spread_del_mes(crit.lista[0], decl) is None  # sin vía, o ningún mes cubierto
+    return crit.provisional if sin_costes else "gana"
 
 
 def _esta_en_horario(o: Medida, m: Comprobado) -> bool:
@@ -1635,11 +1921,8 @@ def _lineas_sin_lectura(
     otros = [m.mes for m in comprobados if (m.huso, m.tramos) != (primero.huso, primero.tramos)]
     if otros:
         lineas.append(f"declaran otro horario: {_juntos(otros)}")
-    dias_op = [o.dia for o in ops]
     for nombre in formas:
-        fijo = _medir_forma(
-            [(o.p - restas[o.mes][nombre]) / central for o in ops], dias_op, dias, crit
-        )
+        fijo = _medir_forma([(o.p - restas[o.mes][nombre]) / central for o in ops], ops, dias, crit)
         lineas.append(f"{nombre} con lote fijo: {_cifras_de(fijo, crit)}; sin lectura")
     return lineas
 
@@ -1674,13 +1957,13 @@ def _cortes(
     lineas: list[str] = []
     for m in comprobados:
         suyas = filas[m.mes]
-        fuera = sum(f.stop is None or f.stop == f.entrada for f in suyas)
+        fuera = sum(f.stop is None or _d_no_pasa(f, m, crit) for f in suyas)
         if pasa_de_fuera_maximo(fuera, len(suyas), crit.tope_fuera):
             lineas.append(
                 _linea_no_calcula(
                     "fuera-maximo",
-                    f"{m.mes}: las filas sin stop inicial y las de D igual a 0 pasan de "
-                    f"medidas.fuera_maximo; hay que declararlo «{crit.no_valida}»",
+                    f"{m.mes}: las filas sin stop inicial y las de D que no pasa del spread pasan "
+                    f"de medidas.fuera_maximo; hay que declararlo «{crit.no_valida}»",
                 )
             )
         if abarca[m.mes][-1:] != dias_de_mercado(m.mes, m.sin_velas)[-1:]:
@@ -1691,28 +1974,11 @@ def _cortes(
                     "hasta que termine",
                 )
             )
-        if m.identicas is None and _identicas_a_otra(suyas) > 0:
-            lineas.append(
-                _linea_no_calcula(
-                    "filas-identicas",
-                    f"{m.mes}: hay filas idénticas en todo lo que se lee y filas_identicas está "
-                    "sin comprobar",
-                )
-            )
     return lineas
 
 
-def _cambia_con_el_orden(
-    formas: Mapping[str, Forma], dias_op: Sequence[str], dias: Sequence[str], crit: Criterio
-) -> bool:
-    return any(
-        _medir_forma(forma.rs, dias_op, dias, crit).lectura != forma.lectura
-        for forma in formas.values()
-    )
-
-
 def se_ve_un_dia(dias_op: Sequence[str], dias: Sequence[str], crit: Criterio) -> bool:
-    """Si un percentil impreso puede ser la media de R de un solo día, que no se imprime nunca.
+    """`lectura.pocos_dias`: si un percentil podría ser la media de R de un solo día.
 
     De las réplicas que traen alguna operación, qué parte trae las de un día solo; si llega a la que
     el percentil más extremo deja a su lado, ese percentil puede ser justo el R de ese día."""
@@ -1723,65 +1989,127 @@ def se_ve_un_dia(dias_op: Sequence[str], dias: Sequence[str], crit: Criterio) ->
     return uno_solo * 100 >= extremo * (1 - ninguno)
 
 
-def resolver(
-    crit: Criterio, decl: Declaracion, filas: Mapping[str, Sequence[Fila]]
+def falta_muestra(ops: Sequence[Medida], dias: Sequence[str], crit: Criterio) -> bool:
+    """Lo que hace insuficiente una lectura: pocos meses que aporten, poca N o pocos días."""
+    return (
+        len({o.mes for o in ops}) < crit.minimo_meses
+        or len(ops) < crit.n_minimo
+        or se_ve_un_dia([o.dia for o in ops], dias, crit)
+    )
+
+
+def _la_comision(decl: Declaracion) -> tuple[str, str] | None:
+    """El corte de una comisión distinta de 0, si la hay."""
+    if not isinstance(decl.costes, CostesLeidos) or decl.costes.comision == 0:
+        return None
+    return "comision", (
+        "la comisión de costes_reales es distinta de 0, y este comando no lleva programada la "
+        "fórmula de costes_reales.comision"
+    )
+
+
+def no_toca(crit: Criterio, decl: Declaracion, modo: str) -> tuple[str, str] | None:
+    """Por qué ese modo no se lanza con esa declaración: se sabe sin abrir ningún libro."""
+    if decl.freno is not None and decl.freno.salida == PARA:
+        return "medida-terminada", (
+            "el freno dijo para: la medida terminó como no_gana y no se lee ni se declara nada más"
+        )
+    if modo == LECTURA:
+        return None
+    if decl.freno is not None:
+        return "freno-ya-mirado", "el freno ya se miró, y se mira una sola vez"
+    if decl.faltan() >= crit.tope_faltan:
+        return "freno-no-toca", (
+            f"faltan {EN_LETRA[crit.tope_faltan]} meses de la lista: el freno ya no se mira, toca "
+            "la lectura"
+        )
+    if len(decl.meses) == len(crit.lista):
+        return "freno-no-toca", (
+            f"los {EN_LETRA[len(crit.lista)]} meses están declarados: el freno ya no se mira, toca "
+            "la lectura"
+        )
+    if len(decl.comprobados()) < crit.minimo_meses:
+        return "freno-no-toca", f"todavía no hay {EN_LETRA[crit.minimo_meses]} meses comprobados"
+    return _la_comision(decl)
+
+
+def _mirar_el_freno(
+    ops: Sequence[Medida], abarca: Mapping[str, Sequence[str]], decl: Declaracion, crit: Criterio
 ) -> tuple[int, list[str], bool]:
-    """(código, líneas, si se calculó todo), con los libros ya leídos y sin ninguna IO."""
+    """Solo N y la palabra, con los primeros meses que aportan y nada de los demás."""
+    aportan = [mes for mes in abarca if any(o.mes == mes for o in ops)]
+    miden = aportan[: crit.minimo_meses]
+    if len(miden) < crit.minimo_meses:
+        texto = (
+            f"todavía no hay {EN_LETRA[crit.minimo_meses]} meses comprobados que aporten "
+            "operaciones medidas"
+        )
+        return NO_CALCULA, [_linea_no_calcula("freno-no-toca", texto)], False
+    posteriores = crit.lista[crit.lista.index(miden[-1]) + 1 :]
+    if any(mes in decl.meses and not isinstance(decl.meses[mes], Saltado) for mes in posteriores):
+        texto = "ya hay un mes posterior declarado: el freno ya no se mira"
+        return NO_CALCULA, [_linea_no_calcula("freno-tarde", texto)], False
+    suyas = [o for o in ops if o.mes in miden]
+    dias = [dia for mes in sorted(miden) for dia in abarca[mes]]
+    para = False
+    if not falta_muestra(suyas, dias, crit):
+        formas, _ = medir_formas(suyas, dias, decl, crit)
+        para = all(forma.lectura == "no_gana" for forma in formas.values())
+    lineas = [f"N {len(suyas)}", f"FRENO: {PARA if para else SIGUE}"]
+    return CALCULO, lineas if para else [*lineas, f"{SIGUE} {crit.si_sigue}"], True
+
+
+def resolver(
+    crit: Criterio, decl: Declaracion, filas: Mapping[str, Sequence[Fila]], modo: str
+) -> tuple[int, list[str], bool]:
+    """(código, líneas, si lleva los sha256), con los libros ya leídos y sin ninguna IO. Lo que se
+    sabe sin abrirlos lo mira antes `no_toca`."""
+    sueltas, filas = filas, {mes: juntar_apuestas(suyas) for mes, suyas in filas.items()}
     comprobados = decl.comprobados()
     abarca = {m.mes: _dias_que_abarca(m, filas[m.mes]) for m in comprobados}
     cortes = _cortes(comprobados, filas, abarca, crit)
     if cortes:
         return NO_CALCULA, cortes, False
 
-    ops = [medida for m in comprobados for medida in _medidas(m, filas[m.mes])]
-    # uno que no se mide también sobra: tampoco había que pedirlo
-    ns = [(mes, sum(o.mes == mes for o in ops)) for mes in decl.meses]
-    de_mas = meses_de_mas(ns, crit)
-    if de_mas:
-        texto = "los meses anteriores de la lista ya bastaban; este no tenía que entrar"
-        lineas = [_linea_no_calcula("mes-de-mas", f"{mes}: {texto}") for mes in de_mas]
-        return NO_CALCULA, lineas, False
+    ops = [medida for m in comprobados for medida in _medidas(m, filas[m.mes], crit)]
+    if modo == FRENO:
+        return _mirar_el_freno(ops, abarca, decl, crit)
 
-    if not basta([n for _, n in ns], crit):
-        pendientes = [mes for mes in crit.lista if mes not in decl.meses]
+    pendientes = [mes for mes in crit.lista if mes not in decl.meses]
+    if pendientes and decl.faltan() < crit.tope_faltan:
+        lineas = [
+            f"N {len(ops)}",
+            f"meses comprobados: {_juntos([m.mes for m in comprobados]) or 'ninguno'}",
+            *_lineas_de_meses(decl, antes_de_leer=True),
+            f"toca pedir {pendientes[0]}",
+        ]
+        return CALCULO, lineas, False
+
+    dias = [dia for mes in sorted(abarca) for dia in abarca[mes]]
+    if falta_muestra(ops, dias, crit):
+        lineas = [f"N {len(ops)}", "LECTURA: insuficiente", *_lineas_de_meses(decl)]
         if pendientes:
-            lineas = [f"N {len(ops)}", f"toca pedir {pendientes[0]}"]
-        else:
-            lineas = [f"N {len(ops)}", "LECTURA: insuficiente", *_lineas_de_meses(decl)]
+            lineas.append(f"meses que ya no se piden: {_juntos(pendientes)}")
         return CALCULO, _rotular(lineas, comprobados, crit), False
 
-    restas: dict[str, dict[str, Fraction]] = {}
-    for m in comprobados:
-        exceso = _exceso(m.mes, decl.costes, crit)
-        restas[m.mes] = {"tal_cual": exceso, "menos_spread": crit.spread + exceso}
-    dias = [dia for mes in sorted(abarca) for dia in abarca[mes]]
-    en_el_de_la_lista = [dia for m in comprobados for dia in abarca[m.mes]]
-    dias_op = [o.dia for o in ops]
-    if se_ve_un_dia(dias_op, dias, crit):
+    comision = _la_comision(decl)
+    if comision is not None:
+        return NO_CALCULA, [_linea_no_calcula(*comision)], False
+    if decl.costes is None:
         texto = (
-            "las operaciones están en tan pocos días que un percentil podría ser el resultado de "
-            "un solo día, que no se imprime nunca"
+            "los costes de US100.cash están sin leer y no hay escrito de Aleks de que no hay vía: "
+            "la lectura no se lanza"
         )
-        return NO_CALCULA, [_linea_no_calcula("pocos-dias", texto)], False
-    formas = {
-        nombre: _medir_forma(
-            [(o.p - restas[o.mes][nombre]) / o.d for o in ops], dias_op, dias, crit
-        )
-        for nombre in FORMAS
-    }
-    if en_el_de_la_lista != dias and _cambia_con_el_orden(formas, dias_op, en_el_de_la_lista, crit):
-        texto = (
-            "alguna lectura cambia según el orden en que se juntan los días de los meses, y "
-            "ninguna clave lo fija"
-        )
-        return NO_CALCULA, [_linea_no_calcula("orden-de-dias", texto)], False
-    lineas = _informe(comprobados, filas, ops, formas, restas, dias, decl, crit)
+        return NO_CALCULA, [_linea_no_calcula("costes-sin-leer", texto)], False
+    formas, restas = medir_formas(ops, dias, decl, crit)
+    lineas = _informe(comprobados, filas, sueltas, ops, formas, restas, dias, decl, crit)
     return CALCULO, _rotular(lineas, comprobados, crit), True
 
 
 def _informe(
     comprobados: Sequence[Comprobado],
     filas: Mapping[str, Sequence[Fila]],
+    sueltas: Mapping[str, Sequence[Fila]],  # las mismas, antes de juntarlas
     ops: Sequence[Medida],
     formas: Mapping[str, Forma],
     restas: Mapping[str, Mapping[str, Fraction]],
@@ -1790,24 +2118,20 @@ def _informe(
     crit: Criterio,
 ) -> list[str]:
     """Las líneas del cálculo completo, sin el rótulo de enero ni el sello."""
-    todas = [f for m in comprobados for f in filas[m.mes]]
-    sin_stop = sum(f.stop is None for f in todas)
-    d_cero = sum(f.stop == f.entrada for f in todas)
-    identicas = sum(_identicas_a_otra(filas[m.mes]) for m in comprobados)
-    sin_signo = sum(o.p == 0 for o in ops)
-    casan = sum(o.p != 0 and _signo(o.p) == o.signo_usd for o in ops)
+    sin_stop = sum(f.stop is None for m in comprobados for f in filas[m.mes])
+    d_corta = sum(_d_no_pasa(f, m, crit) for m in comprobados for f in filas[m.mes])
+    una_a_una = [o for m in comprobados for o in _medidas(m, sueltas[m.mes], crit)]
+    sin_signo = sum(o.p == 0 for o in una_a_una)
+    casan = sum(o.p != 0 and _signo(o.p) == o.signo_usd for o in una_a_una)
     lecturas = [forma.lectura for forma in formas.values()]
     lineas = [
         "## La medida",
         f"N {len(ops)}; meses: {_juntos([m.mes for m in comprobados])}",
-        f"fuera de la medida: sin stop inicial {sin_stop}; D igual a 0 {d_cero}",
-        *(
-            [f"filas idénticas a otra de su mes, declaradas órdenes distintas: {identicas}"]
-            if identicas
-            else []
-        ),
-        f"control (signo de P tal cual frente al del resultado en USD): casan {casan}; no casan "
-        f"{len(ops) - casan - sin_signo}; sin signo {sin_signo}",
+        f"fuera de la medida: sin stop inicial {sin_stop}; D que no pasa del spread {d_corta}; "
+        f"filas de órdenes sin llenar {sum(m.sin_llenar for m in comprobados)}; "
+        f"filas de otro mes {sum(m.de_otro_mes for m in comprobados)}",
+        "control, fila a fila (signo de P tal cual frente al del resultado en USD): casan "
+        f"{casan}; no casan {len(una_a_una) - casan - sin_signo}; sin signo {sin_signo}",
         *(
             f"{m.mes}: {m.escala}; días declarados sin velas {len(m.sin_velas)}"
             for m in comprobados
@@ -1821,20 +2145,18 @@ def _informe(
         ),
         "la lectura usa los valores sin redondear",
         "## Límites de cuenta",
+        *_lineas_de_limites(ops, formas, restas, crit),
+        "operaciones que no entran en la cuenta (sin stop inicial o con D que no pasa del spread): "
+        f"{sin_stop + d_corta}",
     ]
-    fallan: dict[str, tuple[str, ...]] = {}
-    if set(lecturas) == {"gana"}:
-        fallan = _fallos_por_forma(ops, formas, restas, crit)
-        for nombre, letras in fallan.items():
-            como = {letra: "falla" if letra in letras else "no falla" for letra in LETRAS}
-            lineas.append(f"{nombre}: d) {como['d']}; e) {como['e']}")
-        lineas.append(
-            "operaciones que no entran en la cuenta (sin stop inicial o con D igual a 0): "
-            f"{sin_stop + d_cero}"
+    no_puede: list[str] = []
+    if len({o.mes for o in ops}) < crit.meses_para_gana:
+        no_puede.append(
+            f"no puede salir gana: menos de {EN_LETRA[crit.meses_para_gana]} meses comprobados que "
+            "aporten operaciones medidas"
         )
-    else:
-        lineas.append("no se comprueban: las dos formas no dan gana")
-    rebajas = _rebajas(comprobados, decl, lecturas, fallan, crit)
+    dinero = _dinero_sin_el_spread(sueltas, restas, decl, crit)
+    rebajas = _rebajas(comprobados, decl, lecturas, dinero)
     juntas = lecturas[0] if len(set(lecturas)) == 1 else crit.lecturas_distintas
     return [
         *lineas,
@@ -1842,6 +2164,7 @@ def _informe(
         *_lineas_de_meses(decl),
         *_lineas_de_avisos(comprobados, decl),
         "## Lectura",
+        *no_puede,
         f"las dos formas: {juntas}",
         *rebajas,
         f"LECTURA: {_lectura_final(lecturas, rebajas, decl, crit)}",
@@ -1853,7 +2176,9 @@ def _informe(
 # --------------------------------------------------------------------------- la orden
 
 
-def medir(raiz: Path, declaracion: Path | None, libros: Sequence[str]) -> tuple[int, list[str]]:
+def medir(
+    raiz: Path, declaracion: Path | None, libros: Sequence[str], modo: str
+) -> tuple[int, list[str]]:
     """(código de salida, líneas). Ningún libro se abre antes de que la declaración entera pase."""
     if declaracion is None:
         texto = "sin declaración no se lee ningún libro ni ninguna cifra"
@@ -1870,21 +2195,17 @@ def medir(raiz: Path, declaracion: Path | None, libros: Sequence[str]) -> tuple[
         decl = interpretar(doc, crit)
         comprobar_citas(decl, raiz, declaracion)
         rutas = emparejar_libros(libros, decl)
-        if decl.costes is not None and decl.costes.comision != 0:
-            texto = (
-                "la comisión de costes_reales es distinta de 0 y cómo pasa a puntos lo decide la "
-                "rama que lea ese historial"
-            )
-            raise NoCalcula([("comision", texto)])
+        negativa = no_toca(crit, decl, modo)
+        if negativa is not None:
+            return NO_CALCULA, [_linea_no_calcula(*negativa)]
         filas = {m.mes: leer_libro(m, rutas[m.mes], crit, raiz) for m in decl.comprobados()}
         comprobar_escalas(decl.comprobados(), filas)
-        codigo, lineas, calculado = resolver(crit, decl, filas)
-        if calculado:
+        comprobar_control(decl.comprobados(), filas, crit)
+        codigo, lineas, con_sello = resolver(crit, decl, filas, modo)
+        if con_sello:
             lineas = [*lineas, f"sha256 de la declaración: {sha}"]
             lineas += [f"sha256 de {nombre}: {suyo}" for nombre, suyo in crit.shas]
         return codigo, lineas
-    except NoCalcula as exc:
-        return NO_CALCULA, [_linea_no_calcula(ident, texto) for ident, texto in exc.causas]
     except Parada as exc:
         return ERROR, [_linea_de_error(exc)]
     except Exception as exc:  # su texto puede llevar una fecha o un precio: solo el tipo
@@ -1913,6 +2234,7 @@ class _Argumentos(argparse.ArgumentParser):
 def main(argv: Sequence[str]) -> int:
     cast(Any, sys.stdout).reconfigure(encoding="utf-8", newline="\n")
     parser = _Argumentos(description="La premisa del trader en NAS100 (ADR-0102)")
+    parser.add_argument("--modo", required=True, choices=MODOS)
     parser.add_argument("--raiz", required=True, type=Path)
     parser.add_argument("--declaracion", type=Path)
     parser.add_argument("--libro", action="append", default=[], metavar="MES=RUTA")
@@ -1921,7 +2243,7 @@ def main(argv: Sequence[str]) -> int:
     except Parada as exc:
         print(_linea_de_error(exc))
         return ERROR
-    codigo, lineas = medir(args.raiz, args.declaracion, args.libro)
+    codigo, lineas = medir(args.raiz, args.declaracion, args.libro, args.modo)
     print("\n".join(lineas))
     return codigo
 

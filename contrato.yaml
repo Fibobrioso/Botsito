@@ -8,8 +8,10 @@ rutas_permitidas:
   - docs/plan/README.md
   - tests/unit/test_premisa_nasdaq.py
   - scripts/medir_premisa_nasdaq.py
+  - scripts/README.md  # solo la entrada de ese comando; anadido el 2026-12-23
   - tests/unit/oraculo_premisa_nasdaq.py
   - tests/unit/test_medir_premisa_nasdaq.py
+  - tests/unit/test_medir_premisa_nasdaq_matriz.py  # nuevo, los casos de la matriz; anadido el 2026-12-23
   - docs/adr/0103-*  # nuevo
   - docs/adr/0102-*  # solo su recuadro
   - docs/adr/0100-*  # solo su recuadro

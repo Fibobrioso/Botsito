@@ -23,6 +23,11 @@ phase: post-F13
    para lo que sí aporta —spread real, condiciones de ejecución, reloj de servidor y paridad con
    Strategy Tester— y **la divergencia entre proveedores entra en F26 como margen declarado**, no
    como ruido ignorado.
+   > **NOTA del 2026-12-23 (ADR-0103, punto 5; no reescribe el cuerpo).** Este §4 ya deja MT5 para el
+   > «spread real» y nombra a FundedNext; la firma es FTMO desde ADR-0026. En la medida de la premisa
+   > en NAS100, el spread de US100.cash sale de los ticks de FTMO, y solo eso. Es la enmienda que
+   > pide `docs/plan/F17-HISTORIAL.yaml` en `no_autoriza`. La referencia para medir la fidelidad
+   > sigue siendo Dukascopy.
 
 ## Problema que resuelve
 

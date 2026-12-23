@@ -5,7 +5,6 @@ anexos incluidos. Los dos ADR que nombra y aún no existen van declarados en est
 `knowledge validate`; cada uno sale de él en el commit que lo crea:
 
 ```ids-inexistentes
-ADR-0103 — el que manda escribir este encargo; aún no existe
 ADR-0104 — el del huso del libro, previsto por el encargo para la rama siguiente; aún no existe
 ```
 
