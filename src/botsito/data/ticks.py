@@ -64,7 +64,7 @@ _REGISTRO = struct.Struct(">IIIff")
 _MS_POR_HORA = 3_600_000
 _NOMBRE = re.compile(r"^(?=.{2,48}$)[a-z0-9]+(-[a-z0-9]+)*$", re.ASCII)
 _SUFIJO_HEX = re.compile(r"^[0-9a-f]{8}$", re.ASCII)
-_SIMBOLO = re.compile(r"^[A-Z0-9]{3,12}$", re.ASCII)
+_SIMBOLO = re.compile(r"^[A-Z0-9]{3,16}$", re.ASCII)
 _SHA256 = re.compile(r"^[0-9a-f]{64}$", re.ASCII)
 _TS = re.compile(r"^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2}):(\d{2})\.(\d{3})Z$", re.ASCII)
 _EPOCA = datetime(1970, 1, 1, tzinfo=UTC)

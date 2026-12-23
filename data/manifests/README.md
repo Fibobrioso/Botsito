@@ -21,6 +21,8 @@ re-descarga que cambie datos es un `dataset_id` nuevo.
 | `dias` | `presentes`, `ausentes[]` (404), `sin_datos[]` (cuerpo vacio), `registros`, `descartadas_planas_sin_volumen`, `descartadas_dentro_de_sesion`, `volumen_cero_no_planas`, `velas` |
 | `huecos` | `menores_de_60_min` (recuento) y `mayores[]` con `desde`, `hasta`, `minutos` (fines de semana, festivos, caidas) |
 
+El símbolo admite de 3 a 16 caracteres.
+
 CSV M1: `ts_utc,abierta,maxima,minima,cierre,volumen`, LF sin BOM, ascendente, sin duplicados,
 todo entero (precios en puntos, volumen en milesimas); `ts_utc` como `AAAA-MM-DDTHH:MMZ`. El CSV
 agregado (`data aggregate`) anade `duracion_min,n_m1,completa`.

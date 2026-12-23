@@ -142,12 +142,12 @@ def _descarga_falsa(url: str) -> bytes | None:
     return None
 
 
-def _congelar(repo: Path, nombre: str = "prueba-ticks") -> CongeladoTicks:
+def _congelar(repo: Path, nombre: str = "prueba-ticks", simbolo: str = "XXXYYY") -> CongeladoTicks:
     return congelar_ticks(
         repo,
         repo / "data",
         nombre,
-        "XXXYYY",
+        simbolo,
         100_000,
         date(2030, 1, 7),
         date(2030, 1, 9),
@@ -187,6 +187,15 @@ def test_congelar_escribe_un_csv_por_dia_y_el_manifiesto_con_las_horas_perdidas(
     assert _congelar(otro).manifiesto["dataset_id"] == m["dataset_id"]
     with pytest.raises(TicksError, match="ya existe"):
         _congelar(tmp_path)
+
+
+def test_el_simbolo_de_los_ticks_admite_de_3_a_16_caracteres(tmp_path: Path) -> None:
+    for simbolo in ("X" * 3, "X" * 16, "USATECHIDXUSD"):
+        c = _congelar(tmp_path / simbolo, simbolo=simbolo)
+        assert cargar_manifiesto_ticks(c.ruta_manifiesto)["simbolo"] == simbolo
+    for simbolo in ("X" * 2, "X" * 17):
+        with pytest.raises(TicksError, match="simbolo"):
+            _congelar(tmp_path / simbolo, simbolo=simbolo)
 
 
 def test_cargar_por_ventana_comprueba_el_hash_y_lista_las_horas_perdidas(tmp_path: Path) -> None:

@@ -29216,3 +29216,16 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 113 (2026-12-22).
+
+# Technical Debt PAGADA · sale de docs/state/DEUDA.md en trabajo/huso-libro-nas100 (2026-12-23)
+
+Condición (a), PAGADA (D4 del encargo de trabajo/huso-libro-nas100). Su texto literal en
+`docs/state/DEUDA.md`, con su evidencia:
+
+- USATECHIDXUSD, el símbolo de Dukascopy del NAS100, tiene 13 caracteres y _SIMBOLO admite 12 (src/botsito/data/dataset.py:59 y src/botsito/data/ticks.py:67) (ADR-PREMISA-NASDAQ.md, «La orden de cierre y el PASO 1»). Dueño: la rama de entrada de NAS100.
+
+  (`docs/state/DEUDA.md:120`.) Condición (a): los dos patrones admiten de 3 a 16 caracteres desde el
+  commit de esta rama que trae este mismo registro. Lo fijan
+  `test_el_simbolo_admite_de_3_a_16_caracteres` y `test_congelar_y_cargar_usatechidxusd`
+  (`tests/unit/test_dataset.py`) y `test_el_simbolo_de_los_ticks_admite_de_3_a_16_caracteres`
+  (`tests/unit/test_ticks.py`), con datos inventados.
