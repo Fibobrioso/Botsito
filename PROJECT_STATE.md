@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/enmienda-premisa-nasdaq
+main
 
 ## Current Feature
-trabajo/enmienda-premisa-nasdaq, EN CURSO: la enmienda única de docs/plan/PREMISA-NASDAQ.yaml antes de abrir ningún libro, con su comando, su oráculo, sus tests y su ADR (R4.11). Encargo docs/encargos/trabajo-enmienda-premisa-nasdaq.md; informe docs/validation/ENMIENDA-PREMISA-NASDAQ.md.
+Ninguna abierta: trabajo/enmienda-premisa-nasdaq cerrada en main (stable/F40s-enmienda-premisa-nasdaq). Lo siguiente, en la Next Action.
 
 ## Stable Main State
-0a3be7af · merge de `trabajo/guardia-bloquea` (tag `stable/F40r-guardia-bloquea`), sobre `stable/F40q-comando-premisa-nasdaq` (5fd4e855). Informe docs/validation/GUARDIA-BLOQUEA.md; el registro del cierre, al final de HISTORIA.
+9c261b94 · merge de `trabajo/enmienda-premisa-nasdaq` (tag `stable/F40s-enmienda-premisa-nasdaq`), sobre `stable/F40r-guardia-bloquea` (0a3be7af). Informe docs/validation/ENMIENDA-PREMISA-NASDAQ.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-0a3be7af · merge trabajo/guardia-bloquea: la guardia bloquea si falla y los libros de NAS100 tienen su propia lista de meses, que empieza vacía · tag stable/F40r-guardia-bloquea
+9c261b94 · merge trabajo/enmienda-premisa-nasdaq: el backtest en NAS100 se lee una sola vez con los cuatro meses, con un freno a los dos y los límites de cuenta aparte (ADR-0103) · tag stable/F40s-enmienda-premisa-nasdaq
 
 ## Tests Currently Passing
 2669 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
