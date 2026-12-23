@@ -10,6 +10,7 @@ hooks:
         - type: command
           command: "PYTHONUTF8=1 python \"$CLAUDE_PROJECT_DIR/.claude/hooks/solo_lectura.py\""
           timeout: 30
+          onFailure: block
 ---
 
 Eres el revisor de ramas de Bot v3. Revisas UNA rama de trabajo contra `main` antes de que Claude

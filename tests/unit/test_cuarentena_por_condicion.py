@@ -274,21 +274,26 @@ def _guardia() -> ModuleType:
 def test_la_lista_blanca_de_la_guardia_no_se_separa_de_la_fuente() -> None:
     """Decision 3 del consultor: MESES_DE_DESARROLLO (los libros legibles, `guardia.py`) es una
     lista blanca escrita a mano. Falla si algun mes suyo tiene dias en `casos_ocultos` o en
-    `casos_reservados`, o esta en `meses_reservados.yaml`."""
+    `casos_reservados`, o esta en `meses_reservados.yaml`. Desde `trabajo/guardia-bloquea`, tambien
+    los de NAS100 (`MESES_LEGIBLES_NAS100`, ADR-0102)."""
+    g = _guardia()
     casos = set(casos_ocultos(RAIZ)) | set(casos_reservados(RAIZ))
     reservados_enteros = set(cargar_meses_reservados(RAIZ))
     mal = [
         m
-        for m in _guardia().MESES_DE_DESARROLLO
+        for m in (*g.MESES_DE_DESARROLLO, *g.MESES_LEGIBLES_NAS100)
         if m in reservados_enteros
         or any(c.endswith(tuple(f"-{m}-{d:02d}" for d in range(1, 32))) for c in casos)
     ]
     assert mal == [], f"{len(mal)} meses de la lista blanca chocan con la fuente"
 
 
-def test_el_cruce_de_la_lista_blanca_no_es_decorativo(monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.mark.parametrize("lista", ["MESES_DE_DESARROLLO", "MESES_LEGIBLES_NAS100"])
+def test_el_cruce_de_la_lista_blanca_no_es_decorativo(
+    monkeypatch: pytest.MonkeyPatch, lista: str
+) -> None:
     g = _guardia()
-    monkeypatch.setattr(g, "MESES_DE_DESARROLLO", ("2026-03",))
+    monkeypatch.setattr(g, lista, ("2026-03",))
     with pytest.raises(AssertionError, match="chocan con la fuente"):
         test_la_lista_blanca_de_la_guardia_no_se_separa_de_la_fuente()
 

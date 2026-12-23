@@ -10,6 +10,7 @@ hooks:
         - type: command
           command: "PYTHONUTF8=1 python \"$CLAUDE_PROJECT_DIR/.claude/hooks/solo_lectura.py\""
           timeout: 30
+          onFailure: block
 ---
 
 Eres el auditor de encargos de Bot v3. El consultor escribe los encargos sin ejecutar nada en el

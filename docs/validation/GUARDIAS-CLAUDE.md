@@ -247,6 +247,17 @@ la semantica documentada.
 > condicion que deje de leer como ruta una parte de un literal la rodea un recorte o un cambio de
 > directorio al ejecutarse (R1-R4 de ese informe). El cuerpo de este informe queda intacto.
 
+> **CORRECCION (2026-12-22, rama `trabajo/guardia-bloquea`; `docs/validation/GUARDIA-BLOQUEA.md` §2 y
+> §4).** La viñeta «Si falta `python` o el guion no esta» junta dos casos que no son iguales, y ya no
+> es cierta en ninguno. Medido: si el guion no esta, `python` sale con 2 y la herramienta SE BLOQUEA,
+> tambien antes de esa rama; si el interprete no esta, el hook sale con 127, que por si solo deja
+> pasar. Desde esa rama el hook lleva `"onFailure": "block"`, y entonces tambien bloquea lo que sale
+> con otro codigo, no arranca o agota su plazo. Visto en vivo con Claude Code 2.1.356 y un hook de
+> prueba: salir con 1 y agotar el plazo dejan pasar sin el ajuste y bloquean con el; que no arranque
+> y el hook de los agentes, solo segun la documentacion. Y la ultima frase de §1.5 («Un error interno
+> del hook bloquea solo si el comando menciona material sensible; si no, deja pasar») tampoco vale:
+> un error interno bloquea siempre. El cuerpo queda intacto.
+
 - **Las lineas `!` del usuario**: la documentacion no dice si los hooks las ven. No se ha medido.
 - **Si falta `python`** o el guion no esta, Claude Code trata la salida como error no bloqueante y
   la herramienta SE EJECUTA (falla abierto, segun la documentacion de hooks). Lo vigilan los
