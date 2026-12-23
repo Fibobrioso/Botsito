@@ -1,12 +1,7 @@
 # Encargo · trabajo/enmienda-premisa-nasdaq
 
 Dado por Aleks (consultor) el 2026-12-22, recibido a las 23:06 de Lima (`date`). Copiado tal cual,
-anexos incluidos. Los dos ADR que nombra y aún no existen van declarados en este bloque, como exige
-`knowledge validate`; cada uno sale de él en el commit que lo crea:
-
-```ids-inexistentes
-ADR-0104 — el del huso del libro, previsto por el encargo para la rama siguiente; aún no existe
-```
+anexos incluidos.
 
 > ultracode
 >

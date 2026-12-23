@@ -1,0 +1,30 @@
+# LA MEDIDA DEL HUSO DE UN LIBRO DE NAS100 POR VELAS (ADR-0104, que aplica ADR-0039 §5 a este
+# instrumento). La ejecuta `scripts/huso_nas100.py`, que lee de aqui todas sus cifras (ADR-0002). No
+# toca `knowledge/corpus/criterio_huso.yaml`, que sigue siendo el del EURUSD. Cambiar una cifra es
+# cambiar el procedimiento: va con un ADR. Escrito el 2026-12-23, antes de que llegara ningun libro.
+adr: ADR-0104
+instrumento: USATECHIDXUSD
+# La entrada esta DENTRO si cae en [minima - tolerancia, maxima + tolerancia] de la vela M1 de su
+# minuto. En PUNTOS DEL INDICE, no en unidades minimas: el `margen_puntos` del EURUSD va en unidades.
+tolerancia_puntos_del_indice: "2"
+# Los dos husos que se pueden declarar.
+husos: [UTC, Europe/Madrid]
+# Decide un huso si da >= umbral_decide dentro Y el otro <= umbral_otro. Aqui el primero es el 80 % y
+# no el 90 % de ADR-0039 §5, que sigue para el EURUSD: con una tasa del 93,5 %, la de un libro con
+# costes ya medido, el 90 % deja sin concluir 14 de cada 100 libros de 20 filas (ADR-0104).
+umbral_decide: "0.80"
+umbral_otro: "0.50"
+# Por debajo de esta tasa el huso se declara igual, pero la salida lo avisa y el informe de la rama
+# de entrada lo dice.
+avisa_por_debajo_de: "0.90"
+# Filas llenadas, sin repetir y cuyo dia sale igual con los dos husos. Con menos, NO CONCLUYENTE.
+filas_minimas: 20
+# El control del mes: con las horas del libro y entradas inventadas en las velas de su mes, la regla
+# tiene que acertar en `aciertos_minimo` de los `libros`. Un huso en el que a mas de
+# `filas_sin_vela_maximo` de las filas le falta la vela no se prueba, y no se puede declarar. El
+# spread que se suma es el de docs/plan/PREMISA-NASDAQ.yaml, condiciones.spread_puntos_del_indice.
+control:
+  libros: 1000
+  aciertos_minimo: "0.99"
+  filas_sin_vela_maximo: "0.10"
+  semilla: 20261222

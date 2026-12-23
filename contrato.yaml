@@ -25,6 +25,7 @@ rutas_permitidas:
   - docs/state/DEUDA.md
   - docs/validation/HOLDOUT-EXPOSICIONES.md  # la fila del dia
   - docs/encargos/trabajo-huso-libro-nas100.md
+  - docs/encargos/trabajo-enmienda-premisa-nasdaq.md  # solo su bloque de ids que no existian; anadido a mitad de rama
   - docs/validation/HUSO-LIBRO-NAS100*  # el informe y sus anexos
   - PROJECT_STATE.md
   - docs/state/HISTORIA.md  # el Archivo de abrir-rama y la deuda pagada

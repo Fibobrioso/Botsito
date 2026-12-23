@@ -33,6 +33,8 @@ def constantes(fichero: str) -> list[object]:
     [
         # 0 y 1 son los extremos de una fraccion, y no estan en ningun criterio
         ("src/botsito/corpus/huso.py", {0, 1}, {"UTC", "Europe/Madrid"}),
+        # los codigos de salida, los desfases del diagnostico y las cuentas con el calendario
+        ("scripts/huso_nas100.py", {0, 1, 3, 10, 12, 15, 24, 100}, {"Europe/Madrid"}),
     ],
 )
 def test_ninguna_cifra_ni_huso_de_la_regla(

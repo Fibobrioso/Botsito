@@ -1,12 +1,6 @@
 # Encargo · trabajo/huso-libro-nas100
 
-Dado por Aleks (consultor) el 2026-12-23, recibido a las 12:23 de Lima (`date`). Copiado tal cual. El
-ADR que nombra y aún no existe va declarado en este bloque, como exige `knowledge validate`; sale de él
-en el commit que lo crea:
-
-```ids-inexistentes
-ADR-0104 — el del huso del libro de NAS100, que escribe esta rama; aún no existe
-```
+Dado por Aleks (consultor) el 2026-12-23, recibido a las 12:23 de Lima (`date`). Copiado tal cual.
 
 > ultracode
 >

@@ -29229,3 +29229,16 @@ Condición (a), PAGADA (D4 del encargo de trabajo/huso-libro-nas100). Su texto l
   `test_el_simbolo_admite_de_3_a_16_caracteres` y `test_congelar_y_cargar_usatechidxusd`
   (`tests/unit/test_dataset.py`) y `test_el_simbolo_de_los_ticks_admite_de_3_a_16_caracteres`
   (`tests/unit/test_ticks.py`), con datos inventados.
+
+# Technical Debt PAGADA · sale de docs/state/DEUDA.md en trabajo/huso-libro-nas100 (2026-12-23)
+
+Condición (a), PAGADA (D7 del encargo de trabajo/huso-libro-nas100). Su texto literal en
+`docs/state/DEUDA.md`, con su evidencia:
+
+- El huso con que se lee el libro de NAS100 no está decidido: lo mide y lo fija su ADR, y sin él no se abre ningún libro (docs/plan/PREMISA-NASDAQ-FRASES.md, F8; ENMIENDA-PREMISA-NASDAQ.md, «Lo que queda para después»). Dueño: la rama siguiente, la del huso.
+
+  (`docs/state/DEUDA.md:137`, contada después de sacar la del símbolo.) Condición (a): ADR-0104 fija
+  cómo se mide, `scripts/huso_nas100.py` lo mide con las cifras de
+  `knowledge/corpus/criterio_huso_nas100.yaml`, y lo prueban con libros inventados
+  `tests/unit/test_huso_nas100.py` y `tests/unit/test_huso_sin_cifras.py`. El huso de cada libro lo
+  da la medida cuando llegue.
