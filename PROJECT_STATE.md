@@ -16,7 +16,7 @@ trabajo/guardia-bloquea, EN CURSO: la guardia de Claude Code falla cerrada y dis
 5fd4e855 · merge trabajo/comando-premisa-nasdaq: el comando que mide el backtest del trader en NAS100 con PREMISA-NASDAQ.yaml, su oráculo y sus tests, con libros inventados · tag stable/F40q-comando-premisa-nasdaq
 
 ## Tests Currently Passing
-2607 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2609 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 

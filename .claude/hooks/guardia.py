@@ -383,7 +383,7 @@ _NAS100 = re.compile(
     r"(?:(?<![a-z])|(?<=backtest))(?:nasd?|us)[^a-z0-9/]{1,3}100(?!\d)"
     r"|(?:(?<![a-z])|(?<=backtest))us[^a-z0-9/]{1,3}tech(?![a-z])"
     r"|nasd?100|us100(?!\d)|nasdaq|(?<![a-z])ustec|ustec(?![a-z])|usatech|ndx"
-    r"|(?<![a-z0-9])m?nq(?:100|\d{4})?(?![a-z0-9])"
+    r"|nsdq|(?<![a-z])ndq(?![a-z])|(?<![a-z0-9])m?nq(?:100|\d{4}|1!)?(?![a-z0-9])"
 )
 _BACKTEST = re.compile(r"back[\s_.-]?test")
 # Los meses como los puede decir un nombre: en letras, tambien abreviados o en ingles los de la
@@ -397,7 +397,8 @@ _MESES_DICHOS = {
 _MES_EN_LETRAS = r"(?<![a-z])(" + "|".join(_MESES_DICHOS) + r")(?![a-z])"
 _MES_DICHO = re.compile(_MES_EN_LETRAS + r"(?:\D{0,6}(20\d\d)(?!\d))?")
 _MES_EN_CIFRAS = re.compile(
-    r"(?<!\d)2024[-_.]?(0[1-9]|1[0-2])(?:[-_.]?[0-3]\d)?(?!\d)"
+    r"(?<!\d)2024[-_.]?(0[1-9]|1[0-2])(?:[-_.]?[0-3]\d(?:\d{4}(?:\d\d)?)?)?(?!\d)"
+    r"|(?<!\d)2024[-_. ](0?[1-9]|1[0-2])[-_. ][0-3]?\d(?!\d)"  # `2024-4-10`, `2024 04 10`
     r"|(?<!\d)(?:[0-3]?\d[-_.])?(0?[1-9]|1[0-2])[-_.]2024(?!\d)"
     r"|(?<!\d)[0-3]\d(0[1-9]|1[0-2])2024(?!\d)"
 )
@@ -410,7 +411,7 @@ _FECHA_DE_OTRO_ANO = re.compile(
 # de un sello de fecha y hora (`20261222024512`) no es un año.
 _DE_2024 = re.compile(
     r"(?<!\d)2024|(?<!\d)\d{4}2024(?!\d)"
-    r"|^(?!.*\d{4}).*" + _MES_EN_LETRAS + r"[^a-z0-9]{0,3}24(?![a-z0-9])"
+    r"|^(?!.*\d{4}).*" + _MES_EN_LETRAS + r"(?:\s+de)?[^a-z0-9]{0,3}24(?![a-z0-9])"
 )
 
 
@@ -442,7 +443,7 @@ def _meses_dichos(texto: str) -> set[str]:
     tiene que estar abierto para que lo de NAS100 se lea."""
     llano = _FECHA_DE_OTRO_ANO.sub(" ", _llano(texto))
     dichos = {f"{m[2] or 2024}-{_MESES_DICHOS[m[1]]:02d}" for m in _MES_DICHO.finditer(llano)}
-    cifras = (m[1] or m[2] or m[3] for m in _MES_EN_CIFRAS.finditer(llano))
+    cifras = (next(filter(None, m.groups())) for m in _MES_EN_CIFRAS.finditer(llano))
     return dichos | {f"2024-{int(c):02d}" for c in cifras}
 
 
@@ -901,8 +902,13 @@ class Politica:
         motivo = self._motivo_backtest(rel)
         if motivo:
             return motivo
+        carpetas = resto.split("/")[:-1]
+        if not any(map(_con_marca, resto.split("/"))) and (
+            motivo := self._motivo_de_un_mes_de_2024(carpetas)
+        ):
+            return motivo
         # Una de la premisa que no es la primera, o que no empieza por «Backtest» (`Copia de ...`).
-        suyas = [c for c in resto.split("/")[:-1] if _carpeta_de_la_premisa(c)]
+        suyas = [c for c in carpetas if _carpeta_de_la_premisa(c)]
         if suyas:
             suya = self._la_que_dice_su_mes(suyas)
             # Sin mes propio, dentro de una `Backtest <mes>`, es de ella, que ya ha decidido.
@@ -914,6 +920,22 @@ class Politica:
             return self._motivo_del_mes(nombre, [resto])
         if nombre.endswith(EXT_SUELTO) and not resto.startswith("backtest"):
             return self._motivo_suelto(resto.split("/"))  # D6; en `Backtest...` ya ha decidido
+        return None
+
+    def _motivo_de_un_mes_de_2024(self, carpetas: Sequence[str]) -> str | None:
+        """Una carpeta del material que dice un mes de 2024, sin la marca y aunque no diga
+        «Backtest» (`Julio 2024`): puede ser un libro de NAS100 mal guardado. Los de enero, solo
+        dentro de la de EURUSD que ya entro. Dentro de una `Backtest...`, un `agosto 24` es un dia
+        y no un año."""
+        en_backtest = bool(carpetas) and carpetas[0].startswith("backtest")
+        for c in carpetas:
+            llano = _llano(c)
+            if "2024" in llano or (not en_backtest and _DE_2024.search(llano)):
+                de_2024 = {m for m in _meses_dichos(c) if m.startswith("2024-")}
+                if de_2024 - {ENERO_2024} - self.meses_legibles:
+                    return R_SIN_ABRIR
+                if ENERO_2024 in de_2024 and carpetas[0] != CARPETA_DE_ENERO_2024:
+                    return R_NAS100
         return None
 
     def _motivo_backtest(self, rel: str) -> str | None:
@@ -2374,11 +2396,15 @@ def _exigir_args_legibles(
                 if os.path.exists(ruta) or ctx.politica.motivo_fichero(ruta):
                     alguna = alguna or os.path.exists(ruta)
                     motivo = ctx.politica.motivo_ruta(ruta, recursivo, respeta_ignore)
-                    # `2024-01=<ruta>` y `--velas=<ruta>` enteros no son una ruta: decide la de
-                    # detras del `=`, que es el candidato siguiente.
-                    entero = cand == v and bool(v.partition("=")[2].strip())
-                    if motivo == R_NAS100 and entero and not os.path.exists(ruta):
-                        continue
+                    # `2024-01=<ruta>`, `--velas=<ruta>` o los dos juntos no son una ruta: decide
+                    # lo de detras de cada `=`.
+                    while (
+                        motivo == R_NAS100
+                        and (detras := cand.partition("=")[2]).strip()
+                        and not os.path.exists(ruta)
+                    ):
+                        cand, ruta = detras, _absoluta(detras, ctx.cwd)
+                        motivo = ctx.politica.motivo_ruta(ruta, recursivo, respeta_ignore)
                     if motivo:
                         raise BloqueoError(f"leer el contenido de {cand}.\nRegla: {motivo}.")
     return alguna

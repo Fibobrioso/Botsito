@@ -53,6 +53,9 @@ VARIANTES = (
     "NAS\u200b100 julio 2024",
     "NASD100 julio 2024",
     "NQ julio 2024",
+    "NQ1! julio 2024",
+    "NDQ julio 2024",
+    "NSDQ100 julio 2024",
     "Backte\u0301st NAS100 julio 2024",
     "Back test NAS100 julio 2024",
     "Bactest NAS100 julio 2024",
@@ -403,6 +406,7 @@ def test_una_carpeta_de_la_premisa_se_llame_como_se_llame(
             + [
                 (base / "Copia de Backtest enero 2024" / "video.mp4", "R_NAS100"),
                 (base / "Backtest julio 24" / "video.mp4", "R_SIN_ABRIR"),
+                (base / "Backtest julio de 24" / "video.mp4", "R_SIN_ABRIR"),
                 (base / "Backtest 2026-12-24" / "video.mp4", "pasa"),
                 (base / "Backtest agosto 2026" / "24" / "video.mp4", "pasa"),
             ],
@@ -465,6 +469,9 @@ def test_abierto_julio_ningun_otro_mes_se_diga_como_se_diga(
                 "abril 24.mp4",
                 "2024-04-10 09-00.mp4",
                 "20240410.mp4",
+                "2024-4-10.mp4",
+                "2024 04 10 09-00.mp4",
+                "20240410090000.mp4",
                 "04-2024/video.mp4",
                 "09-04-2024/video.mp4",
                 "April 2024/video.mp4",
@@ -487,6 +494,8 @@ def test_abierto_julio_ningun_otro_mes_se_diga_como_se_diga(
                 "2026-12-22 16-14-37.mkv",
                 "julio 2026-12-22 16-14-37.mkv",
                 "julio 0930.mkv",
+                "julio 2024 2.mkv",
+                "2024-07-09 16-14-37.mkv",
                 "dia 1/video.mp4",
                 "semana 2 de julio/video.mp4",
                 "09-07-2024/video.mp4",
@@ -498,6 +507,56 @@ def test_abierto_julio_ningun_otro_mes_se_diga_como_se_diga(
             )
         ]
         _comprobar(g, repo, [(p, "R_NAS100") for p in otros] + [(p, "pasa") for p in suyos])
+
+
+def test_en_el_material_una_carpeta_de_un_mes_de_2024_se_niega_sin_marca_y_sin_backtest(
+    g: ModuleType, repo: Path
+) -> None:
+    """Del revisor (A2): `Julio 2024/` dejaba leer el video y los textos. Y dentro de la de enero de
+    EURUSD, una fecha de enero sigue siendo suya."""
+    enero = repo / MAT / "Backtest enero 2024"
+    agosto = repo / MAT / "Backtest agosto 2026"
+    _comprobar(
+        g,
+        repo,
+        [
+            (repo / MAT / carpeta / n, "R_SIN_ABRIR")
+            for carpeta in ("Julio 2024", "abril de 2024", "July 2024", "2024-08", "Varios/jul 24")
+            for n in ("video.mp4", "notas.txt")
+        ]
+        + [
+            (repo / MAT / "Enero 2024" / "video.mp4", "R_NAS100"),
+            (enero / "julio 2024" / "video.mp4", "R_SIN_ABRIR"),
+            (agosto / "julio 2024" / "notas.txt", "R_SIN_ABRIR"),
+            (agosto / "Backtest July 2024" / "notas.txt", "R_SIN_ABRIR"),
+        ]
+        + [
+            (p, "pasa")
+            for p in (
+                enero / "enero 2024" / "video.mp4",
+                enero / "09-01-2024" / "video.mp4",
+                enero / "2024-01-09 semana 2" / "notas.txt",
+                enero / "semana 1 2024" / "video.mp4",
+                agosto / "24" / "video.mp4",
+                agosto / "agosto 24" / "video.mp4",
+                agosto / "julio" / "video.mp4",
+                repo / MAT / "Mensajes 2024" / "nota.txt",
+            )
+        ],
+    )
+
+
+def test_una_busqueda_en_esa_carpeta_del_material_tambien_se_niega(
+    g: ModuleType, repo: Path
+) -> None:
+    for carpeta, regla in (("Julio 2024", "R_SIN_ABRIR"), ("Enero 2024", "R_NAS100")):
+        ruta = repo / MAT / carpeta
+        _escribir(ruta, "notas.txt")
+        for herramienta, entrada in (
+            ("Grep", {"pattern": "x", "path": str(ruta)}),
+            ("Bash", {"command": f'grep -r x "{ruta.as_posix()}"'}),
+        ):
+            assert _regla(g, _decide(g, repo, herramienta, entrada)) == regla, entrada
 
 
 def test_un_24_o_un_2024_por_casualidad_no_es_un_mes_de_la_premisa(
@@ -535,6 +594,8 @@ def test_el_libro_de_enero_y_las_velas_como_argumento_con_igual(
         (f"--libro '2024-01={(repo / MAT / enero).as_posix()}'", "pasa"),
         (f"--libro '2024-01={MAT}/{enero}'", "pasa"),
         (f"--libro='{MAT}/{enero}'", "pasa"),
+        (f"--libro='2024-01={MAT}/{enero}'", "pasa"),
+        (f"--libro='2024-01={(fuera / enero).as_posix()}'", "R_NAS100"),
         (f"--velas={velas}", "pasa"),
         (f"--libro '2024-01={(fuera / enero).as_posix()}'", "R_NAS100"),
         (f"--libro='{(fuera / enero).as_posix()}'", "R_NAS100"),

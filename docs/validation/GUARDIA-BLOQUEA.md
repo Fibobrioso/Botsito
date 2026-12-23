@@ -131,7 +131,11 @@ guion dejaba una marca con la hora, para saber que había corrido de verdad.
 - Un libro, un vídeo, un audio, unos subtítulos o un comprimido suelto con la marca se niega mientras
   su mes no esté abierto.
 - La marca se lee sin acentos, sin caracteres invisibles y con cualquier separador (`NAS–100`,
-  `NAS(100)`), y también son marca `NASD100` y `NQ`.
+  `NAS(100)`), y también son marca `NASD100`, `NSDQ100`, `NDQ`, `NQ` y `NQ1!`.
+- Dentro del material, una carpeta que diga un mes de 2024 se niega entera aunque no lleve ni la marca
+  ni «Backtest» (`Julio 2024/`). Los de enero se leen solo dentro de `Backtest enero 2024`. En `main`
+  esas carpetas dejaban leer el vídeo y los textos. En los manifiestos del repo, la única carpeta del
+  material con 2024 en el nombre es la de enero.
 
 En lo que se aparta del anexo o del encargo, siempre negando más:
 
@@ -188,13 +192,16 @@ los tres mutantes cuyo texto había cambiado y se añadieron seis:
 | un «24» suelto cuenta como 2024 | 1 |
 
 Los tests del ataque, contra la guardia de antes de cada arreglo: 24 en rojo los de la primera ronda
-(contra `153ba102`, más el del ajuste, que esa versión no lleva) y 8 los de la segunda.
+(contra `153ba102`, más el del ajuste, que esa versión no lleva) y 8 los de la segunda. Los de los
+hallazgos del revisor, contra `365e1a4c`: 7 en rojo.
 
 De `tests/unit/test_guardia_claude.py` se puso en rojo un solo test,
 `test_la_guardia_frente_a_la_de_main_caso_a_caso`, que el encargo levantaba. Espera ahora las tres
 rutas de enero de 2024 que dejan de leerse, y ninguna cuando la rama esté en `main`. En
-`test_cada_bloqueo_cita_su_regla_en_el_repo_real` se añade una fila de NAS100. Ningún otro test de ese
-fichero se puso en rojo ni se leyó por ello.
+`test_cada_bloqueo_cita_su_regla_en_el_repo_real` se añade una fila de NAS100. Al arreglar lo del
+revisor se puso en rojo, una vez, `test_enero_de_2024_se_lee_y_lo_demas_sigue_cerrado`, también
+levantado, y con razón: la regla nueva negaba un mes de 2024 aunque estuviera en la lista de legibles.
+Se corrigió la guardia y el test no se tocó. Ningún otro de ese fichero se puso en rojo ni se leyó.
 
 ## 6. Qué pasa con cada nombre: la tabla del anexo, medida
 
@@ -206,7 +213,7 @@ lo medido coincide con la tabla del §2 del anexo.
 | Carpeta | Con la lista vacía | Abierto julio | Frente al anexo |
 |---|---|---|---|
 | `Backtest NAS100 julio 2024` | R_NAS100 | pasa | igual |
-| Las variantes de la marca (24 grafías), vídeo y texto | R_NAS100 | pasa | igual |
+| Las variantes de la marca (27 grafías), vídeo y texto | R_NAS100 | pasa | igual |
 | `Backtest NAS100 enero 2024` | R_NAS100 | R_NAS100 | igual |
 | `Backtest julio 2024`, sin marca | R_SIN_ABRIR | R_SIN_ABRIR | igual |
 | `Backtest enero 2024` | pasa | pasa | igual |
@@ -261,8 +268,9 @@ cambia») deja fuera esas reglas: los huecos 5 a 12 de abajo. Los agentes los re
 guardia. Que ya estaban en `main` sale del diff: esta rama no toca `analizar_bash`, `resolver`,
 `comandos`, `_analizar_find`, `_analizar_git_que_muestra` ni `analizar_powershell`.
 
-No hubo tercera ronda, como manda el encargo: los arreglos de la segunda los cubren sus tests y los
-mutantes, no otro ataque.
+Un primer lanzamiento, a las 18:44, se cortó por el límite de uso de la sesión y se paró sin ningún
+resultado; no cuenta como ronda. No hubo tercera ronda, como manda el encargo: los arreglos de la
+segunda los cubren sus tests, los mutantes y el revisor, no otro ataque.
 
 ## 8. Los huecos que quedan
 
@@ -270,15 +278,20 @@ Cada uno con su línea en `docs/state/DEUDA.md`. Los 1 a 4 son de NAS100.
 
 1. **NAS100 sin la marca dentro de `Backtest enero 2024`.** La guardia no puede distinguirlo: se lee.
    Dueño: la rama de entrada de NAS100 de enero de 2024.
-2. **Un nombre que no dice nada.** Fuera del material: una carpeta sin «Backtest» y sin la marca,
-   `Backtest julio` sin año, y los textos e imágenes de una con la marca y sin mes (`nasdaq/notas.txt`;
-   sus libros y vídeos sí se niegan). Tampoco una errata como `Nasdac`. Dueño: Aleks, que las nombra.
+2. **Un nombre que no lo dice todo.** Fuera del material: una carpeta sin «Backtest» y sin la marca
+   (`Julio 2024/`), `Backtest julio` sin año, los textos e imágenes de una con la marca y sin mes
+   (`nasdaq/notas.txt`; sus libros y vídeos sí se niegan), y una con la marca que tenga dentro una
+   copia de la estructura del material. Dentro del material: una carpeta que no diga su mes con el año
+   (`Nuevo/`, `Julio/`) y un vídeo suelto sin la marca (`julio 2024.mp4`). En ningún sitio, una errata
+   como `Nasdac`. Y con julio abierto, otro mes escrito `04 2024` o `24-04-10`. Dueño: Aleks, que las
+   nombra.
 3. **Una búsqueda desde una carpeta que contiene el repo**, como el Escritorio, no mira lo que espera
    al lado. Dueño: la próxima rama de guardias.
 4. **Lo que se niega de más.** Un guion nuevo que nombre suelto `nas100_2024-07.csv` o el libro de
    enero sin su carpeta (con la ruta entera en un literal, pasa); un CSV de velas o una salida con la
    marca fuera de `data/`; nombres como `status100.csv`; y con julio abierto, un nombre con otra fecha
-   en letras (`grabado 22 diciembre 2026.mkv`): se renombra. Dueño: la rama de entrada de NAS100.
+   en letras (`grabado 22 diciembre 2026.mkv`) o con dos números sueltos detrás del año
+   (`julio 2024 1 2.mkv`): se renombra. Dueño: la rama de entrada de NAS100.
 5. **`Read` sin `limit` sobre una cruda con tramos.** La guardia cuenta 2.000 líneas. Medido: con 3.000
    líneas y el tramo al final, pasa.
 6. **Un fichero de política que falta o está vacío** deja la lista vacía. Medido uno a uno:
@@ -349,6 +362,9 @@ dejaba pasar; con `onFailure`, bloquea.
 | 19:17 y 19:27 | la sesión | `ruff` y `pytest`, y `sed -i` y `date`, en el mismo comando | delante de la ejecución va otra cosa | cada uno en su llamada |
 | 19:18 | la sesión | dos veces, un test que medía los huecos con la guardia de `main` | nombra una cruda; compone una ruta del material | la primera, quitar esos casos; la segunda, renuncia (§9) |
 | 19:19 | la sesión | un lanzador de los mutantes, tres a la vez | lanza un programa que no se calcula | renuncia al lanzador: cada mutante y su `pytest`, en su llamada, como antes |
+| hacia las 19:53 | la sesión | un `grep` y `date` en el mismo comando | delante de la ejecución va `grep` | cada uno en su llamada |
+| 19:55-20:01 | el revisor, sin hora suya | `grep` y `python --version` juntos; `python -c` que importaba la guardia | delante va otra cosa; «pide el corpus SIN FILTRAR» | renuncia a las dos; probó la guardia en vivo con Read y rutas inventadas |
+| hacia las 20:07 | la sesión | `cat` y un heredoc de Python en el mismo comando; un bucle `for f` con `cat` | delante de la ejecución va `cat`; `f` no está en la lista | la forma que propone: el guion con Write y su ejecución aparte; `ls` en vez del bucle |
 | 17:40-17:49 | el auditor | una variable `f`, un bucle `for r` y `git ls-files` con `grep` | nombres fuera de la lista; lista nombres del holdout | la forma que propone, sin rodear ninguna |
 
 ## Exposiciones
@@ -365,6 +381,171 @@ nombres de carpeta: ningún resultado de un día reservado, y nada se usó.
 Al listar los nombres de las carpetas del Escritorio, la sesión vio que hay una que se llama
 `nasdaq`. No se ha abierto ni listado, y no se sabe qué lleva dentro.
 
+## El encargo, punto por punto
+
+| Punto | Estado | Evidencia |
+|---|---|---|
+| Base y `abrir-rama` | Hecho | §1; commit `83e8d98d` |
+| La exposición, el mismo día | Hecho | va en el commit de apertura, no en uno aparte: G2 pide la fila estadiada ya en él |
+| 0.0 | Hecho | §2: ninguna FALSA que cambie una decisión |
+| D1, falla cerrada | Hecho | §5.1; `test_guardia_falla_cerrada.py` |
+| D2, tiempos | Hecho | §3: máximo 0,56 s; el plazo no se toca |
+| D3, prueba en vivo | Hecho, menos el hook de un agente | §4: los cuatro casos; el del agente, «sin comprobar en vivo» |
+| D4, tests vistos en rojo contra `main` | Hecho | §5.3 |
+| D5, bloques A, B y C | Hecho | §5.2 y §6; la carpeta misma, en el test 11 bis |
+| D6, sueltos con la marca | Hecho, y más ancho | §5.2, puntos 2, 3 y 5 |
+| D7, ataque | Hecho | §7: dos rondas de tres agentes |
+| D8 a), b), c) y d) | Hecho | los cuatro textos y `DEUDA.md` |
+| D9, lo que no entra | Respetado | §7 y §8: se declara y no se toca |
+| `onFailure` en un commit con su test | Hecho de otra forma | va en `365e1a4c` con su test, y en el mismo commit los arreglos del ataque y los textos: separarlos pedía otro `make check` de 25 minutos |
+| Un solo Edit que deje el fichero válido | Hecho | cada cambio, con Edit; la guardia no llegó a bloquearlo todo |
+| `make check`, CI de Linux y revisor | Hecho | «La CI de Linux» y «El revisor»; el sello y el run del último commit, en el mensaje final |
+
+## Para la orden de cierre
+
+Son propuestas: nada de esto está tocado.
+
+1. **Tag:** `stable/F40r-guardia-bloquea`.
+2. **Hoja de ruta, G.1:** añadir que la guardia falla cerrada y distingue NAS100
+   (`trabajo/guardia-bloquea`), y que quedan los huecos 3 y 5 a 13 para la próxima rama de guardias.
+3. **Hoja de ruta, R4.11:** la rama de entrada de julio añade `2024-07` a `MESES_LEGIBLES_NAS100`, no a
+   `MESES_DE_DESARROLLO`, y cambia en el mismo commit la igualdad de
+   `test_la_lista_empieza_vacia_y_solo_admite_meses_de_la_premisa`.
+4. **Next Action:** lo que falta para abrir julio ya no incluye la guardia, salvo que se decida (b) en
+   el punto 0 de «Lo que necesito que decidas».
+5. **La fila de `docs/runbooks/ERRORES-RECURRENTES.md`,** con estas lecciones:
+   - una regla nueva que niega se prueba también con las órdenes que `main` deja, no solo con las rutas:
+     `--libro 2024-01=<ruta>` se rompió en el primer commit y lo vio el ataque, no los tests;
+   - `| grep` detrás de `pytest` da exit 0 aunque no haya corrido nada: sin la línea «passed» no hay
+     resultado (una suite con una ruta mal escrita, vista a tiempo);
+   - un test nuevo que nombre o importe un libro no se puede ejecutar en un clon: los atacantes se
+     tienen que preparar con las rutas en variables.
+
+## La CI de Linux
+
+Run 51212966332, de `fix/guardia-bloquea` sobre `365e1a4c`: es la CI de fix/ ACEPTADA de ese commit.
+`1 failed, 4858 passed, 103 skipped`, y el fallo es el conocido,
+`tests/unit/test_cli.py::test_state_check_ok_on_real_repo`. Lo que se cambió después, por el revisor,
+va en el último commit, con su propio run: su número va en el mensaje final, porque un commit no puede
+llevar el suyo.
+
+## El revisor
+
+Primera pasada, sobre `365e1a4c`: eje (a), 0 bloquea, 3 importa, 3 menor; eje (b), 0 bloquea, 1
+importa. Lo hecho con cada hallazgo, con su test visto en rojo antes cuando toca código:
+
+| Hallazgo | Qué se hizo |
+|---|---|
+| A1, `--libro=2024-01=<ruta>` se negaba | Arreglado: decide lo de detrás de cada `=` |
+| A2, `Julio 2024/` dentro del material se leía | Arreglado para toda carpeta que diga un mes de 2024; el resto, en el hueco 2 |
+| A3, meses en cifras que no se veían | Arreglados `2024-4-10`, `2024 04 10` y `20240410090000`; `04 2024` y `24-04-10` se declaran (hueco 2): son ambiguos |
+| A4, `NQ1!`, `NDQ` y `NSDQ100` | Arreglado: son marca |
+| A5, `Backtest julio de 24` y la marca por encima de una copia del material | El primero, arreglado; el segundo, declarado (hueco 2) |
+| A6, el lanzamiento cortado de las 18:44 | Escrito en §7 |
+| B1, faltaban dos secciones | Pegadas: «El encargo, punto por punto» y «Para la orden de cierre» |
+
+El informe, tal cual:
+
+> ## Informe del revisor · trabajo/guardia-bloquea · 2026-12-22
+>
+> HEAD 365e1a4c, base 8766f8d7, árbol limpio. Ningún hallazgo bloquea.
+>
+> Dos límites de esta revisión:
+> - La guardia me negó importar `guardia.py`, y no la rodeé. Con la lista vacía probé la guardia EN VIVO: Read y un guion de `main`, con rutas inventadas e inexistentes del scratchpad.
+> - Lo de «julio abierto» es POR LECTURA del código. No lo ejecuté.
+>
+> ### Eje (a) · Reglas de la casa
+> Resumen: 0 bloquea, 3 importa, 3 menor.
+>
+> | # | Gravedad | Hallazgo | Evidencia |
+> |---|---|---|---|
+> | A1 | importa | **Una lectura que `main` deja se sigue negando: `--libro=2024-01=<ruta>`, con `=` en vez de espacio.** El arreglo de la segunda ronda solo exime al argumento entero (`entero = cand == v`). Con dos `=`, el segundo candidato es `2024-01=<ruta>`: ya no es `v`, cuelga del repo como ruta inexistente, no cae en el material y sale R_NAS100. `argparse` admite esa forma. Contradice el alcance «nada legible en main se niegue» y deja corta la fila de §7. Falta en §8.4 y en el test. | `.claude/hooks/guardia.py:2372-2381`. En vivo: `uv run python scripts/medir_premisa_costes.py --raiz . --libro="2024-01=<scratch>/…/Backtest enero 2024/backtesting-analytics_ENERO_2024.xlsx"` da «bloquea: leer el contenido de 2024-01=C:/…», R_NAS100. Con `--libro "2024-01=…"` corre («NO CALCULA: sin declaracion»). En `main` pasa por lectura: `candidatos_de_ruta` (:1637) es igual y `motivo_fichero` (:631-647) da 2024-01 por legible. El test (`tests/unit/test_guardia_nas100.py:534-541`) prueba `--libro '2024-01=…'` y `--libro='<ruta>'`, no la mezcla. Informe:252 |
+> | A2 | importa | **El hueco 2 está mal contado: también existe DENTRO del material.** Una carpeta del material sin «Backtest» y sin la marca (`Julio 2024/`, `Enero 2024/`) deja leer su vídeo y sus textos con la lista vacía. También pasan los textos de `Backtest agosto 2026/Backtest July 2024/` y de `Backtest agosto 2026/julio 2024/`. El informe y DEUDA dicen «Fuera del material»; el hueco 1 solo habla de `Backtest enero 2024`. En `main` también pasa, así que no es regresión: es un hueco sin declarar que toca «ninguna ruta de los cuatro meses». Se arregla o se corrigen los dos textos. | En vivo, bajo `<scratch>/rev/Estrategia del trader/Material adicional de su operativa/`: `Julio 2024/notas.txt` y los dos textos de `Backtest agosto 2026/` dan «File does not exist» (la guardia dejó pasar). `Julio 2024/grabacion.mp4` y `Enero 2024/grabacion.mp4` dan «cannot read binary files» (también pasó). El libro `Julio 2024/operaciones julio 2024.csv` sí se niega. Informe:273-276; `docs/state/DEUDA.md:126`; `guardia.py:896-932` |
+> | A3 | importa | **Con julio abierto, otro mes escrito en cifras puede pasar, y el informe dice que cuentan todos.** `_MES_EN_CIFRAS` exige dos cifras de mes detrás de 2024, separador `-`, `_`, `.` o nada, y que no sigan más cifras. No ve `2024-4-10.mp4`, `2024 04 10 09-00.mp4`, `20240410090000.mp4`, `04 2024` ni `24-04-10`. Dentro de `Backtest NAS100 julio 2024/` se leerían como julio. Hoy no abre nada, porque la lista está vacía. Se añaden esas formas o se declara antes de abrir julio. | `guardia.py:399-403`; `_motivo_del_mes` abre si `dichos <= meses_legibles_nas100`. Informe:138-140 («cuentan todos los meses que diga la ruta […] o en cifras»). El test `test_abierto_julio_ningun_otro_mes_se_diga_como_se_diga` prueba `2024-04-10`, `20240410`, `04-2024` y `09-04-2024`, ninguna de estas. Por lectura |
+> | A4 | menor | **Símbolos corrientes del Nasdaq que no son marca:** `NQ1!` (TradingView), `NDQ` y `NSDQ100`. Sueltos fuera del material, pasan con la lista vacía. El hueco 2 solo habla de «una errata como `Nasdac`», y estos no son erratas. | En vivo pasan `rev/NQ1! julio 2024.csv`, `rev/NDQ julio 2024.csv`, `rev/NDQ julio 2024/notas.txt` y `rev/NSDQ100 julio 2024.xlsx`. `guardia.py:382-387` |
+> | A5 | menor | **Más nombres que pasan fuera del material:** `Backtest julio de 24/`, y una carpeta con la marca y su mes que contiene la estructura del material (`NAS100 julio 2024/Estrategia del trader/Material adicional…/notas.txt`): lo de encima del anclaje no se mira. El segundo no está declarado. | En vivo pasan los dos. `_tramos_de_fuera` devuelve None si la ruta lleva la estructura, y `_motivo_material` solo ve lo de debajo |
+> | A6 | menor | **El informe no cuenta el primer lanzamiento del ataque.** Una nota de la sesión dice que se lanzó a las 18:44, que la sesión se cortó por el límite de uso y que se paró sin resultados. §7 empieza a las 18:51. Con «dos rondas como mucho», conviene decirlo en una línea. | `C:\Users\USER\AppData\Local\Temp\claude\s\612262123000\scratchpad\quedo.md`, punto 1; Informe:236 |
+>
+> Comprobado sin hallazgos:
+> - **Contrato:** 22 ficheros dentro; G2 con la fila del 2026-12-22 estadiada. `state check` OK.
+> - **Sello:** `make-check.log` da 4956 passed, 6 xfailed y SELLO 09990b4d…, que es exactamente `HEAD^{tree}`. Pico, 594 MiB.
+> - **pytest:** los cuatro ficheros del contrato, sin fallos. También `test_guardia_enlaces`, `test_deuda`, `test_project_state`, `test_adr` y `test_historia`.
+> - **`onFailure: block`:** está en los tres sitios, y es lo único que cambia en `settings.json` y en los dos agentes.
+> - **D3, coherente con una prueba real:** `d3/marcas.log` tiene marcas de los cuatro casos (18:13:44 a 18:14:14) y los dos guiones hacen lo que dice §4. No quedan `settings.local.json` ni `prueba-d3.md`. Lo que respondió Claude Code en cada caso solo lo cuenta el informe.
+> - **`HOLDOUT-EXPOSICIONES.md`:** gana una sola línea, la de la rama.
+> - **Trailer `Fuente:`:** no aplica; la rama no toca `knowledge/`. No hay evidencia ni ambigüedades nuevas.
+> - **Recuadros:** ADR-0100 §2 lleva el texto literal del encargo; GUARDIAS-CLAUDE solo gana el recuadro. ADR-0100 sigue ACTIVE en el índice.
+> - **DEUDA:** pasa de 102 a 114 viñetas (sale 1, entran 13). La pagada está literal en HISTORIA.
+> - **Citas del informe:** se sostienen `.gitignore:30`, `DEUDA.md:119` de `main`, `guardia.py:357` de `main`, `settings.json:74-85`, las 138 líneas de MIRAR-EL-MATERIAL, el diff vacío de 6d9b2795 y las 24 grafías.
+> - **Lo nuevo de `guardia.py`:** no encontré otro fallo en `_llano`, `_la_que_dice_su_mes`, `_desde_la_premisa`, `_premisa_debajo` ni `_evento_que_no_se_entiende`. Un Grep sobre `src/` y otro sobre `.venv/Lib/site-packages` pasan.
+>
+> ### Eje (b) · Encargo
+> Resumen: 0 bloquea, 1 importa, 0 menor. Requisitos: 16 hechos, 4 parciales, 0 no hechos.
+>
+> | # | Requisito | Estado | Evidencia |
+> |---|---|---|---|
+> | 1 | Base, abrir-rama, encargo con anexo | Hecho | 83e8d98d; Informe §1 |
+> | 2 | Exposición del día, en el primer commit | Hecho | va en 83e8d98d, con lo de los dos diagnósticos |
+> | 3 | 0.0 con veredicto y evidencia | Hecho | Informe §2 |
+> | 4 | D1, falla cerrada en los dos guiones y cabecera corregida | Hecho | diff de `guardia.py` y `solo_lectura.py`; `_menciona_material` ya no está |
+> | 5 | D2, tiempos antes de D1 | Hecho | Informe §3: máximo 0,56 s |
+> | 6 | D3, cuatro casos y fichero local restaurado | Hecho | §4 y `marcas.log`; el hook de agente, «sin comprobar en vivo», como admite el encargo |
+> | 7 | D4, tests del ajuste y del fallo interno | Hecho | `tests/unit/test_guardia_falla_cerrada.py`. El rojo contra `main` solo consta en el informe |
+> | 8 | D5, bloques A, B y C; lista vacía; la carpeta misma | Hecho | `MESES_LEGIBLES_NAS100 = ()`; test 11 bis |
+> | 9 | D5, tests 1 a 17 del anexo | Hecho | `tests/unit/test_guardia_nas100.py` |
+> | 10 | D6, sueltos con la marca, salvo `data/` | Hecho, y más ancho | declarado en §5.2, puntos 2, 3 y 5 |
+> | 11 | D7, dos rondas de tres agentes | Hecho | §7; ver A6 |
+> | 12 | D7, cada hallazgo se arregla o se declara | Parcial | A1: el arreglo de `2024-01=` se queda corto |
+> | 13 | D8 a), b) y c) | Hecho | diffs de ADR-0100, su fila, GUARDIAS-CLAUDE, CLAUDE.md y MIRAR-EL-MATERIAL |
+> | 14 | D8 d), huecos con su dueño | Parcial | trece líneas con dueño; falta el de A2 |
+> | 15 | D9 y «Qué no cambia» | Hecho | nada en `src/`, `scripts/`, `knowledge/`, `config/` ni `docs/plan/` |
+> | 16 | `onFailure` en un commit con su test | Hecho de otra forma | va en 365e1a4c con su test, pero junto a los arreglos del ataque y los textos. El motivo está escrito en `cierre.md`, aún sin pegar |
+> | 17 | `test_guardia_claude.py`: solo lo levantado | Hecho | `--stat`: 13 líneas más y 1 menos. No lo abrí. La lectura de más está declarada |
+> | 18 | CI de Linux por `fix/` | Parcial | run 51212966332 sobre 365e1a4c, `in_progress` cuando lo miré. El que cuenta es el del último commit |
+> | 19 | Informe con todas sus secciones | Parcial | ver B1 |
+> | 20 | No cerrar ni crear el tag | Hecho | `main` y `origin/main` siguen en 8766f8d7 |
+>
+> | # | Gravedad | Hallazgo | Evidencia |
+> |---|---|---|---|
+> | B1 | importa | **Al informe commiteado le faltan dos secciones que no estaban en tu lista de pendientes:** «El encargo, punto por punto» y «Para la orden de cierre». Además tiene una remisión rota: «su fila va abajo» (la de ERRORES-RECURRENTES), y abajo no hay ninguna. Las dos están escritas en `cierre.md`: se cierra pegándolo. Antes de pegar, la fila «`make check`, CI de Linux y revisor: Hecho» tiene que ser verdad. | `grep -n "^#" docs/validation/GUARDIA-BLOQUEA.md` no las da; Informe:331; `.claude/skills/entregar-rama/SKILL.md:65` y `:142`; `C:\Users\USER\AppData\Local\Temp\claude\s\612262123000\scratchpad\cierre.md` |
+>
+> Fuera del encargo encontré solo ampliaciones que niegan más (§5.2), los campos que no son texto y el motivo que no se puede escribir (§5.1). Todas están declaradas.
+>
+> «Lo que necesito que decidas» se sostiene con lo que vi. Si A1 no se arregla, va en el punto 1, con el hueco 4.
+>
+> ### Lo que no pude comprobar
+> - **Las funciones nuevas con julio abierto:** haría falta importar la guardia (negado) o escribir un test.
+> - **Las cifras de mutantes y de rojos:** las dos tablas, «66 en rojo y 14 en verde», 24 y 8. Piden clones y escribir. No las contradice nada de lo que vi.
+> - **Los tiempos de §3 y los 0,09 s y 0,46 s de §5.2.**
+> - **Los huecos 5 a 12:** no los reproduje.
+> - **`tests/unit/test_guardia_claude.py`:** vetado para mí. Lo que §5.3 dice de él no está contrastado.
+> - **La documentación de hooks de Claude Code:** no la consulté.
+> - **Si la sesión lanzó este revisor con el frontmatter nuevo o el viejo.**
+>
+> ### Negativas que tuve
+> Sin hora, porque no la tomé.
+> 1. `grep … ; python --version` en un comando: delante de la ejecución va otra cosa. Repetí los `grep` sin `python` y renuncié a la versión.
+> 2. `uv run python -c` que importaba `guardia`: «pide el corpus SIN FILTRAR». Renuncié y no lo reescribí. Usé Read sobre rutas inventadas, que es la guardia real decidiendo.
+> 3. Negativas buscadas, como prueba: Read de `Backtest NAS100 julio 2024/notas.txt`, `Nas100 07-2024/operaciones.csv`, `Nas100 07-2024/captura.txt` y `…/Julio 2024/operaciones julio 2024.csv`, y la orden de A1. Las cuatro primeras son correctas.
+>
+> ### Comandos ejecutados
+> En orden aproximado; los de lectura, agrupados.
+> 1. Read de `docs/runbooks/LECTURA.md`, el encargo, el informe y los dos tests nuevos.
+> 2. `git branch --show-current`, `git merge-base main HEAD`, `git log`, `git diff --stat main...HEAD`, `git status --short`.
+> 3. `cat contrato.yaml`; `git diff main...HEAD --` sobre los hooks, los ajustes, los agentes, CLAUDE.md, PROJECT_STATE, `docs/adr`, `docs/runbooks`, DEUDA, GUARDIAS-CLAUDE y los dos tests cambiados.
+> 4. `git diff -U0 main -- docs/validation/HOLDOUT-EXPOSICIONES.md`; `git diff --stat main -- tests/unit/test_guardia_claude.py`; `git diff --name-status main...HEAD`; `tail` y `grep` de `make-check.log`.
+> 5. `uv run python scripts/contrato_rama.py`; `uv run botsito state check`.
+> 6. `git show --stat` de los tres commits; diff de HISTORIA filtrado con `grep` y `cut`; `ls` de `.claude`; `git worktree list`; `git branch -a`; `git ls-remote --heads origin`.
+> 7. `uv run pytest` de los cuatro ficheros del contrato, y después de los otros cinco, con `-q --tb=line -p no:cacheprovider`.
+> 8. `grep -n` y `sed -n` por tramos de `guardia.py` (rama y `main`), `test_guardia_enlaces.py`, `medir_premisa_costes.py`, `settings.json` y la skill `entregar-rama`.
+> 9. `git ls-files -- docs scripts src tests config tools mql5 .claude .github` con `grep`.
+> 10. Read de 18 rutas inventadas bajo `<scratch>\rev\`, ninguna existente; una (`…/Backtest enero 2024/notas.txt`) era el control que debe pasar, y pasó. Tres órdenes de `scripts/medir_premisa_costes.py` sin declaración: dos no leyeron nada y la otra es la de A1.
+> 11. `git rev-parse "HEAD^{tree}"`; `git show main:<fichero>` por línea; `sed -n 28863,28874p docs/state/HISTORIA.md`; `git diff --stat 6d9b2795 main -- .claude/`.
+> 12. `ls` del scratchpad; `head` y `cat` de `d3/*`, `cierre.md`, `neg.md` y `quedo.md`; `gh run list --branch fix/guardia-bloquea --limit 3`.
+> 13. Grep de una palabra inexistente sobre `src` y `.venv\Lib\site-packages`.
+
 ## Estado
 
-EN CURSO.
+Rama lista para revisión, NO cerrada. Sin tag y sin tocar `main`. `onFailure` está activo en los tres
+sitios, `MESES_LEGIBLES_NAS100` está vacía y no se ha abierto ningún mes de NAS100. Queda pendiente la
+respuesta a «Lo que necesito que decidas».
