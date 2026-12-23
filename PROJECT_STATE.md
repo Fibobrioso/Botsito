@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/huso-libro-nas100
 
 ## Current Feature
-Ninguna abierta: trabajo/enmienda-premisa-nasdaq cerrada en main (stable/F40s-enmienda-premisa-nasdaq). Lo siguiente, en la Next Action.
+trabajo/huso-libro-nas100, EN CURSO: el huso con que se lee un libro de NAS100, con su ADR y su programa; el símbolo del Nasdaq; y las comprobaciones con velas de F8, todo con datos inventados y antes de que llegue ningún libro (R4.11). Encargo docs/encargos/trabajo-huso-libro-nas100.md; informe docs/validation/HUSO-LIBRO-NAS100.md.
 
 ## Stable Main State
 9c261b94 · merge de `trabajo/enmienda-premisa-nasdaq` (tag `stable/F40s-enmienda-premisa-nasdaq`), sobre `stable/F40r-guardia-bloquea` (0a3be7af). Informe docs/validation/ENMIENDA-PREMISA-NASDAQ.md; el registro del cierre, al final de HISTORIA.
@@ -87,8 +87,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 113 (2026-12-22).
+— ninguna desde el Archivo 114 (2026-12-23).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 113 (2026-12-22).
+— ninguna desde el Archivo 114 (2026-12-23).

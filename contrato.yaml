@@ -1,0 +1,56 @@
+rama: trabajo/huso-libro-nas100
+riesgo: alto  # fija con que huso se lee para siempre un libro de NAS100 y toca el patron del simbolo de src/
+artefacto: docs/validation/HUSO-LIBRO-NAS100.md
+tramo: R4  # R4.11, el backtest del trader en NAS100 (ADR-0102)
+rutas_permitidas:
+  - docs/adr/0104-*  # nuevo
+  - docs/adr/0039-*  # solo una NOTA en el §5
+  - docs/adr/README.md  # la fila del 0104
+  - knowledge/corpus/criterio_huso_nas100.yaml  # nuevo
+  - src/botsito/data/dataset.py  # solo el patron del simbolo
+  - src/botsito/data/ticks.py  # solo el patron del simbolo
+  - src/botsito/corpus/huso.py  # nuevo, lo comun de los dos guiones del huso
+  - scripts/huso_por_velas.py
+  - scripts/huso_nas100.py  # nuevo
+  - scripts/velas_nas100.py  # nuevo
+  - scripts/README.md
+  - tests/unit/test_huso_por_velas.py
+  - tests/unit/test_dataset.py
+  - tests/unit/test_ticks.py
+  - tests/unit/test_huso_nas100.py  # nuevo
+  - tests/unit/test_velas_nas100.py  # nuevo
+  - data/manifests/README.md  # una linea
+  - docs/plan/PREMISA-NASDAQ-FRASES.md  # solo una nota debajo de F8
+  - docs/state/DEUDA.md
+  - docs/validation/HOLDOUT-EXPOSICIONES.md  # la fila del dia
+  - docs/encargos/trabajo-huso-libro-nas100.md
+  - docs/validation/HUSO-LIBRO-NAS100*  # el informe y sus anexos
+  - PROJECT_STATE.md
+  - docs/state/HISTORIA.md  # el Archivo de abrir-rama y la deuda pagada
+rutas_protegidas:
+  - docs/plan/PREMISA-NASDAQ.yaml
+  - scripts/medir_premisa_nasdaq.py
+  - tests/unit/oraculo_premisa_nasdaq.py
+  - tests/unit/test_premisa_nasdaq.py
+  - tests/unit/test_medir_premisa_nasdaq.py
+  - tests/unit/test_medir_premisa_nasdaq_matriz.py
+  - knowledge/corpus/criterio_huso.yaml
+  - knowledge/corpus/libros.yaml
+  - knowledge/spec/
+  - knowledge/cases/
+  - knowledge/evidence/
+  - knowledge/feedback/
+  - src/botsito/corpus/libro.py
+  - src/botsito/corpus/libros.py
+  - data/manifests/*.yaml
+  - config/
+  - mql5/
+  - tools/
+  - .claude/
+  - .github/
+  - Makefile
+  - CLAUDE.md
+comprobaciones:
+  - uv run botsito state check
+  - uv run pytest tests/unit/test_huso_por_velas.py tests/unit/test_huso_nas100.py tests/unit/test_velas_nas100.py tests/unit/test_dataset.py tests/unit/test_ticks.py -q --tb=line
+  - make check > make-check.log 2>&1
