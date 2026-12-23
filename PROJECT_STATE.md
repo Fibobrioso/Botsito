@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/enmienda-premisa-nasdaq
 
 ## Current Feature
-Ninguna abierta: trabajo/guardia-bloquea cerrada en main (stable/F40r-guardia-bloquea). Lo siguiente, en la Next Action.
+trabajo/enmienda-premisa-nasdaq, EN CURSO: la enmienda única de docs/plan/PREMISA-NASDAQ.yaml antes de abrir ningún libro, con su comando, su oráculo, sus tests y su ADR (R4.11). Encargo docs/encargos/trabajo-enmienda-premisa-nasdaq.md; informe docs/validation/ENMIENDA-PREMISA-NASDAQ.md.
 
 ## Stable Main State
 0a3be7af · merge de `trabajo/guardia-bloquea` (tag `stable/F40r-guardia-bloquea`), sobre `stable/F40q-comando-premisa-nasdaq` (5fd4e855). Informe docs/validation/GUARDIA-BLOQUEA.md; el registro del cierre, al final de HISTORIA.
@@ -87,8 +87,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 112 (2026-12-22).
+— ninguna desde el Archivo 113 (2026-12-22).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 112 (2026-12-22).
+— ninguna desde el Archivo 113 (2026-12-22).

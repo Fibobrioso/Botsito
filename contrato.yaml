@@ -1,0 +1,49 @@
+rama: trabajo/enmienda-premisa-nasdaq
+riesgo: alto  # cambia las reglas pre-registradas con que se lee el backtest del trader en NAS100
+artefacto: docs/validation/ENMIENDA-PREMISA-NASDAQ.md
+tramo: R4  # R4.11, el backtest del trader en NAS100 (ADR-0102)
+rutas_permitidas:
+  - docs/plan/PREMISA-NASDAQ.yaml
+  - docs/plan/PREMISA-NASDAQ-FRASES.md  # nuevo
+  - docs/plan/README.md
+  - tests/unit/test_premisa_nasdaq.py
+  - scripts/medir_premisa_nasdaq.py
+  - tests/unit/oraculo_premisa_nasdaq.py
+  - tests/unit/test_medir_premisa_nasdaq.py
+  - docs/adr/0103-*  # nuevo
+  - docs/adr/0102-*  # solo su recuadro
+  - docs/adr/0100-*  # solo su recuadro
+  - docs/adr/0005-*  # solo su nota
+  - docs/adr/0024-*  # solo su nota
+  - docs/adr/README.md  # la fila de la 0103 y una frase en 0005, 0024, 0100, 0101 y 0102
+  - docs/validation/COMANDO-PREMISA-NASDAQ.md  # solo un recuadro
+  - docs/validation/FTMO-REGLAS.md  # solo un recuadro
+  - docs/state/DEUDA.md
+  - docs/validation/HOLDOUT-EXPOSICIONES.md  # las filas del dia
+  - docs/encargos/trabajo-enmienda-premisa-nasdaq.md
+  - docs/validation/ENMIENDA-PREMISA-NASDAQ.md
+  - PROJECT_STATE.md
+  - docs/state/HISTORIA.md  # el Archivo de abrir-rama y la deuda pagada
+rutas_protegidas:
+  - src/
+  - knowledge/
+  - config/
+  - data/
+  - mql5/
+  - tools/
+  - .claude/
+  - .github/
+  - Makefile
+  - CLAUDE.md
+  - docs/plan/META-TECHO-PAREJAS.yaml
+  - docs/plan/PREMISA-COSTES.yaml
+  - docs/plan/MEDIDA-COSTES-2024.yaml
+  - docs/plan/F17-HISTORIAL.yaml
+  - docs/adr/0092-*
+  - docs/adr/0098-*
+  - docs/adr/0099-*
+  - docs/adr/0101-*
+comprobaciones:
+  - uv run botsito state check
+  - uv run pytest tests/unit/test_premisa_nasdaq.py tests/unit/test_medir_premisa_nasdaq.py -q --tb=line
+  - make check > make-check.log 2>&1
