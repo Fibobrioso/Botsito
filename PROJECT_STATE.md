@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/guardia-bloquea
+main
 
 ## Current Feature
-trabajo/guardia-bloquea, EN CURSO: la guardia de Claude Code falla cerrada y distingue los libros de NAS100 (carril guardias y deuda). Encargo docs/encargos/trabajo-guardia-bloquea.md; informe docs/validation/GUARDIA-BLOQUEA.md.
+Ninguna abierta: trabajo/guardia-bloquea cerrada en main (stable/F40r-guardia-bloquea). Lo siguiente, en la Next Action.
 
 ## Stable Main State
-5fd4e855 · merge de `trabajo/comando-premisa-nasdaq` (tag `stable/F40q-comando-premisa-nasdaq`), sobre `stable/F40p-adr-premisa-nasdaq` (c2a54f05). Informe docs/validation/COMANDO-PREMISA-NASDAQ.md; el registro del cierre, al final de HISTORIA.
+0a3be7af · merge de `trabajo/guardia-bloquea` (tag `stable/F40r-guardia-bloquea`), sobre `stable/F40q-comando-premisa-nasdaq` (5fd4e855). Informe docs/validation/GUARDIA-BLOQUEA.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-5fd4e855 · merge trabajo/comando-premisa-nasdaq: el comando que mide el backtest del trader en NAS100 con PREMISA-NASDAQ.yaml, su oráculo y sus tests, con libros inventados · tag stable/F40q-comando-premisa-nasdaq
+0a3be7af · merge trabajo/guardia-bloquea: la guardia bloquea si falla y los libros de NAS100 tienen su propia lista de meses, que empieza vacía · tag stable/F40r-guardia-bloquea
 
 ## Tests Currently Passing
 2609 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
