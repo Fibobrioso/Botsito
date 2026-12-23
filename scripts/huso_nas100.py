@@ -89,7 +89,7 @@ DECLARA, NO_SE_PUDO, NO_CONCLUYE = 0, 1, 3
 # El diagnostico prueba las horas enteras, de UTC-12 a UTC+14; las medias horas, no. No deciden.
 HORAS_FIJAS = range(-12, 15)
 UTC_ = "UTC"
-_MES = re.compile(r"\d{4}-(0[1-9]|1[0-2])", re.ASCII)
+_MES = re.compile(r"20\d{2}-(0[1-9]|1[0-2])", re.ASCII)
 _NUMERO = re.compile(r"\d+(\.\d+)?", re.ASCII)
 
 Cuenta = dict[str, tuple[int, int, int]]
@@ -586,7 +586,7 @@ def lineas(i: Informe) -> list[str]:
 # ------------------------------------------------------------------------- los argumentos
 def mes_valido(texto: str) -> str:
     if _MES.fullmatch(texto) is None:
-        raise argparse.ArgumentTypeError("el mes va como AAAA-MM")
+        raise argparse.ArgumentTypeError("el mes va como AAAA-MM, de 2000 a 2099")
     return texto
 
 

@@ -4,6 +4,7 @@
 > escribe código, antes que los programas, y va tal como la entregó. El «borrador» que cita es el
 > de ADR-0104, «ENS» es el diagnóstico del 2026-12-22, «DIS» son las notas de diseño de la sesión,
 > que no entran en el repo, y «sí» sale en el programa sin tilde. Los tests llevan estos ids.
+> P23 y la última frase de G8 las añadió la sesión tras el revisor.
 
 Todo es INVENTADO, salvo S01 y E01, que usan las velas públicas de 2023. «Hueco Gn»: la salida es PROVISIONAL (lista al final).
 Fuentes: «D1»…«D5», el encargo; «B n», el punto n de la «Decision» del borrador; «F8»; «DIS», el diseño de la sesión; «común», `medir`/`comparables`/`decidir` de `huso_por_velas.py`.
@@ -155,6 +156,7 @@ Base de S: mes 2024-07, dataset USATECHIDXUSD de 2024-06-30 a 2024-07-31.
 | P20 | En tres filas llenadas: entrada "abc", salida "abc", stop "abc" | No, 3: entrada 1, salida 1, stop 1. Una entrada ilegible no cuenta además en el stop | (G8) |
 | P21 | Una salida en 19.000 y otra en 25.000, las dos con `dateEnd` vacío | Se comprueban como de julio: no, salida, 1; sin instante de salida 2 | (G8) |
 | P22 | Libro sin la columna del USD, con centinelas en fecha, precio y stop | Sale igual; ni un precio, ni una fecha, ni un número de fila en la salida ni en los errores | D5c, F8 |
+| P23 | Una salida a 99.999 con `dateEnd` anterior a su entrada (1970-01-01, 0001-01-01, otro mes o un segundo antes), o en el último día del calendario; con el libro en UTC y en Madrid | Se comprueba como de julio: no, salida, 1; con AVISO | (G8) |
 
 ## Huecos (cierre PROVISIONAL, lo contesta el consultor)
 
@@ -167,7 +169,7 @@ Base de S: mes 2024-07, dataset USATECHIDXUSD de 2024-06-30 a 2024-07-31.
 | G5 | Con el 90 % justo, ¿hay aviso? ¿Y con la misma tasa a un minuto? | No y no: solo por debajo del 90 %, y solo si es más alta | Avisar también en el borde | H32, H33 |
 | G6 | «Entre 10.000 y 40.000», ¿con los bordes? ¿Vale una potencia menor que 1? | Con los bordes. Solo 1, 10, 100…, porque la escala del manifiesto es un entero | Sin los bordes | E02, E04 |
 | G7 | ¿Qué `precio_por_punto` vale? ¿Qué es argumento (2) y qué es ERROR (1)? | Una potencia de diez mayor que 0, como en el comando de la premisa. La forma de un argumento es 2; lo que está mal en un fichero es 1 | Cualquier decimal mayor que 0 | H10, y lo mismo en `precios` |
-| G8 | En `precios`: ¿y si no hay ninguna llenada, si una celda es ilegible o si hay salida sin `dateEnd` legible? | Ninguna llenada: ERROR. Celda ilegible: esa fila falla su regla. Sin `dateEnd`: la salida se comprueba como si fuera del mes, y se cuenta aparte. El comando pararía en las dos últimas | ERROR en las tres | P19, P20, P21 |
+| G8 | En `precios`: ¿y si no hay ninguna llenada, si una celda es ilegible o si hay salida sin `dateEnd` legible? | Ninguna llenada: ERROR. Celda ilegible: esa fila falla su regla. Sin `dateEnd`: la salida se comprueba como si fuera del mes, y se cuenta aparte. El comando pararía en las dos últimas. Una salida fechada antes de su entrada, igual que sin `dateEnd` | ERROR en las tres | P19, P20, P21, P23 |
 | G9 | ¿Qué dataset vale en cada orden? El encargo solo fija el de `huso` | `huso`: empieza justo en la víspera. `dias-sin-velas` y `precios`: en la víspera o antes, y hasta el último día. Las tres: solo USATECHIDXUSD | Lo mismo en las tres | H04, S08, S10, P18 |
 | G10 | Un domingo UTC ausente deja sin sus dos primeras horas al lunes de Madrid. ¿Se marca? | Sí: todo día UTC ausente que toque un día de lunes a viernes del mes, también la víspera. 2024-06-30 es domingo | Solo de lunes a viernes en UTC, como el diseño | S06 |
 | G11 | ¿Cuentan las repetidas en `precios`? Y en `huso`, ¿"20000" y "20000.0" son la misma entrada? | En `precios` cuentan todas. En `huso`, la misma si el número es igual | Comparar el texto | P14, H14 |

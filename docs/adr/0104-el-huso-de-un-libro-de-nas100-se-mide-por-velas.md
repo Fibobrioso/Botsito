@@ -93,12 +93,12 @@ la cuenta de una binomial da los libros que se quedarían sin concluir teniendo 
   la franja, y como mucho el 29 % en la peor hora de España. En julio los dos husos están a dos horas, y
   mete del 7 al 18 %. Por días sube: a una hora de distancia, en la peor noche de julio llegó al 61 % (a
   dos horas no se midió por días), y por eso está el control b).
-- *Los falsos, con las dos reglas* (simulación de la rama, sin el control b), que es el peor caso). Falso es
-  todo libro que se declara en un huso en que no está escrito. La hizo la sesión, y otro agente la repitió
+- *Los falsos, con las dos reglas* (simulación de la rama, sin el control b), que para esto es el peor
+  caso). Falso es todo libro que se declara en un huso en que no está escrito. La hizo la sesión, y otro agente la repitió
   con su propio guion sin ver el primero: salen 3 y 3 falsos con el 80 %, y 0 y 1 con el 90 %. La tabla es
   la de la sesión; el peor caso del agente fue de 8 de 10.000. Con los 240 casos de 20 filas, 10.000 libros
   por caso y seis maneras de poner la entrada fuera de su vela, el peor fue de 9 de 10.000 con el 80 % y de
-  2 con el 90 %. Casi todos los falsos salen de noche en tres ratos, y todos de libros escritos en UTC+1,
+  1 con el 90 %; repetida con cinco maneras y sin las filas del 25 y el 26 de julio, de 8 y de 2. Casi todos los falsos salen de noche en tres ratos, y todos de libros escritos en UTC+1,
   UTC+3 o Nueva York; ninguno, de un libro en UTC o en Madrid ni de precios barajados.
 
   | Julio de 2023 | con el 80 % | con el 90 % |
@@ -108,7 +108,10 @@ la cuenta de una binomial da los libros que se quedarían sin concluir teniendo 
   | el peor de esos casos (escrito en UTC+1, de noche en tres ratos, 20 filas) | 2 de 10.000 | 0 de 10.000 |
   | precios barajados que salen en su propio huso, aparte (72.000) | 0 | 0 |
 
-- *Los libros que concluyen con el huso bueno* (julio; el peor de UTC y Madrid; con el 80 % / con el 90 %):
+- *Los libros que concluyen con el huso bueno* (julio; el peor de UTC y Madrid; con el 80 % / con el 90 %).
+  La tabla es sin el control b), y con él concluyen menos de noche. Lo pasan todos los libros de día; de
+  noche con 20 filas sueltas, de 97 a 100 de cada 100; y de noche en tres ratos, de 86 a 99. Lo midieron
+  la sesión y el revisor, cada uno con su cuenta y 400 libros por caso:
 
   | Franja y filas | mete el 100 % | el 95 % | el 93,5 % | el 90 % |
   |---|---|---|---|---|
@@ -124,7 +127,7 @@ la cuenta de una binomial da los libros que se quedarían sin concluir teniendo 
 
 - *Un minuto movido*. Con el 80 %, un libro con la hora un minuto tarde y todas las entradas en su vela
   concluye en el 84 % de los libros de día con 20 filas, y en el 95 % con 100; con el 90 %, en el 42 y en
-  el 12 %. De noche concluye casi siempre con las dos reglas. El huso que sale es el bueno, y el punto 8
+  el 12 %. De noche concluye casi siempre con el 80 %, y del 82 al 94 % con el 90 %. El huso que sale es el bueno, y el punto 8
   obliga a decirlo. Si además hay entradas fuera de su vela concluyen menos, y cuántas depende de lo
   lejos que se pongan, que es una elección; los falsos apenas cambian (de 3 a 5 de 720.000).
 - *Marzo, con el cambio de hora por dentro* (solo informa). De 720.000 libros, con el 80 % salen 32.870
@@ -169,7 +172,7 @@ del spread, y las velas podían tumbarla y no la tumbaron. El control en el prop
 - Lo que queda abierto: si FX Replay redondea o mueve los precios de Dukascopy más de medio punto, el
   huso bueno puede no llegar al 80 %. No se puede saber sin un libro.
 - **Esta medida no comprueba el spread ni el minuto.** El huso que sale es el bueno, pero puede salir con
-  los dos mal. De cada 100 libros inventados de julio de 2023, con todo lo demás en su sitio, concluyen:
+  los dos mal. De cada 100 libros inventados de julio de 2023, con todo lo demás en su sitio y sin el control b), concluyen:
 
   | Qué está mal | con el 80 % | con el 90 % |
   |---|---|---|

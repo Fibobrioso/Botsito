@@ -16,7 +16,7 @@ trabajo/huso-libro-nas100, EN CURSO: el huso con que se lee un libro de NAS100, 
 9c261b94 · merge trabajo/enmienda-premisa-nasdaq: el backtest en NAS100 se lee una sola vez con los cuatro meses, con un freno a los dos y los límites de cuenta aparte (ADR-0103) · tag stable/F40s-enmienda-premisa-nasdaq
 
 ## Tests Currently Passing
-2744 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2746 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 

@@ -19,9 +19,10 @@ por ausentes o por vacios: pueden ser de la descarga y no del mercado, y se comp
 
 `precios` mira las tres reglas de F8 con el libro YA declarado en `libros.yaml`. Dice si o no y, si
 es no, que regla falla y en cuantas filas. Nunca un precio, una fecha ni un numero de fila, y nunca
-lee el resultado en USD. Avisa si una fila llenada no trae cuando salio, porque ahi para el comando
-de la premisa. LO QUE NO VE: un stop multiplicado por cien que siga dentro de lo que recorrio el
-mes; ni si la distancia al stop es un numero entero de unidades minimas, que mira ese comando.
+lee el resultado en USD. Avisa si una fila llenada no trae cuando salio, o dice que salio antes de
+entrar, porque ahi para el comando de la premisa. LO QUE NO VE: las filas sin fecha de entrada o de
+otro mes, que no se cuentan en ningun sitio; un stop multiplicado por cien que siga dentro de lo que
+recorrio el mes; ni si la distancia al stop es un numero entero de unidades minimas, que mira aquel.
 
 Codigos: 0, sale; 3, `precios` dice no; 1, no se pudo mirar; 2, los argumentos.
 """
@@ -31,7 +32,7 @@ from __future__ import annotations
 import argparse
 import statistics
 import sys
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal
 from fractions import Fraction
@@ -151,11 +152,17 @@ def dias_sin_velas(raiz: Path, dataset: str, mes: str) -> list[str]:
 
 
 # --------------------------------------------------------------------------------- precios
-def mes_de(texto: str, lecturas: Sequence[Lectura], zona: ZoneInfo) -> str | None:
-    """El mes de un instante escrito en el libro; None si no se lee o no cabe en el calendario."""
+def mes_de_la_salida(
+    fila: Mapping[str, str | None], lecturas: Sequence[Lectura], zona: ZoneInfo
+) -> str | None:
+    """El mes en que salio una fila; None si no se lee, si no cabe en el calendario o si es de antes
+    de la entrada: esa fecha no dice de que mes es la salida."""
     try:
-        fin = instante(texto, lecturas)
-        return None if fin is None else fin.astimezone(zona).strftime("%Y-%m")
+        fin = instante(str(fila.get("dateEnd") or ""), lecturas)
+        if fin is None or fin < datetime.fromisoformat(str(fila["_instante_utc"])):
+            return None
+        fin.astimezone(zona) + timedelta(days=1)  # como lo mira el comando de la premisa
+        return fin.astimezone(zona).strftime("%Y-%m")
     except OverflowError:
         return None
 
@@ -197,7 +204,7 @@ def precios(
     for f in llenadas:
         entrada = puntos(f.get("entryPrice"))
         fallan["entrada"] += entrada is None or not desde <= entrada <= hasta
-        sale_en = mes_de(str(f.get("dateEnd") or ""), declaracion.lecturas, zona)
+        sale_en = mes_de_la_salida(f, declaracion.lecturas, zona)
         sin_instante += sale_en is None
         if sale_en is not None and sale_en != mes:
             de_otro_mes += 1
@@ -213,15 +220,15 @@ def precios(
     lineas = [
         f"FILAS llenadas: {len(llenadas)}; sin llenar, fuera: {len(filas) - len(llenadas)}; sin "
         f"stop inicial, fuera de la regla del stop: {sin_stop}; con la salida en otro mes, fuera "
-        f"de la regla de la salida: {de_otro_mes}; sin instante de salida legible, miradas como "
+        f"de la regla de la salida: {de_otro_mes}; sin instante de salida que valga, miradas como "
         f"del mes: {sin_instante}",
         f"PRECIOS: {'si' if casa else 'no'}",
         *(f"- falla {regla}: {n} filas" for regla, n in fallan.items() if n),
     ]
     if sin_instante:
         lineas.append(
-            f"AVISO: {sin_instante} filas llenadas no traen cuando salieron, o no se lee: el "
-            "comando de la premisa para en la primera"
+            f"AVISO: {sin_instante} filas llenadas no traen cuando salieron, no se lee o es antes "
+            "de entrar: el comando de la premisa para en la primera"
         )
     return SALE if casa else DICE_NO, lineas
 

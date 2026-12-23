@@ -952,6 +952,7 @@ def test_un_fichero_que_el_lector_leeria_mal_no_se_mide(
     [
         {"mes": "2024-13"},
         {"mes": "2024-7"},
+        {"mes": "0001-01"},
         {"por": "0"},
         {"por": "-1"},
         {"por": "abc"},

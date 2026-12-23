@@ -320,3 +320,122 @@ for spread in (1500, 3000):
             r = [simular.caso(m, "2023-07", v, 1.0, n, franja, "normal", 2000, "repaso") for v in ("UTC", simular.MADRID)]
             print(spread, franja, n, "80:", min(x["bien_80"] for x in r) / 20, "90:", min(x["bien_90"] for x in r) / 20)
 ```
+
+## Un minuto movido, con entradas fuera de su vela
+
+De los CSV de la sesión, sin el control b): julio, UTC y Madrid, 1.000 libros por caso. De cada 100 libros, cuántos concluyen,
+del que menos al que más, según cuántas entradas caen en su vela antes de mover la hora.
+
+| Franja | Regla | el 100 % | el 95 % | el 93,5 % | el 90 % |
+|---|---|---|---|---|---|
+| de día | 80 % | 81 a 95 | 65 a 73 | 53 a 66 | 28 a 56 |
+| de día | 90 % | 8 a 42 | 1 a 26 | 0 a 24 | 0 a 16 |
+| de noche | 80 % | 98 a 100 | 91 a 100 | 88 a 99 | 79 a 92 |
+| de noche | 90 % | 82 a 94 | 34 a 59 | 24 a 56 | 5 a 39 |
+| de noche en tres ratos | 80 % | 95 a 100 | 90 a 99 | 86 a 98 | 78 a 89 |
+| de noche en tres ratos | 90 % | 82 a 90 | 41 a 60 | 28 a 54 | 8 a 40 |
+
+Depende de lo lejos que se ponga la entrada de fuera, que es una elección.
+
+## Con el control b)
+
+Lo pidió la revisión. La sesión lo midió con el guion de abajo, regla del 80 %, 400 libros por caso: el
+error por el azar llega a unos 3 puntos. El revisor, con su propia cuenta del control pero con las velas y el
+sorteo de `simular.py`, sacó que pasan el control 98,8 y
+99,8 de cada 100 (de noche, 20 filas; UTC y Madrid) y, en tres ratos, 86,5 y 93,5 con 20 filas, 96,5 y 97,2
+con 50, y 95,2 y 98,0 con 100. En lo demás, 100.
+
+```
+franja, filas, escrito en | pasa el control | concluye 100 %: sin / con | 93,5 %: sin / con
+dia               20 UTC            | 100.0 | 100.0 / 100.0 |  98.8 /  98.8
+dia               20 Europe/Madrid  | 100.0 | 100.0 / 100.0 |  99.8 /  99.8
+dia               50 UTC            | 100.0 | 100.0 / 100.0 | 100.0 / 100.0
+dia               50 Europe/Madrid  | 100.0 | 100.0 / 100.0 | 100.0 / 100.0
+dia              100 UTC            | 100.0 | 100.0 / 100.0 | 100.0 / 100.0
+dia              100 Europe/Madrid  | 100.0 | 100.0 / 100.0 | 100.0 / 100.0
+noche             20 UTC            |  97.5 |  99.8 /  97.5 |  99.0 /  97.0
+noche             20 Europe/Madrid  |  98.8 | 100.0 /  98.8 |  99.2 /  98.0
+noche             50 UTC            | 100.0 | 100.0 / 100.0 | 100.0 / 100.0
+noche             50 Europe/Madrid  | 100.0 | 100.0 / 100.0 | 100.0 / 100.0
+noche            100 UTC            | 100.0 | 100.0 / 100.0 | 100.0 / 100.0
+noche            100 Europe/Madrid  | 100.0 | 100.0 / 100.0 | 100.0 / 100.0
+noche, 3 ratos    20 UTC            |  90.2 |  98.0 /  90.2 |  98.0 /  90.2
+noche, 3 ratos    20 Europe/Madrid  |  94.5 |  99.0 /  94.5 |  98.5 /  93.5
+noche, 3 ratos    50 UTC            |  93.2 | 100.0 /  93.2 | 100.0 /  93.2
+noche, 3 ratos    50 Europe/Madrid  |  98.2 |  99.8 /  98.2 | 100.0 /  98.2
+noche, 3 ratos   100 UTC            |  95.8 |  99.0 /  95.8 |  99.2 /  95.8
+noche, 3 ratos   100 Europe/Madrid  |  99.5 | 100.0 /  99.5 | 100.0 /  99.5
+```
+
+```python
+"""Los libros que concluyen con el huso bueno, sin y con el control b). Julio de 2023, regla del 80 %.
+
+    uv run python con_control_b.py <carpeta de velas>
+
+Mismas filas y mismo precio que simular.py. El control b), como `controlar` de scripts/huso_nas100.py:
+los dos husos, los dos modos, 1.000 libros inventados con las horas de ese libro, 99 de cada 100. No se
+prueba el huso al que le falte la vela en mas del 10 % de las filas, y entonces no se puede declarar.
+"""
+
+import sys
+from pathlib import Path
+
+import numpy as np
+from simular import ESCALA, FRANJAS, MADRID, SPREAD, TOL, Mes, candidatos, lecturas, sortear
+
+LIBROS, INVENTADOS, MINIMO = 400, 1000, 990
+
+
+def dentro(m, j, precio):
+    return (m.baja[j] >= 0) & (m.baja[j] - TOL <= precio) & (precio <= m.alta[j] + TOL)
+
+
+def aciertos(azar, m, suyo, otro):
+    n, peor = len(suyo), INVENTADOS
+    lo, hi, hay = m.baja[suyo], m.alta[suyo], m.baja[suyo] >= 0
+    for modo in ("dentro", "borde"):
+        if modo == "dentro":
+            p = lo + (azar.random((INVENTADOS, n)) * (hi - lo + 1)).astype(np.int64)
+        else:
+            p = np.where(azar.random((INVENTADOS, n)) < 0.5, hi + SPREAD, lo)
+        p = np.where(hay, p, 0)
+        a, b = dentro(m, suyo, p).sum(axis=1), dentro(m, otro, p).sum(axis=1)
+        peor = min(peor, int(((100 * a >= 80 * n) & (2 * b <= n)).sum()))
+    return peor
+
+
+def main() -> None:
+    m = Mes(Path(sys.argv[1]), "2023-07")
+    print("franja, filas, escrito en | pasa el control | concluye 100 %: sin / con | 93,5 %: sin / con")
+    for franja, (horas, ratos) in FRANJAS.items():
+        for n in (20, 50, 100):
+            for k, verdad in enumerate(("UTC", MADRID)):
+                azar = np.random.default_rng([20261223, n, k, len(franja)])
+                i = sortear(azar, candidatos(m, horas, verdad, 0), LIBROS, n, ratos)
+                u, a = lecturas(m, i, verdad, 0)
+                suyo, otro = (u, a) if verdad == "UTC" else (a, u)
+                assert (suyo == i).all()
+                pasa = np.zeros(LIBROS, dtype=bool)
+                for q in range(LIBROS):
+                    husos = [(suyo[q], otro[q]), (otro[q], suyo[q])]
+                    prueba = [10 * (m.baja[s] < 0).sum() <= n for s, _ in husos]
+                    pasa[q] = prueba[0] and all(
+                        aciertos(azar, m, s, o) >= MINIMO for (s, o), si in zip(husos, prueba) if si
+                    )
+                lo, hi = m.baja[i], m.alta[i]
+                bien = lo + (azar.random(i.shape) * (hi - lo + 1)).astype(np.int64)
+                bien += SPREAD * (azar.random(i.shape) < 0.5)
+                celdas = []
+                for tasa in (1.0, 0.935):
+                    lejos = TOL + 1 + (azar.random(i.shape) * 10 * ESCALA).astype(np.int64)
+                    mal = np.where(azar.random(i.shape) < 0.5, lo - lejos, hi + lejos)
+                    p = np.where(azar.random(i.shape) >= tasa, mal, bien)
+                    s, o = dentro(m, suyo, p).sum(axis=1), dentro(m, otro, p).sum(axis=1)
+                    si = (100 * s >= 80 * n) & (2 * o <= n)
+                    celdas.append(f"{100 * si.mean():5.1f} / {100 * (si & pasa).mean():5.1f}")
+                print(f"{franja:15s} {n:4d} {verdad:14s} | {100 * pasa.mean():5.1f} | " + " | ".join(celdas), flush=True)
+
+
+if __name__ == "__main__":
+    main()
+```

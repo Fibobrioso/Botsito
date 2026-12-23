@@ -281,11 +281,12 @@ def _precios(
     cab: Celdas = tuple(CAB),
     pestana: str | None = None,
     mes: str = MES,
+    huso: str = "UTC",
 ) -> int:
     repo, dataset = base
     escribir_libro(libro, [cab, *filas], pestana or v.PESTANA_OPERACIONES)
     if declarar:
-        _declarar(repo, libro, formato=FORMATO, huso="UTC")
+        _declarar(repo, libro, formato=FORMATO, huso=huso)
     argv = ["precios", "--libro", str(libro), "--mes", mes, "--precio-por-punto", por]
     codigo = v.main([*argv, "--dataset", dataset, "--raiz", str(repo), *mas])
     assert isinstance(codigo, int)
@@ -378,11 +379,46 @@ def test_p01_p21_los_recuentos(
     assert capsys.readouterr().out.splitlines() == [
         "FILAS llenadas: 26; sin llenar, fuera: 1; sin stop inicial, fuera de la regla del stop: 1;"
         " con la salida en otro mes, fuera de la regla de la salida: 1; sin instante de salida "
-        "legible, miradas como del mes: 4",
+        "que valga, miradas como del mes: 4",
         "PRECIOS: si",
-        "AVISO: 4 filas llenadas no traen cuando salieron, o no se lee: el comando de la premisa "
-        "para en la primera",
+        "AVISO: 4 filas llenadas no traen cuando salieron, no se lee o es antes de entrar: el "
+        "comando de la premisa para en la primera",
     ]
+
+
+@pytest.mark.parametrize("huso", ["UTC", "Europe/Madrid"])
+@pytest.mark.parametrize(
+    "fin",
+    [
+        "1970-01-01 00:00:00",  # la fecha vacia de otros programas
+        "0001-01-01 00:00:00",
+        "9999-12-31 23:59:59",
+        "2024-06-15 10:00:00",
+        "2024-07-15 10:29:59",  # un segundo antes de entrar
+    ],
+)
+def test_una_salida_que_no_dice_su_mes_se_mira(
+    v: ModuleType,
+    base: tuple[Path, str],
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    fin: str,
+    huso: str,
+) -> None:
+    """P23. Una salida fechada antes de su entrada no es de otro mes: su precio se mira igual."""
+    mala: Celdas = ["2024-07-15 10:30:00", "19000", "18980", "99999", fin]
+    assert _precios(v, base, tmp_path / "libro.xlsx", _veinte(mala), huso=huso) == 3
+    lineas = capsys.readouterr().out.splitlines()
+    assert "con la salida en otro mes, fuera de la regla de la salida: 0;" in lineas[0]
+    assert lineas[2] == "- falla salida: 1 filas" and lineas[3].startswith("AVISO: 1 filas")
+
+
+def test_salir_en_el_mismo_segundo_vale(
+    v: ModuleType, base: tuple[Path, str], tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    justa: Celdas = ["2024-07-15 10:30:00", "19000", "18980", "19060", "2024-07-15 10:30:00"]
+    assert _precios(v, base, tmp_path / "libro.xlsx", _veinte(justa)) == 0
+    assert "AVISO" not in capsys.readouterr().out
 
 
 def test_las_filas_del_sabado_tambien_se_miran(
