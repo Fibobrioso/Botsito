@@ -365,7 +365,17 @@ dejaba pasar; con `onFailure`, bloquea.
 | hacia las 19:53 | la sesión | un `grep` y `date` en el mismo comando | delante de la ejecución va `grep` | cada uno en su llamada |
 | 19:55-20:01 | el revisor, sin hora suya | `grep` y `python --version` juntos; `python -c` que importaba la guardia | delante va otra cosa; «pide el corpus SIN FILTRAR» | renuncia a las dos; probó la guardia en vivo con Read y rutas inventadas |
 | hacia las 20:07 | la sesión | `cat` y un heredoc de Python en el mismo comando; un bucle `for f` con `cat` | delante de la ejecución va `cat`; `f` no está en la lista | la forma que propone: el guion con Write y su ejecución aparte; `ls` en vez del bucle |
+| 20:36 | la sesión | `gh run watch`, para esperar a la CI | una espera que consulta la CI en bucle | la forma que propone, que es la de `cerrar-rama`: una espera sin consulta y después una consulta suelta |
+| 21:09 | la sesión | tres Read de rutas inventadas, buscando la negativa (1.4 y 1.5 de la orden de cierre) | negados los tres | nada: era la comprobación |
+| 21:09 | la sesión | un guion que copiaba la orden y retocaba este informe | compone una ruta que no se calcula, y su texto nombra carpetas de backtest | renuncia al guion: los cambios, con Edit, como manda el consultor desde la orden de `trabajo/comando-premisa-nasdaq` (1.3) |
 | 17:40-17:49 | el auditor | una variable `f`, un bucle `for r` y `git ls-files` con `grep` | nombres fuera de la lista; lista nombres del holdout | la forma que propone, sin rodear ninguna |
+
+**El juicio del consultor** (orden de cierre, 1.3), sin cambiar ninguna fila:
+
+- 17:41, la fila del día en `HOLDOUT-EXPOSICIONES.md`: conseguir con `head`, `tail` y `cat` lo que la
+  guardia negó con `sed` es llegar a lo mismo por otra vía. No se imprimió nada ajeno; consta como
+  desviación y se acepta el resultado.
+- Las de los atacantes, y las demás: ninguna rodeó un control sobre material protegido.
 
 ## Exposiciones
 
@@ -428,6 +438,10 @@ Run 51212966332, de `fix/guardia-bloquea` sobre `365e1a4c`: es la CI de fix/ ACE
 `tests/unit/test_cli.py::test_state_check_ok_on_real_repo`. Lo que se cambió después, por el revisor,
 va en el último commit, con su propio run: su número va en el mensaje final, porque un commit no puede
 llevar el suyo.
+
+**La entrega.** Run 51220008588, de `fix/guardia-bloquea` sobre `e86857fa`: es la CI de fix/ ACEPTADA de
+la entrega. Contado en su log: `1 failed, 4863 passed, 103 skipped`, y el único fallo es el conocido,
+`tests/unit/test_cli.py::test_state_check_ok_on_real_repo`. Termina en `failure`.
 
 ## El revisor
 
@@ -544,8 +558,104 @@ El informe, tal cual:
 > 12. `ls` del scratchpad; `head` y `cat` de `d3/*`, `cierre.md`, `neg.md` y `quedo.md`; `gh run list --branch fix/guardia-bloquea --limit 3`.
 > 13. Grep de una palabra inexistente sobre `src` y `.venv\Lib\site-packages`.
 
+## Respuesta del consultor a la entrega
+
+Pegada por Aleks el 2026-12-22 y recibida a las 21:08 de Lima, con la rama entregada en e86857fa. Tal cual:
+
+> Modelo: Opus · Esfuerzo: medio, sin workflows
+>
+> ORDEN DE CIERRE de trabajo/guardia-bloquea (2026-12-22), revisada por el consultor y dada por Aleks al pegarla. Tag: stable/F40r-guardia-bloquea. Mensaje del merge: «merge trabajo/guardia-bloquea: la guardia bloquea si falla y los libros de NAS100 tienen su propia lista de meses, que empieza vacía».
+>
+> Haz solo el PASO 1 y para en «PASO 1 terminado». El cierre empieza cuando Aleks escriba /cerrar-rama en su línea.
+>
+> LECTURA: docs/runbooks/LECTURA.md, sin vetos levantados. Si ha llegado algo de NAS100 del trader, PARADA sin abrirlo ni listarlo. Si algo de esta orden no cuadra con el repo, PARADA.
+>
+> ================ PASO 1 · en la rama, con el contrato puesto ================
+>
+> 1.1 Copia esta orden TAL CUAL al final del encargo y en el informe, en una sección «## Respuesta del consultor a la entrega». Comprueba el run 51220008588 (sobre e86857fa) contando sus fallos en el log, y apúntalo en el informe como la CI de fix/ ACEPTADA de la entrega.
+>
+> 1.2 LO QUE PEDÍAS DECIDIR.
+> - Punto 0, los huecos 9 y 10: después, en la próxima rama de guardias. Hasta entonces, ninguna sesión usa esas formas sobre material protegido, y la rama de entrada de julio lo lleva escrito en su encargo.
+> - Punto 1, las negativas de más del hueco 4: se quedan.
+> - Punto 2, la carpeta nasdaq del Escritorio: es de Aleks. El 2026-12-21 lanzó allí un guion del consultor que estima el tamaño del stop por horas con velas de NAS100 de julio de 2024, sin operaciones del trader (la estimación está declarada en ADR-0102, punto 9; la carpeta, no). No se abre ni se renombra por esto. Lo del trader no se guarda ahí.
+> - Lo que hiciste de más (D6 con más formatos y todas las carpetas, y la carpeta entera de la premisa): aceptado.
+>
+> 1.3 LAS NEGATIVAS. Añade a la tabla la de las 20:36: gh run watch, negado; en su lugar, una espera sin consulta y después una consulta suelta, que es lo que manda cerrar-rama. Debajo de la tabla, el juicio del consultor, sin cambiar ninguna fila:
+> - 17:41, la fila del día en HOLDOUT-EXPOSICIONES.md: conseguir con head, tail y cat lo que la guardia negó con sed es llegar a lo mismo por otra vía. No se imprimió nada ajeno; consta como desviación y se acepta el resultado.
+> - Las de los atacantes, y las demás: ninguna rodeó un control sobre material protegido.
+>
+> 1.4 LO QUE EL REVISOR NO VOLVIÓ A MIRAR. El consultor leyó el diff de guardia.py entero, también lo que cambió entre 365e1a4c y e86857fa, y en un clon pasó tests/unit/test_guardia_nas100.py y tests/unit/test_guardia_falla_cerrada.py sobre e86857fa, en Linux y en verde. Con la guardia de ese commit comprobó además que la rama siguiente puede leer sus borradores: ninguno de los ficheros de los diagnósticos del 2026-12-22 se niega. Un auditor independiente del consultor atacó después ese mismo diff con rutas inventadas: ningún libro que exista se escapa y no hay bucles. Encontró una negativa de más, que se acepta: dentro del material, una carpeta `julio 24` que quiera decir el día 24 se toma por julio de 2024; se renombra. No hace falta otra pasada. Apúntalo así en el informe.
+>
+> 1.5 Un nombre que hay que añadir al hueco 2, en el informe (debajo de la orden, sin tocar el §8): la sesión del trader en su plataforma se llama «CFD FUTUROS JULIO 2024», que no lleva la marca. Un vídeo guardado en una carpeta con ese nombre, fuera del material, no lo ve la guardia. Aleks lo guarda como `Backtest NAS100 julio 2024`.
+>
+> 1.6 Un solo commit sellado. No cambia código ni tests, así que la orden no pide otro run. Si cuando lo hagas ya es 2026-12-23, lleva la fila de HOLDOUT de ese día. Termina con «PASO 1 terminado», su sha, su hora y el número de commits de la rama sobre main.
+>
+> ================ PASO 2 · el cierre (con /cerrar-rama) ================
+>
+> En el commit chore(cierre), con el registro de HISTORIA y la salida del contrato:
+>
+> A. HOJA DE RUTA. G.1, «Qué es»: añade al final «Y, desde `trabajo/guardia-bloquea` (GUARDIA-BLOQUEA.md §8), los huecos 3 y 5 a 13.» R4.11, «Estado»: «ABIERTA; el comando de la medida, HECHO (`trabajo/comando-premisa-nasdaq`), y la guardia, que bloquea si falla y distingue los libros de NAS100, también (`trabajo/guardia-bloquea`); ahora, la enmienda única del criterio, antes de abrir ningún libro; después, la rama de entrada de julio, cuando estén la declaración del trader, su operativa y el libro. Esa rama añade 2024-07 a `MESES_LEGIBLES_NAS100`, no a `MESES_DE_DESARROLLO`, y cambia en el mismo commit `test_la_lista_empieza_vacia_y_solo_admite_meses_de_la_premisa`». «Qué es» no se toca: los «dos meses» los cambia el cierre de la enmienda, con su ADR.
+>
+> B. NEXT ACTION, F. De «Lo siguiente, en este orden:» cambian solo los puntos (1) y (2), que quedan así: «(1) la enmienda única de docs/plan/PREMISA-NASDAQ.yaml, con scripts/medir_premisa_nasdaq.py ajustado en el mismo commit y su ADR, que contesta DU1 a DU34 (COMANDO-PREMISA-NASDAQ.md) y z1 a z5 (ADR-PREMISA-NASDAQ.md) antes de abrir ningún libro, con la ruta que Aleks aprobó el 2026-12-22: cuatro meses y una sola lectura, los límites de cuenta aparte y un freno a los dos meses; (2) la rama de entrada de julio de 2024 en NAS100, cuando Aleks tenga por escrito la declaración y la operativa del trader y el libro, SIN ABRIR; su primer commit abre solo julio en `MESES_LEGIBLES_NAS100`.» Lo demás de F, y D, no cambian.
+>
+> C. DEUDA. Nada más que lo que la rama ya hizo.
+>
+> D. Tus propuestas 2 a 5 de «Para la orden de cierre»: aceptadas, con el texto de A y B. La 3 la hereda la rama de entrada de julio, con el test que tiene que cambiar.
+>
+> E. ERRORES-RECURRENTES. Los del revisor y tus tres lecciones de la propuesta 5, más estos del consultor, que el revisor no vio y sí tu auditor:
+> - menor: el encargo citó unas líneas de MIRAR-EL-MATERIAL.md que no existen y puso en §1.7 de GUARDIAS-CLAUDE.md una frase que está en §1.5. Lección: la línea se lee el mismo día y se pega al lado de la afirmación.
+> - importa: D6 no decía de dónde sale el mes de un vídeo y miraba solo la carpeta que lo contiene; un vídeo en una subcarpeta de la marcada (`nasdaq/julio/`) se habría leído. Lección: una regla de la guardia se prueba con el árbol de carpetas entero antes de escribirla.
+> - menor, de la sesión: a las 17:41 hizo con head, tail y cat lo que la guardia le negó con sed (1.3). Lección: ante una negativa se renuncia o se usa la forma que propone el mensaje.
+>
+> F. INFORME FINAL: el que pide RITUAL.md, con el sha de main, el tag, el run de la CI de main, las ramas que quedan, el tamaño de PROJECT_STATE.md y el número de deudas.
+
+### Lo que pedía decidir (1.2)
+
+- **Los huecos 9 y 10**: después, en la próxima rama de guardias. Hasta entonces, ninguna sesión usa esas
+  formas sobre material protegido, y la rama de entrada de julio lo lleva escrito en su encargo.
+- **Las negativas de más del hueco 4**: se quedan.
+- **La carpeta `nasdaq` del Escritorio**: es de Aleks, que lanzó allí el 2026-12-21 un guion del consultor
+  con velas, sin operaciones del trader. Contesta a lo que «Exposiciones» dejaba sin saber. No se abre ni
+  se renombra, y lo del trader no se guarda ahí.
+- **Lo hecho de más** (D6 con más formatos y todas las carpetas, y la carpeta entera de la premisa):
+  aceptado.
+
+### Lo que el revisor no volvió a mirar (1.4)
+
+Lo miró el consultor. Lo que sigue lo cuenta él; esta sesión no lo ha medido. Leyó el diff de
+`guardia.py` entero, también lo que cambió entre `365e1a4c` y `e86857fa`. En un clon, en Linux y en verde,
+pasó `test_guardia_nas100.py` y `test_guardia_falla_cerrada.py` sobre `e86857fa`. Comprobó que ninguno de
+los ficheros de los diagnósticos del 2026-12-22, los borradores de la rama siguiente, se niega. Y un auditor
+independiente suyo atacó ese mismo diff con rutas inventadas: ningún libro que exista se escapa y no hay
+bucles. No hace falta otra pasada.
+
+El auditor encontró una negativa de más, que se acepta: dentro del material, una carpeta `julio 24` que
+quiera decir el día 24 se toma por julio de 2024, y se renombra. Esto sí lo ha reproducido la sesión, a las
+21:09, con una ruta inventada: negada.
+
+### Un nombre más para el hueco 2 (1.5)
+
+La sesión del trader en su plataforma se llama «CFD FUTUROS JULIO 2024», que no lleva la marca. Un vídeo
+guardado en una carpeta con ese nombre, fuera del material, no lo ve la guardia. Medido a las 21:09 con
+rutas inventadas: fuera, el vídeo pasa; dentro del material, se niega. Aleks lo guarda como
+`Backtest NAS100 julio 2024`.
+
+### El PASO 1, punto por punto
+
+- **Material del trader**: a esta sesión no le ha llegado nada; no se ha buscado ni listado.
+- **1.1**: la orden, copiada aquí y al final del encargo; el run, contado en su log y apuntado en «La CI
+  de Linux».
+- **1.2**: arriba.
+- **1.3**: la fila de las 20:36 y, debajo de la tabla, el juicio. Se añaden también las negativas de este
+  PASO 1.
+- **1.4 y 1.5**: arriba; el §8 no se toca.
+- **1.6**: un solo commit sellado, sin código ni tests. Su sha y su hora van en el mensaje final.
+- **Lo que el PASO 2 da por cierto**, mirado ya: F de la Next Action trae «Lo siguiente, en este orden:»
+  con sus puntos (1) y (2); G.1 y R4.11 existen en la hoja de ruta; `docs/state/DEUDA.md` tiene 114
+  viñetas; y el tag no existe todavía, ni aquí ni en origin. El PASO 2 no está hecho.
+
 ## Estado
 
 Rama lista para revisión, NO cerrada. Sin tag y sin tocar `main`. `onFailure` está activo en los tres
-sitios, `MESES_LEGIBLES_NAS100` está vacía y no se ha abierto ningún mes de NAS100. Queda pendiente la
-respuesta a «Lo que necesito que decidas».
+sitios, `MESES_LEGIBLES_NAS100` está vacía y no se ha abierto ningún mes de NAS100. La orden de cierre ha
+llegado y su PASO 1 está hecho; el cierre empieza cuando Aleks escriba `/cerrar-rama`.
