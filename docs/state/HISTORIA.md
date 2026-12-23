@@ -29034,3 +29034,88 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 112 (2026-12-22).
+
+# Next Action HECHA · F · sale de PROJECT_STATE.md en trabajo/enmienda-premisa-nasdaq (2026-12-23)
+
+Solo el punto (1) de «Lo siguiente, en este orden:». **F sigue viva**: su sitio lo ocupa el huso con que se
+lee el libro, el punto (2) no cambia, y detrás se añade lo que va aparte (orden de cierre, B). Texto literal
+del punto que sale:
+
+(1) la enmienda única de docs/plan/PREMISA-NASDAQ.yaml, con scripts/medir_premisa_nasdaq.py ajustado en el mismo commit y su ADR, que contesta DU1 a DU34 (COMANDO-PREMISA-NASDAQ.md) y z1 a z5 (ADR-PREMISA-NASDAQ.md) antes de abrir ningún libro, con la ruta que Aleks aprobó el 2026-12-22: cuatro meses y una sola lectura, los límites de cuenta aparte y un freno a los dos meses;
+
+# Technical Debt REESCRITA · excepción declarada en trabajo/enmienda-premisa-nasdaq (2026-12-23)
+
+Una línea de `docs/state/DEUDA.md`, la 121, se queda en su sitio, ampliada, como EXCEPCIÓN declarada a «lo que
+se queda no se resume ni se reescribe» (`docs/state/README.md`). La amplió la rama en `2f789e72`, al anotar lo
+que D10 de su encargo mandaba dejar para después, sin declararlo entonces con este encabezado; la orden de
+cierre del 2026-12-23, C, cuenta con «lo que la rama ya hizo», sin nombrar la línea. No se le quitó nada: se le
+añadió qué pasa sin esos costes y que falta programar la comisión. Su texto viejo, literal:
+
+- El exportador y el lector de F17 no admiten meses fuera de construccion, así que hoy no hay vía para leer el historial de US100.cash de 2024 (docs/plan/PREMISA-NASDAQ.yaml, costes_reales). Dueño: la rama que lea ese historial.
+
+# Registro de cierre · `trabajo/enmienda-premisa-nasdaq` (2026-12-23)
+
+- **El tag.** `stable/F40s-enmienda-premisa-nasdaq`, comprobado inexistente en local y en origin antes de este
+  commit. El merge es `git rev-parse "stable/F40s-enmienda-premisa-nasdaq^{commit}"`, y su sha queda en
+  `Last Stable Commit`.
+- **La orden.** Orden de cierre de Aleks del 2026-12-23, revisada por el consultor, sobre `a0e24c66` en
+  `fix/enmienda-premisa-nasdaq`. Recibida a las 09:48 de Lima y copiada tal cual al final del encargo y en el
+  informe en el PASO 1 (`9813898b`). Aleks escribió después `/cerrar-rama`, que cargó la skill como comando;
+  el PASO 2 empezó a las 10:52:03 (`date`). La rama no cambia RITUAL.md ni la skill.
+  - La rama tenía 4 commits sobre `main` (`5e2fad26`) al terminar el PASO 1; con este, 5.
+  - Este commit cae el mismo día que la segunda fila de HOLDOUT de la rama, así que no hace falta otra.
+- **Lo hecho** (R4.11 de la hoja de ruta; ENMIENDA-PREMISA-NASDAQ.md):
+  - **ADR-0103** y la tercera enmienda de `docs/plan/PREMISA-NASDAQ.yaml`, con sha256
+    `f2eb169c89cfe331d02702afcce7c31a756d627ecba718be33bd7b1d9b270bc3`: cuatro meses y una sola lectura, un
+    freno a los dos meses que solo dice «para» o «sigue», y los límites de cuenta aparte.
+  - **El comando**, con dos modos, su oráculo y sus tests, en el mismo commit que el yaml. 25.460 casos
+    inventados contra el oráculo, sin ninguna diferencia de resultado ni de cifra.
+  - `docs/plan/PREMISA-NASDAQ-FRASES.md`, nuevo, con las frases F1 a F16 de Aleks.
+  - **Tests:** `tests/unit/test_medir_premisa_nasdaq_matriz.py`, nuevo; de 2609 funciones a 2669. El
+    `make check` del PASO 1 dio 5461 passed y 6 xfailed.
+  - No se abrió, listó ni buscó nada del trader, y el comando solo se corrió con datos inventados.
+- **CI** (de Linux, por `fix/enmienda-premisa-nasdaq`). Dos runs; en los dos el único fallo es el aceptado
+  (`test_state_check_ok_on_real_repo`, por el nombre `fix/`): la CI de fix/ ACEPTADA.
+  - run 51274921804 sobre `2f789e72`: «1 failed, 5363 passed, 103 skipped»;
+  - run 51354604856 sobre `a0e24c66`, la entrega: «1 failed, 5363 passed, 103 skipped».
+
+  Ninguno cancelado ni relanzado. El PASO 1 no va a `fix/`, porque no toca código ni tests (orden, 1.6), y
+  este `chore(cierre)`, tampoco.
+- **Revisor.** Tres informes, por alcances: el yaml, la matriz y el comando (0 bloquea, 4 importa y 3 menor);
+  los textos y los arreglos del primero (0, 5 y 7); y los arreglos del segundo (0, 1 y 2).
+- **Las decisiones de la orden.**
+  1. Los siete huecos del yaml, H1 a H7, aceptados con la frase que puso la sesión.
+  2. El ADR del riesgo va antes que el que planea el paso al Nasdaq (ADR-0103, punto 3).
+  3. Tras un «gana, PROVISIONAL», los costes valen durante un mes para volver a sacar la lectura; después, solo
+     si lo dice el ADR que pide `sin_ningun_mes_cubierto` (F13). Y F14 admite programar la comisión entonces.
+  4. El ADR que nombre meses nuevos tras un «insuficiente» enmienda también el yaml.
+  5. Un dato mal declarado que se descubre tras el freno: se queda lo estricto, y la rama de entrada de cada
+     mes hace F8 antes de lanzar nada. Las notas de F9 y F12 valen. Las velas de 2023 se quedan en «Impacto».
+  6. Las cuatro desviaciones, aceptadas, y una quinta: la edición negada con `sed` a las 23:19, hecha dentro de
+     un guion. Ninguna negativa rodeó un control sobre material protegido.
+  7. CLAUDE.md y ADR-PREMISA-NASDAQ.md, puestos al día en el PASO 1.
+  8. La hoja: R4.11 sigue ABIERTA, con la enmienda HECHA. La Next Action: cambia el punto (1) de F, sigue el
+     (2), y se añade lo que va aparte.
+  9. La deuda: dos líneas nuevas en este commit, de 117 viñetas a 119 (en `main`, 114).
+- **Lo que hereda la rama de entrada de cada mes de NAS100** (orden, D) está en `docs/state/DEUDA.md`: lo que
+  el comando no ve (X4, X7 y X9, sobre todo); el programa que compara el vídeo con el libro, suyo o de la rama
+  del vídeo; y las cinco filas de menor D de cada mes, en el vídeo.
+- **Lo que no se miró.** «Marcador» y «Fechas fijas» de la hoja de ruta, vetadas por LECTURA.md; y los cuerpos
+  de ADR-0092 y ADR-0099.
+- **Negativas de la guardia en el cierre.** Dos hasta este commit, y ninguna se rodeó. A las 10:52 (`date`,
+  justo después: 10:52:40), un `grep` sobre la hoja de ruta cuyo patrón nombraba meses de NAS100, tomado por un
+  material no legible: se renunció. A las 10:53 (10:53:52), el guion que escribía los cambios de este commit,
+  porque llevaba dentro el texto viejo de R4.11, que nombra esos meses: no se reescribió, y los cambios se
+  hicieron con Edit, que es la herramienta que da la skill `cerrar-rama` para estos ficheros. Las de antes
+  están en el informe.
+- **PROJECT_STATE.md.** 10.961 bytes con la Next Action nueva, por debajo de 25.000. Nada a Completed Features
+  ni a Change Log.
+- **Commits de la rama** (5):
+  - `9e2735f2` la apertura, con el Archivo 113 y la fila del día;
+  - `2f789e72` la enmienda entera: el yaml, ADR-0103, el comando, el oráculo, los tests y los textos;
+  - `a0e24c66` lo que encontró el revisor, y el informe completo: la entrega;
+  - `9813898b` el PASO 1 de la orden de cierre;
+  - y este, `chore(cierre)`. Sale el contrato, y entran este registro, la fila de ERRORES-RECURRENTES, la
+    Next Action, la hoja de ruta y la deuda.
+- **Las filas de HOLDOUT-EXPOSICIONES de la rama.** Dos, del 2026-12-22 y del 2026-12-23 (vistas con
+  `git diff -U0 main`); la segunda cubre también los `make check` del PASO 1 y de este commit.
