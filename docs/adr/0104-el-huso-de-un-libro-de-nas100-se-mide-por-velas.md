@@ -9,7 +9,8 @@ phase: post-F14 (rama `trabajo/huso-libro-nas100`, R4 de la hoja de ruta; antes 
 > Decisión de Aleks del 2026-12-23, propuesta por el consultor (encargo de `trabajo/huso-libro-nas100`,
 > D1). Aplica ADR-0039 §5 a los libros del backtest en NAS100 (ADR-0102, punto 5), con otra cifra en el
 > umbral que decide. El §5 sigue igual para el EURUSD. Parte del borrador del diagnóstico del 2026-12-22;
-> lo marcado PROVISIONAL lo cerró la sesión y lo contesta el consultor en la revisión.
+> la forma de inventar el libro del control b) y la última fila de la tabla del punto 7 las cerró la
+> sesión, y el consultor las aceptó el 2026-12-23.
 
 ## Decision
 
@@ -40,7 +41,7 @@ phase: post-F14 (rama `trabajo/huso-libro-nas100`, R4 de la hoja de ruta; antes 
       mes, con el libro escrito en cada uno de los dos husos. La regla tiene que acertar en 99 de cada 100
       libros inventados. Un huso en el que a más de una fila de cada diez le falta la vela no se prueba:
       ese no se puede declarar.
-      PROVISIONAL (el encargo no lo dice): la entrada se inventa de dos maneras, repartida por la vela y en
+      La entrada se inventa de dos maneras, repartida por la vela y en
       su borde con el spread sumado en la mitad de las filas, y vale la que acierta menos; una fila sin
       vela cuenta como fuera, igual que en la medida; y tienen que pasar los dos husos que se prueben.
    El primer libro de NAS100 declarado sirve además de control a los siguientes.
@@ -53,7 +54,7 @@ phase: post-F14 (rama `trabajo/huso-libro-nas100`, R4 de la hoja de ruta; antes 
    | pocas filas | menos de 20 | otra exportación no lo arregla: lo decide Aleks por escrito (`lectura.caso_no_previsto`), antes de que nadie lea una cifra de R |
    | los dos altos, o falla el control del mes | en esas horas el precio se mueve poco y la prueba no distingue | igual que la anterior |
    | ninguno llega, y el diagnóstico llega al 80 % con un minuto de más o de menos | la plataforma apunta la hora movida | igual que la anterior: otra exportación traería la misma hora |
-   | al huso que saldría le falta la vela en más de una fila de cada diez (PROVISIONAL: esta fila la añade la sesión) | faltan velas, o el libro trae filas de horas sin mercado | primero se miran las velas, que son nuestras. Si están bien, lo decide Aleks igual que en la segunda |
+   | al huso que saldría le falta la vela en más de una fila de cada diez | faltan velas, o el libro trae filas de horas sin mercado | primero se miran las velas, que son nuestras. Si están bien, lo decide Aleks igual que en la segunda |
 
 8. **El diagnóstico se imprime siempre, también cuando se declara**: las tasas con un minuto de error y
    los desfases fijos que llegan al 80 %. No declara nada: si apunta a otro huso, declararlo pide otro
@@ -167,6 +168,7 @@ del spread, y las velas podían tumbarla y no la tumbaron. El control en el prop
   `scripts/huso_por_velas.py` pasa a `src/botsito/corpus/huso.py`, sin cambiar lo que ese guion da. No
   cambian `criterio_huso.yaml` ni `docs/plan/PREMISA-NASDAQ.yaml`.
 - Una NOTA en ADR-0039 §5: «para los libros de NAS100, las cifras y los controles son los de ADR-0104».
+- Un recuadro en ADR-0100 §2, con el orden de la rama de entrada en NAS100.
 - La medida va antes de la declaración del libro en `libros.yaml` y antes de comprobar los precios
   (`docs/plan/PREMISA-NASDAQ-FRASES.md`, F8).
 - Lo que queda abierto: si FX Replay redondea o mueve los precios de Dukascopy más de medio punto, el

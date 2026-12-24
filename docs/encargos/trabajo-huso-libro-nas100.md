@@ -69,3 +69,60 @@ Dado por Aleks (consultor) el 2026-12-23, recibido a las 12:23 de Lima (`date`).
 > EL INFORME empieza por una página: qué queda decidido, los huecos PROVISIONALES con su alternativa, las desviaciones y qué tiene que decidir quién. Las negativas de la guardia, con su hora; ninguna se rodea.
 >
 > FRASE FINAL: «Rama lista para revisión, NO cerrada.», con el sha y el run de la CI. Si la rama se quedó en una PARADA, dilo en su lugar.
+
+## Respuesta del consultor a la entrega
+
+Pegada por Aleks el 2026-12-23 y recibida a las 18:28 de Lima, con la rama entregada en 4ec06071. Tal cual:
+
+> Modelo: Opus · Esfuerzo: medio, sin workflows
+>
+> ORDEN DE CIERRE de trabajo/huso-libro-nas100 (2026-12-23), revisada por el consultor y dada por Aleks al pegarla. Tag: stable/F40t-huso-libro-nas100. Mensaje del merge: «merge trabajo/huso-libro-nas100: el huso de un libro de NAS100 se mide por velas y decide el 80 % (ADR-0104), con sus programas probados con datos inventados».
+>
+> Haz solo el PASO 1 y para en «PASO 1 terminado». El cierre empieza cuando Aleks escriba /cerrar-rama en su línea.
+>
+> LECTURA: docs/runbooks/LECTURA.md, sin vetos levantados. Si ha llegado algo de NAS100 del trader, PARADA sin abrirlo ni listarlo. Si algo de esta orden no cuadra con el repo, PARADA. No uses ninguna herramienta mcp__. Puede haber otra sesión con un diagnóstico sin rama en esta misma carpeta: no commitea ni lanza make check mientras corre el tuyo; si ves en el árbol algo que no es tuyo, PARADA.
+>
+> NO CAMBIA NADA QUE SE EJECUTE: ni guiones, ni src/, ni tests, ni knowledge/corpus/criterio_huso_nas100.yaml. docs/plan/PREMISA-NASDAQ.yaml sigue con sha256 f2eb169c89cfe331d02702afcce7c31a756d627ecba718be33bd7b1d9b270bc3.
+>
+> ================ PASO 1 · en la rama, con el contrato puesto ================
+>
+> 1.1 Copia esta orden TAL CUAL al final del encargo y en el informe, en una sección «## Respuesta del consultor a la entrega», justo antes de «## Estado». Comprueba que el run 51446996280 es de 4ec06071 y ha terminado, cuenta sus fallos en el log y apúntalo en el informe como la CI de fix/ ACEPTADA de la entrega. Si trae otro fallo que test_state_check_ok_on_real_repo, PARADA.
+>
+> 1.2 LOS HUECOS, G1 a G19: aceptados los diecinueve, como quedaron. Dejan de ser PROVISIONALES. G1 se queda en lo estricto: si tumba un libro bueno de noche, lo decide Aleks, y eso es mejor que declarar un huso que la prueba no distingue. G14 se queda como límite dicho, sin frase nueva. En ADR-0104 se quita la palabra PROVISIONAL de sus dos sitios (el control b del punto 6 y la última fila de la tabla del punto 7), con el paréntesis que la acompaña, y en la cabecera «lo marcado PROVISIONAL lo cerró la sesión y lo contesta el consultor en la revisión» pasa a «la forma de inventar el libro del control b) y la última fila de la tabla del punto 7 las cerró la sesión, y el consultor las aceptó el 2026-12-23». La matriz y la primera página del informe no se tocan: lo dice esta sección.
+>
+> 1.3 EL ORDEN DEL RECORRIDO: se queda el de §9, con la guardia en el cuarto paso. Como ADR-0100 §2 la pone lo primero y un encargo no cambia un ADR, va un recuadro nuevo en ADR-0100, debajo del último de «Cómo entra» y antes de «### 3.»:
+> > **RECUADRO de ADR-0104 (2026-12-23, `trabajo/huso-libro-nas100`; el cuerpo y los recuadros anteriores no se tocan).** Decisión de Aleks, propuesta por el consultor. En NAS100, la rama de entrada de cada mes abre su mes en la guardia justo antes de que Aleks copie el libro, y no lo primero: antes se bajan y se comprueban las velas, que no tocan ningún libro, y así el mes sigue cerrado hasta que hace falta. El recorrido es el de `docs/validation/HUSO-LIBRO-NAS100.md`, §9. Lo demás de «Cómo entra» no cambia.
+> En ADR-0104, «Impacto», una línea: «Un recuadro en ADR-0100 §2, con el orden de la rama de entrada en NAS100.»
+> El contrato se amplía en este mismo commit con docs/adr/0100-*, solo para ese recuadro. En docs/adr/README.md, la fila de ADR-0100 gana, antes del paréntesis final, «; recuadro en §2, por ADR-0104: en NAS100, la guardia se abre justo antes de copiar el libro»; el comentario de esa ruta en el contrato pasa a «las filas del 0104 y del 0100».
+> Dos avisos para quien haga el paso 2 de §9, que quedan dichos aquí: el manifiesto se commitea con `Fuente: ADR-0005`, y antes de bajar velas nuevas se mira el heredado 9 de PROJECT_STATE.md (`kit build`).
+>
+> 1.4 precio_por_punto: sí, se lanza con 1, apuntado antes del paso 6, y no se prueban valores hasta que uno salga. Si sale `ninguno_llega`, se mira si está mal, como manda ADR-0104, punto 7: solo se cambia si la unidad del precio se comprueba por otra vía, y se dice en el informe. No se pide la comprobación de b3: con 1 y la escala del paso 1, sin retocar una para que case la otra, no hace falta.
+>
+> 1.5 LOS DECIMALES. Si el comando de la premisa para solo por cómo guarda el fichero los decimales, manda `si_el_comando_para.primero`: lo que está mal es nuestra lectura, se corrige a la vista y no gasta la otra exportación. Pero la regla para leer un número así no se inventa con el libro delante: se escribe y se prueba con números inventados en la rama corta que va antes de la de julio (B, abajo). En esta no se toca nada.
+>
+> 1.6 DESVIACIONES: aceptadas las siete. NEGATIVAS: ninguna rodeó un control sobre material protegido.
+>
+> 1.7 DOS COSAS DE FUERA, para que consten en esta sección y nada más: la línea de DEUDA de los costes de US100.cash, que amplió trabajo/enmienda-premisa-nasdaq y su cierre pidió dar por buena, vale como está. Y en un diagnóstico sin rama de hoy, un agente vio los títulos de las dos secciones vetadas de HOJA-DE-RUTA.md, sin su texto: no lleva fila, porque LECTURA.md ya nombra esos títulos.
+>
+> 1.8 Un solo commit sellado. No cambia nada que se ejecute, así que la orden no pide otro run. Si ya no es 2026-12-23, el commit lleva también la fila de HOLDOUT del día (RITUAL.md). Termina con «PASO 1 terminado», su sha, su hora y el número de commits de la rama sobre main.
+>
+> ================ PASO 2 · el cierre (con /cerrar-rama) ================
+>
+> En el commit chore(cierre), con el registro de HISTORIA y la salida del contrato:
+>
+> A. HOJA DE RUTA, R4.11.
+> - «Refs»: añade ID:ADR-0104.
+> - «Estado»: a los HECHOS se añade «el huso con que se lee el libro y las comprobaciones con velas (`trabajo/huso-libro-nas100`)». Y «Ahora, el huso con que se lee el libro, con su ADR: sin él no se abre ninguno. Después, la rama de entrada de julio» pasa a «Ahora, una rama corta con lo que tiene que estar cerrado antes de abrir julio. Después, la rama de entrada de julio». «cuando estén la declaración del trader, su operativa y el libro» pasa a «cuando estén el libro, el vídeo y el escrito de la entrega». Lo demás no cambia.
+>
+> B. NEXT ACTION, F. Los puntos (1) y (2) quedan así: «(1) una rama corta antes de abrir julio: cerrar a las sesiones el Google Drive, el Gmail y los demás conectores, que la guardia no mira; las frases que firme Aleks antes de abrir el libro, entre ellas la parte de F5 del salto de una hora; y cómo se lee un número que el fichero guarda con ruido en los decimales, probado con números inventados; (2) la rama de entrada de julio de 2024 en NAS100, con el recorrido de HUSO-LIBRO-NAS100.md, §9, cuando Aleks tenga el libro y el vídeo, SIN ABRIR, y el escrito de la entrega; lo que se apunta del vídeo se cierra con su sha256 antes de abrir el libro (PREMISA-NASDAQ-FRASES.md, F11 y F15). La declaración de los cuatro meses y la operativa las tiene por escrito desde el 2026-12-23, salvo si el trader cierra por partes.» «Su primer commit abre solo julio…» sale, por 1.3. Lo demás de F no cambia. El huso pasa a HISTORIA con el texto literal del punto (1) que sale, bajo «# Next Action HECHA · F · …», diciendo que F sigue viva.
+>
+> C. DEUDA, dos líneas nuevas: (1) la guardia no mira las herramientas de los conectores (mcp__), y en las sesiones aparecen las que leen el Google Drive y el Gmail de Aleks: un libro que llegara por ahí se podría abrir sin que nada lo parase; no consta que haya pasado (HUSO-LIBRO-NAS100.md, «Respuesta del consultor a la entrega»). Dueño: la rama corta de antes de julio. (2) el comentario de scripts/contrato_rama.py sobre su sys.path.insert dice «lo mismo que huso_por_velas.py», que ya no lo tiene (HUSO-LIBRO-NAS100.md, §11). Dueño: la próxima rama que toque ese guion.
+>
+> D. El registro de HISTORIA dice que lo que hereda la rama de entrada está en HUSO-LIBRO-NAS100.md, §9 («Antes del paso 5 tienen que estar»), y en DEUDA.
+>
+> E. ERRORES-RECURRENTES. Los del revisor y el tuyo de §11, más estos, que son errores del consultor y los vio tu auditor:
+> - importa: el encargo puso el recorrido de la rama de entrada en un orden distinto del de ADR-0100 §2 sin decirlo. Lección: el orden de pasos de un encargo también se contrasta con el ADR de la pieza.
+> - menor: el encargo no dijo nada de la pestaña del libro, que ya había parado el lector dos veces en enero de 2024. Lección: antes de encargar un programa que lee algo, leer el informe de la última vez que se leyó.
+> - menor: el recorrido del encargo se saltaba pasos que otros papeles piden antes de abrir el libro (las dos fechas que lee Aleks, `vistos.yaml`, F11, F12 y F15). Lección: un recorrido se contrasta con todo lo que dice «antes de abrir el libro».
+>
+> F. INFORME FINAL: el que pide RITUAL.md, con el sha de main, el tag, el run de la CI de main, las ramas que quedan, el tamaño de PROJECT_STATE.md y el número de deudas.
