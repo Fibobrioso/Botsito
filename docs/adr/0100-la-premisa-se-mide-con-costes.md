@@ -146,6 +146,8 @@ C (ADR-0099 §7); ese ADR lo decide Aleks.
 
 > **RECUADRO de ADR-0103 (2026-12-23, `trabajo/enmienda-premisa-nasdaq`; el cuerpo y los recuadros anteriores no se tocan).** En NAS100, los meses que se piden y se leen los fija ADR-0103, puntos 1, 2 y 4.
 
+> **RECUADRO de ADR-0104 (2026-12-23, `trabajo/huso-libro-nas100`; el cuerpo y los recuadros anteriores no se tocan).** Decisión de Aleks, propuesta por el consultor. En NAS100, la rama de entrada de cada mes abre su mes en la guardia justo antes de que Aleks copie el libro, y no lo primero: antes se bajan y se comprueban las velas, que no tocan ningún libro, y así el mes sigue cerrado hasta que hace falta. El recorrido es el de `docs/validation/HUSO-LIBRO-NAS100.md`, §9. Lo demás de «Cómo entra» no cambia.
+
 ### 3. El backtest del trader: las dos medidas
 
 Por operación, con la entrada, el stop inicial y el precio de salida del libro:

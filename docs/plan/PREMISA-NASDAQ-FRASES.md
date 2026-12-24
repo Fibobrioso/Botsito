@@ -123,6 +123,12 @@ respuesta del trader: la firma Aleks en la rama de julio, antes de abrir el libr
 > se sigue `si_el_comando_para`, como si hubiera parado. Antes que eso se mide el huso del libro, como
 > diga su ADR (previsto, el 0104). Sin él no se abre ningún libro.
 
+NOTA del 2026-12-23 (`trabajo/huso-libro-nas100`; no cambia la frase): el ADR del huso ya existe: es
+ADR-0104. La línea del principio que dice que no existe todavía queda vieja. La comprobación
+la hace `scripts/velas_nas100.py precios`, que dice sí o no y, si es no, dice también qué regla falla
+(entrada, salida o stop) y en cuántas filas; eso lo aprobó Aleks en el encargo de esa rama. Las filas
+sin llenar no entran.
+
 **F9. El formato, y los meses que caen.**
 
 > Si el fichero es el original de la plataforma y el lector no lo admite, por textos compartidos o por ser

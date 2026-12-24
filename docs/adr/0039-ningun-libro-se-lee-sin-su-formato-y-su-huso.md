@@ -78,6 +78,9 @@ phase: post-F14 (rama `trabajo/mayo-dev-ingerido`)
    - con **CONTROL** sobre un libro cuyo huso ya se conoce, con el mismo método y el mismo umbral.
      Si el control no sale, el método no sirve.
 
+   > **NOTA del 2026-12-23 (ADR-0104, no reescribe el cuerpo).** Para los libros de NAS100, las
+   > cifras y los controles son los de ADR-0104.
+
 ## Problema que resuelve
 
 El lector de F14a fijaba el formato (`AAAA/MM/DD HH:MM:SS`) y el huso (UTC) medidos sobre agosto, y

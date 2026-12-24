@@ -56,7 +56,7 @@ CARPETA_OHLC = "ohlc"
 _NOMBRE = re.compile(r"^(?=.{2,48}$)[a-z0-9]+(-[a-z0-9]+)*$", re.ASCII)
 _SUFIJO_HEX = re.compile(r"^[0-9a-f]{8}$", re.ASCII)
 _ID = ids.DATASET
-_SIMBOLO = re.compile(r"^[A-Z0-9]{3,12}$", re.ASCII)
+_SIMBOLO = re.compile(r"^[A-Z0-9]{3,16}$", re.ASCII)
 _SHA256 = re.compile(r"^[0-9a-f]{64}$", re.ASCII)
 HUECO_RESENABLE_MIN = 60  # huecos menores se cuentan; mayores se listan (fines de semana, festivos)
 CAMPOS_OBLIGATORIOS = (

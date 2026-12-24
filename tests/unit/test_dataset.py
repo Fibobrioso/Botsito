@@ -131,6 +131,37 @@ def test_congelar_rechazos(tmp_path: Path, extra: dict[str, Any], mensaje: str) 
     assert not (tmp_path / "data").exists()
 
 
+def test_el_simbolo_admite_de_3_a_16_caracteres(tmp_path: Path) -> None:
+    """USATECHIDXUSD tiene 13 y hasta el 2026-12-23 no cabia (`trabajo/huso-libro-nas100`, D4)."""
+    for n in (3, 16):
+        c = _congelar(tmp_path / str(n), simbolo="X" * n)
+        assert cargar_manifiesto(c.ruta_manifiesto)["simbolo"] == "X" * n
+    for n in (2, 17):
+        with pytest.raises(DatasetError, match="simbolo"):
+            _congelar(tmp_path / str(n), simbolo="X" * n)
+        with pytest.raises(DatasetError, match="simbolo"):
+            validar_manifiesto(dict(c.manifiesto, simbolo="X" * n), "manifiesto")
+
+
+def test_congelar_y_cargar_usatechidxusd(tmp_path: Path) -> None:
+    pedidas: list[str] = []
+
+    def descarga(url: str) -> bytes | None:
+        pedidas.append(url)
+        return descarga_falsa(url)
+
+    c = _congelar(
+        tmp_path, nombre="usatechidxusd-m1-2026-01", simbolo="USATECHIDXUSD", escala=1000,
+        descarga=descarga,
+    )  # fmt: skip
+    assert pedidas and all("/USATECHIDXUSD/" in url for url in pedidas)
+    assert [f.name for f in c.ficheros] == ["USATECHIDXUSD_M1_2026-01.csv"]
+    doc = cargar_manifiesto(buscar_manifiesto(tmp_path, "usatechidxusd-m1-2026-01"))
+    assert doc["simbolo"] == "USATECHIDXUSD"
+    serie = cargar_serie(doc, tmp_path / "data")
+    assert (serie.simbolo, serie.escala, len(serie.velas)) == ("USATECHIDXUSD", 1000, 4920)
+
+
 def test_comprobar_detecta_cambios(tmp_path: Path) -> None:
     c = _congelar(tmp_path)
     fichero = c.ficheros[0]

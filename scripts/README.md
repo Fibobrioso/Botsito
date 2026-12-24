@@ -152,5 +152,18 @@ Operaciones puntuales sin logica de negocio (llaman al paquete botsito o a git).
   sus tests (`tests/unit/test_medir_premisa_nasdaq.py`), con libros inventados y una segunda
   implementacion que tiene que dar lo mismo (`tests/unit/oraculo_premisa_nasdaq.py`); se ejecuta por
   primera vez en la rama de entrada de NAS100.
+- `huso_nas100.py`: el huso de un libro del trader en NAS100, medido por velas (ADR-0104; rama
+  `trabajo/huso-libro-nas100`, 2026-12-23). La cuenta es la de `huso_por_velas.py`
+  (`src/botsito/corpus/huso.py`), con las cifras de `knowledge/corpus/criterio_huso_nas100.yaml`.
+  Usa todos los dias del mes, quita las filas sin llenar y las repetidas, se niega si dentro del mes
+  cambia la distancia entre los dos husos y hace un control con las velas de ese mes. Sale con 0 (un
+  huso), 3 (NO CONCLUYENTE, o no coincide con el declarado), 1 (no se pudo medir) o 2 (argumentos).
+  Solo imprime recuentos y tasas, y no escribe en `libros.yaml`.
+- `velas_nas100.py`: las comprobaciones con velas de la entrada de un mes de NAS100 (misma rama).
+  `escala` dice la potencia de diez con que se congelan las velas, con el fichero de un dia;
+  `dias-sin-velas`, la lista que pide la declaracion de `medir_premisa_nasdaq.py`; y `precios`, las
+  reglas de F8 de `docs/plan/PREMISA-NASDAQ-FRASES.md`: si o no y, si es no, que regla falla y en
+  cuantas filas. Los dos se prueban solo con libros inventados: el primero del trader lo leen en la
+  rama de entrada, con las ordenes de `docs/validation/HUSO-LIBRO-NAS100.md`, §9.
 - Futuro: exportacion de FXReplay (F26). La transcripcion de un video es un comando del
   paquete (`botsito corpus transcribe`, F04), no un script.
