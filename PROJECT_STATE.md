@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/conectores-y-decimales
 
 ## Current Feature
-Ninguna abierta: trabajo/huso-libro-nas100 cerrada en main (stable/F40t-huso-libro-nas100). Lo siguiente, en la Next Action.
+trabajo/conectores-y-decimales, EN CURSO: los conectores cerrados a las sesiones, el precio que el fichero guarda con ruido en los decimales, y las formas de comando que la guardia no sigue. Encargo docs/encargos/trabajo-conectores-y-decimales.md; informe docs/validation/CONECTORES-Y-DECIMALES.md.
 
 ## Stable Main State
 71382454 · merge de `trabajo/huso-libro-nas100` (tag `stable/F40t-huso-libro-nas100`), sobre `stable/F40s-enmienda-premisa-nasdaq` (9c261b94). Informe docs/validation/HUSO-LIBRO-NAS100.md; el registro del cierre, al final de HISTORIA.
@@ -87,8 +87,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 114 (2026-12-23).
+— ninguna desde el Archivo 115 (2026-12-24).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 114 (2026-12-23).
+— ninguna desde el Archivo 115 (2026-12-24).

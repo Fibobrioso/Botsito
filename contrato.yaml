@@ -1,0 +1,45 @@
+rama: trabajo/conectores-y-decimales
+riesgo: alto  # toca la barrera del material: los ajustes y la guardia de Claude Code
+artefacto: docs/validation/CONECTORES-Y-DECIMALES.md
+tramo: "Carril: guardias y deuda"
+rutas_permitidas:
+  - .claude/settings.json
+  - .claude/hooks/guardia.py
+  - scripts/medir_premisa_nasdaq.py
+  - tests/unit/test_conectores.py  # nuevo
+  - tests/unit/test_decimales_nas100.py  # nuevo
+  - tests/unit/test_guardia_formas.py  # nuevo
+  - tests/unit/test_guardia_ci.py
+  - tests/unit/oraculo_premisa_nasdaq.py
+  - CLAUDE.md
+  - docs/runbooks/ERRORES-RECURRENTES.md
+  - docs/validation/HUSO-LIBRO-NAS100.md  # solo un recuadro
+  - docs/validation/GUARDIA-BLOQUEA.md  # solo un recuadro
+  - docs/validation/HOLDOUT-EXPOSICIONES.md  # las filas de la rama
+  - docs/validation/CONECTORES-Y-DECIMALES-CASOS.md  # la tabla cerrada de D2
+  - docs/validation/CONECTORES-Y-DECIMALES.md
+  - docs/state/DEUDA.md
+  - docs/state/HISTORIA.md
+  - docs/encargos/trabajo-conectores-y-decimales.md
+  - scripts/README.md
+  - PROJECT_STATE.md
+rutas_protegidas:
+  - src/
+  - knowledge/
+  - config/
+  - docs/plan/
+  - docs/adr/
+  - data/manifests/
+  - scripts/huso_nas100.py
+  - scripts/velas_nas100.py
+  - tests/unit/test_guardia_claude.py
+  - tests/unit/test_medir_premisa_nasdaq.py
+  - tests/unit/test_medir_premisa_nasdaq_matriz.py
+  - tests/unit/test_premisa_nasdaq.py
+  - Makefile
+  - .github/
+  - mql5/
+comprobaciones:
+  - uv run botsito state check
+  - uv run pytest tests/unit/test_conectores.py tests/unit/test_decimales_nas100.py tests/unit/test_guardia_formas.py tests/unit/test_guardia_ci.py -q --tb=line
+  - make check > make-check.log 2>&1
