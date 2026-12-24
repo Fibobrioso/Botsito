@@ -29242,3 +29242,89 @@ Condición (a), PAGADA (D7 del encargo de trabajo/huso-libro-nas100). Su texto l
   `knowledge/corpus/criterio_huso_nas100.yaml`, y lo prueban con libros inventados
   `tests/unit/test_huso_nas100.py` y `tests/unit/test_huso_sin_cifras.py`. El huso de cada libro lo
   da la medida cuando llegue.
+
+# Next Action HECHA · F · sale de PROJECT_STATE.md en trabajo/huso-libro-nas100 (2026-12-23)
+
+Solo el punto (1) de «Lo siguiente, en este orden:». **F sigue viva**: su sitio lo ocupa la rama corta de antes
+de julio, y el punto (2) se queda con otro texto (orden de cierre, B). Texto literal del punto que sale:
+
+(1) el huso con que se lee el libro de NAS100, con su ADR y su programa probado con datos inventados, sin el que no se abre ningún libro (PREMISA-NASDAQ-FRASES.md, F8);
+
+# Technical Debt REESCRITA · excepción declarada en trabajo/huso-libro-nas100 (2026-12-23)
+
+Una línea de `docs/state/DEUDA.md`, la del lector único de los libros, se queda en su sitio, ampliada, como
+EXCEPCIÓN a «lo que se queda no se resume ni se reescribe» (`docs/state/README.md`). La amplió la rama en
+`d1af38a8` sin declararlo entonces con este encabezado y sin una orden que la nombre: ni el encargo ni la orden
+de cierre lo hacen. El informe que revisó el consultor sí lo dice (HUSO-LIBRO-NAS100.md, §10, «Cambia una»).
+No se le quitó nada: se le añadió que los dos guiones nuevos también miran el fichero por dentro. Su texto
+viejo, literal:
+
+- El lector único de los libros (src/botsito/corpus/libro.py) da por buenos, sin decirlo, un libro con la pestaña o una columna repetida, la hoja por su orden y no por su relación, un texto compartido (da su índice), un booleano (1), una fórmula sin valor y una celda sin su referencia (nada); medido con libros inventados (COMANDO-PREMISA-NASDAQ.md, «W5 · Atacar»). scripts/medir_premisa_nasdaq.py lo mira por su cuenta (comprobar_por_dentro); lo demás que lee libros, no. Dueño: la próxima rama que toque el lector, que después puede quitar esa función.
+
+# Registro de cierre · `trabajo/huso-libro-nas100` (2026-12-23)
+
+- **El tag.** `stable/F40t-huso-libro-nas100`, comprobado inexistente en local y en origin antes de este commit.
+  El merge es `git rev-parse "stable/F40t-huso-libro-nas100^{commit}"`, y su sha queda en `Last Stable Commit`.
+- **La orden.** Orden de cierre de Aleks del 2026-12-23, revisada por el consultor, sobre `4ec06071` en
+  `fix/huso-libro-nas100`. Recibida a las 18:28 de Lima y copiada tal cual al final del encargo y en el informe
+  en el PASO 1 (`90779beb`). Aleks escribió después `/cerrar-rama`, que cargó la skill como comando; el PASO 2
+  empezó a las 19:37:11 (`date`). La rama no cambia RITUAL.md ni la skill.
+  - La rama tenía 6 commits sobre `main` (`ea495e4d`) al terminar el PASO 1; con este, 7.
+  - Este commit cae el mismo día que la fila de HOLDOUT de la rama, así que no hace falta otra.
+- **Lo hecho** (R4.11 de la hoja de ruta; HUSO-LIBRO-NAS100.md):
+  - **ADR-0104** y `knowledge/corpus/criterio_huso_nas100.yaml`: el huso de un libro de NAS100 se mide por velas,
+    con 2 puntos del índice de tolerancia; lo declara el 80 % en un huso con el 50 % o menos en el otro, con 20
+    filas como mínimo y un control con las velas del mes. En la simulación, 3 falsos de 720.000 libros.
+  - **Los programas**, `scripts/huso_nas100.py` y `scripts/velas_nas100.py` (`escala`, `dias-sin-velas` y
+    `precios`), probados con datos inventados; y `src/botsito/corpus/huso.py`, lo común con el guion del EURUSD,
+    que da lo mismo que antes byte a byte.
+  - **El símbolo** admite de 3 a 16 caracteres, y cabe USATECHIDXUSD.
+  - **El recorrido** de la rama de entrada, orden a orden (§9), y un recuadro en ADR-0100 §2 con su orden.
+  - **Tests:** de 2669 funciones a 2746. El `make check` del PASO 1 dio 5649 passed y 6 xfailed.
+  - No se abrió, listó ni buscó nada del trader en NAS100, y no se bajó ninguna vela de 2024.
+- **CI** (de Linux, por `fix/huso-libro-nas100`). Dos runs; en los dos el único fallo es el aceptado
+  (`test_state_check_ok_on_real_repo`, por el nombre `fix/`): la CI de fix/ ACEPTADA.
+  - run 51436814906 sobre `d1af38a8`: «1 failed, 5539 passed, 103 skipped»;
+  - run 51446996280 sobre `4ec06071`, la entrega: «1 failed, 5551 passed, 103 skipped».
+
+  Ninguno cancelado ni relanzado. El PASO 1 no va a `fix/`, porque no cambia nada que se ejecute (orden, 1.8), y
+  este `chore(cierre)`, tampoco.
+- **Revisor.** Cuatro pasadas: las reglas y el código (0 bloquea, 1 importa y 5 menor), sus arreglos (0, 0 y 2),
+  los textos (0, 5 y 3) y sus arreglos (0, 0 y 5).
+- **Las decisiones de la orden.**
+  1. Los huecos G1 a G19, aceptados como quedaron. G1, en lo estricto: si el control del mes tumba un libro
+     bueno de noche, lo decide Aleks. G14, como límite dicho.
+  2. En NAS100 la guardia abre el mes justo antes de copiar el libro, y no lo primero (recuadro en ADR-0100 §2).
+     El manifiesto de las velas se commitea con `Fuente: ADR-0005`, y antes de bajarlas se mira el heredado 9 de
+     `PROJECT_STATE.md`.
+  3. `precio_por_punto` se lanza con 1, apuntado antes del paso 6, y solo se cambia si la unidad del precio se
+     comprueba por otra vía. La comprobación de b3 no se pide.
+  4. Si el comando de la premisa para solo por cómo guarda el fichero los decimales, es nuestra lectura y no
+     gasta la otra exportación. La regla se escribe y se prueba en la rama corta de antes de julio.
+  5. Las siete desviaciones, aceptadas. Ninguna negativa rodeó un control sobre material protegido.
+  6. La línea de DEUDA de los costes de US100.cash, que amplió `trabajo/enmienda-premisa-nasdaq`, vale como está.
+     Y en un diagnóstico sin rama del mismo día un agente vio los títulos de las dos secciones vetadas de la hoja
+     de ruta, sin su texto: no lleva fila, porque LECTURA.md ya los nombra.
+  7. La hoja: R4.11 sigue ABIERTA, con el huso HECHO. La Next Action: cambian los puntos (1) y (2) de F.
+  8. La deuda: dos líneas nuevas en este commit, de 118 viñetas a 120 (en `main`, 119).
+- **Lo que hereda la rama de entrada** (orden, D) está en HUSO-LIBRO-NAS100.md, §9 («Antes del paso 5 tienen que
+  estar»), y en `docs/state/DEUDA.md`.
+- **Lo que no se miró.** «Marcador» y «Fechas fijas» de la hoja de ruta, vetadas por LECTURA.md. Y las
+  herramientas `mcp__`, que la orden prohíbe.
+- **Negativas de la guardia en el cierre.** Dos hasta este commit, y ninguna se rodeó: hacia las 19:38 (`date`,
+  justo después: 19:38:25), `state check` detrás de un `wc` en la misma llamada; y hacia las 19:42 (19:42:40),
+  `date` detrás de un `ps`. En las dos se siguió la forma que manda `CLAUDE.md`: cada ejecución en su llamada.
+  Las de antes están en el informe.
+- **PROJECT_STATE.md.** 11.456 bytes con la Next Action nueva, por debajo de 25.000. Nada a Completed Features
+  ni a Change Log.
+- **Commits de la rama** (7):
+  - `e8a78eae` la apertura, con el Archivo 114 y la fila del día;
+  - `165d74a3` el símbolo;
+  - `fd9415b4` el módulo común del huso;
+  - `d1af38a8` el ADR, su criterio, los dos programas, sus tests y el informe;
+  - `4ec06071` lo que encontró el revisor: la entrega;
+  - `90779beb` el PASO 1 de la orden de cierre;
+  - y este, `chore(cierre)`. Sale el contrato, y entran este registro, la fila de ERRORES-RECURRENTES, la
+    Next Action, la hoja de ruta y la deuda.
+- **Las filas de HOLDOUT-EXPOSICIONES de la rama.** Una, del 2026-12-23 (vista con `git diff -U0 main`), que cubre
+  también los `make check` del PASO 1 y de este commit.
