@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/huso-libro-nas100
+main
 
 ## Current Feature
-trabajo/huso-libro-nas100, EN CURSO: el huso con que se lee un libro de NAS100, con su ADR y su programa; el símbolo del Nasdaq; y las comprobaciones con velas de F8, todo con datos inventados y antes de que llegue ningún libro (R4.11). Encargo docs/encargos/trabajo-huso-libro-nas100.md; informe docs/validation/HUSO-LIBRO-NAS100.md.
+Ninguna abierta: trabajo/huso-libro-nas100 cerrada en main (stable/F40t-huso-libro-nas100). Lo siguiente, en la Next Action.
 
 ## Stable Main State
-9c261b94 · merge de `trabajo/enmienda-premisa-nasdaq` (tag `stable/F40s-enmienda-premisa-nasdaq`), sobre `stable/F40r-guardia-bloquea` (0a3be7af). Informe docs/validation/ENMIENDA-PREMISA-NASDAQ.md; el registro del cierre, al final de HISTORIA.
+71382454 · merge de `trabajo/huso-libro-nas100` (tag `stable/F40t-huso-libro-nas100`), sobre `stable/F40s-enmienda-premisa-nasdaq` (9c261b94). Informe docs/validation/HUSO-LIBRO-NAS100.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-9c261b94 · merge trabajo/enmienda-premisa-nasdaq: el backtest en NAS100 se lee una sola vez con los cuatro meses, con un freno a los dos y los límites de cuenta aparte (ADR-0103) · tag stable/F40s-enmienda-premisa-nasdaq
+71382454 · merge trabajo/huso-libro-nas100: el huso de un libro de NAS100 se mide por velas y decide el 80 % (ADR-0104), con sus programas probados con datos inventados · tag stable/F40t-huso-libro-nas100
 
 ## Tests Currently Passing
 2746 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
