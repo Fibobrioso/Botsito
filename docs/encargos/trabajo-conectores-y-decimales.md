@@ -123,3 +123,63 @@ Dados por Aleks el 2026-12-24, recibidos hacia las 20:29 de Lima. Copiados tal c
 > 2. LA APP DE ESCRITORIO: Aleks contesta que siempre abre esta carpeta desde la terminal. La prueba en vivo de los conectores queda completa, salvo github. En el informe, la app va como «no se usa», no como probada.
 >
 > Sigue con la rama.
+
+## Orden de cierre del consultor
+
+Pegada por Aleks el 2026-12-24, recibida hacia las 22:10 de Lima, con la rama entregada en 17bd76aa. Copiada tal
+cual.
+
+> ORDEN DE CIERRE de trabajo/conectores-y-decimales (2026-12-24), revisada por el consultor y dada por Aleks al pegarla. Tag: stable/F40u-conectores-y-decimales. Mensaje del merge: «merge trabajo/conectores-y-decimales: los conectores cerrados en esta carpeta, el precio con ruido en los decimales se lee en su unidad, y la guardia para las formas que no seguia».
+>
+> Haz solo el PASO 1 y para en «PASO 1 terminado». El cierre empieza cuando Aleks escriba /cerrar-rama en su línea.
+>
+> LECTURA: docs/runbooks/LECTURA.md, sin vetos levantados. De docs/plan/HOJA-DE-RUTA.md se leen y se editan solo, por número de línea, estas entradas: R4.11 (476 a 482), A.4 (803 a 809), A.5 (813 a 822) y G.1 (824 a 841). Si ha llegado algo de NAS100 del trader, PARADA sin abrirlo ni listarlo. Si algo de esta orden no cuadra con el repo, PARADA. Al lado corren diagnósticos sin rama en esta misma carpeta: no commitean; si ves en el árbol algo que no es tuyo, PARADA. Los make check, con el turno (TURNO-EJECUCION) cogido.
+>
+> NO CAMBIA NADA QUE SE EJECUTE: ni la guardia, ni los ajustes, ni guiones, ni src/, ni tests. docs/plan/PREMISA-NASDAQ.yaml sigue con sha256 f2eb169c89cfe331d02702afcce7c31a756d627ecba718be33bd7b1d9b270bc3.
+>
+> ================ PASO 1 · en la rama, con el contrato puesto ================
+>
+> 1.1 Copia esta orden TAL CUAL al final del encargo y en el informe, en una sección «## Respuesta del consultor a la entrega», justo antes de «## Estado». Comprueba que el run 51710743920 es de 17bd76aa y ha terminado, cuenta sus fallos en el log y apúntalo en el informe como la CI de fix/ ACEPTADA de la entrega. Si trae otro fallo que test_state_check_ok_on_real_repo, PARADA.
+>
+> 1.2 LAS DOS DECISIONES.
+> a) Leer una ruta recortada o cambiada al vuelo se queda negado, todas las formas: opción (a).
+> b) Cómo sigue la guardia los cambios de carpeta se rehace en la próxima rama de guardias, no antes de julio: opción (a). Mientras tanto, el encargo de la entrada de julio prohíbe los cd y las búsquedas recursivas; lo pone el consultor.
+>
+> 1.3 LOS 43 MINUTOS CON LA GUARDIA DEFECTUOSA (20:23 a 21:06). Las dos sesiones de al lado miraron en sus registros lo que lanzaron en ese rato, y el consultor vio sus respuestas. Apúntalo en la sección de 1.1:
+> - DIA-2026-12-24-BOT: LIMPIO. 153 llamadas, de dos agentes; todas apuntan a su carpeta de trabajo.
+> - DIA-2026-12-24-REMATE-V: LIMPIO. 190 llamadas (171 comandos), de dos agentes; del repo, solo pyproject.toml y Makefile. Dos marcadas, que nombran libros .xlsx inventados.
+> - Los guiones por dentro: en REMATE-V se miraron las líneas que abren ficheros de los que esos agentes escribieron o lanzaron, y todas las rutas son de su carpeta. En BOT, solo los escritos en ese rato.
+> - Sin comprobar: en BOT, los guiones escritos antes; en REMATE-V, si una traza de error enseñó otra línea de libro.py (sus programas lo importan, y ya pasó antes, con su fila), y de quién son las salidas de tareas que leen seis comandos, que parecen suyas.
+> Ninguna leyó ni listó nada protegido, que conste: no hace falta otra fila de HOLDOUT-EXPOSICIONES.md. Si antes de este commit Aleks trae algo que lo cambie, fila el mismo día y PARADA.
+>
+> 1.4 DESVIACIONES: aceptadas las seis. La del programa escrito antes del commit de su tabla se acepta porque la tabla tiene su sha256 de las 17:34 y no ha cambiado; queda dicho que las horas salen de los ficheros y no de git. NEGATIVAS: ninguna rodeó un control sobre material protegido.
+>
+> 1.5 LA LÍNEA 77 DE DEUDA.md (la copia de las crudas) se queda ampliada, como la dejó la rama.
+>
+> 1.6 docs/runbooks/DECISIONES-DE-PROCESO.md gana una entrada al final de la lista donde está la del 2026-12-11, con la fecha 2026-12-24 y con «Esta entrada NACE AQUI»: una fase no es un commit. Un encargo pide el make check y el commit que hacen falta, y dice por qué. Entre la fase 0 y la entrega solo hay commit en los cinco casos que enumera el encargo de esta rama: cópialos de ahí, sin cambiarlos. Decisión de Aleks del 2026-12-24, a propuesta del consultor. Lleva Origen, Problema, Alternativas y Estado: ACTIVE, como las demás. El contrato se amplía en este mismo commit con docs/runbooks/DECISIONES-DE-PROCESO.md, y nada más: la hoja de ruta se toca en el PASO 2, con el contrato ya fuera.
+>
+> 1.7 «Lo que nadie volvió a ver»: lo miró un auditor del consultor, sobre 17bd76aa. Y otro comparó las dos guardias en Linux, en memoria, con dos barridos suyos (159.166 comandos): ninguno que main niegue y la rama deje pasar. No lo ha probado en Windows. Una corrección: el recuadro de GUARDIA-BLOQUEA.md dice que los huecos 9 y 10 «están cerrados», y es de más. Añade a ese recuadro, sin tocar el cuerpo: «Del 9 siguen pasando dos variantes: `! cd` a una carpeta que no existe, y `find -L` cuando solo lista nombres (docs/state/DEUDA.md).»
+>
+> 1.8 Un solo commit sellado. No cambia nada que se ejecute, así que la orden no pide otro run. Si ya no es 2026-12-24, el commit lleva también la fila de HOLDOUT del día (RITUAL.md). Termina con «PASO 1 terminado», su sha, su hora y el número de commits de la rama sobre main.
+>
+> ================ PASO 2 · el cierre (con /cerrar-rama) ================
+>
+> En el commit chore(cierre), con el registro de HISTORIA y la salida del contrato:
+>
+> A. HOJA DE RUTA.
+> - R4.11, «Estado»: a los HECHOS se añaden «los conectores cerrados a las sesiones y cómo se lee un precio con ruido en los decimales (`trabajo/conectores-y-decimales`)». Y «Ahora, una rama corta con lo que tiene que estar cerrado antes de abrir julio.» pasa a «Ahora, la enmienda única del yaml, con las respuestas de Aleks del 2026-12-24 y sus frases.». Lo demás no cambia.
+> - A.4, «Estado», al final: «Desde el 2026-12-24, Aleks va a copiar a su Drive los doce vídeos v6 a v10 y v15 a v21; eso no la cierra, porque faltan lo demás de esta lista y los SHA256SUMS.»
+> - A.5, «Estado»: «en la próxima, Aleks abre a mano una operación mínima el primer día y lee en el panel la fecha de fin» pasa a «en la próxima, Aleks solo lee la ficha de US100.cash, sin gráfico y sin abrir ninguna operación (decisión de Aleks del 2026-12-24); si se desactiva a los 7 días, se crea otra cuando haga falta; el grabador y las pruebas de la capa (docs/state/DEUDA.md) esperan a una prueba posterior». Lo demás no cambia.
+> - G.1, «Qué es»: «los huecos 3 y 5 a 13» pasa a «los huecos 3, 5 a 8 y 11 a 13; y lo que dejó fuera `trabajo/conectores-y-decimales` (CONECTORES-Y-DECIMALES.md §6), empezando por rehacer cómo sigue la guardia los cambios de carpeta, y con el barrido contra la guardia de main convertido en un test; y McpTaskCheck (§3 del mismo informe)».
+>
+> B. NEXT ACTION. La fecha de «AHORA» pasa a la del cierre.
+> - F: los puntos (1) y (2) quedan así: «(1) la enmienda única de docs/plan/PREMISA-NASDAQ.yaml, con las respuestas de Aleks del 2026-12-24 y las frases que firma antes de abrir el libro, entre ellas la parte de F5 del salto de una hora; (2) la rama de entrada de julio de 2024 en NAS100, …», con el resto del punto (2) y de F igual. Lo hecho del punto (1) que sale va a HISTORIA con su texto literal, bajo «# Next Action HECHA · F · …», diciendo que F sigue viva y que las frases de Aleks pasan al punto (1) nuevo.
+> - D, al final: «Las formas de los huecos 9 y 10 de GUARDIA-BLOQUEA.md ya se niegan o se miran como a su forma corriente (`trabajo/conectores-y-decimales`); queda lo de las tres líneas que esa rama dejó en docs/state/DEUDA.md.»
+>
+> C. DEUDA: nada más que lo que ya trae la rama.
+>
+> D. ERRORES-RECURRENTES. En la fila de la rama, lo del revisor como está y, en lugar de los dos «Pendiente», esto, del consultor: 0 bloquea, 1 importa, 1 menor. Afirmaciones de la 0.0: 9; 4 CIERTAS, 5 con matiz o incompletas, ninguna FALSA. Los recuentos, C1, C2 y las afirmaciones van en la tercera columna; las lecciones y lo que se le escapó al revisor, en la cuarta.
+> - C1 (importa): el encargo hacía llegar la guardia a la carpeta común con sus tests en verde y el ataque hecho, pero antes del revisor y sin pedir un barrido contra la de main. Por eso una versión con un fallo estuvo activa 43 minutos para tres sesiones. Lección (consultor): una guardia cambiada llega a la carpeta común solo después del barrido contra la de main y del revisor.
+> - C2 (menor): el encargo no pidió un barrido contra la guardia de main ni que quedara en el repo. La regresión la encontró el revisor; el barrido, hecho después para comprobar el arreglo, no se commiteó. Lección (consultor): el programa que demuestra que no se ha abierto nada se commitea como test.
+>
+> E. INFORME FINAL: el que pide RITUAL.md, con el sha de main, el tag, el run de la CI de main, las ramas que quedan, el tamaño de PROJECT_STATE.md y el número de deudas. Y los worktrees C:\cyd y C:\cym, retirados: antes, mira si en C:\cyd sigue el guion del barrido (puede ser tests/unit/test_zz_dif.py) y cópialo a C:\Users\USER\Desktop\diagnosticos para la próxima rama de guardias. Si git no retira uno por cambios sin commitear, di cuáles son antes de forzarlo.

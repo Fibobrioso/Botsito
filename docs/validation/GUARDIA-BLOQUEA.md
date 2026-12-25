@@ -312,6 +312,8 @@ Cada uno con su línea en `docs/state/DEUDA.md`. Los 1 a 4 son de NAS100.
     > (`tests/unit/test_guardia_formas.py`). Medidas en Windows, algunas variantes ya las negaba `main`.
     > Quedan abiertas hermanas suyas que piden rehacer el analizador, en `docs/state/DEUDA.md`. Está en
     > `docs/validation/CONECTORES-Y-DECIMALES.md`, §2 y §6.
+    > Del 9 siguen pasando dos variantes: `! cd` a una carpeta que no existe, y `find -L` cuando solo lista nombres
+    > (docs/state/DEUDA.md).
 
 11. **Rutas de más de 260 caracteres** y **uniones de nombre neutro** dentro de lo que se recorre con
     `grep -R`.

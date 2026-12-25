@@ -13,6 +13,7 @@ rutas_permitidas:
   - tests/unit/oraculo_premisa_nasdaq.py
   - CLAUDE.md
   - docs/runbooks/ERRORES-RECURRENTES.md
+  - docs/runbooks/DECISIONES-DE-PROCESO.md  # la entrada del 2026-12-24 (orden de cierre, 1.6)
   - docs/validation/HUSO-LIBRO-NAS100.md  # solo un recuadro
   - docs/validation/GUARDIA-BLOQUEA.md  # solo un recuadro
   - docs/validation/HOLDOUT-EXPOSICIONES.md  # las filas de la rama
