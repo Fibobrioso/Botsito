@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/conectores-y-decimales
+main
 
 ## Current Feature
-trabajo/conectores-y-decimales, EN CURSO: los conectores cerrados a las sesiones, el precio que el fichero guarda con ruido en los decimales, y las formas de comando que la guardia no sigue. Encargo docs/encargos/trabajo-conectores-y-decimales.md; informe docs/validation/CONECTORES-Y-DECIMALES.md.
+Ninguna abierta: trabajo/conectores-y-decimales cerrada en main (stable/F40u-conectores-y-decimales). Lo siguiente, en la Next Action.
 
 ## Stable Main State
-71382454 · merge de `trabajo/huso-libro-nas100` (tag `stable/F40t-huso-libro-nas100`), sobre `stable/F40s-enmienda-premisa-nasdaq` (9c261b94). Informe docs/validation/HUSO-LIBRO-NAS100.md; el registro del cierre, al final de HISTORIA.
+c0b895eb · merge de `trabajo/conectores-y-decimales` (tag `stable/F40u-conectores-y-decimales`), sobre `stable/F40t-huso-libro-nas100` (71382454). Informe docs/validation/CONECTORES-Y-DECIMALES.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-71382454 · merge trabajo/huso-libro-nas100: el huso de un libro de NAS100 se mide por velas y decide el 80 % (ADR-0104), con sus programas probados con datos inventados · tag stable/F40t-huso-libro-nas100
+c0b895eb · merge trabajo/conectores-y-decimales: los conectores cerrados en esta carpeta, el precio con ruido en los decimales se lee en su unidad, y la guardia para las formas que no seguia · tag stable/F40u-conectores-y-decimales
 
 ## Tests Currently Passing
 2770 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
