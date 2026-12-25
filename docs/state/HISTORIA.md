@@ -29458,3 +29458,70 @@ trabajo/conectores-y-decimales; la orden de cierre que pide ese README se solici
 texto viejo, literal:
 
 - Copia de seguridad de las crudas y los WAV … falta v18 a v23 (entera en HISTORIA, Technical Debt ACORTADA)
+
+# Next Action HECHA · F · sale de PROJECT_STATE.md en trabajo/conectores-y-decimales (2026-12-24)
+
+Solo el punto (1) de «Lo siguiente, en este orden:». **F sigue viva**: de ese punto están hechos los conectores y cómo
+se lee un número con ruido; las frases de Aleks, con la parte de F5, pasan al punto (1) nuevo, la enmienda única del
+yaml (orden de cierre, B). Texto literal del punto que sale:
+
+(1) una rama corta antes de abrir julio: cerrar a las sesiones el Google Drive, el Gmail y los demás conectores, que la guardia no mira; las frases que firme Aleks antes de abrir el libro, entre ellas la parte de F5 del salto de una hora; y cómo se lee un número que el fichero guarda con ruido en los decimales, probado con números inventados;
+
+# Registro de cierre · `trabajo/conectores-y-decimales` (2026-12-24)
+
+- **El tag.** `stable/F40u-conectores-y-decimales`, comprobado inexistente en local y en origin antes de este commit.
+  El merge es `git rev-parse "stable/F40u-conectores-y-decimales^{commit}"`, y su sha queda en `Last Stable Commit`.
+- **La orden.** Orden de cierre de Aleks del 2026-12-24, revisada por el consultor, sobre `17bd76aa` en
+  `fix/conectores-y-decimales`. Recibida hacia las 22:10 de Lima y copiada tal cual al final del encargo y en el informe
+  en el PASO 1 (`2f9eb37f`). Aleks escribió después `/cerrar-rama`, que cargó la skill como comando; el PASO 2 empezó
+  hacia las 23:11. La rama no cambia RITUAL.md ni la skill.
+  - La rama tenía 5 commits sobre `main` (`70b68285`) al terminar el PASO 1; con este, 6.
+  - Este commit cae el mismo día que las filas de HOLDOUT de la rama, así que no hace falta otra.
+- **Lo hecho** (CONECTORES-Y-DECIMALES.md):
+  - **Los conectores**, cerrados en esta carpeta: `disableClaudeAiConnectors`, `mcp__*` y las tres herramientas de
+    recursos en `.claude/settings.json`, con `tests/unit/test_conectores.py`. Aleks lo comprobó en vivo, salvo `github`.
+  - **El precio con ruido en los decimales** se lee en la unidad declarada (`precio_sin_ruido`, en
+    `scripts/medir_premisa_nasdaq.py`), con su tabla de casos cerrada; sin ruido, la salida no cambia.
+  - **La guardia** niega las formas de los huecos 9 y 10 de GUARDIA-BLOQUEA.md, o las mira como a su forma corriente, y
+    decide dos veces cada comando de Bash, con las variables como antes y con las reglas nuevas. Una versión anterior,
+    con un fallo, estuvo activa en la carpeta de las 20:23 a las 21:06; lo que miraron las otras sesiones de ese rato
+    está en el informe, y no consta que se leyera nada protegido.
+  - **Tests:** de 2746 funciones a 2770. El `make check` del PASO 1 dio 5966 passed y 6 xfailed.
+- **CI** (de Linux, por `fix/conectores-y-decimales`). Un run, el 51710743920 sobre `17bd76aa`, la entrega: «1 failed,
+  5868 passed, 103 skipped», y el fallo es el aceptado (`test_state_check_ok_on_real_repo`, por el nombre `fix/`): la CI
+  de fix/ ACEPTADA. Ni cancelado ni relanzado. El PASO 1 no va a `fix/`, porque no cambia nada que se ejecute (orden,
+  1.8), y este `chore(cierre)`, tampoco.
+- **Revisor.** Cuatro informes: la guardia y los conectores (1 bloquea, 1 importa y 3 menor), sus arreglos en dos pasadas
+  (0, 3 y 0; y 0, 0 y 1), y los decimales, los documentos y el encargo (0, 5 y 5).
+- **Las decisiones de la orden.**
+  1. Leer una ruta recortada o cambiada al vuelo se queda negado, en todas sus formas.
+  2. Cómo sigue la guardia los cambios de carpeta se rehace en la próxima rama de guardias, no antes de julio. Mientras
+     tanto, el encargo de la entrada de julio prohíbe los `cd` y las búsquedas recursivas.
+  3. Las seis desviaciones, aceptadas. Ninguna negativa rodeó un control sobre material protegido.
+  4. La línea 77 de `DEUDA.md`, la de las copias, se queda ampliada.
+  5. «Una fase no es un commit» entra en `docs/runbooks/DECISIONES-DE-PROCESO.md`.
+  6. La hoja: R4.11 y A.4 siguen ABIERTAS; en A.5, Aleks solo lee la ficha de US100.cash en la próxima prueba gratuita;
+     en G.1 entra lo que esta rama dejó fuera. La Next Action: cambian el punto (1) de F y el final de D.
+  7. La deuda: nada más que lo de la rama, de 120 viñetas a 123.
+- **Los worktrees y el barrido** (orden, E). `C:\cyd` y `C:\cym` se habían retirado hacia las 21:39, antes de la orden, y
+  el guion del barrido se fue con ellos. Se ha rehecho desde el registro de la sesión en
+  `C:\Users\USER\Desktop\diagnosticos\barrido_guardia_contra_main.py`: tiene las mismas 28.600 combinaciones, y no se ha
+  vuelto a ejecutar. Para correr va en `tests/unit/` y pide la guardia de `main` en `C:\cym`.
+- **Lo que no se miró.** «Marcador» y «Fechas fijas» de la hoja de ruta, vetadas por LECTURA.md: la hoja se leyó y se
+  editó por número de línea, en las cuatro entradas de la orden.
+- **Negativas de la guardia desde el PASO 1.** Dos hasta este commit, y ninguna se rodeó. A las 22:45, `git write-tree`
+  detrás de un `grep` y de `git status`, para comparar el árbol sellado: subcomando fuera de su lista; se renunció. Y
+  hacia las 23:11, un guion con `compile(...)` y `exec(...)` sobre el texto del barrido: la guardia pide no cargar lo que
+  no puede leer; se rehízo con `ast`, sin cargarlo, que es la forma de su mensaje. Las de antes están en el informe.
+- **PROJECT_STATE.md.** 11.457 bytes con la Next Action nueva, por debajo de 25.000. Nada a Completed Features ni a
+  Change Log.
+- **Commits de la rama** (6):
+  - `cba1017c` la apertura, con el Archivo 115 y las filas del día;
+  - `6287d371` la fase 0;
+  - `be0711a2` los conectores y la tabla cerrada de los decimales;
+  - `17bd76aa` los decimales, la guardia, la deuda y el informe: la entrega;
+  - `2f9eb37f` el PASO 1 de la orden de cierre;
+  - y este, `chore(cierre)`. Sale el contrato, y entran este registro, la fila de ERRORES-RECURRENTES, la Next Action y
+    la hoja de ruta.
+- **Las filas de HOLDOUT-EXPOSICIONES de la rama.** Tres, del 2026-12-24 (vistas con `git diff -U0 main`), con cuatro
+  exposiciones; cubren también los `make check` del PASO 1 y de este commit.

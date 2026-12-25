@@ -479,7 +479,7 @@ contrato, se actualiza junto a la Next Action (`docs/runbooks/RITUAL.md`). Cada 
 - **Depende de:** por escrito, que no operó ni recorrió antes el mes, y su operativa (temporalidades, horario y si cierra en el día); y que Aleks traiga el libro y el vídeo.
 - **Quién:** el trader lo hace, Aleks lo trae sin abrir, la sesión lo mide con el encargo del consultor.
 - **Hecho cuando:** su lectura, escrita.
-- **Estado:** ABIERTA; HECHOS el comando de la medida (`trabajo/comando-premisa-nasdaq`), la guardia, que bloquea si falla y distingue los libros de NAS100 (`trabajo/guardia-bloquea`), la enmienda del criterio (`trabajo/enmienda-premisa-nasdaq`), y el huso con que se lee el libro y las comprobaciones con velas (`trabajo/huso-libro-nas100`). Ahora, una rama corta con lo que tiene que estar cerrado antes de abrir julio. Después, la rama de entrada de julio, cuando estén el libro, el vídeo y el escrito de la entrega. Esa rama añade 2024-07 a `MESES_LEGIBLES_NAS100`, no a `MESES_DE_DESARROLLO`, y cambia en el mismo commit `test_la_lista_empieza_vacia_y_solo_admite_meses_de_la_premisa`.
+- **Estado:** ABIERTA; HECHOS el comando de la medida (`trabajo/comando-premisa-nasdaq`), la guardia, que bloquea si falla y distingue los libros de NAS100 (`trabajo/guardia-bloquea`), la enmienda del criterio (`trabajo/enmienda-premisa-nasdaq`), el huso con que se lee el libro y las comprobaciones con velas (`trabajo/huso-libro-nas100`), y los conectores cerrados a las sesiones y cómo se lee un precio con ruido en los decimales (`trabajo/conectores-y-decimales`). Ahora, la enmienda única del yaml, con las respuestas de Aleks del 2026-12-24 y sus frases. Después, la rama de entrada de julio, cuando estén el libro, el vídeo y el escrito de la entrega. Esa rama añade 2024-07 a `MESES_LEGIBLES_NAS100`, no a `MESES_DE_DESARROLLO`, y cambia en el mismo commit `test_la_lista_empieza_vacia_y_solo_admite_meses_de_la_premisa`.
 
 ## R5 · Fidelidad
 
@@ -806,7 +806,7 @@ porta código de Python se prueba contra los mismos casos que sus tests.
 - **Depende de:** nada. **Fecha límite: antes de grabar la próxima sesión con el trader.**
 - **Quién:** Aleks (el consultor no tiene acceso a su máquina ni a su Drive).
 - **Hecho cuando:** v6 a v21 están en Drive con su SHA256SUMS.
-- **Estado:** ABIERTA: falta la copia de v18 a v21 (vídeos, audios, crudas, filtradas regeneradas, transcripciones y fotogramas; lista en SESION-08-EXTRACCION.md §9). La fecha límite de antes de la 7b venció sin la de v18 y v19 (auditoría del consultor del 2026-11-21).
+- **Estado:** ABIERTA: falta la copia de v18 a v21 (vídeos, audios, crudas, filtradas regeneradas, transcripciones y fotogramas; lista en SESION-08-EXTRACCION.md §9). La fecha límite de antes de la 7b venció sin la de v18 y v19 (auditoría del consultor del 2026-11-21). Desde el 2026-12-24, Aleks va a copiar a su Drive los doce vídeos v6 a v10 y v15 a v21; eso no la cierra, porque faltan lo demás de esta lista y los SHA256SUMS.
 
 ## Carril: guardias y deuda
 
@@ -819,7 +819,7 @@ porta código de Python se prueba contra los mismos casos que sus tests.
 - **Depende de:** una prueba gratuita de FTMO viva. Se puede repetir cuantas veces haga falta, con una sola activa a la vez (ftmo.com/es/ftmo-free-trial, leído por el consultor el 2026-11-09).
 - **Quién:** Aleks mira el panel; la sesión, con el encargo del consultor, lo demás.
 - **Hecho cuando:** el panel declarado (HECHO el 2026-11-07) y las tres partes de F17 de ADR-0099 §5 hechas (el historial, corrido y leído; el grabador, para lo que no cubra; y la medida de las órdenes stop); M, sin objeto mientras break_even_condicion sea cierre (NA:M).
-- **Estado:** ABIERTA. La prueba gratuita en la que corría el grabador terminó el 2026-12-11 (dato de Aleks y del consultor), así que el grabador ya no está en marcha. El deslizamiento de F17 queda sin vía decidida (ADR-0102, punto 8). Una prueba gratuita se desactiva sola si no se abre ninguna operación en 7 días (correo de FTMO del 2026-12-03, leído por el consultor): en la próxima, Aleks abre a mano una operación mínima el primer día y lee en el panel la fecha de fin. En esa prueba se leen también, en la plataforma, el apalancamiento, la comisión y el horario de US100.cash; a FTMO no se le preguntan. NA:A y NA:M, CONGELADAS por ADR-0102, punto 3.
+- **Estado:** ABIERTA. La prueba gratuita en la que corría el grabador terminó el 2026-12-11 (dato de Aleks y del consultor), así que el grabador ya no está en marcha. El deslizamiento de F17 queda sin vía decidida (ADR-0102, punto 8). Una prueba gratuita se desactiva sola si no se abre ninguna operación en 7 días (correo de FTMO del 2026-12-03, leído por el consultor): en la próxima, Aleks solo lee la ficha de US100.cash, sin gráfico y sin abrir ninguna operación (decisión de Aleks del 2026-12-24); si se desactiva a los 7 días, se crea otra cuando haga falta; el grabador y las pruebas de la capa (docs/state/DEUDA.md) esperan a una prueba posterior. En esa prueba se leen también, en la plataforma, el apalancamiento, la comisión y el horario de US100.cash; a FTMO no se le preguntan. NA:A y NA:M, CONGELADAS por ADR-0102, punto 3.
 
 ### G.1 · La guardia de Claude Code
 - **Refs:** NA:D
@@ -835,7 +835,10 @@ porta código de Python se prueba contra los mismos casos que sus tests.
   `trabajo/xdist-make-check` (XDIST-MAKE-CHECK.md): añadir `--dist` a `PYTEST_CON_VALOR`; que la
   negativa de un valor suelto proponga la forma con «=»; y que `pico_memoria.py ejecutar --` no deja a
   la guardia analizar los argumentos de pytest. Y, desde `trabajo/guardia-bloquea`
-  (GUARDIA-BLOQUEA.md §8), los huecos 3 y 5 a 13.
+  (GUARDIA-BLOQUEA.md §8), los huecos 3, 5 a 8 y 11 a 13; y lo que dejó fuera
+  `trabajo/conectores-y-decimales` (CONECTORES-Y-DECIMALES.md §6), empezando por rehacer cómo sigue la
+  guardia los cambios de carpeta, y con el barrido contra la guardia de main convertido en un test; y
+  McpTaskCheck (§3 del mismo informe).
 - **Depende de:** nada.
 - **Quién:** la sesión, en ramas propias.
 - **Hecho cuando:** cada una con su test que la rompe a propósito.
