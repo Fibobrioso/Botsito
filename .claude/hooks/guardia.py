@@ -352,6 +352,17 @@ COMO_REESCRIBIR = (
 )
 
 # ---------------------------------------------------------------------- lo que se lee del repo
+# Las formas que la guardia no sigue se NIEGAN, no se siguen (`trabajo/conectores-y-decimales`, D3;
+# huecos 9 y 10 de GUARDIA-BLOQUEA.md §8). Cada mensaje dice cual usar.
+R_FORMAS = (
+    "docs/validation/CONECTORES-Y-DECIMALES.md, D3: una forma de comando que la guardia no sabe "
+    "seguir se niega, porque decidiria sobre una ruta que no es la que se abre"
+)
+COMO_CD = (
+    "Como reescribirlo: sin `cd`, con la ruta entera (`git -C <carpeta>` para git); o `cd` a una "
+    "carpeta literal que exista; o, si la crea el mismo comando, todo lo de detras unido con `&&`."
+)
+
 PARTICIONES_RESERVADAS = (
     "holdout-1",
     "holdout-2",
@@ -1468,6 +1479,8 @@ class Comando:
     heredocs: list[Heredoc]
     tras_tuberia: bool = False  # recibe por stdin la salida de otro comando
     separador: str = ""  # el que lo cierra: `&` lo deja en segundo plano
+    textos: list[Palabra] = field(default_factory=list)  # los de `<<<`, que no son un fichero
+    anexos: set[str] = field(default_factory=set)  # las asignaciones hechas con `+=`
 
 
 PALABRAS_CLAVE = {"then", "do", "else", "elif", "if", "while", "until", "!", "{", "}", "time"}
@@ -1512,6 +1525,8 @@ def comandos(lex: Lexico) -> list[Comando]:
                 actual.argv.pop()  # `2>`: el numero es el descriptor, no un argumento
             if p.texto in {"<", "<<<", "<&", "<>"}:
                 actual.entradas.append(destino)
+                if p.texto == "<<<":
+                    actual.textos.append(destino)
             else:
                 actual.salidas.append((p.texto, destino))
             i += 2
@@ -1521,6 +1536,8 @@ def comandos(lex: Lexico) -> list[Comando]:
             # pasada, B3/B9). Asi `PATH+=:x` pasa por `_exigir_nombres_de_entorno`.
             nombre, valor = p.texto.split("=", 1)
             actual.asignaciones[nombre.rstrip("+")] = Palabra(valor, glob=False)
+            if nombre.endswith("+"):
+                actual.anexos.add(nombre[:-1])
             i += 1
             continue
         if not actual.argv and p.texto in PALABRAS_CLAVE:
@@ -1551,9 +1568,20 @@ RECURSIVOS_CON_IGNORE = {"rg"}
 ARCHIVADORES = {"tar", "zip", "7z", "7za"}
 INTERPRETES = {"python", "python3", "py", "node", "perl", "ruby", "deno", "bun", "Rscript"}
 SHELLS = {"bash", "sh", "zsh", "dash"}
-# `$(...)` cuya salida no es una ruta: un sha, una rama, una fecha.
-SUSTITUCIONES_SIN_RUTA = re.compile(
+SUSTITUCIONES_COMO_MAIN = re.compile(
     r"^\s*(git\s+(rev-parse(\s+[-\w./^{}~@]+)+|branch\s+--show-current"
+    r"|merge-base(\s+[-\w./]+){2}|describe(\s+[-\w./=]+)*|log\s+-1(\s+--format=%\w+)?(\s+[-\w./]+)*"
+    r"|symbolic-ref\s+--short\s+HEAD)|date(\s+[-+][^|;&]*)?|whoami|hostname|nproc)\s*$"
+)  # las de antes de D3: solo para la primera pasada (`Contexto.como_main`)
+# `$(...)` cuya salida no es una ruta: un sha, una rama, una fecha. De `git rev-parse`, solo sus
+# formas que dan eso: con `--git-dir`, `--show-cdup`... da una ruta, y lo que no es una revision
+# lo repite tal cual (D3, `trabajo/conectores-y-decimales`).
+SUSTITUCIONES_SIN_RUTA = re.compile(
+    r"^\s*(git\s+(rev-parse(\s+(--short(=\d+)?|--verify|--quiet|-q|--abbrev-ref|--is-[-\w]+"
+    r"|--symbolic-full-name|((origin/)?main|(ORIG_|FETCH_|MERGE_)?HEAD|@|[0-9a-f]{7,40}"
+    r"|(origin/)?(trabajo|feature|fix|stable)/\w[-\w.]*|@\{u(pstream)?\}"
+    r"|refs/(heads|remotes|tags)(/\w[-\w]*(\.\w[-\w]*)*)+)([~^]\d*|\^\{\w*\}|@\{\w+\})*))+"
+    r"|branch\s+--show-current"
     r"|merge-base(\s+[-\w./]+){2}|describe(\s+[-\w./=]+)*|log\s+-1(\s+--format=%\w+)?(\s+[-\w./]+)*"
     r"|symbolic-ref\s+--short\s+HEAD)|date(\s+[-+][^|;&]*)?|whoami|hostname|nproc)\s*$"
 )
@@ -1585,6 +1613,20 @@ class Contexto:
     # Si el texto es CODIGO -un guion de shell, `bash -c`- y no la linea de la sesion: ahi toda
     # consulta de CI se niega, con espera o sin ella (`exigir_sin_espera_a_la_ci`).
     en_codigo: bool = False
+    # El `cd` que la guardia no sigue: se niega al acabar el nivel, para que hable antes la regla
+    # propia de lo que va detras (`_destino_del_cd`).
+    cd_sin_seguir: BloqueoError | None = None
+    # La primera de las dos pasadas de `decidir`: las variables valen lo que valian antes de D3
+    # (`trabajo/conectores-y-decimales`). Lo que D3 deja de saber lo niega un lector; hay reglas
+    # que con lo desconocido no dicen nada; con las dos pasadas, D3 solo puede anadir negativas.
+    como_main: bool = False
+    # La primera orden es el `cwd=` de un lanzador de Python: si esa carpeta no existe, la llamada
+    # falla y no corre nada en otra.
+    cwd_de_python: bool = False
+
+    def olvidar(self, nombre: str) -> None:
+        if not self.como_main:
+            self.variables.pop(nombre, None)
 
     def rama_actual(self) -> str:
         if not self.rama_leida:
@@ -1620,7 +1662,9 @@ def resolver(p: Palabra, ctx: Contexto, lex: Lexico, max_valores: int = 256) -> 
                 opciones = [ctx.cwd]
             elif re.match(r"^\s*git\s+rev-parse\s+--show-toplevel\s*$", interior):
                 opciones = [str(ctx.politica.raiz)]
-            elif SUSTITUCIONES_SIN_RUTA.match(interior):
+            elif (SUSTITUCIONES_COMO_MAIN if ctx.como_main else SUSTITUCIONES_SIN_RUTA).match(
+                interior
+            ):
                 opciones = ["x"]
             else:
                 raise DinamicoError(f"$({interior.strip()})")
@@ -1629,6 +1673,9 @@ def resolver(p: Palabra, ctx: Contexto, lex: Lexico, max_valores: int = 256) -> 
             if nombre.startswith("'"):  # una comilla ANSI-C con escapes (`tokenizar`)
                 raise DinamicoError(f"${nombre}")
             base = re.split(r"[:#%/^,@\[]", nombre, maxsplit=1)[0]
+            # `${S:-ruta}`, `${S%x}`...: su valor no es el de `S`. Y `OLDPWD` cambia con cada `cd`.
+            if not ctx.como_main and (base != nombre or base == "OLDPWD"):
+                raise DinamicoError(f"${{{nombre}}}")
             if base in VARIABLES_NO_RUTA:
                 opciones = ["0"]
             elif base in ctx.variables:
@@ -1963,12 +2010,22 @@ def analizar_bash(texto: str, ctx: Contexto) -> None:
     for posicion, cmd in enumerate(secuencia):
         ctx.secuencia, ctx.posicion, ctx.nivel = secuencia, posicion, lex
         _exigir_nombres_de_entorno(cmd)
+        _exigir_expansiones_sin_orden_dentro(cmd, ctx)
         for nombre, valor in cmd.asignaciones.items():
             try:
                 ctx.variables[nombre] = resolver(valor, ctx, lex)
             except DinamicoError:
                 ctx.variables.pop(nombre, None)
+            # `S+=x`: su valor ya no es ni el de antes ni `x`. Y en `S=x cat $S`, bash pone `$S`
+            # antes de asignar: tampoco es `x`.
+            if nombre in cmd.anexos or cmd.argv:
+                ctx.olvidar(nombre)
         if not cmd.argv:
+            # Un `<` sin programa a su lado: detras de un bloque (`{ ...; } < f`, `done < f`) o
+            # solo, dentro de `$(<f)`. Lee el fichero igual (D3, `trabajo/conectores-y-decimales`).
+            for destino in cmd.entradas:
+                if not any(destino is texto_suelto for texto_suelto in cmd.textos):
+                    _exigir_legible(destino, ctx, lex, "redireccion de entrada")
             continue
         cabeza = cmd.argv[0].texto
         if cabeza == "for" and len(cmd.argv) >= 3 and cmd.argv[2].texto == "in":
@@ -1989,6 +2046,39 @@ def analizar_bash(texto: str, ctx: Contexto) -> None:
                 _exigir_for(cmd.argv[1].texto)
             continue
         analizar_comando(cmd, ctx, lex)
+        _olvidar_lo_que_fija(cmd, ctx)
+    if ctx.cd_sin_seguir is not None:
+        raise ctx.cd_sin_seguir
+
+
+def _exigir_expansiones_sin_orden_dentro(cmd: Comando, ctx: Contexto) -> None:
+    """`${S:-$(<f)}`: la orden de dentro corre y la guardia no la ve, asi que se niega. Y con
+    `${S:=ruta}` la variable cambia de valor: deja de saberse."""
+    redirigidas = [d for _, d in cmd.salidas]
+    for p in [*cmd.argv, *cmd.asignaciones.values(), *cmd.entradas, *redirigidas]:
+        for nombre in re.findall(r"\x00V([^\x00]*)", p.texto):
+            if not nombre.startswith("'") and ("$(" in nombre or "`" in nombre):
+                raise BloqueoError(
+                    f"`${{{nombre}}}` lleva una orden dentro.\nRegla: {R_FORMAS}.\n"
+                    "Como reescribirlo: la orden en su linea, sin valor por defecto."
+                )
+            m = re.match(r"(\w+)(?:\[[^\]]*\])?:?=", nombre)
+            if m:
+                ctx.olvidar(m.group(1))
+
+
+def _olvidar_lo_que_fija(cmd: Comando, ctx: Contexto) -> None:
+    """Tras `read S`, `printf -v S ...` o `mapfile S`, el valor de `S` no es el que se sabia."""
+    palabras = [a.texto for a in cmd.argv if a.texto not in {"builtin", "command"}]
+    if palabras[:1] == ["printf"]:
+        if not any(x.startswith("-v") for x in palabras):
+            return
+    elif not {"read", "mapfile", "readarray", "getopts", "let"}.intersection(palabras[:1]):
+        return
+    for palabra in palabras[1:]:
+        nombre = palabra.split("[")[0]  # `S[0]` es `S`
+        for x in (nombre, re.sub(r"^-[a-zA-Z]", "", nombre)):  # `-vS`, `-aS`
+            ctx.olvidar(x)
 
 
 def _sub(
@@ -2000,6 +2090,7 @@ def _sub(
     sub.en_sustitucion = ctx.en_sustitucion if en_sustitucion is None else en_sustitucion
     sub.powershell = ctx.powershell if powershell is None else powershell
     sub.en_codigo = ctx.en_codigo
+    sub.como_main = ctx.como_main
     return sub
 
 
@@ -2177,7 +2268,10 @@ def analizar_comando(cmd: Comando, ctx: Contexto, lex: Lexico) -> None:
         que = " ".join(p.texto for p in cmd.argv[:3])
         exigir_ejecucion_verificable(ctx, lex, cmd, que, indecidible=str(exc))
         return
-    if not argv:
+    if not argv:  # `exec < f`: no lanza nada, y deja `f` en la entrada de lo que sigue
+        for destino in cmd.entradas:
+            if not any(destino is texto_suelto for texto_suelto in cmd.textos):
+                _exigir_legible(destino, ctx, lex, "redireccion de entrada")
         return
     if "\x00" in argv[0].texto:  # `$PY x.py`: el programa, si se sabe, es su valor
         vals = _valores(argv[0], ctx, lex)
@@ -2225,9 +2319,7 @@ def analizar_comando(cmd: Comando, ctx: Contexto, lex: Lexico) -> None:
         if not destinos:  # `cd` (o solo opciones) a secas va a HOME (revisor, B4)
             ctx.cwd = _absoluta("~", ctx.cwd)
         else:
-            vals = _valores(destinos[0], ctx, lex)
-            if vals and len(vals) == 1:
-                ctx.cwd = _absoluta(vals[0], ctx.cwd)
+            ctx.cwd = _destino_del_cd(destinos, ctx, lex)
         return
     if prog == "git":
         _analizar_git(args, cmd, ctx, lex)
@@ -2323,10 +2415,17 @@ def analizar_comando(cmd: Comando, ctx: Contexto, lex: Lexico) -> None:
             return
     if prog == "certutil" and any(a.texto.lower() == "-hashfile" for a in args):
         return
+    if prog in {"mv", "cp"}:
+        _exigir_destino_al_final(prog, args, ctx, lex)
     if prog in {"mv", "cp", "rsync", "scp"}:
-        fuentes = [a for a in args if not a.texto.startswith("-")][:-1]
+        sueltas = [a for a in args if not a.texto.startswith("-")]
+        fuentes = sueltas[:-1]
+        # `cp ruta{,.bak}`: el ultimo argumento son varios, y el origen va dentro.
+        if sueltas and "{" in sueltas[-1].texto:
+            fuentes = sueltas
         recursivo = prog != "mv" and any(
-            re.fullmatch(r"-[a-zA-Z]*[rRa][a-zA-Z]*|--recursive|--archive", a.texto) for a in args
+            re.fullmatch(r"-[a-zA-Z]*[rRa][a-zA-Z]*|--(rec|ar)[-\w]*", v)
+            for v in _opciones_resueltas(args, ctx, lex)
         )
         for f in fuentes:
             _exigir_legible(f, ctx, lex, f"origen de `{prog}`", recursivo=recursivo)
@@ -2341,14 +2440,13 @@ def analizar_comando(cmd: Comando, ctx: Contexto, lex: Lexico) -> None:
         return
     # Lo que queda LEE el contenido de sus argumentos de ruta.
     textos = [a.texto for a in args]
-    flag_r = any(
-        re.fullmatch(r"-[a-zA-Z]*[rR][a-zA-Z]*|--(dereference-)?recursive", t) for t in textos
+    resueltas = _opciones_resueltas(args, ctx, lex)
+    # `grep -e "$S" -r3`, con S vacia: el argumento cuenta si va entre comillas. Se miran los dos.
+    con_vacias = [v for a in args for v in _opciones_resueltas([a], ctx, lex) or [""]]
+    flag_r = prog in {"grep", "egrep", "fgrep"} and any(
+        _grep_recorre(argv) for argv in (textos, resueltas, con_vacias)
     )
-    recursivo = (
-        prog in RECURSIVOS_CON_IGNORE
-        or prog in ARCHIVADORES
-        or (prog in {"grep", "egrep", "fgrep"} and flag_r)
-    )
+    recursivo = prog in RECURSIVOS_CON_IGNORE or prog in ARCHIVADORES or flag_r
     respeta = prog in RECURSIVOS_CON_IGNORE and not any(
         re.fullmatch(r"--no-ignore\S*|-[a-zA-Z]*u[a-zA-Z]*", t) for t in textos
     )
@@ -2361,6 +2459,129 @@ def analizar_comando(cmd: Comando, ctx: Contexto, lex: Lexico) -> None:
                 f"\nRegla: {motivo}.\nComo reescribirlo: dale una ruta que no lo contenga "
                 "(`src`, `docs`, `knowledge/spec`...) o usa la herramienta Grep."
             )
+
+
+def _opciones_resueltas(args: list[Palabra], ctx: Contexto, lex: Lexico) -> list[str]:
+    """Los argumentos tal como los ve el programa: `S='-d recurse'; grep $S` son dos, y
+    `grep -{n,r}`, otros dos. Lo que no se sabe resolver queda como esta escrito."""
+    vistos: list[str] = []
+    for a in args:
+        if "\x00V" not in a.texto and "{" not in a.texto:
+            vistos.append(a.texto)
+            continue
+        for v in _valores(a, ctx, lex) or [a.texto]:
+            vistos.extend(v.split() if "\x00V" in a.texto else [v])
+    return vistos
+
+
+_GREP_LARGAS_CON_VALOR = (
+    "--regexp", "--file", "--include", "--exclude", "--exclude-from", "--exclude-dir",
+    "--max-count", "--after-context", "--before-context", "--context", "--label", "--devices",
+    "--binary-files", "--group-separator",
+)  # fmt: skip
+
+
+def _grep_recorre(argv: list[str]) -> bool:
+    """Si `grep` recorre carpetas: `-r`, tambien con numeros en su grupo (`-rn5`, `-3r`),
+    `-d recurse`, `--directories=recurse` y las largas abreviadas. El patron (tras `-e` o `--`) no
+    es una opcion, y `-d skip` y `-d read` no recorren."""
+    if any(
+        re.fullmatch(r"-[a-zA-Z]*[rR][a-zA-Z]*|--(dereference-)?recursive|-.*\x00S.*", t, re.S)
+        for t in argv
+    ):
+        return True
+    i = 0
+    while i < len(argv) and argv[i] != "--":
+        t, siguiente = argv[i], argv[i + 1] if i + 1 < len(argv) else ""
+        i += 1
+        if re.fullmatch(r"--(rec|der)[-\w]*", t):
+            return True
+        como: str | None = None
+        if largo := re.fullmatch(r"--di[a-z]*(?:=(.*))?", t, re.S):
+            como = largo.group(1)
+        elif corto := re.fullmatch(r"-(?!-)([^-efmABCDd]*)([efmABCDd]?)(.*)", t, re.S):
+            sueltas, con_valor, como = corto.groups()
+            if "r" in sueltas or "R" in sueltas:
+                return True
+            if con_valor != "d":
+                i += bool(con_valor and not como)  # su valor es el siguiente
+                continue
+        else:
+            i += t.startswith("--") and any(x.startswith(t) for x in _GREP_LARGAS_CON_VALOR)
+            continue
+        if not como:
+            como, i = siguiente, i + 1
+        if not como or not ("skip".startswith(como) or "read".startswith(como)):
+            return True
+    return False
+
+
+def _exigir_destino_al_final(prog: str, args: list[Palabra], ctx: Contexto, lex: Lexico) -> None:
+    """`cp -t <destino> <origen>...`: la guardia toma el ultimo por destino y no lo mira."""
+    if any(re.match(r"-[a-zA-Z]*t|--t", v) for v in _opciones_resueltas(args, ctx, lex)):
+        raise BloqueoError(
+            f"`{prog} -t` (`--target-directory`) lleva el destino delante, y el ultimo "
+            f"argumento es un origen.\nRegla: {R_FORMAS}.\nComo reescribirlo: "
+            f"`{prog} <origen>... <destino>`, con el destino al final."
+        )
+
+
+def _destino_del_cd(destinos: list[Palabra], ctx: Contexto, lex: Lexico) -> str:
+    """La carpeta en que queda lo que sigue. Con otra orden detras, se niega el `cd` que vuelve
+    atras, el que no se sabe adonde va y el que puede fallar sin cortarla: si falla, ella corre
+    donde estaba (D3, `trabajo/conectores-y-decimales`)."""
+    sigue = ctx.secuencia[ctx.posicion + 1 :]
+    vals = _valores(destinos[0], ctx, lex)
+    # `env cd x`, `nice cd x`: es otro proceso, y este shell no se mueve.
+    orden = [a.texto for a in ctx.secuencia[ctx.posicion].argv]
+    propio = next((x for x in orden if x not in {"builtin", "command", "-p", "--"}), "") == "cd"
+    if ctx.cwd_de_python and ctx.posicion == 0:
+        return _absoluta(vals[0], ctx.cwd) if vals and len(vals) == 1 else ctx.cwd
+    if vals is None or len(vals) != 1 or len(destinos) > 1 or vals[0] == "-" or not propio:
+        if sigue:
+            ctx.cd_sin_seguir = ctx.cd_sin_seguir or BloqueoError(
+                "un `cd` cuya carpeta no se puede saber (`cd -`, una variable, varias), con otra "
+                f"orden detras.\nRegla: {R_FORMAS}.\n{COMO_CD}"
+            )
+        return ctx.cwd
+    carpeta = _absoluta(vals[0], ctx.cwd)
+    # Solo `&&`, de aqui al final, corta lo que sigue si el `cd` falla (y con el, su tuberia).
+    ultima = len(ctx.secuencia)
+    while ultima > ctx.posicion + 1 and _solo_escribe(ctx.secuencia[ultima - 1]):
+        ultima -= 1
+    cierres = [c.separador for c in ctx.secuencia[ctx.posicion : ultima - 1]]
+    corta = not cierres or (cierres[0] == "&&" and {"&&", "|", "|&"}.issuperset(cierres))
+    if sigue and not corta and not _bash_entraria(vals[0], ctx.cwd):
+        ctx.cd_sin_seguir = ctx.cd_sin_seguir or BloqueoError(
+            f"`cd {vals[0]}`: esa carpeta no existe, y si el `cd` falla lo que sigue corre donde "
+            f"estaba.\nRegla: {R_FORMAS}.\n{COMO_CD}"
+        )
+    return carpeta
+
+
+def _solo_escribe(cmd: Comando) -> bool:
+    """`echo` y compania, sin leer ni escribir ningun fichero: da igual donde corran."""
+    return (
+        bool(cmd.argv)
+        and cmd.argv[0].texto in {"echo", "printf", "true", "false", ":", "exit"}
+        and not (cmd.entradas or cmd.salidas or any(a.glob for a in cmd.argv))
+        and not re.search(
+            r"\x00S|\x00V[^?\x00]|[*?\[{](?!\x00)", " ".join(a.texto for a in cmd.argv)
+        )
+    )
+
+
+def _bash_entraria(destino: str, cwd: str) -> bool:
+    """Si `cd destino` entra. Windows perdona un espacio o un punto al final de un nombre y un tramo
+    que no existe antes de `..`; Git Bash no, y se queda donde estaba."""
+    tramos = re.split(r"[\\/]", destino)
+    if any(x not in {".", ".."} and x != x.strip().rstrip(".") for x in tramos):
+        return False
+    return all(
+        os.path.isdir(_absoluta("/".join(tramos[:n]) or "/", cwd))
+        for n, x in enumerate([*tramos, ".."])
+        if x == ".." and n
+    )
 
 
 def _tras_opcion(args: list[Palabra], opciones: set[str]) -> str | None:
@@ -2906,11 +3127,58 @@ def _flag_corta(textos: Iterable[str], letras: str, con_valor: str) -> bool:
     return False
 
 
+# `--no-index` (y sus abreviaturas) y `--no-exclude-standard` leen tambien lo que git ignora.
+_GIT_SIN_IGNORE = re.compile(r"--no-i(?:n(?:d(?:ex?)?)?)?|--no-exc[-\w]*")
+
+
+def _en_su_repo(base: str, ruta: str) -> bool:
+    """Si `ruta` esta dentro del repositorio en que corre git (el que contiene `base`)."""
+    aqui = Path(_canonica(base))
+    for carpeta in (aqui, *aqui.parents):
+        if (carpeta / ".git").exists():
+            dentro, raiz = _normcase(_canonica(ruta)), _normcase(_canonica(str(carpeta)))
+            return dentro == raiz or dentro.startswith(raiz.rstrip("/") + "/")
+    return False
+
+
+def _exigir_lo_suelto_de_git(
+    sub: str, resto: list[Palabra], ctx: Contexto, lex: Lexico, base: str
+) -> None:
+    """Lo que git lee sin mirar su indice: con `--no-index` o `--no-exclude-standard`, lo que
+    ignora; y en `git diff`, un fichero de fuera de su repo. Solo niega: lo demas lo decide quien
+    la llama, como antes de `trabajo/conectores-y-decimales`."""
+    valores = _opciones_resueltas(resto, ctx, lex)
+    for a in resto:
+        if a.glob:
+            valores.extend(_valores(a, ctx, lex) or [])
+    todo = any(_GIT_SIN_IGNORE.fullmatch(v) for v in valores)
+    rutas: list[tuple[str, str]] = []
+    for v in valores:
+        m = re.match(r"^[^:]{2,}:(.+)$", v)
+        ruta = _absoluta(m.group(1) if m else v, base)
+        if not v.startswith("-") and os.path.exists(ruta):
+            rutas.append((v, ruta))
+    # En un clon, `git diff main -- knowledge` ensena lo que el clon sigue: se mira la ruta, no lo
+    # que cuelga de ella. Con una sola de fuera del clon, git compara carpetas y ficheros sueltos.
+    sueltas = todo or not all(_en_su_repo(base, ruta) for _, ruta in rutas)
+    for v, ruta in rutas:
+        if ctx.politica.relativa(ruta) is not None and not sueltas:
+            continue
+        motivo = ctx.politica.motivo_ruta(ruta, recursivo=sueltas, respeta_ignore=not todo)
+        if motivo:
+            raise BloqueoError(f"`git {sub}` sobre {v}.\nRegla: {motivo}.")
+    if todo and sub == "grep":
+        motivo = None if rutas else ctx.politica.motivo_ruta(base, recursivo=True)
+        if motivo:
+            raise BloqueoError(f"`git grep` sin indice y sin rutas, en {base}.\nRegla: {motivo}.")
+
+
 def _analizar_git_que_muestra(
     sub: str, resto: list[Palabra], ctx: Contexto, lex: Lexico, base: str
 ) -> None:
     """`rev:ruta` es relativa a la raiz del repo, salvo `rev:./ruta`, que lo es al directorio de
     git (`-C`); una ruta suelta, siempre al directorio de git."""
+    _exigir_lo_suelto_de_git(sub, resto, ctx, lex, base)
     rutas = False
     for a in resto:
         valores = _valores(a, ctx, lex)
@@ -3033,10 +3301,13 @@ def _analizar_xargs(args: list[Palabra], cmd: Comando, ctx: Contexto, lex: Lexic
 def _analizar_find(args: list[Palabra], cmd: Comando, ctx: Contexto, lex: Lexico) -> None:
     raices: list[Palabra] = []
     i = 0
+    while i < len(args) and re.fullmatch(r"-[HLP]+|-O\d*|-D.*|--", args[i].texto):
+        i += 2 if args[i].texto == "-D" else 1
+        raices = [Palabra(".")]  # con ellas sigue enlaces: ademas de sus raices, donde esta
     while i < len(args) and not args[i].texto.startswith(("-", "(", "!")):
         raices.append(args[i])
         i += 1
-    textos = [a.texto for a in args[i:]]
+    textos = [a.texto for a in args]  # todos: `-D` se come lo que le sigue, aunque sea `-exec`
     acciones = [
         (m, accion)
         for m, accion in enumerate(textos)
@@ -3047,7 +3318,7 @@ def _analizar_find(args: list[Palabra], cmd: Comando, ctx: Contexto, lex: Lexico
         k = next((f for f in range(j, len(textos)) if textos[f] in {";", "+"}), len(textos))
         # Se quitan los envoltorios (`env`, `command`...) para ver el programa real: `find ... -exec
         # env python x.py {} ;` ejecuta python, no `env` (revisor cuarta pasada, find/xargs).
-        lanzado = _quitar_envoltorios(args[i + j : i + k])
+        lanzado = _quitar_envoltorios(args[j:k])
         prog = _nombre_de_programa(lanzado[0].texto) if lanzado else ""
         if (
             prog in LECTOR_DE_METADATOS
@@ -3056,7 +3327,7 @@ def _analizar_find(args: list[Palabra], cmd: Comando, ctx: Contexto, lex: Lexico
         ):
             continue
         # Lo que lanza `-exec`, con el propio `find` corriendo a la vez.
-        _ejecucion_lanzada(cmd, args[i + j : i + k], ctx, lex)
+        _ejecucion_lanzada(cmd, args[j:k], ctx, lex)
         for r in raices or [Palabra(".")]:
             valores = _valores(r, ctx, lex)
             if valores is None:
@@ -5371,6 +5642,7 @@ def _exigir_lo_que_carga(
                 _niega_carga(f"`{nombre}(...)`", "el programa que lanza no se calcula")
             sub = _sub(ctx)
             sub.en_codigo = True
+            sub.cwd_de_python = any(k.arg == "cwd" for k in n.keywords)
             try:
                 analizar_bash(orden, sub)
             except BloqueoError as exc:
@@ -6103,6 +6375,54 @@ def _powershell_lista_el_holdout(texto: str, trozos: list[str], ctx: Contexto) -
             raise error
 
 
+_PS_METODO_DE_UN_TEXTO = re.compile(
+    r"(?:(?:'[^']*'|\"[^\"]*\")\s*|\(\s*(?:'[^']*'|\"[^\"]*\")[\s)]*\)\s*)"
+    r"\.\s*['\"]?\w+['\"]?(?:\s*\.\s*\w+)*\s*\("
+)
+_PS_GIT_SIN_INDICE = re.compile(
+    r"(?i)\bgit\b[^;|&\n]*[\s(,]--no-(?:i(?:n(?:d(?:ex?)?)?)?|exc[-\w]*)(?=[\s;|&),]|$)"
+)
+
+
+def _acento_grave_que_disfraza(texto: str) -> bool:
+    """Si hay un acento grave que la guardia no lee como PowerShell. Se deja el que corta la linea
+    y, entre comillas dobles, el de un escape conocido (`` `n ``, `` `t ``, `` `" ``...); entre
+    comillas simples es un caracter mas."""
+    comilla, i = "", 0
+    while i < len(texto):
+        c = texto[i]
+        if c == "`" and comilla != "'":
+            siguiente = texto[i + 1 : i + 2]
+            if siguiente not in {"\n", "\r"} and not (
+                comilla and siguiente in set("nrtabfv0\"$`'")
+            ):
+                return True
+            i += 2
+            continue
+        if comilla:
+            comilla = "" if c == comilla else comilla
+        elif c in "'\"":
+            comilla = c
+        i += 1
+    return False
+
+
+def _exigir_formas_de_powershell(texto: str) -> None:
+    """Lo que la guardia no sigue en PowerShell se niega (D3, `trabajo/conectores-y-decimales`)."""
+    if _acento_grave_que_disfraza(texto):
+        que = "un acento grave dentro de una palabra"
+        como = "la ruta entera entre comillas simples, `'...'`, sin acento grave"
+    elif PS_LECTORES.search(texto) and _PS_METODO_DE_UN_TEXTO.search(texto):
+        que = "una cadena montada con un metodo (`'...'.Replace(...)`) en un comando que lee"
+        como = "la ruta escrita entera entre comillas simples"
+    elif _PS_GIT_SIN_INDICE.search(re.sub(r"['\"]", "", texto)):
+        que = "`git ... --no-index` o `--no-exclude-standard`, que leen lo que git ignora"
+        como = "la herramienta Grep o Read; o `git grep` y `git diff`, sin esa opcion"
+    else:
+        return
+    raise BloqueoError(f"PowerShell: {que}.\nRegla: {R_FORMAS}.\nComo reescribirlo: {como}.")
+
+
 def analizar_powershell(texto: str, ctx: Contexto) -> None:
     """Mas tosco que bash: rutas por las comillas y las palabras; si una es protegida, solo se
     deja pasar si TODOS los comandos del texto son de metadatos."""
@@ -6139,6 +6459,7 @@ def analizar_powershell(texto: str, ctx: Contexto) -> None:
         r">\s*['\"]?(?!\$null|nul\b)[\w.\\/-]+", texto
     ):
         raise BloqueoError(f"`make check` sin la salida a un fichero.\nRegla: {R_DEVNULL}.")
+    _exigir_formas_de_powershell(texto)
     ejecucion = _ejecucion_en_powershell(texto)
     if ejecucion is not None:
         exigir_ejecucion_verificable(ctx, Lexico(), Comando([], [], [], {}, []), ejecucion)
@@ -6293,12 +6614,12 @@ def decidir(evento: dict[str, object], politica: Politica) -> str | None:
                     f"decide un `command` de texto, como el de Bash.\nRegla: {R_MONITOR}."
                 )
             comando = str(entrada.get("command", ""))
-            ctx = Contexto(politica, cwd)
             if herramienta == "PowerShell":
-                analizar_powershell(comando, ctx)
+                analizar_powershell(comando, Contexto(politica, cwd))
             else:  # las dos lecturas: se niega si cualquiera llega a algo protegido
-                for i, lectura in enumerate(_lecturas_de_la_herramienta(comando)):
-                    analizar_bash(lectura, ctx if i == 0 else Contexto(politica, cwd))
+                for lectura in _lecturas_de_la_herramienta(comando):
+                    analizar_bash(lectura, Contexto(politica, cwd, como_main=True))
+                    analizar_bash(lectura, Contexto(politica, cwd))
             return None
     except BloqueoError as exc:
         return str(exc) or "bloqueado sin motivo"

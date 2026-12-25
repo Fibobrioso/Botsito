@@ -264,6 +264,13 @@ Después viene la declaración del mes y `scripts/medir_premisa_nasdaq.py`, que 
   el comando para por `libro/unidad`, puede ser solo cómo guarda el fichero los decimales (18.999,99 escrito como 18.999,990000000002). Entonces se mira primero cómo se lee, que es
   F9, antes de gastar la otra exportación. PROVISIONAL, lo contesta el consultor.
 
+  > **RECUADRO (2026-12-24, `trabajo/conectores-y-decimales`; el cuerpo no se toca).** La regla que faltaba ya está
+  > escrita y probada con números inventados. `scripts/medir_premisa_nasdaq.py` (`precio_sin_ruido`) lee la entrada,
+  > el stop inicial y la salida como el múltiplo de `unidad_minima` más cercano, si están a una millonésima de ella o
+  > menos; si no, tal cual, y para donde paraba. Así, 18.999,990000000002 se lee 18.999,99 y no para. El resultado
+  > en USD no se toca. `huso_nas100.py` y `velas_nas100.py` no la usan. Está en
+  > `docs/validation/CONECTORES-Y-DECIMALES.md`, §4 y §5.
+
 **Qué se ensayó, y qué no.** Con un repo, unas velas y un libro inventados, el 2026-12-23 hacia las 13:30; el 3, el 6
 y el 8, otra vez a las 16:28 con el código final, y salen igual:
 

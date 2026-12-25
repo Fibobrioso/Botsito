@@ -95,3 +95,31 @@ marcha. Copiado tal cual.
 > Y en ERRORES-RECURRENTES.md, la lección: una búsqueda sobre HOJA-DE-RUTA.md se limita a tramos por número de línea, porque dos de sus secciones están vetadas.
 >
 > Va en el commit de la declaración, si aún no está hecho; si lo está, en uno propio de hoy, con su make check y el turno cogido.
+
+## La prueba en vivo y las decisiones del consultor
+
+Dado por Aleks el 2026-12-24, recibido hacia las 19:19 de Lima. Copiado tal cual.
+
+> PRUEBA EN VIVO DE LOS CONECTORES, hecha por Aleks el 2026-12-24 a las 19:18 en una sesión nueva de esta carpeta. El consultor vio las capturas. Apúntala en el informe en palabras, sin las capturas:
+>
+> 1. /mcp enseña 27 servidores: github (de usuario), 25 de complementos (plugin:) y claude-in-chrome. No sale ningún conector de claude.ai, así que disableClaudeAiConnectors funciona.
+> 2. Dos salen conectados: claude-in-chrome (20 herramientas) y plugin:claude-platform:docs (4). La sesión contesta que no tiene ninguna herramienta mcp__, ni cargada ni bajo demanda, y tampoco ListMcpResourcesTool, ReadMcpResourceTool ni ReadMcpResourceDirTool. Con esos dos, el deny de mcp__* funciona. No es PARADA.
+> 3. Lo que la prueba no demuestra: github no conectó (HTTP 401), así que su ausencia no prueba nada. Dilo así en el informe; no se renueva esa credencial para probarlo.
+> 4. La sesión ve también McpTaskCheck bajo demanda, que consulta el estado de tareas MCP en segundo plano. Apúntalo, sin cerrarlo en esta rama.
+> 5. La app de escritorio sigue sin comprobar: Aleks todavía no ha dicho si abre ahí esta carpeta. El informe lo dice así hasta que conteste.
+>
+> Decisiones del consultor: ReadMcpResourceDirTool se queda prohibida. Que mcp__* cierre también la memoria y Chrome en esta carpeta se queda como está. Ninguna de las dos va a «Lo que necesito que decidas».
+>
+> Sigue con la rama.
+
+## Segundo y tercer añadido del consultor
+
+Dados por Aleks el 2026-12-24, recibidos hacia las 20:29 de Lima. Copiados tal cual.
+
+> DOS AÑADIDOS DEL CONSULTOR, 2026-12-24.
+>
+> 1. EXPOSICIÓN DE HOY, de otra sesión. En el diagnóstico sin rama del programa del vídeo (DIA-2026-12-24-REMATE-V), un mensaje de error le enseñó a un agente tres líneas de src/botsito/corpus/libro.py, que está en la lista de docs/runbooks/LECTURA.md. Nadie lo abrió a propósito. No se sabe qué decían y no se averigua. Añade la fila en HOLDOUT-EXPOSICIONES.md con fecha de hoy y esta rama, mirándola solo con git diff -U0, y dilo en el informe. El mensaje de error como vía va también a ERRORES-RECURRENTES.md.
+>
+> 2. LA APP DE ESCRITORIO: Aleks contesta que siempre abre esta carpeta desde la terminal. La prueba en vivo de los conectores queda completa, salvo github. En el informe, la app va como «no se usa», no como probada.
+>
+> Sigue con la rama.

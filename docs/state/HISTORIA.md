@@ -29425,3 +29425,36 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 114 (2026-12-23).
+
+# Technical Debt PAGADA · sale de docs/state/DEUDA.md en trabajo/conectores-y-decimales (2026-12-24)
+
+Condición (a), PAGADA (D1 y D5 del encargo de trabajo/conectores-y-decimales). Su texto literal en `docs/state/DEUDA.md`, con su
+evidencia:
+
+- La guardia no mira las herramientas de los conectores (mcp__), y en las sesiones aparecen las que leen el Google Drive y el Gmail de Aleks: un libro que llegara por ahí se podría abrir sin que nada lo parase; no consta que haya pasado (HUSO-LIBRO-NAS100.md, «Respuesta del consultor a la entrega»). Dueño: la rama corta de antes de julio.
+
+  (`docs/state/DEUDA.md:142`.) Condición (a): `.claude/settings.json` lleva `disableClaudeAiConnectors` y, en
+  `permissions.deny`, `mcp__*` y las tres herramientas de recursos, desde el commit be0711a2 de esa rama. Lo fija
+  `tests/unit/test_conectores.py`, y Aleks lo vio en vivo en una sesión nueva el 2026-12-24 a las 19:18
+  (CONECTORES-Y-DECIMALES.md, §3). Lo que esa prueba no cubre queda en dos líneas nuevas de `DEUDA.md`.
+
+# Technical Debt PAGADA · sale de docs/state/DEUDA.md en trabajo/conectores-y-decimales (2026-12-24)
+
+Condición (a), PAGADAS en lo que nombran (D3 y D5 del encargo de trabajo/conectores-y-decimales). Su texto literal en
+`docs/state/DEUDA.md`, con su evidencia:
+
+- El analizador de Bash de la guardia no sigue algunas formas y deja leer cualquier material protegido: cp -t, un < detrás de un bloque o dentro de $(<f), el cd que vuelve o que falla, ${S:-ruta} y S+=, git diff --no-index con un fichero de fuera, grep -d recurse, find -L, y $(git rev-parse ...) pegado a una ruta (GUARDIA-BLOQUEA.md, «Los huecos que quedan», 9). Dueño: la próxima rama de guardias.
+- El analizador de PowerShell de la guardia no sigue una ruta con los espacios escapados con acento grave, ni una cadena concatenada con un método, ni git -C con grep --no-index (GUARDIA-BLOQUEA.md, «Los huecos que quedan», 10). Dueño: la próxima rama de guardias.
+
+  (`docs/state/DEUDA.md:133` y `:134`.) Condición (a): la guardia niega las formas que nombran, y dice cuál
+  usar, o las mira como a su forma corriente. Lo fija `tests/unit/test_guardia_formas.py`. El ataque encontró hermanas que piden rehacer el analizador, y
+  otras de otra familia: quedan en tres líneas nuevas de `DEUDA.md` (CONECTORES-Y-DECIMALES.md, §6).
+
+# Technical Debt REESCRITA · excepción declarada en trabajo/conectores-y-decimales (2026-12-24)
+
+Una línea de `docs/state/DEUDA.md`, la de las copias de seguridad, se queda en su sitio, ampliada, como EXCEPCIÓN a
+«lo que se queda no se resume ni se reescribe» (`docs/state/README.md`), porque lo manda D4 del encargo de
+trabajo/conectores-y-decimales; la orden de cierre que pide ese README se solicita en el informe. No se le quitó nada: se le añadió qué vídeos va a copiar Aleks y por qué no se rellena su `drive_id`. Su
+texto viejo, literal:
+
+- Copia de seguridad de las crudas y los WAV … falta v18 a v23 (entera en HISTORIA, Technical Debt ACORTADA)

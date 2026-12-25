@@ -306,6 +306,13 @@ Cada uno con su línea en `docs/state/DEUDA.md`. Los 1 a 4 son de NAS100.
    …)`. Valen para cualquier material protegido.
 10. **Formas de PowerShell que no sigue**: los espacios con acento grave, una cadena concatenada con un
     método, `git -C … grep --no-index`.
+
+    > **RECUADRO (2026-12-24, `trabajo/conectores-y-decimales`; el cuerpo no se toca).** Los huecos 9 y 10 están
+    > cerrados: la guardia niega esas formas y dice cuál usar, o las mira como a su forma corriente
+    > (`tests/unit/test_guardia_formas.py`). Medidas en Windows, algunas variantes ya las negaba `main`.
+    > Quedan abiertas hermanas suyas que piden rehacer el analizador, en `docs/state/DEUDA.md`. Está en
+    > `docs/validation/CONECTORES-Y-DECIMALES.md`, §2 y §6.
+
 11. **Rutas de más de 260 caracteres** y **uniones de nombre neutro** dentro de lo que se recorre con
     `grep -R`.
 12. **Si git no dice la rama**, `git add -A` en `main` pasa. Detrás queda el hook `pre-commit`.
