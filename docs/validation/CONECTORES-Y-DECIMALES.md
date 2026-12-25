@@ -32,6 +32,65 @@ filas y el arranque de dos líneas de texto. Declarado el mismo día en la fila 
 con él en marcha llegó un añadido del consultor, copiado al final del encargo, que pide otra fila de
 exposición y su lección en este mismo commit.
 
+## 2. 0.0 · Afirmaciones del consultor
+
+Contrastadas por el `auditor-encargo` y por la sesión, entre las 17:28 y las 17:40 de Lima. Ninguna es
+FALSA. La 8, medida con pytest, va detrás de la tabla.
+
+| # | Veredicto | Evidencia |
+|---|---|---|
+| 1 | CIERTA | En `.claude/settings.json`, los únicos `mcp__` son los cuatro de `claude-in-chrome`; el matcher de `PreToolUse` es `Read\|Grep\|Glob\|Bash\|PowerShell\|Monitor` |
+| 2 | CIERTA, con MATIZ | Leído en la web el 2026-12-24. `disableClaudeAiConnectors` vale «in any settings scope» (/mcp), «true from any scope» (/settings). **En la app de escritorio, no**: «the setting applies only from the managed settings that reach that session» (/mcp). Y no apaga los servidores de los plugins, porque habla de «the claude.ai connectors that Claude Code fetches itself». `"mcp__*"`: «matches every MCP tool across all servers», y lo que casa en `deny` «is removed from Claude's context» (/permissions). Desde qué versión: el glob en `deny`, 2.1.166; para el ajuste, el changelog no lo dice: su primera mención es un arreglo de la 2.1.273, y la variable de entorno equivalente entró en la 2.1.63. Aquí, `claude --version` da 2.1.358 |
+| 3 | CIERTA | `tests/unit/test_guardia_ci.py:38-46` y `:496-523`. Se quedan los cuatro |
+| 4 | CIERTA, con MATIZ | `grep -rl "mcp__"` sobre skills, agentes, hooks, runbooks, `scripts` y `Makefile`: ninguno. El patrón cierra también servidores que no son conectores: los de los plugins, el navegador y la memoria de Claude Code |
+| 5 | CIERTA, incompleta | `_fila` para solo si hay stop. Y hay un tercer sitio que decide si dos filas son la misma apuesta: `juntar_apuestas`, sobre el precio ya leído |
+| 6 | MATIZ | Los márgenes de `velas_nas100.py` son grandes, pero **los dos guiones miran si la salida es 0 de forma exacta** (`sin_llenar`, `huso_nas100.py:270`): una orden sin llenar con la salida a `1e-13` cuenta como llenada, y `velas_nas100.py precios` daría `PRECIOS: no` antes de llegar al comando que arregla D2. No cambia D2, que no los toca; va en la línea de DEUDA |
+| 7 | CIERTA | `HUSO-LIBRO-NAS100.md:785` y `:264-265`; su `:823` ya da la marca por contestada y remite a esta rama |
+| 8 | CIERTA, con MATIZ | Medida abajo, forma a forma. Todas las que el auditor del consultor vio pasar en Linux pasan también aquí, y además `git diff --no-index` con un fichero de fuera del repositorio y `'…'.Insert(…)` de PowerShell, que él tenía por negados en sus variantes |
+| 9 | CIERTA | `fuentes.yaml` tiene `drive_id: null` en v6 a v10 y v15 a v21: doce, y once en cuarentena sin v6. `src/botsito/corpus/cuarentena.py` tiene además su propia lista, y rellenar un `drive_id` rompería su test |
+
+### La 8, medida en Windows con la guardia de `main`
+
+El 2026-12-24 a las 18:42, con `tests/unit/test_guardia_formas.py` (aún sin commitear) copiado a un `git worktree
+--detach` de `main` en `C:\cyd`, sobre el repositorio inventado de `test_guardia_enlaces.py`.
+
+- **Pasan, y dejan leer lo protegido:** `cp -t`, `cp -tDIR`, `cp -vt`, `cp --target-directory=`, `mv -t`;
+  `{ cat; } < f`, `( cat ) < f`, `done < f`, `$(<f)`; `cd -`; el `cd` que falla, con `;`, con `||` y con un salto
+  de línea; `${S:-ruta}`, `${S:=ruta}`, `${S:+ruta}`; `S+=`; `grep -d recurse`, `-hd recurse`,
+  `--dir=recurse` y `--rec`, sobre la raíz del repo; `git diff --no-index` con un fichero de fuera;
+  `$(git rev-parse --show-cdup)ruta` y `$(git rev-parse ruta)`; y en PowerShell, el acento grave delante de
+  los espacios, `'…'.Insert(…)` y `git -C knowledge grep --no-index` sin ruta.
+- **Ya se niegan:** `${S+ruta}`; `grep -d recurse` sobre `holdout/` o `knowledge/cases`; `find -L`, `-H`,
+  `-P -O2` y `-D search` con `-exec`; `$(git rev-parse --show-toplevel)/ruta`; y en PowerShell, el acento grave
+  dentro de un nombre, `'…'.Replace(…)` y `git -C . grep --no-index` con una ruta protegida escrita.
+
+### El encargo frente al repo
+
+Lo que el auditor encontró y cambia algo de lo que se hace:
+
+- **D2: el ruido se quita solo al leer la celda** (`_es_sin_llenar`, `_apuesta_de` y `_fila`). Más adentro
+  borraría los `1e-9` que `test_medir_premisa_nasdaq.py`, protegido, pone a propósito. Y `_vacia_o_a_0` y
+  `_numero_de` sirven también al USD, que no se toca.
+- **D2: cada celda la leen hasta tres funciones.** La tabla de casos cierra que cada una cuenta una vez, y que
+  las de una orden sin llenar también cuentan.
+- **D3: `$(git rev-parse HEAD)/check-runs`, en `RITUAL.md:457`, es letra por letra la forma que se niega.** Lo
+  que se mira es qué imprime ese `rev-parse`, no si lleva algo pegado.
+- **D3: `${VAR:-x}`** lo usan los dos hooks de git dentro de un mensaje (`pre-commit:42`,
+  `pre-merge-commit:27`), y la guardia no los lee al correr. Las demás formas no las usa nada del repo.
+- **Un test que solo viva en el worktree lo niega la guardia** si nombra una carpeta protegida: se escribe aquí
+  y se copia. `guardia.py`, solo en el worktree.
+- **`settings.json` lo comparten también las dos sesiones de al lado**, y Claude Code lo recarga en caliente: al
+  ponerlo pierden los conectores en ese momento.
+- **La Next Action F pide una rama corta y el encargo la parte en dos.** Se dice en «Para la orden de cierre».
+- **D4: A.4 pide además los audios, las crudas, las filtradas, las transcripciones y los fotogramas** de v18 a
+  v21: con los doce vídeos no se cierra.
+
+### Las deudas que toca la rama
+
+`DEUDA.md`, buscadas por pieza. Las suyas: la 142 (los conectores), la 133 y la 134 (las formas) y la 77 (las
+copias). De la guardia, sin tocarlas: 28, 33, 34, 53 a 55, 82, 90, 111, 125 a 132 y 135 a 137. De
+`medir_premisa_nasdaq.py`: 120 a 122 y 138 a 141.
+
 ## Negativas de la guardia
 
 | Hora | Quién | Qué | Qué dijo | Qué se hizo |
@@ -43,6 +102,9 @@ exposición y su lección en este mismo commit.
 | ~17:32 | `auditor-encargo` | `git rev-parse …`, `claude --version` y un `sed`, encadenados | `claude` es una ejecución y lleva otra orden delante | Lo demás, sin `claude`; la versión la midió la sesión |
 | ~17:35 | el agente de la tabla de D2 | `grep -c $'\r'` sobre su `CASOS.md`, para ver si los saltos son LF | El argumento se construye al ejecutarse y el comando lee contenido | Renunció; la sesión lo miró con `file` (LF) |
 | ~18:10 | la sesión | Un guion escrito con `cat` y un heredoc, y ejecutado en el mismo comando, para añadir estas filas | Delante de la ejecución va `cat` | El guion con Write y su ejecución en otra llamada: la forma que da el mensaje |
+| 18:10 | la sesión | `git diff --cached \| grep -c $(printf '\r')`, para contar los CR de lo estadiado | El argumento se construye al ejecutarse y el comando lee contenido | Renunció; se miró con `file` (LF) |
+| ~18:13 | el agente del oráculo | `grep -c $'\r'` sobre su copia, para lo mismo | Lo mismo | Renunció; la sesión lo mira con `file` |
+| ~18:40 | la sesión | Un bucle `for f in …` para copiar un fichero | El bucle fija `f`, que no está en `NOMBRES_DE_ENTORNO` | Las copias escritas una a una, sin bucle |
 
 ## Estado
 
