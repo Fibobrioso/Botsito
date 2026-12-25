@@ -6,6 +6,13 @@
 > un anexo largo con la matriz de casos; y al final el revisor y `## Estado`. La declaración de ejemplo
 > va detrás de §4.
 
+> **RECUADRO (2026-12-25, `trabajo/enmienda-respuestas-nasdaq`; el cuerpo no se toca).** Dos cosas de este
+> informe ya no son lo vigente. (1) La huella de «Lo primero» es la de la tercera enmienda: con la cuarta
+> (ADR-0105), el sha256 de `docs/plan/PREMISA-NASDAQ.yaml` es
+> `b7dbb36fdd26616ea9c81c6a8de0a1acb9d222b0626dd2c08dfd16a7dde2243c`. (2) La parte de F5 del salto de una
+> hora, que quedó pendiente de la respuesta del trader, ya está contestada por Aleks: un salto del reloj hacia
+> delante no hace que un día cuente como sin vídeo. Lo cuenta `ENMIENDA-RESPUESTAS-NASDAQ.md`.
+
 Rama `trabajo/enmienda-premisa-nasdaq`, abierta el 2026-12-22 desde `main` en 5e2fad26 (el commit de
 estado sobre el merge 0a3be7af del tag `stable/F40r-guardia-bloquea`). Encargo:
 `docs/encargos/trabajo-enmienda-premisa-nasdaq.md`, recibido a las 23:06 de Lima (`date`). Tramo: R4

@@ -214,7 +214,7 @@ REMITE = "premisa "  # así empieza un valor que está en PREMISA-COSTES.yaml
 
 # El PREMISA-NASDAQ.yaml del que se escribieron las reglas en prosa de este guion. Si el yaml se
 # enmienda, se relee el guion entero con él y solo entonces se cambia.
-REGLAS = "f2eb169c89cfe331d02702afcce7c31a756d627ecba718be33bd7b1d9b270bc3"
+REGLAS = "b7dbb36fdd26616ea9c81c6a8de0a1acb9d222b0626dd2c08dfd16a7dde2243c"
 
 FRENO, LECTURA = "freno", "lectura"
 MODOS = (FRENO, LECTURA)

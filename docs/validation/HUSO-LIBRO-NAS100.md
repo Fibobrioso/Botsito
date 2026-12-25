@@ -220,6 +220,10 @@ encontró un huso falso ni una fuga de precios, fechas u horas. Lo que encontrar
 
 ## 9. El recorrido de la rama de entrada
 
+> **RECUADRO (2026-12-25, `trabajo/enmienda-respuestas-nasdaq`; el cuerpo no se toca).** Donde este recorrido
+> dice que la parte de F5 del salto de una hora sigue pendiente, ya no es así: Aleks la contestó el 2026-12-24
+> («no se aplica») y está en F5 de `docs/plan/PREMISA-NASDAQ-FRASES.md`, que es la que manda (ADR-0105).
+
 Para julio de 2024. En los otros meses cambian el mes, la víspera y la carpeta. Lo lanza la sesión de esa
 rama, salvo donde dice Aleks. Todas las órdenes salen de la raíz del repositorio. `<escala>`, `<formato>`
 y `<hoja>` no se saben hasta entonces: la primera la da el paso 1 y las otras dos, Aleks. `<punto>` es
