@@ -164,6 +164,29 @@ def _criterio(raiz: Path) -> Criterio:
     )
 
 
+def leer_precios(
+    entrada: str, stop: str, salida: str, unidad_minima: str
+) -> tuple[tuple[Fraction | None, Fraction | None, Fraction | None], int]:
+    """Los tres precios leídos sin el ruido de los decimales, y en cuántas celdas lo había."""
+    unidad = Fraction(unidad_minima)
+    margen = unidad / 1_000_000
+    con_ruido = 0
+
+    def leer(celda: str) -> Fraction | None:
+        nonlocal con_ruido
+        if not celda.strip():
+            return None
+        escrito = Fraction(celda.strip())
+        multiplo = round(escrito / unidad) * unidad
+        if abs(escrito - multiplo) > margen:
+            return escrito
+        con_ruido += multiplo != escrito
+        return multiplo
+
+    leidos = (leer(entrada), leer(stop), leer(salida))
+    return leidos, con_ruido
+
+
 def _numero(x: Fraction) -> str:
     n = round(abs(x) * 10000)
     return f"{n // 10000}.{n % 10000:04d}"
@@ -459,8 +482,13 @@ def _en_horario(op: Medida, horario: Mapping[str, Any]) -> bool:
 
 
 def oraculo(
-    raiz: Path, declaracion: Mapping[str, Any], filas: Mapping[str, Sequence[Op]], modo: str
+    raiz: Path,
+    declaracion: Mapping[str, Any],
+    filas: Mapping[str, Sequence[Op]],
+    modo: str,
+    con_ruido: Mapping[str, int] | None = None,
 ) -> tuple[int, list[str]]:
+    """El código y las líneas que tienen que salir. `con_ruido`: mes -> celdas con ruido."""
     if modo not in ("freno", "lectura"):
         raise ValueError(f"no hay modo «{modo}»")
     c = _criterio(raiz)
@@ -677,6 +705,13 @@ def oraculo(
             f"{mes}: precio por punto {suyo['precio_por_punto']};"
             f" unidad mínima {suyo['unidad_minima']};"
             f" días declarados sin velas {len(suyo['dias_sin_velas']['dias'])}"
+        )
+    ruido = con_ruido or {}
+    limpiadas = [f"{mes}, {ruido[mes]}" for mes in comprobados if ruido.get(mes, 0) > 0]
+    if limpiadas:
+        lineas.append(
+            "celdas de precio leídas como el múltiplo más cercano de la unidad mínima, por el"
+            f" ruido de sus decimales: {'; '.join(limpiadas)}"
         )
 
     # Costes reales: lo que la mediana pase del spread de las condiciones, mes a mes.

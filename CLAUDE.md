@@ -316,6 +316,9 @@ medirlo y hashearlo por la CLI; los nombres de dentro de `knowledge/cases/holdou
 cuentan, no se listan (ADR-0088, desde `trabajo/guardia-g1`); y bloquea las operaciones prohibidas
 que su cabecera enumera (`--no-verify`,
 `push --force`, borrar tags o una rama remota que no sea `trabajo/`, `feature/` o `fix/`, ...).
+**Los conectores (Google Drive, Gmail y toda herramienta `mcp__`) estan cerrados en esta carpeta, no
+se abren para un encargo, y lo que haga falta de una cuenta de Aleks lo baja el** (decision de Aleks
+del 2026-12-24). Guardia: `.claude/settings.json` y `tests/unit/test_conectores.py`.
 - Guardia: las clases protegidas se deciden por TODAS las formas de la ruta -la textual (sin
   resolver enlaces) y la canonica, relativas a la raiz- y, fuera del repo, tambien por su
   ESTRUCTURA: una copia o un clon con `estrategia del trader/material adicional de su operativa/`,

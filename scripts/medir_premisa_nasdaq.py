@@ -70,7 +70,9 @@ Cada mes es uno de estos tres bloques (el ejemplo completo está en el informe d
                                      # entrada y stop) y se vio o se dijo que se cancelaron
       grabado: {primero: "2024-07-01", ultimo: "2024-07-31"}
       dias_sin_velas: {dataset: inventado-2024-07, dias: ["2024-07-04"]}
-      unidad_minima: "0.01"          # el escalón del precio, en el precio del libro
+      unidad_minima: "0.01"          # el escalón del precio, en el precio del libro. Un precio
+                                     # a una millonésima de él o menos de un múltiplo suyo se
+                                     # lee como ese múltiplo (`precio_sin_ruido`)
       precio_por_punto: "1"          # cuánto precio del libro es un punto: 1, 10, 0.1...
       horario: {huso: Europe/Madrid, tramos: [{desde: "09:30", hasta: "12:00"}]}
       temporalidades: {sesgo: H4, liquidez: M15, caja: M1}
@@ -95,6 +97,9 @@ o insuficiente), con 2 ante el primer error y con 3 si no calcula, y dice por qu
 para, no toca ese modo, los costes están sin leer, la comisión no es 0, o un mes no se puede medir.
 Ningún libro se abre antes de que la declaración entera pase, y ni el 2 ni el 3 llevan filas, cifras
 ni recuentos.
+
+Si en el cálculo entero se quitó ruido de algún precio, una línea dice de qué mes y en cuántas
+celdas; sin ruido no sale.
 
 NUNCA IMPRIME el R, el precio, la fecha ni el resultado de una operación o de un día, ni la
 esperanza o los percentiles de un mes solo; tampoco dentro de un error: un mensaje nombra la clave,
@@ -239,6 +244,7 @@ CELDA = re.compile(r"[+-]?\d+(\.\d+)?([eE][+-]?\d{1,3})?", re.ASCII)
 CARPETAS_DE_FUENTES = (("docs", "validation"), ("docs", "encargos"))
 EXPOSICIONES = Path("docs") / "validation" / "HOLDOUT-EXPOSICIONES.md"
 PRIMERO = "primero se comprueban la declaración y la escala de los precios"
+MARGEN_DEL_RUIDO = Fraction("0.000001")  # de `unidad_minima`: hasta aquí, incluido, es ruido
 ABIERTA = "puede ser una posición que sigue abierta (remuestreo.mes_sin_terminar)"
 
 CLAVES_RAIZ = (
@@ -1206,6 +1212,35 @@ def _numero_de(texto: str, mes: str, papel: str, *, positivo: bool) -> Decimal:
     return x
 
 
+def precio_sin_ruido(leido: Decimal, unidad: Fraction) -> Decimal:
+    """El múltiplo de `unidad` más cercano, si está a `MARGEN_DEL_RUIDO` de ella o menos; si no, el
+    precio tal cual. Un fichero guarda 18999.99 como 18999.990000000002, y eso no es otro precio."""
+    exacto = Fraction(leido)
+    multiplo = round(exacto / unidad) * unidad
+    if exacto == multiplo or abs(exacto - multiplo) > MARGEN_DEL_RUIDO * unidad:
+        return leido
+    with localcontext() as contexto:  # la unidad es un decimal: con estas cifras sale exacto
+        contexto.prec = multiplo.numerator.bit_length() + multiplo.denominator.bit_length()
+        return Decimal(multiplo.numerator) / Decimal(multiplo.denominator)
+
+
+def _quitar_el_ruido(cruda: Mapping[str, Any], m: Comprobado) -> tuple[dict[str, Any], int]:
+    """La fila con su entrada, su stop inicial y su salida ya sin ruido, y en cuántas de las tres lo
+    había. El resultado en USD no se toca, y lo que no es un número se queda como está."""
+    _, _, c_entrada, c_stop, c_salida, _, _ = m.cabeceras
+    limpia, celdas = dict(cruda), 0
+    for columna in (c_entrada, c_stop, c_salida):
+        texto = _celda(cruda, columna)
+        if CELDA.fullmatch(texto) is None:
+            continue
+        leido = Decimal(texto)
+        precio = precio_sin_ruido(leido, m.unidad)
+        if precio != leido:
+            limpia[columna] = format(precio, "f")
+            celdas += 1
+    return limpia, celdas
+
+
 def _vacia_o_a_0(texto: str) -> bool:
     return not texto or (CELDA.fullmatch(texto) is not None and Decimal(texto) == 0)
 
@@ -1355,11 +1390,20 @@ def comprobar_por_dentro(ruta: Path, m: Comprobado) -> None:
             raise mal("una celda de las columnas declaradas no es de las que el lector lee bien")
 
 
-def leer_libro(m: Comprobado, ruta: Path, crit: Criterio, raiz: Path) -> list[Fila]:
+def leer_libro(
+    m: Comprobado,
+    ruta: Path,
+    crit: Criterio,
+    raiz: Path,
+    con_ruido: dict[str, int] | None = None,
+) -> list[Fila]:
     """Las filas llenadas del mes, sin juntar, por el lector único, con todos sus días pedidos.
 
     El lector aparta las filas de otro mes sin decir cuántas: por eso se declaran, y las tres
-    cuentas (todas, las de otro mes y las que no se llenaron) tienen que cuadrar."""
+    cuentas (todas, las de otro mes y las que no se llenaron) tienen que cuadrar.
+
+    El ruido de los decimales se quita aquí, antes de mirar nada de ninguna fila: lo que sigue
+    solo ve precios limpios. En `con_ruido` se apunta en cuántas celdas del mes lo había."""
     try:
         if sha256_de(ruta) != m.sha256:
             raise _parada("libro/sha", m.mes, f"{PRIMERO}; el sha del libro no es el declarado")
@@ -1381,6 +1425,10 @@ def leer_libro(m: Comprobado, ruta: Path, crit: Criterio, raiz: Path) -> list[Fi
         ) from None
     if len(crudas) + m.de_otro_mes != m.filas:
         raise _parada("libro/recuento", m.mes, f"{PRIMERO}; no trae las filas declaradas")
+    limpias = [_quitar_el_ruido(cruda, m) for cruda in crudas]
+    crudas = [limpia for limpia, _ in limpias]
+    if con_ruido is not None:
+        con_ruido[m.mes] = sum(celdas for _, celdas in limpias)
     llenadas = [cruda for cruda in crudas if not _es_sin_llenar(cruda, m)]
     if len(crudas) - len(llenadas) != m.sin_llenar:
         raise _parada(
@@ -2066,10 +2114,15 @@ def _mirar_el_freno(
 
 
 def resolver(
-    crit: Criterio, decl: Declaracion, filas: Mapping[str, Sequence[Fila]], modo: str
+    crit: Criterio,
+    decl: Declaracion,
+    filas: Mapping[str, Sequence[Fila]],
+    modo: str,
+    con_ruido: Mapping[str, int] | None = None,
 ) -> tuple[int, list[str], bool]:
     """(código, líneas, si lleva los sha256), con los libros ya leídos y sin ninguna IO. Lo que se
-    sabe sin abrirlos lo mira antes `no_toca`."""
+    sabe sin abrirlos lo mira antes `no_toca`. `con_ruido`: por mes, las celdas de precio en que
+    `leer_libro` quitó ruido; solo se dice en el cálculo entero."""
     sueltas, filas = filas, {mes: juntar_apuestas(suyas) for mes, suyas in filas.items()}
     comprobados = decl.comprobados()
     abarca = {m.mes: _dias_que_abarca(m, filas[m.mes]) for m in comprobados}
@@ -2108,7 +2161,9 @@ def resolver(
         )
         return NO_CALCULA, [_linea_no_calcula("costes-sin-leer", texto)], False
     formas, restas = medir_formas(ops, dias, decl, crit)
-    lineas = _informe(comprobados, filas, sueltas, ops, formas, restas, dias, decl, crit)
+    lineas = _informe(
+        comprobados, filas, sueltas, ops, formas, restas, dias, decl, crit, con_ruido or {}
+    )
     return CALCULO, _rotular(lineas, comprobados, crit), True
 
 
@@ -2122,6 +2177,7 @@ def _informe(
     dias: Sequence[str],
     decl: Declaracion,
     crit: Criterio,
+    con_ruido: Mapping[str, int],
 ) -> list[str]:
     """Las líneas del cálculo completo, sin el rótulo de enero ni el sello."""
     sin_stop = sum(f.stop is None for m in comprobados for f in filas[m.mes])
@@ -2130,6 +2186,7 @@ def _informe(
     sin_signo = sum(o.p == 0 for o in una_a_una)
     casan = sum(o.p != 0 and _signo(o.p) == o.signo_usd for o in una_a_una)
     lecturas = [forma.lectura for forma in formas.values()]
+    ruido = [f"{m.mes}, {con_ruido[m.mes]}" for m in comprobados if con_ruido.get(m.mes)]
     lineas = [
         "## La medida",
         f"N {len(ops)}; meses: {_juntos([m.mes for m in comprobados])}",
@@ -2141,6 +2198,14 @@ def _informe(
         *(
             f"{m.mes}: {m.escala}; días declarados sin velas {len(m.sin_velas)}"
             for m in comprobados
+        ),
+        *(
+            [
+                "celdas de precio leídas como el múltiplo más cercano de la unidad mínima, por el "
+                f"ruido de sus decimales: {'; '.join(ruido)}"
+            ]
+            if ruido
+            else []
         ),
         "## Costes reales",
         *_lineas_de_costes(comprobados, decl, crit),
@@ -2204,10 +2269,13 @@ def medir(
         negativa = no_toca(crit, decl, modo)
         if negativa is not None:
             return NO_CALCULA, [_linea_no_calcula(*negativa)]
-        filas = {m.mes: leer_libro(m, rutas[m.mes], crit, raiz) for m in decl.comprobados()}
+        con_ruido: dict[str, int] = {}
+        filas = {
+            m.mes: leer_libro(m, rutas[m.mes], crit, raiz, con_ruido) for m in decl.comprobados()
+        }
         comprobar_escalas(decl.comprobados(), filas)
         comprobar_control(decl.comprobados(), filas, crit)
-        codigo, lineas, con_sello = resolver(crit, decl, filas, modo)
+        codigo, lineas, con_sello = resolver(crit, decl, filas, modo, con_ruido)
         if con_sello:
             lineas = [*lineas, f"sha256 de la declaración: {sha}"]
             lineas += [f"sha256 de {nombre}: {suyo}" for nombre, suyo in crit.shas]

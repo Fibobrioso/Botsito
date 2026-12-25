@@ -145,7 +145,10 @@ Operaciones puntuales sin logica de negocio (llaman al paquete botsito o a git).
   escribe la rama de entrada antes de leer filas; su forma, en el docstring) y cada
   `--libro MES=RUTA` llegan por argumento. Sale con
   0 (un resultado), 2 (el primer error) o 3 (no calcula, y dice por que); nunca imprime un R, un
-  precio, una fecha ni un resultado por operacion o por dia, ni la esperanza de un mes solo. Ninguna
+  precio, una fecha ni un resultado por operacion o por dia, ni la esperanza de un mes solo. Lee la
+  entrada, el stop inicial y la salida sin el ruido de sus decimales: el multiplo de `unidad_minima`
+  mas cercano, si esta a una millonesima de ella o menos (`precio_sin_ruido`, desde
+  `trabajo/conectores-y-decimales`); si lo habia, la lectura completa dice en cuantas celdas. Ninguna
   cifra del criterio dentro; y como las reglas del yaml son prosa y estan programadas, lleva su sha256
   (`REGLAS`) y no corre con otro texto: si se enmienda, se relee el guion y se cambia ese sha. El libro
   tiene que ser el que da la plataforma, sin volver a guardarlo en Excel. En su rama solo lo ejercen

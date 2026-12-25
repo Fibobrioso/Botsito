@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/conectores-y-decimales
 
 ## Current Feature
-Ninguna abierta: trabajo/huso-libro-nas100 cerrada en main (stable/F40t-huso-libro-nas100). Lo siguiente, en la Next Action.
+trabajo/conectores-y-decimales, EN CURSO: los conectores cerrados a las sesiones, el precio que el fichero guarda con ruido en los decimales, y las formas de comando que la guardia no sigue. Encargo docs/encargos/trabajo-conectores-y-decimales.md; informe docs/validation/CONECTORES-Y-DECIMALES.md.
 
 ## Stable Main State
 71382454 · merge de `trabajo/huso-libro-nas100` (tag `stable/F40t-huso-libro-nas100`), sobre `stable/F40s-enmienda-premisa-nasdaq` (9c261b94). Informe docs/validation/HUSO-LIBRO-NAS100.md; el registro del cierre, al final de HISTORIA.
@@ -16,16 +16,16 @@ Ninguna abierta: trabajo/huso-libro-nas100 cerrada en main (stable/F40t-huso-lib
 71382454 · merge trabajo/huso-libro-nas100: el huso de un libro de NAS100 se mide por velas y decide el 80 % (ADR-0104), con sus programas probados con datos inventados · tag stable/F40t-huso-libro-nas100
 
 ## Tests Currently Passing
-2746 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2770 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 
-**AHORA** (2026-12-23). El orden lo decide el consultor en cada encargo; cada entrada dice de qué depende.
+**AHORA** (2026-12-24). El orden lo decide el consultor en cada encargo; cada entrada dice de qué depende.
 
-D. Endurecer la guardia por formas raras de bash, git, awk, sed y PowerShell que ninguna sesión usa (lista en GUION-MISMO-COMANDO.md §1.26). Rama propia, sin prisa: la barrera real sigue siendo el código.
+D. Endurecer la guardia por formas raras de bash, git, awk, sed y PowerShell que ninguna sesión usa (lista en GUION-MISMO-COMANDO.md §1.26). Rama propia, sin prisa: la barrera real sigue siendo el código. Las formas de los huecos 9 y 10 de GUARDIA-BLOQUEA.md ya se niegan o se miran como a su forma corriente (`trabajo/conectores-y-decimales`); queda lo de las tres líneas que esa rama dejó en docs/state/DEUDA.md.
 
 
-F. La salida C, resuelta por ADR-0102: EURUSD en M1 queda congelado y la premisa se mide en NAS100 con docs/plan/PREMISA-NASDAQ.yaml, pre-registrado antes de que llegue ningún libro (R4.11 de la hoja de ruta). Lo siguiente, en este orden: (1) una rama corta antes de abrir julio: cerrar a las sesiones el Google Drive, el Gmail y los demás conectores, que la guardia no mira; las frases que firme Aleks antes de abrir el libro, entre ellas la parte de F5 del salto de una hora; y cómo se lee un número que el fichero guarda con ruido en los decimales, probado con números inventados; (2) la rama de entrada de julio de 2024 en NAS100, con el recorrido de HUSO-LIBRO-NAS100.md, §9, cuando Aleks tenga el libro y el vídeo, SIN ABRIR, y el escrito de la entrega; lo que se apunta del vídeo se cierra con su sha256 antes de abrir el libro (PREMISA-NASDAQ-FRASES.md, F11 y F15). La declaración de los cuatro meses y la operativa las tiene por escrito desde el 2026-12-23, salvo si el trader cierra por partes. Aparte: el programa que compara el vídeo con el libro, antes de declarar comprobado el primer mes, y la vía para leer los costes de US100.cash, antes de la lectura (docs/state/DEUDA.md). Si no hay lectura el 2027-01-31, manda ADR-0103, punto 4. Se congela con esto la sesión 9 (PREPARACION-SESION-9.md), que no se graba sin otro ADR; la línea base sigue siendo anexos/RECORRIDA-CONSTRUCCION-3/cuenta-por-mes.txt, y A-35, A-43, A-48 y A-58 siguen respondidas en parte. El vídeo de mapeo (recibido el 2026-11-18): SIN ABRIR y fuera del repo, no se ingiere; octubre y noviembre de 2026, reservados. R6a, solo lo que sirva para cualquier instrumento.
+F. La salida C, resuelta por ADR-0102: EURUSD en M1 queda congelado y la premisa se mide en NAS100 con docs/plan/PREMISA-NASDAQ.yaml, pre-registrado antes de que llegue ningún libro (R4.11 de la hoja de ruta). Lo siguiente, en este orden: (1) la enmienda única de docs/plan/PREMISA-NASDAQ.yaml, con las respuestas de Aleks del 2026-12-24 y las frases que firma antes de abrir el libro, entre ellas la parte de F5 del salto de una hora; (2) la rama de entrada de julio de 2024 en NAS100, con el recorrido de HUSO-LIBRO-NAS100.md, §9, cuando Aleks tenga el libro y el vídeo, SIN ABRIR, y el escrito de la entrega; lo que se apunta del vídeo se cierra con su sha256 antes de abrir el libro (PREMISA-NASDAQ-FRASES.md, F11 y F15). La declaración de los cuatro meses y la operativa las tiene por escrito desde el 2026-12-23, salvo si el trader cierra por partes. Aparte: el programa que compara el vídeo con el libro, antes de declarar comprobado el primer mes, y la vía para leer los costes de US100.cash, antes de la lectura (docs/state/DEUDA.md). Si no hay lectura el 2027-01-31, manda ADR-0103, punto 4. Se congela con esto la sesión 9 (PREPARACION-SESION-9.md), que no se graba sin otro ADR; la línea base sigue siendo anexos/RECORRIDA-CONSTRUCCION-3/cuenta-por-mes.txt, y A-35, A-43, A-48 y A-58 siguen respondidas en parte. El vídeo de mapeo (recibido el 2026-11-18): SIN ABRIR y fuera del repo, no se ingiere; octubre y noviembre de 2026, reservados. R6a, solo lo que sirva para cualquier instrumento.
 
 
 
@@ -87,8 +87,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 114 (2026-12-23).
+— ninguna desde el Archivo 115 (2026-12-24).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 114 (2026-12-23).
+— ninguna desde el Archivo 115 (2026-12-24).
