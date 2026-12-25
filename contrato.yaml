@@ -1,0 +1,42 @@
+rama: trabajo/enmienda-respuestas-nasdaq
+riesgo: alto  # cambia el criterio pre-registrado de la premisa en NAS100 y la huella que lo fija
+artefacto: docs/validation/ENMIENDA-RESPUESTAS-NASDAQ.md
+tramo: R4
+rutas_permitidas:
+  - docs/plan/PREMISA-NASDAQ.yaml
+  - docs/plan/PREMISA-NASDAQ-FRASES.md
+  - docs/plan/README.md
+  - docs/plan/HOJA-DE-RUTA.md  # R4.11, solo sus Refs
+  - docs/adr/0105-*.md  # nuevo
+  - docs/adr/0102-*.md  # solo un recuadro
+  - docs/adr/0103-*.md  # solo una nota
+  - docs/adr/README.md
+  - scripts/medir_premisa_nasdaq.py  # solo la huella de la regla
+  - scripts/README.md
+  - tests/unit/test_premisa_nasdaq.py
+  - docs/validation/ENMIENDA-PREMISA-NASDAQ.md  # solo un recuadro
+  - docs/validation/ENMIENDA-RESPUESTAS-NASDAQ.md
+  - docs/validation/HOLDOUT-EXPOSICIONES.md  # las filas de la rama
+  - docs/state/DEUDA.md
+  - docs/state/HISTORIA.md
+  - PROJECT_STATE.md
+  - docs/runbooks/ERRORES-RECURRENTES.md
+  - docs/encargos/trabajo-enmienda-respuestas-nasdaq.md
+rutas_protegidas:
+  - src/
+  - knowledge/
+  - config/
+  - .claude/
+  - data/manifests/
+  - tests/unit/test_medir_premisa_nasdaq.py
+  - tests/unit/test_medir_premisa_nasdaq_matriz.py
+  - tests/unit/oraculo_premisa_nasdaq.py
+  - CLAUDE.md
+  - Makefile
+  - .github/
+  - mql5/
+comprobaciones:
+  - uv run botsito state check
+  - uv run pytest tests/unit/test_premisa_nasdaq.py tests/unit/test_medir_premisa_nasdaq.py -q --tb=line
+  - sha256sum docs/plan/PREMISA-NASDAQ.yaml
+  - make check > make-check.log 2>&1

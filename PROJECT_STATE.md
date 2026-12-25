@@ -4,10 +4,10 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-main
+trabajo/enmienda-respuestas-nasdaq
 
 ## Current Feature
-Ninguna abierta: trabajo/conectores-y-decimales cerrada en main (stable/F40u-conectores-y-decimales). Lo siguiente, en la Next Action.
+trabajo/enmienda-respuestas-nasdaq, EN CURSO: la cuarta enmienda de docs/plan/PREMISA-NASDAQ.yaml, con su ADR y las frases, antes de abrir nada del trader en NAS100. Encargo docs/encargos/trabajo-enmienda-respuestas-nasdaq.md; informe docs/validation/ENMIENDA-RESPUESTAS-NASDAQ.md.
 
 ## Stable Main State
 c0b895eb · merge de `trabajo/conectores-y-decimales` (tag `stable/F40u-conectores-y-decimales`), sobre `stable/F40t-huso-libro-nas100` (71382454). Informe docs/validation/CONECTORES-Y-DECIMALES.md; el registro del cierre, al final de HISTORIA.
@@ -87,8 +87,8 @@ Las que solo vivian aqui y se quedan (`docs/state/README.md`). Change Regimes de
 
 ## Completed Features
 Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/README.md`).
-— ninguna desde el Archivo 115 (2026-12-24).
+— ninguna desde el Archivo 116 (2026-12-25).
 
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
-— ninguna desde el Archivo 115 (2026-12-24).
+— ninguna desde el Archivo 116 (2026-12-25).
