@@ -29651,3 +29651,62 @@ enmienda (ADR-0105) añade lo que tienen que hacer el comando y el programa del 
 - Si el trader dice que cierra por partes o que abre más de una orden para la misma idea, medidas.misma_apuesta de docs/plan/PREMISA-NASDAQ.yaml cambia con otra enmienda antes de abrir ningún libro (ENMIENDA-PREMISA-NASDAQ.md, «Lo que queda para después»). Dueño: el consultor, con la respuesta del trader.
 
   (`docs/state/DEUDA.md:140`; la línea nueva sigue en su sitio.)
+
+# Next Action HECHA · F · sale de PROJECT_STATE.md en trabajo/enmienda-respuestas-nasdaq (2026-12-25)
+
+Solo el tramo de «Lo siguiente, en este orden:» hasta «Aparte: […] (docs/state/DEUDA.md).». **F sigue viva**: de ese tramo
+está HECHO el punto (1), la enmienda única del yaml; el (2) pasa a ser el (3), y lo de «Aparte» pasa a los puntos (1) y (2)
+nuevos (orden de cierre, B). Texto literal de lo que sale:
+
+Lo siguiente, en este orden: (1) la enmienda única de docs/plan/PREMISA-NASDAQ.yaml, con las respuestas de Aleks del 2026-12-24 y las frases que firma antes de abrir el libro, entre ellas la parte de F5 del salto de una hora; (2) la rama de entrada de julio de 2024 en NAS100, con el recorrido de HUSO-LIBRO-NAS100.md, §9, cuando Aleks tenga el libro y el vídeo, SIN ABRIR, y el escrito de la entrega; lo que se apunta del vídeo se cierra con su sha256 antes de abrir el libro (PREMISA-NASDAQ-FRASES.md, F11 y F15). La declaración de los cuatro meses y la operativa las tiene por escrito desde el 2026-12-23, salvo si el trader cierra por partes. Aparte: el programa que compara el vídeo con el libro, antes de declarar comprobado el primer mes, y la vía para leer los costes de US100.cash, antes de la lectura (docs/state/DEUDA.md).
+
+# Registro de cierre · `trabajo/enmienda-respuestas-nasdaq` (2026-12-25)
+
+- **El tag.** `stable/F40v-enmienda-respuestas-nasdaq`, comprobado inexistente en local y en origin antes de este commit.
+  El merge es `git rev-parse "stable/F40v-enmienda-respuestas-nasdaq^{commit}"`, y su sha queda en `Last Stable Commit`.
+- **La orden.** Orden de cierre de Aleks del 2026-12-25, revisada por el consultor, sobre `458bfe8b` en
+  `fix/enmienda-respuestas-nasdaq`. Recibida hacia las 14:31 de Lima y copiada tal cual al final del encargo y en el
+  informe en el PASO 1 (`e272c6c5`). Aleks escribió después `/cerrar-rama`, que cargó la skill como comando; el PASO 2
+  empezó hacia las 15:12. La rama no cambia RITUAL.md ni la skill.
+  - La rama tenía 5 commits sobre `main` (`dd396785`) al terminar el PASO 1; con este, 6.
+  - Este commit cae el mismo día que la fila de HOLDOUT de la rama, así que no hace falta otra.
+- **Lo hecho** (ENMIENDA-RESPUESTAS-NASDAQ.md):
+  - **La cuarta enmienda** de `docs/plan/PREMISA-NASDAQ.yaml`, con las respuestas de Aleks del 2026-12-24, antes de abrir
+    nada del trader en NAS100: ADR-0105, el yaml (sha256 `b7dbb36f…243c`) y PREMISA-NASDAQ-FRASES.md (`da510766…20f0`).
+    No cambia ninguna cifra; del comando `scripts/medir_premisa_nasdaq.py` solo cambia la huella, y no se toca `src/`,
+    `knowledge/`, `config/` ni `.claude/`.
+  - **Los casos que siguen sin decidir** son veintiuno (§3.4), más dos que se preguntan antes del freno. Los contesta
+    Aleks antes de que se abra ningún vídeo.
+  - **Los lectores del texto nuevo:** tres, ninguno del todo en frío. Sus informes no están en el repo: los guarda el
+    consultor.
+  - **Tests:** siguen siendo 2770 funciones. El `make check` del PASO 1 dio 5966 passed y 6 xfailed.
+- **CI** (de Linux, por `fix/enmienda-respuestas-nasdaq`). Un run, el 51828675988 sobre `458bfe8b`, la entrega: «1 failed,
+  5868 passed, 103 skipped», y el fallo es el aceptado (`test_state_check_ok_on_real_repo`, por el nombre `fix/`): la CI
+  de fix/ ACEPTADA. Ni cancelado ni relanzado. El PASO 1 no va a `fix/`, porque no cambia nada que se ejecute (orden,
+  1.7), y este `chore(cierre)`, tampoco.
+- **Revisor.** Dos pasadas: la entrega (0 bloquea, 3 importa y 4 menor) y sus arreglos (0, 1 y 0).
+- **Las decisiones de la orden.**
+  1. `una_a_una` y `misma_apuesta` no se contradicen: la segunda es la regla particular. Lo que falta es el caso 16.
+  2. El lector limpio lo lanzó el consultor, y no se lanza otro. No ve en lo que encontró nada que pida tocar el yaml.
+  3. Los casos de §3.4 los pregunta el consultor a Aleks sin decirle qué le hace a un mes cada opción, y entran como
+     frases nuevas, en su rama, sin tocar el yaml y antes de abrir ningún vídeo.
+  4. La redacción de las frases se deja.
+  5. Las seis desviaciones, aceptadas. Que los dos primeros lectores no fueran en frío es culpa de la respuesta del
+     consultor a la PARADA 1. Ninguna negativa rodeó un control.
+  6. Las líneas 120, 124 y 140 de `DEUDA.md` se quedan como las dejó la rama, con su texto de antes en HISTORIA.
+  7. La hoja: R4.11 sigue ABIERTA, con la enmienda HECHA. La Next Action: cambian la fecha de «AHORA» y F.
+  8. La deuda: nada más que lo de la rama, de 123 viñetas a 124.
+- **Lo que no se miró.** «Marcador» y «Fechas fijas» de la hoja de ruta, vetadas por LECTURA.md: R4.11 se leyó y se editó
+  por número de línea.
+- **Negativas de la guardia desde el PASO 1.** Ninguna hasta este commit. Las de antes están en el informe.
+- **PROJECT_STATE.md**, por debajo de 25.000 bytes con la Next Action nueva. Nada a Completed Features ni a Change Log.
+- **Commits de la rama** (6):
+  - `3091d86d` la apertura, con el Archivo 116 y la fila del día;
+  - `a0057cc9` la fase 0 y la PARADA 1;
+  - `fd7fbe10` la enmienda: el yaml, las frases, ADR-0105 y las dos huellas;
+  - `458bfe8b` la entrega: las deudas, el informe y el revisor;
+  - `e272c6c5` el PASO 1 de la orden de cierre;
+  - y este, `chore(cierre)`. Sale el contrato, y entran este registro, la fila de ERRORES-RECURRENTES, la Next Action y
+    la hoja de ruta.
+- **Las filas de HOLDOUT-EXPOSICIONES de la rama.** Una, del 2026-12-25 (vista con `git diff -U0 main`); cubre también los
+  `make check` del PASO 1 y de este commit.
