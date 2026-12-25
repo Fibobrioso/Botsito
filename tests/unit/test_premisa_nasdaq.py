@@ -1,6 +1,7 @@
 """La premisa en el NAS100, pre-registrada antes de que el libro del trader llegue a nadie del
-proyecto (ADR-0102, punto 5, enmendado por ADR-0103; `docs/plan/PREMISA-NASDAQ.yaml`; ramas
-`trabajo/adr-premisa-nasdaq` y `trabajo/enmienda-premisa-nasdaq`).
+proyecto (ADR-0102, punto 5, enmendado por ADR-0103 y ADR-0105;
+`docs/plan/PREMISA-NASDAQ.yaml`; ramas `trabajo/adr-premisa-nasdaq`,
+`trabajo/enmienda-premisa-nasdaq` y `trabajo/enmienda-respuestas-nasdaq`).
 
 El modelo es `tests/unit/test_premisa_costes.py`: el yaml se fija por su sha256, escrito aqui, asi
 que cambiar un byte exige cambiar este test a la vista en el mismo commit. Ademas se lee con el
@@ -9,12 +10,12 @@ operativa que manda, el plazo de lo que se le pide al trader, las siete condicio
 vale» con sus porcentajes, el margen de la hora al contar velas, las claves y los ordenes de la
 lectura y del freno, los limites de cuenta y sus dos riesgos, lo que hereda de
 MEDIDA-COSTES-2024.yaml con un veredicto por error, que las claves a las que remite existen y que no
-copia ninguna cifra ya pre-registrada; lo que cambia la tercera enmienda, por su frase; y varias
-mutaciones rompen a proposito.
+copia ninguna cifra ya pre-registrada; lo que cambian la tercera enmienda y la cuarta, por su
+frase; y varias mutaciones rompen a proposito.
 
-Enmendado tres veces antes de que llegue ningun libro: dos el 2026-12-21, con la respuesta del
-consultor a la revision y con su orden de cierre, y la tercera con ADR-0103; las versiones
-anteriores son las de 731a3ddf, 3dd0ff3a y 6556d0e6.
+Enmendado cuatro veces antes de que llegue ningun libro: dos el 2026-12-21, con la respuesta del
+consultor a la revision y con su orden de cierre, la tercera con ADR-0103 y la cuarta con
+ADR-0105; las versiones anteriores son las de 731a3ddf, 3dd0ff3a, 6556d0e6 y 2f789e72.
 """
 
 from __future__ import annotations
@@ -49,7 +50,7 @@ F17 = RAIZ / "docs" / "plan" / "F17-HISTORIAL.yaml"
 CRITERIO = RAIZ / "knowledge" / "cases" / "criterio_fidelidad.yaml"
 PARAMETROS = RAIZ / "knowledge" / "spec" / "parametros.yaml"
 PERFIL = RAIZ / "knowledge" / "cuentas" / "ftmo-2step-swing-100k.yaml"
-SHA256 = "f2eb169c89cfe331d02702afcce7c31a756d627ecba718be33bd7b1d9b270bc3"
+SHA256 = "b7dbb36fdd26616ea9c81c6a8de0a1acb9d222b0626dd2c08dfd16a7dde2243c"
 
 CLAVES = [
     "decidido_el", "decision", "instrumento", "meses", "condiciones", "operativa", "cuando_vale",
@@ -96,7 +97,7 @@ LIMITES = {
     "si_no_cabe_en_ninguno", "si_solo_cabe_con_el_menor", "cuales", "cuenta", "mueve", "dia",
     "saldo_de_corte", "saldos_por_operacion", "abiertas_a_las_00_00", "falla_d", "falla_e", "la_f",
 }  # fmt: skip
-# Lo que la tercera enmienda cambia y no es una cifra: clave y un trozo de su texto.
+# Lo que la tercera enmienda y la cuarta cambian y no es una cifra: clave y un trozo de su texto.
 REGLAS_NUEVAS = [
     ("meses.los_demas", "se piden siempre los cuatro"),
     ("meses.los_demas", "ninguna cifra ni ninguna lectura decide que entre un mes"),
@@ -245,6 +246,52 @@ REGLAS_NUEVAS = [
     ("medidas.misma_apuesta", "dos sin stop inicial cuentan como el mismo"),
     ("lectura.despues_de_leer", "o por si_el_comando_para, y solo si el freno"),
     ("imprime_sin_lectura", "por margen con condiciones.riesgo_por_operacion"),
+    # La cuarta enmienda (ADR-0105): las respuestas de Aleks sobre el vídeo, el libro y los costes.
+    ("meses.condicion", "volver atrás en ella solo para dibujar, o solo para repetir"),
+    ("meses.condicion", "ese mismo día del gráfico, aunque se vuelva desde otro día"),
+    ("meses.condicion", "si se leen los tres datos de las dos, sigue siendo esa única pasada"),
+    ("meses.condicion", "una orden pendiente que la plataforma quitó al volver atrás"),
+    ("meses.condicion", "se pone cualquier otra, se quita o se cambia una"),
+    ("meses.condicion", "se le mueve el stop a una operación que se reabrió"),
+    ("meses.condicion", "también la de empezar de nuevo un mes que ya estaba grabando, no lo es"),
+    ("meses.condicion", "la diga él, cuando sea, o la enseñe el vídeo"),
+    ("meses.condicion", "las filas de este mes que trae el libro de otro mes de la lista"),
+    ("meses.condicion", "salvo la que casa a la medianoche"),
+    ("meses.condicion", "lo que de este mes enseñe solo el vídeo de otro no cuenta"),
+    (
+        "operativa.deja_entradas_sin_tomar",
+        "una entrada que se borró al volver atrás cuenta como borrada, fuera cual fuera el motivo",
+    ),
+    ("operativa.deja_entradas_sin_tomar", "con otra entrada u otro stop es repetirla"),
+    ("operativa.deja_entradas_sin_tomar", "también si él dice que era otra idea"),
+    ("operativa.deja_entradas_sin_tomar", "repite a una sola de las borradas"),
+    ("operativa.deja_entradas_sin_tomar", "no cuenta la que se sabe que se llenó"),
+    ("cuando_vale.usa_solo", "la salida solo en reabiertas"),
+    ("cuando_vale.reabiertas", "la salida del vídeo con la del libro, la última que se ve"),
+    ("cuando_vale.reabiertas", "aquí sí vale el aviso de cierre"),
+    ("cuando_vale.reabiertas", "la compara quien no es Aleks"),
+    ("cuando_vale.reabiertas", "sin decir cómo acabó ninguna, y la fila se queda como estaba"),
+    ("cuando_vale.una_a_una", "la que en su día no tiene ninguna fila libre de su dirección"),
+    ("cuando_vale.una_a_una", "del día de antes o del de después"),
+    ("cuando_vale.una_a_una", "si esa fila es de otro mes, sigue fuera de todo"),
+    ("cuando_vale.dudosas", "la vuelve a mirar antes otro lector, que no sabe por qué se le pide"),
+    ("cuando_vale.dudosas", "queda con ese estado, y si no, va a sin comprobar"),
+    (
+        "cuando_vale.comprobado_si_se_cumplen_las_siete.sin_fila",
+        "si no tiene fila, solo se dice y no cuenta aquí",
+    ),
+    ("medidas.sin_llenar", "solo para este límite y sin entrar en las filas del mes"),
+    ("medidas.fila_de_otro_mes", "salvo la hora y la dirección para lo que dice"),
+    ("medidas.misma_apuesta", "si le quedan filas libres, casa después"),
+    ("medidas.misma_apuesta", "primero con las llenadas del otro lado que se quedaron sin fila"),
+    ("medidas.misma_apuesta", "después con las que no se sabe si se llenaron"),
+    ("medidas.misma_apuesta", "cuentan también como una, y manda la más segura"),
+    ("medidas.misma_apuesta", "el libro cuenta una por fila llenada"),
+    ("medidas.en_dolares", "incluida la comisión de esa fila"),
+    ("costes_reales.cuando_se_leen", "restando la comisión, como dice comision"),
+    ("costes_reales.cubrir", "no cuentan los minutos en que US100.cash está cerrado"),
+    ("costes_reales.cubrir", "dentro de un hueco ni lo alargan ni lo cortan"),
+    ("limites_de_cuenta.abiertas_a_las_00_00", "la que abre a las 00:00:00 en punto cuenta"),
 ]
 HEREDA = {
     "columnas", "control", "al_lector", "remuestreo", "en_un_error", "no_imprime", "no_decide",
@@ -302,7 +349,7 @@ def _pre_registradas() -> set[str]:
 
 
 def problemas(doc: Any) -> list[str]:
-    """Lo que no casa con D2 de `trabajo/adr-premisa-nasdaq` ni con ADR-0103."""
+    """Lo que no casa con D2 de `trabajo/adr-premisa-nasdaq` ni con ADR-0103 ni ADR-0105."""
     if not isinstance(doc, dict):
         return ["el yaml no es un mapa"]
     salida: list[str] = [f"valor nulo en {r}" for r in _nulos(doc)]
@@ -429,14 +476,16 @@ def test_no_queda_nada_de_reponer_ni_de_dos_lecturas() -> None:
     assert [t for t in textos if "repone" in t] == [leer_yaml(RUTA)["cuando_vale"]["si_algo_falla"]]
 
 
-def test_lo_que_dice_la_tercera_enmienda() -> None:
-    """Cada regla nueva, por la frase que la lleva; las que ve el comando, ademas, en sus tests."""
+def test_lo_que_dicen_la_tercera_enmienda_y_la_cuarta() -> None:
+    """Cada regla nueva de la tercera y de la cuarta, por la frase que la lleva; las que ve el
+    comando, ademas, en sus tests. La cuarta quita una frase que no usaba ninguna regla."""
     doc = leer_yaml(RUTA)
     for clave, frase in REGLAS_NUEVAS:
         nodo: Any = doc
         for paso in clave.split("."):
             nodo = nodo[paso]
         assert frase in str(nodo), (clave, frase)
+    assert "su resultado en USD la suma" not in doc["medidas"]["misma_apuesta"]
     assert "percentil_remuestreo" in doc["remuestreo"]["con"]
     admitidos = doc["hereda_de_medida_2024"]["errores_en_su_orden"][5]["como"]
     assert (

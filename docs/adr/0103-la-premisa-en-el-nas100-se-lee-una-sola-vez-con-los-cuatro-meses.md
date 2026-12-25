@@ -137,6 +137,10 @@ De lo que ADR-0100 descartó: su alternativa 3, repetir meses ya operados, no se
 - La declaración que escribe la rama de entrada cambia de forma.
 - `docs/plan/PREMISA-NASDAQ-FRASES.md`, con las frases F1 a F16, que son de Aleks por la vía de
   `lectura.caso_no_previsto`; si una y el yaml chocan, manda el yaml.
+  > **NOTA del 2026-12-25 (ADR-0105, `trabajo/enmienda-respuestas-nasdaq`; no reescribe el cuerpo).** Las
+  > frases ya no son solo F1 a F16: cambian F3, F5, F10, F11, F13 y F14, sale la nota que dejaba pendiente la
+  > parte de F5 del salto de una hora, y entran F17 y F18. Sigue mandando el yaml, que tiene una cuarta
+  > enmienda.
 - Siete huecos del yaml, que salieron al escribir la matriz de casos antes que el comando, se
   cerraron con la frase más corta; el consultor los aceptó el 2026-12-23
   (`docs/validation/ENMIENDA-PREMISA-NASDAQ.md`, al principio y en «Respuesta del consultor a la

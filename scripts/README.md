@@ -134,8 +134,8 @@ Operaciones puntuales sin logica de negocio (llaman al paquete botsito o a git).
   (`tests/unit/test_medir_premisa_costes.py`, con libros y declaraciones sinteticos). No se ha
   ejecutado nunca con un libro real y ya no se va a ejecutar: su rama, la de julio de 2024 en EURUSD,
   no se hace (ADR-0102, punto 3). La premisa se mide en NAS100, con `medir_premisa_nasdaq.py`.
-- `medir_premisa_nasdaq.py`: R4.11 (ADR-0102 y ADR-0103; ramas `trabajo/comando-premisa-nasdaq` y
-  `trabajo/enmienda-premisa-nasdaq`): la
+- `medir_premisa_nasdaq.py`: R4.11 (ADR-0102, ADR-0103 y ADR-0105; ramas
+  `trabajo/comando-premisa-nasdaq` y `trabajo/enmienda-premisa-nasdaq`): la
   medida del backtest del trader en NAS100 y su lectura, con el criterio pre-registrado de
   `docs/plan/PREMISA-NASDAQ.yaml`. Mide la R de cada operacion con P tal cual y con P menos el spread,
   su esperanza y dos percentiles por dias, la lectura de cada forma y la final con sus rebajas, y
