@@ -20,8 +20,9 @@ phase: post-F14 (rama `trabajo/enmienda-respuestas-nasdaq`, R4 de la hoja de rut
 1. **Lo que contestó Aleks entra en la regla ahora**, antes de que nadie abra ningún libro ni ningún vídeo
    del trader en NAS100. Es la cuarta enmienda de `docs/plan/PREMISA-NASDAQ.yaml`, con cambios en las
    frases F3, F5, F10, F11, F13 y F14 y dos nuevas, F17 y F18. Las respuestas y su sitio, en la tabla de abajo.
-2. **Lo que añade el consultor y nadie preguntó** son los puntos de la lista que va detrás. Aleks aprobó los
-   dieciocho primeros al pegar el encargo, y los demás, al pegar la respuesta a la PARADA 1.
+2. **Lo que añade el consultor y nadie preguntó** son los puntos de la lista que va detrás, más los seis
+   detalles que van al final de ella. Aleks aprobó los dieciocho primeros puntos al pegar el encargo; los
+   demás, y los textos enteros, al pegar la respuesta a la PARADA 1.
 3. **Lo que se sabía al decidir** queda escrito en su apartado, sin adornos.
 4. **Lo que no cambia:** los meses, los porcentajes, las tolerancias, los costes mínimos, el remuestreo, el
    freno, la lectura y los límites de cuenta: ninguna cifra. Tampoco cambian `src/`, `knowledge/`,
@@ -211,6 +212,16 @@ Entre corchetes, su sitio.
 37. Antes del freno se mira siempre si la plataforma enseña comisión, y se apunta con su día. [F14]
 38. F14 la cumple también, sin historial o antes del freno, quien lance el comando. [«Quién las usa», en las
     frases]
+
+Y seis detalles que están en los textos que aprobó Aleks y no en esa lista; los encontró el revisor de la rama:
+
+- El otro lector que vuelve a mirar una dudosa no sabe por qué se le pide. [`cuando_vale.dudosas`]
+- Los dos lectores leen por separado y solo con las imágenes. [F18]
+- Lo que sale solo de la voz, la sesión lo lee en el trozo de la entrada y sin leer cómo acaba. [F18]
+- Con el libro abierto se vuelve al vídeo solo para las filas sin pareja y para la segunda pasada de F6, aparte de
+  lo que vuelve a mirar otro lector y de las reabiertas. [F18]
+- La hora del gráfico por la que se vuelve tiene que estar apuntada antes de abrir el libro. [F18]
+- Se dice cuántas filas quedan sin comprobar por no localizadas. [F18]
 
 ## Problema que resuelve
 

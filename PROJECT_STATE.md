@@ -7,7 +7,7 @@
 trabajo/enmienda-respuestas-nasdaq
 
 ## Current Feature
-trabajo/enmienda-respuestas-nasdaq, EN CURSO, contestada la PARADA 1 y aplicada: la cuarta enmienda de docs/plan/PREMISA-NASDAQ.yaml, con ADR-0105 y las frases, antes de abrir nada del trader en NAS100. Encargo docs/encargos/trabajo-enmienda-respuestas-nasdaq.md; informe docs/validation/ENMIENDA-RESPUESTAS-NASDAQ.md.
+trabajo/enmienda-respuestas-nasdaq, lista para revisión, NO cerrada: la cuarta enmienda de docs/plan/PREMISA-NASDAQ.yaml, con ADR-0105 y las frases, antes de abrir nada del trader en NAS100. Encargo docs/encargos/trabajo-enmienda-respuestas-nasdaq.md; informe docs/validation/ENMIENDA-RESPUESTAS-NASDAQ.md.
 
 ## Stable Main State
 c0b895eb · merge de `trabajo/conectores-y-decimales` (tag `stable/F40u-conectores-y-decimales`), sobre `stable/F40t-huso-libro-nas100` (71382454). Informe docs/validation/CONECTORES-Y-DECIMALES.md; el registro del cierre, al final de HISTORIA.

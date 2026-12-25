@@ -29622,3 +29622,13 @@ Las cerradas desde el ultimo archivo; el cierre no anade nada (`docs/state/READM
 ## Change Log
 Las entradas desde el ultimo archivo; el cierre no anade ninguna (`docs/state/README.md`).
 — ninguna desde el Archivo 115 (2026-12-24).
+
+# Technical Debt PAGADA · sale de docs/state/DEUDA.md en trabajo/enmienda-respuestas-nasdaq (2026-12-25)
+
+Condición (a), PAGADA (D5 del encargo de trabajo/enmienda-respuestas-nasdaq). Su texto literal en `docs/state/DEUDA.md`, con su
+evidencia:
+
+- En docs/plan/PREMISA-NASDAQ.yaml, medidas.misma_apuesta, «su resultado en USD la suma» no lo usa ninguna regla (ENMIENDA-PREMISA-NASDAQ.md, «Lo que se hizo con los hallazgos del revisor», a4 de la primera pasada). Dueño: la próxima rama que enmiende ese yaml.
+
+  (`docs/state/DEUDA.md:142`.) Condición (a): la frase sale de `medidas.misma_apuesta` en la cuarta enmienda, commit fd7fbe10 de
+  esa rama (ADR-0105). Lo fija `tests/unit/test_premisa_nasdaq.py`.
