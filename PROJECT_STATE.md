@@ -4,16 +4,16 @@
 > `docs/state/README.md`.
 
 ## Current Branch
-trabajo/enmienda-respuestas-nasdaq
+main
 
 ## Current Feature
-trabajo/enmienda-respuestas-nasdaq, lista para revisión, NO cerrada: la cuarta enmienda de docs/plan/PREMISA-NASDAQ.yaml, con ADR-0105 y las frases, antes de abrir nada del trader en NAS100. Encargo docs/encargos/trabajo-enmienda-respuestas-nasdaq.md; informe docs/validation/ENMIENDA-RESPUESTAS-NASDAQ.md.
+Ninguna abierta: trabajo/enmienda-respuestas-nasdaq cerrada en main (stable/F40v-enmienda-respuestas-nasdaq). Lo siguiente, en la Next Action.
 
 ## Stable Main State
-c0b895eb · merge de `trabajo/conectores-y-decimales` (tag `stable/F40u-conectores-y-decimales`), sobre `stable/F40t-huso-libro-nas100` (71382454). Informe docs/validation/CONECTORES-Y-DECIMALES.md; el registro del cierre, al final de HISTORIA.
+0f1b9c41 · merge de `trabajo/enmienda-respuestas-nasdaq` (tag `stable/F40v-enmienda-respuestas-nasdaq`), sobre `stable/F40u-conectores-y-decimales` (c0b895eb). Informe docs/validation/ENMIENDA-RESPUESTAS-NASDAQ.md; el registro del cierre, al final de HISTORIA.
 
 ## Last Stable Commit
-c0b895eb · merge trabajo/conectores-y-decimales: los conectores cerrados en esta carpeta, el precio con ruido en los decimales se lee en su unidad, y la guardia para las formas que no seguia · tag stable/F40u-conectores-y-decimales
+0f1b9c41 · merge trabajo/enmienda-respuestas-nasdaq: la cuarta enmienda del criterio en NAS100, con las respuestas de Aleks y sus frases (ADR-0105) · tag stable/F40v-enmienda-respuestas-nasdaq
 
 ## Tests Currently Passing
 2770 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
