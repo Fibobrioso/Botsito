@@ -29632,3 +29632,22 @@ evidencia:
 
   (`docs/state/DEUDA.md:142`.) Condición (a): la frase sale de `medidas.misma_apuesta` en la cuarta enmienda, commit fd7fbe10 de
   esa rama (ADR-0105). Lo fija `tests/unit/test_premisa_nasdaq.py`.
+
+# Technical Debt REESCRITA · excepción declarada en trabajo/enmienda-respuestas-nasdaq (2026-12-25)
+
+La mandan D5 del encargo de trabajo/enmienda-respuestas-nasdaq y la orden de cierre de esa rama (1.6), que da por buenas las
+tres líneas como las dejó la rama. El motivo: el trader contestó el 2026-12-24 sobre si cierra por partes, y la cuarta
+enmienda (ADR-0105) añade lo que tienen que hacer el comando y el programa del vídeo. Su texto literal en el
+`docs/state/DEUDA.md` de `main` (dd396785):
+
+- El exportador y el lector de F17 no admiten meses fuera de construccion, así que hoy no hay vía para leer el historial de US100.cash de 2024 (docs/plan/PREMISA-NASDAQ.yaml, costes_reales); sin esos costes, o sin el escrito de Aleks de que no hay vía, la lectura de la premisa no se lanza, y si la comisión no es 0 falta programar costes_reales.comision en scripts/medir_premisa_nasdaq.py, que hoy para con 3 (docs/plan/PREMISA-NASDAQ-FRASES.md, F13 y F14; ENMIENDA-PREMISA-NASDAQ.md, «Lo que queda para después»). Dueño: la rama que lea ese historial.
+
+  (`docs/state/DEUDA.md:120`; la línea nueva sigue en su sitio.)
+
+- No hay ningún programa que saque de un vídeo la lista de sus operaciones ni que la case con el libro según cuando_vale de docs/plan/PREMISA-NASDAQ.yaml; en los libros anteriores se comparó operación por operación, sin programa (VIDEO-JULIO.md y VOZ-ENERO-2024.md). Dueño: la rama de entrada de NAS100 o la de su vídeo.
+
+  (`docs/state/DEUDA.md:124`; la línea nueva sigue en su sitio.)
+
+- Si el trader dice que cierra por partes o que abre más de una orden para la misma idea, medidas.misma_apuesta de docs/plan/PREMISA-NASDAQ.yaml cambia con otra enmienda antes de abrir ningún libro (ENMIENDA-PREMISA-NASDAQ.md, «Lo que queda para después»). Dueño: el consultor, con la respuesta del trader.
+
+  (`docs/state/DEUDA.md:140`; la línea nueva sigue en su sitio.)

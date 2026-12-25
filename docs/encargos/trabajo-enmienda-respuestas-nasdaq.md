@@ -605,3 +605,67 @@ guion del mensaje de la sesión.
 >
 > EN EL CHAT, a la 1:47 del 2026-12-25, sin recomendación:
 > - mes de nuevo. Llega al día 10, vuelve al 1 y empieza otra vez. Una vuelta atrás más · un mes que ya había recorrido antes. → Una vuelta atrás más.
+
+## Respuesta del consultor a la entrega: la orden de cierre (2026-12-25)
+
+Recibida hacia las 14:31 de Lima (`date`, 14:31:14 en la primera orden). Copiada tal cual, sacada por un guion del
+mensaje de la sesión.
+
+> ORDEN DE CIERRE de trabajo/enmienda-respuestas-nasdaq (2026-12-25), revisada por el consultor y dada por Aleks al pegarla. Tag: stable/F40v-enmienda-respuestas-nasdaq. Mensaje del merge: «merge trabajo/enmienda-respuestas-nasdaq: la cuarta enmienda del criterio en NAS100, con las respuestas de Aleks y sus frases (ADR-0105)».
+>
+> Haz solo el PASO 1 y para en «PASO 1 terminado». El cierre empieza cuando Aleks escriba /cerrar-rama en su línea.
+>
+> LECTURA: docs/runbooks/LECTURA.md, sin vetos levantados. De docs/plan/HOJA-DE-RUTA.md se lee y se edita solo, por número de línea, R4.11 (476 a 482). Si ha llegado algo de NAS100 del trader, PARADA sin abrirlo ni listarlo. Si algo de esta orden no cuadra con el repo, PARADA. Al lado corren diagnósticos sin rama: no commitean; si ves en el árbol algo que no es tuyo, PARADA. Los make check, con el turno (TURNO-EJECUCION) cogido: cogerlo, ejecutar y soltarlo van en llamadas separadas, y solo se suelta si se vio que tu mkdir salió bien.
+>
+> NO CAMBIA NADA QUE SE EJECUTE NI NINGUNA REGLA: docs/plan/PREMISA-NASDAQ.yaml sigue con sha256 b7dbb36fdd26616ea9c81c6a8de0a1acb9d222b0626dd2c08dfd16a7dde2243c, y docs/plan/PREMISA-NASDAQ-FRASES.md, con da510766ab62ecc5a2dd27363416f05035317480fc9f2c5067644f9bf07f20f0.
+>
+> ================ PASO 1 · en la rama, con el contrato puesto ================
+>
+> 1.1 Copia esta orden TAL CUAL al final del encargo y en el informe, en una sección «## Respuesta del consultor a la entrega», justo antes de «## Estado». Comprueba que el run 51828675988 es de 458bfe8b y ha terminado, cuenta sus fallos en el log y apúntalo en el informe como la CI de fix/ ACEPTADA de la entrega. Si trae otro fallo que test_state_check_ok_on_real_repo, PARADA.
+>
+> 1.2 LO QUE PEDÍAS DECIDIR.
+> 0. una_a_una y misma_apuesta: opción (a), no se contradicen. misma_apuesta es la regla particular. Lo que falta es el caso 16.
+> 1. El lector limpio: lo lanzó el consultor desde su propia sesión el 2026-12-25, con los dos ficheros y nada más. Tampoco fue del todo en frío: también le llegó, sin pedirlo, el mensaje reciente de la conversación, con tu mensaje final. Ese mensaje dice que quedan dieciséis casos, sin decir cuáles, y recomienda confirmar que una_a_una y misma_apuesta no se contradicen; sobre ese punto, su lectura no cuenta como independiente. No se lanza otro: con este han leído el texto nuevo tres, y el primero leyó el borrador. El consultor no ve en lo que encontró nada que pida tocar el yaml. Lo que ya decide la letra se deja fuera, y lo demás es 1.3. Su informe no se pega, por lo mismo que los otros; lo guarda el consultor.
+> 2. Los casos de §3.4: opción (a). El consultor se los pregunta a Aleks sin decirle qué le hace a un mes cada opción, y entran como frases nuevas, en su rama, sin tocar el yaml y antes de abrir ningún vídeo.
+> 3. La redacción: opción (a), se deja.
+>
+> 1.3 LOS CASOS DE §3.4. Quedan veintiuno: quince de los tuyos y seis nuevos. La entrada de la sección lo dice así, con de dónde salen: los lectores, la lista de cambios del programa del vídeo (17 a 19) y el lector del consultor (20 a 22).
+> a) El 7 sale y su número no se reutiliza, porque lo decide la letra: `cuando_vale.estados` remite a VOZ-ENERO-2024.md, §3.0, y allí NO APARECE es no tener «caja, marca ni voz a su hora»; aquí hay caja. Así que la fila queda sin comprobar (`las_demas_filas`), que era la (a); donde F18 diría otra cosa, manda el yaml. La sección lo dice en una línea.
+> b) Tres opciones salen. En el 1 (i), la (c), porque `margen_de_hora` dice que, si la hora no se lee, la fila queda sin comprobar. En el 5, la (c), que es la (a) si el vídeo no lo enseña. En el 6, la (a), por F5 («una fila es de una sesión sin grabar […] si a la hora de su entrada no hay vídeo»), y las otras dos pasan a ser (a) y (b); lo más cercano: F5 y `las_demas_filas`. Y al 14 se le añade lo más cercano: F18, «en otro dato, ese dato queda sin leer en la imagen».
+> c) El 11 gana otra parte: (ii) el vídeo enseña que quita una entrada y nadie dice por qué. Mismas opciones. Lo más cercano: F12, «y por qué».
+> d) Los nuevos van detrás del 16 y delante de «Dos que señaló un lector…», tal cual:
+> 17. **Dos operaciones junto a la medianoche y dos filas**, las cuatro del mismo lado. Las operaciones, a las 23:59 y a las 00:01; las filas, a las 00:00:50 y a las 00:02:30, ya del día siguiente. Sin contar los segundos, la de las 00:01 está a un minuto de cada fila. (a) La de las 00:01 casa con la primera fila, y la de las 23:59, con ninguna; (b) la de las 23:59 casa con la primera, y la de las 00:01, con la segunda. Lo más cercano: `una_a_una`, sobre la medianoche, y F3, «valen primero los que casan más operaciones».
+> 18. **Los dos lectores leen la hora por formas distintas.** Uno, en el reloj de la plataforma, que admite un minuto; el otro, entre dos marcas del eje, que admite más. Para decir si vieron la misma hora: (a) vale el margen mayor; (b) el menor. Lo más cercano: F11, «dentro de `margen_de_hora`».
+> 19. **Una operación de un día de otro mes, con filas de ese día en el libro.** (i) Solo encajaría con una fila de su mismo lado que está lejos en la hora. (ii) Solo encajaría con una fila cercana en la hora, pero del lado contrario. En cada una: (a) se empareja; (b) se queda sin fila. Lo más cercano: `una_a_una` y `medidas.fila_de_otro_mes`.
+> 20. **Los dos lectores casi coinciden.** Uno lee la entrada en 19.850,2 y el otro en 19.851,4; o la hora con una vela de diferencia. (i) (a) Coinciden, si la diferencia es de la tolerancia de la entrada o menos, o cabe en `margen_de_hora`; (b) no coinciden. Si es (b), el 18 solo queda para el otro lector de F11. (ii) Si coinciden, se compara con el libro: (a) la del primero que leyó; (b) la que salga al mirar los dos juntos la imagen otra vez, sin el libro delante. Lo más cercano: F18, «Si no coinciden», y F11.
+> 21. **Se ve otra condición de la sesión que no es la pedida.** (i) Velas suavizadas activadas; (ii) otro apalancamiento; (iii) otro capital. En cada una: (a) se dice y nada más; (b) se trata igual que el spread y la comisión. Lo más cercano: `comprobado_si_se_cumplen_las_siete.condiciones`, que no las nombra, y `lectura.meses_que_no_valieron`, «cualquier otra se declara como otra».
+> 22. **La voz cuenta más operaciones de las que se encuentran.** Dice «ya van tres hoy», y se localizan dos. La tercera: (a) se apunta como llenada, sin hora; (b) se apunta como que no se sabe si se llenó; (c) no se apunta, y se dice. Lo más cercano: `sin_fila`, «el vídeo o la voz dan con seguridad más operaciones», y F18.
+> e) Al final de la sección, tal cual: «Cinco más que salieron después tampoco están, porque los decide la letra: un día de mercado que ningún vídeo enseña, que es un día sin vídeo también si el reloj lo salta (`sin_grabar_o_sin_voz`, VOZ-ENERO-2024.md §3.0 y F5); algo que solo se dice (el lado vale, por `cuando_vale.estados` y VOZ-ENERO-2024.md §3.0; la entrada y el stop, no, por F18, que solo saca de la voz la hora y que se llenó); más operaciones que filas en un día de otro mes (F10); un total que se ve o que él dice (F1); y una sesión que se quedó sin grabar en la misma pasada (`las_demas_filas` y F2). Si Aleks quisiera otra cosa, sería un cambio y no un hueco. Y dos se le preguntan más adelante, antes del freno: qué pasa con un caso nuevo de un mes que ya lo pasó (F1 y `lectura.caso_no_previsto`), y cuánto se espera a la vía de los costes antes de escribir que no la hay.»
+> f) La deuda de los «dieciséis casos» de docs/state/DEUDA.md pasa a decir veintiuno, y nombra los dos de antes del freno.
+>
+> 1.4 LA NEGATIVA QUE FALTA. La de hacia las 13:38, posterior a tu último commit, va ahora a «Negativas de la guardia» del informe, con su hora, el comando, lo que dijo y lo que hiciste.
+>
+> 1.5 DESVIACIONES: aceptadas las seis. Que los dos lectores no fueran en frío es culpa de la respuesta del consultor a la PARADA 1, que pidió desde dentro de la sesión algo que desde ahí no se puede conseguir. NEGATIVAS: ninguna rodeó un control.
+>
+> 1.6 LAS LÍNEAS 120, 124 y 140 DE DEUDA.md se quedan como las dejó la rama. Su texto de main va literal a HISTORIA, bajo «# Technical Debt REESCRITA · excepción declarada en trabajo/enmienda-respuestas-nasdaq (<fecha>)», con D5 del encargo y esta orden como motivo (docs/state/README.md). La de los casos sin decidir nació en esta rama y no lo necesita.
+>
+> 1.7 Un solo commit sellado. No cambia nada que se ejecute, así que la orden no pide otro run. Si ya no es 2026-12-25, el commit lleva también la fila de HOLDOUT del día (RITUAL.md). Termina con «PASO 1 terminado», su sha, su hora y el número de commits de la rama sobre main.
+>
+> ================ PASO 2 · el cierre (con /cerrar-rama) ================
+>
+> En el commit chore(cierre), con el registro de HISTORIA y la salida del contrato:
+>
+> A. HOJA DE RUTA. R4.11, «Estado»: el texto que propones en «Para la orden de cierre», tal cual.
+>
+> B. NEXT ACTION. La fecha de «AHORA» pasa a la del cierre. F: el texto que propones, con un cambio: la frase «Antes de abrir ningún vídeo, Aleks contesta los casos de ENMIENDA-RESPUESTAS-NASDAQ.md, §3.4.» pasa a «Antes de abrir ningún vídeo, las respuestas de Aleks a los casos de ENMIENDA-RESPUESTAS-NASDAQ.md, §3.4, entran como frases nuevas en su propia rama, y el programa del punto (1) las cumple también.» Lo que sale va a HISTORIA con su texto literal, bajo «# Next Action HECHA · F · …», diciendo que F sigue viva.
+>
+> C. DEUDA: nada más que lo que ya trae la rama con 1.3.
+>
+> D. ERRORES-RECURRENTES. En la fila de la rama, lo del revisor (sus dos pasadas: 0 bloquea, 4 importa, 4 menor) con las dos faltas de lectura que propones; la frase del lector acaba así: «se lanza desde una sesión nueva, sin mensajes antes». Y del consultor: 0 bloquea, 3 importa, 1 menor. Afirmaciones de la 0.0: 7; 6 CIERTAS, 1 MATIZ, ninguna FALSA. Los recuentos, C1 a C4 y las afirmaciones van en la tercera columna; las lecciones y lo que se le escapó al revisor, en la cuarta.
+> - C1 (importa): el encargo traía un texto de reglas que había pasado cuatro auditorías, y un lector que no lo conocía encontró catorce casos que no decidía. Los auditores comprobaban si el texto era fiel a las respuestas, no si bastaba para aplicarlo. Lección (consultor): un texto de reglas lo lee en frío alguien que solo lo ve a él, antes de entregar el encargo. Y si tiene que ser del todo en frío, se lanza desde una sesión nueva: a cualquier agente de una sesión empezada le llega el mensaje reciente.
+> - C2 (importa): la lista de lo que añadía el consultor y nadie había preguntado (ANEXO D) no estaba completa; faltaban once detalles: cinco los vio la sesión en la PARADA 1 y seis, el revisor. Lección (consultor): esa lista se saca comparando el texto nuevo con el de main, frase a frase, y no de memoria.
+> - C3 (importa): tres deudas reescritas en la rama, sin su entrada REESCRITA ni la orden que pide docs/state/README.md.
+> - C4 (menor): casos u opciones de §3.4 que ya decide la letra: el 7, la (c) del 1 (i) y la (a) del 6. Causa: el primer lector no podía abrir VOZ-ENERO-2024.md, §3.0, al que remite `cuando_vale.estados`. Lección: antes de preguntar un caso se contrasta también con los textos a los que remite la regla.
+> - Al revisor se le escaparon C3 y C4.
+>
+> E. INFORME FINAL: el que pide RITUAL.md, con el sha de main, el tag, el run de la CI de main, las ramas que quedan, el tamaño de PROJECT_STATE.md y el número de deudas.
