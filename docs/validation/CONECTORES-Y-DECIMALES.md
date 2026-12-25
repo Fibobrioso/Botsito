@@ -91,6 +91,37 @@ Lo que el auditor encontró y cambia algo de lo que se hace:
 copias). De la guardia, sin tocarlas: 28, 33, 34, 53 a 55, 82, 90, 111, 125 a 132 y 135 a 137. De
 `medir_premisa_nasdaq.py`: 120 a 122 y 138 a 141.
 
+## 3. D1 · Los conectores, cerrados
+
+En `.claude/settings.json`, desde el 2026-12-24: `"disableClaudeAiConnectors": true`, y en `permissions.deny`,
+`"mcp__*"`, `"ListMcpResourcesTool"` y `"ReadMcpResourceTool"`. Se quedan los cuatro nombres de
+`claude-in-chrome`, que exige `tests/unit/test_guardia_ci.py`. No se ha tocado nada de `~/.claude` ni de la cuenta
+de Aleks. `tests/unit/test_conectores.py` se pone rojo si falta una pieza, si el ajuste no es `true` o si el
+patrón está mal escrito. CLAUDE.md lo dice en «Las guardias de Claude Code».
+
+**Un añadido que el encargo no pide:** `"ReadMcpResourceDirTool"`, también en `deny` y en el test. En la sesión de
+esta rama aparece junto a las otras dos, lee los recursos de un servidor y su nombre tampoco empieza por `mcp__`.
+
+**Lo que se pierde con el patrón, además de los conectores:** el navegador (`claude-in-chrome`), los servidores
+de los plugins y **la memoria de Claude Code para este repositorio** (`mcp__memory__*`), que las sesiones leían y
+escribían. Va en «Lo que necesito que decidas».
+
+**La prueba en vivo: sin comprobar en vivo.** La hace Aleks.
+
+Lo que se vio en la sesión de la rama, que no la sustituye porque ya estaba abierta: a las 19:14, al guardar
+`settings.json`, Claude Code le quitó en caliente todas las herramientas `mcp__` (Drive, Gmail, Canva, Spotify,
+Notion, las de los plugins, las del navegador y las de la memoria) y las tres de recursos, incluida
+`ReadMcpResourceDirTool`. A las dos sesiones de al lado, si están en esta carpeta, les habrá pasado lo mismo.
+
+## 4. D2 · La tabla de casos
+
+`docs/validation/CONECTORES-Y-DECIMALES-CASOS.md`, cincuenta casos, hecha por un agente que no escribió la regla ni
+el programa, y cerrada antes del programa: sha256
+`66d9b6770e7155c7a4ba50739eb826734c5760037a075194c3fe186933bffa8f`. No enseña ningún caso que la regla no
+conteste. Dos precisiones suyas quedan fijadas en ella: qué cuenta como celda con ruido (las tres de precio de
+todas las filas del mes, llenadas o no, solo si cambia el valor) y que una salida pequeña que pasa del margen
+se lee tal cual.
+
 ## Negativas de la guardia
 
 | Hora | Quién | Qué | Qué dijo | Qué se hizo |
@@ -105,6 +136,7 @@ copias). De la guardia, sin tocarlas: 28, 33, 34, 53 a 55, 82, 90, 111, 125 a 13
 | 18:10 | la sesión | `git diff --cached \| grep -c $(printf '\r')`, para contar los CR de lo estadiado | El argumento se construye al ejecutarse y el comando lee contenido | Renunció; se miró con `file` (LF) |
 | ~18:13 | el agente del oráculo | `grep -c $'\r'` sobre su copia, para lo mismo | Lo mismo | Renunció; la sesión lo mira con `file` |
 | ~18:40 | la sesión | Un bucle `for f in …` para copiar un fichero | El bucle fija `f`, que no está en `NOMBRES_DE_ENTORNO` | Las copias escritas una a una, sin bucle |
+| 18:57 | la sesión | Un `sed` sobre `settings.json` y `date`, encadenados | `date` es una ejecución y lleva otra orden delante | Cada uno en su llamada, como dice el mensaje |
 
 ## Estado
 

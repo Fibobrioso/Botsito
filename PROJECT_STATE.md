@@ -16,7 +16,7 @@ trabajo/conectores-y-decimales, EN CURSO: los conectores cerrados a las sesiones
 71382454 · merge trabajo/huso-libro-nas100: el huso de un libro de NAS100 se mide por velas y decide el 80 % (ADR-0104), con sus programas probados con datos inventados · tag stable/F40t-huso-libro-nas100
 
 ## Tests Currently Passing
-2746 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
+2751 funciones de test. Lo que cubre cada una lo dice el informe de la rama que la trajo; la lista acumulada hasta el 2026-10-01, en docs/state/HISTORIA.md (Archivo 1, «Tests Currently Passing»).
 
 ## Next Action
 
